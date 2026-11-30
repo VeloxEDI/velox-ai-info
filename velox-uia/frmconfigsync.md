@@ -27,13 +27,13 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| ConfigSync.cbModules | NamedBy lablModulesToUpdate: Modules to sync | cbModules / TcxComboBox | Sync Config to GIT folder | Modules value for Sync Config to GIT folder. | Forms/frmConfigSync.pas:276 |
-| ConfigSync.lablModulesToUpdate | Caption: Modules to sync | lablModulesToUpdate / TcxLabel | Sync Config to GIT folder | Label: Modules to sync in Sync Config to GIT folder. | Forms/frmConfigSync.pas:273 |
-| ConfigSync.cxButton2 | Observe live | cxButton2 / TcxButton | Sync Config to GIT folder | Perform Close in Sync Config to GIT folder. | Forms/frmConfigSync.pas:279 |
-| ConfigSync.btnUpgrade | Observe live | btnUpgrade / TcxButton | Sync Config to GIT folder | Perform Start Sync in Sync Config to GIT folder. | Forms/frmConfigSync.pas:282 |
-| ConfigSync.labError | Caption: Configuration sync failed. See the progress details. | labError / TcxLabel | Sync Config to GIT folder / Visible=False | Label: Configuration sync failed. See the progress details. in Sync Config to GIT folder. | Forms/frmConfigSync.pas:285 |
-| ConfigSync.labSuccess | Caption: Selected modules synced successfully | labSuccess / TcxLabel | Sync Config to GIT folder / Visible=False | Label: Selected modules synced successfully in Sync Config to GIT folder. | Forms/frmConfigSync.pas:288 |
-| ConfigSync.memoResults | Name: Results | memoResults / TcxMemo | Sync Config to GIT folder / Visible=False / Properties.ReadOnly=True | memo Results value for Sync Config to GIT folder. | Forms/frmConfigSync.pas:291 |
+| ConfigSync.cbModules | NamedBy lablModulesToUpdate: Modules to sync | cbModules / TcxComboBox | Sync Config to GIT folder | Modules value for Sync Config to GIT folder. | Forms/frmConfigSync.pas:278 |
+| ConfigSync.lablModulesToUpdate | Caption: Modules to sync | lablModulesToUpdate / TcxLabel | Sync Config to GIT folder | Label: Modules to sync in Sync Config to GIT folder. | Forms/frmConfigSync.pas:275 |
+| ConfigSync.cxButton2 | Observe live | cxButton2 / TcxButton | Sync Config to GIT folder | Perform Close in Sync Config to GIT folder. | Forms/frmConfigSync.pas:281 |
+| ConfigSync.btnUpgrade | Observe live | btnUpgrade / TcxButton | Sync Config to GIT folder | Perform Start Sync in Sync Config to GIT folder. | Forms/frmConfigSync.pas:284 |
+| ConfigSync.labError | Caption: Configuration sync failed. See the progress details. | labError / TcxLabel | Sync Config to GIT folder / Visible=False | Label: Configuration sync failed. See the progress details. in Sync Config to GIT folder. | Forms/frmConfigSync.pas:287 |
+| ConfigSync.labSuccess | Caption: Selected modules synced successfully | labSuccess / TcxLabel | Sync Config to GIT folder / Visible=False | Label: Selected modules synced successfully in Sync Config to GIT folder. | Forms/frmConfigSync.pas:290 |
+| ConfigSync.memoResults | Name: Results | memoResults / TcxMemo | Sync Config to GIT folder / Visible=False / Properties.ReadOnly=True | memo Results value for Sync Config to GIT folder. | Forms/frmConfigSync.pas:293 |
 
 ## Other controls and commands
 
@@ -54,4 +54,4 @@ SHA-256 of each source file used for this page, including inherited forms. These
 - `Forms/frmBaseViewForm.dfm`: `9f1be4ad4b5011ee8302423c97a5a7fcebf8b20721d91cd107a86c232193abfd`.
 - `Forms/frmBaseViewForm.pas`: `369148297e18e42d25b3f4ee35c6177af7a654dba01047e2dd0ea7195bbc6220`.
 - `Forms/frmConfigSync.dfm`: `a714ee5aceba1ce137fd72a7d8f86c5f9d381b8355d6c2edcb73bf308bffa8c2`.
-- `Forms/frmConfigSync.pas`: `464840bfaa5ce168f78e8c1c86021c3c91c65de9083dec8b147cb093ac931d2c`.
+- `Forms/frmConfigSync.pas`: `836972e30e6d7e5d1ee464e427c23db3caa3c5faf4e0bb7c48ea5ba39646b317`.

@@ -27,89 +27,89 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| Logs.pcMain | Name: Log tabs | pcMain / TcxPageControl | Log | Select a page in Log. | Forms/frmLogs.pas:2381 |
-| Logs.tsOverview | Caption: Overview | tsOverview / TcxTabSheet | Log | Overview page in Log. | Forms/frmLogs.pas:2384 |
-| Logs.tsSQL | Caption: SQL | tsSQL / TcxTabSheet | Log | SQL page in Log. | Forms/frmLogs.pas:2385 |
-| Logs.tsFiles | Caption: Files | tsFiles / TcxTabSheet | Log | Files page in Log. | Forms/frmLogs.pas:2386 |
-| Logs.tsTransports | Caption: Transports | tsTransports / TcxTabSheet | Log | Transports page in Log. | Forms/frmLogs.pas:2387 |
-| Logs.tsHTTP | Caption: HTTP | tsHTTP / TcxTabSheet | Log | HTTP page in Log. | Forms/frmLogs.pas:2388 |
-| Logs.pcHTTPDetail | Name: Log tabs | pcHTTPDetail / TcxPageControl | Log / HTTP | Select a page in Log. | Forms/frmLogs.pas:2391 |
-| Logs.tsText | Caption: Text | tsText / TcxTabSheet | Log / HTTP | Text page in Log. | Forms/frmLogs.pas:2394 |
-| Logs.tsJSON | Caption: JSON | tsJSON / TcxTabSheet | Log / HTTP | JSON page in Log. | Forms/frmLogs.pas:2395 |
-| Logs.tsJSONText | Caption: JSON Text | tsJSONText / TcxTabSheet | Log / HTTP | JSON Text page in Log. | Forms/frmLogs.pas:2396 |
-| Logs.tsXML | Caption: XML | tsXML / TcxTabSheet | Log / HTTP | XML page in Log. | Forms/frmLogs.pas:2397 |
-| Logs.tsXMLText | Caption: XML Text | tsXMLText / TcxTabSheet | Log / HTTP | XML Text page in Log. | Forms/frmLogs.pas:2398 |
-| Logs.bClose | Observe live | bClose / TcxButton | Log | Perform Close in Log. | Forms/frmLogs.pas:2400 |
-| Logs.labelActionName | Caption: Flow Name | labelActionName / TcxLabel | Log | Label: Flow Name in Log. | Forms/frmLogs.pas:2403 |
-| Logs.labelExecuter | Caption: (Executer) | labelExecuter / TcxLabel | Log | Label: (Executer) in Log. | Forms/frmLogs.pas:2406 |
-| Logs.btnDeleteTest | Observe live | btnDeleteTest / TcxButton | Log | Perform Delete in Log. | Forms/frmLogs.pas:2409 |
-| Logs.labelTest | Caption: TEST | labelTest / TcxLabel | Log / Visible=False | Label: TEST in Log. | Forms/frmLogs.pas:2412 |
-| Logs.btnRefresh | Observe live | btnRefresh / TcxButton | Log | Perform Refresh in Log. | Forms/frmLogs.pas:2415 |
-| Logs.btnRetry | Observe live | btnRetry / TcxButton | Log | Perform Retry in Log. | Forms/frmLogs.pas:2418 |
-| Logs.bCancel | Observe live | bCancel / TcxButton | Log | Perform Cancel in Log. | Forms/frmLogs.pas:2421 |
-| Logs.bEditAction | Observe live | bEditAction / TcxButton | Log | Perform Edit Flow in Log. | Forms/frmLogs.pas:2424 |
-| Logs.bRunAction | Observe live | bRunAction / TcxButton | Log | Perform Run Flow in Log. | Forms/frmLogs.pas:2427 |
-| Logs.bPriorLog | Name: Prior Log | bPriorLog / TcxButton | Log | Perform Prior Log in Log. | Forms/frmLogs.pas:2430 |
-| Logs.bNextLog | Name: Next Log | bNextLog / TcxButton | Log | Perform Next Log in Log. | Forms/frmLogs.pas:2434 |
-| Logs.cxButton1 | Observe live | cxButton1 / TcxButton | Log | Perform Delete Test in Log. | Forms/frmLogs.pas:2438 |
-| Logs.cxLabel9 | Caption: Started | cxLabel9 / TcxLabel | Log | Label: Started in Log. | Forms/frmLogs.pas:2441 |
-| Logs.labelStarted | Caption: date started | labelStarted / TcxLabel | Log | Label: date started in Log. | Forms/frmLogs.pas:2444 |
-| Logs.cxLabel8 | Caption: Finished | cxLabel8 / TcxLabel | Log | Label: Finished in Log. | Forms/frmLogs.pas:2447 |
-| Logs.labelFinished | Caption: date finished | labelFinished / TcxLabel | Log | Label: date finished in Log. | Forms/frmLogs.pas:2450 |
-| Logs.cxLabel7 | Caption: Duration | cxLabel7 / TcxLabel | Log | Label: Duration in Log. | Forms/frmLogs.pas:2453 |
-| Logs.LabelTime | Caption: execution time | LabelTime / TcxLabel | Log | Label: execution time in Log. | Forms/frmLogs.pas:2456 |
-| Logs.cxLabel1 | Caption: Status | cxLabel1 / TcxLabel | Log | Label: Status in Log. | Forms/frmLogs.pas:2459 |
-| Logs.labelStatus | Caption: status code | labelStatus / TcxLabel | Log | Label: status code in Log. | Forms/frmLogs.pas:2462 |
-| Logs.cxLabel2 | Caption: Log No | cxLabel2 / TcxLabel | Log | Label: Log No in Log. | Forms/frmLogs.pas:2465 |
-| Logs.labelLogNo | Caption: log no | labelLogNo / TcxLabel | Log | Label: log no in Log. | Forms/frmLogs.pas:2468 |
-| Logs.OutputList | Name: Output List | OutputList / TcxGrid | Log / Overview | View and select Output List records in Log. | Forms/frmLogs.pas:2471 |
-| Logs.OutputView | Name: Output View | OutputView / TcxGridTableView | Log / Overview | View and select Output View records in Log. | Forms/frmLogs.pas:2475 |
-| Logs.OutputType | Caption: Type | OutputType / TcxGridColumn | Log / Overview | Type column in Log. | Forms/frmLogs.pas:2479 |
-| Logs.OutputMessage | Caption: Message | OutputMessage / TcxGridColumn | Log / Overview | Message column in Log. | Forms/frmLogs.pas:2482 |
-| Logs.OutputStarted | Caption: Started | OutputStarted / TcxGridColumn | Log / Overview | Started column in Log. | Forms/frmLogs.pas:2485 |
-| Logs.OutputDuration | Caption: Duration | OutputDuration / TcxGridColumn | Log / Overview | Duration column in Log. | Forms/frmLogs.pas:2488 |
-| Logs.OutputException | Observe live | OutputException / TcxGridColumn | Log / Overview | Output Exception column in Log. | Forms/frmLogs.pas:2491 |
-| Logs.OutputStatus | Observe live | OutputStatus / TcxGridColumn | Log / Overview / Visible=False | Output Status column in Log. | Forms/frmLogs.pas:2494 |
-| Logs.OutputSuccess | Observe live | OutputSuccess / TcxGridColumn | Log / Overview / Visible=False | Output Success column in Log. | Forms/frmLogs.pas:2497 |
-| Logs.OutputDetails | Name: Output Details | OutputDetails / TcxGridTableView | Log / Overview | View and select Output Details records in Log. | Forms/frmLogs.pas:2500 |
-| Logs.OutputDetailName | Caption: Information | OutputDetailName / TcxGridColumn | Log / Overview | Information column in Log. | Forms/frmLogs.pas:2504 |
-| Logs.OutputDetailValue | Caption: Value | OutputDetailValue / TcxGridColumn | Log / Overview / Properties.ReadOnly=True | Value column in Log. | Forms/frmLogs.pas:2507 |
-| Logs.gFiles | Name: g Files | gFiles / TcxGrid | Log / Files | View and select g Files records in Log. | Forms/frmLogs.pas:2510 |
-| Logs.vFiles | Name: v Files | vFiles / TcxGridDBTableView | Log / Files | View and select v Files records in Log. | Forms/frmLogs.pas:2514 |
-| Logs.vFilesID | Caption: Id | vFilesID / TcxGridDBColumn | Log / Files | Id column in Log. | Forms/frmLogs.pas:2518 |
-| Logs.vFilesDATE | Caption: Date | vFilesDATE / TcxGridDBColumn | Log / Files | Date column in Log. | Forms/frmLogs.pas:2521 |
-| Logs.vFilesThisEvent | Caption: This Event | vFilesThisEvent / TcxGridDBColumn | Log / Files | This Event column in Log. | Forms/frmLogs.pas:2524 |
-| Logs.vFilesEvent | Caption: Current Status | vFilesEvent / TcxGridDBColumn | Log / Files | Current Status column in Log. | Forms/frmLogs.pas:2527 |
-| Logs.vFilesFileName | Caption: File Name | vFilesFileName / TcxGridDBColumn | Log / Files | File Name column in Log. | Forms/frmLogs.pas:2530 |
-| Logs.vFilesFileCon | Caption: File Connection | vFilesFileCon / TcxGridDBColumn | Log / Files | File Connection column in Log. | Forms/frmLogs.pas:2533 |
-| Logs.vFilesFileDef | Caption: File Definition | vFilesFileDef / TcxGridDBColumn | Log / Files | File Definition column in Log. | Forms/frmLogs.pas:2536 |
-| Logs.vFilesTest | Caption: Test | vFilesTest / TcxGridDBColumn | Log / Files | Test column in Log. | Forms/frmLogs.pas:2539 |
-| Logs.vFilesFileConFID | Caption: File Con FID | vFilesFileConFID / TcxGridDBColumn | Log / Files / Visible=False | File Con FID column in Log. | Forms/frmLogs.pas:2542 |
-| Logs.vFilesFileDefFID | Caption: File Def FID | vFilesFileDefFID / TcxGridDBColumn | Log / Files / Visible=False | File Def FID column in Log. | Forms/frmLogs.pas:2545 |
-| Logs.gTransports | Name: g Transports | gTransports / TcxGrid | Log / Transports | View and select g Transports records in Log. | Forms/frmLogs.pas:2548 |
-| Logs.vTransports | Name: v Transports | vTransports / TcxGridDBTableView | Log / Transports | View and select v Transports records in Log. | Forms/frmLogs.pas:2552 |
-| Logs.vTransportsID | Caption: Id | vTransportsID / TcxGridDBColumn | Log / Transports | Id column in Log. | Forms/frmLogs.pas:2556 |
-| Logs.vTransportsLogFileNum | Caption: File Id | vTransportsLogFileNum / TcxGridDBColumn | Log / Transports | File Id column in Log. | Forms/frmLogs.pas:2559 |
-| Logs.vTransportsFilename | Caption: File Name | vTransportsFilename / TcxGridDBColumn | Log / Transports | File Name column in Log. | Forms/frmLogs.pas:2562 |
-| Logs.vTransportsTransportType | Caption: Type | vTransportsTransportType / TcxGridDBColumn | Log / Transports | Type column in Log. | Forms/frmLogs.pas:2565 |
-| Logs.vTransportsTransportName | Caption: Transport | vTransportsTransportName / TcxGridDBColumn | Log / Transports | Transport column in Log. | Forms/frmLogs.pas:2568 |
-| Logs.vTransportsStatus | Caption: Status | vTransportsStatus / TcxGridDBColumn | Log / Transports | Status column in Log. | Forms/frmLogs.pas:2571 |
-| Logs.vTransportsAttempts | Caption: Attempts | vTransportsAttempts / TcxGridDBColumn | Log / Transports | Attempts column in Log. | Forms/frmLogs.pas:2574 |
-| Logs.vTransportsHandledDate | Caption: Handled Date | vTransportsHandledDate / TcxGridDBColumn | Log / Transports | Handled Date column in Log. | Forms/frmLogs.pas:2577 |
-| Logs.vTransportsLastAttemptDate | Caption: Last Attempt | vTransportsLastAttemptDate / TcxGridDBColumn | Log / Transports | Last Attempt column in Log. | Forms/frmLogs.pas:2580 |
-| Logs.vTransportsNextAttemptDate | Caption: Next Attempt | vTransportsNextAttemptDate / TcxGridDBColumn | Log / Transports | Next Attempt column in Log. | Forms/frmLogs.pas:2583 |
-| Logs.vTransportsTest | Caption: Test | vTransportsTest / TcxGridDBColumn | Log / Transports | Test column in Log. | Forms/frmLogs.pas:2586 |
-| Logs.vTransportsFileConName | Caption: File Connection | vTransportsFileConName / TcxGridDBColumn | Log / Transports | File Connection column in Log. | Forms/frmLogs.pas:2589 |
-| Logs.vTransportsThisStatus | Caption: Status Change | vTransportsThisStatus / TcxGridDBColumn | Log / Transports | Status Change column in Log. | Forms/frmLogs.pas:2592 |
-| Logs.vTransportsTransportFID | Caption: Transport FID | vTransportsTransportFID / TcxGridDBColumn | Log / Transports / Visible=False | Transport FID column in Log. | Forms/frmLogs.pas:2595 |
-| Logs.vTransportsFileConFID | Caption: File Con FID | vTransportsFileConFID / TcxGridDBColumn | Log / Transports / Visible=False | File Con FID column in Log. | Forms/frmLogs.pas:2598 |
-| Logs.memoHeaders | Name: Headers | memoHeaders / TcxMemo | Log / HTTP | memo Headers value for Log. | Forms/frmLogs.pas:2602 |
-| Logs.memoText | Name: Text | memoText / TcxMemo | Log / HTTP / Text | memo Text value for Log. | Forms/frmLogs.pas:2606 |
-| Logs.memoJSONFailure | Name: JSONFailure | memoJSONFailure / TcxMemo | Log / HTTP / JSON | memo JSONFailure value for Log. | Forms/frmLogs.pas:2610 |
-| Logs.memoJSONText | Name: JSONText | memoJSONText / TcxMemo | Log / HTTP / JSON Text | memo JSONText value for Log. | Forms/frmLogs.pas:2614 |
-| Logs.memoXMLFailure | Name: XMLFailure | memoXMLFailure / TcxMemo | Log / HTTP / XML | memo XMLFailure value for Log. | Forms/frmLogs.pas:2618 |
-| Logs.memoXMLText | Name: XMLText | memoXMLText / TcxMemo | Log / HTTP / XML Text | memo XMLText value for Log. | Forms/frmLogs.pas:2622 |
-| Logs.lvHTTPURI | Name: HTTP requests | lvHTTPURI / TcxListView | Log / HTTP | Recorded HTTP requests; select a URI to view its headers and message details. | Forms/frmLogs.pas:2627 |
+| Logs.pcMain | Name: Log tabs | pcMain / TcxPageControl | Log | Select a page in Log. | Forms/frmLogs.pas:2460 |
+| Logs.tsOverview | Caption: Overview | tsOverview / TcxTabSheet | Log | Overview page in Log. | Forms/frmLogs.pas:2463 |
+| Logs.tsSQL | Caption: SQL | tsSQL / TcxTabSheet | Log | SQL page in Log. | Forms/frmLogs.pas:2464 |
+| Logs.tsFiles | Caption: Files | tsFiles / TcxTabSheet | Log | Files page in Log. | Forms/frmLogs.pas:2465 |
+| Logs.tsTransports | Caption: Transports | tsTransports / TcxTabSheet | Log | Transports page in Log. | Forms/frmLogs.pas:2466 |
+| Logs.tsHTTP | Caption: HTTP | tsHTTP / TcxTabSheet | Log | HTTP page in Log. | Forms/frmLogs.pas:2467 |
+| Logs.pcHTTPDetail | Name: Log tabs | pcHTTPDetail / TcxPageControl | Log / HTTP | Select a page in Log. | Forms/frmLogs.pas:2470 |
+| Logs.tsText | Caption: Text | tsText / TcxTabSheet | Log / HTTP | Text page in Log. | Forms/frmLogs.pas:2473 |
+| Logs.tsJSON | Caption: JSON | tsJSON / TcxTabSheet | Log / HTTP | JSON page in Log. | Forms/frmLogs.pas:2474 |
+| Logs.tsJSONText | Caption: JSON Text | tsJSONText / TcxTabSheet | Log / HTTP | JSON Text page in Log. | Forms/frmLogs.pas:2475 |
+| Logs.tsXML | Caption: XML | tsXML / TcxTabSheet | Log / HTTP | XML page in Log. | Forms/frmLogs.pas:2476 |
+| Logs.tsXMLText | Caption: XML Text | tsXMLText / TcxTabSheet | Log / HTTP | XML Text page in Log. | Forms/frmLogs.pas:2477 |
+| Logs.bClose | Observe live | bClose / TcxButton | Log | Perform Close in Log. | Forms/frmLogs.pas:2479 |
+| Logs.labelActionName | Caption: Flow Name | labelActionName / TcxLabel | Log | Label: Flow Name in Log. | Forms/frmLogs.pas:2482 |
+| Logs.labelExecuter | Caption: (Executer) | labelExecuter / TcxLabel | Log | Label: (Executer) in Log. | Forms/frmLogs.pas:2485 |
+| Logs.btnDeleteTest | Observe live | btnDeleteTest / TcxButton | Log | Perform Delete in Log. | Forms/frmLogs.pas:2488 |
+| Logs.labelTest | Caption: TEST | labelTest / TcxLabel | Log / Visible=False | Label: TEST in Log. | Forms/frmLogs.pas:2491 |
+| Logs.btnRefresh | Observe live | btnRefresh / TcxButton | Log | Perform Refresh in Log. | Forms/frmLogs.pas:2494 |
+| Logs.btnRetry | Observe live | btnRetry / TcxButton | Log | Perform Retry in Log. | Forms/frmLogs.pas:2497 |
+| Logs.bCancel | Observe live | bCancel / TcxButton | Log | Perform Cancel in Log. | Forms/frmLogs.pas:2500 |
+| Logs.bEditAction | Observe live | bEditAction / TcxButton | Log | Perform Edit Flow in Log. | Forms/frmLogs.pas:2503 |
+| Logs.bRunAction | Observe live | bRunAction / TcxButton | Log | Perform Run Flow in Log. | Forms/frmLogs.pas:2506 |
+| Logs.bPriorLog | Name: Prior Log | bPriorLog / TcxButton | Log | Perform Prior Log in Log. | Forms/frmLogs.pas:2509 |
+| Logs.bNextLog | Name: Next Log | bNextLog / TcxButton | Log | Perform Next Log in Log. | Forms/frmLogs.pas:2513 |
+| Logs.cxButton1 | Observe live | cxButton1 / TcxButton | Log | Perform Delete Test in Log. | Forms/frmLogs.pas:2517 |
+| Logs.cxLabel9 | Caption: Started | cxLabel9 / TcxLabel | Log | Label: Started in Log. | Forms/frmLogs.pas:2520 |
+| Logs.labelStarted | Caption: date started | labelStarted / TcxLabel | Log | Label: date started in Log. | Forms/frmLogs.pas:2523 |
+| Logs.cxLabel8 | Caption: Finished | cxLabel8 / TcxLabel | Log | Label: Finished in Log. | Forms/frmLogs.pas:2526 |
+| Logs.labelFinished | Caption: date finished | labelFinished / TcxLabel | Log | Label: date finished in Log. | Forms/frmLogs.pas:2529 |
+| Logs.cxLabel7 | Caption: Duration | cxLabel7 / TcxLabel | Log | Label: Duration in Log. | Forms/frmLogs.pas:2532 |
+| Logs.LabelTime | Caption: execution time | LabelTime / TcxLabel | Log | Label: execution time in Log. | Forms/frmLogs.pas:2535 |
+| Logs.cxLabel1 | Caption: Status | cxLabel1 / TcxLabel | Log | Label: Status in Log. | Forms/frmLogs.pas:2538 |
+| Logs.labelStatus | Caption: status code | labelStatus / TcxLabel | Log | Label: status code in Log. | Forms/frmLogs.pas:2541 |
+| Logs.cxLabel2 | Caption: Log No | cxLabel2 / TcxLabel | Log | Label: Log No in Log. | Forms/frmLogs.pas:2544 |
+| Logs.labelLogNo | Caption: log no | labelLogNo / TcxLabel | Log | Label: log no in Log. | Forms/frmLogs.pas:2547 |
+| Logs.OutputList | Name: Output List | OutputList / TcxGrid | Log / Overview | View and select Output List records in Log. | Forms/frmLogs.pas:2550 |
+| Logs.OutputView | Name: Output View | OutputView / TcxGridTableView | Log / Overview | View and select Output View records in Log. | Forms/frmLogs.pas:2554 |
+| Logs.OutputType | Caption: Type | OutputType / TcxGridColumn | Log / Overview | Type column in Log. | Forms/frmLogs.pas:2558 |
+| Logs.OutputMessage | Caption: Message | OutputMessage / TcxGridColumn | Log / Overview | Message column in Log. | Forms/frmLogs.pas:2561 |
+| Logs.OutputStarted | Caption: Started | OutputStarted / TcxGridColumn | Log / Overview | Started column in Log. | Forms/frmLogs.pas:2564 |
+| Logs.OutputDuration | Caption: Duration | OutputDuration / TcxGridColumn | Log / Overview | Duration column in Log. | Forms/frmLogs.pas:2567 |
+| Logs.OutputException | Observe live | OutputException / TcxGridColumn | Log / Overview | Output Exception column in Log. | Forms/frmLogs.pas:2570 |
+| Logs.OutputStatus | Observe live | OutputStatus / TcxGridColumn | Log / Overview / Visible=False | Output Status column in Log. | Forms/frmLogs.pas:2573 |
+| Logs.OutputSuccess | Observe live | OutputSuccess / TcxGridColumn | Log / Overview / Visible=False | Output Success column in Log. | Forms/frmLogs.pas:2576 |
+| Logs.OutputDetails | Name: Output Details | OutputDetails / TcxGridTableView | Log / Overview | View and select Output Details records in Log. | Forms/frmLogs.pas:2579 |
+| Logs.OutputDetailName | Caption: Information | OutputDetailName / TcxGridColumn | Log / Overview | Information column in Log. | Forms/frmLogs.pas:2583 |
+| Logs.OutputDetailValue | Caption: Value | OutputDetailValue / TcxGridColumn | Log / Overview / Properties.ReadOnly=True | Value column in Log. | Forms/frmLogs.pas:2586 |
+| Logs.gFiles | Name: g Files | gFiles / TcxGrid | Log / Files | View and select g Files records in Log. | Forms/frmLogs.pas:2589 |
+| Logs.vFiles | Name: v Files | vFiles / TcxGridDBTableView | Log / Files | View and select v Files records in Log. | Forms/frmLogs.pas:2593 |
+| Logs.vFilesID | Caption: Id | vFilesID / TcxGridDBColumn | Log / Files | Id column in Log. | Forms/frmLogs.pas:2597 |
+| Logs.vFilesDATE | Caption: Date | vFilesDATE / TcxGridDBColumn | Log / Files | Date column in Log. | Forms/frmLogs.pas:2600 |
+| Logs.vFilesThisEvent | Caption: This Event | vFilesThisEvent / TcxGridDBColumn | Log / Files | This Event column in Log. | Forms/frmLogs.pas:2603 |
+| Logs.vFilesEvent | Caption: Current Status | vFilesEvent / TcxGridDBColumn | Log / Files | Current Status column in Log. | Forms/frmLogs.pas:2606 |
+| Logs.vFilesFileName | Caption: File Name | vFilesFileName / TcxGridDBColumn | Log / Files | File Name column in Log. | Forms/frmLogs.pas:2609 |
+| Logs.vFilesFileCon | Caption: File Connection | vFilesFileCon / TcxGridDBColumn | Log / Files | File Connection column in Log. | Forms/frmLogs.pas:2612 |
+| Logs.vFilesFileDef | Caption: File Definition | vFilesFileDef / TcxGridDBColumn | Log / Files | File Definition column in Log. | Forms/frmLogs.pas:2615 |
+| Logs.vFilesTest | Caption: Test | vFilesTest / TcxGridDBColumn | Log / Files | Test column in Log. | Forms/frmLogs.pas:2618 |
+| Logs.vFilesFileConFID | Caption: File Con FID | vFilesFileConFID / TcxGridDBColumn | Log / Files / Visible=False | File Con FID column in Log. | Forms/frmLogs.pas:2621 |
+| Logs.vFilesFileDefFID | Caption: File Def FID | vFilesFileDefFID / TcxGridDBColumn | Log / Files / Visible=False | File Def FID column in Log. | Forms/frmLogs.pas:2624 |
+| Logs.gTransports | Name: g Transports | gTransports / TcxGrid | Log / Transports | View and select g Transports records in Log. | Forms/frmLogs.pas:2627 |
+| Logs.vTransports | Name: v Transports | vTransports / TcxGridDBTableView | Log / Transports | View and select v Transports records in Log. | Forms/frmLogs.pas:2631 |
+| Logs.vTransportsID | Caption: Id | vTransportsID / TcxGridDBColumn | Log / Transports | Id column in Log. | Forms/frmLogs.pas:2635 |
+| Logs.vTransportsLogFileNum | Caption: File Id | vTransportsLogFileNum / TcxGridDBColumn | Log / Transports | File Id column in Log. | Forms/frmLogs.pas:2638 |
+| Logs.vTransportsFilename | Caption: File Name | vTransportsFilename / TcxGridDBColumn | Log / Transports | File Name column in Log. | Forms/frmLogs.pas:2641 |
+| Logs.vTransportsTransportType | Caption: Type | vTransportsTransportType / TcxGridDBColumn | Log / Transports | Type column in Log. | Forms/frmLogs.pas:2644 |
+| Logs.vTransportsTransportName | Caption: Transport | vTransportsTransportName / TcxGridDBColumn | Log / Transports | Transport column in Log. | Forms/frmLogs.pas:2647 |
+| Logs.vTransportsStatus | Caption: Status | vTransportsStatus / TcxGridDBColumn | Log / Transports | Status column in Log. | Forms/frmLogs.pas:2650 |
+| Logs.vTransportsAttempts | Caption: Attempts | vTransportsAttempts / TcxGridDBColumn | Log / Transports | Attempts column in Log. | Forms/frmLogs.pas:2653 |
+| Logs.vTransportsHandledDate | Caption: Handled Date | vTransportsHandledDate / TcxGridDBColumn | Log / Transports | Handled Date column in Log. | Forms/frmLogs.pas:2656 |
+| Logs.vTransportsLastAttemptDate | Caption: Last Attempt | vTransportsLastAttemptDate / TcxGridDBColumn | Log / Transports | Last Attempt column in Log. | Forms/frmLogs.pas:2659 |
+| Logs.vTransportsNextAttemptDate | Caption: Next Attempt | vTransportsNextAttemptDate / TcxGridDBColumn | Log / Transports | Next Attempt column in Log. | Forms/frmLogs.pas:2662 |
+| Logs.vTransportsTest | Caption: Test | vTransportsTest / TcxGridDBColumn | Log / Transports | Test column in Log. | Forms/frmLogs.pas:2665 |
+| Logs.vTransportsFileConName | Caption: File Connection | vTransportsFileConName / TcxGridDBColumn | Log / Transports | File Connection column in Log. | Forms/frmLogs.pas:2668 |
+| Logs.vTransportsThisStatus | Caption: Status Change | vTransportsThisStatus / TcxGridDBColumn | Log / Transports | Status Change column in Log. | Forms/frmLogs.pas:2671 |
+| Logs.vTransportsTransportFID | Caption: Transport FID | vTransportsTransportFID / TcxGridDBColumn | Log / Transports / Visible=False | Transport FID column in Log. | Forms/frmLogs.pas:2674 |
+| Logs.vTransportsFileConFID | Caption: File Con FID | vTransportsFileConFID / TcxGridDBColumn | Log / Transports / Visible=False | File Con FID column in Log. | Forms/frmLogs.pas:2677 |
+| Logs.memoHeaders | Name: Headers | memoHeaders / TcxMemo | Log / HTTP | memo Headers value for Log. | Forms/frmLogs.pas:2681 |
+| Logs.memoText | Name: Text | memoText / TcxMemo | Log / HTTP / Text | memo Text value for Log. | Forms/frmLogs.pas:2685 |
+| Logs.memoJSONFailure | Name: JSONFailure | memoJSONFailure / TcxMemo | Log / HTTP / JSON | memo JSONFailure value for Log. | Forms/frmLogs.pas:2689 |
+| Logs.memoJSONText | Name: JSONText | memoJSONText / TcxMemo | Log / HTTP / JSON Text | memo JSONText value for Log. | Forms/frmLogs.pas:2693 |
+| Logs.memoXMLFailure | Name: XMLFailure | memoXMLFailure / TcxMemo | Log / HTTP / XML | memo XMLFailure value for Log. | Forms/frmLogs.pas:2697 |
+| Logs.memoXMLText | Name: XMLText | memoXMLText / TcxMemo | Log / HTTP / XML Text | memo XMLText value for Log. | Forms/frmLogs.pas:2701 |
+| Logs.lvHTTPURI | Name: HTTP requests | lvHTTPURI / TcxListView | Log / HTTP | Recorded HTTP requests; select a URI to view its headers and message details. | Forms/frmLogs.pas:2706 |
 
 ## Other controls and commands
 
@@ -177,5 +177,5 @@ SHA-256 of each source file used for this page, including inherited forms. These
 - `Forms/frmBaseForm.pas`: `4fcdafd07ee9913378ef5b6812ebc252621cfa162d76955a8c7d3ea7c531a3da`.
 - `Forms/frmBaseViewForm.dfm`: `9f1be4ad4b5011ee8302423c97a5a7fcebf8b20721d91cd107a86c232193abfd`.
 - `Forms/frmBaseViewForm.pas`: `369148297e18e42d25b3f4ee35c6177af7a654dba01047e2dd0ea7195bbc6220`.
-- `Forms/frmLogs.dfm`: `255a4a2befedb9139c27d7ab0ac4e494b1aaa80ca9618741a826ab928bb23b31`.
-- `Forms/frmLogs.pas`: `32f9f7dce8c522407d147a6a3f248c05bbea15a70cca4cfd5747e3555a254796`.
+- `Forms/frmLogs.dfm`: `f31cbccc9b473d125de8c64ced7d13ec51b3da17b2b6d3290e47d8f58240a7a8`.
+- `Forms/frmLogs.pas`: `70510717f65cd0a5da362acc330869029edcf1b2b6e8263d9aa6b425b0e87994`.

@@ -22,3 +22,5 @@ jobs:
         run: node tools/check-script-failures.mjs
       - name: Audit CFG Flow child-data bindings
         run: node tools/check-cfg-bindings.mjs
+      - name: Validate shared database knowledge
+        run: node tools/validate-database-knowledge.mjs

@@ -27,13 +27,14 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| ConfigGitTools.mComment | NamedBy labComment: Commit message (required) | mComment / TcxMemo | Configuration GIT | Commit message (required) value for Configuration GIT. | Forms/frmConfigGitTools.pas:265 |
-| ConfigGitTools.mReview | Name: Review | mReview / TcxMemo | Configuration GIT / Properties.ReadOnly=True | Review value for Configuration GIT. | Forms/frmConfigGitTools.pas:258 |
-| ConfigGitTools.labComment | Caption: Commit message (required) | labComment / TcxLabel | Configuration GIT | Label: Commit message (required) in Configuration GIT. | Forms/frmConfigGitTools.pas:262 |
-| ConfigGitTools.cbPush | Caption: Push commit immediately to remote | cbPush / TcxCheckBox | Configuration GIT | Enable or disable Push commit immediately to remote in Configuration GIT. | Forms/frmConfigGitTools.pas:268 |
-| ConfigGitTools.mProgress | Name: Progress | mProgress / TcxMemo | Configuration GIT / Properties.ReadOnly=True | Progress value for Configuration GIT. | Forms/frmConfigGitTools.pas:271 |
-| ConfigGitTools.btnOK | Caption: OK | btnOK / TcxButton | Configuration GIT | Perform OK in Configuration GIT. | Forms/frmConfigGitTools.pas:275 |
-| ConfigGitTools.btnClose | Caption: Close | btnClose / TcxButton | Configuration GIT | Perform Close in Configuration GIT. | Forms/frmConfigGitTools.pas:278 |
+| ConfigGitTools.mComment | NamedBy labComment: Commit message (required) | mComment / TcxMemo | Configuration GIT | Commit message (required) value for Configuration GIT. | Forms/frmConfigGitTools.pas:350 |
+| ConfigGitTools.mReview | Name: Review | mReview / TcxMemo | Configuration GIT / Properties.ReadOnly=True | Review value for Configuration GIT. | Forms/frmConfigGitTools.pas:343 |
+| ConfigGitTools.labComment | Caption: Commit message (required) | labComment / TcxLabel | Configuration GIT | Label: Commit message (required) in Configuration GIT. | Forms/frmConfigGitTools.pas:347 |
+| ConfigGitTools.cbPush | Caption: Push commit immediately to remote | cbPush / TcxCheckBox | Configuration GIT | Enable or disable Push commit immediately to remote in Configuration GIT. | Forms/frmConfigGitTools.pas:353 |
+| ConfigGitTools.mProgress | Name: Progress | mProgress / TcxMemo | Configuration GIT / Properties.ReadOnly=True | Progress value for Configuration GIT. | Forms/frmConfigGitTools.pas:356 |
+| ConfigGitTools.btnOK | Caption: OK | btnOK / TcxButton | Configuration GIT | Commit reviewed changes or open Review Changes after pushing. | Forms/frmConfigGitTools.pas:360 |
+| ConfigGitTools.btnClear | Caption: Clear... | btnClear / TcxButton | Configuration GIT / Visible=False / Enabled=False | Restore the reviewed configuration exports to the current local commit. | Forms/frmConfigGitTools.pas:363 |
+| ConfigGitTools.btnClose | Caption: Close | btnClose / TcxButton | Configuration GIT | Perform Close in Configuration GIT. | Forms/frmConfigGitTools.pas:366 |
 
 ## Other controls and commands
 
@@ -47,5 +48,5 @@ These controls have no explicit automation assignment in the extracted form hier
 
 SHA-256 of each source file used for this page, including inherited forms. These identify the inspected working-tree contents, which may include changes newer than the installed executable. Regenerate after changing forms or automation metadata.
 
-- `Forms/frmConfigGitTools.dfm`: `b92fc58cd344a7b7334827edcf0b76f0128ae1a4ad42358ef7464eab25f7bbf7`.
-- `Forms/frmConfigGitTools.pas`: `1325f86ae7ad4fcc3730665c41b0c3e4493f65cb711d7d8c1ce8e9de33601bd0`.
+- `Forms/frmConfigGitTools.dfm`: `57491ba85e3fc35b09a813180c7e583e8742ddc77c97328d2ba2cd5bd1e00379`.
+- `Forms/frmConfigGitTools.pas`: `310700fe68b5becea72abae994cb46f0dffa8e230243c59cdbc6e27402e977bb`.

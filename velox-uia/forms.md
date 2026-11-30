@@ -12,7 +12,7 @@ public_export: velox-uia
 
 # Form index
 
-87 forms and 2064 effective metadata entries (including inherited entries). Read [Using this reference](index.md) first. Search this folder by caption, component name or AutomationId, then read only the relevant form page.
+87 forms and 2077 effective metadata entries (including inherited entries). Read [Using this reference](index.md) first. Search this folder by caption, component name or AutomationId, then read only the relevant form page.
 
 10 forms have [runtime observations](runtime-checks.md); each observation covers only its stated build and selected states. Source regeneration does not repeat those live checks. All other forms remain uninspected.
 
@@ -27,10 +27,10 @@ Scope: text DFM resources and paired Pascal units under Velox Forms, excluding A
 | [frmBaseEditForm](frmbaseeditform.md) | TfrmBaseEditForm | Forms/frmBaseEditForm.dfm | 4 | Not inspected |
 | [frmBaseForm](frmbaseform.md) | TfrmBaseForm | Forms/frmBaseForm.dfm | 0 | Not inspected |
 | [frmBaseViewForm](frmbaseviewform.md) | TfrmBaseViewForm | Forms/frmBaseViewForm.dfm | 0 | Not inspected |
-| [Generate Self-Signed Server Certificate](frmcertificategenerator.md) | TCertificateGenerator | Forms/frmCertificateGenerator.dfm | 14 | Not inspected |
+| [Generate Self-Signed Server Certificate](frmcertificategenerator.md) | TCertificateGenerator | Forms/frmCertificateGenerator.dfm | 16 | Not inspected |
 | [Module being used](frmcheckusage.md) | TCheckUsage | Forms/frmCheckUsage.dfm | 5 | Not inspected |
 | [Code Library](frmcodelibrary.md) | TCodeLibrary | Forms/frmCodeLibrary.dfm | 10 | [Selected states inspected](runtime-checks.md#frmcodelibrary) |
-| [Configuration GIT](frmconfiggittools.md) | TConfigGitTools | Forms/frmConfigGitTools.dfm | 7 | Not inspected |
+| [Configuration GIT](frmconfiggittools.md) | TConfigGitTools | Forms/frmConfigGitTools.dfm | 8 | Not inspected |
 | [Sync Config to GIT folder](frmconfigsync.md) | TConfigSync | Forms/frmConfigSync.dfm | 7 | Not inspected |
 | [Import Velox Configuration Template](frmconfigtemplateimporter.md) | TConfigTemplateImporter | Forms/frmConfigTemplateImporter.dfm | 3 | Not inspected |
 | [Module being deleted](frmconfirmdeleteusedmodule.md) | TConfirmDeleteUsedModule | Forms/frmConfirmDeleteUsedModule.dfm | 4 | Not inspected |
@@ -62,7 +62,7 @@ Scope: text DFM resources and paired Pascal units under Velox Forms, excluding A
 | [Setup Flow](frmsetupactions.md) | TSetupActions | Forms/frmSetupActions.dfm | 172 | [Selected states inspected](runtime-checks.md#frmsetupactions) |
 | [Setup AI Prompt](frmsetupaiprompt.md) | TSetupAIPrompt | Forms/frmSetupAIPrompt.dfm | 24 | Not inspected |
 | [Setup API](frmsetupapi.md) | TSetupAPI | Forms/frmSetupAPI.dfm | 48 | Not inspected |
-| [Setup DB Endpoint](frmsetupdbcon.md) | TSetupDBCon | Forms/frmSetupDBCon.dfm | 48 | [Selected states inspected](runtime-checks.md#frmsetupdbcon) |
+| [Setup DB Endpoint](frmsetupdbcon.md) | TSetupDBCon | Forms/frmSetupDBCon.dfm | 54 | [Selected states inspected](runtime-checks.md#frmsetupdbcon) |
 | [Setup DB Definition](frmsetupdbdefs.md) | TSetupDBDef | Forms/frmSetupDBDefs.dfm | 20 | Not inspected |
 | [Setup File Endpoint](frmsetupfilecon.md) | TSetupFileCon | Forms/frmSetupFileCon.dfm | 42 | [Selected states inspected](runtime-checks.md#frmsetupfilecon) |
 | [Setup EDI File Definition](frmsetupfiledefedi.md) | TSetupFileDefEDI | Forms/frmSetupFileDefEDI.dfm | 44 | Not inspected |
@@ -71,7 +71,7 @@ Scope: text DFM resources and paired Pascal units under Velox Forms, excluding A
 | [Setup JSON File Definition](frmsetupfiledefjson.md) | TSetupFileDefJSON | Forms/frmSetupFileDefJSON.dfm | 30 | Not inspected |
 | [Setup XML File Definitions](frmsetupfiledefxml.md) | TSetupFileDefXML | Forms/frmSetupFileDefXML.dfm | 44 | Not inspected |
 | [Setup Folder](frmsetupfolder.md) | TSetupFolder | Forms/frmSetupFolder.dfm | 28 | Not inspected |
-| [General Setup](frmsetupgeneral.md) | TSetupGeneral | Forms/frmSetupGeneral.dfm | 204 | [Selected states inspected](runtime-checks.md#frmsetupgeneral) |
+| [General Setup](frmsetupgeneral.md) | TSetupGeneral | Forms/frmSetupGeneral.dfm | 208 | [Selected states inspected](runtime-checks.md#frmsetupgeneral) |
 | [Configure Map Script](frmsetupmapdesign.md) | TSetupMapDesign | Forms/frmSetupMapDesign.dfm | 14 | Not inspected |
 | [Setup Maps](frmsetupmaps.md) | TSetupMaps | Forms/frmSetupMaps.dfm | 21 | Not inspected |
 | [Setup Parameter](frmsetupparams.md) | TSetupParam | Forms/frmSetupParams.dfm | 10 | Not inspected |
