@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Kevin Tobias
-last_updated: "2026-11-19T21:20:24Z"
+last_updated: "2026-11-29T23:19:28Z"
 ---
 
 # Shared configuration authoring rules
@@ -20,7 +20,7 @@ Apply these requirements alongside every relevant type entry point in [the catal
 4. State unresolved decisions and evidence gaps. If instructions cannot be retrieved, report the gap rather than inventing a replacement standard.
 5. Whenever script code is involved, read [the scripts entry point](scripts/AGENTS.md), including managed helper usage and event-specific `Value` rules. This applies even when scripts are embedded in another configuration type.
 6. Before creating an importable CFG, follow [CFG import packaging](cfg-packaging.md): wrapper identity/state, primary-module order, per-module activation and importer review are part of authoring.
-7. For Flow data/action bindings, follow [child-data binding guidance](flows/child-data-bindings.md). Inspect native ownership, real component identifiers and expected classes separately from module identities and display labels.
+7. For Flow data/action bindings, follow [child-data binding guidance](flows/child-data-bindings.md). AI-assembled multi-Flow packages must use package-unique native-style identifiers for every named Flow child, updating matching references within its owning Flow. Preserve native layout, classes, module/Definition GUIDs, labels, scripts and SQL. This conservative authoring policy is not a universal Delphi/importer restriction.
 
 ## Preserve the configuration contract
 
@@ -47,9 +47,9 @@ Check syntax, identities, references and applicable type rules. Run actual Velox
 
 - [ ] For meaningful Map events, apply [destination-context procedure-header comments](maps/field-authoring.md#procedure-header-context-comments), preserve/update existing notes and retain native signatures/bindings. Do not create empty events solely for comments or populate intentionally unmapped event editors.
 
-- [ ] Prefer unique native-style Flow data component names in the verified native owner/container layout; do not interpret the combined correction as a universal ban on other names.
-- [ ] Resolve Map Source/Dest, outbound Transport Source and Custom Script Source to declared data items in the correct Flow and verify their expected classes/Definition contracts. Keep these unquoted component references separate from SourceFIDS/DestFIDS and human-facing name properties.
-- [ ] Run `node tools/check-cfg-bindings.mjs` and its tests, including `--root` against generated output. Review every error and unverified-contract note; the checker does not prove native import binding.
+- [ ] Require package-unique native-style names for all named Flow children in AI-assembled multi-Flow output. Review declaration/reference renames within each owning Flow; retain native ownership/layout and all unrelated content.
+- [ ] Resolve Map Source/Dest, outbound Transport Source, Custom Script Source and FileMonitor within the owning Flow and check the expected classes. Compare selected Map SourceFIDS/DestFIDS with bound data SourceFIDS. Same class alone does not establish Definition compatibility. Record reviewed alternatives, target dependencies and native exceptions explicitly.
+- [ ] Review the complete final assembled CFG for package-wide name uniqueness and correct bindings after assembly, renaming and any subsequent edits. Per-Flow, fragment and sharded checks do not satisfy package-wide validation. Reconcile expected Flow/module counts and record reviewed exceptions and unverified contracts. Existing static checker warnings are not enforcement of this authoring policy or proof of native binding.
 - [ ] After native import, reopen the Flow and confirm the selected data links persist. Report static validation, import/binding, native compilation and execution separately, with not-performed results where appropriate.
 
 - [ ] Every script failure calls `LogError` and stops the procedure; each validation helper returns/propagates failure and its calling event checks it and exits.
