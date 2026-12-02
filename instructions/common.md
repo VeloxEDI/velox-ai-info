@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Kevin Tobias
-last_updated: "2026-11-29T23:19:28Z"
+last_updated: "2026-12-02T03:22:18Z"
 ---
 
 # Shared configuration authoring rules
@@ -61,6 +61,8 @@ Check syntax, identities, references and applicable type rules. Run actual Velox
 
 - [ ] Identify the primary requested module and every required dependency in a package manifest; record expected module count and intended activation state per module.
 - [ ] Compare CFG syntax, wrapper structure and module order with a verified native export for the relevant version/type; preserve mandatory native class/property names even when prose says Process.
+- [ ] Follow [folder metadata](cfg-packaging.md#keep-folderfids-and-foldername-coherent): every supporting real module has FolderFIDS and its exact FolderName. Use the immediate containing folder label, empty at root; a folder names its parent. Preserve identities and exclude unsupported child/paired-object properties. Resolve external folders from native target evidence, not guessed paths.
+- [ ] Review FolderFIDS/FolderName pairs throughout the complete generated package against included folders or authoritative native target metadata. Report file review separately from native import/re-export and confirmation that FolderName comparison differences disappear. Existing static checker results do not enforce this folder-metadata convention.
 - [ ] For `TvxConfigTemplate`, use wrapper FIDS `{11111111-1111-1111-1111-111111111111}` and `Active = True`. Give genuinely new real modules distinct identities and retain existing identities/references when editing.
 - [ ] Put the primary requested module first; a Process-led package starts with its primary `TvxActionMan`, then the folder and dependencies in the verified native layout.
 - [ ] When Processes must remain disabled, check every included Process is `Active = False`; keep the wrapper and required supporting modules active, with explicitly reviewed exceptions. Do not indiscriminately disable the whole package.
