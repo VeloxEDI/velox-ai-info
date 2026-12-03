@@ -27,19 +27,19 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| Navigation.GeneralSetup | Name: General Setup | btnFooterSetup / TcxButton | Velox Designer | Open General Setup for the current environment. | Forms/frmMain.pas:2878 |
-| Navigation.WorkspaceTabs | Name: Open workspace tabs | MainTab / TChromeTabs | Velox Designer | Select an open module, editor or management window. | Forms/frmMain.pas:2845 |
-| Navigation.ProductionTree | Name: Production navigation | ProdTree / TvxFastTreeView | Velox Designer / Visible=False | Production modules and folders. Invoke, single click or press Enter to activate a row; expand folders to browse. | Forms/frmMain.pas:2851 |
-| Navigation.TestTree | Name: Test navigation | TestTree / TvxFastTreeView | Velox Designer / Visible=False | Test modules and folders. Invoke, single click or press Enter to activate a row; expand folders to browse. | Forms/frmMain.pas:2861 |
-| Navigation.Search | Name: Search navigation | edtSearchText / TvxMRUComboBox | Velox Designer | Search navigation modules by name. Enter searches the database; Ctrl+Enter loads and searches the full navigation tree. | Forms/frmMain.pas:2870 |
-| Navigation.Environment | Name: Environment | toggleMode / TdxToggleSwitch | Velox Designer / Properties.ReadOnly=False | Switch between Production and Test configuration environments. | Forms/frmMain.pas:2874 |
-| Navigation.Logs | Caption: Logs | btnFooterLogs / TcxButton | Velox Designer | Open logs for the current environment. | Forms/frmMain.pas:2881 |
-| Navigation.ConfigurationDatabase | Name: Configuration database | cbConfigDatabase / TcxComboBox | Velox Designer / Visible=False | Select the configuration database connection. | Forms/frmMain.pas:2884 |
-| Navigation.Restore | Name: Restore navigation | btnRestore / TcxImage | Velox Designer / Visible=False | Restore the navigation panel. | Forms/frmMain.pas:2888 |
+| Navigation.GeneralSetup | Name: General Setup | btnFooterSetup / TcxButton | Velox Designer | Open General Setup for the current environment. | Forms/frmMain.pas:2942 |
+| Navigation.WorkspaceTabs | Name: Open workspace tabs | MainTab / TChromeTabs | Velox Designer | Select an open module, editor or management window. | Forms/frmMain.pas:2909 |
+| Navigation.ProductionTree | Name: Production navigation | ProdTree / TvxFastTreeView | Velox Designer / Visible=False | Production modules and folders. Invoke, single click or press Enter to activate a row; expand folders to browse. | Forms/frmMain.pas:2915 |
+| Navigation.TestTree | Name: Test navigation | TestTree / TvxFastTreeView | Velox Designer / Visible=False | Test modules and folders. Invoke, single click or press Enter to activate a row; expand folders to browse. | Forms/frmMain.pas:2925 |
+| Navigation.Search | Name: Search navigation | edtSearchText / TvxMRUComboBox | Velox Designer | Search navigation modules by name. Enter searches the database; Ctrl+Enter loads and searches the full navigation tree. | Forms/frmMain.pas:2934 |
+| Navigation.Environment | Name: Environment | toggleMode / TdxToggleSwitch | Velox Designer / Properties.ReadOnly=False | Switch between Production and Test configuration environments. | Forms/frmMain.pas:2938 |
+| Navigation.Logs | Caption: Logs | btnFooterLogs / TcxButton | Velox Designer | Open logs for the current environment. | Forms/frmMain.pas:2945 |
+| Navigation.ConfigurationDatabase | Name: Configuration database | cbConfigDatabase / TcxComboBox | Velox Designer / Visible=False | Select the configuration database connection. | Forms/frmMain.pas:2948 |
+| Navigation.Restore | Name: Restore navigation | btnRestore / TcxImage | Velox Designer / Visible=False | Restore the navigation panel. | Forms/frmMain.pas:2952 |
 
 ## Dynamic items
 
-- Tab ID prefix `Navigation.WorkspaceTab`: Select this open workspace window. Actual IDs are created at runtime; do not cache them. Evidence: `Forms/frmMain.pas:2848`.
+- Tab ID prefix `Navigation.WorkspaceTab`: Select this open workspace window. Actual IDs are created at runtime; do not cache them. Evidence: `Forms/frmMain.pas:2912`.
 
 ## Other controls and commands
 
@@ -52,141 +52,141 @@ These controls have no explicit automation assignment in the extracted form hier
 | aImport / TAction | Import... | Velox Designer | OnExecute=aImportExecute | Forms/frmMain.dfm:4583 |
 | AFileExit / TFileExit | Exit | Velox Designer |  | Forms/frmMain.dfm:4589 |
 | AHelpAbout / TAction | About Velox | Velox Designer | OnExecute=AHelpAboutExecute | Forms/frmMain.dfm:4595 |
-| aLicensing / TAction | Licensing... | Velox Designer | OnExecute=aLicensingExecute | Forms/frmMain.dfm:4602 |
-| aHelpSupportForum / TAction | Support Forum | Velox Designer | OnExecute=aHelpSupportForumExecute | Forms/frmMain.dfm:4608 |
-| aNew / TAction | New | Velox Designer | OnExecute=aNewExecute | Forms/frmMain.dfm:4614 |
-| aEdit / TAction | Edit | Velox Designer | OnExecute=aEditExecute | Forms/frmMain.dfm:4620 |
-| aDelete / TAction | Delete | Velox Designer | OnExecute=aDeleteExecute | Forms/frmMain.dfm:4626 |
-| aExport / TAction | Export | Velox Designer | OnExecute=aExportExecute | Forms/frmMain.dfm:4632 |
-| aRunAction / TAction | &amp;Run Flow | Velox Designer | OnExecute=aRunActionExecute | Forms/frmMain.dfm:4638 |
-| aCheckTransports / TAction | Check Transports | Velox Designer | OnExecute=aCheckTransportsExecute | Forms/frmMain.dfm:4644 |
-| aTestRun / TAction | Test Run | Velox Designer | OnExecute=aTestRunExecute | Forms/frmMain.dfm:4650 |
-| aOpenFolders / TAction | Open File Folders | Velox Designer | OnExecute=aOpenFoldersExecute | Forms/frmMain.dfm:4656 |
-| aRefresh / TAction | Refresh | Velox Designer | OnExecute=aRefreshExecute | Forms/frmMain.dfm:4662 |
-| aConvertToFile / TAction | Convert to File Definition | Velox Designer | OnExecute=aConvertToFileExecute | Forms/frmMain.dfm:4668 |
-| aCopy / TAction | Copy | Velox Designer | OnExecute=aCopyExecute | Forms/frmMain.dfm:4674 |
-| aCreateAction / TAction | Create Flow | Velox Designer | OnExecute=aCreateActionExecute | Forms/frmMain.dfm:4680 |
-| aCreateReport / TAction | Create Report | Velox Designer | OnExecute=aCreateReportExecute | Forms/frmMain.dfm:4686 |
-| aCreateMap / TAction | Create Map | Velox Designer | OnExecute=aCreateMapExecute | Forms/frmMain.dfm:4692 |
-| aCreateSQLScript / TAction | Create SQL Script | Velox Designer | OnExecute=aCreateSQLScriptExecute | Forms/frmMain.dfm:4698 |
-| aCertificates / TAction | Certificates | Velox Designer | OnExecute=aCertificatesExecute | Forms/frmMain.dfm:4704 |
-| aComparisons / TAction | Comparisons | Velox Designer | OnExecute=aComparisonsExecute | Forms/frmMain.dfm:4710 |
-| aConfigFolder / TAction | Config | Velox Designer | OnExecute=aConfigFolderExecute | Forms/frmMain.dfm:4716 |
-| aExcel / TAction | Excel Templates | Velox Designer | OnExecute=aExcelExecute | Forms/frmMain.dfm:4722 |
-| aFiles / TAction | Files | Velox Designer | OnExecute=aFilesExecute | Forms/frmMain.dfm:4728 |
-| aLogs / TAction | Logs | Velox Designer | OnExecute=aLogsExecute | Forms/frmMain.dfm:4734 |
-| aScripts / TAction | Scripts | Velox Designer | OnExecute=aScriptsExecute | Forms/frmMain.dfm:4740 |
-| aSchemas / TAction | Schemas | Velox Designer | OnExecute=aSchemasExecute | Forms/frmMain.dfm:4746 |
-| aVeloxDB / TAction | Velox DB Updates | Velox Designer | OnExecute=aVeloxDBExecute | Forms/frmMain.dfm:4752 |
-| aShowLogs / TAction | Show Logs | Velox Designer | OnExecute=aShowLogsExecute | Forms/frmMain.dfm:4758 |
-| aFileSearch / TAction | File Search | Velox Designer | OnExecute=aFileSearchExecute | Forms/frmMain.dfm:4764 |
-| aSearchFiles / TAction | Search Files | Velox Designer | OnExecute=aSearchFilesExecute | Forms/frmMain.dfm:4770 |
-| aVeloxConfig / TAction | Velox Config Updates | Velox Designer | OnExecute=aVeloxConfigExecute | Forms/frmMain.dfm:4776 |
-| aExpandEDIFile / TAction | Expand EDI File | Velox Designer | OnExecute=aExpandEDIFileExecute | Forms/frmMain.dfm:4782 |
-| aContractEDIFile / TAction | Contract EDI File | Velox Designer | OnExecute=aContractEDIFileExecute | Forms/frmMain.dfm:4787 |
-| aOpenActionManager / TAction | Open Flow Manager | Velox Designer | OnExecute=aOpenActionManagerExecute | Forms/frmMain.dfm:4792 |
-| aResaveModules / TAction | Resave modules | Velox Designer | OnExecute=aResaveModulesExecute | Forms/frmMain.dfm:4798 |
-| aOpenMapManager / TAction | Open Map Manager | Velox Designer | OnExecute=aOpenMapManagerExecute | Forms/frmMain.dfm:4804 |
-| aOpenTransportManager / TAction | Open Transport Manager | Velox Designer | OnExecute=aOpenTransportManagerExecute | Forms/frmMain.dfm:4810 |
-| aUpdateTestConfig / TAction | Update Test Config | Velox Designer | OnExecute=aUpdateTestConfigExecute | Forms/frmMain.dfm:4816 |
-| aUpdateProductionConfig / TAction | Update Production Config | Velox Designer | OnExecute=aUpdateProductionConfigExecute | Forms/frmMain.dfm:4822 |
-| aCompareTestProd / TAction | Compare with Prod | Velox Designer | OnExecute=aCompareTestProdExecute | Forms/frmMain.dfm:4828 |
-| aRefreshMenu / TAction | Refresh Menu | Velox Designer | OnExecute=aRefreshMenuExecute | Forms/frmMain.dfm:4834 |
-| aSendTransports / TAction | Send Outbound Transports Now | Velox Designer | OnExecute=aSendTransportsExecute | Forms/frmMain.dfm:4840 |
-| aEnableService / TAction | Enable Services | Velox Designer / Enabled=False | OnExecute=aEnableServiceExecute | Forms/frmMain.dfm:4846 |
-| aDisableService / TAction | Disable Services | Velox Designer / Enabled=False | OnExecute=aDisableServiceExecute | Forms/frmMain.dfm:4853 |
-| aCheckUsage / TAction | Check Usage | Velox Designer | OnExecute=aCheckUsageExecute | Forms/frmMain.dfm:4860 |
-| aUpdatePasswords / TAction | Update Passwords | Velox Designer | OnExecute=aUpdatePasswordsExecute | Forms/frmMain.dfm:4866 |
-| aCreateTransports / TAction | Create Transports | Velox Designer | OnExecute=aCreateTransportsExecute | Forms/frmMain.dfm:4872 |
-| aData / TAction | Data | Velox Designer | OnExecute=aDataExecute | Forms/frmMain.dfm:4878 |
-| aTesting / TAction | Testing | Velox Designer | OnExecute=aTestingExecute | Forms/frmMain.dfm:4884 |
-| aHelpScriptingReference / TAction | Scripting Reference | Velox Designer | OnExecute=aHelpScriptingReferenceExecute | Forms/frmMain.dfm:4890 |
-| aViewProcesses / TAction | View Processes... | Velox Designer | OnExecute=aViewProcessesExecute | Forms/frmMain.dfm:4896 |
-| aShowArchived / TAction | Show Archived | Velox Designer | OnExecute=aShowArchivedExecute | Forms/frmMain.dfm:4902 |
-| aArchive / TAction | Archive | Velox Designer | OnExecute=aArchiveExecute | Forms/frmMain.dfm:4907 |
-| aUnarchive / TAction | Unarchive | Velox Designer | OnExecute=aUnarchiveExecute | Forms/frmMain.dfm:4913 |
-| aPaste / TAction | Paste | Velox Designer | OnExecute=aPasteExecute | Forms/frmMain.dfm:4919 |
-| aCreateXSD / TAction | Create XSD | Velox Designer | OnExecute=aCreateXSDExecute | Forms/frmMain.dfm:4924 |
-| aCodeLibrary / TAction | Code Library | Velox Designer | OnExecute=aCodeLibraryExecute | Forms/frmMain.dfm:4930 |
-| aHelpFolder / TAction | Help | Velox Designer | OnExecute=aHelpFolderExecute | Forms/frmMain.dfm:4936 |
-| aEnable / TAction | Enable | Velox Designer | OnExecute=aEnableExecute | Forms/frmMain.dfm:4942 |
-| aDisable / TAction | Disable | Velox Designer | OnExecute=aDisableExecute | Forms/frmMain.dfm:4948 |
-| aCloseLeft / TAction | Close Left | Velox Designer | OnExecute=aCloseLeftExecute | Forms/frmMain.dfm:4954 |
-| aCloseOthers / TAction | Close Others | Velox Designer | OnExecute=aCloseOthersExecute | Forms/frmMain.dfm:4960 |
-| aCloseRight / TAction | Close Right | Velox Designer | OnExecute=aCloseRightExecute | Forms/frmMain.dfm:4966 |
-| aViewSystemConnections / TAction | View System Connections | Velox Designer | OnExecute=aViewSystemConnectionsExecute | Forms/frmMain.dfm:4972 |
-| aViewModuleCache / TAction | View Module Cache | Velox Designer | OnExecute=aViewModuleCacheExecute | Forms/frmMain.dfm:4977 |
-| aViewActionCache / TAction | View Action Cache | Velox Designer | OnExecute=aViewActionCacheExecute | Forms/frmMain.dfm:4982 |
-| aViewTransportCache / TAction | View Transport Cache | Velox Designer | OnExecute=aViewTransportCacheExecute | Forms/frmMain.dfm:4987 |
-| aViewFormCache / TAction | View Form Cache | Velox Designer | OnExecute=aViewFormCacheExecute | Forms/frmMain.dfm:4992 |
-| aViewDBConnections / TAction | View DB Con Connections | Velox Designer | OnExecute=aViewDBConnectionsExecute | Forms/frmMain.dfm:4997 |
-| aViewMemoryState / TAction | View Memory State | Velox Designer | OnExecute=aViewMemoryStateExecute | Forms/frmMain.dfm:5002 |
-| aViewMemoryHeap / TAction | View Memory Heap | Velox Designer | OnExecute=aViewMemoryHeapExecute | Forms/frmMain.dfm:5007 |
-| aViewServiceMemoryState / TAction | View Service Memory State | Velox Designer | OnExecute=aViewServiceMemoryStateExecute | Forms/frmMain.dfm:5012 |
-| aViewServiceMemoryHeap / TAction | View Service Memory Heap | Velox Designer | OnExecute=aViewServiceMemoryHeapExecute | Forms/frmMain.dfm:5017 |
-| aViewServiceDiagnosticSnapshot / TAction | View Service Diagnostic Snapshot | Velox Designer | OnExecute=aViewServiceDiagnosticSnapshotExecute | Forms/frmMain.dfm:5022 |
-| aViewServiceStringSamples / TAction | View Service String Samples | Velox Designer | OnExecute=aViewServiceStringSamplesExecute | Forms/frmMain.dfm:5027 |
-| aViewServiceStringInventory / TAction | View Service String Inventory | Velox Designer | OnExecute=aViewServiceStringInventoryExecute | Forms/frmMain.dfm:5032 |
-| aUnusedModules / TAction | Unused Modules | Velox Designer | OnExecute=aUnusedModulesExecute | Forms/frmMain.dfm:5037 |
-| aSwitchModule / TAction | Switch out Module | Velox Designer | OnExecute=aSwitchModuleExecute | Forms/frmMain.dfm:5043 |
-| aSyncRelations / TAction | Sync Relations | Velox Designer / Visible=False | OnExecute=aSyncRelationsExecute | Forms/frmMain.dfm:5049 |
-| aSyncConfigGit / TAction | Sync Config to GIT folder | Velox Designer | OnExecute=aSyncConfigGitExecute | Forms/frmMain.dfm:5056 |
-| aViewConfigGit / TAction | View Remote GIT | Velox Designer / Enabled=False | OnExecute=aViewConfigGitExecute | Forms/frmMain.dfm:5061 |
-| aViewLocalConfigGit / TAction | View Local GIT | Velox Designer / Enabled=False | OnExecute=aViewLocalConfigGitExecute | Forms/frmMain.dfm:5067 |
-| aReviewConfigGit / TAction | Review Changes | Velox Designer | OnExecute=aReviewConfigGitExecute | Forms/frmMain.dfm:5073 |
-| aCommitConfigGit / TAction | Commit GIT | Velox Designer / Enabled=False | OnExecute=aCommitConfigGitExecute | Forms/frmMain.dfm:5078 |
-| aPushConfigGit / TAction | Push GIT | Velox Designer / Enabled=False | OnExecute=aPushConfigGitExecute | Forms/frmMain.dfm:5084 |
-| aCreateAllFileFolders / TAction | Create All File Folders | Velox Designer | OnExecute=aCreateAllFileFoldersExecute | Forms/frmMain.dfm:5090 |
-| aExploreDatabase / TAction | Explore Database | Velox Designer | OnExecute=aExploreDatabaseExecute | Forms/frmMain.dfm:5096 |
-| aStartService / TAction | Start Service | Velox Designer / Enabled=False | OnExecute=aStartServiceExecute | Forms/frmMain.dfm:5102 |
-| aStopService / TAction | Stop Service | Velox Designer / Enabled=False | OnExecute=aStopServiceExecute | Forms/frmMain.dfm:5110 |
-| aRestartService / TAction | Restart Service | Velox Designer / Enabled=False | OnExecute=aRestartServiceExecute | Forms/frmMain.dfm:5117 |
-| aStartAPIService / TAction | Start API Service | Velox Designer / Enabled=False | OnExecute=aStartAPIServiceExecute | Forms/frmMain.dfm:5124 |
-| aStopAPIService / TAction | Stop API Service | Velox Designer / Enabled=False | OnExecute=aStopAPIServiceExecute | Forms/frmMain.dfm:5131 |
-| aRestartAPIService / TAction | Restart API Service | Velox Designer / Enabled=False | OnExecute=aRestartAPIServiceExecute | Forms/frmMain.dfm:5138 |
-| aStartMCPService / TAction | Start MCP Service | Velox Designer / Visible=False / Enabled=False | OnExecute=aStartMCPServiceExecute | Forms/frmMain.dfm:5145 |
-| aStopMCPService / TAction | Stop MCP Service | Velox Designer / Visible=False / Enabled=False | OnExecute=aStopMCPServiceExecute | Forms/frmMain.dfm:5153 |
-| aRestartMCPService / TAction | Restart MCP Service | Velox Designer / Visible=False / Enabled=False | OnExecute=aRestartMCPServiceExecute | Forms/frmMain.dfm:5161 |
-| aCreateSSLKey / TAction | Create SSL Key | Velox Designer | OnExecute=aCreateSSLKeyExecute | Forms/frmMain.dfm:5169 |
-| aConvertPuttyKey / TAction | Convert Putty Key | Velox Designer | OnExecute=aConvertPuttyKeyExecute | Forms/frmMain.dfm:5174 |
-| aCreateSSLCertificate / TAction | Create SSL Certificate | Velox Designer | OnExecute=aCreateSSLCertificateExecute | Forms/frmMain.dfm:5179 |
-| aConvertPFXCertificate / TAction | Convert PFX Certificate | Velox Designer | OnExecute=aConvertPFXCertificateExecute | Forms/frmMain.dfm:5184 |
-| TreeImageList / TImageList |  | Velox Designer |  | Forms/frmMain.dfm:5190 |
-| MenuImageList / TImageList |  | Velox Designer |  | Forms/frmMain.dfm:6653 |
-| NewFile / TMenuItem | New | Velox Designer |  | Forms/frmMain.dfm:7993 |
-| aJSONFile / TMenuItem | JSON File | Velox Designer / New | OnClick=aNewFileExecute | Forms/frmMain.dfm:7996 |
-| aFlatFile / TMenuItem | Flat File (ie CSV) | Velox Designer / New | OnClick=aNewFileExecute | Forms/frmMain.dfm:8001 |
-| aXMLFile / TMenuItem | XML File | Velox Designer / New | OnClick=aNewFileExecute | Forms/frmMain.dfm:8006 |
-| aEDIFile / TMenuItem | EDI File | Velox Designer / New | OnClick=aNewFileExecute | Forms/frmMain.dfm:8011 |
-| aExcelFile / TMenuItem | Excel File | Velox Designer / New | OnClick=aNewFileExecute | Forms/frmMain.dfm:8016 |
-| NewInboundTransport / TMenuItem | New | Velox Designer |  | Forms/frmMain.dfm:8022 |
-| aFTP / TMenuItem | FTP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8025 |
-| aHTTP / TMenuItem | HTTP / S | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8030 |
-| aIBMMQ / TMenuItem | IBM MQ | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8035 |
-| miIMAP / TMenuItem | IMAP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8040 |
-| aLAN / TMenuItem | LAN | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8045 |
-| aMSMQ / TMenuItem | MSMQ | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8050 |
-| aPOP / TMenuItem | POP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8055 |
-| aSOAP / TMenuItem | SFTP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8060 |
-| NewOutboundTransport / TMenuItem | New | Velox Designer |  | Forms/frmMain.dfm:8066 |
-| aEMAIL1 / TMenuItem | Email | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8069 |
-| aFTP1 / TMenuItem | FTP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8074 |
-| aHTTP1 / TMenuItem | HTTP / S | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8079 |
-| aIBMMQ1 / TMenuItem | IBM MQ | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8084 |
-| aLAN1 / TMenuItem | LAN | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8089 |
-| aMSMQ1 / TMenuItem | MSMQ | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8094 |
-| aSOAP1 / TMenuItem | SFTP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8099 |
-| N2 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8109 |
-| N3 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8139 |
-| N1 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8166 |
-| N4 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8178 |
-| N5 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8197 |
-| N6 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8206 |
-| miFooterTransportLogs / TMenuItem | Transport Logs | Velox Designer | OnClick=miFooterTransportLogsClick | Forms/frmMain.dfm:8248 |
+| aLicensing / TAction | License | Velox Designer | OnExecute=aLicensingExecute | Forms/frmMain.dfm:4602 |
+| aHelpSupportForum / TAction | Support Forum | Velox Designer | OnExecute=aHelpSupportForumExecute | Forms/frmMain.dfm:4609 |
+| aNew / TAction | New | Velox Designer | OnExecute=aNewExecute | Forms/frmMain.dfm:4615 |
+| aEdit / TAction | Edit | Velox Designer | OnExecute=aEditExecute | Forms/frmMain.dfm:4621 |
+| aDelete / TAction | Delete | Velox Designer | OnExecute=aDeleteExecute | Forms/frmMain.dfm:4627 |
+| aExport / TAction | Export | Velox Designer | OnExecute=aExportExecute | Forms/frmMain.dfm:4633 |
+| aRunAction / TAction | &amp;Run Flow | Velox Designer | OnExecute=aRunActionExecute | Forms/frmMain.dfm:4639 |
+| aCheckTransports / TAction | Check Transports | Velox Designer | OnExecute=aCheckTransportsExecute | Forms/frmMain.dfm:4645 |
+| aTestRun / TAction | Test Run | Velox Designer | OnExecute=aTestRunExecute | Forms/frmMain.dfm:4651 |
+| aOpenFolders / TAction | Open File Folders | Velox Designer | OnExecute=aOpenFoldersExecute | Forms/frmMain.dfm:4657 |
+| aRefresh / TAction | Refresh | Velox Designer | OnExecute=aRefreshExecute | Forms/frmMain.dfm:4663 |
+| aConvertToFile / TAction | Convert to File Definition | Velox Designer | OnExecute=aConvertToFileExecute | Forms/frmMain.dfm:4669 |
+| aCopy / TAction | Copy | Velox Designer | OnExecute=aCopyExecute | Forms/frmMain.dfm:4675 |
+| aCreateAction / TAction | Create Flow | Velox Designer | OnExecute=aCreateActionExecute | Forms/frmMain.dfm:4681 |
+| aCreateReport / TAction | Create Report | Velox Designer | OnExecute=aCreateReportExecute | Forms/frmMain.dfm:4687 |
+| aCreateMap / TAction | Create Map | Velox Designer | OnExecute=aCreateMapExecute | Forms/frmMain.dfm:4693 |
+| aCreateSQLScript / TAction | Create SQL Script | Velox Designer | OnExecute=aCreateSQLScriptExecute | Forms/frmMain.dfm:4699 |
+| aCertificates / TAction | Certificates | Velox Designer | OnExecute=aCertificatesExecute | Forms/frmMain.dfm:4705 |
+| aComparisons / TAction | Comparisons | Velox Designer | OnExecute=aComparisonsExecute | Forms/frmMain.dfm:4711 |
+| aConfigFolder / TAction | Config | Velox Designer | OnExecute=aConfigFolderExecute | Forms/frmMain.dfm:4717 |
+| aExcel / TAction | Excel Templates | Velox Designer | OnExecute=aExcelExecute | Forms/frmMain.dfm:4723 |
+| aFiles / TAction | Files | Velox Designer | OnExecute=aFilesExecute | Forms/frmMain.dfm:4729 |
+| aLogs / TAction | Logs | Velox Designer | OnExecute=aLogsExecute | Forms/frmMain.dfm:4735 |
+| aScripts / TAction | Scripts | Velox Designer | OnExecute=aScriptsExecute | Forms/frmMain.dfm:4741 |
+| aSchemas / TAction | Schemas | Velox Designer | OnExecute=aSchemasExecute | Forms/frmMain.dfm:4747 |
+| aVeloxDB / TAction | Velox DB Updates | Velox Designer | OnExecute=aVeloxDBExecute | Forms/frmMain.dfm:4753 |
+| aShowLogs / TAction | Show Logs | Velox Designer | OnExecute=aShowLogsExecute | Forms/frmMain.dfm:4759 |
+| aFileSearch / TAction | File Search | Velox Designer | OnExecute=aFileSearchExecute | Forms/frmMain.dfm:4765 |
+| aSearchFiles / TAction | Search Files | Velox Designer | OnExecute=aSearchFilesExecute | Forms/frmMain.dfm:4771 |
+| aVeloxConfig / TAction | Velox Config Updates | Velox Designer | OnExecute=aVeloxConfigExecute | Forms/frmMain.dfm:4777 |
+| aExpandEDIFile / TAction | Expand EDI File | Velox Designer | OnExecute=aExpandEDIFileExecute | Forms/frmMain.dfm:4783 |
+| aContractEDIFile / TAction | Contract EDI File | Velox Designer | OnExecute=aContractEDIFileExecute | Forms/frmMain.dfm:4788 |
+| aOpenActionManager / TAction | Open Flow Manager | Velox Designer | OnExecute=aOpenActionManagerExecute | Forms/frmMain.dfm:4793 |
+| aResaveModules / TAction | Resave modules | Velox Designer | OnExecute=aResaveModulesExecute | Forms/frmMain.dfm:4799 |
+| aOpenMapManager / TAction | Open Map Manager | Velox Designer | OnExecute=aOpenMapManagerExecute | Forms/frmMain.dfm:4805 |
+| aOpenTransportManager / TAction | Open Transport Manager | Velox Designer | OnExecute=aOpenTransportManagerExecute | Forms/frmMain.dfm:4811 |
+| aUpdateTestConfig / TAction | Update Test Config | Velox Designer | OnExecute=aUpdateTestConfigExecute | Forms/frmMain.dfm:4817 |
+| aUpdateProductionConfig / TAction | Update Production Config | Velox Designer | OnExecute=aUpdateProductionConfigExecute | Forms/frmMain.dfm:4823 |
+| aCompareTestProd / TAction | Compare with Prod | Velox Designer | OnExecute=aCompareTestProdExecute | Forms/frmMain.dfm:4829 |
+| aRefreshMenu / TAction | Refresh Menu | Velox Designer | OnExecute=aRefreshMenuExecute | Forms/frmMain.dfm:4835 |
+| aSendTransports / TAction | Send Outbound Transports Now | Velox Designer | OnExecute=aSendTransportsExecute | Forms/frmMain.dfm:4841 |
+| aEnableService / TAction | Enable Services | Velox Designer / Enabled=False | OnExecute=aEnableServiceExecute | Forms/frmMain.dfm:4847 |
+| aDisableService / TAction | Disable Services | Velox Designer / Enabled=False | OnExecute=aDisableServiceExecute | Forms/frmMain.dfm:4854 |
+| aCheckUsage / TAction | Check Usage | Velox Designer | OnExecute=aCheckUsageExecute | Forms/frmMain.dfm:4861 |
+| aUpdatePasswords / TAction | Update Passwords | Velox Designer | OnExecute=aUpdatePasswordsExecute | Forms/frmMain.dfm:4867 |
+| aCreateTransports / TAction | Create Transports | Velox Designer | OnExecute=aCreateTransportsExecute | Forms/frmMain.dfm:4873 |
+| aData / TAction | Data | Velox Designer | OnExecute=aDataExecute | Forms/frmMain.dfm:4879 |
+| aTesting / TAction | Testing | Velox Designer | OnExecute=aTestingExecute | Forms/frmMain.dfm:4885 |
+| aHelpScriptingReference / TAction | Scripting Reference | Velox Designer | OnExecute=aHelpScriptingReferenceExecute | Forms/frmMain.dfm:4891 |
+| aViewProcesses / TAction | View Processes... | Velox Designer | OnExecute=aViewProcessesExecute | Forms/frmMain.dfm:4897 |
+| aShowArchived / TAction | Show Archived | Velox Designer | OnExecute=aShowArchivedExecute | Forms/frmMain.dfm:4903 |
+| aArchive / TAction | Archive | Velox Designer | OnExecute=aArchiveExecute | Forms/frmMain.dfm:4908 |
+| aUnarchive / TAction | Unarchive | Velox Designer | OnExecute=aUnarchiveExecute | Forms/frmMain.dfm:4914 |
+| aPaste / TAction | Paste | Velox Designer | OnExecute=aPasteExecute | Forms/frmMain.dfm:4920 |
+| aCreateXSD / TAction | Create XSD | Velox Designer | OnExecute=aCreateXSDExecute | Forms/frmMain.dfm:4925 |
+| aCodeLibrary / TAction | Code Library | Velox Designer | OnExecute=aCodeLibraryExecute | Forms/frmMain.dfm:4931 |
+| aHelpFolder / TAction | Help | Velox Designer | OnExecute=aHelpFolderExecute | Forms/frmMain.dfm:4937 |
+| aEnable / TAction | Enable | Velox Designer | OnExecute=aEnableExecute | Forms/frmMain.dfm:4943 |
+| aDisable / TAction | Disable | Velox Designer | OnExecute=aDisableExecute | Forms/frmMain.dfm:4949 |
+| aCloseLeft / TAction | Close Left | Velox Designer | OnExecute=aCloseLeftExecute | Forms/frmMain.dfm:4955 |
+| aCloseOthers / TAction | Close Others | Velox Designer | OnExecute=aCloseOthersExecute | Forms/frmMain.dfm:4961 |
+| aCloseRight / TAction | Close Right | Velox Designer | OnExecute=aCloseRightExecute | Forms/frmMain.dfm:4967 |
+| aViewSystemConnections / TAction | View System Connections | Velox Designer | OnExecute=aViewSystemConnectionsExecute | Forms/frmMain.dfm:4973 |
+| aViewModuleCache / TAction | View Module Cache | Velox Designer | OnExecute=aViewModuleCacheExecute | Forms/frmMain.dfm:4978 |
+| aViewActionCache / TAction | View Action Cache | Velox Designer | OnExecute=aViewActionCacheExecute | Forms/frmMain.dfm:4983 |
+| aViewTransportCache / TAction | View Transport Cache | Velox Designer | OnExecute=aViewTransportCacheExecute | Forms/frmMain.dfm:4988 |
+| aViewFormCache / TAction | View Form Cache | Velox Designer | OnExecute=aViewFormCacheExecute | Forms/frmMain.dfm:4993 |
+| aViewDBConnections / TAction | View DB Con Connections | Velox Designer | OnExecute=aViewDBConnectionsExecute | Forms/frmMain.dfm:4998 |
+| aViewMemoryState / TAction | View Memory State | Velox Designer | OnExecute=aViewMemoryStateExecute | Forms/frmMain.dfm:5003 |
+| aViewMemoryHeap / TAction | View Memory Heap | Velox Designer | OnExecute=aViewMemoryHeapExecute | Forms/frmMain.dfm:5008 |
+| aViewServiceMemoryState / TAction | View Service Memory State | Velox Designer | OnExecute=aViewServiceMemoryStateExecute | Forms/frmMain.dfm:5013 |
+| aViewServiceMemoryHeap / TAction | View Service Memory Heap | Velox Designer | OnExecute=aViewServiceMemoryHeapExecute | Forms/frmMain.dfm:5018 |
+| aViewServiceDiagnosticSnapshot / TAction | View Service Diagnostic Snapshot | Velox Designer | OnExecute=aViewServiceDiagnosticSnapshotExecute | Forms/frmMain.dfm:5023 |
+| aViewServiceStringSamples / TAction | View Service String Samples | Velox Designer | OnExecute=aViewServiceStringSamplesExecute | Forms/frmMain.dfm:5028 |
+| aViewServiceStringInventory / TAction | View Service String Inventory | Velox Designer | OnExecute=aViewServiceStringInventoryExecute | Forms/frmMain.dfm:5033 |
+| aUnusedModules / TAction | Unused Modules | Velox Designer | OnExecute=aUnusedModulesExecute | Forms/frmMain.dfm:5038 |
+| aSwitchModule / TAction | Switch out Module | Velox Designer | OnExecute=aSwitchModuleExecute | Forms/frmMain.dfm:5044 |
+| aSyncRelations / TAction | Sync Relations | Velox Designer / Visible=False | OnExecute=aSyncRelationsExecute | Forms/frmMain.dfm:5050 |
+| aSyncConfigGit / TAction | Sync Config to GIT folder | Velox Designer | OnExecute=aSyncConfigGitExecute | Forms/frmMain.dfm:5057 |
+| aViewConfigGit / TAction | View Remote GIT | Velox Designer / Enabled=False | OnExecute=aViewConfigGitExecute | Forms/frmMain.dfm:5062 |
+| aViewLocalConfigGit / TAction | View Local GIT | Velox Designer / Enabled=False | OnExecute=aViewLocalConfigGitExecute | Forms/frmMain.dfm:5068 |
+| aReviewConfigGit / TAction | Review Changes | Velox Designer | OnExecute=aReviewConfigGitExecute | Forms/frmMain.dfm:5074 |
+| aCommitConfigGit / TAction | Commit GIT | Velox Designer / Enabled=False | OnExecute=aCommitConfigGitExecute | Forms/frmMain.dfm:5079 |
+| aPushConfigGit / TAction | Push GIT | Velox Designer / Enabled=False | OnExecute=aPushConfigGitExecute | Forms/frmMain.dfm:5085 |
+| aCreateAllFileFolders / TAction | Create All File Folders | Velox Designer | OnExecute=aCreateAllFileFoldersExecute | Forms/frmMain.dfm:5091 |
+| aExploreDatabase / TAction | Explore Database | Velox Designer | OnExecute=aExploreDatabaseExecute | Forms/frmMain.dfm:5097 |
+| aStartService / TAction | Start Service | Velox Designer / Enabled=False | OnExecute=aStartServiceExecute | Forms/frmMain.dfm:5103 |
+| aStopService / TAction | Stop Service | Velox Designer / Enabled=False | OnExecute=aStopServiceExecute | Forms/frmMain.dfm:5111 |
+| aRestartService / TAction | Restart Service | Velox Designer / Enabled=False | OnExecute=aRestartServiceExecute | Forms/frmMain.dfm:5118 |
+| aStartAPIService / TAction | Start API Service | Velox Designer / Enabled=False | OnExecute=aStartAPIServiceExecute | Forms/frmMain.dfm:5125 |
+| aStopAPIService / TAction | Stop API Service | Velox Designer / Enabled=False | OnExecute=aStopAPIServiceExecute | Forms/frmMain.dfm:5132 |
+| aRestartAPIService / TAction | Restart API Service | Velox Designer / Enabled=False | OnExecute=aRestartAPIServiceExecute | Forms/frmMain.dfm:5139 |
+| aStartMCPService / TAction | Start MCP Service | Velox Designer / Visible=False / Enabled=False | OnExecute=aStartMCPServiceExecute | Forms/frmMain.dfm:5146 |
+| aStopMCPService / TAction | Stop MCP Service | Velox Designer / Visible=False / Enabled=False | OnExecute=aStopMCPServiceExecute | Forms/frmMain.dfm:5154 |
+| aRestartMCPService / TAction | Restart MCP Service | Velox Designer / Visible=False / Enabled=False | OnExecute=aRestartMCPServiceExecute | Forms/frmMain.dfm:5162 |
+| aCreateSSLKey / TAction | Create SSL Key | Velox Designer | OnExecute=aCreateSSLKeyExecute | Forms/frmMain.dfm:5170 |
+| aConvertPuttyKey / TAction | Convert Putty Key | Velox Designer | OnExecute=aConvertPuttyKeyExecute | Forms/frmMain.dfm:5175 |
+| aCreateSSLCertificate / TAction | Create SSL Certificate | Velox Designer | OnExecute=aCreateSSLCertificateExecute | Forms/frmMain.dfm:5180 |
+| aConvertPFXCertificate / TAction | Convert PFX Certificate | Velox Designer | OnExecute=aConvertPFXCertificateExecute | Forms/frmMain.dfm:5185 |
+| TreeImageList / TImageList |  | Velox Designer |  | Forms/frmMain.dfm:5191 |
+| MenuImageList / TImageList |  | Velox Designer |  | Forms/frmMain.dfm:6654 |
+| NewFile / TMenuItem | New | Velox Designer |  | Forms/frmMain.dfm:7994 |
+| aJSONFile / TMenuItem | JSON File | Velox Designer / New | OnClick=aNewFileExecute | Forms/frmMain.dfm:7997 |
+| aFlatFile / TMenuItem | Flat File (ie CSV) | Velox Designer / New | OnClick=aNewFileExecute | Forms/frmMain.dfm:8002 |
+| aXMLFile / TMenuItem | XML File | Velox Designer / New | OnClick=aNewFileExecute | Forms/frmMain.dfm:8007 |
+| aEDIFile / TMenuItem | EDI File | Velox Designer / New | OnClick=aNewFileExecute | Forms/frmMain.dfm:8012 |
+| aExcelFile / TMenuItem | Excel File | Velox Designer / New | OnClick=aNewFileExecute | Forms/frmMain.dfm:8017 |
+| NewInboundTransport / TMenuItem | New | Velox Designer |  | Forms/frmMain.dfm:8023 |
+| aFTP / TMenuItem | FTP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8026 |
+| aHTTP / TMenuItem | HTTP / S | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8031 |
+| aIBMMQ / TMenuItem | IBM MQ | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8036 |
+| miIMAP / TMenuItem | IMAP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8041 |
+| aLAN / TMenuItem | LAN | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8046 |
+| aMSMQ / TMenuItem | MSMQ | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8051 |
+| aPOP / TMenuItem | POP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8056 |
+| aSOAP / TMenuItem | SFTP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8061 |
+| NewOutboundTransport / TMenuItem | New | Velox Designer |  | Forms/frmMain.dfm:8067 |
+| aEMAIL1 / TMenuItem | Email | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8070 |
+| aFTP1 / TMenuItem | FTP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8075 |
+| aHTTP1 / TMenuItem | HTTP / S | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8080 |
+| aIBMMQ1 / TMenuItem | IBM MQ | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8085 |
+| aLAN1 / TMenuItem | LAN | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8090 |
+| aMSMQ1 / TMenuItem | MSMQ | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8095 |
+| aSOAP1 / TMenuItem | SFTP | Velox Designer / New | OnClick=aNewTransportExecute | Forms/frmMain.dfm:8100 |
+| N2 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8110 |
+| N3 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8140 |
+| N1 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8167 |
+| N4 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8179 |
+| N5 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8198 |
+| N6 / TMenuItem | - | Velox Designer |  | Forms/frmMain.dfm:8207 |
+| miFooterTransportLogs / TMenuItem | Transport Logs | Velox Designer | OnClick=miFooterTransportLogsClick | Forms/frmMain.dfm:8249 |
 
 ## Source fingerprints
 
 SHA-256 of each source file used for this page, including inherited forms. These identify the inspected working-tree contents, which may include changes newer than the installed executable. Regenerate after changing forms or automation metadata.
 
-- `Forms/frmMain.dfm`: `b4517db5124c37ee647edec473178f3feb92782489d2e76b3e38d0bf1fec8b83`.
-- `Forms/frmMain.pas`: `568da613e1aa2df37b7ad2a44f36cca0088bb56a4be301fa7673916be7b4b99b`.
+- `Forms/frmMain.dfm`: `811f2ac71e62db7e4444eea5cd13ed762462e31c6ca7a7cf8b0a7d08a9884490`.
+- `Forms/frmMain.pas`: `40816a0e41991c6316dca72892f98e4977a774d707497732c9fc480c1fba343c`.

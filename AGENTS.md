@@ -35,6 +35,8 @@ areas are maintained directly here and must be preserved by documentation sync.
 
 ## How agents should use this repository
 
+Use the [task index](README.md#find-the-right-reference) to select Designer, scripting, configuration, SQL, portal or MCP guidance. For a connected instance, start with [Velox MCP](Velox/docs/technical-reference/velox-mcp.md), discover its installed tools and select the environment explicitly.
+
 When answering questions about Velox:
 
 1. Treat the documentation in this repository as the primary source of truth for Velox product behaviour and scripting APIs.

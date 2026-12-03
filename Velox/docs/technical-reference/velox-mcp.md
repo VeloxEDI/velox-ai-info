@@ -1,0 +1,35 @@
+---
+title: Use Velox MCP with an AI agent
+description: Connect to a Velox instance, discover the tools it offers and choose the right source for a customer task.
+sidebar_position: 85
+classification: public
+status: review-required
+owner: Cam Hart
+keywords: [Velox MCP, AI agent, tool discovery, stdio, configuration, Test, Production]
+---
+
+Velox MCP lets an AI client inspect an instance of Velox, work with its configuration and databases, and perform authorised operations. Start by identifying the instance, environment and installed tool set. Use the [tool catalogue](velox-mcp-tools.md) to select an operation and the [worked investigations](velox-mcp-workflows.md) to interpret its result.
+
+## Connect to the intended instance
+
+| Connection | What the administrator supplies | How to check it |
+| --- | --- | --- |
+| HTTP service | The instance's configured MCP endpoint and the credential required by that listener. Use the client's credential store for the bearer token. In Designer, **General Setup → Velox → MCP** contains the listener, HTTPS, authorised token and related settings. An explicit instance bootstrap MCP section takes precedence over the Production General Setup listener settings, including an explicit disabled state. | Connect from the intended client and list its tools. If the connection fails, verify the instance, listener address and port, certificate trust and client authorisation with the administrator. |
+| Local stdio | The installed `VeloxMCPService.exe` and the configured connection key. Configure the MCP client to start the executable with two separate arguments, `-stdio` and `-c=<connection-key>`. Substitute the instance key supplied by the administrator. | The client should initialise the process and list its tools. If the executable cannot load the configuration connection, check the key and argument separation. |
+
+1. Request the server's tool list (`tools/list`). Read the advertised name, description and input schema. Use the installed server's schema for exact arguments, allowed values and client approval support.
+2. Call `get_version`, `get_environment` and `get_mcp_instructions` if advertised. Record the version, selected instance and environment privately. The last call provides the built-in instructions and any site instructions configured for this instance. Scope operational work to the user's request.
+3. Select Test or Production explicitly. On tools that accept it, `test_mode: true` selects Test and `test_mode: false` selects Production. Several tools default to Production when omitted. Others require the Boolean. Discovery calls such as `get_environment` have their own schema.
+4. If a documented tool is missing, check the server version, connection and actual list. If the service responds to a ping but product tools are unavailable, verify host licensing and service state. For an older installation, use the documented Designer workflow available on that build.
+
+## Choose the source for the question
+
+| User's question | Start here | Evidence to return |
+| --- | --- | --- |
+| “What can a Flow, Map or Connection do?” | [Module catalogue](module-type-catalogue.md) and [field index](configuration-field-index.md). For scripts, look up the exact declaration in the installed Code Library. | Supported type, setting, prerequisite and expected effect. |
+| “How is our integration configured?” | Inspect the selected environment's Config Git location from `get_environment` when available. Use a separate, up-to-date analysis checkout for each environment. An explicit request for a live list/get tool can go directly to that tool. | Environment, module identity and where the evidence came from. Git reflects the last pushed export. Verify current revisions and missing details through live MCP. Keep analysis checkouts separate from the managed configuration mirror. |
+| “Can you prepare a change?” | For a file deliverable, follow the configuration authoring standards and [import procedure](../promote-and-govern/import-and-validate.md). For an authorised live change, use the Test save/import workflow in the tool catalogue. | State whether you prepared a file, validated its contents, imported it, compiled its scripts or observed execution. Record each result separately. |
+| “What happened to this order or file?” | Start with the selected environment's [logs and diagnostics](../operate-and-troubleshoot/diagnostics.md). Use the Transport log for delivery and database context for business records. | Distinguish Flow completion, queue state, delivery and the business record or acknowledgement the user wanted. |
+| “Which database does Velox Data mean?” | `_Data` is the VxData business database. `_Config` holds Velox configuration. The Velox Data Folder is a filesystem location. An ordinary saved DB Connection can point to another system. | Identify the actual target and environment before choosing a file, configuration or SQL tool. |
+
+Keep customer configuration exports, endpoint values, tokens, raw log attachments and business records within the customer's authorised context. A public example can show a field name and synthetic value. A real instance supplies its own identifiers, revisions, destinations and access rights.
