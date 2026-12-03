@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Kevin Tobias
-last_updated: "2026-11-17T23:28:09Z"
+last_updated: "2026-12-02T03:22:18Z"
 ---
 
 # CFG import packaging
@@ -49,6 +49,25 @@ Review each actual module's role and its native properties. Preserve explicitly 
 
 Human-facing instructions may call the primary executable module a **Process**; existing product pages also use **Flow**. Keep the native `TvxActionMan` class and properties such as `FIDS`, `FolderFIDS`, `Active` and applicable native action-reference properties exactly as exported. Do not invent `TvxProcess` or rename streamed properties to match display terminology.
 
+### Keep FolderFIDS and FolderName coherent
+
+The user reports repeated **FolderName** differences when importing generated CFGs. For **every real module whose native class supports these serialized properties**, emit both `FolderFIDS` and the exact corresponding `FolderName`. Preserve existing module/folder identities: correcting cached text is not permission to move a module or regenerate its GUID.
+
+The inspected native exports use the **immediate containing folder's ModuleName**, not its full ancestor path. A folder module itself names its **parent folder**, not itself:
+
+| Object/location | FolderFIDS | FolderName |
+| --- | --- | --- |
+| Real module or folder at root | Zero GUID `{00000000-0000-0000-0000-000000000000}` | Empty string `''` |
+| Module inside `Example folder` | That folder's FIDS | `'Example folder'` |
+| Folder `Nested` inside `Example folder` | Parent folder's FIDS | `'Example folder'` |
+| Module inside `Example folder` then `Nested` | Nested folder's FIDS | `'Nested'`, without the ancestor path |
+
+Native exports inspected on build **310.9831.26582 (Dec 01), 64-bit** omit `FolderName` at root, where it is empty. Generated real modules must include explicit `FolderName = ''` for clarity and static enforcement. Native omission of that default on re-export is expected; a raw textual difference is not necessarily an importer-property mismatch. Do not invent `Root`, separators or ancestor paths. Preserve exact case, whitespace and Delphi string escaping from the authoritative folder label.
+
+Resolve each non-root FolderFIDS against the included `TvxFolder` or an authoritative native folder snapshot from the actual target. Duplicate display names do not establish identity. Retrieve missing external-folder metadata; do not derive a label from a friendly module name or filesystem path. The [FolderName reference](../CodeLibrary/Classes/Common/TvxModule/Properties/FolderName.md) and [FolderFIDS reference](../CodeLibrary/Classes/Common/TvxModule/Properties/FolderFIDS.md) explain that cached name and GUID are independent: setting the GUID does not refresh the name.
+
+This rule applies to real modules, not every streamed object. Preserve native wrapper metadata separately. Do not add FolderFIDS/FolderName to Flow actions/data items, script/field items, manager/link children or paired `TvxdaDataModule` objects. Follow an applicable native export before adding properties to another class. Unknown class/serialization support is **unverified**, not permission to invent metadata.
+
 ## Small annotated example
 
 ### Flow child-data binding companion standard
@@ -69,18 +88,35 @@ object TvxConfigTemplate
     FIDS = '{B7A40C31-5D82-4A69-905C-2D7EB310AC41}'
     FolderFIDS = '{F069D284-C83B-41CE-B0E2-74A51E652D90}'
     ModuleName = 'Example Process'
+    FolderName = 'Example folder'
     Active = False
   end
   object ExampleFolder: TvxFolder
     FIDS = '{F069D284-C83B-41CE-B0E2-74A51E652D90}'
     FolderFIDS = '{00000000-0000-0000-0000-000000000000}'
     ModuleName = 'Example folder'
+    FolderName = ''
     Active = True
   end
   object ExampleMap: TvxMap
     FIDS = '{C290E174-8E65-4F39-A037-6B412958DF20}'
     FolderFIDS = '{F069D284-C83B-41CE-B0E2-74A51E652D90}'
     ModuleName = 'Example Map'
+    FolderName = 'Example folder'
+    Active = True
+  end
+  object ExampleNestedFolder: TvxFolder
+    FIDS = '{F069D284-C83B-41CE-B0E2-74A51E652D91}'
+    FolderFIDS = '{F069D284-C83B-41CE-B0E2-74A51E652D90}'
+    ModuleName = 'Nested'
+    FolderName = 'Example folder'
+    Active = True
+  end
+  object ExampleNestedMap: TvxMap
+    FIDS = '{C290E174-8E65-4F39-A037-6B412958DF21}'
+    FolderFIDS = '{F069D284-C83B-41CE-B0E2-74A51E652D91}'
+    ModuleName = 'Example nested Map'
+    FolderName = 'Nested'
     Active = True
   end
 end
@@ -92,16 +128,31 @@ Annotations:
 2. The first child is the requested Process, with its own identity and `Active = False`.
 3. The folder follows the Process. Its identity matches both `FolderFIDS` references; forward references must be retained, not replaced with the wrapper sentinel.
 4. The supporting Map has another distinct identity and is active. A complete Process would need its real action/reference graph; the snippet does not claim that this Map is wired to an omitted action.
+5. Every real module has coherent folder metadata. The root folder's cached name is empty, the nested folder names its parent, and the nested Map names only `Nested`. The wrapper retains its native form outside the real-module requirement.
+
+## Folder metadata review
+
+Review the **complete final generated CFG** after assembly and any edits:
+
+1. Identify every real module supporting the properties from its native export. Check both FolderFIDS and FolderName are included, with explicit empty FolderName at root.
+2. Resolve non-root FolderFIDS to the intended included folder or authoritative native target metadata. Compare FolderName exactly with that folder's ModuleName, including case, whitespace and Delphi string escaping. A folder module names its parent; a nested module does not use the full ancestor path.
+3. For external folders, record the target environment, native source/build and retrieval time. Reconcile conflicting metadata rather than guessing a label or reusing another environment's name.
+4. Confirm no existing module/folder identities changed and no unsupported metadata was added to children or paired data modules. Preserve native string serialization when labels are escaped or split across lines.
+5. Record unresolved class support or folder identity/name evidence explicitly. Do not describe an incomplete review as verified.
+
+The existing static checker does **not** enforce this FolderName convention. Its successful exit does not replace the review above or the native import/export comparison below. This change establishes documentation and authoring requirements only; it adds no tooling or automated enforcement.
 
 ## Import review and separate validation gates
 
-1. **Static authoring checks:** compare the wrapper, first module, real identities/references and per-module activation manifest with the verified native pattern. Confirm all requested modules and dependencies are included. Do not assume the count of all streamed objects equals the importer's module count: wrappers, child script items and data-manager objects have different roles.
+1. **Static authoring checks:** compare the wrapper, first module, real identities/references, paired FolderFIDS/FolderName metadata and per-module activation manifest with the verified native pattern. Confirm all requested modules and dependencies are included. Do not assume the count of all streamed objects equals the importer's module count: wrappers, child script items and data-manager objects have different roles.
 2. **Importer review:** inspect the expected root module and expected module count against the package manifest. Review every **Add**, **Update**, **Add Duplicate**, **Ignore** and **Same** decision, including folders and supporting modules. Do not mark the primary/root module **Ignore**. Reconcile unexpected counts, roots or decisions before proceeding.
 3. **Successful import:** inspect the resulting target modules, identities, references, locations and activation states. A static parser pass or completed dialog alone is not evidence that the intended graph was imported correctly. Import is not an all-or-nothing transaction; use the documented recovery procedure when the result is uncertain.
 4. **Native Test Compile:** run the installed Velox native Test Compile for the applicable imported modules and record its actual result and product version. Authored `CompiledStatus` values, an extraction test or successful import are not proof of compilation.
 5. **Controlled execution:** report functional/runtime checks separately. Do not automatically activate the Processes to demonstrate import or compilation success.
 
 If any gate cannot be run, say so explicitly. Never report static validation, successful import, native Test Compile and execution as interchangeable outcomes.
+
+For FolderName corrections, preview the corrected package in isolated Test and inspect the module-property comparison. Confirm no unexpected FolderName difference for unchanged identities/locations, then import, reopen and re-export. Compare resolved FolderFIDS/FolderName values and the next import comparison, accounting for native root-default omission. Record build, environment, actual actions/results and remaining differences. Static validation or read-only native export inspection is **not** an import/export round-trip and does not prove the reported repeated difference is resolved.
 
 ## Sources and verification scope
 
@@ -111,3 +162,9 @@ If any gate cannot be run, say so explicitly. Never report static validation, su
 - **Existing authorities:** [import and validate](../Velox/docs/promote-and-govern/import-and-validate.md), [configuration templates](../Velox/docs/promote-and-govern/configuration-templates.md), [export and package](../Velox/docs/promote-and-govern/export-and-package.md) and [Process/Flow activation](../Velox/docs/design-and-build/flows/flow-properties-and-execution-policy.md). These corroborate root/action review, dependency-aware import and activation cautions. Ordinary promotion guidance prefers correcting source modules and re-exporting; AI authoring must follow verified native structures rather than treating the illustration as a replacement export.
 
 The importer implementation was not reverified. The necessity of each correction in isolation, behaviour across all module types/builds and successful import/compilation of the illustrative snippet remain unverified. Maintain a native-export evidence trail for the actual target package and report these limits rather than claiming universal importer semantics.
+
+### Folder metadata evidence, 2026-12-02
+
+- Read-only native Test `get_folder`, `get_db_connection` and Designer-rule `export_module` results from the connected Sandbox, build **310.9831.26582 (Dec 01), 64-bit** verified root, nested and deeper folder hierarchies and a Flow inside a nested folder. FolderName contained the immediate folder label; root empty values were omitted.
+- The bundled native export corroborates File Definition, DB Definition, File Connection, Map and Scriptlet module metadata and paired-data exclusion. Only generic labels and fictional identities were added to the shared example.
+- The repeated importer difference has **not** been reproduced or cleared by an actual native import/export round-trip in this update. The available MCP importer requires a CFG file on its remote service host; this task did not stage/import a file there. Native exports and static results support the convention, not a claim of successful import correction. No existing modules/folders were changed, no Processes executed, and no native compilation was performed.
