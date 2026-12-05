@@ -48,6 +48,12 @@ When answering questions about Velox:
 
 ## Velox Configuration
 
+When working with a customer's designated configuration, consult relevant Markdown in its environment-specific `kb/` folder. Use the advertised `read_config_note` and `save_config_note` tools, or the authorised working checkout. Autonomously reconcile durable decisions and verified findings into the relevant topic before finishing the task. Preserve edits by users and other agents. Identify the environment, source and validation status. Users can edit the notes or remind their agent to capture a decision.
+
+Share important, generally applicable lessons here as separately written explanations with synthetic examples. Check for customer identifiers, private configuration, transcripts and secrets. Search existing material and open PRs first. Contribute to a matching open PR with a commit on an authorised branch or a substantive comment. Otherwise open a focused PR for the new finding. Staff can use a repository branch and external contributors can use a fork. Report the contribution link or the access needed to submit it.
+
+`CodeLibrary/`, `Velox/docs/` and `velox-uia/` are mirrors. Only the dedicated source publisher may update them. Route corrections to the owning source. Keep these paths out of public-repository pull requests.
+
 Create Velox configuration files for the user to import.  Samples will be uploaded by the customer (at a later point samples will be provided in this repository).
 
 The `/Velox` folder provides detailed information on all valid options for each configuration module of Velox.
