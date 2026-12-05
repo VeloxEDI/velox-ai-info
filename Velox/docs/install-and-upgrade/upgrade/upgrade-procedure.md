@@ -13,7 +13,7 @@ Use this control sequence with the release-specific package instructions. It doe
 ## Before you begin
 
 - Complete [readiness and backup](readiness-and-backup.md).
-- Obtain the exact database and ProgramData update steps for the release.
+- Obtain the database and ProgramData update steps for the selected release. For a VxData 1.20 to 1.21 upgrade, identify integrations that use retired SQL Server routines. Include the portal shipment-pricing action in Test if your team uses it. See [database compatibility](../install/configure-databases.md).
 - Confirm the current and target bitness and all required runtime libraries/drivers.
 - Work in the approved maintenance window with rollback access.
 

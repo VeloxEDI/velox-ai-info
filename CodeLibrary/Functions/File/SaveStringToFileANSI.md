@@ -84,7 +84,7 @@ The complete encoded byte array coexists with the source string. Writing is sync
 
 - [`LoadFileToStringANSI`](LoadFileToStringANSI.md) decodes through the system ANSI code page.
 - [`SaveStringToFileUTF8`](SaveStringToFileUTF8.md) writes portable BOM-free UTF-8.
-- [`SaveStringToFile`](SaveStringToFile.md) is intended to use this Windows default but currently has an unsafe script adapter.
+- [SaveStringToFile](SaveStringToFile.md) uses the Windows default encoding through a two-argument scripting procedure in the current implementation.
 
 **External references**
 

@@ -17,7 +17,7 @@ Data variables expose the action-owned `TvxClientDataSet` objects available to V
 
 ## Choosing a dataset
 
-- Use `DATA1` through `DATA10` for general-purpose schemas whose meaning is local to the script.
+- Use `DATA1` through `DATA10` for general-purpose schemas whose meaning is local to the script. `DATA_Test` is a separate action-owned `TvxClientDataSet` that closes with the other working datasets. Its name does not select the Test environment or set the Flow’s Test Run flag.
 - Use a friendly name when it makes the intended role clearer to maintainers. The name remains a convention, not schema validation.
 - Treat header, line, batch and related friendly datasets as independent unless an entry explicitly documents an alias. Velox does not automatically maintain parent/current-row relationships between them.
 - Use `DATA_Self`, `DATA_Self2`, `DATA_SelfLine` and `DATA_SelfLine2` as separate reusable workspaces; their names do not create hierarchy.

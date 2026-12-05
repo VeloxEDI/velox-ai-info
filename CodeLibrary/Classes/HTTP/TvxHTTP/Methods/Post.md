@@ -36,7 +36,7 @@ Velox does not infer `Content-Type`, schema, form encoding or idempotency. Set h
 
 The response body is captured and rewound. HTTP error statuses normally remain inspectable rather than raising. Operational failures raise after the normal finaliser, which clears the request body, disconnects and flushes the intercept. An earlier authentication preflight exit can preserve the body and return without sending.
 
-The call blocks and retains headers, cookies and authentication configuration across calls. URLs are unrestricted, raw traffic can enter HTTP communication logs, and the local SSL path does not enable peer-certificate verification.
+The call blocks and retains headers, cookies and authentication across requests. Keep communication logs free of credentials and sensitive bodies. Check the receiver before repeating a POST after an uncertain response.
 
 **External references**
 

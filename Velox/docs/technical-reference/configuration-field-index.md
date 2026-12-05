@@ -30,7 +30,8 @@ This is a discovery index. The linked page owns field names, defaults, condition
 | Report | Data source, ReportBuilder layout, output format/file/email/print and runtime | [Reports](../design-and-build/transformations-output/reports/index.md) |
 | SQL Script | DB Connection and SQL workspace | [SQL Scripts](../design-and-build/transformations-output/sql-scripts.md) |
 | Scriptlet/Variable Group | Includes/script body; variable name/type/value/encryption/environment/cache | [Reusable logic](../design-and-build/transformations-output/index.md) |
-| Transport common | Direction, file/Definition, authentication/OAuth, TLS/certificate/key, proxy, timeout, retry and logging | [Shared Transport settings](../design-and-build/transports/authentication-tls-proxy-timeout-and-retry.md) |
+| AI Prompt | Scripting code, instructions, input, response schema, temperature and token limit. General Setup owns the primary and backup provider credentials. | [AI Prompt configuration](../design-and-build/transformations-output/ai-prompts.md) |
+| Transport common | Direction, authentication, TLS, proxy, timeout, retry and logging | [Shared Transport settings](../design-and-build/transports/authentication-tls-proxy-timeout-and-retry.md) |
 | Transport concrete | Protocol/direction-specific server/path/mailbox/queue/request/output fields | [Transport guide](../design-and-build/transports/index.md) |
 | API module | Name/version/description, prod/test servers, groups/descriptions, terms/contact/licence/docs/actions/schema | [API module properties](../design-and-build/apis-and-openapi/api-module-properties.md) |
 | REST Flow | Endpoint/method/groups/description/parameters/status codes/anonymous flag/request-response Definitions | [REST Flow configuration](../design-and-build/apis-and-openapi/rest-flows.md) |

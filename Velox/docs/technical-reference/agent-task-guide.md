@@ -18,6 +18,12 @@ Start with the user's intended outcome, connection, environment and release. An 
 | Which record does a business status describe? | [VxData portal workflows](../vxdata-portal/transaction-workflows.md) and the selected database's schema/profile | Whether each row represents a header, line, event or issue. Report delivery evidence separately. |
 | Did the run finish and deliver its output? | [Execution logs](../operate-and-troubleshoot/execution-logs.md), then [Transport logs](../operate-and-troubleshoot/transport-logs.md) | Flow log, output, queue state and any receiver acknowledgement required by the task. |
 
+## Review an agent-authored CFG
+
+1. Compare the requested module and dependencies with the complete CFG package. Reconcile module identities, folder and activation state using the [packaging standard](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/cfg-packaging.md).
+2. Trace each Map’s source and destination to the Flow’s own data items. For example, in **Example Import**, a source label of **Orders** identifies a role. Confirm that the step points to the actual local component and that its Definition matches the Map. [Flow step bindings](../design-and-build/flows/steps/step-concepts-and-common-properties.md#verify-bindings-after-a-cfg-import)
+3. Report the last check completed. A static check can confirm a reference exists in the package. A reopened Test Flow shows which selections Designer retained. Native **Test Compile** and a controlled execution answer separate questions. [Import and validate](../promote-and-govern/import-and-validate.md)
+
 ## Work through a synthetic case
 
 A user asks why **Example Import** processes one line when an order contains two. In Test, suppose the sample is `{"lines":{"01":{"qty":2},"02":{"qty":3}}}`.

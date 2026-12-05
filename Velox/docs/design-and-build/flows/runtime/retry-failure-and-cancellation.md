@@ -23,6 +23,12 @@ Retry is replay. Before enabling it, identify every effect that can survive a fa
 
 The Designer warns about combining continuous re-run and cancellation continuation. Check the stopping condition in Test before using the combination.
 
+## When an operator cancels a running Flow
+
+Cancellation is cooperative. Velox checks the request between steps and during Map record processing. A call already in progress can take time to return. Wait for the matching execution to finish before replaying its input.
+
+Once the worker observes the request, **Continue after previous cancellation** does not resume it. The Flow skips automatic retry, requests rollback of open transactions and leaves remaining source files and source flags in place. Check the last completed step and any external side effects before releasing the input for another attempt.
+
 ## Failure finalisation
 
 Failure requests rollback of database Definition and system transactions, closes/resets data and moves eligible source files to Error. A cancelled deadlock can leave a monitored file in place. None of these actions reverse an already written external file, completed report/email, command process, remote API call or independently delivered Transport message.

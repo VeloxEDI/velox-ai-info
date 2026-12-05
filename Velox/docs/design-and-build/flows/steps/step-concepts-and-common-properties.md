@@ -24,11 +24,17 @@ An active Flow step runs as one item in the Flow's ordered action list. Within o
 
 Changing list order changes business behaviour. A later step must not assume an output exists if an earlier step can ignore empty input, be inactive or finish with a non-success status.
 
+## Verify bindings after a CFG import
+
+Reopen the imported Flow and select each Map, outbound Transport and Custom Script step. Check that **Source Data** and, for a Map that writes output, **Destination Data** still select the intended Flow data items. A Definition can appear in the Flow even when a step has no selection.
+
+In a CFG, `Source` and `Dest` refer to the local component by name. A display label and a Definition FID identify different things. Preserve the component name and its matching reference when editing a package. [CFG child-data binding standard](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/flows/child-data-bindings.md)
+
 ## Status and cancellation
 
 Each step logs a start and finish/error result. More severe statuses dominate less severe later statuses. Normally cancellation or failure stops the remaining action loop. The Flow-level **Continue with next action step if previous one is cancelled** policy can clear cancellation only under its implemented conditions; it does not manufacture missing output.
 
-No configured action steps causes the Flow to finish cancelled. A disabled-only list is therefore not a successful no-op design.
+A Flow with zero configured steps logs a cancellation. When every configured step is inactive, Velox skips each step. With **Continue after previous cancellation** selected, the absence of a successful step also leaves the attempt cancelled. Check the step entries whenever a run appears to finish without producing output.
 
 ## Safe change procedure
 

@@ -30,7 +30,7 @@ REST uses a separate thread path. Although the maximum value is copied into REST
 | --- | --- | --- | --- |
 | DB Definition Connections | Commit through `CommitData(true)` | Roll back through `CommitData(false)` | A Connection can disable transactions; provider and independently committed work vary. |
 | System configuration database connection | Commit | Roll back | Used by applicable runtime/system writes. |
-| Source files | Move to Audit or Transport | Move to Error; test does not move | Filesystem operations are not atomic database transactions. Deadlock-cancel path can leave the file. |
+| Source files | Eligible inputs move to Audit or Transport. | Ordinary failures move eligible inputs to Error. A Test Run skips the move. | A user cancellation skips remaining file and flag updates. A cancelled deadlock can also leave the input in place. Check its actual location before retrying. |
 | Command/report/remote script effects | Already performed | Not automatically undone | Require their own idempotency/recovery. |
 | Outbound Transport | Work registered, later delivered | Depends on when failure occurs | Flow and Transport retries are separate. |
 

@@ -25,11 +25,11 @@ The importer may initially mark existing folders, Transports and DB Connections 
 ## Procedure
 
 1. Back up the target configuration, confirm target context and pause affected processing where required.
-2. Open the package and confirm the expected root module and dependency count.
+2. Compare the first requested module and dependency count with the package manifest. For a generated CFG, distinguish the template wrapper from the real modules. Keep the intended activation state for each Flow and each supporting module. [CFG packaging standard](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/cfg-packaging.md)
 3. Compare material rows. Assign an explicit action to every non-**Same** module and preserve the root module.
 4. Select **Import** once. Do not repeat an uncertain import without first inspecting the target.
-5. Confirm each expected module exists under the correct folder, resolves its dependencies and retains intended target-specific values.
+5. Confirm the imported modules exist in the intended folder and retain their environment-specific values. Reopen the Flow and check that each Map, outbound Transport and Custom Script still has the intended [data bindings](../design-and-build/flows/steps/step-concepts-and-common-properties.md#verify-bindings-after-a-cfg-import).
 6. Refresh/restart the relevant runtime and run controlled functional checks through Flow, Transport or API boundaries.
-7. Record resulting identities, validation results and deviations from the package manifest.
+7. Record the package checks, Designer import, native **Test Compile** and execution result separately. A saved `CompiledStatus` field is insufficient evidence that this release compiled the script.
 
 Import saves module families in an internal dependency order and is not an all-or-nothing transaction. If a result is uncertain, stop affected work, preserve logs/comparison artefacts and follow [rollback and recovery](rollback-and-recovery.md).

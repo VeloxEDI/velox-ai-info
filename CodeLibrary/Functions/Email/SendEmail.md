@@ -93,8 +93,8 @@ SendEmailCC(aTo, '', '', aFrom, aFromName, aSubject, aMessageHTML, aAttachment)
 - `SendEmail` does not call `IsEmailValid`. Recipient and sender strings reach Indy/configuration checks without the Code Library validation pattern.
 - An empty `aTo` with an empty `AdminEmail` is not rejected immediately. The downstream SMTP/relay operation can raise for the missing recipient.
 - Each attachment is included only if `FileExists` succeeds and Indy attachment construction does not raise. The attachment helper swallows its own exceptions, and this wrapper ignores its result, so the message can be sent successfully without an expected file.
-- The current SSL peer-verification callback returns `True` regardless of Indy's `AOk`, error, depth or certificate values. A presented certificate is not rejected by this callback based on the reported verification outcome.
-- The SSL client-key password callback returns an empty string, and direct-relay TLS configuration is not the same as the normal authenticated SMTP path.
+- When peer verification is enabled, a failed library preverification check stops the TLS handshake and is logged with its depth and error.
+- The email client uses the client-key password from General Setup when the TLS library requests it. Direct relay and authenticated SMTP have separate connection paths.
 - Relay status keeps only whether the latest callback action reports an exception, rather than a per-recipient result history.
 - The underlying `try/except` re-raises send exceptions; it does not turn them into `False`.
 

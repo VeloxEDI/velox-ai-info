@@ -20,7 +20,7 @@ Use an **AI Prompt** when a Velox script needs to send instructions and input to
 
 ## Verify from a Test Flow
 
-Use the copied code in the calling script and check the installed Code Library for its request methods. Run with a small synthetic input whose expected answer you know. For example, supply two order lines, inspect the returned text and confirm the caller reads a count of two. When using a response schema, check the actual fields and types before using them in a Map, database write or downstream request.
+Use the prompt’s displayed scripting code in the calling event. `AI_ClassifySample.Request('Count the lines: A, B')` sends text and `AI_ClassifySample.ResponseString` reads the returned assistant text. Test a small synthetic input with a known result. When using a response schema, check the fields and types before using them in a Map, database write or downstream request.
 
 If the primary request fails or returns no assistant text, Velox can try the configured backup once. Review the Flow log to see whether that happened. Images added for a request are cleared when it finishes, including after a failure. Attach them again if a later request needs them.
 

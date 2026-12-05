@@ -34,7 +34,7 @@ Servers are expected to return the same header fields they would have selected f
 
 HTTP error statuses normally remain inspectable. Operational failures can raise; response metadata can be stale if no new response was received. Redirects, cookies, authentication, proxy and SSL settings follow the shared client lifecycle.
 
-Use HEAD only when the origin supports it correctly. It is safe/idempotent by specification, but remote behavior is outside Velox's control. The call blocks, URLs are unrestricted by this method, and the reviewed local SSL path does not enable peer-certificate verification.
+Check that the origin supports HEAD and returns the metadata you need. The synchronous call waits for the server. See the [shared TLS settings](../Properties/SSLClientType.md) for HTTPS connections.
 
 **External references**
 

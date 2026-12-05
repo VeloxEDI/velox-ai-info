@@ -69,7 +69,7 @@ There are two state exceptions to understand. Authentication can fail and return
 
 #### Security and operational boundaries
 
-The reviewed local SSL path leaves Indy's/OpenSSL's peer `VerifyMode` empty and configures no root-certificate file, so certificate verification is not enabled. It also assigns a callback that always returns `True`, ignoring the library's `AOk`, depth and error values; if a verification callback is enabled by another configuration, that handler accepts failures. Consequently this helper does **not** reject an invalid HTTPS peer certificate and must not be treated as server-identity verification. Restrict destinations and compensate at the network/application design level until the product implementation is corrected.
+The local HTTP client uses TaurusTLS. Its verification callback continues only when the library’s preverification succeeds and logs the depth and error on failure. The negotiated protocol and the effective trust and host-name checks depend on the deployed connection. [TLS client settings](TvxHTTP/Properties/SSLClientType.md)
 
 The class accepts caller-supplied URLs and can reach resources available to the Velox process, so configuration/script authority is also outbound-network authority. Apply an allowlist where URLs can be influenced by external data; do not permit loopback, link-local, metadata-service or internal-management targets unintentionally.
 

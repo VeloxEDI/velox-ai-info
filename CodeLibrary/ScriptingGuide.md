@@ -30,6 +30,24 @@ The language is the subset implemented by Velox's current PascalScript compiler 
 
 Scripts are compiled before their event delegate is used. Compilation verifies recognised event procedure signatures, resolves includes, imports the permitted runtime surface and binds context objects. Runtime errors and compiler diagnostics are reported through Velox logging; the precise handling depends on the host event and is documented on the relevant page.
 
+## Use a configured AI Prompt in a script
+
+Copy **Scripting Code** from the AI Prompt in the selected environment. For a prompt named **Classify Sample**, the code is `AI_ClassifySample`. A reference to that identifier binds the configured prompt to the script. The following example assumes the prompt exists and the event returns text through `Value`.
+
+```Delphi
+procedure ScriptEvent(var Value: Variant);
+var
+  Reply: TMemoryStream;
+begin
+  Reply := AI_ClassifySample.Request('Return the number of lines in this sample: A, B.');
+  Value := AI_ClassifySample.ResponseString;
+end;
+```
+
+`Request` returns a stream owned by the prompt’s provider client. Read `ResponseString` for the successful assistant text. Copy any response you need to keep before the next request. `RequestFile` reads a text file as input. An empty or whitespace-only input selects the prompt’s saved default. `AddImage` and `AddImageStream` return a Boolean. Check the result before sending and attach images again for a later request.
+
+Use synthetic input in Test and verify the answer against the expected result before a downstream write. If the primary provider fails or returns empty assistant text, a configured backup with a credential can receive the same request once. [Configure an AI Prompt](https://github.com/VeloxEDI/velox-ai-info/blob/main/Velox/docs/design-and-build/transformations-output/ai-prompts.md)
+
 ## Safe working practice
 
 - Start from the event template created by the Velox Designer and keep its required procedure name and parameter modes.

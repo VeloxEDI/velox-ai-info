@@ -90,7 +90,7 @@ SendEmailCC(aTo, '', '', '', '', aSubject, aMessageHTML, aAttachment)
 - An empty `aTo` and empty `AdminEmail` can reach the transport rather than returning a dedicated missing-recipient result.
 - There is no way to override only one sender field through this declaration: both are deliberately omitted and both use configuration. Use `SendEmail` or `SendEmailCC` when explicit sender values are required.
 - Attachment existence/construction failures are caught by `TvxEmail.AttachFile`, and its `nil` result is ignored. A true function result can therefore accompany a message that omitted an expected attachment.
-- The current SSL peer callback returns `True` without using Indy's reported verification result, error, depth or certificate. The client-key password callback supplies an empty string. Direct-relay TLS behaviour also differs from the normal SMTP path.
+- The email TLS handler honours the library’s preverification result and supplies the configured client-key password when requested. Check direct relay and authenticated SMTP separately.
 - Relay status retains only the most recent callback's exception state; it is not a per-recipient delivery ledger.
 - The send wrapper re-raises exceptions rather than converting them into `False`.
 

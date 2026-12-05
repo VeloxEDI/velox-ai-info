@@ -15,7 +15,9 @@ Velox uses system connection roles for configuration, logging and data. Current 
 
 In the instance editor, open **Databases**. Check the Config and Data assignments separately for Production and Test. Config holds Velox definitions. Data holds business records. Test SQL Server access with the intended credentials. For SQLite, check the files in the instance’s Data folder after deployment.
 
-With an instance release that includes the SQLite VxData 1.20 upgrade, Manager creates the standard business tables in each **Data** database on SQL Server or SQLite. An existing SQLite Data file can already contain custom tables. The upgrade backs them up and keeps those tables when it adds VxData. Choose SQL Server for integrations that call its VxData stored procedures, such as `GetShipmentPrice`. Prefix custom table names with `x_`, for example `x_DeliveryZone`. Use the same prefix for custom fields added to a VxData table, for example `x_ExternalReference`.
+Manager uses the database upgrade tool supplied with the selected instance release. It creates the standard VxData business tables on SQL Server or SQLite. When adopting an existing SQLite Data file, review the backup and check that your custom tables and rows remain available. Use the `x_` prefix for custom names, such as the `x_DeliveryZone` table or `x_ExternalReference` field.
+
+Check the release’s target VxData version before choosing a provider for an existing integration. VxData 1.21 removes several SQL Server routines supplied with 1.20, including `GetShipmentPrice`. The current VxData portal shipment-pricing action calls that procedure. If you use it, verify a compatible pricing solution in Test before upgrading Production.
 
 ## Before a manual database deployment
 

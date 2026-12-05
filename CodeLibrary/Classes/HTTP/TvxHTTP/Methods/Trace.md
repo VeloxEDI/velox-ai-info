@@ -35,7 +35,7 @@ TRACE requests a loop-back representation of the received request. That can expo
 
 Velox's own raw-wire intercept can also log both the request and echoed response when HTTP communication logging is enabled, multiplying disclosure. [`ClearAuthentication`](ClearAuthentication.md) alone retains credential fields and headers, so also set `AuthType := fatNone`, clear sensitive [`Header`](../Properties/Header.md) entries and consider a separate freshly constructed client.
 
-HTTP error statuses normally remain inspectable and a successful echo is captured in [`Response.Content`](../../TvxHTTPResponse/Properties/Content.md). Operational failures can raise. The method blocks, accepts unrestricted destinations, follows the shared proxy/redirect/cookie lifecycle and uses a local SSL configuration that does not enable peer verification.
+Inspect the status and [`Response.Content`](../../TvxHTTPResponse/Properties/Content.md) for the server’s response. A connection failure can raise before a response arrives. Use TRACE only on an approved diagnostic endpoint with synthetic headers.
 
 TRACE is safe/idempotent in protocol classification but is not an application health check and must not be enabled merely to test connectivity.
 

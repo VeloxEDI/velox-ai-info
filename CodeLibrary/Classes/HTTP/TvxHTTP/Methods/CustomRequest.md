@@ -37,7 +37,7 @@ The shared request pipeline applies proxy, SSL, authentication and stored header
 
 HTTP error statuses normally remain available rather than raising. Operational failures still raise, and stale prior status/header metadata can remain if no new response was received. The call is blocking and the object is not thread-safe.
 
-The current local SSL configuration does not enable peer verification and its assigned callback would accept a failed check. An `https` URL therefore provides encryption without reliable Velox-side server identity validation. Validate/allowlist the destination independently and do not use external input as an unrestricted URL.
+Choose an approved HTTPS destination. For certificate or protocol errors, check the service host’s trust configuration and the [TLS client settings](../Properties/SSLClientType.md).
 
 **External references**
 

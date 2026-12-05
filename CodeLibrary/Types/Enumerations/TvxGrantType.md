@@ -40,7 +40,7 @@ end;
 - `gtAuto` is not discovery from an OAuth server. It is a local provider-table choice; unresolved Auto calls the client-credentials routine, which does not reject the stored Auto value solely for being Auto.
 - The current `gtAuthCode` routine directly GETs the authorization endpoint and expects tokens in a 200 response. It does not run a user-agent redirect/callback/code exchange, validate returned state or use PKCE. Do not treat it as a standards-complete authorization-code client.
 - The client-credentials and password bodies are assembled without percent-encoding field values. Reserved characters can corrupt the request. The password branch also sends capitalized `Username`/`Password` names and masks detailed failures.
-- `gtClientCredentials` represents the client, not an end user. Do not use it when user delegation is required. The NetSuite path uses an ES512 client assertion built from the configured certificate.
+- `gtClientCredentials` represents the application. NetSuite and certificate-based Microsoft client credentials use a signed assertion. See the [signing-key reference](../../Classes/HTTP/TvxHTTP/Properties/Certificate.md).
 - `gtPassword` must not be used under current OAuth security guidance. Its presence is legacy compatibility metadata, not a recommendation.
 
 ### Additional Technical Info

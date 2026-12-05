@@ -40,9 +40,9 @@ Velox constructs that body by direct string concatenation. It does not percent-e
 
 #### NetSuite certificate branch
 
-For `fatNetsuiteOAuth`, Velox does not send client ID/secret/scope fields in the form. It loads the configured Certificate file as ASCII, creates an ES512-signed JWT with issuer ClientId, scope, a NetSuite tenant token-endpoint audience, issue time and an expiry 59 minutes later, and places ClientSecret in the JWT `kid` header as the NetSuite certificate ID. The form contains `grant_type=client_credentials`, the JWT-bearer assertion type and the compact assertion.
+For NetSuite, Velox posts a signed client assertion. Microsoft also uses a signed assertion when `Certificate` is configured. The key curve selects the signature algorithm. See the [signing-key reference](../../Classes/HTTP/TvxHTTP/Properties/Certificate.md).
 
-The assertion audience is built from Tenant using Velox's fixed NetSuite URL pattern even when a custom TokenURL overrides the endpoint used for the HTTP POST. If those URLs differ, the token service can reject the assertion for an audience mismatch.
+The assertion audience is the effective token endpoint, including an explicit URL override. Verify that the endpoint and key identifier belong to the intended application.
 
 Certificate path access, private-key protection, tenant/account value, certificate ID, clock accuracy and NetSuite registration must all be correct. The generated assertion is cached only indirectly through loaded certificate data; token and certificate rotation still require operational care.
 

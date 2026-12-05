@@ -32,7 +32,7 @@ Inspect [`Response`](../Properties/Response.md) for status, raw fields such as `
 
 The method requires a URL string and does not provide a separate server-wide asterisk-target API. Do not assume that passing a literal `*` produces a valid origin-form/asterisk-form request through Indy's URL parser.
 
-HTTP error statuses normally remain inspectable; operational failures can raise. Proxy, redirect, cookies, authentication, stored headers and raw-wire logging use the common client pipeline. The call blocks, destinations are unrestricted, and the local SSL path does not enable peer-certificate verification.
+Inspect the returned HTTP status and headers. A connection failure can raise an exception before a response is available. OPTIONS uses the common proxy, redirect, authentication and [TLS settings](../Properties/SSLClientType.md).
 
 **External references**
 

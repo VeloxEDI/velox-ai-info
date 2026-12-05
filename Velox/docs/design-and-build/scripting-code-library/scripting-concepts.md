@@ -46,6 +46,10 @@ Use the Code Library as the authority for available signatures in the installed 
 
 Do not copy large sections of generated reference material into a script guide. Link to the [published Code Library](/code-library/ScriptingGuide), and explain only the workflow or decision needed by the reader.
 
+## Report a script failure
+
+Call `LogError` with a message that identifies the failed check, then use `Exit` to stop the current procedure. When validation runs in a helper, return failure and have the calling event exit too. `LogError` records the error and returns to the next statement. Keep required cleanup on the exit path and check any writes already performed. [Velox script failure-handling standard](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md)
+
 ## Safe scripting practices
 
 - Keep scripts small enough to review and test.

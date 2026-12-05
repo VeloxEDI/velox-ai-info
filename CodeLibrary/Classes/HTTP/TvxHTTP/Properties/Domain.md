@@ -36,7 +36,7 @@ The value is the Windows/NTLM domain portion associated with [`Username`](Userna
 
 Writing the property does not update an already-created SSPI authentication object. Set it before the first request or call [`ClearAuthentication`](../Methods/ClearAuthentication.md) after changing it. This reset retains the string fields but causes the next local authentication setup to create and populate a new object.
 
-Windows authentication can expose credential material or negotiate with an unintended server if destinations and redirects are not tightly controlled. Use an allowlisted intranet endpoint, disable automatic redirects across trust boundaries, grant the account least privilege and never log the password. The reviewed helper's local TLS configuration does not validate server identity.
+Use an approved intranet endpoint, control redirects across trust boundaries, and grant the Windows account only the access the service needs. Keep credentials out of communication logs.
 
 **External references**
 

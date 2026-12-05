@@ -27,7 +27,7 @@ end;
 
 ### Usage
 
-`IgnoreCancel` controls whether the action manager clears per-step cancellation and continues to later steps.
+`IgnoreCancel` lets a Flow continue after an individual step signals business cancellation. An operator’s request to stop the running worker still takes effect. If every step was cancelled or skipped, the attempt remains cancelled.
 
 **Behaviour**
 

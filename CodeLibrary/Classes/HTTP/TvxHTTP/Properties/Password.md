@@ -43,7 +43,7 @@ The OAuth password-grant body is built by direct concatenation. This value is no
 
 Writing a new value does not update a compatible authentication object that already exists. Call [`ClearAuthentication`](../Methods/ClearAuthentication.md) before applying a changed Basic, bearer or Windows credential. For OAuth, that method does not invalidate an unexpired cached token; use a fresh `TvxHTTP` object when rotating identity or secret material.
 
-The property does not encrypt, mask or zero the value. It can also appear in the raw intercepted request when HTTP communication logging is enabled. Never embed a real credential in script source, log it, return it through `Value` or send it over an unauthenticated channel. The reviewed local HTTPS handler does not validate the peer certificate, so it does not presently provide the server-authentication guarantee required for transmitting these credentials.
+Treat the password as a secret held in memory. Use the deployment’s credential source, send it only over an authenticated channel to the intended provider, and keep it out of script text, returned values and logs.
 
 **External references**
 
