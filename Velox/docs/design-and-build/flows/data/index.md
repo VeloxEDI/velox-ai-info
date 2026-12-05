@@ -38,7 +38,7 @@ Flow data items refer to reusable Definitions and Connections. Editing one of th
 
 ## Parameter guidance
 
-For database-backed items, the **Parameters** table shows **Description**, **Type**, **Criteria** and **Value**. The available criteria come from the selected Definition's designed fields. A parameter value can be a fixed test value or a supported Velox expression/tag where the deployment contract requires runtime substitution.
+For database-backed items, the **Parameters** table shows **Description**, **Type**, **Criteria** and **Value**. See [Variables, values and scope in a Flow](variables-values-and-scope.md) when choosing between a saved parameter and an execution-time value. The available criteria come from the selected Definition's designed fields. A parameter value can be a fixed test value or a supported Velox expression/tag where the deployment contract requires runtime substitution.
 
 - Use sanitised, non-production values while designing.
 - Match the field's data type, format and null rules.

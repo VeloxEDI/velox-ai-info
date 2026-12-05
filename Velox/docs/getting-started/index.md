@@ -17,4 +17,4 @@ This path is for new Velox users and implementers with access to a configured te
 
 Do not begin in production. Confirm the selected system connection and test/production context before editing or running anything.
 
-After the tutorial, use the detailed [Flow design guide](../design-and-build/flows/index.md) and [operations guide](../operate-and-troubleshoot/index.md).
+After the tutorial, [choose your next task](where-to-next.md) based on whether you design, administer or operate integrations.

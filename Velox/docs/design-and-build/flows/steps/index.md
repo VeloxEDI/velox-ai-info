@@ -25,11 +25,11 @@ Use this page to select a step type and identify its required configuration. Det
 | --- | --- | --- |
 | **Map** | Transform source data into destination data | Select a Map, then compatible **Source Data** and **Destination Data** items. The selected Map determines the required DB/File types. |
 | **Report** | Generate report output from source data | Select a Report and compatible **Source Data**, then configure the output destination, type and details. Test file, printer and email effects separately. |
-| **Custom Script** | Run a Flow-scoped Velox script | Select the applicable source type/item and edit the script. Compile and test it with controlled data; use the Code Library as the scripting-reference authority. |
+| [Custom Script](custom-script-step.md) | Run a Flow-scoped Velox script | Select the applicable source type/item and edit the script. Compile and test it with controlled data; use the Code Library as the scripting-reference authority. |
 | **Outbound Transport** | Send a file using a configured outbound Transport | Select an outbound Transport and File Definition source. Sending can create an external side effect even during manual execution. |
 | **File Router** | Copy a processed source file to a route's File Connection | Select a File Definition source and configure routing events. Test mode suppresses the router's copy operation, but this does not make every other step side-effect-free. |
 | **Command Line** | Start a local command or process | Configure the command, execution method, credentials only if required, wait behaviour and delay. Restrict executable paths and arguments; see the [Command Line step](command-line-step.md). |
-| **Custom SQL** | Execute SQL against database-backed Flow data | Select DB **Source Data** and enter the reviewed SQL command. Empty SQL or a missing DB Definition cancels the step. Test write SQL only with an approved rollback method. |
+| [Custom SQL](custom-sql-step.md) | Execute SQL against database-backed Flow data | Select DB **Source Data** and enter the reviewed SQL command. Empty SQL or a missing DB Definition cancels the step. Test write SQL only with an approved rollback method. |
 | **Sub Action** | Execute another configured Flow | Select the target Flow. The called Flow inherits the parent test flag and local values, and contributes to the parent status and log context. Prohibit direct and indirect cycles; see the [Sub Action step](sub-action-step.md). |
 
 Options visible in inactive, backup or legacy source are not supported merely because an internal action type exists. This page does not document Call Plugin, Transaction Commit, DB Disconnect, Wait for File or Inbound Transport as current **Add Action...** options.

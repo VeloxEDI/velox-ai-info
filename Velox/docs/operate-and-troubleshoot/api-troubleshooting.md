@@ -4,7 +4,7 @@ description: "Diagnose route, authentication, status, timeout and proxy failures
 sidebar_position: 110
 slug: /apis/api-troubleshooting
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords: [api, troubleshooting, http-status]
 ---
@@ -13,6 +13,7 @@ Capture the UTC/local timestamp, gateway correlation identifier, route and metho
 
 | Symptom | Checks | Safe action |
 | --- | --- | --- |
+| TLS connection fails or the API service will not start after a certificate change | Configured API hostname, certificate, matching private key, service-account access and expiry | Check the [API and web settings](../administer-velox/general-setup/api-and-web.md), restart after correction and verify trust from the client network path |
 | 404/document missing | Published route, API/Flow active state, OpenAPI filename and deployed JSON | Correct and redeploy the coordinated route/document set; restart if routes load at startup |
 | 401 or 403 | Gateway credential validity, expiry/scope and endpoint policy | Correct the managed credential or policy; do not bypass authentication |
 | 405 or wrong Flow | Actual method, configured metadata and gateway mapping | Publish only verified GET/POST mappings and remove route conflicts |

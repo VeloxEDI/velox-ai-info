@@ -3,7 +3,7 @@ title: "Upgrade the Velox platform"
 description: "Apply an approved Velox upgrade while preserving configuration, data and recovery options."
 sidebar_position: 30
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords: [Velox upgrade procedure, services, database upgrade]
 ---
@@ -17,7 +17,14 @@ Use this control sequence with the release-specific package instructions. It doe
 - Confirm the current and target bitness and all required runtime libraries/drivers.
 - Work in the approved maintenance window with rollback access.
 
-## Upgrade sequence
+## Instances managed by Velox Manager
+
+1. In **Installed Instances**, select the intended instance and check for updates. If Manager reports **Update Manager first**, run the approved Manager installer, reopen Manager and check again.
+2. Review the selected release and prepare the instance update. Where a database upgrade is required, confirm the instance, environment, versions and backup destination before approving that database. The SQL Server backup folder must exist on the server that performs the backup.
+3. Work through Test first. Verify the upgraded configuration in Test Designer before approving Production. For an upgraded configuration, enable processing in that environment only after testing. Restart Test Windows services that the upgrade stopped when you are ready.
+4. Inspect the instance and complete [post-upgrade validation](post-upgrade-validation-and-recovery.md). If the update stops, save diagnostics and check the recorded stage before resuming.
+
+## Manually maintained installations
 
 1. Disable or pause new triggers using the environment's approved method, then let in-flight work reach the recorded safe state.
 2. Stop Velox API Service and Velox Service gracefully. Confirm the processes have exited before replacing files.

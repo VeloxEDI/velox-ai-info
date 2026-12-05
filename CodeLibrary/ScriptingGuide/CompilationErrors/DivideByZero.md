@@ -3,10 +3,8 @@ title: "Divide by Zero"
 description: "Why constant folding detected a zero divisor before the Velox script could compile."
 sidebar_position: 12
 classification: public
-status: review-required
+status: approved
 owner: Cam Hart
-last_updated_by: Kevin Tobias
-last_updated: "2026-11-16T23:15:15Z"
 keywords:
   - velox
   - scripting
@@ -36,10 +34,7 @@ For a dynamic divisor, validate the value at runtime:
 
 ```Delphi
 if Divisor = 0 then
-begin
-  LogError('Divisor must not be zero.');
-  Exit;
-end;
+  RaiseException(erCustomError, 'Divisor must not be zero');
 
 Value := Numerator div Divisor;
 ```

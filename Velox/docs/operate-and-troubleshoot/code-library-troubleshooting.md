@@ -4,7 +4,7 @@ description: "Diagnose missing, stale or inaccessible in-product scripting help"
 sidebar_position: 120
 slug: /operations/code-library-troubleshooting
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords:
   - "code-library"
@@ -19,9 +19,9 @@ Use this workflow when Designer **Help > Code Library** is empty/stale, search c
 The local library installed with the relevant Velox executables is authoritative for version-specific availability and declarations. This website is generated from the same source but may reflect a newer repository copy.
 
 1. Record the exact executable/release, host and scripting context (Flow script, Map, Scriptlet or Transport event).
-2. Confirm `C:\ProgramData\Velox\Help\CodeLibrary\_Index.json` and its generated Markdown tree exist and are readable.
+2. In the affected instance’s data folder, confirm that `Help\CodeLibrary\_Index.json` and its reference pages are readable.
 3. Compare Help asset update time/version with the installed executables; do not copy a random library from another environment.
-4. Run `C:\ProgramData\Velox\_Update Velox Data from GIT.bat` using the organisation's approved update procedure to refresh the local governed data, then reopen/refresh the library.
+4. Follow the [local Help update procedure](../technical-reference/update-local-documentation.md) for this installation, then reopen the library.
 5. Search for the class/function and inspect its ancestor path where inherited members are now documented. Hidden ancestor members can appear under generated common source data even though a **common** folder is intentionally not shown in the library/site navigation.
 
 ## Declaration compiles but fails

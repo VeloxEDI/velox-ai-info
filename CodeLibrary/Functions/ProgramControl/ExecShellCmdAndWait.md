@@ -5,8 +5,6 @@ sidebar_position: 5
 classification: public
 status: review-required
 owner: Cam Hart
-last_updated_by: Kevin Tobias
-last_updated: "2026-11-16T23:15:15Z"
 keywords:
   - velox
   - scripting
@@ -23,21 +21,17 @@ function ExecShellCmdAndWait(const aCommand, aParams: string): DWORD;
 
 ### Example
 ```Delphi
-procedure ScriptEvent(var Value: Variant);
+procedure ScriptEvent(var Value: variant);
 var
   ExitCode: DWORD;
 begin
   ExitCode := ExecShellCmdAndWait('C:\Tools\Exporter.exe', '--daily');
+
   if ExitCode = 83569 then
-  begin
-    LogError('Windows could not start the exporter process.');
-    Exit;
-  end;
+    raise Exception.Create('Windows did not start the exporter');
   if ExitCode <> 0 then
-  begin
-    LogError('Exporter exit code: ' + IntToStr(ExitCode));
-    Exit;
-  end;
+    raise Exception.Create('Exporter exit code: ' + IntToStr(ExitCode));
+
   Value := 'Export complete';
 end;
 ```
