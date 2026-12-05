@@ -55,6 +55,7 @@ When using image functions:
 - Insert the smallest relevant declaration or example.
 - Replace sample values with governed configuration; never paste credentials into a script.
 - Confirm parameter and return types.
+- When the editor shows a configured data view, check whether it is the source view or the `D_` destination view before reading a field. For example, a source view described as `OrderHeader` appears as `ORDERHEADER`, and its destination counterpart as `D_ORDERHEADER`. Reading the current record preserves the enclosing Map’s position. Advancing to the end in a field event can skip records that the Map still needs.
 - Review side effects before testing file, command, database or network functions.
 - Compile in the owning context and perform a controlled runtime test.
 - When an example differs from your installed release, check the declaration in **Help > Code Library** and compile in the event that will run it.
