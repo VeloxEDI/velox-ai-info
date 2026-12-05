@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [flow, tutorial, test-run]
 ---
 
-Create a manually run Flow that writes a harmless message to its execution log. This fictional exercise avoids files, databases, commands and Transports.
+Create a manually run Flow with one script step. It writes a message to the execution log. You can complete the exercise without a business-data Connection, file or Transport.
 
 ## Prerequisites
 
@@ -28,7 +28,7 @@ Reopen the Flow. It should contain one active step and have no automatic trigger
 
 1. Select **Test Run** or the controlled manual run action.
 2. Open the execution result and confirm successful status and the tutorial message.
-3. Confirm no file, database, Transport or external endpoint changed.
+3. Confirm the same run contains your tutorial message and has no outbound Transport or business-data step. The saved Flow and its execution log are expected records.
 
 Compile success does not prove runtime behaviour; the execution log is the checkpoint.
 
