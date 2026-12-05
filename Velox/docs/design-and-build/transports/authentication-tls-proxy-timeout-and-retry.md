@@ -33,7 +33,7 @@ Use dedicated credential/key-vault integration where the deployment provides it.
 | Root certificate, client certificate, client key | Empty | File/reference paths required on each runtime host. |
 | Client-key password | Empty | Encrypted persisted secret. |
 | Verify peer / fail without peer / verify once | All three selected | **Verify peer** enables certificate checking for clients using these settings. A failed library check stops the handshake and logs the error and certificate depth. Verify that the intended host and certificate chain succeed from the service account. |
-| Certificate depth | `3` | Verification chain depth where used. |
+| Certificate depth | `5` | The TLS client uses this verification depth when peer verification is enabled. Check the saved value on an existing Transport. |
 | Private key | Empty | Key content/reference for SFTP/OAuth/key paths. Generated key algorithm/size/curve fields are runtime controls rather than normal persisted Transport properties. |
 
 ## Timeouts, proxy, retry and logs

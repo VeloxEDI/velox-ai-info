@@ -26,6 +26,8 @@ File monitoring and Transport processing cross service-account, filesystem, queu
 
 Confirm direction/type, service manager load, credential/auth/TLS/proxy/key/certificate settings and remote availability. Check whether a remote item was downloaded before a local save/move failed. Preserve remote message/file identity and local partial/temp evidence; avoid deleting the remote source until successful local processing is proven.
 
+For missing email attachments, compare the named attachment with the File Connection pattern. In IMAP, check the From and To filters, the custom script’s `Handled` result and the selected mailbox action. In POP3, a message with no matching attachment can still be waiting on the server. Check the [IMAP collection rules](../design-and-build/transports/email/imap-input.md) or [POP3 collection rules](../design-and-build/transports/email/pop3-input.md).
+
 ## Outbound Transport failure
 
 Start from the [Transport Log](transport-logs.md): status, attempts, next attempt, file/message identity, first protocol error and communication trace if enabled. Verify the source file still exists and is the expected content. For HTTP/email/queue/file-transfer timeouts or lost responses, ask the receiver whether it accepted the item before retrying.

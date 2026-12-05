@@ -8,13 +8,13 @@ owner: Cam Hart
 keywords: [MSMQ output, Message Queuing, delivery type, transactional queue]
 ---
 
-MSMQ output adds no published fields beyond the MSMQ base and shared Transport settings.
+Velox reads the current file as text, uses its filename as the MSMQ message label and sends it to the selected queue. A consumer can use that label to correlate the received message with the Transport log.
 
 | Setting | Default | Required decision |
 | --- | --- | --- |
 | Visibility / queue name | Private / empty | Select and verify the exact destination queue. |
 | Delivery type | Express | Choose the required MSMQ delivery mode and confirm persistence expectations. |
-| Use transaction | Cleared | Must match queue type and the required atomicity boundary. |
+| Use transaction | Cleared | When selected the send uses an MSMQ single-message transaction. Confirm that the destination queue supports it. The later consumer has its own processing outcome. |
 | Direct format / type | Cleared / OS | Use only when the deployment requires direct format names. |
 | Authenticate | Cleared | Requires compatible MSMQ/Windows security configuration. |
 

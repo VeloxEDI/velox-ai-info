@@ -32,7 +32,7 @@ end;
 
 `Email` returns the current inbound or processing-context email message, or `nil` when the script is not running with an email message. Check for `nil` before using it.
 
-Use the returned message to read or change its subject, address lists, body, headers, attachments and message parts. It represents the live message for the current action; changing it affects later email-processing steps. Reading `Email` does not create, send or save a message.
+In the IMAP custom event, `Email` is the retrieved message after the From and To filters pass. Read its subject, headers or attachments before deciding how to process it. Setting the script’s `Handled` flag tells the Transport it has handled this message. The normal attachment loop is skipped and the configured mailbox action still applies. Reading `Email` alone leaves the message unchanged. [IMAP collection rules](https://github.com/VeloxEDI/velox-ai-info/blob/main/Velox/docs/design-and-build/transports/email/imap-input.md)
 
 ### Additional Technical Info
 `Email` is a no-argument Velox scripting helper that returns a live object. It does not copy the object or make the returned reference private to the calling statement.
