@@ -22,6 +22,11 @@ DATA_ProductUom: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_ProductUom, ['ProductNum,integer', 'Code,string,100', 'Uom,string,20', 'UomUnits,integer']);
+  if not DATA_ProductUom.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_ProductUom.Append;
   DATA_ProductUom['ProductNum'].AsInteger := 1001;
   DATA_ProductUom['Code'].AsString := 'CASE';

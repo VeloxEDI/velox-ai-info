@@ -22,9 +22,9 @@ function ExecSQLData(const aDataSet: TvxClientDataSet;
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
-  if ExecSQLData(Data,
+  if ExecSQLData(DATA1,
       'select ItemID, Status from ExampleQueue where Status = ''Ready''') then
-    Value := Data.RecordCount
+    Value := DATA1.RecordCount
   else
     Value := Null;
 end;

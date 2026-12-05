@@ -17,9 +17,12 @@ procedure GetDataFromDest(const aDataSet: TvxClientDataSet;
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
-  GetDataFromDest(Data,
+  GetDataFromDest(DATA1,
     'select DocumentNo, Exported from ExampleTarget where Exported = 0');
-  Value := Data.RecordCount;
+  if Action.ActionStatus and DATA1.Active then
+    Value := DATA1.RecordCount
+  else
+    Value := Null;
 end;
 ```
 

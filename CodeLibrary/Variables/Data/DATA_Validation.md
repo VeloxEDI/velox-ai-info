@@ -22,6 +22,11 @@ DATA_Validation: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Validation, ['RuleCode,string,100', 'Passed,boolean', 'Message,string,500']);
+  if not DATA_Validation.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Validation.Append;
   DATA_Validation['RuleCode'].AsString := 'REQUIRED-CODE';
   DATA_Validation['Passed'].AsBoolean := False;

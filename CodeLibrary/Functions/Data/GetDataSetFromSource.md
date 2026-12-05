@@ -17,9 +17,12 @@ procedure GetDataSetFromSource(const aDataSet: TvxClientDataSet;
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
-  GetDataSetFromSource(Data,
+  GetDataSetFromSource(DATA1,
     'select MessageID, ReceivedAt from ExampleInbound where ReadFlag = 0', 1);
-  Value := Data.RecordCount;
+  if Action.ActionStatus and DATA1.Active then
+    Value := DATA1.RecordCount
+  else
+    Value := Null;
 end;
 ```
 
