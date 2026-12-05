@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: View Processes (ViewProcesses)"
 description: "Source-derived controls and accessibility metadata for ViewProcesses."
-sidebar_position: 78
+sidebar_position: 77
 classification: public
 status: review-required
 owner: Cam Hart

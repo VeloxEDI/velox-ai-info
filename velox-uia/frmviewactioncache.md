@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Action Cache (ViewActionCache)"
 description: "Source-derived controls and accessibility metadata for ViewActionCache."
-sidebar_position: 74
+sidebar_position: 73
 classification: public
 status: review-required
 owner: Cam Hart

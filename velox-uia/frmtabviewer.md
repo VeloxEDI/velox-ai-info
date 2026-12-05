@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: frmTabViewer (frmTabViewer)"
 description: "Source-derived controls and accessibility metadata for frmTabViewer."
-sidebar_position: 70
+sidebar_position: 69
 classification: public
 status: review-required
 owner: Cam Hart

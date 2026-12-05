@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Manage Transport Logs (ManageTransportLogs)"
 description: "Source-derived controls and accessibility metadata for ManageTransportLogs."
-sidebar_position: 37
+sidebar_position: 36
 classification: public
 status: review-required
 owner: Cam Hart

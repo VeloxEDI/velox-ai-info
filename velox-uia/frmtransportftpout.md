@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup FTP Transport (frmTransportFTPOut)"
 description: "Source-derived controls and accessibility metadata for frmTransportFTPOut."
-sidebar_position: 83
+sidebar_position: 82
 classification: public
 status: review-required
 owner: Cam Hart

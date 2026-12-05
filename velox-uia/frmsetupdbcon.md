@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup DB Endpoint (SetupDBCon)"
 description: "Source-derived controls and accessibility metadata for SetupDBCon."
-sidebar_position: 52
+sidebar_position: 51
 classification: public
 status: review-required
 owner: Cam Hart

@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup Excel File Definition (SetupFileDefExcel)"
 description: "Source-derived controls and accessibility metadata for SetupFileDefExcel."
-sidebar_position: 56
+sidebar_position: 55
 classification: public
 status: review-required
 owner: Cam Hart

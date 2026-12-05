@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: New Private Key (vxNamer)"
 description: "Source-derived controls and accessibility metadata for vxNamer."
-sidebar_position: 43
+sidebar_position: 42
 classification: public
 status: review-required
 owner: Cam Hart

@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Random Generator (vxRandomize)"
 description: "Source-derived controls and accessibility metadata for vxRandomize."
-sidebar_position: 45
+sidebar_position: 44
 classification: public
 status: review-required
 owner: Cam Hart

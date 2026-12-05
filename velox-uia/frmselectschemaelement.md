@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Select Schema Element (SelectSchemaElement)"
 description: "Source-derived controls and accessibility metadata for SelectSchemaElement."
-sidebar_position: 47
+sidebar_position: 46
 classification: public
 status: review-required
 owner: Cam Hart

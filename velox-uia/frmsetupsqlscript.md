@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: SQL Script (SetupSQLScript)"
 description: "Source-derived controls and accessibility metadata for SetupSQLScript."
-sidebar_position: 67
+sidebar_position: 66
 classification: public
 status: review-required
 owner: Cam Hart

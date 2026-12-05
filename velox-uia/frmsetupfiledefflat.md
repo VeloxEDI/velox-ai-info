@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup Flat File Definition (SetupFileDefFlat)"
 description: "Source-derived controls and accessibility metadata for SetupFileDefFlat."
-sidebar_position: 57
+sidebar_position: 56
 classification: public
 status: review-required
 owner: Cam Hart

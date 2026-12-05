@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Add Token (MCPToken)"
 description: "Source-derived controls and accessibility metadata for MCPToken."
-sidebar_position: 39
+sidebar_position: 38
 classification: public
 status: review-required
 owner: Cam Hart

@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Module Cache (ViewModuleCache)"
 description: "Source-derived controls and accessibility metadata for ViewModuleCache."
-sidebar_position: 77
+sidebar_position: 76
 classification: public
 status: review-required
 owner: Cam Hart

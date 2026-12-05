@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: File Search (FileSearch)"
 description: "Source-derived controls and accessibility metadata for FileSearch."
-sidebar_position: 30
+sidebar_position: 29
 classification: public
 status: review-required
 owner: Cam Hart

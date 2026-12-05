@@ -22,8 +22,11 @@ For an inherited script member, search the member name and check the class hiera
 ## Where updates come from
 
 Selected documentation folders (`CodeLibrary/`, `Velox/docs/` and `velox-uia/`)
-are generated from the internal Velox knowledge base. Edit their sources there.
+are mirrors of the internal Velox knowledge base. Submit corrections to the
+owning source. Its dedicated publisher syncs relevant pushes to source main
+and supports manual dispatch. Public pull requests must leave all three mirrors intact.
 
 Other areas are maintained directly in this repository, including `instructions/`,
 `tools/`, workflows and `DBConKB/`. Shared database knowledge and its detection
 rules are authored as Markdown under `DBConKB/`.
+Staff submit pull requests from a branch. External contributors use a fork.

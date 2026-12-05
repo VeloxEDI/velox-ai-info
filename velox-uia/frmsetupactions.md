@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup Flow (SetupActions)"
 description: "Source-derived controls and accessibility metadata for SetupActions."
-sidebar_position: 49
+sidebar_position: 48
 classification: public
 status: review-required
 owner: Cam Hart

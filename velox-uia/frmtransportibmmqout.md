@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup IBM MQ Transport (frmTransportIBMMQOut)"
 description: "Source-derived controls and accessibility metadata for frmTransportIBMMQOut."
-sidebar_position: 87
+sidebar_position: 86
 classification: public
 status: review-required
 owner: Cam Hart

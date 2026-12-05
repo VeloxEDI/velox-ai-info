@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Select Schema Root Node (XMLSchemaItemSelect)"
 description: "Source-derived controls and accessibility metadata for XMLSchemaItemSelect."
-sidebar_position: 81
+sidebar_position: 80
 classification: public
 status: review-required
 owner: Cam Hart

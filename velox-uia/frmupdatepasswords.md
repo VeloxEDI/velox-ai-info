@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Update passwords (vxUpdatePasswords)"
 description: "Source-derived controls and accessibility metadata for vxUpdatePasswords."
-sidebar_position: 72
+sidebar_position: 71
 classification: public
 status: review-required
 owner: Cam Hart

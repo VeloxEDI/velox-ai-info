@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup Parameter (SetupParam)"
 description: "Source-derived controls and accessibility metadata for SetupParam."
-sidebar_position: 64
+sidebar_position: 63
 classification: public
 status: review-required
 owner: Cam Hart

@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: System Connections (ViewSysCons)"
 description: "Source-derived controls and accessibility metadata for ViewSysCons."
-sidebar_position: 79
+sidebar_position: 78
 classification: public
 status: review-required
 owner: Cam Hart

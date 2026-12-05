@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup DB Definition (SetupDBDef)"
 description: "Source-derived controls and accessibility metadata for SetupDBDef."
-sidebar_position: 53
+sidebar_position: 52
 classification: public
 status: review-required
 owner: Cam Hart

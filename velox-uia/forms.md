@@ -12,7 +12,7 @@ public_export: velox-uia
 
 # Form index
 
-87 forms and 2060 effective metadata entries (including inherited entries). Read [Using this reference](index.md) first. Search this folder by caption, component name or AutomationId, then read only the relevant form page.
+86 forms and 2053 effective metadata entries (including inherited entries). Read [Using this reference](index.md) first. Search this folder by caption, component name or AutomationId, then read only the relevant form page.
 
 10 forms have [runtime observations](runtime-checks.md); each observation covers only its stated build and selected states. Source regeneration does not repeat those live checks. All other forms remain uninspected.
 
@@ -38,7 +38,6 @@ Scope: text DFM resources and paired Pascal units under Velox Forms, excluding A
 | [Create XSD from XML](frmcreatexsd.md) | TvxCreateXSD | Forms/frmCreateXSD.dfm | 13 | [Selected states inspected](runtime-checks.md#frmcreatexsd) |
 | [Import Fields](frmcsvimporter.md) | TfrmCSVImporter | Forms/frmCSVImporter.dfm | 11 | Not inspected |
 | [Database Explorer](frmdatabaseexplorer.md) | TDatabaseExplorer | Forms/frmDatabaseExplorer.dfm | 17 | Not inspected |
-| [Database Update Required](frmdatabaseupgrade.md) | TDatabaseUpgrade | Forms/frmDatabaseUpgrade.dfm | 15 | Not inspected |
 | [Email Progress](frmemailprogress.md) | TEmailProgress | Forms/frmEmailProgress.dfm | 4 | Not inspected |
 | [File Search](frmfilesearch.md) | TFileSearch | Forms/frmFileSearch.dfm | 15 | [Selected states inspected](runtime-checks.md#frmfilesearch) |
 | [Login to Velox Central](frmlicensing.md) | TLicensing | Forms/frmLicensing.dfm | 20 | Not inspected |
@@ -71,7 +70,7 @@ Scope: text DFM resources and paired Pascal units under Velox Forms, excluding A
 | [Setup JSON File Definition](frmsetupfiledefjson.md) | TSetupFileDefJSON | Forms/frmSetupFileDefJSON.dfm | 30 | Not inspected |
 | [Setup XML File Definitions](frmsetupfiledefxml.md) | TSetupFileDefXML | Forms/frmSetupFileDefXML.dfm | 44 | Not inspected |
 | [Setup Folder](frmsetupfolder.md) | TSetupFolder | Forms/frmSetupFolder.dfm | 28 | Not inspected |
-| [General Setup](frmsetupgeneral.md) | TSetupGeneral | Forms/frmSetupGeneral.dfm | 209 | [Selected states inspected](runtime-checks.md#frmsetupgeneral) |
+| [General Setup](frmsetupgeneral.md) | TSetupGeneral | Forms/frmSetupGeneral.dfm | 217 | [Selected states inspected](runtime-checks.md#frmsetupgeneral) |
 | [Configure Map Script](frmsetupmapdesign.md) | TSetupMapDesign | Forms/frmSetupMapDesign.dfm | 14 | Not inspected |
 | [Setup Maps](frmsetupmaps.md) | TSetupMaps | Forms/frmSetupMaps.dfm | 21 | Not inspected |
 | [Setup Parameter](frmsetupparams.md) | TSetupParam | Forms/frmSetupParams.dfm | 10 | Not inspected |

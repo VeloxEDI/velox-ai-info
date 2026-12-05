@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup Folder (SetupFolder)"
 description: "Source-derived controls and accessibility metadata for SetupFolder."
-sidebar_position: 60
+sidebar_position: 59
 classification: public
 status: review-required
 owner: Cam Hart

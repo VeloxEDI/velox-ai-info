@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup IMAP Transport (frmTransportIMAP)"
 description: "Source-derived controls and accessibility metadata for frmTransportIMAP."
-sidebar_position: 88
+sidebar_position: 87
 classification: public
 status: review-required
 owner: Cam Hart

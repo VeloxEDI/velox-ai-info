@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup XML File Definitions (SetupFileDefXML)"
 description: "Source-derived controls and accessibility metadata for SetupFileDefXML."
-sidebar_position: 59
+sidebar_position: 58
 classification: public
 status: review-required
 owner: Cam Hart

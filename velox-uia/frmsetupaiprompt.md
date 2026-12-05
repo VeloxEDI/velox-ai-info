@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup AI Prompt (SetupAIPrompt)"
 description: "Source-derived controls and accessibility metadata for SetupAIPrompt."
-sidebar_position: 50
+sidebar_position: 49
 classification: public
 status: review-required
 owner: Cam Hart

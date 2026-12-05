@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Transport Cache (ViewTransportCache)"
 description: "Source-derived controls and accessibility metadata for ViewTransportCache."
-sidebar_position: 80
+sidebar_position: 79
 classification: public
 status: review-required
 owner: Cam Hart

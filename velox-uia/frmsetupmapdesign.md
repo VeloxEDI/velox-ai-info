@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Configure Map Script (SetupMapDesign)"
 description: "Source-derived controls and accessibility metadata for SetupMapDesign."
-sidebar_position: 62
+sidebar_position: 61
 classification: public
 status: review-required
 owner: Cam Hart

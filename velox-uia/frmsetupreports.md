@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup Reports (SetupReports)"
 description: "Source-derived controls and accessibility metadata for SetupReports."
-sidebar_position: 65
+sidebar_position: 64
 classification: public
 status: review-required
 owner: Cam Hart

@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Manage Logs (ManageLogs)"
 description: "Source-derived controls and accessibility metadata for ManageLogs."
-sidebar_position: 35
+sidebar_position: 34
 classification: public
 status: review-required
 owner: Cam Hart

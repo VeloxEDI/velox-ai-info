@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Updating Modules (ModuleSwitch)"
 description: "Source-derived controls and accessibility metadata for ModuleSwitch."
-sidebar_position: 40
+sidebar_position: 39
 classification: public
 status: review-required
 owner: Cam Hart

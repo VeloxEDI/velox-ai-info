@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup MSMQ In Transport (frmTransportMSMQIn)"
 description: "Source-derived controls and accessibility metadata for frmTransportMSMQIn."
-sidebar_position: 91
+sidebar_position: 90
 classification: public
 status: review-required
 owner: Cam Hart

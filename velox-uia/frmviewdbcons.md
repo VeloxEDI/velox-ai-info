@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: DB Con Connections (ViewDBCons)"
 description: "Source-derived controls and accessibility metadata for ViewDBCons."
-sidebar_position: 75
+sidebar_position: 74
 classification: public
 status: review-required
 owner: Cam Hart

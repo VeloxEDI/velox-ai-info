@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup SMTP Transport (frmTransportSMTP)"
 description: "Source-derived controls and accessibility metadata for frmTransportSMTP."
-sidebar_position: 96
+sidebar_position: 95
 classification: public
 status: review-required
 owner: Cam Hart

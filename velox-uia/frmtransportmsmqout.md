@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup MSMQ Out Transport (frmTransportMSMQOut)"
 description: "Source-derived controls and accessibility metadata for frmTransportMSMQOut."
-sidebar_position: 92
+sidebar_position: 91
 classification: public
 status: review-required
 owner: Cam Hart

@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup JSON File Definition (SetupFileDefJSON)"
 description: "Source-derived controls and accessibility metadata for SetupFileDefJSON."
-sidebar_position: 58
+sidebar_position: 57
 classification: public
 status: review-required
 owner: Cam Hart

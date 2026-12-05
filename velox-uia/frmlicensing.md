@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Login to Velox Central (Licensing)"
 description: "Source-derived controls and accessibility metadata for Licensing."
-sidebar_position: 31
+sidebar_position: 30
 classification: public
 status: review-required
 owner: Cam Hart

@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup Maps (SetupMaps)"
 description: "Source-derived controls and accessibility metadata for SetupMaps."
-sidebar_position: 63
+sidebar_position: 62
 classification: public
 status: review-required
 owner: Cam Hart

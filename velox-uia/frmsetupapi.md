@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup API (SetupAPI)"
 description: "Source-derived controls and accessibility metadata for SetupAPI."
-sidebar_position: 51
+sidebar_position: 50
 classification: public
 status: review-required
 owner: Cam Hart

@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup File Endpoint (SetupFileCon)"
 description: "Source-derived controls and accessibility metadata for SetupFileCon."
-sidebar_position: 54
+sidebar_position: 53
 classification: public
 status: review-required
 owner: Cam Hart

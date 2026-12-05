@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup Scriptlet (SetupScriptlet)"
 description: "Source-derived controls and accessibility metadata for SetupScriptlet."
-sidebar_position: 66
+sidebar_position: 65
 classification: public
 status: review-required
 owner: Cam Hart

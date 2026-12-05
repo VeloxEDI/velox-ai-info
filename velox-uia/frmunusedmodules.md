@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Unused Modules (UnusedModules)"
 description: "Source-derived controls and accessibility metadata for UnusedModules."
-sidebar_position: 71
+sidebar_position: 70
 classification: public
 status: review-required
 owner: Cam Hart

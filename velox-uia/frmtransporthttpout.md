@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup HTTP Transport (frmTransportHTTPOut)"
 description: "Source-derived controls and accessibility metadata for frmTransportHTTPOut."
-sidebar_position: 85
+sidebar_position: 84
 classification: public
 status: review-required
 owner: Cam Hart

@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Please enter your password (vxServicePassword)"
 description: "Source-derived controls and accessibility metadata for vxServicePassword."
-sidebar_position: 48
+sidebar_position: 47
 classification: public
 status: review-required
 owner: Cam Hart

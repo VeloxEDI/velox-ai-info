@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup EDI File Definition (SetupFileDefEDI)"
 description: "Source-derived controls and accessibility metadata for SetupFileDefEDI."
-sidebar_position: 55
+sidebar_position: 54
 classification: public
 status: review-required
 owner: Cam Hart

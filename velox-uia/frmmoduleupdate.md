@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Updating Modules (ModuleUpdate)"
 description: "Source-derived controls and accessibility metadata for ModuleUpdate."
-sidebar_position: 42
+sidebar_position: 41
 classification: public
 status: review-required
 owner: Cam Hart

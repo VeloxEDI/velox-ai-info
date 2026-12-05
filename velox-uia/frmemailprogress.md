@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Email Progress (EmailProgress)"
 description: "Source-derived controls and accessibility metadata for EmailProgress."
-sidebar_position: 29
+sidebar_position: 28
 classification: public
 status: review-required
 owner: Cam Hart

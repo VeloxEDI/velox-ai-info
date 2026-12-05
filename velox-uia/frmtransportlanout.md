@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup LAN Transport (frmTransportLANOut)"
 description: "Source-derived controls and accessibility metadata for frmTransportLANOut."
-sidebar_position: 90
+sidebar_position: 89
 classification: public
 status: review-required
 owner: Cam Hart

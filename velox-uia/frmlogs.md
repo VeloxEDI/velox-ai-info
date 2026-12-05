@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Log (Logs)"
 description: "Source-derived controls and accessibility metadata for Logs."
-sidebar_position: 32
+sidebar_position: 31
 classification: public
 status: review-required
 owner: Cam Hart

@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Script Editor (ScriptEditor)"
 description: "Source-derived controls and accessibility metadata for ScriptEditor."
-sidebar_position: 46
+sidebar_position: 45
 classification: public
 status: review-required
 owner: Cam Hart

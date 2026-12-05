@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Velox Designer (Main)"
 description: "Source-derived controls and accessibility metadata for Main."
-sidebar_position: 33
+sidebar_position: 32
 classification: public
 status: review-required
 owner: Cam Hart

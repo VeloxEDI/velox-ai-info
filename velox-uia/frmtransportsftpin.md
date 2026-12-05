@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup SFTP Transport (frmTransportSFTPIn)"
 description: "Source-derived controls and accessibility metadata for frmTransportSFTPIn."
-sidebar_position: 94
+sidebar_position: 93
 classification: public
 status: review-required
 owner: Cam Hart

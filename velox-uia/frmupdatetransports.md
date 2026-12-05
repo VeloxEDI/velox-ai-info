@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Create transports on flows (vxUpdateTransports)"
 description: "Source-derived controls and accessibility metadata for vxUpdateTransports."
-sidebar_position: 73
+sidebar_position: 72
 classification: public
 status: review-required
 owner: Cam Hart

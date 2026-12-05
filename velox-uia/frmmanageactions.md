@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Manage Flows (ManageActions)"
 description: "Source-derived controls and accessibility metadata for ManageActions."
-sidebar_position: 34
+sidebar_position: 33
 classification: public
 status: review-required
 owner: Cam Hart

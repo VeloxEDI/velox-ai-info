@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: SSL Settings (SSLSettings)"
 description: "Source-derived controls and accessibility metadata for SSLSettings."
-sidebar_position: 69
+sidebar_position: 68
 classification: public
 status: review-required
 owner: Cam Hart

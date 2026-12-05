@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Setup File Endpoint (SetupVariableGroup)"
 description: "Source-derived controls and accessibility metadata for SetupVariableGroup."
-sidebar_position: 68
+sidebar_position: 67
 classification: public
 status: review-required
 owner: Cam Hart

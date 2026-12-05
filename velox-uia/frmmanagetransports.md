@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Manage Transports (ManageTransports)"
 description: "Source-derived controls and accessibility metadata for ManageTransports."
-sidebar_position: 38
+sidebar_position: 37
 classification: public
 status: review-required
 owner: Cam Hart

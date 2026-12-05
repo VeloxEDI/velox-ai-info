@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Convert PFX Certificate (PFXConverter)"
 description: "Source-derived controls and accessibility metadata for PFXConverter."
-sidebar_position: 44
+sidebar_position: 43
 classification: public
 status: review-required
 owner: Cam Hart

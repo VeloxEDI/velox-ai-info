@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Synchronise Module Relations (ModuleSync)"
 description: "Source-derived controls and accessibility metadata for ModuleSync."
-sidebar_position: 41
+sidebar_position: 40
 classification: public
 status: review-required
 owner: Cam Hart

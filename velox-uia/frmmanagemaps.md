@@ -1,7 +1,7 @@
 ---
 title: "Velox UIA: Manage Maps (ManageMaps)"
 description: "Source-derived controls and accessibility metadata for ManageMaps."
-sidebar_position: 36
+sidebar_position: 35
 classification: public
 status: review-required
 owner: Cam Hart
