@@ -30,7 +30,7 @@ If Designer reports a database compatibility problem, choose **Yes** to open Vel
 
 1. Disable or pause new triggers using the environment's approved method, then let in-flight work reach the recorded safe state.
 2. Stop Velox API Service and Velox Service gracefully. Confirm the processes have exited before replacing files.
-3. Apply the approved VxConfig, VxLog and VxData database update scripts in the required order. Record script/version results; do not rely on service startup to upgrade schemas.
+3. Apply the release’s approved database updates to the actual Config, Data and any separately required database roles. Confirm where the installation stores its `VX_LOG*` tables. Record the schema versions and script results before starting services.
 4. Replace the installed binaries and required runtime dependencies with the approved package. Preserve environment-owned configuration rather than overwriting it with sample defaults.
 5. Apply reviewed ProgramData assets selectively. Compare `Connections.json`, schemas, scripts, certificates, templates and custom assets before replacement.
 6. Confirm service image paths, bitness, accounts and `-c`/`-n`/test parameters still match the intended environment.

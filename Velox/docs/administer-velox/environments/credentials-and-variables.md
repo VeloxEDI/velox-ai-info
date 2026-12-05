@@ -23,7 +23,7 @@ Keep endpoint addresses, database credentials, certificates and business variabl
 ## Rules
 
 - Never paste production credentials into test to make a test pass.
-- Store passwords through the Velox control that encrypts them; encryption is not a substitute for access control.
+- Store module credentials in their intended Velox controls. For a Windows service account password change, use the [managed instance password procedure](../../install-and-upgrade/plan/service-accounts.md#update-the-stored-password-for-a-managed-instance).
 - Keep private keys and credential-bearing configuration readable only by the required identities.
 - Use clear environment-specific names and validate actual endpoints after promotion.
 - Treat exports as sensitive: configuration templates can contain dependency and environment information.

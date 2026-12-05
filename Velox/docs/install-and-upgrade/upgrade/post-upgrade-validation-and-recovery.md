@@ -17,8 +17,8 @@ Validate from infrastructure through end-to-end business effect. A running Windo
 3. Confirm VxConfig/VxData access, representative DB/File Connections and required schemas/templates.
 4. Confirm Velox Service and API Service process/status communication. Restart the API Service after endpoint configuration changes.
 5. Run a controlled non-destructive Flow. Inspect its final Flow Log, database/file/report output and any linked Flow result.
-6. If the Flow creates outbound Transport work, inspect the later Transport Log until sent or failed; Flow success alone does not prove delivery.
-7. Validate a schedule, file monitor and REST Flow only when those capabilities are in deployment scope.
+6. If the Flow creates outbound work, follow the linked Transport record. A new Sending record can have zero attempts. Check the final Transport outcome and any receiver acknowledgement the integration requires.
+7. For a staged Test release, confirm Designer is using the candidate executable and [resolved Test resource folders](../plan/runtime-folders.md#locate-files-for-an-isolated-test-candidate). Check schedules, file monitors or REST only if they are part of this deployment.
 8. Re-enable triggers/traffic gradually and monitor errors, queue growth, latency and external acknowledgements.
 
 ## Recovery decision
