@@ -42,7 +42,7 @@ The new-action default is `False`; loaded flow configuration can supply another 
 
 **Implementation**
 
-When true, the manager checks the log cancellation flag after each step. If cancelled, it clears that flag so iteration can continue. If not cancelled, it records that at least one step completed without cancellation. After the loop, it sets cancellation again when no step completed without cancellation.
+The manager checks the worker’s stop request before applying the per-step policy. For a business cancellation it can clear the log flag and allow the next active step to run. If no executed step completed without cancellation, it restores the flag at the end. See [`StopExecution`](../../../../Functions/ProgramControl/StopExecution.md) for a script-requested stop and its scope.
 
 The property is a direct field with no validation, automatic reset per execution or save operation.
 

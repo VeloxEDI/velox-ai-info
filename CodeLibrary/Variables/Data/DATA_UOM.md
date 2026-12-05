@@ -22,6 +22,11 @@ DATA_UOM: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_UOM, ['Num,integer', 'Code,string,50', 'UomCode,string,50', 'Description,string,100']);
+  if not DATA_UOM.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_UOM.Append;
   DATA_UOM['Num'].AsInteger := 1;
   DATA_UOM['Code'].AsString := 'EACH';

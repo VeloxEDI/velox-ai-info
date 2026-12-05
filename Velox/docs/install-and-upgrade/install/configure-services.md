@@ -25,9 +25,9 @@ Select the runtime service for background Flows and Transports, the API service 
 
 | Parameter | Requirement | Effect |
 | --- | --- | --- |
-| `-c <key>` | Required | Selects the named system connection from `Connections.json`. A missing or invalid key prevents normal configuration loading. |
-| `-n <name>` | Required by current startup parameter construction | Distinguishes the service/display identity. Keep names unique and operationally meaningful. |
-| `test` flag/signature | Include only for the intended test service | Selects test database roles and test naming suffixes. Absence selects production. |
+| `-c="Example"` | Required | Selects the key named `Example` in the active connection catalogue. Use the actual instance key. The equals sign and value are part of the same argument. |
+| `-n="Example Integration"` | Required | Supplies the instance display name. Quote names containing spaces. |
+| `-test` | Test service only | Selects Test. Manager includes this standalone flag on a staged Test runtime or API service. Its absence selects Production. |
 
 ## Configure and start
 

@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetDocFID('Purchase Order');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required Document was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

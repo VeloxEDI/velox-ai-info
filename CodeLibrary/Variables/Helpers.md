@@ -21,6 +21,7 @@ Helper variables are no-argument functions that return live objects exposed to V
 - `Sql` provides an action-shared string list for assembling SQL text; it never executes SQL by itself.
 - `Json`, `Json2`, `JsonArray`, `JsonArray2` and `ExtraData` provide independent structured-data workspaces owned by the action.
 - `Hash` exposes the action-shared hashing helper.
+- `AI` returns a blank prompt object shared by scripts on the same action. Use a configured `AI_…` name when you want the saved instructions and schema of a named module. [AI Prompt scripting](../ScriptingGuide.md#use-a-configured-ai-prompt-in-a-script)
 - `Files` exposes scripter-local file search/copy/move state.
 - `XML` exposes one scripter-local XML document.
 - `Http` exposes a stateful HTTP client, either created for the scripter or injected by an HTTP transport.
@@ -30,7 +31,7 @@ Helper variables are no-argument functions that return live objects exposed to V
 
 | Lifetime | Helpers | Consequence |
 |---|---|---|
-| Action-owned and shared across map scripts | `ExtraData`, `Hash`, `Json`, `Json2`, `JsonArray`, `JsonArray2`, `Sql` | Mutations are visible to later scripts using the same action. Do not free the object. |
+| Action-owned and shared across map scripts | `AI`, `ExtraData`, `Hash`, `Json`, `Json2`, `JsonArray`, `JsonArray2`, `Sql` | Later scripts on the same action can see changed state. The action owns the objects. |
 | Scripter-owned | `Files`, `List`, `Text`, `XML`; normally `Http` | The object is created lazily and freed with that scripter. It is not a cross-action cache. |
 | Externally assigned execution context | `Email`, `Request`, `Response`; injected `Http` | The helper does not own the object. It can be absent or replaced between executions; never retain or free it. |
 

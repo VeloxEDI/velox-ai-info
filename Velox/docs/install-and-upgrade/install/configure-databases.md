@@ -19,6 +19,10 @@ Manager uses the database upgrade tool supplied with the selected instance relea
 
 Check the release’s target VxData version before choosing a provider for an existing integration. VxData 1.21 removes several SQL Server routines supplied with 1.20, including `GetShipmentPrice`. The current VxData portal shipment-pricing action calls that procedure. If you use it, verify a compatible pricing solution in Test before upgrading Production.
 
+### Provision a new configuration or reuse an existing one
+
+For a fresh Config role, select an empty target. Manager’s release helper can recognise an already-current Velox configuration. An older configuration needs the update workflow. If Manager cannot read a Velox version from an occupied database, check its path or database name before proceeding. An unreadable version does not identify a fresh database. Check Production and Test separately.
+
 ## Before a manual database deployment
 
 Obtain approved, version-matched VxConfig and VxData creation or upgrade scripts, database names, authentication method, encryption requirements and separate least-privilege runtime credentials. Take restorable backups before changing an existing database.

@@ -26,10 +26,10 @@ Transport Logs are separate from Flow completion and show queued work, attempts,
 
 | Status | Meaning and checks |
 | --- | --- |
-| Sending | A sender has claimed/started work. If stale, check service/thread and remote state before releasing or retrying. |
+| Sending | Eligible for outbound delivery. A newly queued record or one waiting for its next attempt can already show Sending. Check attempts, next-attempt time and related logs before concluding that a sender is active. |
 | Completed | Velox's Transport operation completed according to the protocol adapter. This is not universal business acknowledgement; verify the receiver. |
-| Cancelled | Processing deliberately stopped/cancelled. Read the recorded reason and confirm whether any remote effect began. |
-| Failed | Attempt failed. Review attempt count, next-attempt date, first error and remote state. |
+| Cancelled | A queued record can be marked Cancelled while a sender is already handling it. Check the receiver and related logs before deciding to resend. |
+| Failed | The record reached the configured maximum attempts without a successful send. Inspect the attempt logs and receiver state before choosing another delivery. |
 | Test | Test-path record; do not confuse with production delivery. |
 
 Transport records persist attempts, next-attempt date, handled state/date, save/send-status filters, notification recipients and capture flags. The outbound manager normally polls on the General Setup Transport attempt interval. A future next-attempt value is not a stuck item by itself.

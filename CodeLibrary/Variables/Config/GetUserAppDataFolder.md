@@ -30,7 +30,7 @@ end;
 `GetUserAppDataFolder` re-resolves and attempts to create the current Windows account's Velox local application-data root.
 
 ### Additional Technical Info
-`GetUserAppDataFolder` asks Windows for `CSIDL_LOCAL_APPDATA`, appends Velox's startup-configured folder text and attempts to create the resulting account-specific root.
+`GetUserAppDataFolder` obtains Windows local application data for the executing account. For a relative configured folder it appends the folder text. For an absolute instance data root it takes only the last directory name. For example, `D:\VeloxInstances\Example` uses `Example\` under the account’s local application data.
 
 For an interactive account the default is typically beneath `C:\Users\<account>\AppData\Local\Velox\`. A service resolves the profile of its service identity, not the Designer user's profile. Do not hard-code or compare the example path.
 

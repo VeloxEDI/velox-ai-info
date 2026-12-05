@@ -39,7 +39,7 @@ end;
 ### Additional Technical Info
 `Content` is the retained request-body buffer owned by the [`TVxHTTP`](../../TvxHTTP.md) client. A newly created client contains an empty `TMemoryStream`. Reading the property returns that same live stream; assigning another stream copies bytes into it rather than replacing the object or transferring ownership.
 
-The setter first clears the internal stream, returns for a zero-sized source, otherwise rewinds the source and copies exactly `aValue.Size` bytes. The source and internal stream are both left at their ends after a non-empty copy. A caller can free an independently supplied source after assignment, as in the example. Do not free the stream returned by `Http.Content`; the HTTP client frees it.
+Assigning `Content` clears any prepared multipart form, then clears the internal raw stream. A zero-sized source leaves it empty. Otherwise Velox rewinds the source and copies its full size. The caller retains ownership of the source stream. Calling `Http.Content.Clear` directly clears only the raw stream. Use `Http.Multipart.Clear` to discard prepared form fields.
 
 The setter is not safe for `nil` or self-assignment. `Http.Content := nil` clears the queued body and then raises while reading the nil source. `Http.Content := Http.Content` clears the shared object before measuring it and therefore silently leaves an empty body. To inspect or edit the live buffer, use the returned stream directly; to copy it, use a distinct stream.
 

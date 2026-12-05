@@ -17,7 +17,7 @@ keywords: [MSMQ input, Message Queuing, direct format, transaction]
 | Use direct format name | Cleared | Uses direct format rather than ordinary queue name resolution. |
 | Direct format type | OS | Direct-format variant. |
 | Authenticate | Cleared | MSMQ authentication flag; also configure Windows/queue permissions. |
-| Read timeout | `1` | Receive wait. A source comment notes future zero/unlimited behaviour, so do not assume `0` is currently a monitor-safe indefinite wait. |
+| Read timeout | `1` second | Velox passes the configured seconds multiplied by 1,000 to the receive call. Zero is passed through as zero milliseconds. |
 | After receiving | Nothing | Current enum exposes only no additional post-receive action. |
 
-Test empty queue, one/many messages, transaction compatibility, permissions, poison/invalid messages, timeout and service restart. Establish when a message is removed/committed relative to downstream Flow success and how it is redelivered or dead-lettered; the base setting alone does not prove exactly-once processing.
+A successful receive uses the message label to form the local filename and saves the body as text. Find the download event and saved file, then trace the Flow that processes it. The transaction option requests MSMQ’s ambient transaction mode on receive. Check queue and transaction configuration separately before relying on rollback or redelivery.

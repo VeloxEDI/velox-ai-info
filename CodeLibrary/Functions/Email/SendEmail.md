@@ -34,6 +34,11 @@ begin
     '<p>This is fictional example content.</p>',
     Attachments);
 
+  if not Sent then
+  begin
+    LogError('The notification could not be sent. Check the mail settings and log.');
+    Exit;
+  end;
   Value := Sent;
 end;
 ```
@@ -85,7 +90,7 @@ SendEmailCC(aTo, '', '', aFrom, aFromName, aSubject, aMessageHTML, aAttachment)
 - No CC or BCC list is created by this wrapper.
 - Blank `aFrom` and `aFromName` values fall back independently to their configured General Setup values.
 - If the parsed To list is empty, `AdminEmail` is attempted. A non-empty `OverrideEmail` then clears the To list and replaces it; the override therefore wins over `aTo` and the administrator fallback.
-- A non-empty body is created as an HTML MIME part with `7bit` transfer metadata and no charset assigned by the Velox wrapper. The HTML is neither escaped nor converted from plain text.
+- Explicit HTML is sent as UTF-8 with quoted-printable transfer encoding. Escape dynamic text before placing it inside HTML markup. The plain-text part, when present, uses a separate transfer setting.
 - An empty body uses configured default-body processing when that text is available; its CRLF sequences are changed to `<br>`.
 
 **Edge cases and quirks**

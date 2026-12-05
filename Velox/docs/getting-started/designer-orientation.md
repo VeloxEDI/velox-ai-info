@@ -23,7 +23,7 @@ Velox Designer is the Windows application for configuring and testing integratio
 
 1. Select the test context and read the connection name shown by Designer.
 2. Type part of a module name in the tree search and press **Enter** to search the active environment’s database. **Ctrl+Enter** searches the full navigation tree. Designer highlights matches and brings the first matching Flow into view when it finds one.
-3. Open an existing test Flow read-only and identify its Data, Flow Configuration and Execution settings.
+3. Open an existing Test Flow and find its Data, Flow Configuration and Execution settings. Choose **Show in tree** to reveal the saved Flow in its folder while keeping the editor open. This control becomes available after a new module is saved.
 4. Find its usage and execution-log actions, then close without saving.
 
 Menu availability depends on the selected item, permissions and installed components. Confirm the environment again before opening a matching module for editing.

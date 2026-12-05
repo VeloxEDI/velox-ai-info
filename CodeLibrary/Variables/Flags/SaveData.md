@@ -30,7 +30,7 @@ end;
 
 `SaveData` controls whether the map performs its normal final destination save.
 
-Set it to `False` when the current map must skip saving its destination data. Velox saves only when `SaveData` is `True`, the log status is still successful and `MapTest` is `False`. `Test=True` alone does not suppress this save.
+Set it to `False` to skip the final destination write for this mapping. The standalone **Test Map** already skips that write. A Flow Test Run can reach it, so use an isolated destination for files and other external effects.
 
 It cannot undo explicit SQL, file, HTTP or other effects already performed, and it is not a transaction rollback. Access outside a map context is unsupported.
 
@@ -45,7 +45,7 @@ It cannot undo explicit SQL, file, HTTP or other effects already performed, and 
 
 **Executable effect**
 
-At the end of mapping, Velox calls `Dest.SaveData` only when `SaveData=True`, log status remains successful and `MapTest=False`. `Test=True` does not by itself suppress this final save; MapTest does.
+At the end of mapping, Velox calls `Dest.SaveData` when the worker has no pending cancellation, `SaveData` is true, the log is successful and `MapTest` is false. A successful log alone does not establish that the destination was saved.
 
 **Context and lifecycle**
 
@@ -57,7 +57,7 @@ The owner controls lifetime. Scripts must not retain an address/reference beyond
 
 It cannot undo explicit SQL, file, HTTP or other side effects already performed, and it is not a transaction rollback. Access outside map context is unsupported. A false value can silently discard in-memory mapped output, so log the deliberate reason.
 
-Assignment is in-memory state mutation. It does not authenticate a caller, validate an identifier, persist a row, commit/roll back a transaction or prove an external effect unless the executable-effect section explicitly says otherwise.
+Check the destination after the Flow completes. For a database target, a successful write can still be rolled back when the Flow finishes.
 
 **Related entry**
 

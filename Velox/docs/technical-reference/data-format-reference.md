@@ -28,7 +28,7 @@ keywords: [data-format, xml, json, edi]
 - Treat ignore/continue options as controlled business decisions, not convenient error suppression.
 - Validate the receiving application's interpretation, not only Velox parse success.
 
-For keyed JSON, test that the receiving system can distinguish two records with the same values and different property names. For XML or EDI, check records containing delimiters, escaped characters or values at the configured length limit.
+For text files, include a known non-ASCII value in a BOM-less sample and compare the decoded characters. For Excel, test creation separately from updating an existing workbook. For keyed JSON, verify that two different keys with identical values remain distinguishable. For XML and EDI, test escaped delimiters and a value at the configured length limit.
 
 - [File Definitions](../design-and-build/data-definitions/file/index.md)
 - [Maps](../design-and-build/transformations-output/maps/index.md)

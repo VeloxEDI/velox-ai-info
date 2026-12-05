@@ -16,6 +16,12 @@ A Folder is a module that controls tree organisation and the module types that c
 | Parent folder | Folder identity / unassigned | Creates the organisational hierarchy |
 | Module mask | New folders include Folder, File Connection, DB and File Definitions, inbound and outbound Transports, Report, Variable Group, SQL Script, Scriptlet, Map, Flow and AI Prompt | Check the folder’s enabled module types when an item is missing. An existing folder can have a different saved selection. |
 
+## Move a saved module
+
+1. Open the module in its intended environment. Choose **Show in tree** to see its currently saved location.
+2. In **Folder**, select a destination that accepts the module type, or choose **\<No folder\>** for the group root. When moving a Folder, its own descendants are excluded from the available parents.
+3. Save the module and use **Show in tree** again to check the result. If the destination has become unavailable, Designer keeps the editor open. Select another folder before saving.
+
 ## Naming guidance
 
 - Name objects by stable business/technical purpose rather than a temporary ticket or person's name.

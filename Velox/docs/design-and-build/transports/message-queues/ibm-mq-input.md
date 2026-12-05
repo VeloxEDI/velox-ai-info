@@ -11,10 +11,10 @@ keywords: [IBM MQ input, connection manager, channel, receive buffer]
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Connection manager | Empty | IBM MQ manager/connection identity used by the client. |
-| Queue name | Empty | Inbound queue. |
+| Queue name | Empty | Used for both the IBM MQ client connection-name field and the queue opened for input. Confirm that this mapping fits the deployed client configuration. |
 | Channel name | Empty | Client/server channel. |
 | Receive buffer length | `32768` | Buffer used for received message data. Set only after maximum-message tests; truncation/rejection behaviour must be verified. |
 | After receiving | Nothing | Current enum exposes only no extra post-receive action. |
-| Shared host/port/auth/TLS/timeouts | Base defaults | Configure according to the deployed IBM MQ client/channel policy. |
+| Host and connection policy | Deployment-specific | The shared Host appears in diagnostics. The client connection descriptor takes its connection name from Queue Name. Confirm the queue manager and channel actually reached. |
 
-Verify IBM MQ client availability/architecture on every runtime host, channel authentication/TLS, queue rights, message size/encoding, empty queue, poison messages, network loss and restart. Document when a get becomes final relative to Flow processing and the queue's rollback/redelivery design. Do not infer transactional delivery from the absence of an error.
+Velox reads messages using a five-second wait and asks IBM MQ to convert message data to the queue manager’s character set. A successful read writes the message as a local text file and records a download event. An empty queue after the wait is a normal end to this check. During a Test run, compare a synthetic non-ASCII message with the saved file. Check downstream Flow success separately from the queue read.

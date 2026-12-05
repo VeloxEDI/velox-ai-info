@@ -1,6 +1,6 @@
 ---
 title: "AppDataSchemaPath"
-description: "Returns the shared Velox Schema directory and attempts to create it when missing."
+description: "Locates the Schema folder used by the running Velox instance or isolated Test candidate."
 sidebar_position: 10
 classification: public
 status: review-required
@@ -27,10 +27,11 @@ end;
 
 ### Usage
 
-`AppDataSchemaPath` returns the shared Velox Schema directory and attempts to create it when missing.
+`AppDataSchemaPath` returns the `Schema\` directory with a trailing backslash. Use it to locate schema files for the running instance. When a Test candidate and Production read different schemas, check the path and file version on each host. An isolated Test candidate can use a separate resource root. Read the value in the process that performs the work.
 
 ### Additional Technical Info
-`AppDataSchemaPath` returns the machine-wide directory used for schema resources.
+
+`GetAppDataPath` uses the instance root by default. For a process started with `-test` or `-testonly` and a valid adjacent `TestResourcesFolder.cfg`, it uses the candidate’s resource root for this folder. It attempts to create the subdirectory when missing.
 
 The default path is normally `C:\ProgramData\Velox\Schema\`; it includes a trailing backslash.
 

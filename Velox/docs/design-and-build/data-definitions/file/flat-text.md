@@ -28,8 +28,8 @@ Velox uses one flat File Definition type for delimited text such as CSV and for 
 | **Trim strings** | Cleared | Trims strings in file processing. This is distinct from the inherited **Disable string trim** setting. Test their combined effect. |
 | **Extended characters allowed** | Cleared | Allows extended characters in the file engine. Encoding still has to represent them correctly. |
 | **Auto-detect record delimiter** | Cleared | Attempts to infer record boundaries. Prefer an explicit contract for production. |
-| **Auto-detect encoding** | Selected | Detects input encoding. |
-| **Attempt other encoding** | Selected | Tries alternate encodings after a problem. This may help compatibility but can make a supplier's encoding defect less obvious. |
+| **Auto-detect encoding** | Selected | Recognises UTF-8, UTF-16 little-endian and UTF-16 big-endian byte-order marks (BOMs). Without a recognised BOM, Velox uses the Definition’s file encoding. For a sender using UTF-8 without a BOM, select UTF-8 in the Definition. |
+| **Attempt other encoding** | Selected | Tries an alternate decoder if conversion raises an error. If the selected decoder accepts the bytes but produces the wrong text, the fallback does not run. Check a known non-ASCII field in the result. |
 | **Enable null in data** | Cleared | Permits null bytes/data that would otherwise stop normal loading. Enable only for a documented source contract. |
 
 ## Invalid-data policy

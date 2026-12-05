@@ -17,7 +17,7 @@ Concrete Transports inherit a shared endpoint/security contract, then expose onl
 | Host | Empty | Tag-processed host, URL or server value. Validate the evaluated value and prevent untrusted host substitution. |
 | Port | `0` | Concrete protocols normally override it. Use the approved server port, not only the conventional default. |
 | Authentication type | None | Protocol-dependent authentication mode. |
-| In-process authentication | Cleared | Selects an in-process path where the concrete implementation uses it. |
+| In-process authentication | Cleared | For HTTP, leaving it cleared prepares the selected authentication for the first request. Selecting it lets the client respond when the server challenges the request. Match the setting to the receiving service. |
 | User name | Empty | Tag-processed login. |
 | Password | Empty | Encrypted persisted value, decrypted and tag-processed at runtime. Encryption uses application-held reversible key material; restrict configuration/export/log access. |
 | Client ID, tenant, scope, authorisation URL, token URL | Empty | OAuth metadata used only by supporting implementations. Do not assume that selecting OAuth provides token storage/rotation or gateway enforcement. |
@@ -33,7 +33,7 @@ Use dedicated credential/key-vault integration where the deployment provides it.
 | Root certificate, client certificate, client key | Empty | File/reference paths required on each runtime host. |
 | Client-key password | Empty | Encrypted persisted secret. |
 | Verify peer / fail without peer / verify once | All three selected | **Verify peer** enables certificate checking for clients using these settings. A failed library check stops the handshake and logs the error and certificate depth. Verify that the intended host and certificate chain succeed from the service account. |
-| Certificate depth | `3` | Verification chain depth where used. |
+| Certificate depth | `5` | The TLS client uses this verification depth when peer verification is enabled. Check the saved value on an existing Transport. |
 | Private key | Empty | Key content/reference for SFTP/OAuth/key paths. Generated key algorithm/size/curve fields are runtime controls rather than normal persisted Transport properties. |
 
 ## Timeouts, proxy, retry and logs

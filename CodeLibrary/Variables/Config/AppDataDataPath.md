@@ -1,6 +1,6 @@
 ---
 title: "AppDataDataPath"
-description: "Returns the shared Velox Data directory and attempts to create it when absent."
+description: "Locates the Data folder used by the running Velox instance or isolated Test candidate."
 sidebar_position: 4
 classification: public
 status: review-required
@@ -27,10 +27,11 @@ end;
 
 ### Usage
 
-`AppDataDataPath` returns the shared Velox Data directory and attempts to create it when absent.
+`AppDataDataPath` returns the `Data\` directory with a trailing backslash. Use it for files stored under the instance’s Data directory. A VxData database connection and a `DATA_*` script dataset are separate objects. An isolated Test candidate can use a separate resource root. Read the value in the process that performs the work.
 
 ### Additional Technical Info
-`AppDataDataPath` returns the `Data\` subdirectory of Velox's shared application-data root.
+
+`GetAppDataPath` uses the instance root by default. For a process started with `-test` or `-testonly` and a valid adjacent `TestResourcesFolder.cfg`, it uses the candidate’s resource root for this folder. It attempts to create the subdirectory when missing.
 
 The default installation normally produces `C:\ProgramData\Velox\Data\`. The string ends in a backslash so it can be concatenated with a filename.
 

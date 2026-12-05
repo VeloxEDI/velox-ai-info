@@ -35,7 +35,7 @@ DELETE asks the origin server to apply its defined semantics to the target resou
 
 Use a configured destination and review redirects before deleting a remote resource. Verify the resource’s resulting state before retrying.
 
-The call blocks the script thread. Stored headers, cookies and authentication configuration remain on the client; request content is normally one-shot.
+The call blocks the script thread. It sends no request body. Normal finalisation clears raw bytes. Stored headers, cookies, authentication and multipart form parts remain on the client.
 
 **External references**
 

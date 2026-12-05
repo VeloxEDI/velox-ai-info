@@ -29,15 +29,15 @@ end;
 Sends a synchronous PATCH request with the complete nonempty pending body and captures the response through the shared HTTP pipeline.
 
 ### Additional Technical Info
-`Patch` selects `hmPatch`, stores `aURL`, and synchronously invokes Indy's PATCH overload. If the pending [`Content`](../Properties/Content.md) size is positive, Indy sends the complete stream from position zero; otherwise Velox passes no source stream.
+`Patch` sends a prepared multipart form in preference to the raw [`Content`](../Properties/Content.md) buffer. Without a form, it sends the full nonempty buffer or passes no body when empty. [Multipart request example](../../TvxHTTP.md#send-multipart-form-data)
 
 Velox does not select a patch document format, set `Content-Type`, add `If-Match`, determine whether the server supports PATCH or verify that the modification was applied. Those are endpoint-contract responsibilities. Use the exact media type and precondition expected by the service; PATCH is not inherently idempotent.
 
-The pending body is normally cleared in `finally`, including after operational request failures, and must be loaded again for a retry. An authentication preflight failure can exit before that finaliser and preserve it. Response content is captured and rewound after completion.
+The request normally clears raw content and retains the multipart form. Clear and rebuild the form for an independent operation. An authentication preflight failure can return before sending. Velox captures and rewinds a completed response.
 
 HTTP 4xx/5xx statuses normally remain inspectable through [`Response`](../Properties/Response.md). Network/TLS/proxy/stream errors can raise. Retrying after an ambiguous failure can apply the patch twice; require an idempotency/precondition design before doing so.
 
-The call blocks, inherits persistent headers/cookies/authentication, accepts unrestricted destinations, and uses the current non-validating local SSL configuration.
+The call blocks and reuses headers, cookies and authentication. The local TLS callback stops a handshake when the library’s certificate preverification fails. [Client TLS settings](../Properties/SSLClientType.md)
 
 **External references**
 

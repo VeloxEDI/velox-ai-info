@@ -22,6 +22,11 @@ DATA_Voyage: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Voyage, ['Code,string,50', 'Description,string,100', 'VesselNum,integer', 'LoadPortNum,integer']);
+  if not DATA_Voyage.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Voyage.Append;
   DATA_Voyage['Code'].AsString := 'VOYAGE-001';
   DATA_Voyage['Description'].AsString := 'Example voyage';

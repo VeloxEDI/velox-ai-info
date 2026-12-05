@@ -41,6 +41,10 @@ Flow settings control whether SQL, HTTP communications, Transport trace and file
 
 Persisted log-item descriptions can be truncated (the SQL Server 2014 support mode uses a shorter limit), while fuller exception/object detail may exist in the saved module representation. Do not infer missing text from a truncated grid row.
 
+## Match a notification to a run
+
+Use the connection, Test marker where present, **Log Num** and start time in the notification to locate the same run. The HTML detail highlights user Error and Issue lines. System errors and other messages can still explain the cause, so read the complete sequence. SQL or exception text shown literally in the email can contain sensitive values.
+
 ## Escalation evidence
 
 Provide the log number, Flow identity, trigger/executer, start/end time, final status, first causal item, relevant file/Transport IDs and sanitised downstream evidence. Never include credentials or unredacted payloads.

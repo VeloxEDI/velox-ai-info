@@ -20,8 +20,8 @@ Use an **AI Prompt** when a Velox script needs to send instructions and input to
 
 ## Verify from a Test Flow
 
-Use the prompt’s displayed scripting code in the calling event. `AI_ClassifySample.Request('Count the lines: A, B')` sends text and `AI_ClassifySample.ResponseString` reads the returned assistant text. Test a small synthetic input with a known result. When using a response schema, check the fields and types before using them in a Map, database write or downstream request.
+Use the prompt’s displayed scripting code in the calling event. For example, `AI_ClassifySample.Request('Count the items: A, B')` sends the input and `AI_ClassifySample.ResponseString` reads the returned text. Check for the expected answer of two in the format your instructions specify. If using a schema, check the fields and types before writing the result downstream.
 
 If the primary request fails or returns no assistant text, Velox can try the configured backup once. Review the Flow log to see whether that happened. Images added for a request are cleared when it finishes, including after a failure. Attach them again if a later request needs them.
 
-See [Velox scripting concepts](../scripting-code-library/scripting-concepts.md) for the containing script and [execution logs](../../operate-and-troubleshoot/execution-logs.md) for the run outcome.
+To choose between a saved prompt and the action’s blank `AI` helper, or to add an image or load a schema file, see [AI Prompt scripting](https://docs.veloxedi.com/code-library/ScriptingGuide#use-a-configured-ai-prompt-in-a-script). Use the [execution log](../../operate-and-troubleshoot/execution-logs.md) to trace a particular run.

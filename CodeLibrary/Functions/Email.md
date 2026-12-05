@@ -13,7 +13,7 @@ keywords:
   - attachments
 ---
 
-The Email group contains one format check and three message-sending procedures. Use it when a mapping must make a preliminary decision about email-like text or deliberately deliver an HTML notification through the email service configured for the active Velox environment.
+Use the email functions to check an address’s text format or send an HTML message from a Velox script. The three send functions use General Setup for the selected environment and return a Boolean.
 
 ## Common tasks
 
@@ -37,4 +37,4 @@ Function arguments are evaluated before the send procedure runs. Building an add
 - Email is not transactional with database or mapping work. A later map failure does not recall a message already accepted by the external service.
 - Avoid retry designs that can send duplicates. Use flow identity or another idempotency mechanism appropriate to the integration.
 
-The child pages are authoritative for exact side effects and error handling; do not infer equivalent overloads merely because all three procedure names begin with `SendEmail`.
+Before a test send, check the environment’s recipient override. A non-blank override replaces all To, CC and BCC recipients. An accepted send can still require confirmation from the mail system or recipient. [Email and SMTP settings](https://github.com/VeloxEDI/velox-ai-info/blob/main/Velox/docs/administer-velox/general-setup/email-and-smtp.md)

@@ -59,7 +59,7 @@ The list is a set of implementation methods, not a product/version support matri
 | **Disconnect after use** | Cleared | Disconnects the assigned SQL connection when the DB Connection instance is released. This applies to temporary DB Connections used by Sub Actions and Flows called through `ExecuteFlow`, reducing retained sessions at the cost of reconnect overhead on the next use. |
 | **Other parameters** | Empty | Extra provider parameters. Review every entry and keep secrets out of documentation. |
 | **Persistent connection** | Cleared | Enables persistent/pooling behaviour. Minimum and maximum connections both default to `0`; tune only with measured concurrency tests. |
-| **Maximum transactions per update** | `0` | Shared update limit. Use a non-default only when the integration's transaction design defines it. |
+| **Flag records “as processed” in groups of** (`MaxTranPerUpdate`) | `0` | Sets the number of IDs grouped into each processed-flag update. Zero keeps them together. A destination script using `ExecSQLDestForList` also uses this size for each SQL statement. Check the Flow’s transaction outcome separately. |
 | **Disable transactions** | Cleared | Removes normal transaction handling and therefore rollback protection. |
 | **Read / write isolation** | Read Committed | Both default to Read Committed. Other UI values are Repeatable Read and Read Uncommitted; provider semantics and support vary. |
 

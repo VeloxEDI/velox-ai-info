@@ -1,6 +1,6 @@
 ---
 title: "AppDataCookiePath"
-description: "Returns the shared Velox Cookies directory, creating its directory tree when required."
+description: "Locates the Cookies folder used by the running Velox instance or isolated Test candidate."
 sidebar_position: 3
 classification: public
 status: review-required
@@ -27,10 +27,11 @@ end;
 
 ### Usage
 
-`AppDataCookiePath` returns the shared Velox Cookies directory, creating its directory tree when required.
+`AppDataCookiePath` returns the `Cookies\` directory with a trailing backslash. Use it to locate the instance’s cookie files. Treat their contents as credentials when handling support evidence. An isolated Test candidate can use a separate resource root. Read the value in the process that performs the work.
 
 ### Additional Technical Info
-`AppDataCookiePath` returns the shared Velox directory intended for persisted HTTP cookie data.
+
+`GetAppDataPath` uses the instance root by default. For a process started with `-test` or `-testonly` and a valid adjacent `TestResourcesFolder.cfg`, it uses the candidate’s resource root for this folder. It attempts to create the subdirectory when missing.
 
 With the default root it normally returns `C:\ProgramData\Velox\Cookies\`, including the final backslash.
 

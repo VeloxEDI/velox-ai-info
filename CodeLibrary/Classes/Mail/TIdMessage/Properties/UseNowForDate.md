@@ -29,7 +29,7 @@ end;
 
 ### Usage
 
-`UseNowForDate` exposes whether Date is the zero sentinel and controls whether generation reads the current clock repeatedly or captures it once.
+Read `UseNowForDate` to see whether the message date comes from the clock each time the header is generated. Set it to `False` to capture the current time once. To supply a specific timestamp, assign `Date` directly.
 
 ### Additional Technical Info
 `UseNowForDate` controls whether normal message generation uses a stored [`Date`](Date.md) or reads the current local clock. It is not backed by its own Boolean field. Its getter is exactly equivalent to:
@@ -38,7 +38,7 @@ end;
 Result := Msg.Date = 0;
 ```
 
-The setter changes Date only when the requested Boolean differs from the current derived state:
+The installed Indy class publishes this property, so PascalScript can resolve it through the class’s published-property information. The setter changes `Date` only when the requested Boolean differs from the current state.
 
 | Assignment | Effect |
 |---|---|

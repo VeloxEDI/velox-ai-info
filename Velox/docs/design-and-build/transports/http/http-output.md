@@ -19,4 +19,6 @@ keywords: [HTTP output, POST, multipart, ContentFieldName, headers]
 | Handle redirects / Follow location | Selected / selected | Redirect handling is active through **Handle redirects**; **Follow location** appears persisted but unused in reviewed initialisation. Test final host and whether authentication/body is replayed. |
 | Connect / read timeout | `15` / `0` | Network waits; a timeout does not prove the server rejected the request. |
 
-Test every configured method/encoding, exact headers/content type, empty/large/binary payloads, 2xx/4xx/5xx, redirect, TLS failures, proxy and ambiguous timeout. Use a request/business idempotency key where the receiver supports it and reconcile before retrying. A successful Flow registration is separate from this HTTP result and a successful HTTP result may still require business response validation. See [Transport operations](../operate-transports.md).
+For the configured Transport, test the selected method and form encoding against the receiver using a synthetic file. Check the field name, content type, HTTP status and receiver response. A timeout can occur after acceptance. Reconcile the receiver’s record before retrying. See [Transport operations](../operate-transports.md).
+
+If a script constructs the request itself, use the scripting client’s [multipart form example](https://docs.veloxedi.com/code-library/Classes/HTTP/TvxHTTP#send-multipart-form-data). Its prepared form stays on the client between calls.

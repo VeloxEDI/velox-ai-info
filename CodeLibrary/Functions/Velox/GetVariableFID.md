@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetVariableFID('Warehouse Code');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required Variable was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

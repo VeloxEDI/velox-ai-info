@@ -12,7 +12,7 @@ keywords:
   - "help"
 ---
 
-The Code Library is the generated scripting reference for functions, classes, variables, events and other declarations available to Velox scripts. [Browse the published Code Library](/code-library/ScriptingGuide) for the latest generated repository reference, and use the copy installed with the Velox version you are configuring when working with a specific installation.
+The Code Library is the generated scripting reference for functions, classes, variables, events and other declarations available to Velox scripts. [Browse the published Code Library](https://docs.veloxedi.com/code-library/ScriptingGuide) for the latest generated repository reference, and use the copy installed with the Velox version you are configuring when working with a specific installation.
 
 ## Open and search the library
 
@@ -57,7 +57,7 @@ When using image functions:
 - Confirm parameter and return types.
 - Review side effects before testing file, command, database or network functions.
 - Compile in the owning context and perform a controlled runtime test.
-- Do not copy the generated reference into user documentation; keep the generated library as the signature authority.
+- When an example differs from your installed release, check the declaration in **Help > Code Library** and compile in the event that will run it.
 
 ## Troubleshooting
 

@@ -15,7 +15,7 @@ Velox integrations are assembled from reusable modules and executed as Flows. Un
 
 ## Modules
 
-A **module** is a saved, reusable configuration object. Modules have an identity and name, can be related to other modules, and can be active or archived. The main user-facing types include Connections, Definitions, Maps, Reports, Transports, Variable Groups, Scriptlets, SQL Scripts, APIs and Flows.
+A **module** is a saved, reusable configuration object. Modules have an identity and name, can refer to other modules, and can be active or archived. Common types include Connections, Definitions, Maps, Reports, Transports, Variable Groups, Scriptlets, SQL Scripts, [AI Prompts](../design-and-build/transformations-output/ai-prompts.md), APIs and Flows.
 
 Modules are stored in the selected Velox configuration database. Reuse avoids repeating settings, but a change can affect every configuration that refers to that module. Check usage before changing, archiving or deleting shared configuration.
 

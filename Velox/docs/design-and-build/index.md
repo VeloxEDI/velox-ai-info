@@ -17,4 +17,4 @@ Build Velox integrations from reusable modules rather than starting with an isol
 5. Exchange data through the [Transport guide](transports/index.md), or expose a REST Flow through [APIs and OpenAPI](apis-and-openapi/index.md).
 6. Test in the correct context, inspect the Flow Log and verify actual output. For outbound work, also verify the later Transport Log result.
 
-Use [Connect and define data](data-overview.md) for the preserved former design entry route.
+For the steps to connect a database or file source to its Definition, start with [Connect and define data](data-overview.md).

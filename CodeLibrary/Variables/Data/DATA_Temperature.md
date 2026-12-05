@@ -22,6 +22,11 @@ DATA_Temperature: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Temperature, ['Num,integer', 'Description,string,100', 'DefaultTemp,double']);
+  if not DATA_Temperature.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Temperature.Append;
   DATA_Temperature['Num'].AsInteger := 1;
   DATA_Temperature['Description'].AsString := 'Example controlled range';

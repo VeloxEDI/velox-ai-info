@@ -32,4 +32,4 @@ Treat shared variables and Scriptlets as dependencies. Review their callers and 
 
 ## Reference availability
 
-Designer provides the Code Library from **Help > Code Library**, and scripting editors expose relevant reference entries. You can also [browse the published Code Library](/code-library/ScriptingGuide). The installed library remains the correct reference for the exact Velox version being configured.
+Designer provides the Code Library from **Help > Code Library**, and scripting editors expose relevant reference entries. You can also [browse the published Code Library](https://docs.veloxedi.com/code-library/ScriptingGuide). The installed library remains the correct reference for the exact Velox version being configured.

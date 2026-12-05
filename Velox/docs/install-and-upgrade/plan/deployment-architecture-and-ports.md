@@ -33,7 +33,7 @@ Record every port in the environment runbook. Velox does not define the database
 | Velox API listener | General Setup `VeloxAPIPort`; default `8359` | The API Service falls back to `8359` when the stored port is `0`. Restart the API Service after endpoint/listener changes. |
 | Velox Web URL | General Setup domain and port; default web port `443` | Used to derive the web URL and OpenAPI export location. It is not proof that a web server or TLS termination is configured. |
 | SQL database | `Connections.json` database profile and driver/provider | Designer and services must reach the selected Config/Log/Data roles. |
-| SMTP | General Setup; default SMTP port `587` | Used only when SMTP is active and the chosen authentication/TLS settings are valid. |
+| SMTP | General Setup, normally port `587` on the configured-server path | Check the sending mode first. Direct SMTP Relay uses DNS to find the destination. With relay cleared, Velox uses the configured host and port. [Email and SMTP settings](../../administer-velox/general-setup/email-and-smtp.md) |
 | Proxy | General Setup host/port | Applied by consumers that read the shared proxy configuration. |
 | Transport endpoint | Concrete Transport module | FTP defaults to `21`, SFTP to `22` and POP3 to `110` in reviewed defaults; always use the endpoint owner's approved value. |
 

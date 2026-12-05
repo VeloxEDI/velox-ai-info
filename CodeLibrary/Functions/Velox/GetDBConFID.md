@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetDBConFID('ERP Database');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required Database Connection was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

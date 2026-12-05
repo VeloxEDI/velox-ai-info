@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetActionFID('Daily Import');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required Flow was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

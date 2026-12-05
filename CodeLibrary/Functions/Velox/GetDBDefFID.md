@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetDBDefFID('Order Header Query');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required Database Definition was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

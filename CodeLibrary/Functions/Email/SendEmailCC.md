@@ -38,6 +38,11 @@ begin
     '<p>This is fictional example content.</p>',
     Attachments);
 
+  if not Sent then
+  begin
+    LogError('The notification could not be sent. Check the mail settings and log.');
+    Exit;
+  end;
   Value := Sent;
 end;
 ```
@@ -90,7 +95,7 @@ The script registration binds this identifier to `TvxScripter.SendEmailCC`. The 
 - `aFrom` and `aFromName` fall back independently. You can override the address while retaining the configured display name, or the reverse.
 - A non-empty `OverrideEmail` is an absolute recipient reroute for this path: it removes the supplied To, CC and BCC lists before sending.
 - A non-empty explicit body becomes a multipart message containing an HTML part. The wrapper does not create a plain-text alternative when none already exists.
-- Explicit HTML uses `text/HTML` and `7bit` transfer metadata without assigning a charset in this wrapper. Verify non-ASCII content with the actual receiving systems.
+- Explicit HTML uses a UTF-8 `text/HTML` MIME part with quoted-printable transfer encoding. The sender leaves supplied markup intact. A plain-text alternative, when present, has separate transfer metadata.
 - If `aMessageHTML` is empty, the configured default body is used when available. That default-body path converts CRLF sequences to `<br>` before building the HTML part; the explicit body path does not.
 
 **Edge cases and quirks**

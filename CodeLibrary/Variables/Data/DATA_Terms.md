@@ -22,6 +22,11 @@ DATA_Terms: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Terms, ['Code,string,50', 'Description,string,250']);
+  if not DATA_Terms.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Terms.Append;
   DATA_Terms['Code'].AsString := 'EXAMPLE';
   DATA_Terms['Description'].AsString := 'Configuration-defined terms';

@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetScriptletFID('Normalize Address');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required Scriptlet was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

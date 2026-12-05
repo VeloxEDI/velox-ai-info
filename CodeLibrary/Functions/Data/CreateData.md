@@ -23,11 +23,12 @@ procedure CreateData(const aDataSet: TvxClientDataSet;
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
-  CreateData(Data,
+  CreateData(DATA1,
     ['OrderNo,string,40',
      'Quantity,integer',
      'UnitPrice,double',
      'RequiredDate,date']);
+  Value := DATA1.Active;
 end;
 ```
 
@@ -57,7 +58,7 @@ Use explicit field sizes for text and validate the resulting schema before loadi
 ### Additional Technical Info
 `CreateData` closes and clears a supplied `TvxClientDataSet`, adds fields from a compact Velox definition grammar, and calls `CreateDataSet` to open a new empty in-memory dataset.
 
-The example uses a context-provided dataset name and fictional fields. Replace `Data` with a dataset available in the current script context. It is source-reviewed and was not executed by the documentation workflow.
+The example uses the action-owned `DATA1` workspace and returns whether it opened. Check `Active` before appending. Recreating this workspace replaces any rows already held there.
 
 **Field-definition grammar**
 

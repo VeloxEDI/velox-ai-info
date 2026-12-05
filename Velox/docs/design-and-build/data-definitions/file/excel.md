@@ -14,10 +14,10 @@ An Excel File Definition reads or writes workbook data through designed workshee
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| **Auto-detect Excel format** | Selected | Detects the workbook format, including from the applicable file/output name. Verify both `.xls` and `.xlsx` behaviour if both are accepted. |
+| **Auto-detect Excel format** | Selected | For output, Velox examines the template’s `.xls` or `.xlsx` extension when a template is supplied. With no template it reopens an existing workbook. For a brand-new file without a template, **Excel format** determines what is written. |
 | **Excel format** | XLSX | Explicit workbook format when auto-detection is not used. The legacy Excel enum maps to the current Excel-file type during loading. |
 | **Excel password** | Empty | Workbook password. Source review shows this value is persisted as a plain string rather than through the encrypted password pattern used by DB Connections. Do not use a sensitive reusable password; tightly restrict configuration/export access. |
-| **Excel template** | Empty | Output template reference/content. Runtime use is template-dependent; keep the approved template available on every runtime host and regression-test generated workbooks. |
+| **Excel template** | Empty | Path to the workbook used as the basis for each new output. A specified template must exist and open under the runtime account. |
 | **File encoding/BOM** | Inherited | Text-file settings exist on the shared class but do not replace workbook-format handling. Do not reason about XLSX as plain delimited text. |
 
 :::warning Workbook passwords are not protected secret storage
@@ -33,4 +33,6 @@ The current Excel password property is saved without the shared Velox connection
 5. If writing from a template, test on every runtime host and retain the governed template alongside deployment configuration.
 6. Open generated output in an independent reader and compare sheet names, ranges, values, formats and formulas required by the contract.
 
-Do not infer data types only from cell display formatting. Test actual underlying values, date serials and locale-dependent numbers. A workbook that opens successfully can still map the wrong range or silently produce blanks. Use [Check Usage](../../../administer-velox/modules-and-folders/index.md) before changing a shared worksheet, field or template.
+For a first export to `Example.xls` without a template, choose **XLS** explicitly. The `.xls` suffix alone does not switch the new workbook from the XLSX default. Test with the destination absent and again with an existing workbook if your Flow supports both.
+
+Compare the underlying cell values as well as their display formatting, especially for dates and numbers. Use [Check Usage](../../../administer-velox/modules-and-folders/index.md) before changing a shared worksheet, field or template.
