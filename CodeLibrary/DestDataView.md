@@ -1,17 +1,15 @@
 ### Example
+
 ```Delphi
-procedure ScriptEvent(var Value: variant);
+procedure ScriptEvent(var Value: Variant);
 begin
-  //Loop the dataset and read the value of a field from the dataset
-  while not %s.Eof do
-  begin
-    if %s['FieldName'].Value = 'ABC' then
-      LogInfo('The fields value is equal to ABC');
-    %s.Next;
-  end;	  
+  Value := Null;
+  if %s.Eof then Exit;
+  if not %s.FieldExists('ExampleCode') then Exit;
+  Value := %s['ExampleCode'].Value;
 end;
 ```
 
-### Description
+### Usage
 
-This variable of %s type provides access to the source dataset so you can read the records and field data.
+Read the current record in the destination view of type `%s`. Replace `ExampleCode` with a field from the destination Definition. The example leaves the cursor where it is and returns Null when there is no current record or the optional field is absent. Reading a destination row here does not establish that it has been saved.
