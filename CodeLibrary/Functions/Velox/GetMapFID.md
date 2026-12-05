@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetMapFID('Import Customer Order');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required Map was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

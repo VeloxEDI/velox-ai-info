@@ -33,47 +33,12 @@ end;
 
 ### Usage
 
-`StopStep` aliases CancelExecution, cancelling every view and field in the current map without cancelling the enclosing flow.
-
-**Exact behaviour**
-
-| Current map context | Effect |
-|---|---|
-| Field map | Cancels every view and every field in the field's containing map. |
-| View map | Cancels every view and every field in the view's containing map. |
-| Other or absent | No operation and no diagnostic. |
-
-The active mapping loop observes the changed flags after the script returns. The call does not immediately leave the current script, so use `Exit` when subsequent statements must not run.
+Use `StopStep` in a mapping event when the rest of the **entire map** should be skipped. A call in a single field reaches sibling fields and other views. For a field that merely needs a different value, assign `Value` and return from the event.
 
 ### Additional Technical Info
-`StopStep` is a compatibility name for [`CancelExecution`](CancelExecution.md). Its implementation consists solely of calling `CancelExecution`; it has no separate concept of an action step and does not set the enclosing flow log's cancellation flag.
 
-The name is misleading in both directions: the operation does not identify one configured action step, but it does cancel more than the current field or view. From either supported context it obtains the containing `TvxMap` and cancels every view and field in that map. Outside those contexts it silently does nothing. The example is fictional and source-reviewed only.
+`StopStep` calls [`CancelExecution`](CancelExecution.md). Each view in the map is marked cancelled, its `Reprocess` flag is cleared and its fields are marked cancelled. Outside a field or view mapping event the call has no effect. The Flow keeps its current log status.
 
-**Important limitations**
-
-- It does not identify one configured action step; it applies map-wide cancellation flags.
-- It does not set `Log.IsCancelled` and therefore does not request that later action items stop.
-- It does not set failure status, add a log message or raise an exception.
-- It does not undo database, file, transport or other side effects.
-- It has no result with which to detect an unsupported context.
-
-For a flow-level cancellation signal, use [`StopExecution`](StopExecution.md), [`StopAction`](StopAction.md) or [`StopFlow`](StopFlow.md). Even those procedures do not unwind the script, so explicit script control flow remains necessary.
-
-**Implementation**
-
-```Delphi
-procedure TvxScripter.StopStep;
-begin
-  CancelExecution;
-end;
-```
-
-This direct wrapper is why all behavioural changes and quirks of `CancelExecution` also apply to `StopStep`.
-
-**Related entries**
-
-- [`CancelExecution`](CancelExecution.md) is the underlying implementation.
-- [`StopExecution`](StopExecution.md) combines context cancellation with a flow-log cancellation signal.
+Use [`StopExecution`](StopExecution.md) to signal cancellation to the Flow as well. An explicit `Exit` returns from the current script handler in either case.
 
 <small>Created 2026-07-15</small>

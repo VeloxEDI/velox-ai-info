@@ -26,6 +26,11 @@ var
 begin
   // Prefer a typed wrapper when one exists. The table name is trusted code.
   ModuleFID := GetFID('VX_MAP', 'Daily Import');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required Map was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

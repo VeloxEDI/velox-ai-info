@@ -1,6 +1,6 @@
 ---
 title: "AppDataFilePath"
-description: "Returns the shared Velox Files directory, attempting recursive directory creation when needed."
+description: "Locates the Files folder used by the running Velox instance or isolated Test candidate."
 sidebar_position: 5
 classification: public
 status: review-required
@@ -27,10 +27,11 @@ end;
 
 ### Usage
 
-`AppDataFilePath` returns the shared Velox Files directory, attempting recursive directory creation when needed.
+`AppDataFilePath` returns the `Files\` directory with a trailing backslash. Use it to locate files staged for a Flow. Confirm the configured input or output folder before assuming an integration uses this directory. An isolated Test candidate can use a separate resource root. Read the value in the process that performs the work.
 
 ### Additional Technical Info
-`AppDataFilePath` returns Velox's machine-wide `Files\` directory.
+
+`GetAppDataPath` uses the instance root by default. For a process started with `-test` or `-testonly` and a valid adjacent `TestResourcesFolder.cfg`, it uses the candidate’s resource root for this folder. It attempts to create the subdirectory when missing.
 
 The usual default is `C:\ProgramData\Velox\Files\`, including the trailing backslash.
 

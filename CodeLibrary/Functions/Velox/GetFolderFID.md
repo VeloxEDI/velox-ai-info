@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetFolderFID('Order Processing');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required folder was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

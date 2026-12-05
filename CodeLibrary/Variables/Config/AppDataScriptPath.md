@@ -1,6 +1,6 @@
 ---
 title: "AppDataScriptPath"
-description: "Returns the shared Velox Script directory and attempts to create it on demand."
+description: "Locates the Script folder used by the running Velox instance or isolated Test candidate."
 sidebar_position: 11
 classification: public
 status: review-required
@@ -27,10 +27,11 @@ end;
 
 ### Usage
 
-`AppDataScriptPath` returns the shared Velox Script directory and attempts to create it on demand.
+`AppDataScriptPath` returns the `Script\` directory with a trailing backslash. Use it to locate script files supplied for the running instance. If two runs use different script text, compare this result in each executing process. An isolated Test candidate can use a separate resource root. Read the value in the process that performs the work.
 
 ### Additional Technical Info
-`AppDataScriptPath` returns Velox's shared script-resource directory.
+
+`GetAppDataPath` uses the instance root by default. For a process started with `-test` or `-testonly` and a valid adjacent `TestResourcesFolder.cfg`, it uses the candidate’s resource root for this folder. It attempts to create the subdirectory when missing.
 
 The normal default is `C:\ProgramData\Velox\Script\`, with a trailing backslash.
 

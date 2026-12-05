@@ -16,6 +16,12 @@ Velox uses a shared application-data hierarchy for configuration files, runtime 
 
 On a host using Velox Manager, the shared instance catalogue normally lives at `C:\ProgramData\VeloxManager\Config\Connections.json`. The instance data folder below supplies runtime files such as logs, Help and scripts. Older installations can read their connection catalogue from their own data folder. Confirm the active instance and catalogue before editing or restoring configuration.
 
+## Locate files for an isolated Test candidate
+
+Manager can stage a Test release with its own executable and resource folder. A process started with `-test` or `-testonly` reads `TestResourcesFolder.cfg` beside that executable when present. The file must name an existing absolute directory. Supplied scripts, schemas, resources, Excel and data files, plus working files, temporary files, logs, comparison files and cookies, can resolve under that candidate folder. Configuration and certificates keep their instance locations.
+
+If Production and Test appear to read different versions of a file, identify the running executable and inspect its resolved script, schema or log folder. Selecting Test in a running Designer on its own does not load a different startup override.
+
 ## Confirmed shared folders
 
 | Relative path | Purpose | Operational consideration |

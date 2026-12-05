@@ -27,16 +27,11 @@ end;
 
 ### Usage
 
-`GetCommonAppDataFolder` re-resolves and attempts to create the configured machine-wide Velox application-data root.
+Use `GetCommonAppDataFolder` to resolve the instance’s configured root and attempt to create it if absent. Use [AppDataPath](AppDataPath.md) when you only need the root remembered at process startup. Both return a directory with a trailing backslash. Check the result of the file operation when write access matters.
 
 ### Additional Technical Info
-`GetCommonAppDataFolder` asks Windows for the current common application-data directory, appends Velox's startup-configured folder text and attempts to create the result.
 
-Unlike [`AppDataPath`](AppDataPath.md), which returns a startup-cached complete root, this function calls `SHGetFolderPath(CSIDL_COMMON_APPDATA or CSIDL_FLAG_CREATE)` each time. The appended folder text was still cached during startup from executable-adjacent `AppDataFolder.cfg` or default `Velox\`.
-
-On successful Windows lookup, Velox adds a trailing delimiter to the returned common path, appends the configured text, and calls `ForceDirectories` if the result is absent. The Boolean creation result is ignored, so the string can be returned even when the directory was not created. Exceptions propagate. If `SHGetFolderPath` fails, the function silently returns fixed `C:\ProgramData\Velox\` and does not apply custom text in that branch.
-
-The operation is serialized only within the current process by `gPathCritSect`. Other processes can concurrently create/delete the same directory. Windows redirection and ACLs can make the actual common folder differ from a literal `C:\ProgramData` assumption.
+The configured folder text comes from startup. When it is rooted, the function uses its full path directly. For a relative folder, it obtains Windows common application data and appends the folder name. A failed Windows folder lookup returns `C:\ProgramData\Velox\`. A returned path can still be absent or inaccessible to the current Windows account.
 
 **Official references**
 

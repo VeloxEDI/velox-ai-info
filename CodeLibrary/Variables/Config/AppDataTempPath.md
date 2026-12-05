@@ -1,6 +1,6 @@
 ---
 title: "AppDataTempPath"
-description: "Returns Velox's shared persistent Temp directory rather than the operating-system user temp folder."
+description: "Locates the Temp folder used by the running Velox instance or isolated Test candidate."
 sidebar_position: 12
 classification: public
 status: review-required
@@ -27,10 +27,11 @@ end;
 
 ### Usage
 
-`AppDataTempPath` returns Velox's shared persistent Temp directory rather than the operating-system user temp folder.
+`AppDataTempPath` returns the `Temp\` directory with a trailing backslash. Use it as the base for temporary work. Give concurrent attempts distinct file names and clean up only files owned by the calling operation. An isolated Test candidate can use a separate resource root. Read the value in the process that performs the work.
 
 ### Additional Technical Info
-`AppDataTempPath` returns the shared `Temp\` directory under the Velox application-data root.
+
+`GetAppDataPath` uses the instance root by default. For a process started with `-test` or `-testonly` and a valid adjacent `TestResourcesFolder.cfg`, it uses the candidate’s resource root for this folder. It attempts to create the subdirectory when missing.
 
 The default is normally `C:\ProgramData\Velox\Temp\`, including the final backslash.
 

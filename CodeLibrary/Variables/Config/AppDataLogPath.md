@@ -1,6 +1,6 @@
 ---
 title: "AppDataLogPath"
-description: "Returns the shared Velox Log directory and attempts to create the directory tree on demand."
+description: "Locates the Log folder used by the running Velox instance or isolated Test candidate."
 sidebar_position: 6
 classification: public
 status: review-required
@@ -27,10 +27,11 @@ end;
 
 ### Usage
 
-`AppDataLogPath` returns the shared Velox Log directory and attempts to create the directory tree on demand.
+`AppDataLogPath` returns the `Log\` directory with a trailing backslash. Use it to locate filesystem logs for the executing instance. Use the Execution Log when you need the status of a particular Flow attempt. An isolated Test candidate can use a separate resource root. Read the value in the process that performs the work.
 
 ### Additional Technical Info
-`AppDataLogPath` returns the shared directory used for Velox log and diagnostic files.
+
+`GetAppDataPath` uses the instance root by default. For a process started with `-test` or `-testonly` and a valid adjacent `TestResourcesFolder.cfg`, it uses the candidate’s resource root for this folder. It attempts to create the subdirectory when missing.
 
 Under the default installation it normally returns `C:\ProgramData\Velox\Log\`, with a trailing backslash.
 
