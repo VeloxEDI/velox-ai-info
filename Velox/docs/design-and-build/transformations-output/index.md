@@ -17,5 +17,6 @@ Use this branch for reusable logic that consumes Definitions or is referenced by
 | [SQL Script](sql-scripts.md) | Save a named interactive SQL workspace tied to a DB Connection | Saving does not schedule it; the Flow Custom SQL step owns separate SQL text. |
 | [Scriptlet](scriptlets.md) | Share PascalScript include code | Loaded through a thread-safe global cache and referenced by script-aware modules. |
 | [Variable Group](variables.md) | Share governed typed values | Loaded by group code into the variable cache and used by tags/scripts. |
+| [AI Prompt](ai-prompts.md) | Reuse instructions and a response schema from scripts | The calling script initiates the provider request and handles the response. |
 
 Create and test the underlying [Definitions](../data-definitions/index.md) first. Use [Check Usage](../../administer-velox/modules-and-folders/index.md) before modifying shared script text, variable codes or Definition fields.

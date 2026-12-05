@@ -14,7 +14,7 @@ A Folder is a module that controls tree organisation and the module types that c
 | --- | --- | --- |
 | Folder name | string / `New Folder` | Display name used in the Designer tree and propagated to relation/display rows |
 | Parent folder | Folder identity / unassigned | Creates the organisational hierarchy |
-| Module mask | set of module types / reviewed default includes Folder, File Connection, DB/File Definition, inbound/outbound Transport, Report, SQL Script, Scriptlet, Map and Flow | Controls which object types the Folder accepts/displays; availability can vary with the current UI/version |
+| Module mask | New folders include Folder, File Connection, DB and File Definitions, inbound and outbound Transports, Report, Variable Group, SQL Script, Scriptlet, Map, Flow and AI Prompt | Check the folder’s enabled module types when an item is missing. An existing folder can have a different saved selection. |
 
 ## Naming guidance
 

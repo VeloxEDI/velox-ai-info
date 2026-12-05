@@ -11,9 +11,9 @@ keywords:
   - documentation
 ---
 
-Welcome to the Velox reference documentation. Velox is a Windows-based integration platform for connecting systems, transforming structured data and operating repeatable integration Flows.
+Velox connects systems, transforms structured data and runs repeatable integrations on Windows. Choose the task below that matches what you need to do.
 
-This site is primarily a technical reference. For the best experience while designing or editing an integration, open the documentation from **Velox Designer > Help > Code Library**: the Velox application gives you the reference in the context where you are working.
+For scripting declarations, use **Help → Code Library** in Velox Designer. For an AI-assisted investigation, use the [agent task guide](technical-reference/agent-task-guide.md) to trace a configured module to its runtime result.
 
 Use the [published Code Library](/code-library/Intro) to look up a scripting declaration. In Designer, use the installed library to check what is available in your release. If entries are missing or out of date, [check how your installation updates local Help](technical-reference/update-local-documentation.md).
 

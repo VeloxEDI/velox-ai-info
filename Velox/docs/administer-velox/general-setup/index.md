@@ -11,6 +11,19 @@ keywords: [general-setup, configuration, administrator]
 
 General Setup contains configuration shared by the selected Velox context. A change can affect Designer, Velox Service, API Service and multiple integrations.
 
+## Choose what happens when you save
+
+In **Velox → Config GIT**, check the mode for the selected environment. The configuration database holds the saved module. The Git mode determines how its file copy reaches a shared repository.
+
+| Mode | What to expect |
+| --- | --- |
+| None | Normal module saves update the database only. Saving General Setup still writes the agent instructions locally. |
+| Automatic Commit | Velox writes the module copy, commits locally and queues a push when a remote is configured. Check the remote result separately. |
+| Manual Commit | Velox writes the copy. Use **Config → Review Changes** and **Commit GIT** to review the pending files. |
+| Externally Managed | Velox writes the copy. Use your external Git client to review, commit and push. |
+
+If a push fails, reopen the module in the same environment to check the database save. Review the local commit before retrying the push. For site-specific agent instructions and notes, see [Velox MCP](../../technical-reference/velox-mcp.md).
+
 ## Safe workflow
 
 1. Confirm the system connection and test/production context.

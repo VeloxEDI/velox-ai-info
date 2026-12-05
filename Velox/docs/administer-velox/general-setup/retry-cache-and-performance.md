@@ -17,7 +17,7 @@ General Setup supplies defaults/flags used by runtime managers. Flow re-run/retr
 | `CacheManualActions` | Boolean / `false` | Controls manual Flow caching behaviour |
 | `ReloadModuleOnError` | Boolean / `true` | Runtime reload flag; exact points vary and must be tested for the affected module |
 | `MaxWaitBeforeTermination` | seconds / `3600` | Maximum wait in termination-related behaviour; avoid forced stop during long work |
-| `SafeReportProcessing` | Boolean / `false` | Copied into Report runtime processing state |
+| **Infinite Loop Protection** | `1000`, configurable from `1` to `100000` | Limits repeated execution under **Reprocess until Error/Cancelled**. A loop-valve error names the Flow. Inspect what each pass consumed before increasing the limit. |
 
 ## Change safely
 

@@ -10,6 +10,8 @@ keywords: [XML, XSD, namespace, DTD, File Definition, validation]
 
 An XML File Definition turns an XML/XSD contract into Velox dataviews and fields. Schema and namespace settings affect both the design model and runtime output, so preserve the governed XSD and representative instances with the integration contract.
 
+Check the configured length of each string field used by a Map. On input, an oversized decoded value can be shortened to the field length before the dataset receives it. For a field of length 4, test `A&amp;BCD` and inspect the loaded field as well as the input XML. A successful schema check alone cannot confirm that every character reached the destination.
+
 ## Schema and validation
 
 | Setting | Default | Behaviour |

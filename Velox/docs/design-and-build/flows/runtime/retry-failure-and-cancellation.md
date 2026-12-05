@@ -19,7 +19,9 @@ Retry is replay. Before enabling it, identify every effect that can survive a fa
 | **Continue after previous cancellation** | Cleared | Can clear a cancelled step result so later active work runs when implementation conditions allow. Missing earlier output remains missing. |
 | Transport retry | Transport-specific | Retries outbound delivery independently of Flow auto-retry. |
 
-The Designer warns about combining continuous re-run and cancellation continuation. Treat that combination as unsafe until termination has been formally proved.
+**Infinite Loop Protection** in General Setup limits repetition for **Reprocess until Error/Cancelled**. It defaults to 1,000. If the log says the loop valve activated, check which piece of work each iteration consumed and why the stop condition was never reached before raising the limit. A repeating Sub Action resets its current message status for each pass. Use the earlier log entries to see a warning from a previous pass.
+
+The Designer warns about combining continuous re-run and cancellation continuation. Check the stopping condition in Test before using the combination.
 
 ## Failure finalisation
 

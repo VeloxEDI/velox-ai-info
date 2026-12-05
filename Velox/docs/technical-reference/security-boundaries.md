@@ -29,7 +29,7 @@ Velox security is shared across Windows identities, databases, configuration, fi
 ## Product-specific caveats
 
 - Reversible encryption used for stored credentials protects representation, not an attacker with application/configuration access.
-- The reviewed REST dispatcher does not centrally enforce **Allow anonymous**, and generated OpenAPI API-key/bearer schemes do not activate authentication.
+- Velox API Service enforces the Flow’s **Allow anonymous** and **REST Method** settings. A protected Flow requires a configured bearer credential. The gateway credential also identifies the delegated user. Configure and test both hops. [API deployment](../design-and-build/apis-and-openapi/api-deployment.md)
 - Some certificate/verification callbacks and protocol-version labels have implementation limitations documented on the relevant Transport pages; prove the exact deployed handshake.
 - The VxData portal's current internal Velox service client is configured independently from browser TLS; protect that internal network path and validate the deployed architecture.
 

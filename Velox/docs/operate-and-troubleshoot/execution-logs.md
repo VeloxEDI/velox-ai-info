@@ -17,7 +17,7 @@ Flow execution logs show run identity, start/end time, executer, test flag, fina
 ## Find and interpret a run
 
 1. Confirm context and trigger host, then filter by Flow/module, time, status and test flag.
-2. Record the saved log number and run identifiers before changing filters or state.
+2. Use the **Folder** column to distinguish similarly named Flows, then record the saved log number. The grid resolves the recorded folder identity to its current name. An older row or a deleted folder can leave this column blank.
 3. Read items from the beginning and find the first causal Warning/Issue/Cancelled/Error, not merely the final summary.
 4. Correlate file events, Transport records, database changes, API/gateway IDs and downstream timestamps.
 5. Inspect exception type/text only where authorised; stack traces and dynamic messages can contain internal paths or data.

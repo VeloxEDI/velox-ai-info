@@ -12,6 +12,7 @@ Use this branch when you know the object, field group or runtime symptom and nee
 
 | Need | Reference |
 | --- | --- |
+| Investigate or design with an AI agent | [Find sources, trace configuration and verify an outcome](agent-task-guide.md) |
 | Use an AI client with a Velox instance | [Connect and select an environment](velox-mcp.md), [find an MCP tool](velox-mcp-tools.md), [follow a worked investigation](velox-mcp-workflows.md) |
 | Select the exact active object/protocol type | [Module type catalogue](module-type-catalogue.md) |
 | Find the page that owns a configuration group | [Configuration-field index](configuration-field-index.md) |

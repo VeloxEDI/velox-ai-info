@@ -26,6 +26,7 @@ This catalogue lists current user-configurable types evidenced by Designer creat
 | SQL Script | Saved interactive SQL workspace/module | [SQL Scripts](../design-and-build/transformations-output/sql-scripts.md) |
 | Scriptlet | Reusable PascalScript | [Scriptlets](../design-and-build/transformations-output/scriptlets.md) |
 | Variable Group | Reusable typed/environment values | [Variable Groups](../design-and-build/transformations-output/variables.md) |
+| AI Prompt | Named instructions, default input and optional response schema for use in scripts | [AI Prompts](../design-and-build/transformations-output/ai-prompts.md) |
 | API | REST Flow grouping and OpenAPI metadata/schema | [API module properties](../design-and-build/apis-and-openapi/api-module-properties.md) |
 
 ## Flow child types

@@ -22,11 +22,11 @@ Velox Designer is the Windows application for configuring and testing integratio
 ## Safe orientation exercise
 
 1. Select the test context and read the connection name shown by Designer.
-2. Expand each top-level module group without editing it.
+2. Type part of a module name in the tree search and press **Enter** to search the active environment’s database. **Ctrl+Enter** searches the full navigation tree. Designer highlights matches and brings the first matching Flow into view when it finds one.
 3. Open an existing test Flow read-only and identify its Data, Flow Configuration and Execution settings.
 4. Find its usage and execution-log actions, then close without saving.
 
-Menu availability depends on the selected node, permissions, installed components and current configuration. The text workflow is sufficient for orientation; screenshots can become stale across releases and are not required.
+Menu availability depends on the selected item, permissions and installed components. Confirm the environment again before opening a matching module for editing.
 
 - [Create your first Flow](first-flow.md)
 - [General Setup](../administer-velox/general-setup/index.md)

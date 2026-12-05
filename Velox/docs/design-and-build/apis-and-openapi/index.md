@@ -15,7 +15,7 @@ The API capability has three distinct layers:
 
 | Layer | Responsibility | Important boundary |
 | --- | --- | --- |
-| REST-enabled Flow | Endpoint path, method metadata, request/response Definitions, execution and status mapping | The reviewed core dispatcher executes GET and POST only. Flow logic owns business validation and side effects. |
+| REST-enabled Flow | Endpoint, accepted method, anonymous access, request/response Definitions and result codes | Velox API Service checks access and method before starting the Flow. Flow logic validates business data and performs the work. |
 | API module | Groups REST Flows and creates the OpenAPI document | Document generation does not deploy routes or enforce security. |
 | Gateway/front end | Public route, TLS, authentication, authorisation, limits and documentation UI | This must be designed and operated as the untrusted-network security boundary. |
 

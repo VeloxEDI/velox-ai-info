@@ -15,7 +15,7 @@ Velox uses system connection roles for configuration, logging and data. Current 
 
 In the instance editor, open **Databases**. Check the Config and Data assignments separately for Production and Test. Config holds Velox definitions. Data holds business records. Test SQL Server access with the intended credentials. For SQLite, check the files in the instance’s Data folder after deployment.
 
-With SQLite, Manager creates an empty Data database for each environment. You can create your own business tables there. With SQL Server, a **Data** connection uses the standard VxData schema and can also hold your own data. Prefix custom table names with `x_`, for example `x_DeliveryZone`. Use the same prefix for custom fields added to a VxData table, for example `x_ExternalReference`.
+With an instance release that includes the SQLite VxData 1.20 upgrade, Manager creates the standard business tables in each **Data** database on SQL Server or SQLite. An existing SQLite Data file can already contain custom tables. The upgrade backs them up and keeps those tables when it adds VxData. Choose SQL Server for integrations that call its VxData stored procedures, such as `GetShipmentPrice`. Prefix custom table names with `x_`, for example `x_DeliveryZone`. Use the same prefix for custom fields added to a VxData table, for example `x_ExternalReference`.
 
 ## Before a manual database deployment
 

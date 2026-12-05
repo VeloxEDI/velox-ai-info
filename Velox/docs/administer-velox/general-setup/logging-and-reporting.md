@@ -1,6 +1,6 @@
 ---
 title: "Logging and reporting settings"
-description: "Configure shared Velox audit, debug, report-processing and user-reporting behaviour."
+description: "Configure shared Velox audit, debug and user-reporting behaviour."
 sidebar_position: 80
 classification: public
 status: approved
@@ -17,7 +17,6 @@ Logging settings affect evidence volume and, for some flags, runtime behaviour. 
 | `EnableDebug` | `false` | Enables global debug/audit output |
 | `EnableMemCheck` | `false` | Enables FastMM diagnostic mode |
 | `ShutdownMemDump` | `false` | Persisted, but full downstream behaviour remains unverified |
-| `SafeReportProcessing` | `false` | Copied to Report runtime processing |
 | `SQL2014Support` | `false` | Influences SQL/log persistence compatibility |
 
 ## Operational procedure

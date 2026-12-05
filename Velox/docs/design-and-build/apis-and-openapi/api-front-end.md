@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [api-proxy, scalar, swagger]
 ---
 
-The current `velox-web2` API gateway can read active API/Flow configuration, publish proxy routes to Velox API Service and serve Scalar or Swagger documentation. Treat it as a deployment component whose exact build, configuration and security controls must pass the [API deployment gate](api-deployment.md); repository scaffold or sample UI is not automatically a supported production feature.
+The Velox API gateway publishes routes and interactive API documentation for the configured environment. It reads active API and REST Flow configuration at startup and forwards requests to Velox API Service over HTTPS.
 
 ## What the front end provides
 
@@ -29,7 +29,7 @@ The current `velox-web2` API gateway can read active API/Flow configuration, pub
 6. Start the front end and confirm its route/document inventory.
 7. Test the gateway contract end to end, including authentication/authorisation failures, body forwarding, query encoding, content types, status mapping, correlation and restart-required configuration changes.
 
-The repository also contains template/scaffold UI. Do not present sample pages as supported Velox product workflows. Missing OpenAPI files, invalid database rows or conflicting routes can prevent correct publication.
+With **ANY**, the gateway publishes a GET route. The underlying API service accepts GET and POST for this setting. Choose an explicit method when publishing an operation, and test it at the gateway URL used by clients. Check the deployed OpenAPI file separately if the route works but the interactive documentation is missing.
 
 If validation fails, remove public routing and restore the prior approved build/configuration/document set. Preserve gateway and Velox correlation evidence without retaining secrets or sensitive payloads unnecessarily.
 

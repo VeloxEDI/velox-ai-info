@@ -19,6 +19,8 @@ Use this control sequence with the release-specific package instructions. It doe
 
 ## Instances managed by Velox Manager
 
+If Designer reports a database compatibility problem, choose **Yes** to open Velox Manager. For an older configuration, review the instance update. For a newer configuration, choose a compatible release. For a missing or unreadable database, check the instance connection settings. Services record the reason in their startup diagnostics.
+
 1. In **Installed Instances**, select the intended instance and check for updates. If Manager reports **Update Manager first**, run the approved Manager installer, reopen Manager and check again.
 2. Review the selected release and prepare the instance update. Where a database upgrade is required, confirm the instance, environment, versions and backup destination before approving that database. The SQL Server backup folder must exist on the server that performs the backup.
 3. Work through Test first. Verify the upgraded configuration in Test Designer before approving Production. For an upgraded configuration, enable processing in that environment only after testing. Restart Test Windows services that the upgrade stopped when you are ready.

@@ -9,34 +9,34 @@ owner: Cam Hart
 keywords: [rest, flow, endpoint]
 ---
 
-Configure and test a Flow before adding it to an API module. Current core runtime execution supports GET and POST request branches; do not publish other configured method metadata. The reviewed dispatcher selects its branch from the incoming method and does not compare it with the Flow's configured **REST Method** value.
+Select **REST** execution in the Test environment. Give the Flow a unique endpoint, select its HTTP method and decide who can invoke it. Check these settings against the gateway route before sending a request.
 
 ## REST properties
 
 | Setting | Default or format | Runtime effect and guidance |
 | --- | --- | --- |
 | **REST Endpoint** | Empty; when created, `/api/<Flow FID>` may be assigned | Route key loaded by the REST manager. A leading `/` is added when omitted. Replace the FID-based default with a governed, stable path before publication. Paths must be unique. |
-| **REST Method** | GET | Used by Designer and OpenAPI. Designer may initially select GET for a database source and POST for a file source. The current core dispatcher handles the actual incoming GET/POST method without visibly enforcing this configured value. |
+| **REST Method** | GET | The service checks the configured method before starting the Flow. **ANY** accepts GET and POST. The gateway must also publish the intended method. |
 | **Groups** | Empty, semicolon-separated | OpenAPI tag/group metadata. Use group names declared on the API module. |
 | **Summary** | Empty | Short OpenAPI operation summary. |
 | **Description** | Empty | Detailed operation behaviour, validation and side-effect description. |
 | **Documentation URL** | Empty | External operation documentation reference. Use only a stable, approved URL. |
 | **Parameters** | None | Query/path/header metadata included in the generated contract. It does not provide business validation automatically. |
 | **Success result** | `200` | Status returned when execution completes without an error Flow-log state. |
-| **Client error result** | `400` | Status used for Flow error/issue outcomes according to the execution branch. Verify the exact mapping in contract tests. |
+| **Client error result** | `400` | A Flow ending in Error uses this result. An Issue uses the success result on GET and the client-error result on the non-GET path. Check the execution log alongside the HTTP response. |
 | **Server error result** | `500` | Status used for fatal execution exceptions. |
-| **Allow anonymous** | Off | Stored and exposed in Designer, but central enforcement was not found in the reviewed core dispatcher. Do not use it as an access-control mechanism. |
+| **Allow anonymous** | Off | Leave cleared for a protected Flow. Configure bearer access in [General Setup](../../administer-velox/general-setup/api-and-web.md). Selecting it permits anonymous requests at the service. The gateway can require its own authentication. |
 | **Request Definition** | None | Optional structured request body Definition used by runtime binding and OpenAPI schema generation. |
 | **Response Definition** | None | Optional structured response Definition used by runtime binding and OpenAPI schema generation. |
 
 ## Request and response processing
 
 - GET query fields are copied into Flow locals. Request headers, including any deployment-specific identity header, are also available to the runtime.
-- POST exposes the request body through the API request object and also supplies query fields and headers.
+- Admitted methods other than GET use the request and response objects. Confirm that the gateway forwards the body for the method and content framing your client uses.
 - The response Definition supplies the structured response where configured. The selected Definition's MIME type is used in the generated OpenAPI document.
 - A failed Flow can return `application/problem+json`; verify its real payload and status through the deployed gateway.
 - An unknown endpoint returns HTTP 500 in the reviewed core implementation, and a disabled REST manager returns HTTP 503. Treat these as current implementation behaviour, not an ideal public contract.
-- Unsupported methods have no explicit response behaviour in the reviewed handler. Reject them at the gateway.
+- A recognised caller using the wrong method receives HTTP 405. Check the `Allow` response header against the client method and the gateway route.
 
 ## Configure the Flow
 
@@ -46,7 +46,7 @@ Configure and test a Flow before adding it to an API module. Current core runtim
 4. Add a clear summary, description and parameter metadata.
 5. Select request and response Definitions where structured bodies are required.
 6. Configure success, client-error and server-error status values according to the reviewed API contract.
-7. Set a timeout that accounts for the Flow and gateway; do not imply that timeout cancels every external side effect.
+7. Check the client and gateway timeouts. The service waits five minutes for execution before requesting termination and waiting for the worker to finish. After a timeout, check the Flow log and external result before resending.
 8. Save and resynchronise or restart the API runtime as required, then test through the approved boundary.
 
 ## Verify
