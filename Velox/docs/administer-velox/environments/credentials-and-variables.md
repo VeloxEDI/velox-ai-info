@@ -17,7 +17,7 @@ Keep endpoint addresses, database credentials, certificates and business variabl
 | `Connections.json` | Config/Log/Data hosts, databases and authentication | Reload by restarting/reopening the consuming process |
 | General Setup | SMTP, proxy, API/web, Azure/key-vault, certificates and shared runtime settings | Many consumers load at process/service startup; use the setting-specific page |
 | DB/Transport modules | Endpoint, username, encrypted password, TLS/key files and protocol options | Save module; restart or resynchronise the owning service when live refresh is not verified |
-| Variable Groups | Typed values referenced by tags/scripts | Reloaded when switching environment; services maintain runtime caches |
+| Variable Groups | Typed values referenced by tags and scripts | Test and Production keep separate caches. Switching away and back is not a refresh. Reopen the saved group in the intended environment when checking a value. |
 | Windows/service configuration | Service identity, environment variables and service parameters | Windows/service restart |
 
 ## Rules

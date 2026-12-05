@@ -34,7 +34,7 @@ Email settings provide shared notification and SMTP behaviour. Transport-specifi
 | --- | --- | --- |
 | Root/client certificate and key files | empty | Certificate paths used by SSL configuration; service account needs file access |
 | Client key password | empty/encrypted | Secret for the client key |
-| SSL client type | Auto | Protocol-version selection |
+| SSL client type | Auto | Auto sets a TLS 1.2 minimum for the email client. Select TLS 1.3 when the mail server requires that minimum. |
 | TLS type | Implicit TLS | Negotiation mode; match the server's actual expectation |
 | Certificate depth | `2` | Chain depth |
 | Verify peer / fail without peer / verify once | `true` / `true` / `true` | Certificate verification behaviour; weakening it requires an approved security decision |

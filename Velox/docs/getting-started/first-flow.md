@@ -19,10 +19,10 @@ Use Designer in the test configuration with permission to create a Flow. Confirm
 1. Under **Flows**, create a Flow named `Tutorial - First Flow`.
 2. Keep its trigger manual: do not enable a schedule or file monitor.
 3. Add a **Custom Script** Flow step named `Record tutorial message`.
-4. Use the Script Editor and Code Library to insert the current logging operation for the installed version, with the sanitised text `First Flow tutorial completed`.
+4. In the Script Editor, keep the generated event declaration. Inside its `begin` and `end` block, add `LogInfo('First Flow tutorial completed');`. This adds one informational message to the execution log.
 5. Select **Test Compile**, save the step and save the Flow.
 
-Checkpoint: the Flow reopens with one active step and no automated trigger. The exact logging signature must come from the installed Code Library rather than this version-independent tutorial.
+Reopen the Flow. It should contain one active step and have no automatic trigger.
 
 ## Run and verify
 

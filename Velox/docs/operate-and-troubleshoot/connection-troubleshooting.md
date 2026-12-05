@@ -19,7 +19,7 @@ Separate configuration, provider/driver, authentication, network and resource-ac
 Check in order:
 
 1. Exact Connection module/FID and test/production values, including unresolved tags/Variables.
-2. Selected method (SQL Server, Oracle, MySQL, PostgreSQL, IBM DB2, ADO or ODBC) and only that method's required provider/client/DSN options.
+2. Selected method (SQL Server, Oracle, MySQL, PostgreSQL, SQLite, IBM DB2, ADO or ODBC) and only that method's required provider/client/DSN options.
 3. DNS/host/instance/port, database/service name and TLS/certificate policy.
 4. Authentication mode, runtime account/credential access and least-privilege database permissions.
 5. Matching client/provider architecture and installation on the Designer and service host.

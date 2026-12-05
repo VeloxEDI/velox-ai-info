@@ -11,6 +11,8 @@ keywords: [.CFG, cfg, import, export]
 
 Velox configuration templates use `.CFG` files to carry selected modules and recursively discovered dependencies. They can contain credentials, server names, paths, endpoints, scripts and business rules, so store and transfer them as controlled deployment artefacts.
 
+A Config Git mirror can contain a `.cfg` for each individual module. Use Designer **Export** when the recipient needs a configuration template with its dependencies. Editing a mirror file alone does not change the saved module in Velox.
+
 ## Export
 
 1. Confirm the source context and use **Check Usage** plus the module-specific design pages to understand dependencies.

@@ -33,6 +33,10 @@ A Flow can finish after creating an outbound queue item, before the external sys
 7. In Transport Logs, follow the matching item through attempts and final state. Verify delivery/receipt in the external system.
 8. Activate automated processing only after the runtime identity and complete lifecycle pass.
 
+## Outbound delivery order
+
+An outbound Transport allows one sending worker by default. A higher thread limit lets several queued items send at the same time. An item queued later can finish first. If a receiver requires ordered delivery, keep the limit at one and check for earlier failed or retrying items before resending.
+
 ## Verify the result
 
 - The test and service run use the intended Transport, endpoint and direction.

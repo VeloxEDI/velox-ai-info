@@ -33,6 +33,7 @@ Do not put production credentials in examples, screenshots, support messages or 
 | Oracle | [Oracle endpoint and shared settings](oracle.md) |
 | MySQL | [Client-library or direct mode](mysql.md) |
 | PostgreSQL | [PostgreSQL endpoint and shared settings](postgresql.md) |
+| SQLite | [SQLite database file and verification](sqlite.md) |
 | IBM DB2 | [IBM DB2 provider requirements](ibm-db2.md) |
 | ADO | [ADO provider and SQL compatibility](ado.md) |
 | ODBC | [ODBC alias and SQL compatibility](odbc.md) |
@@ -43,7 +44,7 @@ The list is a set of implementation methods, not a product/version support matri
 
 1. In the Designer configuration tree, open **Data Connections > DB Connections** and create a DB Connection.
 2. Enter a unique, descriptive **DB Endpoint Name**. Use a name that distinguishes the system and environment without embedding a username or password.
-3. Under **Database Server**, select the connection **Method** approved for the target database and installed driver. The available methods include Microsoft SQL Server, Oracle, MySQL, PostgreSQL, IBM DB2, ADO and ODBC, but their presence in the list does not prove compatibility with a particular server or driver version.
+3. Under **Database Server**, choose the **Method** for the target database and installed driver. For SQLite, identify the file. For a server or provider connection, use the method-specific reference above.
 4. Enter the applicable **Server Name** and **Database Name**. For ADO or ODBC, select or enter the provider or alias agreed with the database administrator.
 5. Select the **Authentication** method. Enter **User Name** and **Password** only when the selected method requires them.
 6. Leave **Trust Server Certificate** cleared unless the deployment owner has explicitly approved bypassing normal certificate-chain validation.
@@ -61,6 +62,12 @@ The list is a set of implementation methods, not a product/version support matri
 | **Maximum transactions per update** | `0` | Shared update limit. Use a non-default only when the integration's transaction design defines it. |
 | **Disable transactions** | Cleared | Removes normal transaction handling and therefore rollback protection. |
 | **Read / write isolation** | Read Committed | Both default to Read Committed. Other UI values are Repeatable Read and Read Uncommitted; provider semantics and support vary. |
+
+## Record site-specific database meanings
+
+For an ordinary DB Connection, open **Knowledge**. **Shared knowledge** points to the public profiles that SQL MCP can match against the live schema. Under **Our customisations (Markdown)**, record the local meaning of a custom field, table or business rule for this connection and environment. **Save** persists the text and **Cancel** discards the edit.
+
+The built-in `_Config` and `_Data` connections use managed profiles and have no editable Knowledge tab. For a live investigation, first identify the selected DB Connection, then use [the VxData lookup example](../../../technical-reference/velox-mcp-workflows.md#look-up-an-order-in-vxdata).
 
 ## Verify the result
 

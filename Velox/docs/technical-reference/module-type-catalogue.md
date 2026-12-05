@@ -16,7 +16,7 @@ This catalogue lists current user-configurable types evidenced by Designer creat
 | --- | --- | --- |
 | General Setup | System-wide runtime, service, email, network/API, logging and retry values | [General Setup](../administer-velox/general-setup/index.md) |
 | Folder | Organise permitted module families | [Folders and naming](../administer-velox/modules-and-folders/folders-naming-and-organisation.md) |
-| DB Connection | Reusable DB access; method selects SQL Server, Oracle, MySQL, PostgreSQL, IBM DB2, ADO or ODBC fields | [DB Connections](../design-and-build/connections/database/index.md) |
+| DB Connection | Reusable access through SQL Server, Oracle, MySQL, PostgreSQL, SQLite, IBM DB2, ADO or ODBC | [DB Connections](../design-and-build/connections/database/index.md) |
 | File Connection | Paths, patterns, naming and lifecycle folders | [File Connections](../design-and-build/connections/file/index.md) |
 | DB Definition | Database data structure/query/update rules | [DB Definitions](../design-and-build/data-definitions/database-definitions.md) |
 | Flat/XML/JSON/EDI/Excel File Definition | Typed file structure and parse/write rules | [File Definitions](../design-and-build/data-definitions/file/index.md) |

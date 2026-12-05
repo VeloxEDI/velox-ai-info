@@ -14,14 +14,14 @@ Select **ADO** when Velox must connect through an installed ADO/OLE DB provider.
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| **Provider** | Empty | ADO provider name used to establish the connection. **Search ADO** assists selection from providers visible to the current machine/process. |
+| **ADO Provider** | Empty | Select **List ADO Providers** to see providers visible to the current process, or enter the provider name. |
 | **Server Name** / **Database Name** | Empty | Endpoint values passed through the selected provider where applicable. |
 | **User Name** / **Password** | Empty | Explicit provider credentials where required. The Velox DB Connection password is encrypted but sensitive. |
-| **SQL type** | SQL2 | Shared SQL compatibility selection used by generic methods. Validate generated/accepted SQL with the actual provider. |
+| SQL compatibility | SQL2 | ADO uses the method’s SQL type. The editable **SQL Type** control belongs to ODBC. |
 | **Use AS alias** | Cleared | Allows `AS` in relevant aliases when supported. |
 | **Force alias** | Cleared | Forces alias use in generated statements where the database component applies it. |
 | **Use single backquote** | Cleared | Enables backquote-style identifier quoting. Do not enable unless the target dialect requires it. |
-| **Use CCE** | Selected | Enables the component's CCE behaviour for ADO. Preserve the default unless source/provider testing establishes a reason to change it. |
+| **Use Client Cursor Engine (CCE)** | Selected | Controls use of the ADO client cursor engine. Test reads and updates through the chosen provider before changing it. |
 | **Other parameters** | Empty | Additional provider parameters. Do not include secrets in documentation or diagnostic output. |
 
 The SQL Server-specific driver, authentication and trust controls, MySQL version selector, and ODBC alias search are hidden.
@@ -29,7 +29,7 @@ The SQL Server-specific driver, authentication and trust controls, MySQL version
 ## Configure safely
 
 1. Confirm the provider product, bitness and installation on every Designer/service host.
-2. Create a DB Connection, select **ADO**, then use **Search ADO** or enter the reviewed provider.
+2. Create a DB Connection, select **ADO**, then select **List ADO Providers** or enter the provider name.
 3. Enter the endpoint and credentials required by that provider.
 4. Leave SQL compatibility/quoting controls at their defaults unless a representative query proves a change is needed.
 5. Save, run **Test**, and then test a [DB Definition](../../data-definitions/database-definitions.md) under the runtime identity.
