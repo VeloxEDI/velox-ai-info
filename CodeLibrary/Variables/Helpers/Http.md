@@ -30,7 +30,7 @@ end;
 
 `Http` provides the current Velox HTTP client. Configure its URL, authentication, headers and request content, then call `Get`, `Post`, `Put`, `Patch`, `Delete`, `Options`, `Head`, `Trace` or `CustomRequest` to make a network request and inspect the response properties afterward.
 
-The client retains settings and response state between calls. Clear or replace headers, credentials and content before an unrelated request so values are not reused accidentally. During custom HTTP transport processing, it can represent the transport's current client, so changes can also affect that surrounding transport operation. Do not free the object.
+The client retains settings and response state between calls. For named form fields and files, prepare `Http.Multipart` and clear it between independent requests. An HTTP Transport can supply its own client to the script, so the same state may affect the surrounding operation. Velox owns this object. [Multipart request example](../../Classes/HTTP/TvxHTTP.md#send-multipart-form-data)
 
 ### Additional Technical Info
 `Http` is a no-argument Velox scripting helper that returns a live object. It does not copy the object or make the returned reference private to the calling statement.

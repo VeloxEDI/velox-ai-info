@@ -32,7 +32,7 @@ end;
 
 The method does **not** clear [`AuthType`](../Properties/AuthType.md), [`Username`](../Properties/Username.md), [`Password`](../Properties/Password.md), [`Domain`](../Properties/Domain.md), OAuth client/secret/token settings, request `Username`/`Password`, cookies, headers or an OAuth authenticator/access-token cache. On the next request, authentication configuration can immediately create another Indy authentication object from those retained fields.
 
-Use it when credential or scheme settings have changed and the next call must rebuild the per-request authentication state. To remove authentication, also set `AuthType := fatNone` and clear sensitive configuration fields that should no longer remain in memory.
+Use it when the next request must rebuild protocol authentication. `Http.ClearOAuthToken` separately resets an existing OAuth authenticator. Neither operation changes the selected authentication mode. Set `AuthType` to the intended mode before the next request.
 
 Calling the method repeatedly is safe with respect to the authentication object. It is not synchronised; never call it while the same [`TvxHTTP`](../../TvxHTTP.md) instance is executing a request in another thread.
 

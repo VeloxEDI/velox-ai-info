@@ -24,6 +24,8 @@ These values are live host objects, not detached data copies. Their availability
 - Use [`Map`](Modules/Map.md) for the active custom map; it may be unavailable in reusable scriptlet or non-map contexts.
 - Use [`DBCon`](Modules/DBCon.md) and [`FileCon`](Modules/FileCon.md) to obtain the current context-supplied connection objects. Both can return nil.
 
+A saved AI Prompt also supplies a script name, such as `AI_ClassifySample`. Copy its **Scripting Code** from the intended environment. Velox resolves the saved prompt on first use for the action. Changing its properties in one event can affect later events using that action. [Use a configured AI Prompt](../ScriptingGuide.md#use-a-configured-ai-prompt-in-a-script)
+
 ## Availability and ownership
 
 The scripter declares context names during compilation and binds actual object instances before execution. A declaration can therefore exist so a reusable script compiles even when no object is bound for that execution. Check optional references before dereferencing them.

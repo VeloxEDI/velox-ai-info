@@ -51,7 +51,16 @@ end;
 
 `Request` returns a stream owned by the prompt’s provider client. Read `ResponseString` for the successful assistant text. Copy any response you need to keep before the next request. `RequestFile` reads a text file as input. An empty or whitespace-only input selects the prompt’s saved default. `AddImage` and `AddImageStream` return a Boolean. Check the result before sending and attach images again for a later request.
 
-Use synthetic input in Test and verify the answer against the expected result before a downstream write. If the primary provider fails or returns empty assistant text, a configured backup with a credential can receive the same request once. [Configure an AI Prompt](https://github.com/VeloxEDI/velox-ai-info/blob/main/Velox/docs/design-and-build/transformations-output/ai-prompts.md)
+`AI` gives the action a blank prompt object. A named `AI_…` binding lazily loads the saved prompt for that action instance. Other scripts running on the same action can see changes to its input, schema or settings. Velox owns both objects.
+
+| Task | Script call or property | Observable result |
+| --- | --- | --- |
+| Request text | `Request(input)` or `RequestFile(path)` | Use `ResponseString` for the assistant text. A failed primary can fall back once to the configured backup. |
+| Supply an image | `AddImage(pathOrHttpsUrl)` or `AddImageStream(stream)` | Check the Boolean result. A local stream is read from the start and its original position is restored. A valid HTTPS URL is passed to the provider. The next completed or failed request clears the queued images. |
+| Load a saved response schema | `ResponseSchemaFile(path)` | Loads the file text and derives `ResponseSchemaName` from its filename. For example, `order.lines.schema.json` yields `order_lines`. |
+| Set response controls | `Temperature`, `MaxTokens`, `ResponseSchemaName`, `ResponseSchema` | These settings apply to the prompt used for the request. Validate the returned text before a downstream write. |
+
+Use synthetic input in Test and check the result independently. A configured backup with a credential can receive the same input and images if the primary fails or returns empty assistant text. [Configure an AI Prompt](https://github.com/VeloxEDI/velox-ai-info/blob/main/Velox/docs/design-and-build/transformations-output/ai-prompts.md)
 
 ## Safe working practice
 

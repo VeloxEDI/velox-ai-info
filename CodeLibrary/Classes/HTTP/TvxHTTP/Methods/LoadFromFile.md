@@ -28,6 +28,8 @@ end;
 `LoadFromFile` opens a file for shared reading and replaces the pending HTTP request body with its complete current byte content.
 
 ### Additional Technical Info
+
+Loading a raw body discards any prepared multipart form first. If you intend to send form fields and a file together, add the file with `Http.Multipart.AddFile`. [Multipart request example](../../TvxHTTP.md#send-multipart-form-data)
 `LoadFromFile` opens `aFileName` with read access and `fmShareDenyNone`, then clears the internal pending-request [`Content`](../Properties/Content.md) and copies the complete file from position zero. A successfully opened empty file clears the pending body.
 
 The open happens **before** the body is cleared. If the path is missing, inaccessible or cannot be opened, the exception propagates and earlier pending content remains. Once open succeeds, a later allocation/read exception can leave empty or partially replaced content. The file stream is always freed.

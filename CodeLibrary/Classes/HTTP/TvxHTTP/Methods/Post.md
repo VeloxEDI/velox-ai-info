@@ -28,13 +28,13 @@ end;
 Sends a synchronous POST with the nonempty pending body, while the bundled Velox overload temporarily forces HTTP/1.0 for this request.
 
 ### Additional Technical Info
-`Post` selects `hmPost`, stores `aURL`, and synchronously invokes Indy's stream POST overload. A nonempty pending [`Content`](../Properties/Content.md) is sent in full from position zero; an empty stream is passed as no source.
+`Post` sends the prepared multipart form if present, otherwise the nonempty raw [`Content`](../Properties/Content.md) stream. With neither prepared, the request has no body. See [Send multipart form data](../../TvxHTTP.md#send-multipart-form-data) for form lifetime and cleanup.
 
 The bundled Indy implementation has a material protocol quirk: unless its unexposed `hoKeepOrigProtocol` option is set, the stream POST overload temporarily changes the client to HTTP/1.0, performs the request, then restores the prior [`ProtocolVersion`](../Properties/ProtocolVersion.md). `TvxHTTP` never enables that option. Therefore this method uses HTTP/1.0 even when the property reads `pv1_1`; other verb wrappers do not share this automatic downgrade.
 
-Velox does not infer `Content-Type`, schema, form encoding or idempotency. Set headers explicitly. The server decides POST semantics and status. Avoid blind retries after timeouts/disconnects because the origin may have processed the request before the client observed failure; use a service-defined idempotency key where supported.
+Set the media type for a raw body. A multipart form supplies its own content type and boundary. The endpoint decides what POST does. After a timeout, check whether it accepted the operation before resubmitting.
 
-The response body is captured and rewound. HTTP error statuses normally remain inspectable rather than raising. Operational failures raise after the normal finaliser, which clears the request body, disconnects and flushes the intercept. An earlier authentication preflight exit can preserve the body and return without sending.
+Velox captures and rewinds the response body. The normal finaliser clears the raw body and leaves multipart parts available. An authentication failure before the send can return without a request or finalisation.
 
 The call blocks and retains headers, cookies and authentication across requests. Keep communication logs free of credentials and sensitive bodies. Check the receiver before repeating a POST after an uncertain response.
 
