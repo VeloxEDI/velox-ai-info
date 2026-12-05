@@ -24,9 +24,10 @@ A Flow Map step loads the Map, opens source for read and destination for output,
 | --- | --- |
 | Map cannot open | Source/destination Definition availability, Connection permissions and synchronised structure. |
 | Field missing/out of sync | Definition rename/removal, view relationship and saved field-name mapping. |
-| No output | Source criteria/parameters, empty-source policy, event branches and destination open/save behaviour. |
+| No output | An empty source normally cancels before mapping. Check **Ignore empty source data** if Map logic must run with zero source records. A script can set `SaveData` to false and skip the final write even when the log is successful. |
 | Wrong detail relationship | Parent/detail view mappings, key mapping and record-level events. |
-| Duplicate destination | Prior attempt outcome, Flow/Transport retry, destination keys and replay controls. |
+| Destination is already populated | Check the destination Definition’s search criteria. Its master views must open empty on the initial check. Velox remembers a successful check on that Definition so later Map steps can add to the same output. |
+| Duplicate destination | Reconcile the prior attempt, retry settings and destination keys before replay. |
 | Formula error | Compile in exact event scope; inspect types, nulls, Scriptlet and Variable Group references. |
 
 Before rerunning, establish whether the first attempt wrote database rows or files. See [Flow transactions/retry](../../flows/runtime/ordering-concurrency-and-transactions.md) and [Map step](../../flows/steps/map-step.md).

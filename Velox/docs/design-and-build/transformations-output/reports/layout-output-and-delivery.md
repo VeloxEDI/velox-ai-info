@@ -15,7 +15,7 @@ The Report module owns its source Definition and layout/runtime error choices. T
 | Setting | New-Report default | Effect |
 | --- | --- | --- |
 | **Source type / Definition** | None | Data Definition linked into the ReportBuilder report/pipelines. |
-| **Print with no data** / `NoDataPrint` | Selected | Allows applicable static/report content when no detail data exists. |
+| **Print with no data** / `NoDataPrint` | Selected | Allows a master record with an empty detail pipeline to render. An empty master view produces no report. |
 | **Split report** | Cleared | Produces an individual report for each applicable master record. Verify file naming and recipient effects for multiple outputs. |
 | **Ignore report errors** | Cleared | Converts applicable report errors to warning behaviour. Enable only if incomplete output is explicitly safe. |
 | **Embed fonts in PDF** | Cleared | Improves PDF portability but increases output size and depends on font embedding permissions/availability. |
