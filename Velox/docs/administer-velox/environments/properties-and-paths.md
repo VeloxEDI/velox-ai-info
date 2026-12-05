@@ -3,12 +3,12 @@ title: "Environment properties and paths"
 description: "Configure named Velox system connections and their production and test database roles."
 sidebar_position: 20
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords: [Connections.json, environment, test configuration, production configuration]
 ---
 
-Velox reads `C:\ProgramData\Velox\Config\Connections.json` to select a named system connection and its production/test database roles. Treat the file as controlled configuration: it can contain encrypted credential values and a wrong role mapping can direct work to the wrong environment.
+Velox reads `Connections.json` to select a named system connection and its Production and Test databases. Current releases look for the shared Manager catalogue first and fall back to the instance data folder when the shared file is absent. Identify the [active catalogue and runtime folders](../../install-and-upgrade/plan/runtime-folders.md) before editing. Protect the file and verify the actual databases before running a Flow.
 
 ## Connection fields
 

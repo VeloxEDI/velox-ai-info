@@ -4,7 +4,7 @@ description: "Confirm Designer, databases, services, folders and logs operate co
 sidebar_position: 40
 slug: /installation/verify-installation
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords: [verification, services, logs]
 ---
@@ -17,10 +17,10 @@ Complete this commissioning check before enabling schedules, file monitors, inbo
 2. Start Designer and load the intended production or test system connection.
 3. Confirm configuration, logging and data database connections and expected schema versions.
 4. Open installed Help and the Code Library; confirm shared folders and required templates/schemas are readable.
-5. Start Velox Service and, where deployed, Velox API Service. Confirm Windows reports them running and inspect their startup logs.
+5. Inspect the services selected for this instance and their startup logs. Confirm each is using the intended connection and environment.
 6. Test configured file/network/database access as each service identity.
 7. Run a sanitised, reversible Flow through its expected path and verify output, status and logs.
-8. If API is deployed, test a non-destructive endpoint through the approved authenticated front end.
+8. For API, test a known read-only configured endpoint through the approved front end. The default page can load while Flow intake is disabled. For MCP, [connect the intended client](../../technical-reference/velox-mcp.md) and confirm it can list the instance’s tools. A ping alone checks only communication.
 9. Confirm backup, monitoring, retention and recovery ownership before enabling automation.
 
 ## Acceptance record

@@ -3,7 +3,7 @@ title: "What Velox does"
 description: "Understand the Velox integration platform and its main user-facing components"
 sidebar_position: 20
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords:
   - "velox"
@@ -16,6 +16,10 @@ Velox is a Windows-based integration platform. It connects systems, applies reus
 Use Velox to design integrations that acquire data, validate or transform it, produce output, call approved external processes, and exchange data with other systems. Administrators and operators can then run those integrations interactively or through background services.
 
 ## Main components
+
+### Velox Manager
+
+For releases supplied with VeloxSetup, use Manager to activate a host licence, deploy an instance and maintain its databases and services. [Install Velox](../install-and-upgrade/install/install-velox.md)
 
 ### Velox Designer
 
@@ -30,6 +34,10 @@ Starting or stopping the Windows service controls the service process. Enabling 
 ### Velox API Service
 
 Velox API Service hosts REST-enabled Flows. API publication requires both Flow configuration and an approved deployment boundary for network security, authentication and transport-layer security. Do not expose the service directly until that deployment has been reviewed and tested.
+
+### Velox MCP Service
+
+Model Context Protocol (MCP) lets a configured AI client use Velox tools. An HTTP client connects to the instance’s service. A local stdio client launches its own process. [Verify the client connection](../install-and-upgrade/install/verify-installation.md)
 
 ### VxData
 

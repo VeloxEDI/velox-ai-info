@@ -4,18 +4,24 @@ description: "Commission approved VxConfig, logging and VxData database connecti
 sidebar_position: 20
 slug: /installation/configure-databases
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords: [database, vxconfig, vxdata]
 ---
 
 Velox uses system connection roles for configuration, logging and data. Current deployments can share some roles, but do not assume that a selectable separation is fully implemented or required. Use the release-specific database runbook.
 
-## Before you begin
+## Instances deployed with Velox Manager
+
+In the instance editor, open **Databases**. Check the Config and Data assignments separately for Production and Test. Config holds Velox definitions. Data holds business records. Test SQL Server access with the intended credentials. For SQLite, check the files in the instance’s Data folder after deployment.
+
+With SQLite, Manager creates an empty Data database for each environment. You can create your own business tables there. With SQL Server, a **Data** connection uses the standard VxData schema and can also hold your own data. Prefix custom table names with `x_`, for example `x_DeliveryZone`. Use the same prefix for custom fields added to a VxData table, for example `x_ExternalReference`.
+
+## Before a manual database deployment
 
 Obtain approved, version-matched VxConfig and VxData creation or upgrade scripts, database names, authentication method, encryption requirements and separate least-privilege runtime credentials. Take restorable backups before changing an existing database.
 
-## Configure
+## Configure using a release runbook
 
 1. Have a database administrator create or upgrade each database with the approved scripts in their documented order.
 2. Review every script target before execution; never run a fresh-build master against an existing database.

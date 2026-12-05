@@ -4,34 +4,27 @@ description: "Deploy approved Velox binaries and shared assets on Windows"
 sidebar_position: 10
 slug: /installation/install-velox
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords: [install, programdata, windows]
 ---
 
-This procedure deploys an approved release to a new Windows environment. Exact package names and commands are release-controlled; do not run repository development, beta, trial or historical batch files unless the supplied runbook explicitly selects them.
+Use this procedure when your approved release includes `VeloxSetup.exe`. Setup installs Velox Manager on the Windows host. The first instance becomes available after you deploy it in Manager.
 
 ## Before you begin
 
-Complete the [prerequisite checklist](../plan/prerequisites.md). Use a Windows administrator account, obtain the approved package and checksum, and confirm that this is a clean installation rather than an upgrade.
+Check the [prerequisites](../plan/prerequisites.md). Have the approved installer, Windows administrator access, the intended instance name and data folder, and the database and service account details for the environment. For an existing instance, use [Upgrade Velox](../upgrade/index.md).
 
-## Install
+## Install and check the first instance
 
-1. Record the host starting state and verify the package checksum.
-2. Unblock or scan the package according to organisational policy, then stage it in a protected local folder.
-3. Follow the release runbook to copy or install the matching Velox executable set and required runtime libraries.
-4. Deploy the matching shared ProgramData assets. Preserve their folder hierarchy; do not merge assets from another release.
-5. Create the approved `Connections.json` and other environment configuration from supplied templates without committing credentials to source control.
-6. Configure databases and service identities before starting background processing.
-7. Retain the package, checksum and deployment log for recovery.
+1. Run the approved installer. Check the Manager version on the Ready page. If Setup shows **This version is already installed**, choose **Open Velox Manager**.
+2. Open Manager, sign in or select **Use Free**, then check the host activation on **License**.
+3. Choose **Get Started**. For the default instance, choose a SQL Server or local SQLite files and confirm the Windows service account. Enter the account password if it requires one. If the default instance already exists, Manager opens **Installed Instances**. Choose **Install new instance** there to start another setup from the first step.
+4. On **Ready to Install**, check the instance name, folders, [Production and Test databases](configure-databases.md), [services](configure-services.md) and release. Use **Back** to change them or **Install** to start. Manager shows progress and the installation results.
+5. After installation, use **Manage instance → Inspect**. Check the instance and selected service state, then [verify an operation](verify-installation.md) before enabling live work.
 
-## Verify and recover
+If Setup reports a prerequisite failure, resolve the named dependency and rerun Setup. If Manager stops during deployment, keep the instance record and use **Inspect** and **Save diagnostics** to identify the stage that failed. Backups made by Setup cover the Manager program. Follow the database and instance recovery plan for changes to either of those.
 
-Confirm expected executables and `C:\ProgramData\Velox\` assets exist, then follow [Verify a Velox installation](verify-installation.md). If deployment fails before processing starts, remove only files created by the recorded attempt or restore the pre-install snapshot. Do not delete an existing ProgramData tree whose ownership is uncertain.
+## Earlier release packages
 
-## Troubleshooting
-
-- Architecture/load errors: verify executable, client library and driver architecture match.
-- Missing Help or templates: redeploy ProgramData assets from the same approved release.
-- Access errors: test as the actual interactive or service identity, not only as an administrator.
-- Unknown package contents: stop and obtain a release manifest; do not guess from repository folder names.
+If your supplied release uses a manual deployment runbook, use its matching binaries, runtime libraries and shared data assets. Follow its database and service commissioning steps and use the same [installation checks](verify-installation.md).

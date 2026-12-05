@@ -20,4 +20,4 @@ After completing your first test Flow, choose the path that matches your respons
 | Add scripts | [Velox Scripting guide](../design-and-build/scripting-code-library/index.md) | Use variables/Scriptlets, test PascalScript and open the generated Code Library |
 | Operate and recover | [Operations guide](../operate-and-troubleshoot/index.md) | Interpret Flow/Transport Logs, diagnose dependencies and recover without duplicating side effects |
 
-The deeper Design, Operations and Technical reference branches are being regenerated beneath these entry points. Existing public routes remain valid during the migration.
+For an unfamiliar term, use the [Velox glossary](../technical-reference/glossary.md).

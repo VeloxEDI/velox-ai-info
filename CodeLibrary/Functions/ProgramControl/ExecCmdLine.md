@@ -5,8 +5,6 @@ sidebar_position: 2
 classification: public
 status: review-required
 owner: Cam Hart
-last_updated_by: Kevin Tobias
-last_updated: "2026-11-16T23:15:15Z"
 keywords:
   - velox
   - scripting
@@ -22,13 +20,11 @@ function ExecCmdLine(const CmdLine: string): Boolean;
 
 ### Example
 ```Delphi
-procedure ScriptEvent(var Value: Variant);
+procedure ScriptEvent(var Value: variant);
 begin
   if not ExecCmdLine('"C:\Tools\Importer.exe" --input "C:\Data\orders.json"') then
-  begin
-    LogError('Windows could not create the importer process.');
-    Exit;
-  end;
+    raise Exception.Create('Windows could not create the importer process');
+
   Value := 'Importer started';
 end;
 ```

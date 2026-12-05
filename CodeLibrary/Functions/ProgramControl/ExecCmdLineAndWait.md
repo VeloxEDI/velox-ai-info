@@ -5,8 +5,6 @@ sidebar_position: 3
 classification: public
 status: review-required
 owner: Cam Hart
-last_updated_by: Kevin Tobias
-last_updated: "2026-11-16T23:15:15Z"
 keywords:
   - velox
   - scripting
@@ -23,21 +21,17 @@ function ExecCmdLineAndWait(const CmdLine: string): DWORD;
 
 ### Example
 ```Delphi
-procedure ScriptEvent(var Value: Variant);
+procedure ScriptEvent(var Value: variant);
 var
   ExitCode: DWORD;
 begin
   ExitCode := ExecCmdLineAndWait('"C:\Tools\Validator.exe" "C:\Data\orders.json"');
+
   if ExitCode = 83569 then
-  begin
-    LogError('Windows could not start the validator process.');
-    Exit;
-  end;
+    raise Exception.Create('Windows could not create the validator process');
   if ExitCode <> 0 then
-  begin
-    LogError('Validator exit code: ' + IntToStr(ExitCode));
-    Exit;
-  end;
+    raise Exception.Create('Validator exit code: ' + IntToStr(ExitCode));
+
   Value := 'Validated';
 end;
 ```

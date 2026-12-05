@@ -3,7 +3,7 @@ title: "Operate Velox API Service"
 description: "Start, stop, refresh and verify Velox API Service and its REST Flow endpoints."
 sidebar_position: 30
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords: [Velox API Service, REST Flow, restart, listener]
 ---
@@ -14,8 +14,8 @@ Velox API Service loads the selected connection and REST-enabled Flow definition
 
 - The service command line selects a `Connections.json` key and unique name; the test flag selects test roles.
 - The listener uses `VeloxAPIPort`, falling back to `8359` when the stored value is `0`.
-- The reviewed listener startup does not bind General Setup certificate/SSL settings. Deploy TLS/authentication through an approved architecture.
-- Current API Service IPC branches for live Flow enable/disable/change are incomplete or do not visibly resynchronise the REST manager.
+- With API SSL enabled, current builds validate the hostname, certificate and key at startup. If startup fails after a certificate change, check those settings and the service account’s file access. See [API and web settings](../general-setup/api-and-web.md).
+- Current builds can enable or disable individual REST Flows at runtime. An ordinary configuration change can be acknowledged without reloading the endpoint.
 
 :::caution Restart after endpoint changes
 Restart Velox API Service as the safe verified refresh method after adding, removing or materially changing REST Flow endpoints.

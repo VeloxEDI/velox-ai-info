@@ -3,21 +3,25 @@ title: "Configure Velox services"
 description: "Configure Velox Service and Velox API Service with the correct connection key, identity and runtime access."
 sidebar_position: 30
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords: [Velox Service, Velox API Service, Windows service, connection key]
 ---
 
 Configure each Windows service for one deliberate Velox system connection and environment. The Windows service account, `Connections.json` profile, General Setup and filesystem/database permissions must agree.
 
-## Before you begin
+## Instances deployed with Manager
+
+Select the runtime service for background Flows and Transports, the API service for REST Flows, and the MCP service when an AI client needs the instance’s HTTP tool endpoint. MCP stands for Model Context Protocol. A desktop client configured for stdio starts its own process. See [Connect an AI client to the intended instance](../../technical-reference/velox-mcp.md) for the differences and the client-side check. After installation, use **Manage instance → Inspect**, then [verify each selected service](verify-installation.md).
+
+## Before configuring services manually
 
 - Use an elevated administrator account for service installation or credential changes.
 - Complete [service-account planning](../plan/service-accounts.md) and [database configuration](configure-databases.md).
 - Confirm the selected `Connections.json` **Key** has a non-empty **DisplayName**, non-zero **ConfigNum** and resolvable Config/Test/Log/Data database keys.
 - Back up current service configuration before replacing an existing service.
 
-## Runtime parameters
+## Runtime and API service parameters
 
 | Parameter | Requirement | Effect |
 | --- | --- | --- |

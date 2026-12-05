@@ -4,7 +4,7 @@ description: "Understand installed paths and configurable runtime assets"
 sidebar_position: 40
 slug: /installation/runtime-folders
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords:
   - "programdata"
@@ -14,13 +14,13 @@ keywords:
 
 Velox uses a shared application-data hierarchy for configuration files, runtime assets, logs, schemas, scripts and installed help. The confirmed default base path is `C:\ProgramData\Velox\`. A configured installation can use a different shared base folder, so confirm the actual location before changing files or permissions.
 
-This reference helps Windows administrators and implementers identify the purpose of confirmed folders. It does not replace an installation or backup runbook.
+On a host using Velox Manager, the shared instance catalogue normally lives at `C:\ProgramData\VeloxManager\Config\Connections.json`. The instance data folder below supplies runtime files such as logs, Help and scripts. Older installations can read their connection catalogue from their own data folder. Confirm the active instance and catalogue before editing or restoring configuration.
 
 ## Confirmed shared folders
 
 | Relative path | Purpose | Operational consideration |
 | --- | --- | --- |
-| `Config\` | System connection and other file-based configuration | Protect configuration and any sensitive values; changes can affect Designer and services |
+| `Config\` | Instance configuration files and the legacy connection catalogue | Protect configuration and any sensitive values; changes can affect Designer and services |
 | `Config\Velox\` | Velox configuration-update assets | Use only through an approved update workflow |
 | `Data\` | Shared runtime data assets | Confirm ownership before changing or removing files |
 | `Data\Velox\` | Velox data-update assets | Use only through an approved data-update workflow |

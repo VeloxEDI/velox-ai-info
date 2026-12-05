@@ -15,7 +15,7 @@ Welcome to the Velox reference documentation. Velox is a Windows-based integrati
 
 This site is primarily a technical reference. For the best experience while designing or editing an integration, open the documentation from **Velox Designer > Help > Code Library**: the Velox application gives you the reference in the context where you are working.
 
-The public site and the Code Library installed with Velox are built from the same governed documentation source. To update your local copy, run `C:\ProgramData\Velox\_Update Velox Data from GIT.bat` using your organisation's approved update process, then reopen the affected Help/Code Library view.
+Use the [published Code Library](/code-library/Intro) to look up a scripting declaration. In Designer, use the installed library to check what is available in your release. If entries are missing or out of date, [check how your installation updates local Help](technical-reference/update-local-documentation.md).
 
 ## Choose your path
 

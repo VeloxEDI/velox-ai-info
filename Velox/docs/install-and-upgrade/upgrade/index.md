@@ -4,7 +4,7 @@ description: "Plan, perform, verify and recover a controlled Velox upgrade"
 sidebar_position: 10
 slug: /installation/upgrade-velox
 classification: public
-status: approved
+status: review-required
 owner: Cam Hart
 keywords: [upgrade, rollback, database]
 ---
@@ -21,12 +21,7 @@ Upgrade only with a release-specific runbook that identifies compatible starting
 
 ## Upgrade
 
-1. Disable triggers and stop Velox services so processing cannot change state.
-2. Apply database changes in the runbook's order and verify each reported version.
-3. Deploy the target binaries and matching ProgramData assets without mixing releases.
-4. Preserve environment configuration while reconciling deliberate template changes.
-5. Start Designer first and verify connections and configuration loading.
-6. Start services, then complete the [installation verification](../install/verify-installation.md) before re-enabling work gradually.
+Open the [upgrade procedure](upgrade-procedure.md) for the method used by your installation. For a Manager-managed instance, review the selected instance and release in Manager. Database changes that need approval are presented individually. For a manually maintained installation, follow the ordered steps supplied with its release.
 
 ## Recovery
 
