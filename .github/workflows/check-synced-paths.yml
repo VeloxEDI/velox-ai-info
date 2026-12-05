@@ -1,0 +1,43 @@
+name: Check synced documentation paths
+
+# Run the base branch's policy. Never check out or execute contributor code.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const pr = context.payload.pull_request;
+            const status = (state, description) => github.rest.repos.createCommitStatus({
+              owner, repo, sha: pr.head.sha, context: 'Velox synced paths', state, description
+            });
+            await status('pending', 'Checking the proposed changes against the source-owned paths.');
+            try {
+              const args = {owner, repo, pull_number: pr.number};
+              const files = await github.paginate(github.rest.pulls.listFiles, {...args, per_page: 100});
+              const {data: current} = await github.rest.pulls.get(args);
+              if (current.head.sha !== pr.head.sha) return;
+              if (current.base.sha !== pr.base.sha || current.changed_files !== files.length)
+                throw new Error('Could not verify the complete diff.');
+              const mirrored = /^(?:CodeLibrary|Velox\/docs|velox-uia)(?:\/|$)|^Velox$/;
+              const blocked = files.some(file => mirrored.test(file.filename) ||
+                (file.previous_filename && mirrored.test(file.previous_filename)));
+              await status(blocked ? 'failure' : 'success', blocked
+                ? 'Change synced documentation in velox-kb.'
+                : 'Source-owned documentation is unchanged.');
+            } catch (error) {
+              await status('error', 'Could not verify the proposed changes.');
+              throw error;
+            }
