@@ -8,7 +8,7 @@ knowledge_format: 1
 profiles: myob-exo,_Config,_Data
 profile_sha256_myob-exo: 83a6ab3fedd0c604b6ad091afef7722fc28d77433e314c6a8ebd67c768e2a470
 profile_sha256__Config: 9532c86848e7a4c8a18a0fe5ea1f238ff9b8b18b7b3142ba2f6ff033175ee49d
-profile_sha256__Data: da5ae2e38ccb7f17e5302571be877962d12d8f4ba14c6c56d33905c9af139a1d
+profile_sha256__Data: 99f304c5dcf3f4895dfc8e3d89ab3912e4a65c42e4da89f06fd3ef62ea1a1e33
 ---
 
 # Shared database knowledge
