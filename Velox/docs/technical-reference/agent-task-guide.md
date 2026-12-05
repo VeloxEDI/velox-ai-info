@@ -16,7 +16,7 @@ Start with the user's intended outcome, connection, environment and release. An 
 | What does this Flow actually use? | The authorised environment's configuration export or [live MCP investigation](velox-mcp-workflows.md#find-which-definition-a-flow-uses) | Flow identity, selected step, source, destination and referenced module. Check each binding even if all the modules exist. |
 | Can this script use a particular method? | The installed Code Library for the target release and [scripting guidance](../design-and-build/scripting-code-library/index.md) | Declaring object, signature and applicable event. Record whether the script passed native Test Compile. |
 | Which record does a business status describe? | [VxData portal workflows](../vxdata-portal/transaction-workflows.md) and the selected database's schema/profile | Whether each row represents a header, line, event or issue. Report delivery evidence separately. |
-| Did the run finish and deliver its output? | [Execution logs](../operate-and-troubleshoot/execution-logs.md), then [Transport logs](../operate-and-troubleshoot/transport-logs.md) | Flow log, output, queue state and any receiver acknowledgement required by the task. |
+| Did the run finish and deliver its output? | [Execution logs](../operate-and-troubleshoot/execution-logs.md), then [Transport logs](../operate-and-troubleshoot/transport-logs.md) | Return the Flow log number, queue status, attempts and last outcome. A new Sending record can have zero attempts. For a delivery claim, check the receiver when required. |
 
 ## Review an agent-authored CFG
 

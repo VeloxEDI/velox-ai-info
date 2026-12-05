@@ -26,7 +26,7 @@ These examples use synthetic names and identifiers. They illustrate the argument
 
 1. Obtain the environment, approximate time and an authorised file or transaction reference. Use `list_logs` for the relevant Flow. Continue paging when the first page does not cover the time window.
 2. Read the matching execution with `get_log`. Identify whether processing reached its outbound step. Then use `list_transport_logs` and `get_transport_log` to check the queue record, attempts and last outcome. Read file contents only when needed for the investigation and authorised.
-3. A successful Flow followed by a Sending Transport record supports the conclusion “Velox processed the Flow and the delivery is still queued.” If the Transport reports completion, look for the receiver's acknowledgement when the user needs proof of business acceptance.
+3. A successful Flow followed by a Sending Transport record shows that Velox queued the delivery. Sending covers both pending and active work. Compare attempt times and related logs. If the Transport reports completion, look for the receiver’s acknowledgement when the user needs proof of business acceptance.
 4. If the client disconnected during a send, inspect the same Transport record and receiver state before considering another send. A single item and the complete due queue have different tools and effects. For a status enquiry, finish with the evidence found.
 
 ## Look up an order in VxData

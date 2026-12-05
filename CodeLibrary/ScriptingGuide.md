@@ -39,7 +39,12 @@ procedure ScriptEvent(var Value: Variant);
 var
   Reply: TMemoryStream;
 begin
-  Reply := AI_ClassifySample.Request('Return the number of lines in this sample: A, B.');
+  Reply := AI_ClassifySample.Request('Return the number of items in this list: A, B.');
+  if Reply = nil then
+  begin
+    LogError('The classification request returned no response stream.');
+    Exit;
+  end;
   Value := AI_ClassifySample.ResponseString;
 end;
 ```
