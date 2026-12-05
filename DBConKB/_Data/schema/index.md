@@ -9,11 +9,9 @@ knowledge_format: 1
 
 # VxData fresh-schema catalogue
 
-Generated from `_Master.sql` and its active recursive includes: **153 tables**, **2051 columns**, **370 declared table-level foreign keys** across **34 table scripts**.
+Generated from `_Master.sql` and its active recursive includes: **150 tables**, **2002 columns**, **369 declared table-level foreign keys** across **33 table scripts**.
 
 Only descriptive metadata is emitted. Test/demo/backup/To do scripts and the separate default customer setup are not discovery inputs unless explicitly included by the master. No SQL was executed. Column declarations and table-level constraints do not include every later ALTER, index, view, trigger, grant or runtime rule; inspect those source files and live metadata separately.
-
-The current master explicitly includes `Table_Test.sql`: `Test_Order`, `Test_Order_Line` and `TestNull` are included in these counts but are fixture/demo-oriented tables, not evidence of production integration behaviour.
 
 | Source | Tables |
 |---|---|
@@ -37,7 +35,6 @@ The current master explicitly includes `Table_Test.sql`: `Test_Order`, `Test_Ord
 | [Table_Interchange.sql](interchange.md) | `Interchange`, `Interchange_Issue`, `Interchange_Event` |
 | [Table_Mapping.sql](mapping.md) | `Mapping`, `Mapping_Data` |
 | [Table_Tax.sql](tax.md) | `Tax` |
-| [Table_Test.sql](test.md) | `Test_Order`, `Test_Order_Line`, `TestNull` |
 | [Table_Shipping.sql](shipping.md) | `Port`, `Vessel`, `Voyage` |
 | [Table_Upload.sql](upload.md) | `Upload` |
 | [Table_WebHook.sql](webhook.md) | `WebHook`, `WebHook_File` |
