@@ -24,9 +24,7 @@ FROM dbo.System_Version
 ORDER BY [Type], Major, Minor
 ```
 
-A marker is not proof of a fully completed upgrade. The source contains fields
-from the 1.20 upgrade while the fresh marker is 1.19; inspect the columns required
-by the proposed query. Do not run a fresh-build/upgrade script as a connectivity test.
+The SQL Server fresh-schema scripts seed 1.20. A managed release can apply 1.21 after that baseline. Read the live marker and confirm that the required columns and routines exist before using the examples. A query that needs one row per order should start at `Order_Hdr`. Join `Order_Line` only when line-level results are intended.
 
 Locate a bounded set of order headers in explicit application/partner scope:
 
