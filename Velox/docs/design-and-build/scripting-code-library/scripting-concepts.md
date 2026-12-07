@@ -12,7 +12,7 @@ keywords:
   - "variables"
 ---
 
-Velox Scripting extends configured integrations with PascalScript expressions and event code. Use scripts when a supported configuration option cannot express the required rule clearly; prefer ordinary configuration for straightforward mapping, routing and Flow behaviour.
+Velox Scripting is based on Object Pascal. Use an event script for a calculation, validation or decision that a mapping or Flow setting cannot express clearly.
 
 ## Where scripts are used
 

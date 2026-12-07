@@ -19,7 +19,7 @@ A Variable Group stores named child variables for use by tags and scripts. Share
 | **Value** | Null | Persisted value returned through group/tag/script access. |
 | **Item name** | Empty | Human-readable description/name for the variable. |
 | **Operator** | `=` | Stored operator metadata used by applicable parameter/criteria contexts. |
-| **Parameter type** | String | Delphi field type used to interpret/format the value. Test conversion, nulls, dates and locale-sensitive numbers. |
+| **Parameter type** | String | Select the type the variable holds. Test nulls, dates and numbers with the formats your data uses. |
 | **Encrypted** | Cleared | Marks the value for encrypted persistence/display handling. It remains sensitive configuration; restrict database/export/log access. |
 
 Saving or deleting a Variable Group updates the cache for its environment. Test and Production retain their own values when you switch workspaces. A running Flow may already have evaluated a value, so verify the change with a fresh run in the intended environment.

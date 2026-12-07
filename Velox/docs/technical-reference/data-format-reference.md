@@ -9,6 +9,8 @@ owner: Cam Hart
 keywords: [data-format, xml, json, edi]
 ---
 
+Choose a File Definition to match the structure of the incoming data or the file your receiver expects. Use the checks below before building a Map against that Definition.
+
 | Format | Configuration owner | Structure/options to verify | Runtime boundary |
 | --- | --- | --- | --- |
 | Database | DB Connection + DB Definition | Provider/method, query/table/fields, parameters, key/update rules, SQL dialect | Driver architecture, identity/permissions, pool and transaction/isolation behaviour are deployment-specific |
@@ -28,7 +30,7 @@ keywords: [data-format, xml, json, edi]
 - Treat ignore/continue options as controlled business decisions, not convenient error suppression.
 - Validate the receiving application's interpretation, not only Velox parse success.
 
-For text files, include a known non-ASCII value in a BOM-less sample and compare the decoded characters. For Excel, test creation separately from updating an existing workbook. For keyed JSON, verify that two different keys with identical values remain distinguishable. For XML and EDI, test escaped delimiters and a value at the configured length limit.
+For text files, select the encoding specified by the sender or receiver. For Excel, test creating a workbook separately from updating one. For keyed JSON, check that the output retains distinct keys even when two values match. For XML and EDI, check escaped characters and fields with a configured length limit.
 
 - [File Definitions](../design-and-build/data-definitions/file/index.md)
 - [Maps](../design-and-build/transformations-output/maps/index.md)

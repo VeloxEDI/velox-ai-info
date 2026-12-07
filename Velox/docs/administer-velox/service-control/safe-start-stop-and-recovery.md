@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [start service, stop service, recovery, graceful shutdown]
 ---
 
+Use this procedure before stopping an instance that can receive files, scheduled work or API requests. Check which work is still running and who will verify recovery.
+
 ## Before a planned stop
 
 1. Confirm the connection/environment and exact service instance.

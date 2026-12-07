@@ -35,7 +35,7 @@ Select **REST** execution in the Test environment. Give the Flow a unique endpoi
 - Admitted methods other than GET use the request and response objects. Confirm that the gateway forwards the body for the method and content framing your client uses.
 - The response Definition supplies the structured response where configured. The selected Definition's MIME type is used in the generated OpenAPI document.
 - A failed Flow can return `application/problem+json`; verify its real payload and status through the deployed gateway.
-- An unknown endpoint returns HTTP 500 in the reviewed core implementation, and a disabled REST manager returns HTTP 503. Treat these as current implementation behaviour, not an ideal public contract.
+- A direct request for an unknown endpoint returns HTTP 500. A disabled REST manager returns HTTP 503. Check the route, environment and service state.
 - A recognised caller using the wrong method receives HTTP 405. Check the `Allow` response header against the client method and the gateway route.
 
 ## Configure the Flow
@@ -53,7 +53,7 @@ Select **REST** execution in the Test environment. Give the Flow a unique endpoi
 
 Test valid, missing, malformed, oversized, duplicate and boundary input. Confirm response body, content type, status, execution log, idempotency behaviour and external state. Repeat tests for the actual incoming method because configured method metadata is not sufficient. Endpoint metadata, anonymous flags and OpenAPI security entries do not replace gateway authentication or Flow-level authorisation.
 
-REST execution runs in a dedicated action thread. The reviewed path copies the Flow concurrency value but does not use the normal per-Flow semaphore. Protect constrained downstream systems through the gateway, Flow design and operational capacity controls; do not assume the standard scheduled-Flow concurrency gate applies.
+Concurrent REST requests can reach the same Flow. Set a gateway limit if the destination requires serial processing, then test two requests with distinct business keys in Test.
 
 If a test fails, disable the route at the gateway or Flow, retain the request correlation and log evidence, restore the previous configuration and verify before reopening traffic.
 

@@ -19,7 +19,7 @@ Use this workflow when a Flow does not start, stops, is cancelled, hangs, retrie
 | Symptom | Checks |
 | --- | --- |
 | Never starts | Correct context/host; Flow active/not archived; Velox processing enabled; trigger manager loaded; schedule window, monitor path/pattern or REST route; maximum-concurrency admission. |
-| Starts but waits | Per-Flow semaphore/concurrency, database pool, file lock/wait, external call/command, linked/Sub Action and service task view. REST uses a separate path and does not visibly use the normal Flow semaphore. |
+| Starts but waits | Look for another scheduled run, a busy file monitor, a database wait, a locked file or a slow command. For a REST request, also check the gateway and destination. Match the waiting input or request to its active run before cancelling or retrying. |
 | Cancelled | No-source/no-test-file reason, manual/service stop, deadlock conversion/retry, retry valve and explicit cancellation message. Cancelled is not automatically an error. |
 | Error/Issue/Warning | First causal log item, selected Definitions/Connections, step order, script/SQL/Map/Report configuration and configured continue/stop policy. |
 | Flow OK but output absent | Output step/Definition/file path, queue registration and separate Transport Log/destination acknowledgement. |

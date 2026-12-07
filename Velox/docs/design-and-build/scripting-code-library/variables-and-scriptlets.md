@@ -12,7 +12,7 @@ keywords:
   - "scriptlet"
 ---
 
-Variable Groups hold named configuration values. Scriptlets hold reusable PascalScript code. Use them to avoid repeating values or functions across scripts while keeping their shared impact visible.
+Variable Groups hold named configuration values. Scriptlets hold reusable script code. Use them to avoid repeating values or functions across scripts while keeping their shared impact visible.
 
 ## Before you begin
 

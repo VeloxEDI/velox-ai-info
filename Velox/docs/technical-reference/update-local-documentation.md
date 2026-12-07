@@ -34,7 +34,7 @@ The script runs Git fetch, hard reset and clean operations in the managed Config
 1. Right-click the script and select **Run as administrator**, as required by the installed ProgramData permissions.
 2. Review each checkout's fetch/reset/clean output. Do not rely only on the final `Velox Data updated!` message if an earlier Git command failed.
 3. Reopen Designer and select **Help > Code Library**, then choose **Refresh** where needed.
-4. Search for a known entry, open its Markdown and confirm the generated hierarchy loads. Inherited members can resolve beneath ancestor paths; the hidden generated `Classes/Common` branch is intentionally absent from navigation.
+4. Search for a known entry and open its declaration and example. A class member can be documented under the class that declares it.
 5. Verify any updated schemas/scripts/templates before using them in production work.
 
 If the update fails, record the affected checkout path, command/error, current branch/remote state and timestamp. Do not delete/reclone the managed folders until the installation/update owner confirms the recovery. See [Code Library troubleshooting](../operate-and-troubleshoot/code-library-troubleshooting.md).

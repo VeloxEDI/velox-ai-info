@@ -34,6 +34,6 @@ A REST-triggered Flow maps an HTTP request into configured Flow data, executes t
 4. Restart/resynchronise the API runtime after route changes because endpoint managers load configuration into runtime state.
 5. Test GET/POST/method rejection, authentication, content type, validation, timeouts, concurrency and error responses through the real gateway.
 
-REST execution uses a dedicated thread, assigns request/response context and returns problem-details-style `application/problem+json` log errors on failure. The configured per-Flow maximum thread count is copied into REST manager state, but the reviewed REST thread path does not wait on the ordinary per-Flow semaphore. Apply upstream concurrency/rate limits and load-test this route.
+A failed Flow can return `application/problem+json` with log details. Match the response to its execution log. If the destination limits simultaneous requests, enforce that limit at the gateway and test the route under load.
 
 For credential setup, route checks and a test through the deployed gateway, see [API deployment](../../apis-and-openapi/api-deployment.md). For capacity planning, see [runtime performance](../runtime/performance-considerations.md).

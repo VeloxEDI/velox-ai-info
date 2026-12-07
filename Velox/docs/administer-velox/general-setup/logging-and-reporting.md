@@ -13,7 +13,7 @@ Logging settings affect evidence volume and, for some flags, runtime behaviour. 
 | Property | Default | Verified behaviour / qualification |
 | --- | --- | --- |
 | `DetailedSystemAudit` | `true` | Enables detailed system audit logging |
-| `EnableLogUserReporting` | `false` | Persisted/exposed; direct enforcement in the reviewed user-log path was not found, so verify before relying on it |
+| `EnableLogUserReporting` | `false` | Before relying on user reporting, check that a test event produces the report you need. |
 | `EnableDebug` | `false` | Enables global debug/audit output |
 | `EnableMemCheck` | `false` | Enables FastMM diagnostic mode |
 | `ShutdownMemDump` | `false` | Persisted, but full downstream behaviour remains unverified |

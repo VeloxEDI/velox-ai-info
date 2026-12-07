@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [POP3 input, POP, SASL, after receiving]
 ---
 
+Use POP3 input to collect named attachments from a mailbox. Test the attachment mask and decide whether the server should retain a message after Velox saves a matching attachment.
+
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Host / port | Empty / `110` | POP3 endpoint. Configure the approved TLS/port combination rather than assuming port 110 is appropriate. |

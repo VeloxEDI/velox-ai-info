@@ -59,6 +59,13 @@ These examples use synthetic names and identifiers. They illustrate the argument
 
 4. Keep the result at one header per row. Joining directly to lines or events repeats header values. Check the lookup appropriate to each status field before describing the business state. A matching order does not establish that a Flow ran or that a partner received it.
 
+## Check whether a timed-out Flow is still running
+
+1. Obtain the Flow FID and select the environment used for the original request. Call `get_action_running` with `fid` and an explicit `test_mode`.
+2. If `is_running` is `true`, match the execution row to the request. Use the service, Flow FID, `execution_id` and `process_instance_id` from that row if cancellation of that execution is authorised.
+3. If `is_running` is `null`, identify the service that failed to reply and repeat the read when it is available. Waiting work and standalone outbound deliveries are outside this tool’s execution list.
+4. If all selected services replied and `is_running` is `false`, check the Flow log, any queued Transport and the destination before replaying the request. A completed Flow can still have a delivery pending.
+
 ## Prepare and verify a Test change
 
 1. Identify the requested modules, intended behaviour and destination. For a deliverable the user will import, prepare a CFG using the authoring rules. For a live update, retrieve the current Test module and revision.

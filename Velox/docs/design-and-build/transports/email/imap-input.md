@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [IMAP input, mailbox, SASL, move after receiving]
 ---
 
+Use IMAP input to collect matching messages from a selected mailbox folder. Decide what should happen to each handled message before enabling the first poll.
+
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Host / port | Empty / `143` | Set the server and the port that matches its TLS mode. An existing Transport retains its saved value. |

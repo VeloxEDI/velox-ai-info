@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [SFTP output, SSH private key, temporary filename, indicator]
 ---
 
+Use SFTP output to deliver a file to a remote folder over SSH. Confirm the destination directory and filename with the receiver before testing the upload.
+
 | Setting | Default | Runtime effect |
 | --- | --- | --- |
 | Host / port / path | Empty / `22` / empty | SSH/SFTP destination. |

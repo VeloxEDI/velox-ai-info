@@ -26,7 +26,7 @@ The local library installed with the relevant Velox executables is authoritative
 
 ## Declaration compiles but fails
 
-Confirm the owning object/event supplies the documented variables and types, required module/Connection/Definition is assigned, parameters use PascalScript-compatible types and the function exists in that exact release. Compile in the real owning script context, then run with controlled data. A declaration/example is not proof that every external dependency is available.
+Confirm the owning object/event supplies the documented variables and types, required module/Connection/Definition is assigned, parameters use Velox Scripting types and the function exists in that exact release. Compile in the real owning script context, then run with controlled data. A declaration/example is not proof that every external dependency is available.
 
 Do not edit generated Code Library pages or `_Index.json` manually; the generator/source will overwrite them. Correct governed source or update assets through the documented generation/update workflow.
 

@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [File Router step, route formula, first match, File Connection]
 ---
 
-A File Router step opens a source file data item, evaluates child route formulas in order and copies the file to the first matching route's File Connection. The step itself has no additional published scalar settings; its route items own the destinations and formulas.
+Use a File Router to copy an input file to one of several destinations. Velox evaluates the route formulas in order and uses the first match. Put specific rules before a catch-all rule.
 
 | Route item setting | Default | Effect |
 | --- | --- | --- |
@@ -16,6 +16,8 @@ A File Router step opens a source file data item, evaluates child route formulas
 | **File Connection** / `FileConFIDS` | Empty | Destination path/naming module for a match. |
 | **File Connection name** | Empty | Stored display name; the FID is the relationship authority. |
 | **Formula** | Route template | Velox script condition evaluated for the current source context. |
+
+If no rule matches, the log highlights that the file was not routed. Check the rule order and input values before processing the file again. In a Test Run, look for the message naming the folder where the file would have been copied.
 
 ## Configure deterministically
 

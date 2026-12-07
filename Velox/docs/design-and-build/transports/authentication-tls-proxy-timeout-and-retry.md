@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Transport authentication, TLS, OAuth, proxy, timeout, retry]
 ---
 
-Concrete Transports inherit a shared endpoint/security contract, then expose only the controls applicable to their protocol. A setting being saved is not proof that its protocol implementation consumes it; follow the concrete page.
+Start with the protocol and direction of your Transport. Use its configuration page to check the authentication, TLS, proxy and timeout settings available for that connection.
 
 ## Endpoint and authentication
 
@@ -40,6 +40,6 @@ Use dedicated credential/key-vault integration where the deployment provides it.
 
 Connect timeout defaults to `15`; HTTP passes it as seconds converted to milliseconds. Read timeout defaults to `0` except MSMQ input (`1`); library-specific units/zero semantics must be tested. Protocols can add control/transfer timeouts.
 
-Proxy behaviour also depends on General Setup and the concrete client. Test from the service host/account and document bypass/DNS/TLS interception. Transport retry uses General Setup maximum attempts/interval and is independent from Flow auto-retry. Before replay, reconcile queue/log/receiver state.
+Test proxy access from the service host and account. After a send failure, check the existing queue item, attempts and receiver before retrying. A Transport retry sends the queued item again. A Flow retry can create another item.
 
 HTTP and Transport communication traces can contain credentials, tokens, headers or payloads because no general redaction layer was found. Keep high-detail logging approved, access-controlled and temporary. See [operate Transports](operate-transports.md) and [Flow retry](../flows/runtime/retry-failure-and-cancellation.md).

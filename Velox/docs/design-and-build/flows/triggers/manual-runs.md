@@ -25,6 +25,8 @@ Start a Flow from Velox Designer and inspect its execution log. Use **Test Run**
 **Test Run** marks the execution as a test and some step implementations suppress specific effects, such as File Router copies. It is not a universal dry run. Maps, SQL, scripts, Reports, commands and Transports may still write data, create files, start processes or contact external systems.
 :::
 
+Each manual start can run independently. If the first run appears slow, inspect its execution log and active state before starting the same input again.
+
 ## Steps
 
 1. In Designer, confirm that the current configuration and visible environment label are the intended test environment.

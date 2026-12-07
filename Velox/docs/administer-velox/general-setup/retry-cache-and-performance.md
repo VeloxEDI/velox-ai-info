@@ -8,11 +8,11 @@ owner: Cam Hart
 keywords: [retry settings, cache, performance, Transport attempts]
 ---
 
-General Setup supplies defaults/flags used by runtime managers. Flow re-run/retry and outbound Transport delivery retry are separate state machines; configure and monitor them separately.
+Use these settings to control how often Velox checks for outbound deliveries and how many attempts it makes. A Flow retry runs the Flow again. A Transport retry sends an existing queue item again.
 
 | Property | Type/default | Runtime effect |
 | --- | --- | --- |
-| `TransportAttemptInterval` | integer seconds / `20` | Outbound manager multiplies by 1,000 for its millisecond timer interval |
+| `TransportAttemptInterval` | Seconds / `20` | Interval between checks for outbound items that are ready to send. |
 | `TransportMaxAttempts` | integer / `7` | Maximum outbound send attempts before failure |
 | `CacheManualActions` | Boolean / `false` | Controls manual Flow caching behaviour |
 | `ReloadModuleOnError` | Boolean / `true` | Discards a failed cached Flow or Transport so a later execution loads it again. The failed run keeps its outcome. Check the retry policy separately before expecting another attempt. |

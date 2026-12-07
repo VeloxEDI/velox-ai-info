@@ -16,7 +16,7 @@ This tutorial creates a small Scriptlet and uses it in a Map field event. The fi
 
 ## What you will build
 
-You will create a reusable PascalScript function, include it in a test Map and verify its result with sanitised data. The example deliberately has no database, filesystem or network side effect.
+Create a reusable function, include it in a Test Map and check the value written to a destination text field.
 
 ## Prerequisites
 
@@ -46,12 +46,16 @@ Checkpoint: the Scriptlet compiles and reopens with the saved function.
 ## Task 2: Use it in a Map
 
 1. Open the test Map and select the destination text field.
-2. Open the field's mapping script or **On Map** event.
+2. Link the source text field to the destination text field. Open the destination field’s **On Map** event.
 3. Drag `ExamplePrefix` from the Scriptlet tree into the editor. Designer inserts the include directive at the top.
-4. In the event body, assign the function result to the event value:
+4. Keep the generated include directive above the event. Use this event body and declaration:
 
    ```pascal
-   Value := AddExamplePrefix(Value);
+   procedure OnMapEvent(var Value: Variant);
+   begin
+     // The linked source supplies '1042'. The destination receives 'TEST-1042'.
+     Value := AddExamplePrefix(Value);
+   end;
    ```
 
 5. Select **Test Compile**, then save the Map.

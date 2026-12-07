@@ -24,7 +24,7 @@ keywords: [runtime, service, concurrency]
 
 ## Ordering, transactions and concurrency
 
-Flow steps execute in configured order, but records/threads/transports need not be FIFO. Normal Flow execution uses a per-Flow semaphore with a one-hour acquisition wait in reviewed code; scheduler/manager queues and DB connection pools impose additional limits. REST execution copies configured concurrency but does not visibly acquire that normal semaphore.
+Steps run in order within an attempt. Separate manual runs and REST requests can overlap. Scheduled runs share the schedule’s available places. A file monitor waits for a place before taking the next file. Check the [ordering and transaction guide](../design-and-build/flows/runtime/ordering-concurrency-and-transactions.md) before increasing concurrency.
 
 Database work can participate in Velox transaction handling; files, commands, reports, messages and remote API calls cannot be assumed to roll back with it. A linked/Sub Action does not create a universal distributed transaction.
 

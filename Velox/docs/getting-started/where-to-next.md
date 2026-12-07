@@ -17,7 +17,7 @@ After completing your first test Flow, choose the path that matches your respons
 | Build an integration | [Connections](../design-and-build/connections/index.md), [Definitions](../design-and-build/data-definitions/index.md) and [Flows](../design-and-build/flows/index.md) | Select dependencies, configure data, add ordered steps and choose a trigger |
 | Exchange data | [Transport guide](../design-and-build/transports/index.md) | Choose a direction/protocol, configure security/retry and verify Transport Logs |
 | Build an API | [APIs and OpenAPI](../design-and-build/apis-and-openapi/index.md) | Configure a REST Flow and API metadata, deploy behind an approved security boundary |
-| Add scripts | [Velox Scripting guide](../design-and-build/scripting-code-library/index.md) | Use variables/Scriptlets, test PascalScript and open the generated Code Library |
+| Add scripts | [Velox Scripting guide](../design-and-build/scripting-code-library/index.md) | Use variables/Scriptlets, test scripts and open the generated Code Library |
 | Operate and recover | [Operations guide](../operate-and-troubleshoot/index.md) | Interpret Flow/Transport Logs, diagnose dependencies and recover without duplicating side effects |
 
 For an unfamiliar term, use the [Velox glossary](../technical-reference/glossary.md). If you are working with an AI assistant, use the [agent task guide](../technical-reference/agent-task-guide.md) to choose the evidence for a configuration question or a specific run.

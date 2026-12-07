@@ -8,33 +8,37 @@ owner: Cam Hart
 keywords: [flow, tutorial, test-run]
 ---
 
-Create a manually run Flow with one script step. It writes a message to the execution log. You can complete the exercise without a business-data Connection, file or Transport.
+Create a manual Flow in Test that reads one example row and writes a message to its execution log.
 
 ## Prerequisites
 
-Use Designer in the test configuration with permission to create a Flow. Confirm no schedule or file monitor will be enabled.
+Use a Test DB Definition with a readable view that returns one synthetic row. Leave source flagging off. If you need to prepare the Definition, follow [Configure a DB Definition](../design-and-build/data-definitions/database-definitions.md). Check the row in the Definition before opening the Flow.
 
 ## Build the Flow
 
-1. Under **Flows**, create a Flow named `Tutorial - First Flow`.
-2. Keep its trigger manual: do not enable a schedule or file monitor.
-3. Add a **Custom Script** Flow step named `Record tutorial message`.
-4. In the Script Editor, keep the generated event declaration. Inside its `begin` and `end` block, add `LogInfo('First Flow tutorial completed');`. This adds one informational message to the execution log.
-5. Select **Test Compile**, save the step and save the Flow.
+1. Under **Flows**, create `Tutorial - First Flow` in Test. Keep the trigger manual.
+2. In the Flow’s **Data** list, [add the DB Definition](../design-and-build/flows/data/database-data-items.md) and name the data item `Tutorial input`.
+3. Add a **Custom Script** step named `Record tutorial message`. Select **Tutorial input** as its **Source Data** and open the script editor.
+4. Use the following event.
 
-Reopen the Flow. It should contain one active step and have no automatic trigger.
+   ```pascal
+   procedure ScriptEvent(var Value: Variant);
+   begin
+     // This message identifies the step in the execution log.
+     LogInfo('First Flow tutorial completed');
+     Value := True;
+   end;
+   ```
+
+5. Select **Test Compile**, save and reopen the Flow. Check that the step is active and its **Source Data** still shows **Tutorial input**.
 
 ## Run and verify
 
-1. Select **Test Run** or the controlled manual run action.
-2. Open the execution result and confirm successful status and the tutorial message.
-3. Confirm the same run contains your tutorial message and has no outbound Transport or business-data step. The saved Flow and its execution log are expected records.
-
-Compile success does not prove runtime behaviour; the execution log is the checkpoint.
+Select **Test Run** once. In the execution log for that run, look for `First Flow tutorial completed` and check the final status. If the log says a Data Definition has not been assigned, reopen the step and select its source. If the source fails to open, test the Definition in the same environment.
 
 ## Clean up
 
-Archive or delete the tutorial Flow under local policy after checking it is not used by another module. If the run fails, retain the error, verify the logging signature and script context, and retry only after the cause is understood.
+When you finish, check usage before archiving the tutorial Flow. Other modules may use the same DB Definition.
 
 - [Create and configure Flows](../design-and-build/flows/create-flow.md)
-- [Review Execution Logs](../operate-and-troubleshoot/execution-logs.md)
+- [Review execution logs](../operate-and-troubleshoot/execution-logs.md)

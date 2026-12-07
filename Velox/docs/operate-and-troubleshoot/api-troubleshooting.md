@@ -30,7 +30,7 @@ Capture the UTC/local timestamp, gateway correlation identifier, route and metho
 - OpenAPI `X-ApiKey` and bearer declarations do not activate credential enforcement.
 - An endpoint not found can return 500 in the core implementation; a disabled REST item returns 503. The gateway may intentionally normalise the public contract.
 - Flow failures can return `application/problem+json` containing error descriptions/exception details and a log instance number. Apply the approved error-disclosure policy.
-- A timeout does not prove cancellation and REST execution does not visibly use the normal per-Flow semaphore. Check downstream state/capacity before retry.
+- After a timeout, find the Flow log and check whether the destination already accepted the request before retrying.
 
 Verify recovery through the same public boundary, then confirm response, execution status and external state. Escalation evidence should identify versions, route/method, timestamps, sanitised headers/statuses and relevant log IDs.
 

@@ -17,7 +17,7 @@ HTTP input retrieves content into the Transport/file runtime context.
 | Headers | Empty | Custom names/values, tag-processed at runtime. Never log or document live authorisation tokens. |
 | Protocol version | HTTP/1.1 | HTTP/1.0 or HTTP/1.1 in the current component. |
 | Handle redirects | Selected | Controls supported redirect handling. Validate final host, method/body behaviour and credential forwarding. |
-| Follow location | Selected | Persisted but its assignment is commented out in the reviewed initialisation path; do not rely on it without a test. |
+| Follow location | Selected | Test the final URL when the server redirects the download. Changing this setting alone will not enable redirect handling. |
 | After receiving | Nothing | The current enum exposes only no post-receive action. |
 | Connect / read timeout | `15` / `0` | Connect seconds are converted to milliseconds in the HTTP wrapper; verify read-timeout zero semantics. |
 

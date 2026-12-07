@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [module catalogue, Connections, Definitions, Flows, Transports]
 ---
 
-Use this catalogue to select a persisted object. Flow data items and Flow steps are child configuration inside a Flow and are indexed separately under Flows.
+Use this catalogue to choose a module to create in Designer. Add data items and steps inside the Flow that uses them.
 
 | Module family | Use it for | Main dependency | Detailed guide |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ Use this catalogue to select a persisted object. Flow data items and Flow steps 
 | Map | Source-to-destination transformation | Source and destination Definitions | [Maps](../../design-and-build/transformations-output/maps/index.md) |
 | Report | Report layout and output | Source Definition | [Reports](../../design-and-build/transformations-output/reports/index.md) |
 | SQL Script | Reusable SQL text | DB Connection | [SQL Scripts](../../design-and-build/transformations-output/sql-scripts.md) |
-| Scriptlet / Variable Group | Reusable PascalScript and typed values | Script/runtime context | [Scripting](../../design-and-build/scripting-code-library/index.md) |
+| Scriptlet / Variable Group | Reusable script code and typed values | Script/runtime context | [Scripting](../../design-and-build/scripting-code-library/index.md) |
 | Transport | Inbound or outbound exchange with an external endpoint | File Connection and protocol credentials | [Transports](../../design-and-build/transports/index.md) |
 | Flow | Data, ordered steps, triggers, logs and execution policy | Related modules/data items | [Flows](../../design-and-build/flows/index.md) |
 | API | Group REST Flows and generate OpenAPI metadata | REST-enabled Flows | [APIs and OpenAPI](../../design-and-build/apis-and-openapi/index.md) |

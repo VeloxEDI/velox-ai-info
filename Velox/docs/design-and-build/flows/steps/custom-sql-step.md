@@ -8,12 +8,12 @@ owner: Cam Hart
 keywords: [Custom SQL step, SQL command, transaction, DB Definition]
 ---
 
-A Custom SQL step opens a database data item, starts its DB Definition transaction, processes supported Velox tags in the SQL text and executes the result. Commit or rollback occurs later when the complete Flow attempt is finalised.
+Use a Custom SQL step to run a statement on the first DB Connection in the selected DB Definition. Choose the Flow data item for that Definition. When transactions are enabled, the Flow requests commit or rollback at the end of the attempt.
 
 | Field | Default | Contract |
 | --- | --- | --- |
 | **Source Data** | None | Required DB Definition item and its Connection(s). |
-| **SQL command** / `SQLCommand` | Empty | SQL text to execute. Blank SQL is detected and cannot perform useful work. |
+| **SQL command** / `SQLCommand` | Empty | Enter the statement to execute. A blank command cancels the step before it opens the source. |
 | **Active** | Selected | Clear while an unreviewed statement is saved. |
 
 ## Controls

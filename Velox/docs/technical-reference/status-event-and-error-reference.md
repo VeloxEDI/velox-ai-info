@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [Flow status, log level, file event, Transport status, problem json]
 ---
 
+Use the Flow status to decide where to look first. Then check the individual log message, file event or Transport record for the operation you are investigating.
+
 ## Flow/log status
 
 | Stored value | Display | Meaning |
@@ -41,7 +43,7 @@ Deadlock exceptions of recognised DB exception types containing `DEADLOCK` are s
 | 8 | Transporting | File prepared/moved for Transport |
 | 9 | Deleted | Delete event recorded |
 
-These are Velox file-lifecycle events, not proof that an external receiver accepted content.
+These labels describe the recorded file operation. For a delivery question, look up the Transport attempt and the receiver’s acknowledgement. When writing a script that records a file event, check the [script values and their recorded labels](https://github.com/VeloxEDI/velox-ai-info/blob/main/CodeLibrary/Types/Enumerations/TvxFileEventType.md).
 
 ## Transport status
 

@@ -12,7 +12,7 @@ LAN output adds no published settings beyond the shared Transport base and the L
 
 1. Enter an approved local/UNC destination accessible to the Velox service account; do not use a user-mapped drive.
 2. Configure the Flow/File Connection so final names are unique and contract-compliant.
-3. Test directory creation/write/move/delete rights actually required by the implementation.
+3. From the service account, write a test file to the destination. Test move or delete access if your configuration uses those operations.
 4. Test same-name collision, share outage, slow copy, partial-file visibility and concurrent sends.
 5. Confirm the Transport result and receiver processing separately.
 

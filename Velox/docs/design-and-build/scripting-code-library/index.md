@@ -12,7 +12,7 @@ keywords:
   - "code-library"
 ---
 
-Velox Scripting adds PascalScript expressions and event code to Maps, Flows, file routing, Transports and other supported configuration. Use it for rules that cannot be expressed clearly with ordinary configuration.
+Velox Scripting adds Velox Scripting expressions and event code to Maps, Flows, file routing, Transports and other supported configuration. Use it for rules that cannot be expressed clearly with ordinary configuration.
 
 ## Choose a starting point
 

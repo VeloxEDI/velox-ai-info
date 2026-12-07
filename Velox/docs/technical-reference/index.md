@@ -24,4 +24,4 @@ Use this branch when you know the object, field group or runtime symptom and nee
 | Resolve a term | [Glossary](glossary.md) |
 | Refresh local governed Help, schemas and data | [Update local documentation](update-local-documentation.md) |
 
-For generated PascalScript signatures, use Designer **Help > Code Library** or [browse the published Code Library](https://docs.veloxedi.com/code-library/ScriptingGuide). The installed copy is the version authority for the Velox release you are configuring.
+For generated Velox Scripting signatures, use Designer **Help > Code Library** or [browse the published Code Library](https://docs.veloxedi.com/code-library/ScriptingGuide). The installed copy is the version authority for the Velox release you are configuring.

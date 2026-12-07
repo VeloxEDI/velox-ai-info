@@ -8,11 +8,11 @@ owner: Cam Hart
 keywords: [Map step, Flow, source data, destination data, transformation]
 ---
 
-A Map step opens a source data item, opens a destination and executes a selected Map. The step adds no type-specific persisted fields beyond the [common step properties](step-concepts-and-common-properties.md); its exact contract comes from the Map and the two data items.
+Use a Map step to transform data inside a Flow. Choose the Map, the Flow data item it reads and the item it writes. The [common step properties](step-concepts-and-common-properties.md) control when the step runs.
 
 | Field | Required | Effect |
 | --- | --- | --- |
-| **Map** | Yes | `ActionFIDS` reference to the transformation module. |
+| **Map** | Yes | Select the Map that transforms the source into the destination format. |
 | **Source Data** | Yes | Compatible item opened for read. The Map's designed source type controls the selector. |
 | **Destination Data** | Yes | Compatible item opened for output/save. |
 | **Ignore empty source data** | Optional | Allows the step to continue without source rows only where empty input is a valid business result. |
@@ -22,7 +22,7 @@ A Map step opens a source data item, opens a destination and executes a selected
 
 1. Test the source/destination Definitions independently.
 2. Select the reviewed [Map](../../transformations-output/maps/index.md), source and destination.
-3. Confirm the Flow data item roles—not merely similar Definition names.
+3. Reopen the step and check that the source and destination point to the intended Flow data items.
 4. Test zero, one and multiple records, nulls, invalid values, parent/detail structures and destination write errors.
 5. Compare source counts, mapped/rejected counts and committed destination data.
 

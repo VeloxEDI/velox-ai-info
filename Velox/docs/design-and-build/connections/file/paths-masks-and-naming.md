@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [File Connection, file mask, filename, DEFAULTDIR]
 ---
 
+Set the directory and filename mask on the File Connection used by the Flow. Test with a matching and a non-matching filename in the selected environment before enabling a monitor.
+
 ## Configuration options
 
 | UI purpose / property | Type/default | Runtime effect and conditions |

@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Oracle, DB Connection, database endpoint, service account]
 ---
 
-Select **Oracle** for an Oracle endpoint. The current setup form exposes the common server, database, user name, password and advanced database controls; it does not add an Oracle-only option panel.
+Select **Oracle** to connect to an Oracle database. Obtain the endpoint, database or service name and credentials expected by the installed provider.
 
 ## Configuration contract
 
@@ -22,8 +22,6 @@ Select **Oracle** for an Oracle endpoint. The current setup form exposes the com
 | **Persistent connection** | Cleared | Enables persistent/pool behaviour. Minimum and maximum connection values default to `0` and require workload-specific testing. |
 | **Disable transactions** | Cleared | Disables the normal transaction boundary. Use only where the data-owner-approved design requires it. |
 | **Read / write isolation** | Read Committed | Shared isolation selection. Supported UI values are Read Committed, Repeatable Read and Read Uncommitted; actual provider support must be verified. |
-
-The SQL Server driver, authentication and certificate-trust controls, MySQL version selector, and ADO/ODBC provider or alias controls are hidden for Oracle. Do not infer Oracle behaviour from those other method pages.
 
 ## Configure and test
 

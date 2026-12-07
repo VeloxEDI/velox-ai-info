@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [PostgreSQL, DB Connection, database endpoint, transaction isolation]
 ---
 
-Select **PostgreSQL** for a PostgreSQL endpoint. The current setup form uses the common host, database, credential, provider-parameter, pooling and transaction fields; it has no PostgreSQL-only option panel.
+Select **PostgreSQL** to connect a Flow to a PostgreSQL database. Enter the host, database and credentials, then test the connection with the account the Flow will use.
 
 | Setting | Default | Guidance |
 | --- | --- | --- |

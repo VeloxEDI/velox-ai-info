@@ -19,7 +19,7 @@ Velox reads `Connections.json` to select a named system connection and its Produ
 | `ConfigNum` | Non-zero configuration number | Zero makes the connection invalid |
 | `ProdLabel`, `TestLabel` | Labels shown for the two contexts | Make the environment explicit; do not use a label as proof of database identity |
 | `Config`, `ConfigTest` | Database keys for VxConfig production/test | Each must resolve to a `Databases` entry |
-| `Log`, `LogTest` | Logical log database keys | Parsed and retained; reviewed core `VX_LOG*` persistence currently follows the active configuration connection, so verify the deployed implementation/schema |
+| `Log`, `LogTest` | Log database keys | Flow logs are stored in the active configuration database. Confirm the database used by the selected environment before backup or recovery. |
 | `Data`, `DataTest` | VxData database keys | Each must resolve to the correct business-data environment |
 
 ## Database profile fields

@@ -27,16 +27,16 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| CodeLibrary.CSS.Source | Name: Markdown CSS | FCSSMemo / Runtime adapter; inspect source |  | Edit the stylesheet and preview changes in the Code Library. | Forms/frmCodeLibrary.pas:709 |
-| CodeLibrary.CSS.Accept | Observe live | FCSSOKButton / Runtime adapter; inspect source |  | Keep the edited Code Library stylesheet. | Forms/frmCodeLibrary.pas:712 |
-| CodeLibrary.CSS.Cancel | Observe live | FCSSCancelButton / Runtime adapter; inspect source |  | Restore the stylesheet from before editing. | Forms/frmCodeLibrary.pas:714 |
-| CodeLibrary.edtSearchText | Name: Search Text | edtSearchText / TvxMRUComboBox | Code Library | Search Text value for Code Library. | Forms/frmCodeLibrary.pas:718 |
-| CodeLibrary.cxButton1 | Observe live | cxButton1 / TcxButton | Code Library | Perform Close in Code Library. | Forms/frmCodeLibrary.pas:722 |
-| CodeLibrary.btnBack | Observe live | btnBack / TcxButton | Code Library | Perform Back in Code Library. | Forms/frmCodeLibrary.pas:725 |
-| CodeLibrary.btnForward | Observe live | btnForward / TcxButton | Code Library | Perform Forward in Code Library. | Forms/frmCodeLibrary.pas:728 |
-| CodeLibrary.btnExportBlanks | Observe live | btnExportBlanks / TcxButton | Code Library | Perform Export Blanks in Code Library. | Forms/frmCodeLibrary.pas:731 |
-| CodeLibrary.btnExportHTML | Observe live | btnExportHTML / TcxButton | Code Library | Perform Export HTML in Code Library. | Forms/frmCodeLibrary.pas:734 |
-| CodeLibrary.btnEditCSS | Observe live | btnEditCSS / TcxButton | Code Library | Perform Edit CSS in Code Library. | Forms/frmCodeLibrary.pas:737 |
+| CodeLibrary.CSS.Source | Name: Markdown CSS | FCSSMemo / Runtime adapter; inspect source |  | Edit the stylesheet and preview changes in the Code Library. | Forms/frmCodeLibrary.pas:759 |
+| CodeLibrary.CSS.Accept | Observe live | FCSSOKButton / Runtime adapter; inspect source |  | Keep the edited Code Library stylesheet. | Forms/frmCodeLibrary.pas:762 |
+| CodeLibrary.CSS.Cancel | Observe live | FCSSCancelButton / Runtime adapter; inspect source |  | Restore the stylesheet from before editing. | Forms/frmCodeLibrary.pas:764 |
+| CodeLibrary.edtSearchText | Name: Search Text | edtSearchText / TvxMRUComboBox | Code Library | Search Text value for Code Library. | Forms/frmCodeLibrary.pas:768 |
+| CodeLibrary.cxButton1 | Observe live | cxButton1 / TcxButton | Code Library | Perform Close in Code Library. | Forms/frmCodeLibrary.pas:772 |
+| CodeLibrary.btnBack | Observe live | btnBack / TcxButton | Code Library | Perform Back in Code Library. | Forms/frmCodeLibrary.pas:775 |
+| CodeLibrary.btnForward | Observe live | btnForward / TcxButton | Code Library | Perform Forward in Code Library. | Forms/frmCodeLibrary.pas:778 |
+| CodeLibrary.btnExportBlanks | Observe live | btnExportBlanks / TcxButton | Code Library | Perform Export Blanks in Code Library. | Forms/frmCodeLibrary.pas:781 |
+| CodeLibrary.btnExportHTML | Observe live | btnExportHTML / TcxButton | Code Library | Perform Export HTML in Code Library. | Forms/frmCodeLibrary.pas:784 |
+| CodeLibrary.btnEditCSS | Observe live | btnEditCSS / TcxButton | Code Library | Perform Edit CSS in Code Library. | Forms/frmCodeLibrary.pas:787 |
 
 ## Other controls and commands
 
@@ -64,4 +64,4 @@ SHA-256 of each source file used for this page, including inherited forms. These
 - `Forms/frmBaseViewForm.dfm`: `9f1be4ad4b5011ee8302423c97a5a7fcebf8b20721d91cd107a86c232193abfd`.
 - `Forms/frmBaseViewForm.pas`: `369148297e18e42d25b3f4ee35c6177af7a654dba01047e2dd0ea7195bbc6220`.
 - `Forms/frmCodeLibrary.dfm`: `bce0b7dfb286c0a9fdd4f01d7731475561402028e9973e6969f636567f11dc87`.
-- `Forms/frmCodeLibrary.pas`: `d499fabeea8b72e90eafe979ed43ed18979ce9d8c8a8ac8ecfd3798c94b5bc80`.
+- `Forms/frmCodeLibrary.pas`: `6b4059e3becbab918e24229dc696743ec8ba1317f66b661f5f77f231d7a7e1d4`.

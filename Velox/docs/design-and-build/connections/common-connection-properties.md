@@ -16,7 +16,7 @@ DB and File Connections inherit the [common module properties](../../administer-
 | Identity | Relations use FID, not only module name. Rename does not make an independent copy. |
 | Credentials | Use the type-specific encrypted password control where available; protect configuration/export access and never document plaintext. |
 | Service access | Test under the runtime account, not only the Designer user's identity. |
-| Save/reload | Save persistence is not proof that a running service cache has refreshed. Follow the concrete page's restart/resynchronisation guidance. |
+| Save/reload | After saving the connection, refresh the service that uses it and verify a Test operation with the saved settings. |
 | Dependencies | Use **Check Usage** before changing shared paths, credentials, pooling, transactions or endpoint values. |
 | Verification | Test connectivity, then run a controlled Definition/Flow and inspect output plus logs. |
 

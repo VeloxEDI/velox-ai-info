@@ -20,7 +20,7 @@ Use the Flow **Execution** settings to control repetition, retry, cancellation, 
 | --- | --- | --- |
 | **Flow name** | New Flow | Common module name used in configuration, selection and logs. Rename only after checking all users/relations. |
 | **Trigger** / `ScheduleType` | None/manual | Selects no automated trigger, schedule, file monitor, REST or linked execution. Configure it on the matching [trigger page](triggers/manual-runs.md). |
-| **Maximum threads per Flow** / `MaxThreadsPerAction` | `1` | Limits relevant manual, schedule and monitor concurrency; non-positive values are forced to one by runtime semaphore creation. The REST path does not use that normal semaphore. |
+| **Maximum threads per Flow** / `MaxThreadsPerAction` | `1` | Limits simultaneous work for a schedule or file monitor. A value below one uses one slot. Separate manual runs and REST requests can overlap. |
 | **Monitored file item** | None | File data item used by the file-monitor trigger. |
 | **Linked parent and order** | No parent; order `1` | Parent Flow and relative order for successful linked execution. |
 

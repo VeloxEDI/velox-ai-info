@@ -32,6 +32,5 @@ These General Setup values are shared by Designer and runtime services for the s
 | `EnableDebug` | `false` | Enables global audit debug output; use temporarily and protect logs. |
 | `EnableMemCheck` | `false` | Enables FastMM diagnostic mode; intended for controlled diagnosis. |
 | `ShutdownMemDump` | `false` | Persisted flag; complete runtime effect is not verified, so do not use without product guidance. |
-| `AllModulesUpdated`, `Initialised` | `false` | Internal state flags; not routine tuning controls. |
 
 Save, restart/reload the affected process, run a controlled Flow and inspect logs/memory/process behaviour. See [logging and reporting settings](logging-and-reporting.md) for related options.

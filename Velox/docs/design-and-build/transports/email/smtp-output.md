@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [SMTP output, email recipients, HTML body, attachment, read receipt]
 ---
 
+Use SMTP output to send a message and optional attachments through a mail server. Start with a Test recipient and inspect the message they receive.
+
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Sending route | General Setup | [Email and SMTP settings](../../../administer-velox/general-setup/email-and-smtp.md) select direct relay or the configured SMTP host, port and authentication. Check the active environment’s recipient override as well. |

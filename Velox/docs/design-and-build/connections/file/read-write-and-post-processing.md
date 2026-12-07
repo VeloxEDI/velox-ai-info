@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [audit folder, error folder, Transport folder, file lifecycle]
 ---
 
+Use these settings to decide what happens to a source file after processing. Check its final location before sending or processing the same input again.
+
 | Property | Default | Purpose and runtime consequence |
 | --- | --- | --- |
 | `AuditDir` | `<DEFAULTDIR>\AUDIT\` | Destination for successfully audited source files |
@@ -17,7 +19,7 @@ keywords: [audit folder, error folder, Transport folder, file lifecycle]
 | `DuplicateDir` | `<DEFAULTDIR>\DUPLICATE\` | Destination for duplicate files |
 | `TempDir` | main folder plus `TEMP\` | Temporary processing location |
 
-Runtime state determines whether the current file moves to audit, Transport or error. A Transport move disables the audit move in the reviewed state logic. On reset, error movement is enabled while audit/Transport movement is disabled; the executing Flow/Definition/Transport changes those flags according to outcome.
+Check the file’s location after the Flow finishes. A file sent to the Transport folder skips the Audit move. After a failure, look in the configured Error folder as well as the input folder before retrying.
 
 Create and permission every directory explicitly. `CheckDirectories` creates main, audit, issue, error, duplicate and temp folders but intentionally does not create the Transport folder by default.
 

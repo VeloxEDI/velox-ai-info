@@ -27,6 +27,6 @@ Restart Velox API Service as the safe verified refresh method after adding, remo
 2. Confirm the port is owned by the expected process and reachable only through the approved network path.
 3. Invoke a controlled GET or POST REST Flow through the deployed gateway.
 4. Verify HTTP result, Flow Log, response definition and side effects.
-5. Confirm OpenAPI metadata matches actual runtime support; generated schema can describe methods the reviewed core dispatcher does not execute.
+5. Call the published path through the intended gateway in Test. Check the method, response and corresponding Flow log against the OpenAPI document.
 
 See [API troubleshooting](../../operate-and-troubleshoot/api-troubleshooting.md).

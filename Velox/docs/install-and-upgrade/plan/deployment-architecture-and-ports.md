@@ -20,7 +20,7 @@ A Velox deployment combines Windows executables, shared ProgramData, one or more
 | Velox API Service | Hosts REST-enabled Flows | A valid `-c` key, General Setup, REST Flow definitions and database/folder rights | HTTP or HTTPS on the configured API port |
 | Velox MCP Service (when installed) | Connects supported clients to the selected instance | Instance settings, client authorisation and an available database environment | HTTP clients use the configured listener. Local stdio clients use a separate launch path. |
 | VxConfig | Stores module and Flow configuration | Supported SQL database and schema | SQL listener used by all participating Velox processes |
-| VxLog | Logical log role in connection configuration | Current reviewed core persistence uses the active configuration connection for `VX_LOG*`; verify the deployed schema and implementation | SQL listener |
+| VxLog | Log role in the instance configuration | Flow logs are stored in the active configuration database | SQL listener for SQL Server, local file access for SQLite |
 | VxData | Stores standardised business transaction data | Deployment-specific VxData schema and permissions | SQL listener and, when deployed, the VxData portal |
 | `C:\ProgramData\Velox\` | Shared configuration, certificates, files, schemas, scripts, Help and temporary/runtime data | NTFS rights for interactive and service identities | File-system or share access only |
 

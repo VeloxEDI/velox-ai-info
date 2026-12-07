@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [ADO, provider, DB Connection, SQL compatibility, Use CCE]
 ---
 
-Select **ADO** when Velox must connect through an installed ADO/OLE DB provider. Unlike an engine-specific method, ADO delegates important behaviour to the selected provider, so the exact provider, architecture and connection contract are deployment dependencies.
+Choose **ADO** for a database accessed through an OLE DB provider. Install the required provider for the process that will use it, then test the connection from Designer and the service host.
 
 ## ADO fields
 

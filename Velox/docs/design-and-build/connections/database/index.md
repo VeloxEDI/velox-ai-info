@@ -12,7 +12,7 @@ keywords:
   - "authentication"
 ---
 
-Create a reusable database endpoint in Velox Designer and test that its configured credentials can connect. This procedure does not certify a database product or driver version for your environment.
+Create a DB Connection when a Definition or Flow needs access to a database. Test it from Designer and from the account that runs the Flow.
 
 ## Before you begin
 

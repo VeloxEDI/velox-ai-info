@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [SFTP input, SSH key, SFTP version, after receiving]
 ---
 
+Use SFTP input to collect files from a remote folder over SSH. Confirm the remote file mask, local download location and the action Velox will take on the remote file after download.
+
 | Setting | Default | Runtime effect |
 | --- | --- | --- |
 | Host / port | Empty / `22` | SSH/SFTP endpoint. Verify server host identity in the deployed client path. |

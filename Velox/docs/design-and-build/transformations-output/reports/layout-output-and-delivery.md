@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Report layout, PDF, email, printer, Embed fonts]
 ---
 
-The Report module owns its source Definition and layout/runtime error choices. The Flow Report step owns the concrete output destination and format for a run.
+Choose the source Definition and design the layout in the Report module. Set the output format and destination on the Flow’s Report step.
 
 ## Report module properties
 

@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [configuration field index, settings, fields, option groups]
 ---
 
-This is a discovery index. The linked page owns field names, defaults, conditions, persistence/runtime effect and verification; this page does not duplicate those tables.
+Choose the object you need to configure. Each guide lists its fields, defaults and checks for the saved result.
 
 | Object/group | Configuration areas | Owning reference |
 | --- | --- | --- |

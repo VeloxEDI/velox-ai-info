@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [portal, sign-in, navigation]
 ---
 
+Sign in to the portal for the environment you intend to use. Your role and party assignments determine which records and actions are available.
+
 ## Sign in
 
 1. Open the HTTPS portal URL supplied by your administrator.

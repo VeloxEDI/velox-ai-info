@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [module types, concrete types, Flow steps, Transport types]
 ---
 
-This catalogue lists current user-configurable types evidenced by Designer creation menus and active implementation. A class or enum value in source is not included when no current creation/configuration path was confirmed.
+Use this catalogue to find the module to create in Designer and the guide for configuring it.
 
 ## Core modules
 
@@ -24,7 +24,7 @@ This catalogue lists current user-configurable types evidenced by Designer creat
 | Map | Definition-to-Definition mapping and expressions | [Maps](../design-and-build/transformations-output/maps/index.md) |
 | Report | ReportBuilder data/layout and output | [Reports](../design-and-build/transformations-output/reports/index.md) |
 | SQL Script | Saved interactive SQL workspace/module | [SQL Scripts](../design-and-build/transformations-output/sql-scripts.md) |
-| Scriptlet | Reusable PascalScript | [Scriptlets](../design-and-build/transformations-output/scriptlets.md) |
+| Scriptlet | Reusable script code | [Scriptlets](../design-and-build/transformations-output/scriptlets.md) |
 | Variable Group | Reusable typed/environment values | [Variable Groups](../design-and-build/transformations-output/variables.md) |
 | AI Prompt | Named instructions, default input and optional response schema for use in scripts | [AI Prompts](../design-and-build/transformations-output/ai-prompts.md) |
 | API | REST Flow grouping and OpenAPI metadata/schema | [API module properties](../design-and-build/apis-and-openapi/api-module-properties.md) |

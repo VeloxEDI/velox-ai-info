@@ -8,14 +8,14 @@ owner: Cam Hart
 keywords: [Custom Script step, Velox Scripting, compile status, Flow script]
 ---
 
-A Custom Script step opens selected source data and executes its child script item. It is suitable for Flow-local logic that cannot be expressed by existing modules, but it must not become an undocumented replacement for a reusable Map or governed module.
+Use a Custom Script step when one Flow needs a calculation, validation or decision that uses its own source data. Select the source before writing the script.
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| **Source Data** | None | Definition-backed context exposed to the script. Missing source data prevents normal execution. |
+| **Source Data** | None | Required. Select a Flow data item whose Definition can open for reading, even when the script only logs a message. |
 | **Script item name** / `ItemName` | New Script Item | Display/log identity. |
 | **Formula** | Empty until a template is created | Velox script text compiled/executed at runtime. |
-| **Compiled status** | `0` | Internal compile state; code sets success/error states and checks can return additional codes. Use the Designer's displayed compile result rather than hard-coding numeric meanings. |
+| **Compiled status** | New script | Use **Test Compile** in the script editor and read the result. Recompile after changing a referenced field or helper. |
 | **Ignore empty source data** | Cleared | Allows the step's empty-source path only when explicitly valid. |
 
 ## Procedure
@@ -24,6 +24,6 @@ A Custom Script step opens selected source data and executes its child script it
 2. Use **Help > Code Library** for the exact functions in the installed Velox version.
 3. Compile until the Designer reports success; then save, reopen and compile again.
 4. Test valid, empty, null, boundary and deliberately rejected data.
-5. Make failures explicit and inspect the log status/message.
+5. Run the step with the selected Test source. Inspect its message and outcome in the Flow log. The event starts with `Value` set to `True`. Returning `False` makes the step log an error.
 
 Script exceptions and user-failed results are logged and stop normal processing. A script can also call database, filesystem, process or network functions with the runtime account's privileges; Test Run does not automatically neutralise those calls. Do not place secrets in source or logs, do not construct SQL/commands from untrusted text without appropriate parameterisation/validation, and document every external side effect. See [scripting concepts](../../scripting-code-library/scripting-concepts.md) and [retry/failure semantics](../runtime/retry-failure-and-cancellation.md).

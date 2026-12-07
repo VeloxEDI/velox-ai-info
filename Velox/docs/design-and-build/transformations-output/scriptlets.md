@@ -1,19 +1,19 @@
 ---
 title: "Configure Scriptlets"
-description: "Create reusable PascalScript includes, understand cache invalidation and govern dependencies across Velox modules."
+description: "Create reusable script includes, understand cache invalidation and govern dependencies across Velox modules."
 sidebar_position: 40
 classification: public
 status: approved
 owner: Cam Hart
-keywords: [Scriptlet, PascalScript include, cache, _Common]
+keywords: [Scriptlet, Velox Scripting include, cache, _Common]
 ---
 
-A Scriptlet stores reusable PascalScript text for inclusion by Maps, Transports, custom scripts and other script-aware modules. Velox creates a default `_Common` Scriptlet when required and missing; treat it as shared platform configuration.
+A Scriptlet stores reusable script text for inclusion by Maps, Transports, custom scripts and other script-aware modules. Velox creates a default `_Common` Scriptlet when required and missing; treat it as shared platform configuration.
 
 | Property | Default | Effect |
 | --- | --- | --- |
 | **Scriptlet name** | New Scriptlet | Module identity used for selection/include relations. |
-| **Script** | Empty | Persisted PascalScript text. Runtime readers use a thread-safe `ScriptText` accessor. |
+| **Script** | Empty | Persisted Velox Scripting text. Runtime readers use a thread-safe `ScriptText` accessor. |
 | **Last position** | `1` | Editor cursor/position state; it does not affect script semantics. |
 
 Saving or deleting a Scriptlet updates its environment’s cache. Test and Production can each hold a Scriptlet with the same code and different contents. Reopen and compile its callers in the intended environment. A running execution may already hold the code it loaded.

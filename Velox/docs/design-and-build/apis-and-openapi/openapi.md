@@ -20,7 +20,7 @@ It also declares:
 - an API-key security scheme using the `X-ApiKey` request header; and
 - a bearer scheme described as a JWT bearer token.
 
-These declarations describe possible client contracts. They do not configure or enforce authentication in the reviewed Velox API Service dispatcher. Publish only schemes that the deployed gateway genuinely implements and tests.
+Publish the authentication schemes supported by the deployed gateway. Test a request with the required credentials before distributing the document.
 
 ## Generate the document
 

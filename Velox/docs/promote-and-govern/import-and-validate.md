@@ -32,4 +32,4 @@ The importer may initially mark existing folders, Transports and DB Connections 
 6. Refresh/restart the relevant runtime and run controlled functional checks through Flow, Transport or API boundaries.
 7. Record the package checks, Designer import, native **Test Compile** and execution result separately. A saved `CompiledStatus` field is insufficient evidence that this release compiled the script.
 
-Import saves module families in an internal dependency order and is not an all-or-nothing transaction. If a result is uncertain, stop affected work, preserve logs/comparison artefacts and follow [rollback and recovery](rollback-and-recovery.md).
+An interrupted import can leave some modules saved. Inspect the target before importing again. If the result is uncertain, pause affected work and follow [rollback and recovery](rollback-and-recovery.md).

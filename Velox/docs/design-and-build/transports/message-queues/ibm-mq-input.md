@@ -8,6 +8,8 @@ owner: Cam Hart
 keywords: [IBM MQ input, connection manager, channel, receive buffer]
 ---
 
+Use IBM MQ input to receive messages from the selected queue. Use a Test queue with a known message, then compare the downloaded data with what the sender placed on the queue.
+
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Connection manager | Empty | IBM MQ manager/connection identity used by the client. |

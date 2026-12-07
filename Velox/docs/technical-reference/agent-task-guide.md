@@ -21,6 +21,17 @@ Start with the user's intended outcome, connection, environment and release. An 
 | Which record does a business status describe? | [VxData portal workflows](../vxdata-portal/transaction-workflows.md) and the selected database’s schema/profile | Identify whether each row represents a header, line, event or issue. Report delivery evidence separately. |
 | Did the run finish and deliver its output? | [Execution logs](../operate-and-troubleshoot/execution-logs.md), then [Transport logs](../operate-and-troubleshoot/transport-logs.md) | Return the Flow log number, queue status, attempts and last outcome. A new Sending record can have zero attempts. For a delivery claim, check the receiver when required. |
 
+## Match the tool result to the question
+
+| Agent task | Inputs and result to keep |
+| --- | --- |
+| Decide whether work is still running | Call `get_action_running` with the Flow’s `fid` and explicit `test_mode`. `is_running: true` confirms at least one execution. `false` means all selected sources replied and none found a match. `null` means the answer is unknown. When `complete` is false, `count` covers confirmed executions only. Recheck before replaying work. |
+| Verify a Custom Script step | Read the Flow’s local data items, the step’s **Source Data** selection and the referenced Definition in the same environment. Even a logging-only script needs a source that opens for reading. After **Test Compile**, check the execution log for the message and final status. |
+| Save a configuration note | Supply the topic, `test_mode` and the revision from `read_config_note`. For a new topic use `missing`. If the revision changed, reread and reconcile it. Report `saved`, the returned revision and `git_status` separately. `push_queued` means remote publication is still pending. |
+| Check a database before suggesting a query | Pass the DB Connection FID and explicit `test_mode` to `get_database_context`. A `default-linked` profile identifies the built-in role. Inspect the actual tables and fields needed by the query before relying on a schema. |
+
+For example, if no matching run is confirmed and one service is unavailable, report “No run was found on the responding services. The remaining service could not be checked.” Use the [MCP workflow guide](velox-mcp-workflows.md) to narrow the investigation.
+
 ## Review an agent-authored CFG
 
 1. Compare the requested module and dependencies with the complete CFG package. Reconcile module identities, folder and activation state using the [packaging standard](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/cfg-packaging.md).

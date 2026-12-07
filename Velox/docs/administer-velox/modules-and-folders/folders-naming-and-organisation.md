@@ -31,4 +31,4 @@ A Folder is a module that controls tree organisation and the module types that c
 
 ## Delete behaviour
 
-Deleting a Folder reparents child module rows to the deleted Folder's parent in the reviewed implementation. It does not delete every contained module. Before deleting, record the current hierarchy, check usage and verify the tree and relations after save.
+Deleting a Folder moves its immediate children to its parent. Record the hierarchy and check where the children will appear before deleting it. Reopen the tree and check the affected modules afterwards.
