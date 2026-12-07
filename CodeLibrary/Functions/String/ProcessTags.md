@@ -18,10 +18,16 @@ function ProcessTags(aString: String): String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := ProcessTags('Run <ID> at <DATETIME>');
+  // Use the text from the incoming record.
+  InputText := 'Run <ID> at <DATETIME>';
+  // ProcessTags expands Velox local, global, variable, system, secret and constant tags using the current action context.
+  Value := ProcessTags(InputText);
 end;
 ```
 
@@ -50,9 +56,10 @@ The processed string. Text that does not match a supported tag remains unchanged
 - Setup values are read while the shared setup object is locked. Other global collections and the random GUID/clock sources remain external state.
 
 ### Additional Technical Info
+
 `ProcessTags` replaces supported Velox tag syntax in a string. It uses the current script's action-local variables and the process-wide Velox configuration, variables, clock, Azure secret collection and constant map. The returned text may therefore differ by action, host, user configuration and call time.
 
-The example is fictional and source-reviewed only. The generated identifier is intentionally not shown as a fixed expected value.
+The generated identifier is intentionally not shown as a fixed expected value.
 
 **Expansion order**
 
@@ -96,9 +103,5 @@ These are host values, not UTC values, and no timezone marker is added.
 **Context and errors**
 
 The public wrapper obtains locals from the current `TvxActionMan`. It is intended for action-backed script execution. A context without a usable current action cannot supply locals and may fail rather than behaving as a context-free formatter.
-
-**Performance and concurrency**
-
-Every dynamic category repeatedly scans and replaces from the beginning. Many tags or recursively introduced tags can make processing substantially more expensive than a single pass. Results depend on mutable process-wide state and should not be cached as though they were pure.
 
 <small>Created 2026-07-15</small>

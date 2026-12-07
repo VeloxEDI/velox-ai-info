@@ -18,9 +18,11 @@ Function FileLocked( const aFilePath : string) : boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // FileLocked reports whether Velox cannot open a path for read/write access while denying other writers.
   Value := FileLocked('C:\Fictional\Inbound\order.xml');
 end;
 ```
@@ -58,21 +60,12 @@ end;
 All ordinary open errors are collapsed to `True`; no last-error code or exception is exposed.
 
 ### Additional Technical Info
+
 `FileLocked` returns `False` only when Velox can briefly open the path for both reading and writing while allowing other readers but denying other writers. Every open failure is reported as `True`.
-
-The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-Installed Delphi `FileOpen` maps this mode to Win32 `CreateFileW` with `GENERIC_READ or GENERIC_WRITE`, share mode `FILE_SHARE_READ`, `OPEN_EXISTING` and `FILE_ATTRIBUTE_NORMAL`. Velox closes a successful handle immediately.
 
 **Side effects**
 
 Opens and closes the file on success. It does not modify file content, but the temporary share mode can briefly affect competing opens.
-
-**Performance and concurrency**
-
-One synchronous open/close probe. Network paths can block. The result is a momentary observation, not a durable concurrency primitive.
 
 **Remarks**
 
@@ -83,11 +76,5 @@ Interpret the result as “not openable with this exact mode.” Handle the real
 - [`WaitForFileLockRelease`](WaitForFileLockRelease.md) repeats this same ambiguous probe.
 - [`FileIsReadOnly`](FileIsReadOnly.md) checks only the enumerated attribute.
 - [`FileExists`](FileExists.md) does not prove this access mode is available.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.FileOpen`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FileOpen)
-- [Microsoft `CreateFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) - exact Windows access/share terminal used by installed Delphi.
-- [Free Pascal `FileOpen`](https://www.freepascal.org/docs-html/rtl/sysutils/fileopen.html) - compatible API context; sharing behavior here is the Windows Delphi terminal above.
 
 <small>Created 2026-07-15</small>

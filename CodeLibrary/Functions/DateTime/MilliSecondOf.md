@@ -19,6 +19,7 @@ Function MilliSecondOf(const AValue: TDateTime): Word
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -57,26 +58,11 @@ A `Word` in the inclusive range 0 through 999.
 - Invalid or non-finite encoded input can raise during decoding rather than returning a sentinel.
 - Use an interval routine when the requirement is a duration; component indices wrap at their documented boundary.
 
-**Errors**
-
-Velox performs no validation or exception translation. Date/time decode exceptions propagate to the script.
-
 ### Additional Technical Info
+
 `MilliSecondOf` returns the encoded millisecond-within-second component from 0 through 999. It is a position within the encoded second, not an elapsed-duration measurement between two values.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MilliSecondOf`. It decodes the time fields and returns the millisecond component returned by `DecodeTime`.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time component decoding and integer arithmetic with no external I/O or shared mutable state.
+It decodes the time fields and returns the millisecond component returned by `DecodeTime`.
 
 **Remarks**
 
@@ -86,10 +72,5 @@ This function is suitable for sorting, bucketing or formatting by encoded second
 
 - [`MilliSecondOfTheMinute`](MilliSecondOfTheMinute.md) extends this field to a zero-based index within the encoded minute.
 - [`IncMilliSecond`](IncMilliSecond.md) adjusts an encoded value by a signed millisecond count.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MilliSecondOf`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MilliSecondOf)
-- [Free Pascal `MilliSecondOf`](https://www.freepascal.org/docs-html/rtl/dateutils/millisecondof.html)
 
 <small>Created 2026-07-15</small>

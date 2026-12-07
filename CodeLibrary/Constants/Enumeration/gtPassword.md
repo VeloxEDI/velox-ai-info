@@ -15,9 +15,13 @@ gtPassword = 3
 ### Example
 
 ```Delphi
-function UsesProhibitedPasswordGrant(Mode: TvxGrantType): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Mode: TvxGrantType;
 begin
-  Result := Mode = gtPassword;
+  // Selects Velox's legacy resource-owner-password request, which is prohibited by current OAuth security guidance and has form-encoding defects.
+  Mode := gtPassword;
+  Value := Mode = gtPassword;
 end;
 ```
 
@@ -26,6 +30,7 @@ end;
 `gtPassword` selects Velox's legacy resource-owner-password request, which is prohibited by current OAuth security guidance and has form-encoding defects.
 
 ### Additional Technical Info
+
 `gtPassword` is ordinal 3 of [`TvxGrantType`](../../Types/Enumerations/TvxGrantType.md). It selects Velox's resource-owner-password token routine. RFC 9700 states that this grant must not be used because it exposes the resource owner's credentials to the client, increases credential leakage risk and does not support modern multi-step authentication.
 
 #### Current request construction
@@ -46,15 +51,13 @@ Unlike the client-credentials branch, this routine does not first reject empty C
 
 Do not select this grant for a new or current integration. Migrate the provider/client configuration to an appropriate authorization-code implementation or client credentials, depending on whether access represents a user or the integration itself. If a legacy endpoint temporarily forces this setting, require explicit security acceptance, dedicated least-privilege credentials, verified TLS, secret rotation and a product-level compatibility test outside this documentation programme.
 
-The example intentionally performs only a comparison and was source-reviewed; no OAuth, password, network, credential, runtime or image test ran.
-
 **Related Code Library entries**
 
 - [`gtClientCredentials`](gtClientCredentials.md) - client-only non-interactive grant.
 - [`gtAuthCode`](gtAuthCode.md) - current Velox authorization-endpoint branch and its limitations.
 - [`gtAuto`](gtAuto.md) - provider-table selection.
 
-**External references**
+**Further reading**
 
 - [RFC 6749 resource-owner-password grant](https://www.rfc-editor.org/rfc/rfc6749#section-4.3).
 - [RFC 9700 prohibition of the password grant](https://www.rfc-editor.org/rfc/rfc9700#section-2.4).

@@ -25,8 +25,6 @@ begin
 end;
 ```
 
-The example is source-reviewed and performs only diagnostic logging.
-
 ## How it works
 
 After record-level AfterMap, `ProcessRecord` converts `Value` to Boolean. If true, it processes each registered detail view in order, including any requested reprocessing loops. If false, it skips the detail maps and clears the parent's reprocess flag to avoid a repeating loop with no child responsible for resetting it.

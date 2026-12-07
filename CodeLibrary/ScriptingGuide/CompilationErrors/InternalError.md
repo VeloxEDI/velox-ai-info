@@ -17,7 +17,7 @@ keywords:
 
 ## Message forms
 
-The current modified PascalScript compiler can include either a numbered code or an exception message:
+The current modified Velox Scripting compiler can include either a numbered code or an exception message:
 
 ```text
 Internal error (00015)
@@ -36,7 +36,7 @@ The complete parameter is essential diagnostic evidence.
 - `00016` — the `repeat` compiler could not write the Boolean condition output record.
 - `00018` — the `if` compiler could not write the Boolean flag/output record.
 
-An unexpected Delphi exception raised while the compiler pre-calculates a constant expression is also converted to `ecInternalError`, with the exception's message as the detail.
+An unexpected exception raised while the compiler pre-calculates a constant expression is also converted to `ecInternalError`, with the exception's message as the detail.
 
 These descriptions identify implementation sites; they do not establish that the user's surrounding statement is semantically wrong.
 
@@ -60,16 +60,10 @@ Remove unrelated routines or statements in a copy and recompile after each chang
 - Do not assume the script executed partially. This diagnostic is emitted during compilation, before normal event execution.
 - Do not discard earlier compiler messages; an earlier ordinary error may be relevant to the state that led to the invariant failure.
 
-## Performance and concurrency
-
-The error itself is not a runtime performance or concurrency condition. When reproducing it, use the normal compile/test path and avoid executing unrelated production flows. No image-function test bed or runtime integration test is required to document this compiler diagnostic.
+When reproducing it, use the normal compile/test path and avoid executing unrelated production flows.
 
 ## Related reference
 
 - `Syntax error` — a normal user-source grammar failure.
 - `Type mismatch` — a normal incompatible-type diagnostic.
 - `Compilation errors` — interpreting severity, module and row/column output.
-
-## External references
-
-No Free Pascal or Embarcadero page is linked because the numbered paths and exception conversion are specific to Velox's embedded modified PascalScript compiler.

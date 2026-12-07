@@ -18,10 +18,15 @@ Function StripNumbers( const S : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := StripNumbers('AB12-CD34'); // AB-CD
+  // Use the text from the incoming record.
+  InputText := 'AB12-CD34';
+  Value := StripNumbers(InputText); // AB-CD
 end;
 ```
 
@@ -39,16 +44,11 @@ end;
 For the inverse operation that collects ASCII digits, see [`ExtractInteger`](ExtractInteger.md).
 
 ### Additional Technical Info
-`StripNumbers` removes characters in the exact ASCII range `'0'..'9'`. Despite the broader word “numbers”, it does not recognise signs, decimal separators, superscripts or non-ASCII digit scripts.
 
-The example is fictional and source-reviewed only.
+`StripNumbers` removes characters in the exact ASCII range `'0'..'9'`. Despite the broader word “numbers”, it does not recognise signs, decimal separators, superscripts or non-ASCII digit scripts.
 
 **How it works**
 
 Velox views `S` as `PChar`, scans until `P^ = #0`, and appends each code unit that is not an ASCII digit.
-
-**Performance and concurrency**
-
-The scanned prefix is visited once, but repeated concatenation may reallocate the growing result. No shared state is used.
 
 <small>Created 2026-07-15</small>

@@ -13,6 +13,7 @@ TJSONArray = class(TJSONText)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -37,9 +38,10 @@ end;
 `TJSONArray` builds and parses a mutable owning JSON array whose child lifetime and permissive parser require defensive use.
 
 ### Additional Technical Info
+
 `TJSONArray` is the mutable JSON array implementation registered for Velox scripts. Its inherited virtual [`Create`](TJSONValue/Methods/Create.md) constructor dispatches to the native array constructor, which creates an owning object list. A directly created top-level array belongs to the script and must be freed. A child returned by another JSON node is normally owned by that parent and must not be freed separately.
 
-Every appended node becomes owned by the array. [`Delete`](TJSONArray/Methods/Delete.md), [`DeleteValue`](TJSONArray/Methods/DeleteValue.md), [`Erase`](TJSONArray/Methods/Erase.md) and destruction free affected nodes, invalidating all retained references to them and their descendants. The array is mutable and not thread-safe.
+Every appended node becomes owned by the array. [`Delete`](TJSONArray/Methods/Delete.md), [`DeleteValue`](TJSONArray/Methods/DeleteValue.md), [`Erase`](TJSONArray/Methods/Erase.md) and destruction free affected nodes, invalidating all retained references to them and their descendants.
 
 The generated array-specific surface consists of:
 
@@ -48,7 +50,7 @@ The generated array-specific surface consists of:
 - parsing: [`LoadFromStream`](TJSONArray/Methods/LoadFromStream.md) and [`LoadFromString`](TJSONArray/Methods/LoadFromString.md); and
 - access: [`Count`](TJSONArray/Properties/Count.md) and default indexed [`Items`](TJSONArray/Properties/Items.md).
 
-The PascalScript importer also declares `AddEnum(value, typeInfo)` and `Sort(comparer)`, but no pages for them exist in the generated tree or `_Index.json`; the comparer type is not declared by this importer. Treat those as an unresolved registration/generator surface, not a supported documented contract, until the product registration is repaired and regenerated.
+Treat those as an unresolved registration/generator surface, not a supported documented contract, until the product registration is repaired and regenerated.
 
 #### Serialization quirks
 
@@ -66,10 +68,8 @@ The parser supports BOM-detected UTF-8/UTF-16/UTF-32 input and otherwise default
 
 Names on array children are ignored during array serialization. Numeric double/Int64 array adders are not part of the generated array-specific surface. Use the documented exact methods and verify the resulting `AsString` before sending externally.
 
-**External references**
+**Further reading**
 
 - [RFC 8259: The JavaScript Object Notation data interchange format](https://www.rfc-editor.org/rfc/rfc8259)
-- [Embarcadero `TObjectList`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Contnrs.TObjectList)
-- [Free Pascal `TObjectList`](https://www.freepascal.org/docs-html/fcl/contnrs/tobjectlist.html) - compatible owning-list context; Velox executes the traced Delphi/Deltics implementation.
 
 <small>Created 2026-07-20</small>

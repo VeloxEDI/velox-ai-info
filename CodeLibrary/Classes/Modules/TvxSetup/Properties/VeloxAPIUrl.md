@@ -13,9 +13,11 @@ property VeloxAPIUrl: String read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // VeloxAPIUrl returns the lock-consistent API base URL computed from the hidden SSL flag, raw domain and raw port.
   if Setup <> nil then
     Value := Setup.VeloxAPIUrl
   else
@@ -28,6 +30,7 @@ end;
 `VeloxAPIUrl` returns the lock-consistent API base URL computed from the hidden SSL flag, raw domain and raw port.
 
 ### Additional Technical Info
+
 `VeloxAPIUrl` is a read-only computed String.
 
 While holding Setup's lock, the getter chooses `https://` when the native `VeloxAPIEnableSSL` setting is true and `http://` otherwise, then formats:

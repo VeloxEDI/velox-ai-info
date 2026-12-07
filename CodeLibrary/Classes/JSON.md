@@ -1,6 +1,6 @@
 ---
 title: JSON
-description: Source-backed guidance for constructing, owning, inspecting, parsing and serializing Velox JSON trees safely.
+description: "Guide to constructing, owning, inspecting, parsing and serializing Velox JSON trees safely."
 sidebar_position: 7
 classification: public
 status: approved
@@ -10,7 +10,7 @@ keywords: [velox, scripting, classes, json, parsing, serialization, ownership]
 
 The JSON branch is Velox's mutable in-memory JSON tree API. Use [`TJSONObject`](JSON/TJSONObject.md) for name/value documents, [`TJSONArray`](JSON/TJSONArray.md) for ordered values and the shared [`TJSONValue`](JSON/TJSONValue.md) surface when code must inspect values whose concrete type is not known in advance.
 
-This API is implemented by the shipped Deltics JSON library and exposed through a PascalScript importer. Its behavior is not identical to Delphi's newer JSON classes, and several importer and serializer defects are part of the current Velox contract. Follow the class and member pages in this branch rather than assuming behavior from a similarly named API.
+Its behavior is not identical to newer JSON classes, and several importer and serializer defects are part of the current Velox contract. Follow the class and member pages in this branch rather than assuming behavior from a similarly named API.
 
 ## Class model
 
@@ -22,7 +22,7 @@ The visible value classes have three roles:
 
 `TJSONValue` provides `Name`, `ValueType`, null state, conversions, checked container views, copy/clone and equality. Use `ValueType` and `IsNull` before requesting a type-specific view or strict conversion. `AsArray`, `AsObject` and `AsText` are checked casts of the same object; they do not convert or clone it and raise `EInvalidCast` for the wrong runtime class.
 
-The native numeric classes descend through hidden `TJSONNumber`, but the PascalScript compiler importer incorrectly places that ancestor beneath `TObject`. A `TJSONDouble`- or `TJSONInteger`-typed expression can therefore lose the common `TJSONValue` surface even though the native object has it. Prefer nodes returned through a container's generic `TJSONValue` accessors when generic conversions, `Name`, `ValueType` or null checks are required.
+The native numeric classes descend through hidden `TJSONNumber`, but the Velox Scripting compiler importer incorrectly places that ancestor beneath `TObject`. A `TJSONDouble`- or `TJSONInteger`-typed expression can therefore lose the common `TJSONValue` surface even though the native object has it. Prefer nodes returned through a container's generic `TJSONValue` accessors when generic conversions, `Name`, `ValueType` or null checks are required.
 
 ## Ownership and lifetime
 
@@ -30,7 +30,7 @@ A root created directly or returned by a parsing factory is caller-owned and mus
 
 `AddText` is a cloning operation, not ownership transfer. The source remains under its existing owner and the destination owns a new deep copy. `Clone` similarly returns a separate caller-owned root. Allocation or recursive copy failure is not transactional and can leak or leave a partially changed target on documented paths.
 
-Any operation that deletes, erases, loads, replaces or frees a parent can invalidate all retained references into that subtree. Reacquire children after mutation, and do not cache JSON objects between script executions or share them between threads. The implementation is mutable and not thread-safe.
+Any operation that deletes, erases, loads, replaces or frees a parent can invalidate all retained references into that subtree. Reacquire children after mutation, and do not cache JSON objects between script executions or share them between threads.
 
 ## Null and empty values
 
@@ -56,7 +56,7 @@ The stream reader recognises supported byte-order marks and otherwise assumes UT
 
 Current Unicode decoding has material defects. `\uXXXX` escapes are not decoded into their intended characters, UTF-8 continuation bytes are not fully validated, supplementary UTF-8/UTF-16 arithmetic is wrong, and decoded non-BMP values are reduced to one 16-bit `Char`. Do not depend on lossless supplementary-plane or escaped-Unicode round trips.
 
-Number parsing and output use process locale-sensitive Delphi conversion. Exponent notation is routed incorrectly by the reader, Double output is limited to Delphi's default 15 significant digits and non-finite values can produce tokens that JSON does not permit. When exact decimals, canonical signatures or cross-locale interchange matter, validate and normalize at a reviewed boundary outside this API.
+Number parsing and output use process locale-sensitive conversion. Exponent notation is routed incorrectly by the reader, Double output is limited to default 15 significant digits and non-finite values can produce tokens that JSON does not permit. When exact decimals, canonical signatures or cross-locale interchange matter, validate and normalize at a reviewed boundary outside this API.
 
 Loading behavior depends on the selected compile-time class and method. Some loaders parse before replacing existing children; the shared ancestor stream loader erases first and has unsafe opposite-container/scalar paths. The generic `TJSONText` factories are native class functions but are registered as instance methods, so scripts require an existing non-nil receiver that the function ignores while returning a separate caller-owned result. Prefer the exact concrete class member documented for the required root.
 
@@ -77,9 +77,6 @@ Before sending JSON to a strict API, signature process or security-sensitive con
 5. Inspect and validate the final compact representation when it will cross a system boundary; use display text only for reviewed human-readable output.
 6. Free only caller-owned roots and clones, never parent-owned children.
 
-## External references
+## Further reading
 
 - [RFC 8259: The JavaScript Object Notation data interchange format](https://www.rfc-editor.org/rfc/rfc8259)
-- [Embarcadero `TObjectList.OwnsObjects`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Contnrs.TObjectList.OwnsObjects)
-- [Embarcadero `TEncoding.UTF8`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.TEncoding.UTF8)
-- [Free Pascal `TObjectList.OwnsObjects`](https://www.freepascal.org/docs-html/fcl/contnrs/tobjectlist.ownsobjects.html) - compatible ownership context; Velox executes the traced Delphi/Deltics implementation.

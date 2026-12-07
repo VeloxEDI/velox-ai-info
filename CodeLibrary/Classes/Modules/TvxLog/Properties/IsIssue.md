@@ -13,9 +13,11 @@ property IsIssue: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // IsIssue tests for exact Issue status; assignments request Issue or OK but false does not normally clear the current type.
   if Action <> nil then
     if Action.Log <> nil then
       Value := Action.Log.IsIssue
@@ -31,6 +33,7 @@ end;
 `IsIssue` tests for exact Issue status; assignments request Issue or OK but false does not normally clear the current type.
 
 ### Additional Technical Info
+
 `IsIssue` returns true only when overall [`StatusType`](StatusType.md) is exactly `flsIssue`.
 
 Writing true requests Issue. It cannot replace Duplicate, Cancelled, Error, Test or Highlight because their ordinals are already higher, so the getter can remain false.

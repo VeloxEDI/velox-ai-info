@@ -19,6 +19,7 @@ Function SecondsBetween( const ANow, AThen : TDateTime) : Int64
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -55,20 +56,17 @@ A non-negative `Int64` containing the complete-second distance. Any remaining 0-
 
 **Errors**
 
-Date/time conversion and arithmetic exceptions propagate. Velox adds no sentinel or error translation.
+Velox adds no sentinel or error translation.
 
 **Usage notes**
 
 Use `SecondSpan` only when a fractional result is required and the raw `TDateTime` limitations are acceptable.
 
 ### Additional Technical Info
-`SecondsBetween` returns the absolute number of complete seconds separating two date/time values after Delphi converts them to chronological millisecond timestamps.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`SecondsBetween` returns the absolute number of complete seconds separating two date/time values after Velox converts them to chronological millisecond timestamps.
 
-**Implementation**
-
-The DateUtils import binds to `System.DateUtils.SecondsBetween`. Each value passes through `DateTimeToMilliseconds`, which uses `DateTimeToTimeStamp` and combines timestamp date and millisecond-of-day fields into an `Int64`. Delphi subtracts the values, takes the absolute result and performs integer division by 1,000.
+Each value passes through `DateTimeToMilliseconds`, which uses `DateTimeToTimeStamp` and combines timestamp date and millisecond-of-day fields into an `Int64`.
 
 **Edge cases and quirks**
 
@@ -76,24 +74,10 @@ The DateUtils import binds to `System.DateUtils.SecondsBetween`. Each value pass
 - This differs materially from `SecondSpan`, which performs raw `Double` subtraction and can be wrong for timed pre-epoch/cross-epoch values.
 - The endpoint names are conventional only; no current-clock read occurs.
 - Extreme or invalid raw values can fail in timestamp conversion or exceed supported arithmetic ranges.
-- Free Pascal documents the same complete-unit API; installed Delphi's timestamp path defines Velox details.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time conversion and integer arithmetic with no I/O or shared state.
 
 **Related entries**
 
 - [`SecondSpan`](SecondSpan.md) returns a fractional raw span.
 - [`MilliSecondsBetween`](MilliSecondsBetween.md) retains millisecond resolution.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.SecondsBetween`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.SecondsBetween)
-- [Free Pascal `SecondsBetween`](https://www.freepascal.org/docs-html/rtl/dateutils/secondsbetween.html)
 
 <small>Created 2026-07-15</small>

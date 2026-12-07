@@ -15,10 +15,18 @@ function FindLast: Boolean;
 ### Example
 
 ```Delphi
-procedure FindLastMatch(const Data: TvxClientDataSet; var Found: Boolean);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
+  Found: Boolean;
 begin
+  // FindLast restarts the dataset's backward find operation and moves to the last record accepted by its filter search.
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
   Data.Filter := 'Status = ''Ready''';
   Found := Data.FindLast;
+  Value := Found;
 end;
 ```
 
@@ -31,21 +39,15 @@ end;
 - The operation can fetch remaining provider data and invoke scroll events.
 
 ### Additional Technical Info
+
 `FindLast` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). It searches from EOF toward the beginning; it is not the same as [`Last`](Last.md), which ignores the find criterion.
 
-#### Source-backed behaviour
+Base modified `TDataSet.FindRecord` always returns false. On success it resynchronizes the main cursor and returns true; pending edit state is first resolved through browse mode.
 
-Base modified `TDataSet.FindRecord` always returns false. `TCustomClientDataSet` restarts its find cursor at EOF and moves backward under the current filter expression/callback. On success it resynchronizes the main cursor and returns true; pending edit state is first resolved through browse mode.
-
-When the live dataset itself is filtered, the active cursor is used. Failure can therefore leave a boundary state different from the starting record; position preservation is not a universal contract.
+When the live dataset itself is filtered, the active cursor is used.
 
 #### Related members
 
 [`FindPrior`](FindPrior.md) continues backward. [`FindFirst`](FindFirst.md) restarts forward.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.FindLast](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.FindLast)
-- [Free Pascal: TDataSet.FindLast](https://www.freepascal.org/docs-html/fcl/db/tdataset.findlast.html)
 
 <small>Created 2026-07-15</small>

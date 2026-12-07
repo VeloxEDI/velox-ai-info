@@ -15,11 +15,14 @@ TvxSeparators = set of Char
 ### Example
 
 ```Delphi
-procedure ReadTokens(const Source: String);
+procedure ScriptEvent(var Value: variant);
 var
   Tokens: TStringList;
+  SampleSource: String;
 begin
-  Tokens := StringToTokenAllowBlank(Source, [',', ';']);
+  // TvxSeparators defines the independent 8-bit separator characters used by Velox token-list helper functions.
+  SampleSource := 'Ready';
+  Tokens := StringToTokenAllowBlank(SampleSource, [',', ';']);
   try
     // Each comma or semicolon ends one field.
   finally
@@ -41,6 +44,7 @@ end;
 - An empty separator set returns one token for nonempty source (`StringToToken2` still removes its `[*]` marker); for empty source, each returns an allocated empty list.
 
 ### Additional Technical Info
+
 `TvxSeparators` is registered by the Velox common importer. Every member is an independent separator character; `[',', ';']` means split at either comma or semicolon, not at the two-character sequence `,;`.
 
 The set is passed to three functions that always return a newly allocated `TStringList`. The caller owns that list and must free it.
@@ -55,11 +59,5 @@ The set is passed to three functions that always return a newly allocated `TStri
 
 - [Char](../DataTypes/Char.md) - the current 8-bit script character boundary.
 - [Sets](../Sets.md) - set constructors and membership rules.
-
-**External references**
-
-- [Embarcadero structured types](https://docwiki.embarcadero.com/RADStudio/Athens/en/Structured_Types_%28Delphi%29) - Delphi set semantics.
-- [Free Pascal set types](https://www.freepascal.org/docs-html/ref/refsu16.html) - compatible ordinal-domain limit.
-- [Free Pascal set operators](https://www.freepascal.org/docs-html/ref/refsu49.html) - compatible membership operations.
 
 <small>Created 2026-07-15</small>

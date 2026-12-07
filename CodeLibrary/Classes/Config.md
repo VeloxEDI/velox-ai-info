@@ -19,7 +19,7 @@ Config classes expose shared configuration and cached lookup objects used across
 
 ## Ownership and lifetime
 
-Most Config objects are host-owned globals, cached module children or values returned by another host-owned list. A script-visible type does not imply that its constructor is available. Follow each class/member's acquisition guidance, never free borrowed objects and do not retain references across configuration reload, mode changes or cache invalidation.
+Most Config objects are host-owned globals, cached module children or values returned by another host-owned list. A type does not imply that its constructor is available. Follow each class/member's acquisition guidance, never free borrowed objects and do not retain references across configuration reload, mode changes or cache invalidation.
 
 Some objects are process-global. Writing a variable or mapping can affect other actions/threads and does not necessarily persist configuration. Conversely, a saved configuration can cause the host to free/reload cached objects and invalidate references.
 

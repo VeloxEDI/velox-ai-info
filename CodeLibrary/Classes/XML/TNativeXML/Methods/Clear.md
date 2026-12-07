@@ -15,12 +15,17 @@ procedure Clear;
 ### Example
 
 ```Delphi
-procedure ReuseDocument(Xml: TNativeXML);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleXml: TNativeXML;
 begin
-  if Xml = nil then Exit;
+  // Clear destroys the complete XML tree and rebuilds declaration, doctype and root nodes from persistent document flags.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  if SampleXml = nil then Exit;
 
-  Xml.Clear;
-  Xml.Root.Name := 'NewMessage';
+  SampleXml.Clear;
+  SampleXml.Root.Name := 'NewMessage';
 end;
 ```
 
@@ -29,6 +34,7 @@ end;
 `Clear` destroys the complete XML tree and rebuilds declaration, doctype and root nodes from persistent document flags.
 
 ### Additional Technical Info
+
 `Clear` destroys all current root nodes and their owned descendants, clears the shared symbol table, then reconstructs the document from persistent internal flags for declaration, doctype and root presence.
 
 For a document made with the exposed [`Create`](Create.md), those flags initially mean no declaration, no doctype and one unnamed root. After [`New`](New.md), the declaration flag remains true, so later Clear calls recreate a default `<?xml version="1.0" encoding="utf-8"?>` declaration plus the unnamed root.
@@ -41,9 +47,7 @@ The operation allocates replacement nodes after destructive clearing and is not 
 
 [`IsEmpty`](IsEmpty.md) normally returns true after a successful Clear because the reconstructed root has no name, value, attributes or children, even when a declaration exists outside the root.
 
-The example is source-reviewed only; no tree was cleared.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream document reset implementation lineage.
 - [W3C XML document structure](https://www.w3.org/TR/xml/#sec-documents) - prolog and document-element model.

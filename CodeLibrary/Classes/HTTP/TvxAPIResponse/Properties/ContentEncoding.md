@@ -13,6 +13,7 @@ property ContentEncoding: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -30,6 +31,7 @@ end;
 `ContentEncoding` gets or sets Content-Encoding metadata without compressing or otherwise transforming the response bytes.
 
 ### Additional Technical Info
+
 `ContentEncoding` maps directly to Indy's response `ContentEncoding`. A nonempty value is emitted as the `Content-Encoding` field; an empty value omits the field.
 
 The property is metadata only. Velox, WebBroker and this bridge do not gzip, deflate, encrypt or otherwise transform [`Content`](Content.md) or [`ContentString`](ContentString.md) when it is assigned. Set the property only when the selected response bytes have already been encoded exactly as declared. Marking plain bytes as `gzip`, for example, causes conforming clients to attempt decompression and fail.
@@ -40,9 +42,8 @@ No token syntax, supported-coding, body consistency or security validation occur
 
 Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`. The object is mutable and host-owned, and assignment performs no network I/O by itself.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.ContentEncoding`](https://docwiki.embarcadero.com/Libraries/Athens/en/API%3AWeb.HTTPApp.TWebResponse.ContentEncoding)
 - [RFC 9110 section 8.4: Content Coding](https://www.rfc-editor.org/rfc/rfc9110#section-8.4)
 - [RFC 9110 section 6.1: Message Framing](https://www.rfc-editor.org/rfc/rfc9110#section-6.1)
 

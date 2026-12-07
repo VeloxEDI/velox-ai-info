@@ -18,6 +18,7 @@ Function GetPartyTypeCode(const aPartyType : Variant) : Variant;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -60,20 +61,13 @@ end;
 - [`GetReferenceTableForPartyType`](GetReferenceTableForPartyType.md) returns a different, prefixed identifier family and uses `Unknown` rather than `Null` for a miss.
 
 ### Additional Technical Info
+
 `GetPartyTypeCode` converts a numeric party type to the canonical Velox code. Its complete mapping is compiled into the product and is not read from customer configuration.
 
-**Implementation**
-
-The source first evaluates `aPartyType = Null`, then uses a `case` over the listed constants. A recognized value returns its literal code and the `else` branch returns `Null`. It performs no database query or configurable alias lookup.
-
-**Side effects, errors and performance**
-
-For supported input the function is pure, performs no I/O and runs over a small fixed mapping. Variant comparison/conversion failures propagate.
+The source first evaluates `aPartyType = Null`, then uses a `case` over the listed constants. A recognized value returns its literal code and the `else` branch returns `Null`.
 
 **Related entries**
 
 - [`GetPartyTypeNum`](GetPartyTypeNum.md) performs the reverse conversion.
-- [Embarcadero: `System.Variants.NullEqualityRule`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.NullEqualityRule)
-- [Free Pascal: `NullEqualityRule`](https://www.freepascal.org/docs-html/rtl/variants/nullequalityrule.html)
 
 <small>Created 2026-07-15</small>

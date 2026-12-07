@@ -15,10 +15,11 @@ property Flags: TIdMessageFlagsSet read write;
 ### Example
 
 ```Delphi
-procedure MarkMessageForLocalProcessing;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Flags stores IMAP mailbox state such as seen or answered separately from the message headers and body serialized by TIdMessage.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 `Flags` stores IMAP mailbox state such as seen or answered separately from the message headers and body serialized by TIdMessage.
 
 ### Additional Technical Info
+
 `Flags` is a set of [`TIdMessageFlags`](../../../../Types/Enumerations/TIdMessageFlags.md) values representing IMAP mailbox state. Its type is [`TIdMessageFlagsSet`](../../../../Types/Sets/TIdMessageFlagsSet.md). The available system flags are:
 
 | Value | IMAP spelling | Meaning |
@@ -57,9 +59,7 @@ New and cleared messages have `[]`. [`ClearHeader`](../Methods/ClearHeader.md) r
 
 Treat the value as a snapshot. Another client, server rule or subsequent operation can change mailbox state after it was fetched. Before destructive actions, distinguish `mfDeleted` from actual expunging and apply the mailbox API's concurrency and UID rules. Do not infer message content, trust or delivery status from these flags.
 
-The example is source-reviewed only and changes only the current in-memory message; no IMAP operation was executed.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - flag storage and clearing.
 - [Indy upstream: `TIdIMAP4`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdIMAP4.pas) - flag parsing, retrieval and store mapping.

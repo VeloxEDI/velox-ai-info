@@ -65,8 +65,3 @@ Velox enables short-circuit Boolean evaluation. Removing any of the four identit
 
 - `Calculation always evaluates to` - a Boolean literal fixes the complete result.
 - `Boolean` - operator precedence and short-circuit behaviour.
-
-## External references
-
-- [Free Pascal: Boolean operators](https://www.freepascal.org/docs-html/ref/refsu46.html)
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Expressions_%28Delphi%29)

@@ -20,6 +20,7 @@ Function TryJulianDateToDateTime(const AValue: Double;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -53,48 +54,27 @@ end;
 
 **Errors**
 
-Unencodable calendar fields normally return `False`. Numeric conversion, overflow or timestamp errors can still propagate.
+Unencodable calendar fields normally return `False`.
 
 ### Additional Technical Info
-`TryJulianDateToDateTime` converts an astronomical Julian date number to Delphi's proleptic-Gregorian `TDateTime`. Julian integral-day boundaries occur at noon, and the conversion reduces the fractional day to millisecond resolution.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`TryJulianDateToDateTime` converts an astronomical Julian date number to proleptic-Gregorian `TDateTime`. Julian integral-day boundaries occur at noon, and the conversion reduces the fractional day to millisecond resolution.
 
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.TryJulianDateToDateTime`. The terminal:
-
-1. applies `Trunc` and integer Gregorian-calendar conversion arithmetic;
-2. casts the derived fields to `Word` and calls `TryEncodeDate`;
 3. converts `Abs(Frac(AValue))` to a millisecond-within-day value;
-4. subtracts 12 hours for the Julian noon boundary; and
 5. adds the fractional milliseconds with DateUtils timestamp arithmetic.
 
 **Edge cases and quirks**
 
-- The result is limited by Delphi's encodable years `1..9999`. An unencodable derived date normally returns `False` without assigning `ADateTime`.
+- The result is limited by encodable years `1..9999`. An unencodable derived date normally returns `False` without assigning `ADateTime`.
 - The `Try` contract covers the date-encode decision, not every floating/integer operation. NaN, infinity or extreme magnitudes can raise during `Trunc`, integer arithmetic or later timestamp increments instead of returning `False`.
 - Fractional input is quantised through `MilliSecondOfTheDay`; sub-millisecond detail is lost and binary floating-point approximation applies.
 - The implementation uses the absolute fractional magnitude. Negative/extreme Julian values should not be extrapolated without confirming the supported convention and range.
 - Near the supported date boundaries, the subsequent 12-hour and millisecond adjustments are not wrapped in a second Boolean validation.
-
-**Side effects**
-
-May write `ADateTime`; no shared state or I/O.
-
-**Performance and concurrency**
-
-Constant-time floating-point, integer and timestamp arithmetic with no shared mutable state.
 
 **Related entries**
 
 - [`JulianDateToDateTime`](JulianDateToDateTime.md) raises a conversion exception when this routine returns `False`.
 - [`TryModifiedJulianDateToDateTime`](TryModifiedJulianDateToDateTime.md) applies the Modified Julian offset first.
 - [`DateTimeToJulianDate`](DateTimeToJulianDate.md) performs the inverse conversion.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.TryJulianDateToDateTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.TryJulianDateToDateTime)
-- [Free Pascal `TryJulianDateToDateTime`](https://www.freepascal.org/docs-html/rtl/dateutils/tryjuliandatetodatetime.html)
 
 <small>Created 2026-07-15</small>

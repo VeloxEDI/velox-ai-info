@@ -18,9 +18,11 @@ property ActionStatus: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ActionStatus reads the current flow result latch and can irreversibly mark the execution unsuccessful.
   if Action.ActionCount = 0 then
     Action.ActionStatus := False;
   Value := Action.ActionStatus;
@@ -38,13 +40,12 @@ Setting false records flow failure state used by the enclosing execution result.
 Writing true after a false value has no effect.
 
 ### Additional Technical Info
+
 `ActionStatus` is the current Boolean success latch for the flow. A script can change it from true to false to make the current/total action unsuccessful, but cannot restore it to true through this property.
 
 The engine sets the backing current and total status to true at the start of `Execute`. The public setter reacts only to `False`.
 
-**Implementation**
-
-When assigned false, the native setter stores false in both the current action-status field and the total-status field. When assigned true, it performs no assignment. This deliberate asymmetric implementation makes failure sticky for the execution.
+When assigned false, the native setter stores false in both the current action-status field and the total-status field. When assigned true, it performs no assignment.
 
 **Edge cases and quirks**
 
@@ -56,10 +57,6 @@ When assigned false, the native setter stores false in both the current action-s
 **Side effects**
 
 False changes the current and total in-memory result state. True has no side effect.
-
-**Performance and concurrency**
-
-Access is constant-time and unsynchronised. Use only on the current execution's manager; it is not a cross-thread signalling primitive.
 
 **Related entries**
 

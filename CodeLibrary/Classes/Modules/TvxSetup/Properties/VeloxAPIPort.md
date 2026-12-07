@@ -13,9 +13,11 @@ property VeloxAPIPort: Integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // VeloxAPIPort gets or sets the raw API port, including a zero-value mismatch between service binding and computed URL output.
   if Setup <> nil then
     Value := Setup.VeloxAPIPort
   else
@@ -28,6 +30,7 @@ end;
 `VeloxAPIPort` gets or sets the raw API port, including a zero-value mismatch between service binding and computed URL output.
 
 ### Additional Technical Info
+
 `VeloxAPIPort` is the Integer port stored for the Velox API. New setup state defaults it to `8359`.
 
 The getter/setter lock Setup but perform no range or availability validation. [`VeloxAPIUrl`](VeloxAPIUrl.md) always formats the raw value after a colon.

@@ -13,9 +13,11 @@ function IsNullZero: Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // IsNullZero applies Velox's type-dependent null-or-zero sentinel test to the current field value.
   if Field.IsNullZero then
     Value := 'Missing or zero'
   else
@@ -36,11 +38,12 @@ end;
 - Null/Empty/Clear are treated alike even though they are distinct Variant states.
 - Types omitted from the numeric set use the string branch even if they support some numeric conversion.
 
-Variant comparison or `VarToStr` can raise for unsupported/custom values such as some arrays. Field access can also raise if the field/dataset is invalid. The method does not write or navigate.
+Variant comparison or [`VarToStr`](../../../../Functions/Variant/VarToStr.md) can raise for unsupported/custom values such as some arrays. Field access can also raise if the field/dataset is invalid. The method does not write or navigate.
 
 Use [`SetIfZero`](SetIfZero.md) to assign under the same condition and [`NotNullZero`](NotNullZero.md) for the exact negation.
 
 ### Additional Technical Info
+
 `IsNullZero` reads `GetAsVariant` once, then applies one of two rules selected by Velox's hard-coded field-type groups.
 
 | Field category | Returns true when |
@@ -49,9 +52,5 @@ Use [`SetIfZero`](SetIfZero.md) to assign under the same condition and [`NotNull
 | every other `DataType` | `Trim(VarToStr(Value)) = ''` |
 
 The explicit date check is redundant in the current source because all four date types are also in the numeric set, but it records the intended date-sentinel behavior.
-
-**External references**
-
-- [Embarcadero DocWiki: `VarIsNull`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.VarIsNull), [`VarIsEmpty`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.VarIsEmpty), [`VarIsClear`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.VarIsClear) and [`VarToStr`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.VarToStr) document the Delphi Variant operations used by the implementation.
 
 <small>Created 2026-07-15</small>

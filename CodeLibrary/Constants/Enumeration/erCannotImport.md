@@ -1,6 +1,6 @@
 ---
 title: erCannotImport
-description: "Indicates that the PascalScript loader could not bind a compiled external procedure to a registered runtime implementation."
+description: "erCannotImport indicates that the Velox scripting loader could not bind a compiled external procedure to an available Velox operation."
 sidebar_position: 18
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erCannotImport = 1
 ### Example
 
 ```Delphi
-function IsImportBindingFailure(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erCannotImport;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erCannotImport;
 end;
 ```
 
@@ -30,9 +31,10 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) returns `Cannot Import ` followed by the safe prefix of `Param`. Velox scripting's `SafeStr` stops immediately before the first control character from `#0` through `#31`; a line break, tab or NUL therefore hides the remainder of the diagnostic. `ExceptionParam` still represents the saved parameter rather than the formatted/truncated result.
 
 ### Additional Technical Info
-`erCannotImport` is member ordinal 1 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 18 is alphabetical navigation metadata and is not its enumeration value.
 
-`erCannotImport` identifies failure to resolve an external procedure recorded in compiled PascalScript bytecode. “Import” here means binding the bytecode declaration to a function already registered in the current script executor; it does not perform a network request, load a Velox module, or search the operating system dynamically.
+`erCannotImport` is member ordinal 1 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 18 is alphabetical navigation metadata and is not its enumeration value.
+
+`erCannotImport` identifies failure to resolve an external procedure recorded in compiled Velox Scripting bytecode. “Import” here means binding the bytecode declaration to a function already registered in the current script executor; it does not perform a network request, load a Velox module, or search the operating system dynamically.
 The loader emits this category while reading an external procedure record. It first tries the procedure name; when the compiled record contains no name, it reports the declaration text instead. A failed binding stops `LoadData`, releases the partially loaded type/procedure/variable structures, and leaves the error available to the owning execution boundary.
 
 #### Behavior, recovery and quirks
@@ -52,9 +54,5 @@ The loader emits this category while reading an external procedure record. It fi
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

@@ -13,6 +13,7 @@ property FilePath: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -52,11 +53,8 @@ No match returns empty. Every getter branch assigns its result to CurrentFileNam
 - Reading can block for the configured wait per path and performs filesystem/network I/O.
 
 ### Additional Technical Info
+
 `FilePath` is FileCon's one-shot explicit input path and fallback file-discovery getter. Unlike an ordinary property, reading it performs stateful checks/search and clears the explicit field.
-
-**Security and concurrency**
-
-Assignment/discovery run under the service identity. Use trusted roots and a single owning action thread; concurrent readers can consume/race the same field/file.
 
 **Related entries**
 

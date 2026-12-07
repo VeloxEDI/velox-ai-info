@@ -18,6 +18,7 @@ Function StringToToken2( S : string; aSeparators : TvxSeparators) : TStringList
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -60,17 +61,7 @@ The final non-empty token is emitted after the same marker removal.
 - Empty input returns an allocated empty list. Tokens are not otherwise trimmed or decoded.
 
 ### Additional Technical Info
+
 `StringToToken2` is a specialised tokenizer. It normally discards separators and blank source fields, removes every literal `[*]` marker from emitted tokens, and treats `@` specially by seeding the following token with the `@` character. A marker-only field is an exception: it is non-empty before marker removal, so an empty string is added to the result.
-
-The example is fictional and source-reviewed only.
-
-**Performance and concurrency**
-
-Token construction uses repeated concatenation, and every emitted token performs a replace-all pass for the marker. The returned list is caller-owned and not inherently thread-safe.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StringReplace)
-- [Free Pascal: `StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html) - reference for the marker-removal primitive only; the tokenizer is Velox-owned.
 
 <small>Created 2026-07-15</small>

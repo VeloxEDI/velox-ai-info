@@ -13,6 +13,7 @@ property FieldByIndex[aIndex: Integer]: TvxField read
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -40,25 +41,13 @@ Prefer the default named `FieldName` property for business logic. For true ordin
 Lookup itself does not navigate or mutate data and returns nil on absence. Dereferencing nil, using a dangling field, or reading/converting the found current value can raise.
 
 ### Additional Technical Info
-`FieldByIndex` is misleadingly named. Its getter calls `Fields.FieldByNumber(aIndex)` and returns the field whose `FieldNo` equals the argument. It does not call the zero-based `Fields[aIndex]` property.
 
-The example tests nil because no matching FieldNo is an ordinary result. It is source-reviewed and was not executed by the documentation workflow.
+`FieldByIndex` is misleadingly named. Its getter calls `Fields.FieldByNumber(aIndex)` and returns the field whose `FieldNo` equals the argument. It does not call the zero-based `Fields[aIndex]` property.
 
 Physical dataset fields normally use positive field numbers (commonly starting at 1). Calculated/lookup/object/sparse fields can make field number and visible list position differ. Negative, zero, gaps or numbers beyond the schema simply produce nil when no field carries that FieldNo; there is no collection-bounds exception from this getter.
 
-**Implementation and facade**
+This is an intentional facade: it does not change the runtime object class or ownership, but enables the method-only Velox field surface.
 
-Delphi `TFields.FieldByNumber` linearly scans the physical list and compares each field's `FieldNo`. Velox casts the found ordinary concrete `TField` object to `TvxField`. This is an intentional facade: it does not change the runtime object class or ownership, but enables the method-only Velox field surface. The dataset still owns the result.
-
-The object follows current-record navigation and becomes invalid after schema destruction/rebuild. Some `TvxField` convenience members assume a compatible concrete field type; follow their individual preconditions.
-
-**Performance and concurrency**
-
-Lookup is linear in field count. The returned field/cursor is mutable and unsynchronised.
-
-**External references**
-
-- [Embarcadero DocWiki: `TFields.FieldByNumber`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TFields.FieldByNumber) - authoritative FieldNo search contract.
-- [Free Pascal: `TFields.FieldByNumber`](https://www.freepascal.org/docs-html/fcl/db/tfields.fieldbynumber.html) - compatible nil-on-no-matching-FieldNo behavior.
+The object follows current-record navigation and becomes invalid after schema destruction/rebuild.
 
 <small>Created 2026-07-15</small>

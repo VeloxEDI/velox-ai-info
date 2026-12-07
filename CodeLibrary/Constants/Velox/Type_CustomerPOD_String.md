@@ -38,13 +38,12 @@ end;
 | Tag-map entry | No |
 
 ### Additional Technical Info
+
 `Type_CustomerPOD_String` is the canonical text for the **CustomerPOD** member of the Velox POD-type vocabulary. Its fixed `String` value is `'CustomerPOD'`, paired with [`Type_CustomerPOD`](./Type_CustomerPOD.md).
 
 It selects an artifact-direction type. It does not create, load, validate, send, receive or change the state of a shipment, POD or tracking record.
 
-**Implementation**
-
-Velox declares and registers exact text `CustomerPOD`. [`GetPODTypeNum`](../../Functions/Velox/GetPODTypeNum.md) compares it with Delphi `SameText` and returns `1`; [`GetPODTypeCode`](../../Functions/Velox/GetPODTypeCode.md) performs the reverse mapping. The String identifier is not in the Velox tag map.
+[`GetPODTypeNum`](../../Functions/Velox/GetPODTypeNum.md) compares it with `SameText` and returns `1`; [`GetPODTypeCode`](../../Functions/Velox/GetPODTypeCode.md) performs the reverse mapping.
 
 The POD converter is independent from the other two artifact-type converters even though all three families use customer value 1 and supplier value 2. Use [`GetPODTypeNum`](../../Functions/Velox/GetPODTypeNum.md) and [`GetPODTypeCode`](../../Functions/Velox/GetPODTypeCode.md) only for this family.
 
@@ -65,7 +64,7 @@ The value has meaning only in its POD-type domain. The same integer in the other
 - POD means proof of delivery in this vocabulary, but selecting `CustomerPOD` does not prove delivery, validate a signature/image/PDF or establish evidential authenticity.
 - POD lifecycle `StatusNum` is a separate domain from this artifact `TypeNum` and from the general processing `Status` field.
 - Customer/supplier is a Velox artifact-direction label, not proof of sender, recipient, bill-from/bill-to roles, ownership or transport direction.
-- Numeric PascalScript constants do not retain a domain type after evaluation; validate the target field/table contract before assignment.
+- Numeric Velox Scripting constants do not retain a domain type after evaluation; validate the target field/table contract before assignment.
 - Text conversion is case-insensitive and non-trimming; String constants themselves remain exact compiled text.
 - A nullable record `TypeNum` may contain `Null` even though the seed vocabulary defines this value.
 - Selecting a type does not select a lifecycle status or trigger an event-routing row.
@@ -76,15 +75,11 @@ Reading or comparing `Type_CustomerPOD_String` has no database, file, network or
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`; inputs outside the documented String/number contract can still encounter normal PascalScript Variant conversion behaviour. Persisting a value absent from the target type table can fail a database foreign key.
-
-**Performance and concurrency**
-
-This is immutable compiled metadata. Constant access and its two-branch converters are constant-time for practical purposes and do not carry mutable shipment state.
+Converter misses return `Null`; inputs outside the documented String/number contract can still encounter normal Velox Scripting Variant conversion behaviour. Persisting a value absent from the target type table can fail a database foreign key.
 
 **Remarks**
 
-Use the constant to make configuration intent explicit, then validate the surrounding dataset, direction, parties, lifecycle status and event configuration independently. The example is source-reviewed and non-destructive.
+Use the constant to make configuration intent explicit, then validate the surrounding dataset, direction, parties, lifecycle status and event configuration independently.
 
 **Related entries**
 

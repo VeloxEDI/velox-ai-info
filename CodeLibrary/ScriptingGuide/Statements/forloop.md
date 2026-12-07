@@ -47,6 +47,7 @@ var
   I: Integer;
   Total: Integer;
 begin
+  // Repeat the calculation for each counter value.
   Total := 0;
   for I := 1 to 4 do
     Total := Total + I;
@@ -66,7 +67,7 @@ The body runs for `I` values 1, 2, 3 and 4, producing `10`.
 
 ## Edge cases and quirks
 
-- **The final expression is re-evaluated for every entry/iteration comparison.** The compiler emits its calculation inside the bytecode region to which the loop jumps. This differs from the Free Pascal reference, which evaluates the upper bound once, and from normal Delphi expectations. Store an expensive, mutable or state-changing bound in a local variable before the loop.
+- **The final expression is re-evaluated for every entry/iteration comparison.** The compiler emits its calculation inside the bytecode region to which the loop jumps. Store an expensive, mutable or state-changing bound in a local variable before the loop.
 - The compiler does not prohibit assigning to the counter inside the loop body. Doing so changes subsequent boundary checks and increments and can cause skipped values, unexpected duration or a non-terminating loop. Do not modify the counter manually.
 - A `to` loop whose initial value is already greater than the current final value runs zero times; the reverse applies to `downto`.
 - Fixed-size counters receive an explicit high/low boundary guard before increment/decrement, preventing wraparound at the type limit. Variant counters do not have a compile-time type boundary for this guard.
@@ -75,19 +76,10 @@ The body runs for `I` values 1, 2, 3 and 4, producing `10`.
 
 ## Errors and side effects
 
-Compilation fails for a missing identifier, `:=`, `to`/`downto` or `do`, an unsuitable counter/bound type, or an incompatible assignment/comparison. Runtime errors from initial/final expressions or the body propagate through the current script exception handler. Repeated final-expression evaluation repeats its side effects.
-
-## Performance and concurrency
-
-The final expression's cost is paid for each comparison, so cache it locally when it is not a trivial constant or variable. The loop is synchronous and provides no locking; do not mutate shared map or dataset state from multiple execution contexts without an owning API contract.
+Compilation fails for a missing identifier, `:=`, `to`/`downto` or `do`, an unsuitable counter/bound type, or an incompatible assignment/comparison. Repeated final-expression evaluation repeats its side effects.
 
 ## Related reference
 
 - `while loop` — use when repetition is governed by a changing Boolean condition.
 - `repeat loop` — use when the body must run before its first condition test.
 - `break` and `continue` are compiler-recognised loop controls documented by the scripting statement model.
-
-## External references
-
-- [Free Pascal: The For..to/downto..do statement](https://www.freepascal.org/docs-html/current/ref/refsu58.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

@@ -17,11 +17,17 @@ procedure Edit;
 ### Example
 
 ```Delphi
-function ChangeStatus(const Data: TvxClientDataSet): Boolean;
+procedure ScriptEvent(var Value: variant);
 var
   EditStarted: Boolean;
+  Data: TvxClientDataSet;
 begin
-  Result := False;
+  // This helper returns False after logging failure. The calling event must check the result and Exit before doing further work; an Exit inside the helper does not exit its caller. Follow mandatory script failure handling. Cancellation is explicit best-effort cleanup of this example's edit; it does not reverse a posted or committed external change.
+  // Places the current record into edit state, or starts an insert when the active dataset is empty.
+  Data := DATA1;
+  // Prepare a working dataset with Status as a field.
+  if not Data.Active then Exit;
+  Value := False;
   EditStarted := False;
   try
     Data.Edit;
@@ -40,11 +46,9 @@ begin
     end;
     Exit;
   end;
-  Result := True;
+  Value := True;
 end;
 ```
-
-This helper returns `False` after logging failure. The calling event must check the result and `Exit` before doing further work; an `Exit` inside the helper does not exit its caller. Follow [mandatory script failure handling](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md). Cancellation is explicit best-effort cleanup of this example's edit; it does not reverse a posted or committed external change.
 
 ### Usage
 
@@ -55,9 +59,8 @@ Places the current record into edit state, or starts an insert when the active d
 - Edit does not lock a database row by contract and does not begin a SQL transaction.
 
 ### Additional Technical Info
-`Edit` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). Writable field assignments require edit or insert state.
 
-#### Source-backed behaviour
+`Edit` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). Writable field assignments require edit or insert state.
 
 If already in edit/insert state, the method does nothing. If the active buffer has no records, it calls [`Insert`](Insert.md). Otherwise it checks browse mode and modify permission, runs before-edit and parent/detail coordination, invokes descendant `InternalEdit` through the edit-error retry/abort handler, calculates fields, sets state `dsEdit`, emits record-change and runs after-edit.
 
@@ -66,10 +69,5 @@ If already in edit/insert state, the method does nothing. If the active buffer h
 #### Related members
 
 [`Modified`](../Properties/Modified.md) reports whether the current edit buffer changed. [`Post`](Post.md) accepts and [`Cancel`](Cancel.md) abandons it.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.Edit](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Edit)
-- [Free Pascal: TDataSet.Edit](https://www.freepascal.org/docs-html/fcl/db/tdataset.edit.html)
 
 <small>Created 2026-07-15</small>

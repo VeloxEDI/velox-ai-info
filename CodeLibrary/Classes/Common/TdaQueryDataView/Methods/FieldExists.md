@@ -15,9 +15,15 @@ function FieldExists(const aFieldName: string): Boolean;
 ### Example
 
 ```Delphi
-function HasOptionalNote(const View: TdaSQLQueryDataView): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaSQLQueryDataView;
 begin
-  Result := View.FieldExists('OptionalNote');
+  // FieldExists tests whether the client dataset contains a physical field name without raising for an ordinary miss.
+  // Run in a Map event where Dataview is a database-backed view.
+  View := Dataview;
+  if View = nil then Exit;
+  Value := View.FieldExists('OptionalNote');
 end;
 ```
 
@@ -30,17 +36,11 @@ end;
 - Do not use this as value validation; inspect the returned field and `IsNull` separately.
 
 ### Additional Technical Info
+
 `FieldExists` is the non-raising physical-name probe for a concrete query DataView.
 
-#### Source-backed behaviour
+The hidden base returns false. `FindField` searches ordinary and aggregate fields and returns nil for an absent name. It does not resolve DataPipeline aliases; use the same physical naming rules as [`FieldByName`](FieldByName.md).
 
-The hidden base returns false. Both visible descendants override it with `Assigned(FQuery.FindField(aFieldName))`. `FindField` searches ordinary and aggregate fields and returns nil for an absent name. It does not resolve DataPipeline aliases; use the same physical naming rules as [`FieldByName`](FieldByName.md).
-
-A false result can also reflect that fields have not yet been created/opened for the current view configuration, so lifecycle matters. A true result says only that a field object exists; it does not prove a value is non-null, writable, or mapped to a database column. The call is a metadata lookup and does not move the record cursor.
-
-#### Official terminal references
-
-- [Embarcadero: TDataSet.FindField](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.FindField)
-- [Free Pascal: TDataSet.FindField](https://www.freepascal.org/docs-html/current/fcl/db/tdataset.findfield.html)
+A true result says only that a field object exists; it does not prove a value is non-null, writable, or mapped to a database column.
 
 <small>Created 2026-07-15</small>

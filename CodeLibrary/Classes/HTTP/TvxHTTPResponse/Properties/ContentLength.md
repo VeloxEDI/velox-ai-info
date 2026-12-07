@@ -13,9 +13,11 @@ property ContentLength: Int64 read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ContentLength returns the parsed declared response length, which can be absent or differ from the captured stream size.
   Http.Get('https://api.example.invalid/v1/export');
   Value := 'Declared=' + IntToStr(Http.Response.ContentLength) +
     ', captured=' + IntToStr(Http.Response.Content.Size);
@@ -27,6 +29,7 @@ end;
 `ContentLength` returns the parsed declared response length, which can be absent or differ from the captured stream size.
 
 ### Additional Technical Info
+
 `ContentLength` returns Indy's parsed `Content-Length` response metadata. It is the sender's declared representation-data length, not a calculated size of [`Content`](Content.md). Indy uses `-1` when a valid length was not supplied; chunked and close-delimited responses commonly have no declared value.
 
 Always inspect `Content.Size` when the question is how many bytes Velox actually captured. The two values can legitimately differ:
@@ -41,11 +44,9 @@ Do not allocate memory, accept a payload or decide completeness solely from this
 
 Initial typed metadata is not reprocessed when trailer fields are appended to the raw header list. The value can also be stale if pre-request setup exits before new response headers are received.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 section 8.6: Content-Length](https://www.rfc-editor.org/rfc/rfc9110#section-8.6)
 - [RFC 9112 section 6: Message body length](https://www.rfc-editor.org/rfc/rfc9112#section-6)
-- [Embarcadero `TStream.Size`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Size)
-- [Free Pascal `TStream.Size`](https://www.freepascal.org/docs-html/rtl/classes/tstream.size.html) - compatible stream context; Velox executes Delphi and Indy implementations.
 
 <small>Created 2026-07-20</small>

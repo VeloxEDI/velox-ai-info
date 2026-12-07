@@ -19,9 +19,11 @@ procedure LogWarning(const aMesg: string);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // LogWarning adds a user warning and raises the current flow's overall status to Warning without directly stopping processing.
   if Value = '' then
     LogWarning('The optional source value is empty; the default will be used.');
 end;
@@ -38,13 +40,10 @@ end;
 | `aMesg` | `string`, `const` | Warning detail stored at custom user level 40. Empty and multiline text are accepted. |
 
 ### Additional Technical Info
+
 `LogWarning` adds a user Warning item and raises the overall flow status to `flsWarning` when it is currently lower. Warning leaves the Boolean flow status true, so current and later processing normally continues.
 
-Under a narrow foreground condition it can also display a modal warning dialog. Do not assume service and Designer execution have identical user-interface effects. The example is fictional and source-reviewed only.
-
-**Implementation trace**
-
-`TvxScripter.LogWarning` calls `Log.MessageLog(aMesg, 40)`. Level 40 raises overall status to Warning, creates an item whose status is `flsWarning`, sets `User=True`, and gives the caption `User Warning`.
+Under a narrow foreground condition it can also display a modal warning dialog. Do not assume service and Designer execution have identical user-interface effects.
 
 **Status and control flow**
 

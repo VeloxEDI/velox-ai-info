@@ -13,10 +13,12 @@ constructor Create(aLog: TvxLog);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var Client: TvxHTTP;
 begin
+  // Constructs a separate caller-owned HTTP client around a required Velox log, new Indy client, streams, response facade and cookie manager.
   Client := TvxHTTP.Create(Map.Log);
   try
     Client.Get('https://api.example.invalid/health');
@@ -32,7 +34,8 @@ end;
 `Create` constructs a separate caller-owned HTTP client around a required Velox log, new Velox client, streams, response facade and cookie manager.
 
 ### Additional Technical Info
-`Create` constructs a new independent [`TvxHTTP`](../../TvxHTTP.md) object. The caller owns the returned object and must call `Free`, including when a later request raises. This differs from the [`Http`](../../../../Variables/Helpers/Http.md) helper, whose returned object is owned by the scripter/host and must not be freed by script code.
+
+`Create` constructs a new independent [`TvxHTTP`](../../TvxHTTP.md) object. The caller owns the returned object and must call `Free`, including when a later request raises. This differs from the [`Http`](../../../../Variables/Helpers/Http.md) helper, whose returned object is owned by the script/host and must not be freed by script code.
 
 `aLog` is retained by reference; it is not cloned or owned. The client uses it for HTTP wire logging, authentication failures and caught header/OAuth errors. Passing `nil` can therefore cause an access violation on those paths. The supplied log must remain alive for the client's complete lifetime.
 
@@ -49,11 +52,5 @@ It selects HTTP/1.1, redirects, a 15-second connection timeout, automatic SSL ty
 The first request initialises the local proxy, intercept and TLS handler as needed. Set the intended [TLS minimum](../Properties/SSLClientType.md) before making that request.
 
 Destruction releases the response and request streams, stored headers, locally created intercept/SSL objects, the per-client cookie manager, the Indy client and any OAuth authenticator. Do not free the log passed in `aLog` as part of the client cleanup.
-
-**External references**
-
-- [Embarcadero DocWiki: `TObject.Free`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.TObject.Free)
-- [Embarcadero DocWiki: `TMemoryStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TMemoryStream)
-- [Free Pascal: `TObject.Free`](https://www.freepascal.org/docs-html/rtl/system/tobject.free.html)
 
 <small>Created 2026-07-15</small>

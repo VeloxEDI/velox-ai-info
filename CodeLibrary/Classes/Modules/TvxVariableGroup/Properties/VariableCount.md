@@ -13,6 +13,7 @@ property VariableCount: Integer read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -29,9 +30,10 @@ end;
 `VariableCount` returns a locked snapshot of the number of variable children currently held by the cached group.
 
 ### Additional Technical Info
+
 `VariableCount` returns the current child count of a [`TvxVariableGroup`](../../TvxVariableGroup.md).
 
-Velox locks the group, reads its native ChildCount and releases the lock. The operation is constant-time and performs no database load, value evaluation or persistence.
+Velox locks the group, reads its native ChildCount and releases the lock.
 
 The result is a point-in-time snapshot. The lock does not remain held for a subsequent [`Variables`](Variables.md) access, and host structural operations/cache replacement are not an atomic transaction with script enumeration. A loop bounded by an earlier count can still encounter a stale group or invalid index if configuration changes concurrently.
 

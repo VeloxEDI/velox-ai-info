@@ -15,10 +15,11 @@ property Sender: TIdEmailAddressItem read write;
 ### Example
 
 ```Delphi
-procedure SetResponsibleSender;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Holds the single Sender header identity and takes precedence over the first From address for Velox's default SMTP MAIL FROM envelope.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -31,6 +32,7 @@ end;
 Holds the single Sender header identity and takes precedence over the first From address for Velox's default SMTP MAIL FROM envelope.
 
 ### Additional Technical Info
+
 `Sender` returns one live [`TIdEMailAddressItem`](../../TIdEMailAddressItem.md) owned directly by the message. It is distinct from the author list in [`FromList`](FromList.md): RFC message semantics use Sender for the agent responsible for transmission when that differs from the author(s).
 
 Assignment copies Address and Name into the existing object; it does not replace ownership. Direct edits mutate the same borrowed item. Nil assignment is not guarded, and `Text` parsing is permissive rather than validating.
@@ -41,9 +43,7 @@ Indy's default SMTP send trims `Sender.Address` and uses it as MAIL FROM when no
 
 Header Sender, From authors and SMTP MAIL FROM serve different purposes and may legitimately differ, but careless mismatch can fail anti-spoofing policy or confuse operators. Validate domains and authorization before sending. [`NoEncode`](NoEncode.md) skips the generated Sender header while the transport may still use this property for its envelope sender.
 
-The example uses `.invalid` and was source-reviewed only; no network operation occurred.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - Sender object, header generation and parsing.
 - [Indy upstream: `TIdSMTPBase.Send`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdSMTPBase.pas) - Sender-first MAIL FROM selection.

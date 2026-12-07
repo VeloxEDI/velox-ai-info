@@ -13,6 +13,7 @@ property Filename: string read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -30,6 +31,7 @@ end;
 Extracts the conventional filename parameter without extended decoding, URL fallback or filesystem sanitisation.
 
 ### Additional Technical Info
+
 `Filename` extracts the conventional `filename` parameter from the first raw `Content-Disposition` response field using Indy's parameter parser. Quoted conventional values are supported. If the field or parameter is absent, the result is `''`.
 
 The helper has important limits:
@@ -44,7 +46,7 @@ Treat the result as an untrusted display suggestion only. If a workflow writes [
 
 Repeated `Content-Disposition` fields use the first named value. The result can be stale if a new request fails before Indy receives headers. Consult [`ContentDisposition`](ContentDisposition.md) or the raw [`Header`](Header.md) for diagnostics, while applying the same trust boundary.
 
-**External references**
+**Further reading**
 
 - [RFC 6266: Content-Disposition in HTTP](https://www.rfc-editor.org/rfc/rfc6266)
 - [RFC 8187: Character encoding and language for HTTP field parameters](https://www.rfc-editor.org/rfc/rfc8187)

@@ -13,11 +13,13 @@ function GetChildString(const aChildObjectName, aName, aDefault: String): String
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Payload: TJSONObject;
 begin
+  // GetChildString returns the AsString view of a non-null nested value or the required default when either lookup path is missing or null.
   Payload := TJSONObject.CreateFromString(
     '{"customer":{"code":"C100"}}');
   try
@@ -33,13 +35,14 @@ end;
 `GetChildString` returns the AsString view of a non-null nested value or the required default when either lookup path is missing or null.
 
 ### Additional Technical Info
-`GetChildString` finds a child `TJSONObject`, then a non-null value inside it. Both names are compared case-insensitively and the first duplicate wins. The PascalScript declaration requires `aDefault`, which is returned for a missing, null or wrong-type outer child and for a missing or null inner value.
 
-The inner node is not required to be a `TJSONString`. The method returns its inherited `AsString`: String nodes yield raw unquoted text, Booleans lowercase literals, numbers their Delphi-formatted text, and arrays/objects compact serialized text. Structured results therefore inherit all array/object serializer defects.
+`GetChildString` finds a child `TJSONObject`, then a non-null value inside it. Both names are compared case-insensitively and the first duplicate wins. The Velox Scripting declaration requires `aDefault`, which is returned for a missing, null or wrong-type outer child and for a missing or null inner value.
+
+The inner node is not required to be a `TJSONString`. The method returns its inherited `AsString`: String nodes yield raw unquoted text, Booleans lowercase literals, numbers their formatted text, and arrays/objects compact serialized text. Structured results therefore inherit all array/object serializer defects.
 
 Lookups are side-effect-free because they use `FindValue`; missing paths are not inserted. A non-null but empty String returns `''`, not the default.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 section 3: JSON values](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 

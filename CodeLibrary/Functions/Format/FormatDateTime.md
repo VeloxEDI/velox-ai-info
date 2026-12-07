@@ -20,6 +20,7 @@ Function FormatDateTime(const Format: string; DateTime: TDateTime): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -50,17 +51,9 @@ Formatted text. Exact names, AM/PM text and unquoted `/` or `:` separators can v
 
 ### Additional Technical Info
 
-`FormatDateTime` formats a `TDateTime` with Delphi date/time tokens. The effective script symbol is the later Velox formats registration, which delegates to [`vxFormatDateTime`](vxFormatDateTime.md) and captures Windows system-default locale settings for each call.
+`FormatDateTime` formats a `TDateTime` with date/time tokens.
 
-The Code Library lists `FormatDateTime` under both Date & Time and Format. The [Date & Time entry](../DateTime/FormatDateTime.md) is the primary index path. The Format entry records the declaration of the later registration that handles script calls.
-
-The example is fictional, uses quoted literal punctuation, is source-reviewed and was not executed by the documentation workflow
-
-**Effective registration**
-
-Velox registers `FormatDateTime` twice. The base modified PascalScript date library first exposes the direct `System.SysUtils.FormatDateTime` name. Later, `uPSI_vxFormats` registers the same compile-time signature and runtime name to `vxFormats.FormatDateTime`.
-
-The modified compiler permits duplicate registrations and searches procedures newest-to-oldest; runtime lookup uses the same reverse order. The later formats registration wins at compile and runtime. Its wrapper calls `vxFormatDateTime`, which constructs `TFormatSettings.Create(LOCALE_SYSTEM_DEFAULT)` and invokes Delphi `DateTimeToString` with that local record. The earlier global-settings terminal is therefore shadowed for this public symbol.
+The [Date & Time entry](../DateTime/FormatDateTime.md) describes the same formatter.
 
 **Pattern behavior**
 
@@ -70,16 +63,15 @@ The modified compiler permits duplicate registrations and searches procedures ne
 - `m`/`mm` immediately after an hour token means minutes; elsewhere it means month. `n`/`nn` is unambiguous.
 - `am/pm`, `a/p` or `ampm` selects 12-hour output and locale marker text.
 - Unquoted `/` and `:` are locale placeholders. Quote them when a literal separator is required.
-- An empty pattern uses Delphi's composite `c` representation.
 
 **Edge cases and quirks**
 
 - No UTC/local conversion is performed. Identical serial values format identically regardless of the business meaning assigned to them.
 - Locale is the machine system default, not necessarily the logged-in account's regional configuration.
-- Delphi generally copies unrecognised pattern characters and treats the remainder after an unmatched quote as literal text. The formatter is not a strict pattern validator.
+- Velox generally copies unrecognised pattern characters and treats the remainder after an unmatched quote as literal text. The formatter is not a strict pattern validator.
 - Windows era tokens use current-thread-locale operating-system calls, a specialised dependency that can differ from the local `TFormatSettings` record.
 - Both Help paths resolve to the same scripting name. The group you browse has no effect on the formatter used by your script.
-- Free Pascal documents extra option overloads and a stricter invalid-character error. Those differences are compatibility context only.
+Those differences are compatibility context only.
 
 **Side effects**
 
@@ -87,11 +79,7 @@ Locale reads and result allocation only. No global settings or input value are c
 
 **Errors**
 
-Velox does not catch date decode, operating-system locale, allocation or runtime failures. Permissive pattern parsing means many malformed-looking masks produce literal output rather than an exception.
-
-**Performance and concurrency**
-
-The effective wrapper creates a local settings record per call, avoiding ordinary access to mutable global `FormatSettings`. Result construction is proportional to pattern/output length.
+Permissive pattern parsing means many malformed-looking masks produce literal output rather than an exception.
 
 **Remarks**
 
@@ -102,10 +90,5 @@ For the difference between locale-sensitive separators and quoted literals, see 
 - [Canonical indexed `FormatDateTime`](../DateTime/FormatDateTime.md) documents the same symbol.
 - [`vxFormatDateTime`](vxFormatDateTime.md) is the underlying Velox wrapper.
 - [`SQLDateTime`](SQLDateTime.md) applies the wrapper with a fixed legacy SQL mask.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.FormatDateTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FormatDateTime)
-- [Free Pascal `FormatDateTime`](https://www.freepascal.org/docs-html/rtl/sysutils/formatdatetime.html) - qualified compatibility reference.
 
 <small>Created 2026-07-15</small>

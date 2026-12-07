@@ -29,7 +29,7 @@ LeftText >= RightText
 
 ## How concatenation works
 
-Velox carries a source modification in `TPSPascalCompiler.GetResultType`: when either operand of `+` is string-like (`string`, character, `PChar`, wide string/character or `UnicodeString`), the compiler selects `UnicodeString` as the expression result. The calculation opcode then converts/copies the operands through the PascalScript string runtime and appends the right value.
+Velox carries a source modification in `TPSPascalCompiler.GetResultType`: when either operand of `+` is string-like (`string`, character, `PChar`, wide string/character or `UnicodeString`), the compiler selects `UnicodeString` as the expression result. The calculation opcode then converts/copies the operands through the Velox Scripting string runtime and appends the right value.
 
 This promotes mixed ANSI/wide/Unicode text to Unicode rather than preserving a short/ANSI result based only on the first operand. It does not make every arbitrary type a supported text operand.
 
@@ -41,6 +41,7 @@ var
   Prefix: string;
   Suffix: string;
 begin
+  // Build the output from the individual pieces of text.
   Prefix := 'VEL';
   Suffix := 'OX';
   Value := Prefix + Suffix;
@@ -76,23 +77,15 @@ Normalise with an explicitly registered routine such as case conversion or trimm
 - Script string indexing and indexed assignment use hidden runtime helpers and Pascal-style indexing. Invalid positions raise under those helper rules; do not use indexing without checking length.
 - A comparison with a compiler-materialised string `nil` uses an empty string representation. Prefer `Text = ''` for clarity and portability.
 - Variant string operations use the actual runtime subtype and can raise for Null or incompatible content. Test Null separately.
-- Unicode promotion avoids the Free Pascal short-string truncation rule described by its general reference for this Velox expression path, but assignment to a narrower registered destination can still convert or lose data according to that destination.
 
 ## Errors and side effects
 
 Static incompatibility can produce a compile-time type mismatch; deferred mixed-string or Variant conversion can fail at runtime. Concatenation/comparison does not mutate its scalar operands. Property/function operands may execute code and preserve those side effects.
 
-## Performance and concurrency
-
-Concatenation allocates/copies managed text. A sequence such as `S := S + Piece` in a large loop can approach quadratic copying as `S` grows. Prefer collecting/formatting through an appropriate registered helper when available. String expressions do not provide synchronisation for shared object properties.
+A sequence such as `S := S + Piece` in a large loop can approach quadratic copying as `S` grows.
 
 ## Related reference
 
 - `Assignment` — stores the concatenated result.
 - `Relational (Comparison)` — complete operand compatibility and Variant comparison rules.
 - `Testing values` — distinguishes Null, Empty and empty text.
-
-## External references
-
-- [Free Pascal: String operators](https://www.freepascal.org/docs-html/current/ref/refsu47.html)
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Expressions_%28Delphi%29)

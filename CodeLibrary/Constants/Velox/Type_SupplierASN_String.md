@@ -15,9 +15,13 @@ Type_SupplierASN_String = SupplierASN
 ### Example
 
 ```Delphi
-procedure SetSupplierASNTypeCode(var TypeCode: String);
+procedure ScriptEvent(var Value: variant);
+var
+  TypeCode: String;
 begin
+  // Type_SupplierASN_String provides the exact canonical SupplierASN token paired with Velox ASN type number 2.
   TypeCode := Type_SupplierASN_String;
+  Value := TypeCode;
 end;
 ```
 
@@ -26,14 +30,13 @@ end;
 `Type_SupplierASN_String` provides the exact canonical SupplierASN token paired with Velox ASN type number 2.
 
 ### Additional Technical Info
-`Type_SupplierASN_String` is the string literal `'SupplierASN'`, paired with numeric [`Type_SupplierASN`](Type_SupplierASN.md) (`2`). The generated declaration omits display quotes, but the compiled value is a Delphi `String`.
+
+`Type_SupplierASN_String` is the string literal `'SupplierASN'`, paired with numeric [`Type_SupplierASN`](Type_SupplierASN.md) (`2`). The generated declaration omits display quotes, but the compiled value is a `String`.
 
 Use this constant for the canonical ASN type token. There is no separate string alias for deprecated `ASN_Type_SupplierASN`.
 
 [`GetASNTypeNum`](../../Functions/Velox/GetASNTypeNum.md) compares case-insensitively but without trimming, while [`GetASNTypeCode`](../../Functions/Velox/GetASNTypeCode.md) emits this exact capitalization. Unknown inputs return Null.
 
 The token is a fixed product code, not localized display text or independent evidence of message direction. Reading it causes no I/O or mutation.
-
-The example is source-reviewed only.
 
 <small>Created 2026-07-15</small>

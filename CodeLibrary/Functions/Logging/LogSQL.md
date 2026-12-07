@@ -19,6 +19,7 @@ procedure LogSQL(const aSQLStatement: String)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -44,18 +45,10 @@ SQL text commonly contains literals, customer identifiers, email addresses, toke
 The function does not provide SQL-injection protection because it does not execute anything. If the same constructed string is also executed elsewhere, secure that execution separately with typed parameters and constrained inputs.
 
 ### Additional Technical Info
+
 `LogSQL` appends the supplied string to the current action log's SQL trace when that log has SQL logging enabled. It performs no SQL parsing, preparation, parameter binding, validation or execution.
 
-Use it to make SQL executed elsewhere visible in the Velox log. Do not call it expecting data or database effects. The example contains fictional identifiers and was source-reviewed rather than executed.
-
-**Implementation trace**
-
-1. PascalScript evaluates the argument and calls `TvxScripter.LogSQL`.
-2. The wrapper calls `Log.LogSQLScript(aSQLStatement)`.
-3. `TvxLog.LogSQLScript` checks `FLogSQL`.
-4. When enabled, it calls `FSQLScript.Add(aSQLStatement)`; when disabled, it returns without adding anything.
-
-There is no return value telling the script whether logging was enabled. The flow's action configuration supplies `FLogSQL` to the execution log. New action/log objects default it true in current source, but saved configuration remains authoritative.
+Use it to make SQL executed elsewhere visible in the Velox log. Do not call it expecting data or database effects.
 
 **Text is not executed**
 
@@ -68,10 +61,6 @@ Because no parser is involved, the string can contain SQL for any dialect, comme
 Adding SQL trace text does not create a normal log item and does not change Warning/Issue/Error status. Persistence depends on the master log's final status and configured save set. If SQL logging is disabled, even an expensive argument expression has already been evaluated before the native no-op.
 
 There is no per-entry or total trace-size limit in this wrapper. High-volume row-level SQL logging can increase memory, serialization time and log storage substantially. Avoid logging large scripts or payloads repeatedly.
-
-**Errors and concurrency**
-
-Normal string/list allocation errors can propagate. No exception is used for the disabled case. The trace belongs to the current action log; do not treat it as a durable, independently committed audit channel.
 
 **Related entries**
 

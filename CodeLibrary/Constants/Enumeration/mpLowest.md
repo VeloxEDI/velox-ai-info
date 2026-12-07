@@ -15,8 +15,14 @@ mpLowest = 4
 ### Example
 
 ```Delphi
-procedure ConfigureLowestPriorityMessage(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // MpLowest selects Velox's lowest mail-priority hint, generating non-urgent/low text headers and numeric X-Priority 5.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Priority := mpLowest;
 end;
 ```
@@ -26,9 +32,8 @@ end;
 `mpLowest` selects Velox's lowest mail-priority hint, generating non-urgent/low text headers and numeric X-Priority 5.
 
 ### Additional Technical Info
-`mpLowest` is the weakest priority hint in [`TIdMessagePriority`](../../Types/Enumerations/TIdMessagePriority.md). Generation emits `Priority: non-urgent`, `X-Priority: 5` and `Importance: low`.
 
-The example is source-reviewed and is not executed by the documentation workflow.
+`mpLowest` is the weakest priority hint in [`TIdMessagePriority`](../../Types/Enumerations/TIdMessagePriority.md). Generation emits `Priority: non-urgent`, `X-Priority: 5` and `Importance: low`.
 
 **Behavior and boundaries**
 
@@ -39,9 +44,7 @@ The example is source-reviewed and is not executed by the documentation workflow
 
 Use it only when recipients have agreed on the advisory convention. Do not encode business urgency or service priority solely in mail headers.
 
-**Errors, performance and concurrency**
-
-Assignment is constant-time. Header generation is stateful, can overwrite raw values and must not race with message mutation.
+Header generation is stateful, can overwrite raw values and must not race with message mutation.
 
 **Related entries**
 
@@ -49,7 +52,7 @@ Assignment is constant-time. Header generation is stateful, can overwrite raw va
 - [`mpHighest`](mpHighest.md) is the opposite extreme.
 - [`TIdMessage.Priority`](../../Classes/Mail/TIdMessage/Properties/Priority.md) documents parsing and headers.
 
-**External references**
+**Further reading**
 
 - [RFC 5322 optional fields](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.8)
 - [RFC 6648 on X- prefixes](https://www.rfc-editor.org/rfc/rfc6648.html)

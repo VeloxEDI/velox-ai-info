@@ -1,6 +1,6 @@
 ---
 title: "RegExMatch"
-description: "Reports whether a Delphi regular expression finds any non-empty match within an input string."
+description: "RegExMatch reports whether a Velox regular expression finds any non-empty match within an input string."
 sidebar_position: 41
 classification: public
 status: review-required
@@ -18,10 +18,15 @@ Function RegExMatch( const ARegExpr, AInputStr : string) : boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := RegExMatch('^[A-Z]{2}-[0-9]{4}$', 'NZ-2048'); // True
+  // Use the text from the incoming record.
+  InputText := '^[A-Z]{2}-[0-9]{4}$';
+  Value := RegExMatch(InputText, 'NZ-2048'); // True
 end;
 ```
 
@@ -49,17 +54,9 @@ end;
 - A Boolean `False` means no qualifying match, not that the pattern was invalid.
 
 ### Additional Technical Info
+
 `RegExMatch` returns whether `ARegExpr` finds a non-empty match in `AInputStr`. The function searches anywhere in the input unless the pattern includes anchors such as `^` and `$`.
 
-The example is fictional and source-reviewed only.
-
-**Errors, performance and concurrency**
-
-Invalid syntax raises a regular-expression exception rather than returning `False`. Each call constructs and prepares a new regex object. Expressions with catastrophic backtracking can consume disproportionate CPU; inputs and patterns from untrusted sources require external size, complexity or timeout controls. The per-call object is local and does not intentionally mutate Velox state.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.RegularExpressions.TRegEx.IsMatch`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.RegularExpressions.TRegEx.IsMatch)
-- [Free Pascal: `TRegExpr.Exec`](https://www.freepascal.org/daily/packages/regexpr/regexpr/tregexpr.exec.html) - analogous Boolean matching through a different engine/API.
+Expressions with catastrophic backtracking can consume disproportionate CPU; inputs and patterns from untrusted sources require external size, complexity or timeout controls.
 
 <small>Created 2026-07-15</small>

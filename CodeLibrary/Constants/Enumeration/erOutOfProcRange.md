@@ -1,6 +1,6 @@
 ---
 title: erOutOfProcRange
-description: "Indicates that PascalScript attempted to invoke a procedure number outside the loaded procedure table."
+description: "erOutOfProcRange indicates that Velox scripting attempted to invoke a procedure number outside the loaded procedure table."
 sidebar_position: 36
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erOutOfProcRange = 9
 ### Example
 
 ```Delphi
-function IsInvalidProcedureIndex(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erOutOfProcRange;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erOutOfProcRange;
 end;
 ```
 
@@ -30,7 +31,8 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Out of Proc Range`. The invalid procedure number and table size are not placed in the parameter.
 
 ### Additional Technical Info
-`erOutOfProcRange` is member ordinal 9 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 36 is alphabetical navigation metadata and is not its enumeration value.
+
+`erOutOfProcRange` is member ordinal 9 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 36 is alphabetical navigation metadata and is not its enumeration value.
 
 `erOutOfProcRange` is emitted when `RunProc` receives a procedure number greater than or equal to `FProcs.Count` and when bytecode call paths decode an invalid target index. The target cannot be resolved to either an internal or external procedure record.
 This differs from [`erCouldNotCallProc`](erCouldNotCallProc.md): that category has a valid/resolved target whose adapter fails, whereas `erOutOfProcRange` has no procedure record at the requested numeric slot.
@@ -52,9 +54,5 @@ This differs from [`erCouldNotCallProc`](erCouldNotCallProc.md): that category h
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

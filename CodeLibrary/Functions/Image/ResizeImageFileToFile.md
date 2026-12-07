@@ -24,6 +24,7 @@ Function ResizeImageFileToFile(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -55,28 +56,17 @@ end;
 
 **Errors**
 
-Velox catches none. Invalid dimensions/quality, malformed input, unsupported codec details, permission/share failures, GDI/bitmap/encoder errors and memory exhaustion propagate. `False` is not the only failure channel.
+Velox catches none. `False` is not the only failure channel.
 
 **Usage notes**
 
 Validate positive bounded dimensions and quality, inspect/normalize orientation and alpha upstream, choose the desired destination extension deliberately, and use a temporary output path for failure-safe replacement.
 
 ### Additional Technical Info
+
 `ResizeImageFileToFile` decodes a JPEG/PNG chosen by source extension, scales it proportionally through a 32-bit VCL bitmap and Windows GDI `HALFTONE` stretch, then encodes JPEG/PNG chosen by destination extension. It can therefore convert between the two formats while resizing.
 
-The requested dimensions define a bounding box, not exact output dimensions. The function can upscale. The example is fictional and source-reviewed only; no image function/codec was executed.
-
-**Implementation trace**
-
-1. Verify source existence and call `CheckFolder` for destination.
-2. Allocate source/target `TBitmap`; initialize source/target graphic references to nil.
-3. Create `TJPEGImage` or `TPngImage` from source extension and load it.
-4. For JPEG, force `DIBNeeded`; assign the source graphic into a `pf32bit`, `bmDIB` bitmap.
-5. Calculate `Aspect := Min(NewWidth / SourceWidth, NewHeight / SourceHeight)`.
-6. Create target bitmap size `Round(SourceWidth * Aspect)` by `Round(SourceHeight * Aspect)`.
-7. Set GDI stretch mode `HALFTONE`, reset brush origin and `StretchDraw` the source bitmap over the complete target rectangle.
-8. Select a new JPEG or PNG from destination extension, assign the target bitmap and apply output compression. JPEG sets `ProgressiveEncoding := False`.
-9. Delete an existing destination, save, return true; free all temporary graphics/bitmaps.
+The requested dimensions define a bounding box, not exact output dimensions.
 
 **Bounding-box calculation**
 
@@ -123,20 +113,12 @@ PNG transparency/alpha passes through `TBitmap` plus GDI `StretchDraw`, an ordin
 
 Reads/decodes source, may create directories, allocates GDI bitmaps, may delete an existing destination and writes a new file.
 
-**Performance, limits and concurrency**
-
-At least source graphic, source bitmap, target bitmap and target graphic coexist. Memory is driven by decoded dimensions (roughly four bytes/pixel for each 32-bit bitmap plus codec state), not compressed file size. There is no decompression-bomb or maximum-output guard. The wrapper supplies no synchronization for VCL/GDI calls.
+There is no decompression-bomb or maximum-output guard.
 
 **Related entries**
 
 - [`ResizeImageFileToStream`](ResizeImageFileToStream.md) preserves source format in a stream destination.
 - [`ResizeImageStreamToFile`](ResizeImageStreamToFile.md) detects source bytes and selects output from destination extension.
 - [`CompressImageFileToFile`](CompressImageFileToFile.md) re-encodes without resizing or destination-format conversion.
-
-**External references**
-
-- [Embarcadero `TCanvas.StretchDraw`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Graphics.TCanvas.StretchDraw)
-- [Embarcadero `Vcl.Imaging.jpeg.TJPEGImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.jpeg.TJPEGImage)
-- [Embarcadero `Vcl.Imaging.pngimage.TPngImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.pngimage.TPngImage)
 
 <small>Created 2026-07-15</small>

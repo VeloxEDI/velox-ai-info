@@ -13,6 +13,7 @@ property FileNo: Integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -37,13 +38,10 @@ end;
 - Normal Integer range/overflow behaviour is not guarded.
 
 ### Additional Technical Info
+
 `FileNo` is a mutable per-FileDef integer sequence.
 
 The getter returns the current backing value and immediately increments it. Reset sets the next value to 1. The setter directly replaces the next value without validation, persistence, logging or overflow handling.
-
-**Lifecycle and concurrency**
-
-The sequence belongs to the active FileDef execution instance and is reset with that object. FileDef transfer does not copy its current runtime FileNo. Access is unsynchronised; concurrent readers can race and lose deterministic ordering.
 
 **Related entries**
 

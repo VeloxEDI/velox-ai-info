@@ -15,11 +15,24 @@ procedure FillTStrings(AStrings: TStrings);
 ### Example
 
 ```Delphi
-procedure CollectFormatted(const Addresses: TIdEMailAddressList;
-  const Lines: TStrings);
+procedure ScriptEvent(var Value: variant);
+var
+  Addresses: TIdEMailAddressList;
+  Lines: TStrings;
 begin
-  Lines.Clear;
-  Addresses.FillTStrings(Lines);
+  // FillTStrings appends every item's formatted Text to a caller-owned string list without clearing, batching or checking for nil.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  Addresses := Email.Recipients;
+  if Addresses = nil then Exit;
+  Lines := TStringList.Create;
+  try
+    Lines.Add('Ready');
+    Lines.Clear;
+    Addresses.FillTStrings(Lines);
+  finally
+    Lines.Free;
+  end;
 end;
 ```
 
@@ -28,6 +41,7 @@ end;
 `FillTStrings` appends every item's formatted Text to a caller-owned string list without clearing, batching or checking for nil.
 
 ### Additional Technical Info
+
 `FillTStrings` iterates the address list in current order and calls `AStrings.Add(Item.Text)` for each entry.
 
 | Parameter | Meaning |
@@ -42,14 +56,8 @@ There is no nil check and no `BeginUpdate`/`EndUpdate` wrapper. A nil target rai
 
 The operation is non-transactional. Formatting, allocation, duplicate-policy or target callback exceptions propagate after any earlier values have already been appended. The address source is not modified.
 
-Time is O(n) plus each formatter and target insertion cost; insertion into a maintained sorted `TStringList` adds search/movement cost. Source and target are mutable and not thread-safe.
-
-The source-reviewed example controls replacement explicitly and assumes a valid borrowed target. It was not executed by the documentation workflow.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdEMailAddressList.FillTStrings`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - exact append loop.
-- [Embarcadero DocWiki: `System.Classes.TStrings.Add`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.Add) - Delphi target operation.
-- [Free Pascal: `TStrings.Add`](https://www.freepascal.org/docs-html/rtl/classes/tstrings.add.html) - compatible target reference; concrete target behavior can still vary.
 
 <small>Created 2026-07-15</small>

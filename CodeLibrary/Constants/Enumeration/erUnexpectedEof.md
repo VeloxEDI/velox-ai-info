@@ -1,6 +1,6 @@
 ---
 title: erUnexpectedEof
-description: "Indicates that compiled PascalScript data ended before a required type, procedure or variable structure was complete."
+description: "erUnexpectedEof indicates that compiled Velox scripting data ended before a required type, procedure or variable structure was complete."
 sidebar_position: 41
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erUnexpectedEof = 13
 ### Example
 
 ```Delphi
-function IsTruncatedCompiledScript(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erUnexpectedEof;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erUnexpectedEof;
 end;
 ```
 
@@ -30,10 +31,11 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Unexpected End Of File`. The producer does not save the expected length, current offset or structure name.
 
 ### Additional Technical Info
-`erUnexpectedEof` is member ordinal 13 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 41 is alphabetical navigation metadata and is not its enumeration value.
+
+`erUnexpectedEof` is member ordinal 13 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 41 is alphabetical navigation metadata and is not its enumeration value.
 
 `erUnexpectedEof` is emitted repeatedly by `LoadData` when the compiled bytecode container ends while the runtime is reading a type record, class/procedure metadata, set/array/record detail, procedure body/export information, variable record or attribute payload.
-It concerns PascalScript's compiled binary container. It does not describe reaching the end of a source text file, CSV/EDI document, dataset, stream consumed by user code or network response.
+It concerns compiled binary container. It does not describe reaching the end of a source text file, CSV/EDI document, dataset, stream consumed by user code or network response.
 
 #### Behavior, recovery and quirks
 
@@ -52,9 +54,5 @@ It concerns PascalScript's compiled binary container. It does not describe reach
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

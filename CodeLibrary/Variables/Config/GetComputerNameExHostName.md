@@ -18,9 +18,11 @@ Function GetComputerNameExHostName : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // GetComputerNameExHostName returns the DNS host name of the local Windows computer or an empty string on failure.
   Value := GetComputerNameExHostName;
 end;
 ```
@@ -30,6 +32,7 @@ end;
 `GetComputerNameExHostName` returns the DNS host name of the local Windows computer or an empty string on failure.
 
 ### Additional Technical Info
+
 `GetComputerNameExHostName` returns the local computer's Windows `ComputerNameDnsHostname` value.
 
 This is the DNS host component, not explicitly the legacy NetBIOS name. The product invokes `GetComputerNameEx` with a fixed 1,024-character buffer for every call. On success it trims the managed string to Windows' reported character count; on failure it returns `''` without raising or exposing the OS error.

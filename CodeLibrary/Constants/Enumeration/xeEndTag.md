@@ -15,9 +15,13 @@ xeEndTag = 16
 ### Example
 
 ```Delphi
-function IsParserSentinel(Kind: TsdElementType): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Kind: TsdElementType;
 begin
-  Result := Kind = xeEndTag;
+  // XeEndTag identifies Velox XML's transient end-tag sentinel, for which no persistent node class is mapped or returned to scripts.
+  Kind := xeEndTag;
+  Value := Kind = xeEndTag;
 end;
 ```
 
@@ -26,13 +30,14 @@ end;
 `xeEndTag` identifies Velox XML's transient end-tag sentinel, for which no persistent node class is mapped or returned to scripts.
 
 ### Additional Technical Info
+
 `xeEndTag` is NativeXML's parser and binary-format signal for a closing tag. It is not a persistent `TXMLNode` kind in the document tree: the node-class table maps this enum member to `nil`.
 
 During text parsing, `</...>` is classified as this kind so the recursive parser can finish the current element. During binary reading, the ordinal terminates the current child list and returns no node. A valid borrowed script node should therefore never have `Node.ElementType = xeEndTag`.
 
-Do not use this value to search for closing-tag nodes or infer serialized structure from tree children. XML elements represent their start tag, content and matching end tag as one [`xeElement`](xeElement.md) object. The example compares an enum value only and does not imply that scripts can obtain a persistent sentinel node.
+Do not use this value to search for closing-tag nodes or infer serialized structure from tree children. XML elements represent their start tag, content and matching end tag as one [`xeElement`](xeElement.md) object.
 
-**External references**
+**Further reading**
 
 - [W3C XML end-tags](https://www.w3.org/TR/xml/#ETag)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)

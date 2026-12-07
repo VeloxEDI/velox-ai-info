@@ -21,7 +21,18 @@ keywords: [velox, scripting, constants, file, stream, access, sharing, truncate]
 For an existing file, combine exactly one access constant with one explicit sharing constant using `or`:
 
 ```Delphi
-Input := TFileStream.Create(FileName, fmOpenRead or fmShareDenyWrite);
+procedure ScriptEvent(var Value: variant);
+var
+  Input: TFileStream;
+begin
+  // Read the size of an existing input file.
+  Input := TFileStream.Create('C:\Example\Inbound\order.txt', fmOpenRead or fmShareDenyWrite);
+  try
+    Value := Input.Size;
+  finally
+    Input.Free;
+  end;
+end;
 ```
 
 `fmOpenRead` and `fmShareCompat` are both zero. Omitting the share part therefore silently selects the legacy compatibility slot, which the current Windows RTL treats as restrictive sharing. Use `fmShareDenyWrite` for the common stable shared-read policy or `fmShareDenyNone` only when concurrent mutation is intentionally tolerated.
@@ -30,22 +41,4 @@ Input := TFileStream.Create(FileName, fmOpenRead or fmShareDenyWrite);
 
 ## `fmCreate` compatibility quirk
 
-Velox exposes the legacy PascalScript value `fmCreate = $FFFF`, while current Delphi source declares `$FF00`. The compiled `TFileStream` recognizes the legacy all-bits-set value and creates/truncates with exclusive sharing. Because every bit is already set, `fmCreate or fmShareDenyNone` is still `$FFFF`; the requested share mode is not honored. Use `fmCreate` alone and treat successful construction as an immediate destructive operation.
-
-## Safety, errors and concurrency
-
-- Construction can fail for a missing parent, invalid path, permissions, incompatible sharing, handle exhaustion or platform errors. Parent directories are not created.
-- Create/truncate is not transactional. A later write, conversion or disk-full failure can leave an empty or partial target. For safe publication, write a separate temporary file, flush/close it and use an appropriately designed replacement operation.
-- Share modes coordinate only with handles that participate in the operating-system sharing contract. They do not lock application records, make multi-step reads atomic or protect a path after the stream is closed.
-- Keep every file stream in `try..finally`. Its sharing policy remains active until the handle is freed.
-- Mode interpretation is platform/RTL specific. The documented terminal is the Windows Delphi RTL used by Velox; portable scripts must not infer identical POSIX locking semantics.
-
-No file was created, truncated or opened while documenting this group.
-
-**External references**
-
-- [Embarcadero file mode constants](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.fmOpenRead)
-- [Embarcadero `TFileStream.Create`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TFileStream.Create)
-- [Free Pascal `TFileStream.Create`](https://www.freepascal.org/docs-html/rtl/classes/tfilestream.create.html)
-
-<small>Created 2026-07-15</small>
+The compiled `TFileStream` recognizes the legacy all-bits-set value and creates/truncates with exclusive sharing. Because every bit is already set, `fmCreate or fmShareDenyNone` is still `$FFFF`; the requested share mode is not honored. Use `fmCreate` alone and treat successful construction as an immediate destructive operation.

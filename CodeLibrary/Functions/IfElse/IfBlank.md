@@ -19,6 +19,7 @@ Function IfBlank(const aValue1, aValue2: string): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -55,20 +56,17 @@ Both argument expressions are evaluated before the call; `aValue2` is not a defe
 
 **Errors**
 
-No content-specific error. Argument evaluation/conversion and allocation errors propagate; Velox does not catch them.
+No content-specific error.
 
 **Usage notes**
 
 Choose this function only when "blank" means exactly zero characters. Use [`CoalesceEmpty`](CoalesceEmpty.md) when spaces and other trimmed whitespace should also count as absent.
 
 ### Additional Technical Info
+
 `IfBlank` returns `aValue2` only when `aValue1 = ''` exactly. Despite the name, whitespace-only text is not blank to this function: it is returned unchanged.
 
-The implementation is behaviorally identical to [`CoalesceString`](CoalesceString.md). The example is fictional, deterministic and source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-`uPSI_vxCommon` compiles the declaration and registers a direct pointer to `vxCommon.IfBlank`. The native body performs one exact Unicode string comparison and one assignment. It does not call `Trim`, `VarToStr`, `IsNullorEmpty` or any external terminal.
+The implementation is behaviorally identical to [`CoalesceString`](CoalesceString.md).
 
 **Behavior table**
 
@@ -83,10 +81,6 @@ The implementation is behaviorally identical to [`CoalesceString`](CoalesceStrin
 **Side effects**
 
 None in the body. Argument expressions can have side effects before entry.
-
-**Performance and concurrency**
-
-Constant-time empty-string metadata check and normal reference-counted assignment. No shared state, locale dependency or locking.
 
 **Related entries**
 

@@ -15,8 +15,15 @@ fatMicrosoftOAuth = 3
 ### Example
 
 ```Delphi
-procedure ConfigureMicrosoftOAuth(Client: TvxHTTP; const Tenant: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
+  Tenant: String;
 begin
+  // FatMicrosoftOAuth selects Microsoft OAuth with tenant-formatted v2 endpoints, XOAUTH2 for mail and surface-specific default scopes.
+  Client := Http;
+  if Client = nil then Exit;
+  Tenant := 'example';
   Client.AuthType := fatMicrosoftOAuth;
   Client.Tenant := Tenant;
   Client.GrantType := gtClientCredentials;
@@ -28,6 +35,7 @@ end;
 `fatMicrosoftOAuth` selects Microsoft OAuth with tenant-formatted v2 endpoints, XOAUTH2 for mail and surface-specific default scopes.
 
 ### Additional Technical Info
+
 `fatMicrosoftOAuth` is ordinal 3 of [`TvxAuthType`](../../Types/Enumerations/TvxAuthType.md). It selects Microsoft provider defaults and XOAUTH2 for supported mail surfaces.
 
 | Setting | Current source-defined default |
@@ -50,13 +58,13 @@ Velox substitutes `Tenant` into every `%s` endpoint. A blank or wrong tenant the
 - ClientId, Secret/Password, Tenant, tokens and certificate material are sensitive. Avoid logging them and rotate them under the tenant's policy.
 - Authentication does not configure TLS, validate the target resource URL or verify that a returned token's audience matches the eventual request.
 
-The constant only selects configuration. Token acquisition occurs on authentication and can be retried/refreshed according to the authenticator state. The example was source-reviewed; no tenant, mail, Graph, network or image-function test was executed.
+The constant only selects configuration. Token acquisition occurs on authentication and can be retried/refreshed according to the authenticator state.
 
 **Related Code Library entries**
 
 - [`TvxHTTP.Tenant`](../../Classes/HTTP/TvxHTTP/Properties/Tenant.md), [`ClientId`](../../Classes/HTTP/TvxHTTP/Properties/ClientId.md), [`Secret`](../../Classes/HTTP/TvxHTTP/Properties/Secret.md), [`GrantType`](../../Classes/HTTP/TvxHTTP/Properties/GrantType.md) and [`Scope`](../../Classes/HTTP/TvxHTTP/Properties/Scope.md).
 
-**External references**
+**Further reading**
 
 - [Microsoft identity platform client-credentials flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow) - application-token and `.default` behavior.
 - [RFC 6749: OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) - protocol framework.

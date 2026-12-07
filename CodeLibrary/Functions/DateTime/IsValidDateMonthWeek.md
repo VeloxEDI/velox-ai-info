@@ -19,6 +19,7 @@ Function IsValidDateMonthWeek(const AYear, AMonth, AWeekOfMonth, ADayOfWeek: Wor
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -51,7 +52,7 @@ end;
 
 **Important usage notes**
 
-- A `True` result does not prove that the requested fifth weekday actually occurs in the specified month, or that a later conversion will produce an owned date under the caller's intended convention. The example deliberately demonstrates this gap.
+- A `True` result does not prove that the requested fifth weekday actually occurs in the specified month, or that a later conversion will produce an owned date under the caller's intended convention.
 - The function checks fields, not an ISO-8601 week-of-year value; use `IsValidDateWeek` for that representation.
 - Arguments are `Word`, so negative input cannot be represented.
 
@@ -60,34 +61,18 @@ end;
 Use the result as the documented field or date predicate only. It does not establish a timezone, business calendar or input provenance.
 
 ### Additional Technical Info
-`IsValidDateMonthWeek` validates the field ranges of an ISO month-week date without constructing the resulting date.
 
-The example is fictional and source-reviewed. It is deterministic for the supplied fields. It was not executed by the documentation workflow.
+It is deterministic for the supplied fields.
 
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.IsValidDateMonthWeek`. It consists only of direct range checks: year 1–9999, month 1–12, week 1–5 and weekday 1–7. It does not encode a date or inspect a calendar.
-
-**Side effects**
-
-None.
+It consists only of direct range checks: year 1–9999, month 1–12, week 1–5 and weekday 1–7.
 
 **Errors**
 
-There is no wrapper exception handling. Ordinary out-of-range `Word` fields return `False` rather than raising.
-
-**Performance and concurrency**
-
-Constant-time field decoding or comparison with no external I/O. The routine uses no shared mutable state.
+Ordinary out-of-range `Word` fields return `False` rather than raising.
 
 **Related entries**
 
 - [`IsValidDateWeek`](IsValidDateWeek.md) validates ISO week-of-year fields.
 - [`InvalidDateMonthWeekError`](InvalidDateMonthWeekError.md) always raises the corresponding DateUtils error.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.IsValidDateMonthWeek`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.IsValidDateMonthWeek)
-- [Free Pascal `IsValidDateMonthWeek`](https://www.freepascal.org/docs-html/rtl/dateutils/isvaliddatemonthweek.html)
 
 <small>Created 2026-07-15</small>

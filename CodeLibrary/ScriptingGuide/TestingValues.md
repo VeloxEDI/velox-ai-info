@@ -17,7 +17,7 @@ Velox integrations frequently move database, JSON, XML, file and script values t
 
 ## Core tests
 
-The embedded PascalScript runtime directly registers the Delphi `System.Variants` routines `VarIsNull`, `VarIsEmpty` and `VarIsClear`:
+The embedded Velox Scripting runtime directly registers the `System.Variants` routines `VarIsNull`, `VarIsEmpty` and `VarIsClear`:
 
 | Test | True when | Important distinction |
 |---|---|---|
@@ -33,6 +33,7 @@ The embedded PascalScript runtime directly registers the Delphi `System.Variants
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Handle a missing value before converting it.
   if VarIsNull(Value) or VarIsEmpty(Value) or VarIsClear(Value) then
     Value := ''
   else
@@ -40,13 +41,13 @@ begin
 end;
 ```
 
-The example is source-reviewed. It checks state before converting the assigned value to text. `VarIsStr` is a Delphi/Free Pascal routine but is not registered in the current Velox scripting surface, so do not use it as a guard unless a future Code Library entry exposes it.
+It checks state before converting the assigned value to text.
 
 Velox also registers convenience functions. `IsNullorEmpty` returns true for Null, Empty or Clear; for strings it trims before checking; it deliberately treats numeric zero as non-empty; for other types it converts to text and tests the trimmed result. `IsNullorZero` and field-specific helpers use different rules. Read their individual pages rather than substituting one name for another.
 
 ## Database fields
 
-Prefer a field's `IsNull`/`Null` capability when you are testing database null state. A field's empty text and its database `NULL` are not interchangeable. A required numeric field can validly contain zero, and a date value of zero has a defined Delphi date representation rather than automatically meaning “missing”.
+Prefer a field's `IsNull`/`Null` capability when you are testing database null state. A field's empty text and its database `NULL` are not interchangeable. A required numeric field can validly contain zero, and a date value of zero has a defined date representation rather than automatically meaning “missing”.
 
 When reading `Field.Value`, the result is a Variant and the core tests above apply. When writing, the dataset field type performs its own conversion and validation during assignment or posting.
 
@@ -66,7 +67,6 @@ The Velox helper `CheckBoolean` currently compares its Variant with `Null` and o
 
 ## Edge cases and quirks
 
-- `VarIsClear` differs slightly between Delphi and Free Pascal for interface/dispatch and custom Variant cases. Velox runs the Delphi routine; the Free Pascal pages are compatibility references.
 - `Null` can propagate through Variant expressions instead of producing a Boolean, which is why explicit tests are required.
 - An empty array or dataset is not an Empty Variant. Use its own length/count/EOF API.
 - Empty whitespace text is not equal to `''`, but Velox's `IsNullorEmpty` trims strings before testing.
@@ -76,12 +76,3 @@ The Velox helper `CheckBoolean` currently compares its Variant with `Null` and o
 - **ScriptEvent** — general mutable Variant contract.
 - **BeforeMap** and **AfterMap (Record)** — Boolean control carried in a Variant.
 - **Datasets** — field null state and cursor emptiness.
-
-## External references
-
-- [Free Pascal: VarIsNull](https://www.freepascal.org/docs-html/rtl/variants/varisnull.html)
-- [Embarcadero DocWiki: System.Variants.VarIsNull](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.VarIsNull)
-- [Free Pascal: VarIsEmpty](https://www.freepascal.org/docs-html/rtl/variants/varisempty.html)
-- [Embarcadero DocWiki: System.Variants.VarIsEmpty](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.VarIsEmpty)
-- [Free Pascal: VarIsClear](https://www.freepascal.org/docs-html/rtl/variants/varisclear.html)
-- [Embarcadero DocWiki: System.Variants.VarIsClear](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.VarIsClear)

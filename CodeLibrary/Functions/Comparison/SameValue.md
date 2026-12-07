@@ -1,6 +1,6 @@
 ---
 title: "SameValue"
-description: "Tests whether two Extended values differ by no more than Delphi's calculated default tolerance."
+description: "SameValue tests whether two Extended values differ by no more than Velox's calculated default tolerance."
 sidebar_position: 28
 classification: public
 status: review-required
@@ -19,10 +19,13 @@ Function SameValue( const A, B : Extended): Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // SameValue tests whether two Extended values differ by no more than Velox's calculated default tolerance.
   Value := SameValue(10.0, 10.0);
+  // Returns True.
 end;
 ```
 
@@ -54,13 +57,8 @@ The function does not raise merely because an operand is infinite or `NaN`; it r
 Validate operands as finite when exceptional IEEE values are possible. Use [`SameValueEpsilon`](SameValueEpsilon.md) when the domain supplies an explicit allowed difference, and use decimal rounding/minor-unit rules for monetary equality.
 
 ### Additional Technical Info
-`SameValue` performs approximate equality for two `Extended` values using Delphi's calculated default tolerance. It is not bitwise equality and does not apply decimal rounding.
 
-The example returns `True`. It is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-`vxCommonNumber.SameValue` calls the `Extended` overload of `System.Math.SameValue(A, B)`. With its omitted/default `Epsilon = 0`, current Delphi source calculates:
+`SameValue` performs approximate equality for two `Extended` values using calculated default tolerance. It is not bitwise equality and does not apply decimal rounding.
 
 ```text
 Epsilon = max(min(abs(A), abs(B)) * ExtendedResolution,
@@ -79,23 +77,10 @@ It then subtracts the smaller value from the larger and uses an inclusive `<= Ep
 - A finite value and an infinity return `False` because the calculated tolerance is based on the finite magnitude.
 - Signed zero is not distinguished. Use a representation-level test if the sign bit matters.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-The operation is constant-time, allocates no managed data and uses no shared mutable state.
-
 **Related entries**
 
 - [`SameValueEpsilon`](SameValueEpsilon.md) accepts an explicit tolerance.
 - [`CompareValue`](CompareValue.md) uses this same test before returning an ordering.
 - [`IsZero`](IsZero.md) compares one value against zero with the resolution floor.
-
-**External references**
-
-- [Embarcadero `System.Math.SameValue`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Math.SameValue)
-- [Free Pascal `SameValue`](https://www.freepascal.org/docs-html/rtl/math/samevalue.html) - compatibility context; current Delphi constants and `Extended` representation define Velox's exact tolerance.
 
 <small>Created 2026-07-15</small>

@@ -19,6 +19,7 @@ Function MinuteOfTheYear(const AValue: TDateTime): LongWord
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -61,34 +62,14 @@ A `LongWord` from 0 through 525,599 in a common year or through 527,039 in a lea
 Use a wider or explicitly unsigned destination if later script arithmetic could otherwise coerce this `LongWord` unexpectedly.
 
 ### Additional Technical Info
+
 `MinuteOfTheYear` returns the zero-based whole-minute position within the encoded calendar year, measured from 1 January at midnight.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MinuteOfTheYear`. It calculates the hour position from the zero-based calendar day ordinal, multiplies by 60 and adds the minute-within-hour component.
-
-**Side effects**
-
-None.
-
-**Errors**
-
-Decode exceptions propagate unchanged from Delphi.
-
-**Performance and concurrency**
-
-Constant-time field extraction and integer arithmetic with no external I/O or shared mutable state.
+It calculates the hour position from the zero-based calendar day ordinal, multiplies by 60 and adds the minute-within-hour component.
 
 **Related entries**
 
 - [`MilliSecondOfTheYear`](MilliSecondOfTheYear.md) provides millisecond resolution and returns `Int64`.
 - [`MinuteOfTheMonth`](MinuteOfTheMonth.md) resets at each calendar month.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MinuteOfTheYear`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MinuteOfTheYear)
-- [Free Pascal `MinuteOfTheYear`](https://www.freepascal.org/docs-html/rtl/dateutils/minuteoftheyear.html)
 
 <small>Created 2026-07-15</small>

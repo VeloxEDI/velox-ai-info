@@ -13,9 +13,11 @@ property FilePattern: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Stores the raw tagged wildcard used for inbound discovery, custom matching, monitoring and wildcard-derived transport save names.
   if FileCon <> nil then
     Value := FileCon.FilePattern
   else
@@ -55,6 +57,7 @@ ProcessFilePattern applies the general tag processor only. It has no special `<D
 - FilePattern is mutable, with no locking around concurrent discovery/monitoring reads.
 
 ### Additional Technical Info
+
 `FilePattern` stores FileCon's raw file-search/wildcard template. A new FileCon defaults to `*`.
 
 The direct getter/setter performs no tag processing, syntax validation, search, matching, sanitisation, logging or configuration save. Native `ProcessFilePattern` resolves the current action-local and general tags, but its current compiler-registration omission means it has no callable Code Library page.

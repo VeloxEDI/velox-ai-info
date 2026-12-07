@@ -44,12 +44,6 @@ Value := #65;
 Value := #$41;
 ```
 
-## How Velox detects it
-
-The modified PascalScript lexer scans digits following `#`. In the hexadecimal form, at least one `0`-`9`, `A`-`F` or `a`-`f` digit must follow `#$`. In the decimal form, at least one decimal digit is required and an immediately following letter or underscore makes the token invalid. The lexer raises `iCharError`; the compiler converts that to `ecCharError` and marks the parser as having failed.
-
-An unterminated quoted literal follows the separate string-error path. If the visible source contains quotes rather than `#`, inspect the exact diagnostic before applying this page.
-
 ## Common causes
 
 - Leaving a bare `#` or `#$` while editing a literal.
@@ -58,7 +52,7 @@ An unterminated quoted literal follows the separate string-error path. If the vi
 - Copying a character-escape convention from another language, such as `\x41` or `\u0041`.
 - Assuming the diagnostic validates whether a numeric code is meaningful for every downstream encoding. It validates the token form; later conversions still follow the target string/type rules.
 
-## Correction procedure
+## How to fix it
 
 1. Inspect the token beginning with `#` at or immediately before the reported position.
 2. Supply decimal digits, or use `#$` followed by hexadecimal digits.
@@ -71,10 +65,3 @@ An unterminated quoted literal follows the separate string-error path. If the vi
 - `String error` — malformed or unterminated quoted text.
 - `String` — text operators and runtime representation.
 - `Syntax error` — invalid tokens that do not use the character-specific path.
-
-## External references
-
-- [Free Pascal: Char or AnsiChar](https://www.freepascal.org/docs-html/current/ref/refsu6.html)
-- [Embarcadero DocWiki: Fundamental Syntactic Elements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Fundamental_Syntactic_Elements_%28Delphi%29)
-
-Both upstream pages describe `#` character-code syntax. Their character widths, accepted ranges and later string conversions do not override the Velox lexer rules documented above.

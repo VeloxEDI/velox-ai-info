@@ -13,9 +13,11 @@ procedure Options(const aURL: string);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Sends a synchronous bodyless OPTIONS request to the supplied target and captures the server's status, fields and optional response content.
   Http.Options('https://api.example.invalid/resources');
   Value := Http.Response.Header['Allow'];
 end;
@@ -26,6 +28,7 @@ end;
 Sends a synchronous bodyless OPTIONS request to the supplied target and captures the server's status, fields and optional response content.
 
 ### Additional Technical Info
+
 `Options` selects `hmOptions`, stores `aURL`, and synchronously calls Indy's OPTIONS request with a response-content stream. It sends no request body. Pending [`Content`](../Properties/Content.md) is ignored and then normally cleared during request finalisation.
 
 Inspect [`Response`](../Properties/Response.md) for status, raw fields such as `Allow`, and any representation returned by the server. Velox does not parse an option set, perform CORS preflight logic or change later method availability. A server's response is descriptive and can be incomplete or policy-dependent.
@@ -34,7 +37,7 @@ The method requires a URL string and does not provide a separate server-wide ast
 
 Inspect the returned HTTP status and headers. A connection failure can raise an exception before a response is available. OPTIONS uses the common proxy, redirect, authentication and [TLS settings](../Properties/SSLClientType.md).
 
-**External references**
+**Further reading**
 
 - [RFC 9110 section 9.3.7: OPTIONS](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.7)
 - [RFC 9110 section 10.2.1: Allow](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.1)

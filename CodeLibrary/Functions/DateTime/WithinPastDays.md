@@ -17,6 +17,7 @@ Function WithinPastDays( const ANow, AThen : TDateTime; const ADays : Integer) :
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -58,28 +59,16 @@ Fractional days are discarded before comparison. Consequently, a distance of 2 d
 
 **Errors**
 
-Velox adds no exception handling. Arithmetic or conversion failures for values outside the representable `TDateTime` range propagate.
+Velox adds no exception handling.
 
 ### Additional Technical Info
+
 Reports whether the absolute distance between `ANow` and `AThen`, measured in complete encoded days, is less than or equal to `ADays`. Despite its name, it does not require either value to be in the past or compare them with the current clock.
-
-**Implementation**
-
-Velox binds directly to `System.DateUtils.WithinPastDays`. The terminal is a single inclusive comparison against `DaysBetween`. That helper converts both values to millisecond timestamps, takes the absolute difference and performs integer division by 86,400,000.
-
-**Performance and concurrency**
-
-The routine is constant-time integer arithmetic and reads no host clock or shared Velox state.
 
 **Related entries**
 
 - [`DaysBetween`](DaysBetween.md) — returns the complete-day value compared by this predicate.
 - [`WithinPastHours`](WithinPastHours.md) — applies the same rule in complete hours.
 - [`DaySpan`](DaySpan.md) — returns a fractional raw day span with different pre-epoch behaviour.
-
-**External references**
-
-- [Free Pascal: `WithinPastDays`](https://www.freepascal.org/docs-html/rtl/dateutils/withinpastdays.html)
-- [Embarcadero DocWiki: `System.DateUtils.WithinPastDays`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.WithinPastDays)
 
 <small>Created 2026-07-15</small>

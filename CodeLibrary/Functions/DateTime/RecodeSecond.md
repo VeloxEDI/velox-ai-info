@@ -19,6 +19,7 @@ Function RecodeSecond( const AValue : TDateTime; const ASecond : Word) : TDateTi
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -62,34 +63,16 @@ A newly encoded value containing the requested second and the other decoded fiel
 Use `IncSecond` for signed elapsed-second arithmetic. Use `RecodeTime` to replace several time components atomically.
 
 ### Additional Technical Info
+
 `RecodeSecond` replaces the second-within-minute field while preserving the encoded date, hour, minute and millisecond fields.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to `System.DateUtils.RecodeSecond`. The installed Delphi wrapper calls the shared `RecodeDateTime` implementation with `ASecond` and leave-as-is sentinels for every other field. That path decodes the base, substitutes the selected field and validates the complete result through the standard encoder.
-
-**Side effects**
-
-None.
 
 **Errors**
 
-The shared recode path raises `EConvertError` when the completed value cannot be encoded. Velox lets the exception propagate. Its human-readable message can vary by locale.
-
-**Performance and concurrency**
-
-Constant-time decode and encode with no I/O. Only locale-sensitive error formatting can involve shared global formatting state.
+The shared recode path raises `EConvertError` when the completed value cannot be encoded. Its human-readable message can vary by locale.
 
 **Related entries**
 
 - [`SecondOf`](SecondOf.md) reads the second field.
 - [`RecodeMilliSecond`](RecodeMilliSecond.md) replaces the smaller millisecond field.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.RecodeSecond`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.RecodeSecond)
-- [Free Pascal `RecodeSecond`](https://www.freepascal.org/docs-html/rtl/dateutils/recodesecond.html)
 
 <small>Created 2026-07-15</small>

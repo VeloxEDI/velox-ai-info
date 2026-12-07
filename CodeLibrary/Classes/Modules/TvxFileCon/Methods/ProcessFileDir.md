@@ -13,9 +13,11 @@ function ProcessFileDir: String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ProcessFileDir returns the primary file directory after default-directory and action/system tag expansion.
   if FileCon <> nil then
     Value := FileCon.ProcessFileDir
   else
@@ -36,17 +38,12 @@ end;
 - The stored setter normally adds a trailing delimiter and can automatically realign several default child directories. This processor neither performs those setter side effects nor re-adds a delimiter after expansion.
 
 ### Additional Technical Info
+
 `ProcessFileDir` resolves the primary [`FileDir`](../Properties/FileDir.md) template used by FileCon discovery and output-path construction.
 
-**Implementation**
+The method copies the stored primary-directory string, replaces `<DEFAULTDIR>` case-insensitively with the setup default file path captured at module initialisation, then processes action-local and general system/global/setup/date/secret/constant tags.
 
-The method copies the stored primary-directory string, replaces `<DEFAULTDIR>` case-insensitively with the setup default file path captured at module initialisation, then processes action-local and general system/global/setup/date/secret/constant tags. It does not process data-field tags.
-
-It returns text only. Directory creation/checking, file-pattern search, lock waiting and actual read/write operations occur in other native paths. The same processed value is also used for routing equality comparisons and some configuration/monitor metadata.
-
-**Performance and concurrency**
-
-No filesystem I/O occurs, but general/secret tag resolution can add cost and produce sensitive text. The FileCon context is mutable and unsynchronised.
+It returns text only. The same processed value is also used for routing equality comparisons and some configuration/monitor metadata.
 
 **Related entries**
 

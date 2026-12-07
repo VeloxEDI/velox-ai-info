@@ -1,6 +1,6 @@
 ---
 title: "IsValidDate"
-description: "Validates Gregorian year, month and day fields against Delphi's supported calendar range."
+description: "IsValidDate validates Gregorian year, month and day fields against Velox's supported calendar range."
 sidebar_position: 75
 classification: public
 status: review-required
@@ -19,6 +19,7 @@ Function IsValidDate(const AYear, AMonth, ADay: Word): Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -59,34 +60,20 @@ end;
 Use the result as the documented field or date predicate only. It does not establish a timezone, business calendar or input provenance.
 
 ### Additional Technical Info
-`IsValidDate` validates Gregorian year, month and day fields against Delphi's supported calendar range.
 
-The example is fictional and source-reviewed. It is deterministic for the supplied fields. It was not executed by the documentation workflow.
+`IsValidDate` validates Gregorian year, month and day fields against supported calendar range.
 
-**Implementation**
+It is deterministic for the supplied fields.
 
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.IsValidDate`. It checks year 1–9999 and month 1–12, then compares the day with `DaysInAMonth(AYear, AMonth)`. Short-circuit evaluation avoids the month-length call when the year or month is already out of range.
-
-**Side effects**
-
-None.
+Short-circuit evaluation avoids the month-length call when the year or month is already out of range.
 
 **Errors**
 
-There is no wrapper exception handling. Ordinary out-of-range `Word` fields return `False` rather than raising.
-
-**Performance and concurrency**
-
-Constant-time field decoding or comparison with no external I/O. The routine uses no shared mutable state.
+Ordinary out-of-range `Word` fields return `False` rather than raising.
 
 **Related entries**
 
 - [`IsValidDateTime`](IsValidDateTime.md) combines this check with `IsValidTime`.
 - [`InvalidDateTimeError`](InvalidDateTimeError.md) always raises a formatted conversion error and is not a validator.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.IsValidDate`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.IsValidDate)
-- [Free Pascal `IsValidDate`](https://www.freepascal.org/docs-html/rtl/dateutils/isvaliddate.html)
 
 <small>Created 2026-07-15</small>

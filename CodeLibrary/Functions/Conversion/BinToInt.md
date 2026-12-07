@@ -19,10 +19,15 @@ function BinToInt(v: String): LongInt;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := BinToInt('101101');  // 45
+  // Use the text from the incoming record.
+  InputText := '101101';
+  Value := BinToInt(InputText);  // 45
 end;
 ```
 
@@ -42,20 +47,17 @@ The signed 32-bit bit pattern formed by the positions containing an exact `1`, w
 
 **Errors**
 
-Arithmetic overflow, range and allocation failures can propagate. Unexpected characters do not themselves raise an invalid-binary exception.
+Unexpected characters do not themselves raise an invalid-binary exception.
 
 **Usage notes**
 
 Validate with an explicit rule such as `^[01]{1,32}$` before calling when invalid input must be rejected. Limit a non-negative contract to at most 31 significant positions; allow 32 only when the leftmost position is intentionally the signed two's-complement bit. Do not pass a wider or unbounded binary integer.
 
 ### Additional Technical Info
+
 `BinToInt` interprets character positions as bits of a signed 32-bit `LongInt`. An exact `1` contributes a set bit. Every other character silently contributes a zero bit while still occupying its position.
 
-The example is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-The Velox-owned implementation repeatedly removes a leading `0` with `Copy`. It then scans the remaining string from right to left. For each `1`, it calculates `1 shl (Length - Index)` and adds it to a `LongInt` result. No standard binary parser is called.
+The Velox-owned implementation repeatedly removes a leading `0` with `Copy`. For each `1`, it calculates `1 shl (Length - Index)` and adds it to a `LongInt` result.
 
 **Edge cases and quirks**
 
@@ -69,10 +71,6 @@ The Velox-owned implementation repeatedly removes a leading `0` with `Copy`. It 
 **Side effects**
 
 None outside local string and integer values.
-
-**Performance and concurrency**
-
-The main scan is linear in the remaining text, but repeated leading-zero `Copy` operations can make heavily padded input more expensive. The function has no shared mutable state.
 
 **Related entries**
 

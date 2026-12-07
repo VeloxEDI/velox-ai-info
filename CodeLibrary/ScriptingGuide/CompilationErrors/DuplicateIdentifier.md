@@ -37,17 +37,11 @@ var
 
 ## What can conflict
 
-The modified PascalScript compiler performs duplicate checks while adding variables, constants, types, labels, procedures/functions, parameters, record members and other declarations. The exact comparison set depends on the current routine or source scope.
+The modified Velox Scripting compiler performs duplicate checks while adding variables, constants, types, labels, procedures/functions, parameters, record members and other declarations. The exact comparison set depends on the current routine or source scope.
 
 A local name may also conflict with another declaration whose role is not visually identical. For example, duplicate parameter names or two routines with an indistinguishable registered signature can fail even though the source lines use different declaration keywords.
 
-## How Velox detects it
-
-The parser normalises identifiers for lookup, including uppercase/case-insensitive comparisons, and emits `ecDuplicateIdentifier` with the name as its parameter when a declaration cannot be added. Velox displays the current declaration position.
-
-The host compiler has specialised rules for registering built-in APIs, but those registration allowances do not mean a script may freely redeclare names. Treat Code Library names as reserved in contexts where the compiler resolves them against exposed globals, types or routines.
-
-## Correction procedure
+## How to fix it
 
 1. Use the name included in the error to search the complete script and included source.
 2. Compare names without regard to case.
@@ -68,7 +62,3 @@ The host compiler has specialised rules for registering built-in APIs, but those
 - `Identifier expected` — valid positions for a declaration name.
 - `Unknown identifier` — a name that cannot be resolved rather than one declared twice.
 - `Includes` — declarations imported into the compiled source.
-
-## External references
-
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

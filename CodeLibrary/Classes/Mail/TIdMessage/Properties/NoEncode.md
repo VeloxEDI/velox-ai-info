@@ -15,10 +15,11 @@ property NoEncode: Boolean read write;
 ### Example
 
 ```Delphi
-procedure PrepareRawForward;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // NoEncode bypasses generated headers and MIME-part serialisation so output writes only the current raw Headers collection and Body lines.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -33,6 +34,7 @@ end;
 `NoEncode` bypasses generated headers and MIME-part serialisation so output writes only the current raw Headers collection and Body lines.
 
 ### Additional Technical Info
+
 `NoEncode` selects the raw textual branch of Indy message output. Its default is `False`. When true, [`SaveToStream`](../Methods/SaveToStream.md), `SaveToFile` and clients using `SendMsg` write:
 
 1. the current raw `Headers` list;
@@ -49,9 +51,9 @@ Full [`SaveToStream`](../Methods/SaveToStream.md) still appends its separate fin
 
 For a received encoded message, set [`NoDecode`](NoDecode.md) before loading as well; otherwise parsing moves MIME entities into MessageParts, which NoEncode later ignores. Even with both flags, charset/string conversion prevents a lossless guarantee.
 
-Raw headers and bodies are unvalidated external content. Do not concatenate untrusted header lines without preventing CR/LF injection, and do not assume generated safety checks or normalization will run in this mode. The example merely sets fields and was not executed or sent.
+Raw headers and bodies are unvalidated external content. Do not concatenate untrusted header lines without preventing CR/LF injection, and do not assume generated safety checks or normalization will run in this mode.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessageClient.SendMsg`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - exact raw-output branch.
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - property lifetime and stream/file wrappers.

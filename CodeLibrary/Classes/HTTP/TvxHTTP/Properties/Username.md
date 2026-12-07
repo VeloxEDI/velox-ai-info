@@ -13,9 +13,11 @@ property Username: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Stores the Basic or Windows account name and the resource-owner username used by the legacy OAuth password grant.
   Http.ClearAuthentication;
   Http.AuthType := fatBasic;
   Http.Username := 'integration-user';
@@ -29,6 +31,7 @@ end;
 Stores the Basic or Windows account name and the resource-owner username used by the legacy OAuth password grant.
 
 ### Additional Technical Info
+
 `Username` defaults to an empty string. Its meaning depends on authentication mode:
 
 - `fatBasic` supplies the Basic authentication user ID;
@@ -42,7 +45,7 @@ Writing the property does not update an existing compatible authentication objec
 
 Although usernames are often less sensitive than passwords, they are still account and personal data. They can enter Basic headers, token request bodies and raw HTTP logs. Use a dedicated least-privilege integration identity, do not derive it from untrusted content, and avoid returning or logging it unnecessarily.
 
-**External references**
+**Further reading**
 
 - [RFC 7617: The Basic HTTP Authentication Scheme](https://www.rfc-editor.org/rfc/rfc7617)
 - [RFC 6749 section 4.3.2: Password-grant access-token request](https://www.rfc-editor.org/rfc/rfc6749#section-4.3.2)

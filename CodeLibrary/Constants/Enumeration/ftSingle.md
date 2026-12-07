@@ -15,9 +15,15 @@ ftSingle = 51
 ### Example
 
 ```Delphi
-function IsSinglePrecision(Field: TField): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Field: TField;
 begin
-  Result := Field.DataType = ftSingle;
+  // Check the field type before reading this field from the current record.
+  if not DATA1.Active then Exit;
+  Field := DATA1.FindField('Payload');
+  if Field = nil then Exit;
+  Value := Field.DataType = ftSingle;
 end;
 ```
 
@@ -26,10 +32,9 @@ end;
 `ftSingle` identifies a Single-precision binary floating field with substantially less precision than ftFloat.
 
 ### Additional Technical Info
+
 `ftSingle` is declaration ordinal 51 of [`TFieldType`](../../Types/Enumerations/TFieldType.md). It identifies IEEE-style Single/binary32 values, typically about 7 significant decimal digits—far less than [`ftFloat`](ftFloat.md).
 
 Expect rounding when values arrive through Double/decimal/text providers. Use tolerance-aware comparisons and never use Single for money or exact identifiers. Provider support, NaN/Infinity and Null remain separate concerns.
-
-The example only inspects metadata and was source-reviewed; no floating calculation/dataset/database/runtime/image test ran.
 
 <small>Created 2026-07-15</small>

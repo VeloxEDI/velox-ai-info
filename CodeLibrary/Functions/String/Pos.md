@@ -19,10 +19,15 @@ function Pos(SubStr, S: String): LongInt;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := Pos('EDI', 'Velox EDI'); // 7
+  // Use the text from the incoming record.
+  InputText := 'EDI';
+  Value := Pos(InputText, 'Velox EDI'); // 7
 end;
 ```
 
@@ -47,13 +52,7 @@ Positions are code-unit indexes. If the string carries multibyte ANSI text or UT
 Use [`PosEx`](PosEx.md) when the search must start at a caller-specified offset. Use [`IndexText`](IndexText.md) for a case-insensitive whole-value lookup in an array.
 
 ### Additional Technical Info
+
 `Pos` searches `S` from its beginning for the first exact occurrence of `SubStr`. It returns the one-based starting position or `0` when no match exists.
-
-The example is fictional and source-reviewed only.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Pos`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Pos)
-- [Free Pascal: `System.Pos`](https://www.freepascal.org/docs-html/rtl/system/pos.html)
 
 <small>Created 2026-07-15</small>

@@ -15,11 +15,12 @@ property FromList: TIdEmailAddressList read write;
 ### Example
 
 ```Delphi
-procedure ReplaceMessageAuthors;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
   Author: TIdEmailAddressItem;
 begin
+  // FromList holds all message authors projected into the From header, while the From property aliases and can create its first item.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -34,6 +35,7 @@ end;
 `FromList` holds all message authors projected into the From header, while the From property aliases and can create its first item.
 
 ### Additional Technical Info
+
 `FromList` is the live [`TIdEMailAddressList`](../../TIdEMailAddressList.md) owned by the message for one or more authors. The returned collection and items are borrowed. The message frees them; `Clear`, replacement assignment and owner destruction invalidate item references.
 
 Assigning another list calls `FromList.Assign(value)` into the existing collection. Direct methods mutate it in place. Nil assignment is not guarded, and the permissive address parser/formatter does not validate mailbox existence or strict conformance.
@@ -46,9 +48,7 @@ In the default SMTP path, the envelope sender falls back to the Address of the f
 
 [`NoEncode`](NoEncode.md) writes raw Headers and ignores FromList changes unless raw `From` is also updated. Apply header-length and author-count limits to external data.
 
-The example uses a fictional `.invalid` address and was not executed or sent.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - owned list, alias and header projection.
 - [Indy upstream: `IdCoderHeader.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdCoderHeader.pas) - list encoding and display-name decoding.

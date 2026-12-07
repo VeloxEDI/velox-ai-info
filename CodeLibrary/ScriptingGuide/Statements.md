@@ -1,6 +1,6 @@
 ---
 title: Statements
-description: Control-flow and block statements supported by the Velox Pascal scripting compiler.
+description: "Control-flow and block statements supported by the Velox Pascal scripting compiler."
 sidebar_position: 9
 classification: public
 status: review-required
@@ -15,7 +15,7 @@ keywords:
   - pascal
 ---
 
-Statements perform work or control which script code executes. Velox uses the PascalScript grammar, with generated child topics for compound blocks, conditions, case selection, `for`, `while` and `repeat` loops, and `try..except`/`try..finally` handling.
+Statements perform work or control which script code executes. Velox uses the Velox Scripting grammar, with generated child topics for compound blocks, conditions, case selection, `for`, `while` and `repeat` loops, and `try..except`/`try..finally` handling.
 
 ## Basic forms
 
@@ -24,6 +24,7 @@ procedure ScriptEvent(var Value: Variant);
 var
   I: Integer;
 begin
+  // Set Value to the result that the calling event should receive.
   if VarIsNull(Value) then
     Value := ''
   else
@@ -34,13 +35,11 @@ begin
 end;
 ```
 
-The source-reviewed example shows a simple statement after `then` and a compound `begin..end` statement after `else`.
-
 ## Blocks and semicolons
 
 `begin` and `end` group several statements wherever the grammar expects one statement. A semicolon separates statements; it is not conceptually part of `if`, `while` or another construct. In particular, do not put a semicolon between an `if` branch and its `else`.
 
-The event procedure's final `end;` closes the procedure. A full Delphi program normally ends in `end.`, but Velox compiles event procedures and enables options that allow source without a traditional program main block.
+The event procedure's final `end;` closes the procedure.
 
 ## Conditions and loops
 
@@ -65,7 +64,6 @@ The surrounding Velox event boundary can also catch unexpected failures. Generat
 
 ## Edge cases and quirks
 
-- This landing page documents the generated supported family; a statement accepted by modern Delphi is not automatically accepted by the current PascalScript compiler.
 - Boolean short-circuiting is enabled by Velox, which affects function calls inside `and`/`or` conditions.
 - `Exit` leaves the current procedure immediately and preserves any changes already made through `var` parameters.
 - Compiler errors can point into an included module; use the reported module and line rather than only the main editor line.
@@ -75,8 +73,3 @@ The surrounding Velox event boundary can also catch unexpected failures. Generat
 - **Operators** — expressions used by assignments and conditions.
 - **Comments** — documenting non-obvious control flow.
 - **Compilation errors** — missing delimiters and structural diagnostics.
-
-## External references
-
-- [Free Pascal: Statements](https://www.freepascal.org/docs-html/ref/refch13.html)
-- [Embarcadero DocWiki: Program Control (Delphi)](https://docwiki.embarcadero.com/RADStudio/Athens/en/Program_Control_%28Delphi%29)

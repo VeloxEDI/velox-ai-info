@@ -1,6 +1,6 @@
 ---
 title: "MilliSecondSpan"
-description: "Returns the absolute fractional-millisecond span from Delphi's raw numeric `TDateTime` difference."
+description: "MilliSecondSpan returns the absolute fractional-millisecond span from Velox's raw numeric TDateTime difference."
 sidebar_position: 92
 classification: public
 status: review-required
@@ -19,6 +19,7 @@ Function MilliSecondSpan(const ANow, AThen: TDateTime): Double
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -52,46 +53,26 @@ The non-negative absolute raw span multiplied by 86,400,000 milliseconds per day
 - No timezone or daylight-saving conversion is applied.
 - For ordinary post-epoch values, the raw day fraction provides the expected elapsed span subject to floating-point precision.
 
-**Errors**
-
-There is no explicit validation. Non-finite or unsupported raw values can propagate non-useful floating-point results or later conversion failures in the caller.
-
 **Usage notes**
 
 Prefer `MilliSecondsBetween` when chronological correctness or pre-epoch support matters. Use this span only when a fractional raw result is required and the inputs are known to be in a safe range.
 
 ### Additional Technical Info
-`MilliSecondSpan` returns the absolute raw numeric difference between two `TDateTime` values scaled to milliseconds. Its `Double` result can contain a fraction of a millisecond, but the raw arithmetic has a material defect for timed values before Delphi's epoch.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`MilliSecondSpan` returns the absolute raw numeric difference between two `TDateTime` values scaled to milliseconds. Its `Double` result can contain a fraction of a millisecond, but the raw arithmetic has a material defect for timed values before epoch.
 
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MilliSecondSpan`. Its shared span helper compares the two raw floating-point values, subtracts the smaller numeric value from the larger, and multiplies the difference by the number of milliseconds per day. It does not use timestamp normalisation.
+Its shared span helper compares the two raw floating-point values, subtracts the smaller numeric value from the larger, and multiplies the difference by the number of milliseconds per day. It does not use timestamp normalisation.
 
 **Edge cases and quirks**
 
-- Delphi represents the time portion of a pre-epoch `TDateTime` using a negative fractional encoding. Raw subtraction is therefore not chronological when either timed input is before 30 December 1899, particularly across the epoch. The result can be materially wrong even though it is non-negative.
+- Velox represents the time portion of a pre-epoch `TDateTime` using a negative fractional encoding. Raw subtraction is therefore not chronological when either timed input is before 30 December 1899, particularly across the epoch. The result can be materially wrong even though it is non-negative.
 - Binary floating-point arithmetic can produce a value slightly above or below an expected decimal millisecond count. Use a tolerance when comparing results.
-- The function does not quantise inputs to Delphi timestamp milliseconds. This preserves fractions but differs deliberately from `MilliSecondsBetween`.
+- The function does not quantise inputs to timestamp milliseconds. This preserves fractions but differs deliberately from `MilliSecondsBetween`.
 - The absolute result does not reveal which argument is later.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time floating-point comparison, subtraction and multiplication with no external I/O or shared mutable state.
 
 **Related entries**
 
 - [`MilliSecondsBetween`](MilliSecondsBetween.md) uses timestamp-normalised millisecond arithmetic.
 - [`MinuteSpan`](MinuteSpan.md) applies the same raw span model at minute scale.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MilliSecondSpan`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MilliSecondSpan)
-- [Free Pascal `MilliSecondSpan`](https://www.freepascal.org/docs-html/rtl/dateutils/millisecondspan.html)
 
 <small>Created 2026-07-15</small>

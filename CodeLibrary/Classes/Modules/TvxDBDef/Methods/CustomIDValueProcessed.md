@@ -18,9 +18,11 @@ function CustomIDValueProcessed: String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // CustomIDValueProcessed returns the configured processed-record SQL value expression after definition data and system tag expansion.
   if Source <> nil then
     Value := Source.CustomIDValueProcessed
   else
@@ -51,17 +53,12 @@ The method does not alter the stored property, quote or escape the result, valid
 - Reading/returning the result can disclose expanded data or secret-bearing system values. Avoid logging it unless the configured expression is known to be non-sensitive.
 
 ### Additional Technical Info
+
 `CustomIDValueProcessed` returns the current [`CustomIDValue`](../Properties/CustomIDValue.md) after Velox expands the tags available to the database definition.
 
-**Implementation**
-
-The registered runtime method calls the native method of the same name. That method passes `CustomIDValue` through the definition's `ProcessTags` override. Velox first processes data tags against this definition's current data module and then processes system tags with a nil action-locals list.
+Velox first processes data tags against this definition's current data module and then processes system tags with a nil action-locals list.
 
 This differs from the global [`ProcessTags`](../../../../Functions/String/ProcessTags.md) scripting function, which runs through the current scripter/action-local context and does not itself add this definition-specific data-tag pass.
-
-**Performance and concurrency**
-
-The method performs in-memory tag scanning and context lookups; it does not contact the database. Results can change as data/system context changes, so evaluate it at the point required and do not treat it as a stable cross-thread value.
 
 **Related entries**
 

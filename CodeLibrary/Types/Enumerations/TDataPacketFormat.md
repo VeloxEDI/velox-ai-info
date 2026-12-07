@@ -15,8 +15,12 @@ TDataPacketFormat = (dfBinary, dfXML, dfXMLUTF8)
 ### Example
 
 ```Delphi
-procedure SavePacket(const FileName: String);
+procedure ScriptEvent(var Value: variant);
+var
+  FileName: String;
 begin
+  // TDataPacketFormat selects binary, escaped XML or UTF-8 XML serialisation for a complete client-dataset data packet.
+  FileName := 'C:\Example\Work\sample.txt';
   DATA1.SaveToFile(FileName, dfXMLUTF8);
 end;
 ```
@@ -41,19 +45,12 @@ end;
 - Do not persist `Ord(Format)` as a business contract. Persist an explicit name such as `dfXMLUTF8` and map it deliberately.
 
 ### Additional Technical Info
-`TDataPacketFormat` is passed to client-dataset save operations. It controls the representation of the complete MIDAS data packet, including data and dataset metadata; it is not a choice of ordinary delimited-file format.
 
-The script importer registers the same three values and ordering as the current Delphi `Datasnap.DBClient` source. `TvxClientDataSet.SaveToFile` and `SaveToStream` require the format argument even though some native Delphi overloads provide a default.
+`TDataPacketFormat` is passed to client-dataset save operations. It controls the representation of the complete MIDAS data packet, including data and dataset metadata; it is not a choice of ordinary delimited-file format.
 
 **Related Code Library entries**
 
 - [TvxClientDataSet.SaveToFile](../../Classes/Data/TvxClientDataSet/Methods/SaveToFile.md) - file replacement and required script arguments.
 - [TvxClientDataSet.SaveToStream](../../Classes/Data/TvxClientDataSet/Methods/SaveToStream.md) - stream position, ownership and packet behavior.
-
-**External references**
-
-- [Embarcadero TDataPacketFormat](https://docwiki.embarcadero.com/Libraries/en/Datasnap.DBClient.TDataPacketFormat) - Delphi packet-format meanings.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal and enumeration semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration and ordinal concepts.
 
 <small>Created 2026-07-15</small>

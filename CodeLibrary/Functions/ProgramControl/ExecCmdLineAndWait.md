@@ -22,11 +22,13 @@ function ExecCmdLineAndWait(const CmdLine: string): DWORD;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   ExitCode: DWORD;
 begin
+  // ExecCmdLineAndWait starts a hidden Windows process, waits at most one hour and returns its DWORD exit code or Velox's failure sentinel.
   ExitCode := ExecCmdLineAndWait('"C:\Tools\Validator.exe" "C:\Data\orders.json"');
   if ExitCode = 83569 then
   begin
@@ -63,18 +65,14 @@ end;
 The sentinel is not reserved by Windows. A real child can itself return `83569`, so the caller cannot distinguish that exit code from creation failure.
 
 ### Additional Technical Info
+
 `ExecCmdLineAndWait` creates a Windows process from one complete command-line string, blocks the current Velox thread until the child terminates, then returns the child's unsigned 32-bit exit code. Process-creation failure returns the Velox-specific sentinel `83569`; a wait that remains timed out for one hour raises an exception.
 
-The wrapper requests a hidden initial window and uses the current Designer or service identity. Treat commands and arguments as privileged inputs. The example is fictional and source-reviewed only; documentation validation does not run it.
+The wrapper requests a hidden initial window and uses the current Designer or service identity. Treat commands and arguments as privileged inputs.
 
-**Implementation sequence**
-
-1. Set the result to `83569`.
-2. Initialise `STARTUPINFO` with `STARTF_USESHOWWINDOW` and `SW_HIDE`.
-3. Call `CreateProcessW` with `lpApplicationName=nil`, the caller's full command line, no inherited handles, a new console, normal priority, and inherited environment/current directory.
-4. If creation succeeds, call `WaitForSingleObject` with a one-hour timeout.
-5. If that call returns `WAIT_TIMEOUT`, raise an exception immediately; despite the source's `while`, it does not continue waiting.
-6. Otherwise call `GetExitCodeProcess`, then close the process and thread handles.
+Set the result to `83569`.
+If creation succeeds, call `WaitForSingleObject` with a one-hour timeout.
+If that call returns `WAIT_TIMEOUT`, raise an exception immediately; despite the source's `while`, it does not continue waiting.
 
 **Blocking and cancellation**
 
@@ -92,7 +90,7 @@ Because `lpApplicationName=nil`, the executable token must be unambiguous and qu
 - The implementation ignores the return value from `GetExitCodeProcess`; if that call fails, the result can remain the previous sentinel.
 - Wait results other than `WAIT_TIMEOUT` are not checked explicitly. A `WAIT_FAILED` path still calls `GetExitCodeProcess`.
 - A timeout raises an exception containing the supplied command line. Secrets placed in arguments can therefore enter logs.
-- Child exit codes are `DWORD`; do not assume they are signed Delphi `Integer` values.
+- Child exit codes are `DWORD`; do not assume they are signed `Integer` values.
 - Database and file side effects in Velox or the child are not automatically coordinated into one transaction.
 
 **Related entries**
@@ -100,7 +98,7 @@ Because `lpApplicationName=nil`, the executable token must be unambiguous and qu
 - [`ExecCmdLine`](ExecCmdLine.md) returns after creation and cannot report an exit code.
 - [`ExecShellCmdAndWait`](ExecShellCmdAndWait.md) resolves documents, URLs and associations through the Windows Shell instead.
 
-**External references**
+**Further reading**
 
 - [Microsoft Learn: `CreateProcessW`](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw)
 - [Microsoft Learn: `WaitForSingleObject`](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)

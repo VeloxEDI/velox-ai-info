@@ -1,6 +1,6 @@
 ---
 title: "Pi"
-description: "Returns Delphi's Extended floating-point approximation of the mathematical constant pi."
+description: "Returns Velox's Extended floating-point approximation of the mathematical constant pi."
 sidebar_position: 5
 classification: public
 status: review-required
@@ -18,6 +18,7 @@ function Pi: Extended;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -38,17 +39,12 @@ Returns Velox's Extended floating-point approximation of the mathematical consta
 An `Extended` approximation beginning `3.1415926535897932385`. The mathematical value is irrational, so every finite binary floating-point representation is necessarily approximate.
 
 ### Additional Technical Info
-`Pi` returns Delphi's floating-point approximation of the mathematical constant pi, the ratio of a circle's circumference to its diameter. It is also useful when converting between degrees and radians.
 
-This is a zero-argument PascalScript standard function. The example is fictional and source-reviewed only.
+`Pi` returns floating-point approximation of the mathematical constant pi, the ratio of a circle's circumference to its diameter. It is also useful when converting between degrees and radians.
 
-**Implementation**
+This is a zero-argument Velox Scripting standard function.
 
-1. The modified PascalScript compiler declares `Pi` in its standard Math group.
-2. Runtime selector 21 evaluates Delphi's intrinsic `System.Pi`.
-3. PascalScript writes that value to its real return slot.
-
-There is no lookup, configuration read or recalculation from another constant.
+Velox Scripting writes that value to its real return slot.
 
 **Usage**
 
@@ -62,7 +58,7 @@ Keep units explicit in variable names because [`Sin`](Sin.md) and [`Cos`](Cos.md
 **Edge cases and precision**
 
 - The returned value is approximate; do not compare a derived floating-point calculation with an expected value using exact equality.
-- `Extended` precision depends on the Delphi compilation target. It is an 80-bit extended type on the Win32 target, but aliases `Double` on common 64-bit Delphi targets.
+- `Extended` precision depends on the compilation target. It is an 80-bit extended type on the Win32 target, but aliases `Double` on common 64-bit Windows targets.
 - Repeated calls have no accumulating state. Store it only for readability or to avoid repeating a larger derived expression.
 
 **Errors and side effects**
@@ -73,10 +69,5 @@ Keep units explicit in variable names because [`Sin`](Sin.md) and [`Cos`](Cos.md
 
 - [`Sin`](Sin.md) accepts an angle in radians.
 - [`Cos`](Cos.md) accepts an angle in radians.
-
-**External references**
-
-- [Free Pascal: `System.Pi`](https://www.freepascal.org/docs-html/rtl/system/pi.html)
-- [Embarcadero DocWiki: `System.Pi`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Pi)
 
 <small>Created 2026-07-15</small>

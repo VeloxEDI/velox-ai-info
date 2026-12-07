@@ -15,11 +15,25 @@ procedure SaveToStream(AStream: TStream);
 ### Example
 
 ```Delphi
-procedure AppendAttachment(const Attachment: TIdAttachment;
-  const Destination: TStream);
+procedure ScriptEvent(var Value: variant);
+var
+  Attachment: TIdAttachment;
+  Destination: TStream;
 begin
-  Destination.Position := Destination.Size;
-  Attachment.SaveToStream(Destination);
+  // Copies complete attachment storage from byte zero into the caller's current destination-stream position without clearing or truncating it.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  if not (Email.MessageParts.Items[0] is TIdAttachment) then Exit;
+  Attachment := TIdAttachment(Email.MessageParts.Items[0]);
+  if Attachment = nil then Exit;
+  Destination := TMemoryStream.Create;
+  try
+    Destination.Position := Destination.Size;
+    Attachment.SaveToStream(Destination);
+  finally
+    Destination.Free;
+  end;
 end;
 ```
 
@@ -28,6 +42,7 @@ end;
 `SaveToStream` copies complete attachment storage from byte zero into the caller's current destination-stream position without clearing or truncating it.
 
 ### Additional Technical Info
+
 `SaveToStream` opens the concrete attachment's readable storage, then runs `AStream.CopyFrom(Source, 0)`. It closes/releases the attachment source in a `finally` block. The caller's destination stream is borrowed and is never freed.
 
 | Parameter | Meaning |
@@ -50,16 +65,12 @@ Unlike [`SaveToFile`](SaveToFile.md) on `TIdAttachmentFile`, this inherited meth
 
 If opening the source fails, the close hook is not called because no source was returned. If `AStream` is nil or writing fails after a source was opened, the source is still closed, but the destination can contain a partial attachment and its position can have advanced. No rollback restores prior destination bytes, size or position.
 
-The method copies synchronously in bounded chunks and is O(n) in attachment size. Destination streams can impose their own memory, capacity, seek or short-write errors. Do not copy unbounded email content into an in-memory stream without a size policy.
+Destination streams can impose their own memory, capacity, seek or short-write errors. Do not copy unbounded email content into an in-memory stream without a size policy.
 
 No attachment transformation, MIME decoding, checksum validation or malware scan occurs here; the bytes are the concrete stored representation used by the attachment part. The attachment and both streams must not be mutated concurrently.
 
-The source-reviewed example deliberately appends by positioning the destination. It was not executed by the documentation workflow.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdAttachment.SaveToStream`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachment.pas) - upstream open/copy/close sequence.
-- [Embarcadero DocWiki: `System.Classes.TStream.CopyFrom`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStream.CopyFrom) - exact Delphi source-rewind and destination-position contract.
-- [Free Pascal: `TStream.CopyFrom`](https://www.freepascal.org/docs-html/rtl/classes/tstream.copyfrom.html) - analogous compatibility reference.
 
 <small>Created 2026-07-15</small>

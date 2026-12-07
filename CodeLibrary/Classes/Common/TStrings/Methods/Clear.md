@@ -15,9 +15,18 @@ procedure Clear;
 ### Example
 
 ```Delphi
-procedure ResetList(const Items: TStringList);
+procedure ScriptEvent(var Value: variant);
+var
+  Items: TStringList;
 begin
-  Items.Clear;
+  // Invokes the TStrings string list's abstract clear operation to remove every entry.
+  Items := TStringList.Create;
+  try
+    Items.Add('Ready');
+    Items.Clear;
+  finally
+    Items.Free;
+  end;
 end;
 ```
 
@@ -30,9 +39,8 @@ Invokes the TStrings string list's abstract clear operation to remove every entr
 - Clear is not rollback-safe. Event and destructor exceptions can occur after state changes.
 
 ### Additional Technical Info
-`Clear` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). The base class supplies no storage implementation, so object destruction, capacity changes and notifications are descendant-defined.
 
-#### Source-backed behaviour
+`Clear` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). The base class supplies no storage implementation, so object destruction, capacity changes and notifications are descendant-defined.
 
 `TStrings.Clear` is abstract. In the visible parameterless `TStringList`, `Clear` emits changing/changed notifications when nonempty, sets count to zero, releases capacity, and does not free associated objects because that construction path is non-owning. A native `TStringList` created with `OwnsObjects=True` gathers and frees its object references after detaching the array.
 
@@ -41,10 +49,5 @@ If an owned object's destructor raises, the list is already empty and storage re
 #### Related members
 
 [`Delete`](Delete.md) removes one entry. [`Objects`](../Properties/Objects.md) explains reference ownership. [`Count`](../Properties/Count.md) becomes zero after a successful clear.
-
-#### Official RTL references
-
-- [Embarcadero: TStrings.Clear](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.Clear)
-- [Free Pascal: TStrings.Clear](https://www.freepascal.org/docs-html/rtl/classes/tstrings.clear.html)
 
 <small>Created 2026-07-15</small>

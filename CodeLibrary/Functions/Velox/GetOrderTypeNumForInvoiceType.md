@@ -18,10 +18,15 @@ Function GetOrderTypeNumForInvoiceType(const aInvoiceTypeCode : string) : Varian
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  IncomingCode: String;
 begin
-  Value := GetOrderTypeNumForInvoiceType('CustomerInvoice'); // 1
+  // Use the code supplied on the incoming document.
+  IncomingCode := 'CustomerInvoice';
+  Value := GetOrderTypeNumForInvoiceType(IncomingCode); // 1
 end;
 ```
 
@@ -43,9 +48,10 @@ end;
 - The function recognizes source-family codes only. Passing `SalesOrder`, `PurchaseOrder` or numeric text is not an identity conversion and returns `Null`.
 - The result describes type/direction only; it does not copy, create, validate or change an order.
 - The mapping is not extensible through customer configuration.
-- Test `VarIsNull` before treating the result as a valid order type.
+- Test [`VarIsNull`](../Variant/VarIsNull.md) before treating the result as a valid order type.
 
 ### Additional Technical Info
+
 `GetOrderTypeNumForInvoiceType` converts a invoice type code into the order type number that represents the same customer/supplier direction. It is a compiled business mapping; it does not inspect a document, order record, trading party or database configuration.
 
 **Complete transformation**
@@ -57,20 +63,12 @@ end;
 | `SupplierInvoice` | `PurchaseOrder` | `2` |
 | `SupplierCredit` | `PurchaseOrder` | `2` |
 
-**Implementation**
-
-The function tests each supported input with installed Delphi `SameText`. It returns the integer `Type_SalesOrder` or `Type_PurchaseOrder` constant. The final branch returns `Null`. There is no intermediate call to another public conversion function.
-
-**Side effects, errors and performance**
-
-The function is pure, performs no I/O and runs over a small fixed comparison chain. Ordinary unmatched string input returns `Null`.
+It returns the integer `Type_SalesOrder` or `Type_PurchaseOrder` constant. The final branch returns `Null`.
 
 **Related entries**
 
 - [`GetOrderTypeForInvoiceType`](GetOrderTypeForInvoiceType.md) returns the same directional mapping as a code.
 - [`GetInvoiceTypeCode`](GetInvoiceTypeCode.md) documents the reciprocal invoice type number/code domain accepted here.
 - [`GetOrderTypeCode`](GetOrderTypeCode.md) and [`GetOrderTypeNum`](GetOrderTypeNum.md) convert within the output order-type domain.
-- [Embarcadero: `System.SysUtils.SameText`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.SameText)
-- [Free Pascal: `SameText`](https://www.freepascal.org/docs-html/rtl/sysutils/sametext.html)
 
 <small>Created 2026-07-15</small>

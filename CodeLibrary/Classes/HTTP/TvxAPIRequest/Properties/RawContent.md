@@ -13,6 +13,7 @@ property RawContent: TBytes read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -29,6 +30,7 @@ end;
 `RawContent` allocates and returns a complete byte-array copy of the current request stream while restoring its original position.
 
 ### Additional Technical Info
+
 `RawContent` reads Velox's current [`Content`](Content.md) stream into a new dynamic byte array. The Indy bridge saves `Position`, seeks to zero, allocates `Size` bytes, performs one `Read(Buffer, 0, Length)` call and restores the saved position in `finally`.
 
 The returned array is a detached byte copy; changing it does not alter the stream. The operation itself allocates memory proportional to the entire current stream size and blocks while copying. It does not enforce a limit, decompress [`ContentEncoding`](ContentEncoding.md), validate [`ContentType`](ContentType.md), verify a signature/hash or parse a format.
@@ -39,10 +41,8 @@ Position restoration occurs even when the read raises, but concurrent/shared str
 
 Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`. Do not assume the bytes are UTF-8; [`ContentString`](ContentString.md) has separate decoding quirks.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebRequest.RawContent`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebRequest.RawContent)
-- [Embarcadero DocWiki: `System.Classes.TStream.Read`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Read)
 - [RFC 9110 section 6.4: Content](https://www.rfc-editor.org/rfc/rfc9110#section-6.4)
 
 <small>Created 2026-07-15</small>

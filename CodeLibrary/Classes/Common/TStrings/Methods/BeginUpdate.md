@@ -15,15 +15,24 @@ procedure BeginUpdate;
 ### Example
 
 ```Delphi
-procedure ReplaceValues(const Items: TStringList);
+procedure ScriptEvent(var Value: variant);
+var
+  Items: TStringList;
 begin
-  Items.BeginUpdate;
+  // BeginUpdate begins a nestable TStrings update batch that suppresses normal string list change notifications until balanced.
+  Items := TStringList.Create;
   try
-    Items.Clear;
-    Items.Add('One');
-    Items.Add('Two');
+    Items.Add('Ready');
+    Items.BeginUpdate;
+    try
+      Items.Clear;
+      Items.Add('One');
+      Items.Add('Two');
+    finally
+      Items.EndUpdate;
+    end;
   finally
-    Items.EndUpdate;
+    Items.Free;
   end;
 end;
 ```
@@ -37,21 +46,15 @@ end;
 - The batch is not atomic: readers see changes and exceptions leave completed mutations in place.
 
 ### Additional Technical Info
+
 `BeginUpdate` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). It is notification batching, not locking, transaction control or a snapshot.
 
-#### Source-backed behaviour
+If the internal update count is zero, the installed base implementation first calls virtual `SetUpdateState(True)` and then increments the count. `TStringList.SetUpdateState(True)` invokes its `OnChanging` path once at the outer transition; ordinary changes made while the count is positive suppress per-change events.
 
-If the internal update count is zero, the installed base implementation first calls virtual `SetUpdateState(True)` and then increments the count. Nested calls only increment. `TStringList.SetUpdateState(True)` invokes its `OnChanging` path once at the outer transition; ordinary changes made while the count is positive suppress per-change events.
-
-The counter is a plain integer without thread synchronisation or overflow protection. An exception entering update state occurs before the increment.
+An exception entering update state occurs before the increment.
 
 #### Related members
 
 [`EndUpdate`](EndUpdate.md) decrements the same unchecked counter. Bulk methods such as [`AddStrings`](AddStrings.md), [`Exchange`](Exchange.md) and [`Move`](Move.md) use this pair internally.
-
-#### Official RTL references
-
-- [Embarcadero: TStrings.BeginUpdate](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.BeginUpdate)
-- [Free Pascal: TStrings.BeginUpdate](https://www.freepascal.org/docs-html/rtl/classes/tstrings.beginupdate.html)
 
 <small>Created 2026-07-15</small>

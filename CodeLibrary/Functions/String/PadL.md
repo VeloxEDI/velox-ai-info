@@ -19,6 +19,7 @@ function PadL(S: String; I: LongInt): String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -47,13 +48,7 @@ Padding to code-unit width does not guarantee visual alignment in a proportional
 Unlike [`LeftPad`](LeftPad.md), which appends a caller-selected character despite its name, `PadL` has conventional left direction but only a fixed space character. [`PadZ`](PadZ.md) provides fixed leading zeroes.
 
 ### Additional Technical Info
+
 `PadL` left-pads a string with ordinary ASCII spaces until its length is at least `I`. Existing text is right-aligned within the resulting code-unit width. It never truncates.
-
-The example is fictional and source-reviewed only.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.StringOfChar`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.StringOfChar)
-- [Free Pascal: `System.StringOfChar`](https://www.freepascal.org/docs-html/rtl/system/stringofchar.html)
 
 <small>Created 2026-07-15</small>

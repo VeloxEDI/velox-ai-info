@@ -14,7 +14,7 @@ keywords:
   - comparison
 ---
 
-Relational operators compare values and normally return Boolean. Supported operand combinations depend on the Velox-modified scripting engine; Delphi language validity alone is not proof of support.
+Relational operators compare values and normally return Boolean. Supported operand combinations depend on the Velox-modified scripting engine; language validity alone is not proof of support.
 
 For generated scripts, follow the [scripting compatibility instructions](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/compatibility.md). The reported inline character-set/range expression is unsupported; use explicit comparisons. Do not generalise that report into a ban on all sets or all uses of `in`. The implementation descriptions below are existing reference material, not a fresh compilation result for every expression form.
 
@@ -45,7 +45,7 @@ The important cases are:
 - **Sets:** `=`/`<>` test equal members, `<=` tests subset and `>=` tests superset for compatible set types.
 - **Classes:** `=`/`<>` compare object identity, not field/property values. `is` tests runtime type compatibility. `as` validates/casts and raises on mismatch.
 - **Membership:** `in` accepts an element with a compatible set or the runtime's registered `TVariantArray` representation.
-- **Variants:** operations delegate to runtime/Delphi Variant semantics and can raise for Null or incompatible content.
+- **Variants:** operations delegate to runtime/Velox Variant semantics and can raise for Null or incompatible content.
 
 ## Example
 
@@ -54,6 +54,7 @@ procedure ScriptEvent(var Value: Variant);
 var
   Score: Integer;
 begin
+  // Compare the input values before choosing a result.
   Score := 84;
   if (Score >= 80) and (Score <= 100) then
     Value := 'high'
@@ -89,19 +90,9 @@ The compiler makes a `nil` value of the comparison partner's type where supporte
 - Variant comparison can return a Variant/Boolean-like result or raise depending on actual subtypes and Null state. Use `VarIsNull`/explicit conversion for stable business rules.
 - Imported external classes may provide custom comparison/cast helpers. Their exact page overrides the generic class behaviour described here.
 
-## Errors, side effects and performance
-
-Static incompatibility produces a compile-time type mismatch. Runtime Variant conversion and failed `as` casts raise through the script exception mechanism. Comparisons themselves do not mutate scalar operands, but property/function operands are evaluated and keep their side effects. Scalar comparisons are constant-time; string/set comparisons scale with represented content.
-
 ## Related reference
 
 - `Assignment` — stores a value with `:=`.
 - `Boolean` — combines comparison results.
 - `String` — concatenation and text-specific considerations.
 - `Testing values` — safe Null/Empty/Boolean testing.
-
-## External references
-
-- [Free Pascal: Relational operators](https://www.freepascal.org/docs-html/current/ref/refsu50.html)
-- [Free Pascal: Set operators](https://www.freepascal.org/docs-html/current/ref/refsu49.html)
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Expressions_%28Delphi%29)

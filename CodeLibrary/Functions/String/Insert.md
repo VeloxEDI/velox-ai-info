@@ -19,6 +19,7 @@ procedure Insert(S: String; var s2: String; iPos: LongInt);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -56,13 +57,7 @@ Velox supports ANSI, `WideString` and `UnicodeString` values. Other value types 
 Positions count string code units. Do not insert between the code units that form one encoded character. Allocation failure or length overflow can raise an error for very large results.
 
 ### Additional Technical Info
+
 `Insert` mutates destination variable `s2` by placing all of `S` immediately before the existing character at one-based position `iPos`. Existing content from that position shifts right. The procedure returns no value.
-
-The example is fictional and source-reviewed only.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Insert`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Insert)
-- [Free Pascal: `System.Insert`](https://www.freepascal.org/docs-html/rtl/system/insert.html)
 
 <small>Created 2026-07-15</small>

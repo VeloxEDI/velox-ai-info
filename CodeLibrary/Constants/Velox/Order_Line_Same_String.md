@@ -18,6 +18,7 @@ Order_Line_Same_String = 'Same'
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -40,13 +41,12 @@ end;
 | Numeric field | `Order_Line.StatusNum` |
 
 ### Additional Technical Info
-`Order_Line_Same_String` is the canonical script-visible text `Same` paired with order-line comparison state value [`Order_Line_Same`](./Order_Line_Same.md) = 2. It is a fixed conversion token, not an instruction to change order data.
 
-**Implementation**
+`Order_Line_Same_String` is the canonical text `Same` paired with order-line comparison state value [`Order_Line_Same`](./Order_Line_Same.md) = 2. It is a fixed conversion token, not an instruction to change order data.
 
-Velox declares and registers the exact string `Same`. [`GetOrderLineStatusNum`](../../Functions/Velox/GetOrderLineStatusNum.md) uses Delphi `SameText`, so recognised ASCII text is case-insensitive but is not trimmed. [`GetOrderLineStatusCode`](../../Functions/Velox/GetOrderLineStatusCode.md) returns this exact casing for value `2`.
+[`GetOrderLineStatusCode`](../../Functions/Velox/GetOrderLineStatusCode.md) returns this exact casing for value `2`.
 
-The fresh-build `Order_Line_Status` row `2` stores `Same` in `Description`. The converter is compiled and does not read that table at runtime.
+The fresh-build `Order_Line_Status` row `2` stores `Same` in `Description`.
 
 **Behaviour**
 
@@ -67,15 +67,11 @@ Reading or comparing `Order_Line_Same_String` has no I/O or state-changing effec
 
 **Errors**
 
-Reading the constant does not raise an error. The converter returns `Null` for unknown or whitespace-padded text instead of raising a domain-specific exception.
-
-**Performance and concurrency**
-
-This immutable compiled string and its small fixed mapping require no persistent resource and carry no shared mutable state.
+The converter returns `Null` for unknown or whitespace-padded text instead of raising a domain-specific exception.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. Use the exact constant casing when emitting canonical text.
+Use the exact constant casing when emitting canonical text.
 
 **Related entries**
 

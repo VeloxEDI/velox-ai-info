@@ -23,17 +23,19 @@ A set holds zero or more members from one ordinal element type. Unlike an array,
 ## Set syntax and operators
 
 ```Delphi
-Flags := [mfSeen, mfAnswered];
-
-if mfSeen in Flags then
+procedure ScriptEvent(var Value: variant);
+var
+  Flags: TIdMessageFlagsSet;
+begin
+  // Keep the answered flag and mark the message for follow-up.
+  Flags := [mfSeen, mfAnswered];
   Exclude(Flags, mfSeen);
-
-Flags := Flags + [mfFlagged]; // union
-Flags := Flags - [mfDeleted]; // difference
-Flags := Flags * [mfSeen, mfFlagged]; // intersection
+  Include(Flags, mfFlagged);
+  Value := mfFlagged in Flags;  // True
+end;
 ```
 
-The modified PascalScript compiler/runtime supports:
+The modified Velox Scripting compiler/runtime supports:
 
 - `[]` for the empty set and `[A, B]` for a set constructor;
 - `Element in Value` for membership;
@@ -50,11 +52,3 @@ Both operands of a set operation must be the same set type. Set assignment copie
 - Test flags individually when semantics are independent. Equality with a one-member constructor rejects any additional flags.
 - An empty set means no selected flags/options; it is not Null and carries no unknown state by itself.
 - Character sets are limited to the 8-bit public `Char` domain even though the current script `String` is Unicode.
-
-**External references**
-
-- [Embarcadero structured types](https://docwiki.embarcadero.com/RADStudio/Athens/en/Structured_Types_%28Delphi%29) - Delphi set declarations, constructors and membership.
-- [Free Pascal set types](https://www.freepascal.org/docs-html/ref/refsu16.html) - compatible ordinal-domain and 256-member limits.
-- [Free Pascal set operators](https://www.freepascal.org/docs-html/ref/refsu49.html) - compatible membership, mutation and combination operators.
-
-<small>Created 2026-07-15</small>

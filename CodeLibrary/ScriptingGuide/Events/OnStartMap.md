@@ -39,8 +39,6 @@ begin
 end;
 ```
 
-The example is source-reviewed and only writes a diagnostic log entry.
-
 ## State and side effects
 
 There is no `Value` parameter. Use registered Globals, Locals or other explicit context if state must be shared with later events. At this point the view map has not inserted the next destination record; the implementation specifically avoids putting the destination view into edit mode before this event.

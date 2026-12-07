@@ -18,11 +18,13 @@ property Actions[Index: Integer]: TvxActionItem read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   Step: TvxActionItem;
 begin
+  // Actions returns a borrowed configured action step by zero-based index from the live flow manager.
   if Action.ActionCount > 0 then
   begin
     Step := Action.Actions[0];
@@ -48,15 +50,14 @@ The property does not filter inactive steps. Read [`TvxActionItem.Active`](../..
 Velox owns every returned item. Never call `Free` on it.
 
 ### Additional Technical Info
+
 `Actions` is the read-only indexed view of action steps owned by the current `TvxActionMan`.
 
 Indexes are zero-based. Guard every access with `Index >= 0` and `Index < ActionCount`.
 
-**Implementation**
+The runtime helper passes the index to the native manager, which returns its child at that position cast as `TvxActionItem`.
 
-The runtime helper passes the index to the native manager, which returns its child at that position cast as `TvxActionItem`. No copy is created and no ownership is transferred.
-
-The runtime importer contains an earlier erroneous helper also registered under the name `Actions`, but it then registers the real indexed getter. PascalScript searches class items from the newest entry backwards, so the real indexed getter is the effective current binding. The erroneous entry instead leaves [`LinkedActionFID`](LinkedActionFID.md) without its required runtime name.
+The runtime importer contains an earlier erroneous helper also registered under the name `Actions`, but it then registers the real indexed getter.
 
 **Errors and quirks**
 
@@ -64,10 +65,6 @@ The runtime importer contains an earlier erroneous helper also registered under 
 - A count checked on a different/stale manager does not validate this access.
 - The returned base type can represent different concrete action-step descendants. Only registered base/descendant members are callable.
 - Do not infer execution order beyond the current collection order or retain the reference for another execution.
-
-**Performance and concurrency**
-
-Lookup is direct indexed collection access. It performs no step execution or I/O. Count/index access is not exposed as one locked operation; the manager is not a cross-thread collection API.
 
 **Related entries**
 

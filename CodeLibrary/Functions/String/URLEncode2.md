@@ -18,10 +18,15 @@ Function URLEncode2( const S : String) : String
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := URLEncode2('A value+tax'); // A%20value%2Btax
+  // Use the text from the incoming record.
+  InputText := 'A value+tax';
+  Value := URLEncode2(InputText); // A%20value%2Btax
 end;
 ```
 
@@ -51,13 +56,12 @@ Use [`URLEncode`](URLEncode.md) for Unicode data. Reserve `URLEncode2` for an ex
 - The function does not modify its input or use shared state.
 
 ### Additional Technical Info
-`URLEncode2` retains ASCII letters, digits, underscore, full stop, hyphen and tilde. Every other input element is converted to `%` followed by a two-digit uppercase hexadecimal byte value.
 
-The example is fictional and source-reviewed only.
+`URLEncode2` retains ASCII letters, digits, underscore, full stop, hyphen and tilde. Every other input element is converted to `%` followed by a two-digit uppercase hexadecimal byte value.
 
 **Related entries**
 
-- [`URLEncode`](URLEncode.md) - UTF-8-capable Delphi encoder with a different legacy safe set and `+` for space.
+- [`URLEncode`](URLEncode.md) - UTF-8-capable Velox encoder with a different legacy safe set and `+` for space.
 - [`URLEncode3`](URLEncode3.md) - another byte-oriented Velox variant with a more permissive, non-standard safe set.
 - [`URLDecode`](URLDecode.md) - UTF-8 form-style decoder; it is not guaranteed to reverse arbitrary non-ASCII output from this function.
 

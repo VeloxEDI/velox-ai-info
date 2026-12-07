@@ -18,10 +18,15 @@ Function RemoveChars( const s : string; const aCharsToRemove : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := RemoveChars('INV-2026/0042', '-/'); // INV20260042
+  // Use the text from the incoming record.
+  InputText := 'INV-2026/0042';
+  Value := RemoveChars(InputText, '-/'); // INV20260042
 end;
 ```
 
@@ -46,21 +51,13 @@ end;
 - Unlike [`RemoveChars2`](RemoveChars2.md), Velox is length-based and does not stop merely because the source contains an embedded NUL.
 
 ### Additional Technical Info
-`RemoveChars` returns `s` after removing every occurrence of every code unit listed in `aCharsToRemove`. The removal list is a string, so each of its positions is processed independently and in order.
 
-The example is fictional and source-reviewed only.
+`RemoveChars` returns `s` after removing every occurrence of every code unit listed in `aCharsToRemove`. The removal list is a string, so each of its positions is processed independently and in order.
 
 **How it works**
 
-Velox starts with `Result := s`. For each one-based position in `aCharsToRemove`, it runs Delphi `StringReplace(Result, aCharsToRemove[i], '', [rfReplaceAll])`. Search is case-sensitive because `rfIgnoreCase` is not supplied.
+Velox starts with `Result := s`. For each one-based position in `aCharsToRemove`, it runs `StringReplace(Result, aCharsToRemove[i], '', [rfReplaceAll])`. Search is case-sensitive because `rfIgnoreCase` is not supplied.
 
-**Performance and concurrency**
-
-The function performs one complete replace-all operation per removal-list position and allocates intermediate strings. For a long source or large removal list, a set-based single pass can be substantially cheaper. It uses no mutable Velox state.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StringReplace)
-- [Free Pascal: `StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html) - compatible operation; Velox runs Delphi's implementation.
+For a long source or large removal list, a set-based single pass can be substantially cheaper.
 
 <small>Created 2026-07-15</small>

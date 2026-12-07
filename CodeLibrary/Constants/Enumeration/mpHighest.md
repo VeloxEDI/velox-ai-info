@@ -15,8 +15,14 @@ mpHighest = 0
 ### Example
 
 ```Delphi
-procedure ConfigureUrgentMessage(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // MpHighest selects Velox's highest mail-priority hint, generating urgent/high text headers and numeric X-Priority 1.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Priority := mpHighest;
 end;
 ```
@@ -26,9 +32,8 @@ end;
 `mpHighest` selects Velox's highest mail-priority hint, generating urgent/high text headers and numeric X-Priority 1.
 
 ### Additional Technical Info
-`mpHighest` is the strongest high-priority hint in [`TIdMessagePriority`](../../Types/Enumerations/TIdMessagePriority.md). Generation emits `Priority: urgent`, `X-Priority: 1` and `Importance: high`.
 
-The example is source-reviewed and is not executed by the documentation workflow.
+`mpHighest` is the strongest high-priority hint in [`TIdMessagePriority`](../../Types/Enumerations/TIdMessagePriority.md). Generation emits `Priority: urgent`, `X-Priority: 1` and `Importance: high`.
 
 **Behavior and boundaries**
 
@@ -42,9 +47,7 @@ The example is source-reviewed and is not executed by the documentation workflow
 
 Normal generation derives headers from the enum and overwrites copied raw values. `ExtraHeaders` is appended later and can create contradictory duplicates; avoid combining it with the typed property.
 
-**Errors, performance and concurrency**
-
-Assignment is constant-time and side-effect free until generation. Message generation remains stateful and must not run concurrently with mutation.
+Message generation remains stateful and must not run concurrently with mutation.
 
 **Related entries**
 
@@ -52,7 +55,7 @@ Assignment is constant-time and side-effect free until generation. Message gener
 - [`mpNormal`](mpNormal.md) emits no priority headers.
 - [`TIdMessage.Priority`](../../Classes/Mail/TIdMessage/Properties/Priority.md) gives the full mapping.
 
-**External references**
+**Further reading**
 
 - [RFC 5322 optional fields](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.8)
 - [RFC 6648 on X- prefixes](https://www.rfc-editor.org/rfc/rfc6648.html)

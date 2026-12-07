@@ -15,8 +15,14 @@ procedure ClearHeader;
 ### Example
 
 ```Delphi
-procedure ReplaceHeadersOnly(const Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // Clears address/header/output state and restores selected defaults while deliberately retaining body content and several configuration or state fields.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.ClearHeader;
   Message.Subject := 'Replacement message';
 end;
@@ -27,6 +33,7 @@ end;
 `ClearHeader` clears address/header/output state and restores selected defaults while deliberately retaining body content and several configuration or state fields.
 
 ### Additional Technical Info
+
 `ClearHeader` resets the header-facing model but leaves Body and MessageParts intact. It performs the following native operations in order:
 
 - clears CcList, BccList, FromList, NewsGroups, ReplyTo and Recipients;
@@ -41,9 +48,7 @@ Several fields are deliberately or accidentally not reset: `InReplyTo`, `IsEncod
 
 Clearing the MIME boundary does not alter existing parts. Conversely, keeping Body/parts while clearing ContentType/Encoding means [`GenerateHeader`](GenerateHeader.md) will infer new layout state on the next output pass.
 
-The many sequential mutations are non-transactional and not thread-safe. The source-reviewed example intentionally preserves the existing body/parts and was not runtime-tested.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage.ClearHeader`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - reset sequence baseline.
 - [RFC 5322 section 3.6](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6) - structured message fields affected by the reset.

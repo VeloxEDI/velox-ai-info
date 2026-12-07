@@ -1,6 +1,6 @@
 ---
 title: TFieldType
-description: Identifies the imported Delphi field, field-definition and parameter data kinds available to Velox scripts.
+description: "TFieldType identifies the field, field-definition and parameter data types available to Velox scripts."
 sidebar_position: 3
 classification: public
 status: review-required
@@ -15,15 +15,16 @@ TFieldType = (ftUnknown, ftString, ftSmallint, ftInteger, ftWord, ftBoolean, ftF
 ### Example
 
 ```Delphi
-procedure DescribeFieldType(AType: TFieldType; var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  AType: TFieldType;
 begin
+  // TFieldType identifies the field, field-definition and parameter data types available to Velox scripts.
+  AType := ftString;
   case AType of
     ftString, ftWideString, ftFixedChar, ftFixedWideChar, ftMemo, ftWideMemo:
-      Value := 'text';
     ftSmallint, ftInteger, ftWord, ftLargeint, ftLongWord, ftShortint, ftByte:
-      Value := 'integer';
     ftFloat, ftCurrency, ftBCD, ftFMTBcd, ftExtended, ftSingle:
-      Value := 'numeric';
   else
     Value := 'other';
   end;
@@ -100,19 +101,13 @@ end;
 - Provider-specific and structured values may not support every `As...` conversion. Null state is separate from `TFieldType`.
 
 ### Additional Technical Info
-`TFieldType` describes the logical data type of Delphi dataset fields, field definitions and parameters. It is metadata: it does not itself convert a value, guarantee a database server type, or describe nullability, size, precision, scale or encoding.
 
-The Code Library index shows only the first 300 characters of this declaration and stops after `ftADT`. The complete current script registration continues through `ftSingle`, as shown above.
+`TFieldType` describes the logical data type of Velox dataset fields, field definitions and parameters. It is metadata: it does not itself convert a value, guarantee a database server type, or describe nullability, size, precision, scale or encoding.
+
+The complete current script registration continues through `ftSingle`, as shown above.
 
 **Related Code Library entries**
 
-- [TvxClientDataSet](../../Classes/Data/TvxClientDataSet.md) - script-visible dataset operations and field access.
-
-**External references**
-
-- [Embarcadero TFieldType](https://docwiki.embarcadero.com/Libraries/en/Data.DB.TFieldType) - current Delphi values and field meanings.
-- [Free Pascal TFieldType](https://www.freepascal.org/docs-html/fcl/db/tfieldtype.html) - compatible dataset field-kind reference.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal and enumeration semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration and ordinal concepts.
+- [TvxClientDataSet](../../Classes/Data/TvxClientDataSet.md) - dataset operations and field access.
 
 <small>Created 2026-07-15</small>

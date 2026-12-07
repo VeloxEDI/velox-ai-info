@@ -19,10 +19,13 @@ Function IsInteger( const S : string) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // IsInteger checks that non-empty text consists only of ASCII decimal digits.
   Value := IsInteger('0042');
+  // Returns True.
 end;
 ```
 
@@ -53,13 +56,10 @@ The lexical scan has no normal exception path. A subsequent numeric conversion c
 After this check, use the integer conversion and range required by the destination and handle conversion failure. If signed integers are permitted, validate the optional leading sign explicitly or use a parser with documented format rules.
 
 ### Additional Technical Info
-`IsInteger` checks whether a nonempty string consists only of the ASCII characters `0` through `9`. It validates a lexical shape; it does not convert the text or prove that it fits a Velox/Delphi integer type.
 
-The example returns `True`. It is source-reviewed and is not executed by the documentation workflow.
+`IsInteger` checks whether a nonempty string consists only of the ASCII characters `0` through `9`. It validates a lexical shape; it does not convert the text or prove that it fits a Velox/integer type.
 
-**Implementation**
-
-The Velox implementation returns `False` for `S = ''`, then scans a `PChar` until a null character. Each character must belong to the Delphi set `['0'..'9']`.
+The Velox implementation returns `False` for `S = ''`, then scans a `PChar` until a null character. Each character must belong to the set `['0'..'9']`.
 
 **Edge cases and quirks**
 
@@ -68,14 +68,6 @@ The Velox implementation returns `False` for `S = ''`, then scans a `PChar` unti
 - There is no length or range check. A string containing thousands of digits can return `True` and still overflow every available integer conversion.
 - An embedded `#0` ends the pointer scan. Characters after it are ignored; a nonempty string whose first character is `#0` can return `True`.
 - The result does not distinguish identifiers with leading zeroes from canonical decimal representations.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Time is linear in the inspected prefix. No transformed string is allocated and no shared mutable state is used.
 
 **Related entries**
 

@@ -19,10 +19,15 @@ Function PosEx(const SubStr, S: string; Offset: Integer): Integer
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := PosEx('ab', 'ab--ab--ab', 3); // 5
+  // Use the text from the incoming record.
+  InputText := 'ab';
+  Value := PosEx(InputText, 'ab--ab--ab', 3); // 5
 end;
 ```
 
@@ -46,13 +51,7 @@ Search is ordinal, case-sensitive and operates on string code units; it performs
 To find successive non-overlapping matches, begin the next search at `PreviousPosition + Length(SubStr)` and stop when the result is zero. For overlapping matches, advance by one instead. Always special-case an empty substring to avoid a loop whose progression rule does not match the search contract.
 
 ### Additional Technical Info
+
 `PosEx` searches `S` for the first exact occurrence of `SubStr` whose start is at or after the one-based `Offset`. It returns the one-based position or `0` when no qualifying match exists.
-
-The example is fictional and source-reviewed only.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.StrUtils.PosEx`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.StrUtils.PosEx)
-- [Free Pascal: `StrUtils.PosEx`](https://www.freepascal.org/docs-html/rtl/strutils/posex.html)
 
 <small>Created 2026-07-15</small>

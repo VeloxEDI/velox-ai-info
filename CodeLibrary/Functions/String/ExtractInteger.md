@@ -19,10 +19,15 @@ Function ExtractInteger(const S: string): String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := ExtractInteger('Order AB-12 / line 034'); // '12034'
+  // Use the text from the incoming record.
+  InputText := 'Order AB-12 / line 034';
+  Value := ExtractInteger(InputText); // '12034'
 end;
 ```
 
@@ -38,9 +43,8 @@ end;
 | Result | `String` | All ASCII digits in their original order, or `''` when none exist. |
 
 ### Additional Technical Info
-`ExtractInteger` copies every ASCII digit (`'0'` through `'9'`) from `S` into one result string. All other characters are discarded. It extracts characters; it does not parse or return an integer value.
 
-The example is fictional and source-reviewed only.
+`ExtractInteger` copies every ASCII digit (`'0'` through `'9'`) from `S` into one result string. All other characters are discarded. It extracts characters; it does not parse or return an integer value.
 
 **Consequences of character collection**
 

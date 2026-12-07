@@ -1,6 +1,6 @@
 ---
 title: GenerateHeader
-description: Recounts and normalizes message state, resolves layout, creates MIME boundary data and builds the internal output-header list from typed and raw values.
+description: "GenerateHeader updates message counts, resolves the message layout, creates MIME boundary values and prepares the output headers from typed properties and raw header lines."
 sidebar_position: 5
 classification: public
 status: review-required
@@ -15,9 +15,14 @@ procedure GenerateHeader;
 ### Example
 
 ```Delphi
-procedure PrepareMessageHeaders(const Message: TIdMessage;
-  var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // Recounts and normalizes message state, resolves layout, creates MIME boundary data and builds the internal output-header list from typed and raw values.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.GenerateHeader;
   Value := Message.ContentType;
 end;
@@ -28,6 +33,7 @@ end;
 `GenerateHeader` updates message counts, resolves the message layout, creates MIME boundary values and prepares the output headers from typed properties and raw header lines.
 
 ### Additional Technical Info
+
 `GenerateHeader` prepares the message's internal registered-but-ungenerated `LastGeneratedHeaders` list for serialization. It is a mutating normalization pass, not a read-only preview.
 
 The method first recounts MessageParts. If Encoding is `meDefault`, it permanently sets `mePlainText` when no parts exist or `meMIME` when at least one exists; the Encoding setter also selects `UUE` or `MIME` AttachmentEncoding. Later part changes do not restore `meDefault` automatically.
@@ -48,9 +54,9 @@ A one-part MIME message with empty preamble is marked single-part: message-level
 
 Finally, ExtraHeaders are appended and may introduce duplicates. They do not reliably override the first standard value. The method does not serialize bytes itself and does not make the object immutable.
 
-Every stage can change live message/part/header state before a later failure. Registry lookup, address/header encoding, date conversion, boundary generation and allocation can raise; there is no rollback. Cost is linear in parts plus header/address content, with extra encoding cost, and the object is not thread-safe. The source-reviewed example was not runtime-tested.
+Every stage can change live message/part/header state before a later failure. Registry lookup, address/header encoding, date conversion, boundary generation and allocation can raise; there is no rollback.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage.GenerateHeader`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - generation pipeline baseline.
 - [RFC 2045 section 5.2](https://www.rfc-editor.org/rfc/rfc2045.html#section-5.2) - default Content-Type semantics.

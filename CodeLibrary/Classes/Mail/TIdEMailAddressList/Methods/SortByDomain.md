@@ -15,8 +15,15 @@ procedure SortByDomain;
 ### Example
 
 ```Delphi
-procedure OrderByDomain(const Addresses: TIdEMailAddressList);
+procedure ScriptEvent(var Value: variant);
+var
+  Addresses: TIdEMailAddressList;
 begin
+  // SortByDomain stably bubble-sorts by case-sensitive locale domain order by swapping and reparsing Text content between fixed item objects.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  Addresses := Email.Recipients;
+  if Addresses = nil then Exit;
   // Do not retain item references as recipient identities across this call.
   Addresses.SortByDomain;
 end;
@@ -27,7 +34,8 @@ end;
 `SortByDomain` stably bubble-sorts by case-sensitive locale domain order by swapping and reparsing Text content between fixed item objects.
 
 ### Additional Technical Info
-`SortByDomain` runs a full bubble-sort schedule over adjacent entries. It compares derived domain Strings through Indy's `IndyCompareStr`, which calls Delphi `AnsiCompareStr` in this build.
+
+`SortByDomain` runs a full bubble-sort schedule over adjacent entries.
 
 The comparison is case-sensitive and locale-aware. It does not lowercase or canonicalize domains first. Consequently `Example.invalid` and `example.invalid` can sort separately, and ordering can depend on the process/operating-system locale. Equal comparisons are not swapped, so the algorithm is stable relative to its comparator.
 
@@ -41,14 +49,10 @@ Swapping through [`Text`](../../TIdEMailAddressItem/Properties/Text.md) formats 
 
 The implementation performs `Count` outer passes and `Count - 1` adjacent comparisons per pass regardless of whether the list becomes sorted early. Time is O(n²), plus repeated formatting/parsing and managed-string allocation. This is unsuitable for very large recipient collections.
 
-No collection item is added or deleted. The `Text`/raw-field setters do not call inherited `Changed`, so this complete recipient-content reorder does not issue a normal collection item-change notification. Owner/UI state that relies on such notifications can remain stale. The list and retained item references are mutable and not thread-safe.
+No collection item is added or deleted. The `Text`/raw-field setters do not call inherited `Changed`, so this complete recipient-content reorder does not issue a normal collection item-change notification. Owner/UI state that relies on such notifications can remain stale.
 
-The source-reviewed example explicitly warns about identity. It was not executed by the documentation workflow.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdEMailAddressList.SortByDomain`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - exact content-swapping bubble sort.
-- [Embarcadero DocWiki: `System.SysUtils.AnsiCompareStr`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.AnsiCompareStr) - Delphi case-sensitive comparison terminal.
-- [Free Pascal: `AnsiCompareStr`](https://www.freepascal.org/docs-html/rtl/sysutils/ansicomparestr.html) - compatible reference; Velox uses the traced Delphi runtime.
 
 <small>Created 2026-07-15</small>

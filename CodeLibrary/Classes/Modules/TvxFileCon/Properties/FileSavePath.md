@@ -13,6 +13,7 @@ property FileSavePath: String read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -38,6 +39,7 @@ end;
 6. Store/return the final candidate as CurrentFileName.
 
 ### Additional Technical Info
+
 `FileSavePath` generates the next configured full output path and stores it as [`CurrentFileName`](CurrentFileName.md). Reading it is stateful; it is intended immediately before saving.
 
 **Errors and side effects**
@@ -45,16 +47,6 @@ end;
 The getter catches exceptions, logs a configuration error and returns empty. Counter/FileNo/tag side effects that happened before the exception are not rolled back. CurrentFileName is assigned only after successful generation, so an error can leave its previous value intact.
 
 The getter does not create the directory, create/write/reserve the file, verify access or guarantee collision freedom. Unique selection is a check-then-use race. An empty FileName can produce a directory-only or invalid candidate depending on configuration.
-
-**Counter/concurrency quirks**
-
-- Persisted counter mode operates on the default File Connection counter row for every FileCon, so it is shared/global by implementation rather than per current module.
-- In-memory counter starts at construction and is not reset by FileCon Reset; repeated reads consume values even if no file is saved.
-- Concurrent generation can race counters, record positions, uniqueness and CurrentFileName.
-
-**Security and performance**
-
-Data/general tags can disclose secrets or introduce untrusted name text; safe-name conversion is not root authorisation. Persisted-counter mode performs VxConfig I/O and repeated unique checks touch the filesystem.
 
 **Related entries**
 

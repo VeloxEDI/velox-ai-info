@@ -13,10 +13,12 @@ TvxMappingItem = class(TObject)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var CountryMap: TvxMappingItem;
 begin
+  // Represents one cached named mapping and performs synchronous value lookups and persistent mapping mutations in the Velox system database.
   CountryMap := Mappings['CountryCode'];
   if CountryMap.MapNum > 0 then
     Value := CountryMap.GetOutValue('NZ')
@@ -30,6 +32,7 @@ end;
 `TvxMappingItem` represents one cached named mapping and performs synchronous value lookups and persistent mapping mutations in the Velox system database.
 
 ### Additional Technical Info
+
 `TvxMappingItem` represents one named, database-backed value mapping returned by the process-global [`Mappings`](../../Variables/Config/Mappings.md) cache. Scripts cannot construct or free it; retrieve it through [`TvxMappingList.Map`](TvxMappingList/Properties/Map.md) or the list's default indexer.
 
 Each item caches the mapping definition's Code, numeric identity, Description and SyncURL. Value pairs are not cached: [`GetOutValue`](TvxMappingItem/Methods/GetOutValue.md) and [`GetInValue`](TvxMappingItem/Methods/GetInValue.md) query `[Mapping_Data]` synchronously on every call.
@@ -48,11 +51,5 @@ Mapping-code matching in memory is case-insensitive. Database matching follows t
 - Forward and reverse lookups read a fresh database value and never refresh the cached definition metadata.
 
 All operations use the host's system connection and execute in the calling script thread. SQL values are quoted by Velox's `SafeSQL`, which removes NUL characters and doubles apostrophes, but database field lengths and collation still apply.
-
-**Failure, concurrency and ownership**
-
-Database exceptions are caught, written as general warnings through the event logger and not propagated. Boolean methods therefore expose coarse success/no-op states, while lookup failure can be indistinguishable from an empty stored or missing value. The class adds no locking around its fields or database operations. Concurrent creation can insert duplicate mapping definitions because Code is not unique; concurrent Add calls can race at the `IF NOT EXISTS` check and one may fail on the Mapping_Data primary key.
-
-The four script properties are read-only even though native setters exist. Treat returned items as borrowed shared-cache references, do not retain them across cache invalidation, and keep persistent mutations out of ordinary record-processing events unless the configuration change is explicitly intended.
 
 <small>Created 2026-07-15</small>

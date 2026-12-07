@@ -15,10 +15,11 @@ property ContentType: string read write;
 ### Example
 
 ```Delphi
-procedure ConfigureHtmlBody;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Stores the message media type while extracting charset, applying asymmetric empty defaults and controlling whether MIME type inference can run.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 `ContentType` stores the message media type while extracting charset, applying asymmetric empty defaults and controlling whether MIME type inference can run.
 
 ### Additional Technical Info
+
 `ContentType` stores the message-level media type used for parsing and normal generated headers. Its setter does more than a raw field assignment: it removes an embedded `charset` parameter and updates [`CharSet`](CharSet.md) under specific rules.
 
 For nonempty input, the base value and other parameters remain in ContentType. A nonempty embedded charset replaces CharSet. With no embedded charset, text media defaults CharSet to `us-ascii` only when its current value is empty; otherwise the previous charset survives, even when changing to a non-text media type.
@@ -46,9 +48,7 @@ When generating a multipart message, a fresh boundary parameter is written into 
 
 Calculated single-part MIME clears the message-level generated content headers and lets its one part supply them. [`NoEncode`](NoEncode.md) ignores typed ContentType and writes raw Headers. No syntax or security validation is performed at assignment, so keep untrusted parameters out of raw header construction.
 
-The example is source-reviewed only; no message was generated.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage.SetContentType`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - charset extraction and empty/default behavior.
 - [Indy upstream: message generation](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - media-type inference and boundary projection.

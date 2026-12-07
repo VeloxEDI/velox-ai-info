@@ -1,6 +1,6 @@
 ---
 title: ErMathError
-description: "Represents a caught Delphi floating-point math exception other than division by zero."
+description: "ErMathError represents a caught Velox floating-point math exception other than division by zero."
 sidebar_position: 29
 classification: public
 status: review-required
@@ -15,9 +15,13 @@ ErMathError = 16
 ### Example
 
 ```Delphi
-function IsMappedMathFailure(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  ErrorType: TIFException;
 begin
-  Result := ErrorType = ErMathError;
+  // ErMathError represents a caught Velox floating-point math exception other than division by zero.
+  ErrorType := ExceptionType;
+  Value := ErrorType = ErMathError;
 end;
 ```
 
@@ -30,10 +34,11 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Math error`. An explicit `RaiseException(ErMathError, ...)` has the same category but does not construct or retain a Velox `EMathError` object.
 
 ### Additional Technical Info
-`ErMathError` is member ordinal 16 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 29 is alphabetical navigation metadata and is not its enumeration value.
 
-`ErMathError` is produced when PascalScript catches a Delphi `EMathError` after first excluding `EZeroDivide`. Overflow, underflow, invalid floating operations and other subclasses that reach these guarded runtime paths therefore collapse to one VM category.
-The caught native message is stored in `ExceptionParam`, and the native exception object may be retained for host-side re-raise. Script code receives only this category; it cannot determine the exact Delphi subclass from the constant.
+`ErMathError` is member ordinal 16 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 29 is alphabetical navigation metadata and is not its enumeration value.
+
+`ErMathError` is produced when Velox Scripting catches a `EMathError` after first excluding `EZeroDivide`. Overflow, underflow, invalid floating operations and other subclasses that reach these guarded runtime paths therefore collapse to one VM category.
+The caught native message is stored in `ExceptionParam`, and the native exception object may be retained for host-side re-raise. Script code receives only this category; it cannot determine the exact Velox subclass from the constant.
 
 #### Behavior, recovery and quirks
 
@@ -52,11 +57,5 @@ The caught native message is stored in `ExceptionParam`, and the native exceptio
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
-- [Embarcadero `EMathError`](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.EMathError) - Delphi base class mapped after divide-by-zero subclasses are excluded.
-- [Free Pascal `EMathError`](https://www.freepascal.org/docs-html/rtl/sysutils/ematherror.html) - compatible class context, not evidence for Velox's translation.
 
 <small>Created 2026-07-15</small>

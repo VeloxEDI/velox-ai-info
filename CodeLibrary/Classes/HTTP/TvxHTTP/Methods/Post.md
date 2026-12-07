@@ -13,9 +13,11 @@ procedure Post(const aURL: string);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Sends a synchronous POST with the nonempty pending body, while the bundled Velox overload temporarily forces HTTP/1.0 for this request.
   Http.ContentAsUTF8 := '{"event":"example"}';
   Http.Header['Content-Type'] := 'application/json';
   Http.Post('https://api.example.invalid/events');
@@ -28,6 +30,7 @@ end;
 Sends a synchronous POST with the nonempty pending body, while the bundled Velox overload temporarily forces HTTP/1.0 for this request.
 
 ### Additional Technical Info
+
 `Post` sends the prepared multipart form if present, otherwise the nonempty raw [`Content`](../Properties/Content.md) stream. With neither prepared, the request has no body. See [Send multipart form data](../../TvxHTTP.md#send-multipart-form-data) for form lifetime and cleanup.
 
 The bundled Indy implementation has a material protocol quirk: unless its unexposed `hoKeepOrigProtocol` option is set, the stream POST overload temporarily changes the client to HTTP/1.0, performs the request, then restores the prior [`ProtocolVersion`](../Properties/ProtocolVersion.md). `TvxHTTP` never enables that option. Therefore this method uses HTTP/1.0 even when the property reads `pv1_1`; other verb wrappers do not share this automatic downgrade.
@@ -38,7 +41,7 @@ Velox captures and rewinds the response body. The normal finaliser clears the ra
 
 The call blocks and retains headers, cookies and authentication across requests. Keep communication logs free of credentials and sensitive bodies. Check the receiver before repeating a POST after an uncertain response.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 section 9.3.3: POST](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.3)
 - [RFC 9112 section 2.3: HTTP Version](https://www.rfc-editor.org/rfc/rfc9112#section-2.3)

@@ -19,9 +19,11 @@ TvxFileCon = class(TvxModule)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // TvxFileCon represents Velox file-location configuration together with mutable per-execution file state and routing controls.
   if FileCon <> nil then
     Value := FileCon.ProcessFileDir
   else
@@ -40,7 +42,8 @@ The scripting surface does not register a constructor. Obtain a Velox-owned inst
 The object is not a passive path record. It holds the current filename/path, deprecated in-memory file data and hash, file-number/counter state, move-routing flags, action locals, log-file references and a transport-file list. Its methods range from string-only processing to filesystem mutation.
 
 ### Additional Technical Info
-`TvxFileCon` is the script-visible Velox module that combines persisted file location/naming configuration with the live state used while discovering, reading, writing, copying, moving and routing files.
+
+`TvxFileCon` is the Velox module that combines persisted file location/naming configuration with the live state used while discovering, reading, writing, copying, moving and routing files.
 
 **Path, name and pattern processing**
 

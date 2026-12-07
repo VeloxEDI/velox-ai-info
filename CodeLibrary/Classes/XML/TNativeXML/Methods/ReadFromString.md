@@ -15,11 +15,18 @@ procedure ReadFromString(const AValue: UTF8String);
 ### Example
 
 ```Delphi
-procedure ParseSmallPayload(Xml: TNativeXML; const Payload: UTF8String);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleXml: TNativeXML;
+  Payload: UTF8String;
 begin
-  if Xml = nil then Exit;
+  // ReadFromString copies raw UTF8String bytes into a temporary stream and destructively parses them as normal or Velox XML binary content.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  Payload := 'Ready';
+  if SampleXml = nil then Exit;
 
-  Xml.ReadFromString(Payload);
+  SampleXml.ReadFromString(Payload);
 end;
 ```
 
@@ -28,6 +35,7 @@ end;
 `ReadFromString` copies raw UTF8String bytes into a temporary stream and destructively parses them as normal or Velox XML binary content.
 
 ### Additional Technical Info
+
 `ReadFromString` copies the bytes of `AValue` into a temporary NativeXML memory stream at position zero, calls [`LoadFromStream`](LoadFromStream.md), and frees the temporary stream.
 
 `UTF8String` is registered by the importer as `AnsiString`. The method does not encode a Unicode String at this boundary; it treats the supplied managed string length as a byte count. Ensure non-ASCII content is actually UTF-8 encoded. ASCII-only XML is unambiguous.
@@ -40,9 +48,7 @@ No external-resource resolver is present in the reviewed normal load path, but D
 
 For bytes already held in a stream, call LoadFromStream directly to avoid this temporary copy. For text held as a Unicode String, use an explicit UTF-8 encoding helper before passing it as UTF8String.
 
-The example is source-reviewed only; no XML was parsed.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream String-stream load lineage.
 - [W3C XML character encoding](https://www.w3.org/TR/xml/#charencoding) - XML byte encoding requirements.

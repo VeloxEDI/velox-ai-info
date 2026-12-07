@@ -19,6 +19,7 @@ Function RecodeMilliSecond(const AValue: TDateTime; const AMilliSecond: Word): T
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -63,13 +64,10 @@ A newly encoded `TDateTime` with the resolved millisecond field and every other 
 Use this routine when the surrounding second must remain fixed. It is not suitable for preserving precision finer than one millisecond.
 
 ### Additional Technical Info
+
 `RecodeMilliSecond` replaces the millisecond-within-second field and preserves the date, hour, minute and whole-second fields.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.RecodeMilliSecond`. It calls the shared `RecodeDateTime` terminal with `AMilliSecond` and the leave-as-is sentinel for all other fields. The terminal decodes the base and validates/re-encodes the complete field set.
+The terminal decodes the base and validates/re-encodes the complete field set.
 
 **Side effects**
 
@@ -77,21 +75,12 @@ None on success. The failure path can read global locale separators for its mess
 
 **Errors**
 
-A replacement outside 0-999 and not equal to `65535`, or an unsuitable base value, raises `EConvertError`. Velox does not catch or translate it.
-
-**Performance and concurrency**
-
-Constant-time decoding and encoding with no external I/O. Concurrent locale mutation can affect only failure-message text.
+A replacement outside 0-999 and not equal to `65535`, or an unsuitable base value, raises `EConvertError`.
 
 **Related entries**
 
 - [`RecodeDateTime`](RecodeDateTime.md) documents the shared sentinel and error path.
 - [`IncMilliSecond`](IncMilliSecond.md) performs signed millisecond arithmetic.
 - [`MilliSecondOf`](MilliSecondOf.md) reads the component without changing it.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.RecodeMilliSecond`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.RecodeMilliSecond)
-- [Free Pascal `RecodeMilliSecond`](https://www.freepascal.org/docs-html/rtl/dateutils/recodemillisecond.html)
 
 <small>Created 2026-07-15</small>

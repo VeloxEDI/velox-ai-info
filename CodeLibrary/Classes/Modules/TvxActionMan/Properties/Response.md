@@ -18,9 +18,11 @@ property Response: TvxAPIResponse read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Use the API response object assigned to the current flow execution.
   Value := Action.Response <> nil;
 end;
 ```
@@ -40,15 +42,14 @@ Do not replace the response or set the property to `nil` in normal scripts. Use 
 Never call `Free` on the response. Avoid including secrets, detailed Velox errors or unvalidated request data in client-visible output.
 
 ### Additional Technical Info
+
 `Response` is the live `TvxAPIResponse` supplied for the current API/web execution.
 
 It can be nil outside API context. The object belongs to the waiting web-response lifecycle, not to the action or script.
 
-**Implementation**
-
 The API action thread creates/assigns response stream context and gives the object to the flow before execution. The action setter stores the same reference and, when a response definition exists, propagates it to that definition's underlying source object. The action never frees the response and ordinary reset deliberately does not clear it.
 
-At the end of a top-level execution with `REST = True`, the action asks its log to populate API response information through this reference. After the thread completes, the REST manager selects the final HTTP status code separately.
+After the thread completes, the REST manager selects the final HTTP status code separately.
 
 **Edge cases and quirks**
 
@@ -61,9 +62,7 @@ At the end of a top-level execution with `REST = True`, the action asks its log 
 
 Member writes can change response headers, body/content, content type and other client-visible output. Replacing the object can disconnect downstream processing. Reading the reference alone has no network send; the web layer sends after execution returns.
 
-**Performance and concurrency**
-
-Reference access is constant-time; body operations scale with response size. The object is valid only for the bounded waiting request and must not be retained for asynchronous/background use.
+The object is valid only for the bounded waiting request and must not be retained for asynchronous/background use.
 
 **Related entries**
 

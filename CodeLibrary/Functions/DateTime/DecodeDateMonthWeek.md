@@ -13,7 +13,7 @@ keywords:
   - week-of-month
   - iso-8601
   - var-parameters
-  - delphi
+  - object-pascal
 ---
 
 ```Delphi
@@ -22,6 +22,7 @@ Procedure DecodeDateMonthWeek(const AValue: TDateTime;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -52,45 +53,28 @@ end;
 
 The outputs describe the **week's owning month**, not necessarily the literal calendar month of `AValue`. This is intentional ISO week attribution, not a decoding error.
 
-**Errors**
-
-Valid dates do not raise. Invalid decoded fields can propagate Velox conversion/range failures; Velox adds no handler.
-
 ### Additional Technical Info
-`DecodeDateMonthWeek` expresses a date in Delphi's ISO-8601-style month-week system: the week belongs to the month containing at least four of that week's days, and weekdays run Monday `1` through Sunday `7`.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`DecodeDateMonthWeek` expresses a date in ISO-8601-style month-week system: the week belongs to the month containing at least four of that week's days, and weekdays run Monday `1` through Sunday `7`.
 
-**Implementation**
-
-The DateUtils import binds to Delphi 37.0 `System.DateUtils.DecodeDateMonthWeek`. It first decodes the calendar fields and maps Delphi's Sunday-first decode result to ISO Monday-first numbering. It locates the month's first day, adjusts the input day according to the weekday on which the month starts, and recursively attributes an initial partial week with fewer than four in-month days to the previous month. A final partial week with only Monday-through-Wednesday in the current month is attributed to the next month and becomes week `1` there.
+It first decodes the calendar fields and maps Sunday-first decode result to ISO Monday-first numbering. It locates the month's first day, adjusts the input day according to the weekday on which the month starts, and recursively attributes an initial partial week with fewer than four in-month days to the previous month.
 
 **Edge cases and quirks**
 
 - Dates near the start or end of a month can return the previous/next `AMonth`; crossing January/December can also change `AYear`.
 - `AWeekOfMonth` is not the same as the simple occurrence number returned by [`DecodeDayOfWeekInMonth`](DecodeDayOfWeekInMonth.md). A Saturday on the first of a month can belong to the prior ISO month-week while still being the first Saturday of its calendar month.
 - Weekdays are Monday `1` through Sunday `7`, not `DayOfWeek` numbering.
-- The script declaration uses `var` for Delphi outputs. Every output is overwritten on a valid call.
+- The script declaration uses `var` for Velox outputs. Every output is overwritten on a valid call.
 - Invalid raw dates are not guarded and can cause recursive/encoding failures.
-- Free Pascal exposes the same named decomposition, but its documentation does not replace the installed Delphi boundary algorithm.
 
 **Side effects**
 
 Only the four output variables are changed.
-
-**Performance and concurrency**
-
-Constant bounded calendar arithmetic. Boundary handling recurses at most into an adjacent month for a valid value. No allocation or shared state.
 
 **Related entries**
 
 - [`DecodeDateWeek`](DecodeDateWeek.md) uses ISO week-of-year ownership.
 - [`DecodeDayOfWeekInMonth`](DecodeDayOfWeekInMonth.md) returns the simple nth weekday in the literal calendar month.
 - [`DayOfTheWeek`](DayOfTheWeek.md) returns the same weekday numbering alone.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.DecodeDateMonthWeek`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.DecodeDateMonthWeek) - documents the exact Delphi ISO month-week contract.
-- [Free Pascal `DecodeDateMonthWeek`](https://www.freepascal.org/docs-html/rtl/dateutils/decodedatemonthweek.html) - documents the compatible field set.
 
 <small>Created 2026-07-15</small>

@@ -18,6 +18,7 @@ Function StringToTokenAllowBlank( S : string; aSeparators : TvxSeparators) : TSt
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -50,13 +51,8 @@ The returned `TStringList` is newly allocated and caller-owned. Always free it a
 - No token is trimmed, unescaped or normalised.
 
 ### Additional Technical Info
+
 `StringToTokenAllowBlank` creates a token at every separator boundary and adds the final token after scanning. For every **non-empty** source, the result count is the number of separator characters encountered plus one.
-
-The example is fictional and source-reviewed only.
-
-**Performance and concurrency**
-
-The source is scanned once, with per-character token concatenation and one list append per field. The returned list is not automatically thread-safe.
 
 **Related entries**
 

@@ -18,6 +18,7 @@ Function IsSourcePartner(const aSourceNum : integer) : boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -45,6 +46,7 @@ end;
 - Future source values return `True` unless Velox explicitly classifies them as internal.
 
 ### Additional Technical Info
+
 `IsSourcePartner` is the exact negation of [`IsSourceInternal`](IsSourceInternal.md). It returns `False` only for source `1` (`App`) and returns `True` for every other integer.
 
 This deliberately conservative classifier treats unknown or invalid sources as partner/external. It is not a validator for the recognized partner-source set.
@@ -59,13 +61,7 @@ This deliberately conservative classifier treats unknown or invalid sources as p
 | `4` | `API` | `True` |
 | `0`, negative or any other value | invalid/unknown | `True` |
 
-**Implementation**
-
 The function returns `not IsSourceInternal(aSourceNum)`. The internal helper tests only equality with `1`; there is no range/membership check, database query or source-code conversion.
-
-**Side effects, errors and performance**
-
-The function is pure, constant-time and performs no I/O. Every integer has a defined Boolean result.
 
 **Related entries**
 

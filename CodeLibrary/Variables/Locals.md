@@ -19,7 +19,7 @@ Velox exposes two local-state models. `Local1` through `Local10` are raw `Varian
 
 | Entry | Scope | Reset behaviour | Sharing |
 |---|---|---|---|
-| `Local1`-`Local10` | One `TvxScripter` instance | Starts `Unassigned` when the scripter is constructed; current source does not reset it for every later execution | Not shared with another scripter, even in the same action |
+| `Local1`-`Local10` | One `TvxScripter` instance | Starts `Unassigned` when the script is constructed; current source does not reset it for every later execution | Not shared with another scripter, even in the same action |
 | `Locals['Code']` | Current action | Normal action cleanup closes variable datasets and sets retained values to `Null` | Shared across the action's scripts; borrowed by linked/subactions and can be populated from API query fields |
 
 ## Critical numbered-local quirk

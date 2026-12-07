@@ -20,6 +20,7 @@ function Join(const Values: TStringArray; const aDelimiter: string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -41,9 +42,8 @@ end;
 | Result | `string` | Joined text. Empty array returns empty. |
 
 ### Additional Technical Info
-`Join` concatenates `Values` in array order and writes `aDelimiter` between entries. When `aIncludeBlank` is `True`, empty entries participate and preserve their delimiter positions. When it is `False`, empty entries are skipped—but a current implementation defect affects arrays that begin with one or more empty entries.
 
-The example is fictional and source-reviewed only.
+`Join` concatenates `Values` in array order and writes `aDelimiter` between entries. When `aIncludeBlank` is `True`, empty entries participate and preserve their delimiter positions. When it is `False`, empty entries are skipped—but a current implementation defect affects arrays that begin with one or more empty entries.
 
 **Normal blank behavior**
 
@@ -60,8 +60,6 @@ Value := Join(['', 'A', 'B'], ', ', False);
 
 Any number of skipped initial blanks produces one leading delimiter before the first later value. If every entry is blank and blanks are excluded, the result is empty. Avoid the defect by removing leading empty elements before calling, including blanks intentionally, or using explicit accumulation that tracks whether a value has already been emitted.
 
-**Implementation and limits**
-
-Velox first calculates a result length, allocates once, then copies delimiters and values with `Move`. This is efficient for valid sizes, but it performs no overflow/business-size guard. It does not quote or escape delimiter text within values and is not a CSV serializer. Large untrusted arrays or strings should be bounded before joining.
+Velox first calculates a result length, allocates once, then copies delimiters and values with `Move`. Large untrusted arrays or strings should be bounded before joining.
 
 <small>Created 2026-07-15</small>

@@ -15,11 +15,17 @@ property Elements[Index: Integer]: TXMLNode read;
 ### Example
 
 ```Delphi
-procedure MarkElements(Node: TXMLNode);
+procedure ScriptEvent(var Value: variant);
 var
   I: Integer;
   Child: TXMLNode;
+  Node: TXMLNode;
 begin
+  // Elements returns a borrowed immediate element by zero-based filtered index, or nil when the receiver or index has no such element.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
   if Node = nil then Exit;
 
   for I := 0 to Node.ElementCount - 1 do
@@ -36,6 +42,7 @@ end;
 `Elements` returns a borrowed immediate element by zero-based filtered index, or nil when the receiver or index has no such element.
 
 ### Additional Technical Info
+
 `Elements` returns the `Index`th immediate child whose native runtime class is an ordinary `TsdElement`. The index is zero-based within this filtered view, not within the container's full node list.
 
 Attributes, text, whitespace, comments, CDATA and structural nodes are skipped. The scan does not recurse. Use [`ElementCount`](ElementCount.md) for the valid range and [`FindNode`](../Methods/FindNode.md) for descendant search.
@@ -46,9 +53,7 @@ The returned reference is borrowed and document-owned. Do not Free it. Removing/
 
 Each access scans from the start of the relevant immediate list until it reaches the requested filtered index. Iterating `Elements[I]` for every I can therefore become quadratic for a large list. This is normally acceptable for modest configuration XML; avoid repeated indexed scans for very large documents.
 
-The example is source-reviewed only; no element value was changed.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - filtered element getter and nil bounds behavior.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - ordered element content and other information-item kinds.

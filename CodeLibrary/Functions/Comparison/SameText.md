@@ -1,6 +1,6 @@
 ---
 title: "SameText"
-description: "Reports whether two strings are equal without case sensitivity using Delphi's ordinal text rules."
+description: "SameText reports whether two strings are equal without case sensitivity using Velox's ordinal text rules."
 sidebar_position: 27
 classification: public
 status: review-required
@@ -19,10 +19,13 @@ Function SameText( const S1, S2 : string) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Check whether the codes match when their letters have different case.
   Value := SameText('Ready', 'READY');
+  // Returns True.
 end;
 ```
 
@@ -54,13 +57,8 @@ There is no normal content-dependent exception path. Values that cannot convert 
 This routine is appropriate for case-insensitive ASCII protocol tokens. Choose an explicitly normalised and locale-defined comparison for international natural-language matching.
 
 ### Additional Technical Info
-`SameText` compares two complete strings without case sensitivity under Delphi's ordinal comparison rules. It is equivalent to testing whether the exposed [`CompareText`](CompareText.md) result is zero.
 
-The example returns `True`. It is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-Velox binds directly to the two-parameter overload of `System.SysUtils.SameText`. Current Delphi source returns `CompareText(S1, S2) = 0`. That overload performs ordinal comparison and case-folds only ASCII lowercase letters. Velox does not expose the overload that accepts `TLocaleOptions`.
+`SameText` compares two complete strings without case sensitivity under ordinal comparison rules. It is equivalent to testing whether the exposed [`CompareText`](CompareText.md) result is zero.
 
 **Edge cases and quirks**
 
@@ -70,23 +68,10 @@ Velox binds directly to the two-parameter overload of `System.SysUtils.SameText`
 - Comparison uses UTF-16 code units rather than grapheme clusters.
 - The name does not imply trimming: `'READY '` and `'ready'` are different.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Comparison is linear in the shorter string and can stop at the first unequal code unit. Identical managed-string references take a fast path. There is no allocation or mutable shared state.
-
 **Related entries**
 
 - [`CompareText`](CompareText.md) returns the underlying ordinal relationship.
 - [`MatchText`](MatchText.md) searches a candidate array using a different locale-aware terminal path.
 - [`SameHash`](SameHash.md) performs case-sensitive non-empty equality.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.SameText`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.SameText)
-- [Free Pascal `SameText`](https://www.freepascal.org/docs-html/rtl/sysutils/sametext.html) - compatible API context; current Delphi ordinal source defines Velox's exact case fold.
 
 <small>Created 2026-07-15</small>

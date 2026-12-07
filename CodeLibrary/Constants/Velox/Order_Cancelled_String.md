@@ -18,6 +18,7 @@ Order_Cancelled_String = 'Cancelled'
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -39,13 +40,12 @@ end;
 | Database representation | `Order_Status.Description` for row `7` |
 
 ### Additional Technical Info
-`Order_Cancelled_String` is the canonical script-visible text `Cancelled` paired with order lifecycle-status value [`Order_Cancelled`](./Order_Cancelled.md) = 7. Use it for canonical output or as an input to the order-status converter.
+
+`Order_Cancelled_String` is the canonical text `Cancelled` paired with order lifecycle-status value [`Order_Cancelled`](./Order_Cancelled.md) = 7. Use it for canonical output or as an input to the order-status converter.
 
 The string names a lifecycle state. It does not transition, validate or persist an order.
 
-**Implementation**
-
-Velox declares and registers the exact `String` literal `Cancelled`. [`GetOrderStatusNum`](../../Functions/Velox/GetOrderStatusNum.md) compares input with it using Delphi `SameText`, so recognised ASCII status text is case-insensitive. [`GetOrderStatusCode`](../../Functions/Velox/GetOrderStatusCode.md) returns this exact casing for value `7`.
+[`GetOrderStatusCode`](../../Functions/Velox/GetOrderStatusCode.md) returns this exact casing for value `7`.
 
 The fresh-build `Order_Status` table stores `Cancelled` in `Description`; it has no separate `Code` column.
 
@@ -62,21 +62,13 @@ Unlike numeric `Order_Cancelled`, `Order_Cancelled_String` is not registered in 
 - The same word can occur in another family. For example, `Changed` has distinct order lifecycle, order-response and order-line identifiers even where their numbers happen to match.
 - Unknown or whitespace-padded input returns `Null`; there is no fallback lifecycle state.
 
-**Side effects**
-
-Reading or comparing `Order_Cancelled_String` has no I/O or state-changing side effect. Conversion uses a fixed in-process mapping and does not query `Order_Status`.
-
 **Errors**
 
-Reading the constant does not raise an error. The converter returns `Null` for unknown text rather than raising an order-specific exception.
-
-**Performance and concurrency**
-
-This is an immutable compiled string. Access and the fixed seven-value converter are constant-time for practical purposes and carry no shared mutable Velox state.
+The converter returns `Null` for unknown text rather than raising an order-specific exception.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. Use the constant's exact casing for canonical output even though reverse conversion is case-insensitive.
+Use the constant's exact casing for canonical output even though reverse conversion is case-insensitive.
 
 **Related entries**
 

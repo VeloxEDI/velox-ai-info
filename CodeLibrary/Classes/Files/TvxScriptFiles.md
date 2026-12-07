@@ -1,6 +1,6 @@
 ---
 title: TvxScriptFiles
-description: Provides one scripter-owned cursor for directory enumeration plus synchronous Windows file copy and move operations.
+description: "TvxScriptFiles provides one script execution-owned cursor for directory enumeration plus synchronous Windows file copy and move operations."
 sidebar_position: 1
 classification: public
 status: review-required
@@ -13,9 +13,11 @@ TvxScriptFiles = class(TObject)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Use one scripter-owned cursor for directory enumeration plus synchronous Windows file copy and move operations.
   Files.Search('C:\VeloxExamples\Inbound', '*.txt', 0);
   try
     if Files.Exists then
@@ -37,15 +39,14 @@ end;
 Do not call `Free` on the host-provided `Files` object and do not retain it beyond its script execution. If isolation requires a manual instance, wrap `TvxScriptFiles.Create` in `try..finally` and free only that instance. Use fully qualified approved paths where possible. Close searches in `finally`, check every single-file Boolean result and design bulk use so a partial operation is recoverable and idempotent.
 
 ### Additional Technical Info
+
 `TvxScriptFiles` is Velox's stateful scripting facade for Windows directory enumeration and file copy/move operations.
 
-**Implementation**
+`TObject` separately registers its inherited zero-argument `Create`, `Free` and `ClassName`, so `TvxScriptFiles.Create` is also callable even though no descendant-owned constructor page appears in this branch.
 
-The class-specific PascalScript registration exposes eight methods and six read-only properties. `TObject` separately registers its inherited zero-argument `Create`, `Free` and `ClassName`, so `TvxScriptFiles.Create` is also callable even though no descendant-owned constructor page appears in this branch.
+[`Files`](../../Variables/Helpers/Files.md) lazily creates one native instance for the current `TvxScripter`, returns the same instance on later accesses and frees it when the script is destroyed. A direct `TvxScriptFiles.Create` instead returns a separate caller-owned object that the script must `Free`; normal object allocation zero-initialises the fields and the inherited constructor adds no class-specific setup. `Free` dispatches to the overridden destructor, which closes an active search before releasing the object.
 
-[`Files`](../../Variables/Helpers/Files.md) lazily creates one native instance for the current `TvxScripter`, returns the same instance on later accesses and frees it when the scripter is destroyed. A direct `TvxScriptFiles.Create` instead returns a separate caller-owned object that the script must `Free`; normal Delphi object allocation zero-initialises the fields and the inherited constructor adds no class-specific setup. `Free` dispatches to the overridden destructor, which closes an active search before releasing the object.
-
-The object stores one Delphi `TSearchRec`, the last path/mask/attribute arguments, an `Exists` flag and a separate flag indicating whether a successful `FindFirst` handle still needs closing. Copy and move methods delegate to Unicode Windows `CopyFileExW` and `MoveFileExW` wrappers.
+The object stores one `TSearchRec`, the last path/mask/attribute arguments, an `Exists` flag and a separate flag indicating whether a successful `FindFirst` handle still needs closing.
 
 **Behaviour**
 
@@ -69,21 +70,13 @@ Search properties describe only the current entry. Calling `Next`, reading `Coun
 - Empty paths can resolve to the current-drive root. Bare single-file destinations raise while attempting to create an empty parent path.
 - Copy/move destinations may be replaced and batch effects are not rolled back.
 
-**Performance and concurrency**
-
-Enumeration and file operations are synchronous on the calling script thread. `Count` performs a complete remaining enumeration plus a second `FindFirst`; bulk operations block for every copied/moved byte. The object has no lock and is not safe for concurrent or asynchronous calls. Filesystem contents can change between enumeration and use, so metadata is advisory rather than a stable snapshot.
-
 **Related entries**
 
 - [`Files`](../../Variables/Helpers/Files.md) documents acquisition and ownership of this host object.
 - [`File` functions](../../Functions/File.md) provide stateless alternatives for several individual filesystem tasks.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `System.SysUtils.TSearchRec`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TSearchRec)
-- [Embarcadero DocWiki: `System.TObject.Create`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.TObject.Create)
-- [Free Pascal: `TSearchRec`](https://www.freepascal.org/docs-html/rtl/sysutils/tsearchrec.html)
-- [Free Pascal: `TObject.Create`](https://www.freepascal.org/docs-html/rtl/system/tobject.create.html)
 - [Microsoft Learn: `FindFirstFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findfirstfilew)
 - [Microsoft Learn: `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw)
 - [Microsoft Learn: `MoveFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw)

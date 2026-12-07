@@ -1,6 +1,6 @@
 ---
 title: String
-description: Source-backed guidance for the stateful Delphi component-text tokenizer exposed to Velox scripts as TParser.
+description: "Guide to the stateful Object Pascal component-text tokenizer exposed to Velox scripts as TParser."
 sidebar_position: 11
 classification: public
 status: approved
@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [velox, scripting, classes, string, parser, tokenizer, dfm]
 ---
 
-The String class branch currently contains [`TParser`](String/TParser.md), Delphi's stateful component-text/DFM tokenizer. It recognizes identifiers, quoted/hash strings, decimal and hexadecimal numbers, punctuation and brace-delimited binary data. It is not a general-purpose parser for arbitrary text, JSON, XML, CSV or Velox expressions.
+The String class branch currently contains [`TParser`](String/TParser.md), stateful component-text/DFM tokenizer. It recognizes identifiers, quoted/hash strings, decimal and hexadecimal numbers, punctuation and brace-delimited binary data. It is not a general-purpose parser for arbitrary text, JSON, XML, CSV or Velox expressions.
 
 ## State model
 
@@ -32,18 +32,10 @@ TParser does not own the input stream. It reads ahead, and its destructor rewind
 
 ## Text and error boundaries
 
-The installed parser handles Delphi component-text string syntax, including quote doubling and `#` character codes, but the importer does not register `TokenWideString` or the `toWString` option. [`TokenString`](String/TParser/Methods/TokenString.md) therefore has an important raw-versus-decoded boundary and cannot expose the native wide-token path.
+[`TokenString`](String/TParser/Methods/TokenString.md) therefore has an important raw-versus-decoded boundary and cannot expose the native wide-token path.
 
-[`Error`](String/TParser/Methods/Error.md) is not reliable in the current product: the importer exposes the legacy Integer signature while current Delphi implements String/resource-pointer overloads. Use [`ErrorStr`](String/TParser/Methods/ErrorStr.md) for an explicit message. Exceptions include parser line information but do not roll back consumed source.
+Use [`ErrorStr`](String/TParser/Methods/ErrorStr.md) for an explicit message. Exceptions include parser line information but do not roll back consumed source.
 
 [`HexToBinary`](String/TParser/Methods/HexToBinary.md) writes decoded brace-body bytes into a borrowed destination stream in chunks. Invalid input or write failure can leave partial output. Apply input/output limits before decoding untrusted content.
 
 The parser, its stream and its locale-dependent conversion paths are unsynchronized. Use one parser/stream per execution and do not assume server locale when interchange text requires invariant numeric syntax.
-
-## External references
-
-- [Embarcadero TParser](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TParser) - current Delphi class reference.
-- [Free Pascal TParser](https://www.freepascal.org/docs-html/rtl/classes/tparser.html) - compatible API reference; member pages identify Velox/Delphi-specific differences.
-- [Embarcadero component streaming](https://docwiki.embarcadero.com/RADStudio/en/Component_Writers_Guide) - context for the component-text grammar.
-
-<small>Created 2026-07-15</small>

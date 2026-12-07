@@ -13,7 +13,7 @@ keywords:
   - support
 ---
 
-`Unknown error` is the defensive fallback in the modified PascalScript compiler's error formatter. It does not describe an ordinary source-language condition and it is not the same as `Unknown identifier` or `Unknown type`.
+`Unknown error` is the defensive fallback in the modified Velox Scripting compiler's error formatter. It does not describe an ordinary source-language condition and it is not the same as `Unknown identifier` or `Unknown type`.
 
 ## Current Velox behaviour
 
@@ -41,17 +41,9 @@ A repository-wide source trace finds no normal compiler path that deliberately e
 
 No failing script example is provided because ordinary script source cannot intentionally select the formatter's default branch in the current build. Fabricating one would misrepresent a compiler/host fault as supported syntax behaviour. A minimal reproduction should be created only from a real occurrence and retained as support evidence.
 
-## Performance and concurrency
-
-The message is produced while formatting compilation output, not while executing a flow. It has no direct runtime or concurrency behaviour. Reproduction does not require an image-function test bed or production execution.
-
 ## Related reference
 
 - `Internal error` - the compiler deliberately reports an implementation failure with a code or exception detail.
 - `Unknown identifier` - a script name cannot be resolved.
 - `Unknown type` - a required type name cannot be resolved.
 - `Syntax error` - source tokens match no supported grammar at the current point.
-
-## External references
-
-No Free Pascal or Embarcadero page is linked because this is a defensive fallback specific to the shipped embedded PascalScript error formatter, not a Delphi language diagnostic with a user-code correction.

@@ -1,6 +1,6 @@
 ---
 title: "FileExists"
-description: "Reports whether a path resolves to an existing non-directory file using Delphi's default link-following behaviour."
+description: "Use FileExists to make a simple decision based on whether a path currently identifies a file, such as choosing whether to process an optional inbound file."
 sidebar_position: 15
 classification: public
 status: review-required
@@ -18,9 +18,11 @@ Function FileExists( const FileName : string) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Check for the input file before opening it.
   Value := FileExists('C:\Fictional\Inbound\order.csv');
 end;
 ```
@@ -43,13 +45,7 @@ The result is only a point-in-time check and does not reserve, lock or open the 
 
 ### Additional Technical Info
 
-`FileExists` reports whether `FileName` currently resolves to an existing file that is not a directory. The one-argument script signature does not expose Delphi's `FollowLink` option, so link following always uses the default `True`.
-
-The example uses a fictional path. It is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-Velox's wrapper calls installed `System.SysUtils.FileExists(FileName)` with default `FollowLink=True`. On Windows, the RTL first inspects attributes. It rejects directory attributes, follows reparse/symbolic-link targets with an opened handle, and uses `FindFirstFile` as a fallback for selected access, sharing or lock failures so some locked files are still recognised.
+`FileExists` reports whether `FileName` currently resolves to an existing file that is not a directory. The one-argument script signature does not expose `FollowLink` option, so link following always uses the default `True`.
 
 **Behaviour**
 
@@ -72,11 +68,7 @@ No persistent file-system change. The implementation can briefly open or enumera
 
 **Errors**
 
-Normal missing, inaccessible, invalid and directory cases return `False`. Argument conversion and unexpected platform/runtime failures can propagate.
-
-**Performance and concurrency**
-
-This is normally a metadata query but can perform handle or directory-search fallback operations. Remote paths can block. The function is safe to call concurrently but does not lock the file or make a later operation atomic.
+Normal missing, inaccessible, invalid and directory cases return `False`.
 
 **Remarks**
 
@@ -88,10 +80,5 @@ Where possible, attempt the real open/read/move operation and handle its result 
 - [`FileAge`](FileAge.md) retrieves a successful file's last-write timestamp.
 - [`FileLocked`](FileLocked.md) tests a specific access/lock condition through Velox code.
 - [`MatchesMask`](MatchesMask.md) performs lexical wildcard matching; it does not query storage.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.FileExists`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FileExists)
-- [Free Pascal `FileExists`](https://www.freepascal.org/docs-html/rtl/sysutils/fileexists.html) - compatible API context; installed Delphi/Windows link and fallback logic defines Velox behaviour.
 
 <small>Created 2026-07-15</small>

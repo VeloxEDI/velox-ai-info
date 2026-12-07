@@ -13,6 +13,7 @@ function CopyFiles(const aSourcePath, aSearchMask, aDestinationPath: string): Bo
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -56,21 +57,16 @@ The operation is not atomic as a group. Each successful copy is externally visib
 Use a dedicated approved staging destination, call `Close` in `finally`, and verify an expected file count/content in the surrounding process when “at least one copy” or completeness matters. Design retries as idempotent because partial replacement is expected on failure.
 
 ### Additional Technical Info
+
 `CopyFiles` synchronously copies the non-directory entries matching one Windows wildcard mask from one folder to another.
 
-**Implementation**
-
-Velox normalizes both folder strings with `IncludeTrailingPathDelimiter`. It requires `DirectoryExists(source)`, creates a missing destination with `ForceDirectories`, then calls the same object's `Search(source, mask, faAnyFile)`.
-
-For each current entry, it skips names `.` and `..` and skips any record with the `faDirectory` bit. Every other entry is copied as:
+It requires `DirectoryExists(source)`, creates a missing destination with [`ForceDirectories`](../../../../Functions/File/ForceDirectories.md), then calls the same object's `Search(source, mask, faAnyFile)`.
 
 ```Delphi
 CopyFileExW(source + FileName, destination + FileName, ..., flags = 0)
 ```
 
-If Windows returns false, Velox immediately raises an `EvxOSError` containing the source/destination text, numeric last-error code and system message. Otherwise it calls `Next`. On loop completion it sets the result true.
-
-Unlike `MoveFiles`, the successful path does **not** call `Close`.
+If Windows returns false, Velox immediately raises an `EvxOSError` containing the source/destination text, numeric last-error code and system message. On loop completion it sets the result true.
 
 **Edge cases and quirks**
 
@@ -94,9 +90,7 @@ The destination folder can be created. Zero or more destination files can be cre
 - The first native copy failure raises `EvxOSError`; previously copied files are not removed or restored.
 - Initial/continuation enumeration errors are collapsed, so the method can return `True` with no or only a partial set if `FindNext` fails independently of a copy.
 
-**Performance and concurrency**
-
-The method blocks and copies files sequentially, with work proportional to total copied bytes. It has no progress callback, timeout, cancellation, retry, checksum or synchronization. Files can change between enumeration and copy. Concurrent bulk/manual operations on the same helper corrupt its shared cursor contract.
+It has no progress callback, timeout, cancellation, retry, checksum or synchronization.
 
 **Related entries**
 
@@ -104,14 +98,8 @@ The method blocks and copies files sequentially, with work proportional to total
 - [`MoveFiles`](MoveFiles.md) uses the same enumeration/filter but moves and closes on normal completion.
 - [`Count`](../Properties/Count.md) can pre-count a search but is not a transaction guarantee.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `System.SysUtils.DirectoryExists`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.DirectoryExists)
-- [Embarcadero DocWiki: `System.SysUtils.ForceDirectories`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.ForceDirectories)
-- [Embarcadero DocWiki: `System.SysUtils.FindFirst`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FindFirst)
-- [Free Pascal: `DirectoryExists`](https://www.freepascal.org/docs-html/rtl/sysutils/directoryexists.html)
-- [Free Pascal: `ForceDirectories`](https://www.freepascal.org/docs-html/rtl/sysutils/forcedirectories.html)
-- [Free Pascal: `FindFirst`](https://www.freepascal.org/docs-html/rtl/sysutils/findfirst.html)
 - [Microsoft Learn: `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw)
 - [Microsoft Learn: `FindNextFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findnextfilew)
 

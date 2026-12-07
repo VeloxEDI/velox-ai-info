@@ -13,9 +13,11 @@ function ProcessErrorDir: String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ProcessErrorDir returns the configured error directory after default-directory and action/system tag expansion.
   if FileCon <> nil then
     Value := FileCon.ProcessErrorDir
   else
@@ -36,17 +38,14 @@ end;
 - The configured setter normally stores a trailing delimiter; this method does not repair one removed by the resolved template/value.
 
 ### Additional Technical Info
+
 `ProcessErrorDir` resolves the FileCon's stored [`ErrorDir`](../Properties/ErrorDir.md) template for the current execution context.
 
-**Implementation and use**
-
-The method copies the stored error-directory string, replaces `<DEFAULTDIR>` case-insensitively with the setup default file path captured at module initialisation, then processes action-local and general system/global/setup/date/secret/constant tags. Definition data-field tags are not processed.
+The method copies the stored error-directory string, replaces `<DEFAULTDIR>` case-insensitively with the setup default file path captured at module initialisation, then processes action-local and general system/global/setup/date/secret/constant tags.
 
 Native error routing uses the resolved value when its move-to-error latch is consumed. This call alone does not create the folder, test access/existence, set an error latch/status or move a file.
 
-**Performance and concurrency**
-
-This is string processing without filesystem I/O. Avoid repeated secret/tag lookups and unsynchronised evaluation on one shared FileCon.
+Avoid repeated secret/tag lookups and unsynchronised evaluation on one shared FileCon.
 
 **Related entries**
 

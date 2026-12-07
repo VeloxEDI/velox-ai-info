@@ -20,6 +20,7 @@ function ExtractHttpLinkLike(const aLike, aNotLike, aText: string): string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -45,9 +46,10 @@ end;
 | Result | `string` | First qualifying captured candidate in source order, preserving original case, or `''`. |
 
 ### Additional Technical Info
+
 `ExtractHttpLinkLike` scans text with Velox's fixed link-shaped regular expression, then returns the first match that starts with `aLike` and does **not** start with `aNotLike`. Both prefix comparisons ignore case. Empty string is returned when no candidate qualifies.
 
-The example is fictional and source-reviewed only. The names `aLike` and `aNotLike` do not mean SQL `LIKE`, wildcard or regular-expression patterns.
+The names `aLike` and `aNotLike` do not mean SQL `LIKE`, wildcard or regular-expression patterns.
 
 **Selection algorithm**
 
@@ -68,12 +70,8 @@ The first match satisfying that expression is returned. The exclusion is applied
 
 **Important empty-prefix trap**
 
-Do not pass `''` as `aNotLike` to mean “no exclusion.” Delphi `StartsWith('', True)` is true for every candidate, so the `not` condition is always false and the function always returns empty. Use a non-empty prefix that cannot match if exclusion is not needed, or use [`ExtractHttpLink`](ExtractHttpLink.md) for ordinary HTTP extraction.
+Do not pass `''` as `aNotLike` to mean “no exclusion.” `StartsWith('', True)` is true for every candidate, so the `not` condition is always false and the function always returns empty. Use a non-empty prefix that cannot match if exclusion is not needed, or use [`ExtractHttpLink`](ExtractHttpLink.md) for ordinary HTTP extraction.
 
 The same heuristic limitations as `ExtractHttpLink` apply: valid URIs can be truncated or missed; invalid candidates can be returned; and no URI, host, reachability or security validation occurs. If `aLike` is empty and the exclusion is non-empty, the first non-excluded match may be bare or FTP because the regular expression itself allows those forms.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.RegularExpressions.TRegEx.Matches`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.RegularExpressions.TRegEx.Matches)
 
 <small>Created 2026-07-15</small>

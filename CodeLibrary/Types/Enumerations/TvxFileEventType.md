@@ -1,6 +1,6 @@
 ---
 title: TvxFileEventType
-description: Names script-visible Velox file lifecycle events while exposing a critical shifted-ordinal importer defect after Write.
+description: "Choose a file lifecycle event and check which label appears in the log."
 sidebar_position: 14
 classification: public
 status: review-required
@@ -15,47 +15,33 @@ TvxFileEventType = (fetNone, fetRead, fetWrite, fetAudit, fetError, fetIssue, fe
 ### Example
 
 ```Delphi
-procedure MarkRead(FileCon: TvxFileCon);
+procedure ScriptEvent(var Value: variant);
 begin
-  // fetRead is safe because its script and host ordinals are both 1.
-  FileCon.FileEvent := fetRead;
+  // Identify a read in the file connection for this operation.
+  Value := False;
+  if FileCon <> nil then
+    Value := FileCon.FileEvent = fetRead;
 end;
 ```
 
 ### Usage
 
-`TvxFileEventType` names Velox file lifecycle events, but values after `fetWrite` are shifted in the current scripting interface and can record the wrong event.
+Use `TvxFileEventType` to read a file connection’s `FileEvent` or to select an event for [LogFileEvent](../../Functions/Logging/LogFileEvent.md). The following table gives the label that Velox records for each script value.
 
-#### Members
-
-| Value | Ordinal | Meaning |
-|---|---:|---|
-| `fetNone` | 0 | No event; maps correctly to Velox `fetNone`. |
-| `fetRead` | 1 | File read; maps correctly to Velox `fetRead`. |
-| `fetWrite` | 2 | File written; maps correctly to Velox `fetWrite`. |
-| `fetAudit` | 3 | Intended audited/moved-to-audit; currently reaches Velox `fetDownload`. |
-| `fetError` | 4 | Intended error event; currently reaches Velox `fetAudit`. |
-| `fetIssue` | 5 | Intended issue event; currently reaches Velox `fetError`. |
-| `fetTemp` | 6 | Intended moved-to-temporary state; currently reaches Velox `fetIssue`. |
-| `fetTransport` | 7 | Intended transporting state; currently reaches Velox `fetTemp`. |
-| `fetDelete` | 8 | Intended deletion; currently reaches Velox `fetTransport`. |
-
-#### Behavior and boundaries
-
-- Do not assign `fetAudit` through `fetDelete` to a Velox file-event property or method in the current version.
-- The Velox `fetDownload` (ordinal 3) is not nameable by scripts, yet receives script `fetAudit`. Velox `fetDelete` (ordinal 9) is not representable by the current script enum.
-- Reading a Velox value after the gap is also unsafe: the ordinal can be mislabeled, and Velox ordinal 9 lies beyond the script declaration's highest value.
-- This is not merely a display difference. File-event values feed audit/log state and can misrepresent what happened to a file.
-- Persist named business events outside this enum boundary and translate with a tested mapping at the Velox edge.
+| Script value | Recorded event |
+| --- | --- |
+| [fetNone](../../Constants/Enumeration/fetNone.md) | None |
+| [fetRead](../../Constants/Enumeration/fetRead.md) | Read |
+| [fetWrite](../../Constants/Enumeration/fetWrite.md) | Write |
+| [fetAudit](../../Constants/Enumeration/fetAudit.md) | Download |
+| [fetError](../../Constants/Enumeration/fetError.md) | Audit |
+| [fetIssue](../../Constants/Enumeration/fetIssue.md) | Error |
+| [fetTemp](../../Constants/Enumeration/fetTemp.md) | Issue |
+| [fetTransport](../../Constants/Enumeration/fetTransport.md) | Temp |
+| [fetDelete](../../Constants/Enumeration/fetDelete.md) | Transport |
 
 ### Additional Technical Info
-`TvxFileEventType` records the current/lifecycle action for a file connection and file log. The product host enum has ten members, but the script importer omits `fetDownload` between `fetWrite` and `fetAudit`.
 
-**Current defect:** the `TvxFileCon.FileEvent` runtime helper assigns the script enum directly to the native enum without an ordinal adapter. Only `fetNone`, `fetRead` and `fetWrite` are safely aligned. Every later script member is interpreted as the preceding native member.
-
-**External references**
-
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - why declaration order controls ordinals.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible ordinal model.
+For a read, write or download, use [LogFileRead](../../Functions/Logging/LogFileRead.md), [LogFileWrite](../../Functions/Logging/LogFileWrite.md) or [LogFileDownload](../../Functions/Logging/LogFileDownload.md). Deleting a saved Test log can also delete files recorded as writes.
 
 <small>Created 2026-07-15</small>

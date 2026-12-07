@@ -15,28 +15,23 @@ TBytes = array of Byte
 ### Example
 
 ```Delphi
-procedure BuildHeader(var Data: TBytes);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TBytes;
 begin
+  // TBytes stores a zero-based managed sequence of raw 8-bit values for binary Velox data boundaries.
   SetLength(Data, 4);
   Data[0] := $56; // V
   Data[1] := $58; // X
   Data[2] := 1;   // version
   Data[3] := 0;   // flags
+  Value := Length(Data);
 end;
 ```
 
 ### Usage
 
 `TBytes` stores a zero-based managed sequence of raw 8-bit values for binary Velox data boundaries.
-
-#### Allocation and indexing
-
-- `SetLength(Data, N)` allocates `N` byte elements. New elements are initialized to zero.
-- `Length(Data)` returns the byte count, not a character count or encoded-text length.
-- For a nonempty buffer, valid indexes are `0 .. High(Data)`. An empty buffer has `High(Data) = -1`.
-- Shrinking preserves the first `N` bytes. Growing preserves existing bytes and adds zero-valued bytes.
-- A negative requested length is silently clamped to zero by the current Velox scripting runtime. Pass zero explicitly when clearing.
-- Out-of-range reads or writes raise a Velox scripting range error; validate external offsets and lengths before indexing.
 
 #### Binary and text boundaries
 
@@ -56,17 +51,12 @@ After assigning one `TBytes` variable to another, changing an element through ei
 Memory use is proportional to the requested byte count, and several helper functions read complete payloads into memory. Validate file sizes, decoded Base64 sizes and decompression limits before allocating. Velox releases the array automatically after it is no longer used.
 
 ### Additional Technical Info
-`TBytes` is the script-visible dynamic byte-buffer type registered by the modified PascalScript compiler. Each element is an unsigned [`Byte`](../DataTypes/Byte.md) in the range 0..255. Array positions are zero-based.
+
+`TBytes` is the dynamic byte-buffer type registered by the modified Velox Scripting compiler. Each element is an unsigned [`Byte`](../DataTypes/Byte.md) in the range 0..255. Array positions are zero-based.
 
 **Related Code Library entries**
 
 - [Byte](../DataTypes/Byte.md) - element range and conversion rules.
 - [Arrays](../Arrays.md) - shared dynamic-array behavior and interchange guidance.
-
-**External references**
-
-- [Embarcadero System.TBytes](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TBytes) - Delphi byte-array alias.
-- [Embarcadero structured types](https://docwiki.embarcadero.com/RADStudio/Athens/en/Structured_Types_%28Delphi%29) - dynamic-array indexing, sharing and lifetime.
-- [Free Pascal dynamic arrays](https://www.freepascal.org/docs-html/ref/refsu14.html) - compatible zero-based array model.
 
 <small>Created 2026-07-15</small>

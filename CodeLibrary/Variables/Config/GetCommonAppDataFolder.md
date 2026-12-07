@@ -18,9 +18,11 @@ Function GetCommonAppDataFolder : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Re-resolves and attempts to create the configured machine-wide Velox application-data root.
   Value := GetCommonAppDataFolder;
 end;
 ```
@@ -33,11 +35,9 @@ Use `GetCommonAppDataFolder` to resolve the instance’s configured root and att
 
 The configured folder text comes from startup. When it is rooted, the function uses its full path directly. For a relative folder, it obtains Windows common application data and appends the folder name. A failed Windows folder lookup returns `C:\ProgramData\Velox\`. A returned path can still be absent or inaccessible to the current Windows account.
 
-**Official references**
+**Further reading**
 
 - [Microsoft: SHGetFolderPath](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpatha)
 - [Microsoft: CSIDL_COMMON_APPDATA](https://learn.microsoft.com/en-us/windows/win32/shell/csidl)
-- [Embarcadero: ForceDirectories](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.ForceDirectories)
-- [Free Pascal: ForceDirectories](https://www.freepascal.org/docs-html/rtl/sysutils/forcedirectories.html) (compatibility reference)
 
 <small>Created 2026-07-19</small>

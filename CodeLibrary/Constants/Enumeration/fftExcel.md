@@ -15,8 +15,14 @@ fftExcel = 5
 ### Example
 
 ```Delphi
-procedure NormalizeLegacyExcel(FileDef: TvxFileDef);
+procedure ScriptEvent(var Value: variant);
+var
+  FileDef: TvxFileDef;
 begin
+  // Retains the legacy Excel file-type ordinal but is immediately normalized to fftExcelFile by current File Definition code.
+  // Use this in a Map with a file source Definition.
+  FileDef := Source;
+  if FileDef = nil then Exit;
   FileDef.FileType := fftExcel;
   // Reading FileType now returns fftExcelFile, not fftExcel.
 end;
@@ -27,6 +33,7 @@ end;
 Retains the legacy Excel file-type ordinal but is immediately normalised to fftExcelFile by current File Definition code.
 
 ### Additional Technical Info
+
 `fftExcel` is ordinal 5 of [`TvxFileType`](../../Types/Enumerations/TvxFileType.md) and is retained solely for legacy compatibility. The native display array labels it `OLD`, and its data-type mapping points to `fdtExcelFile`.
 
 The [`TvxFileDef.FileType`](../../Classes/Modules/TvxFileDef/Properties/FileType.md) setter immediately rewrites this value to [`fftExcelFile`](fftExcelFile.md). The File Definition transfer/copy path performs the same normalization for older stored objects. Concrete engine creation and module-class selection contain branches for `fftExcelFile`, not `fftExcel`.
@@ -40,8 +47,6 @@ Consequences:
 - Do not persist the ordinal as an external contract. A normalized save may legitimately change 5 to 3 without changing the selected engine.
 
 Changing to this member can still trigger receiver-specific configuration effects before/after normalization; review Excel settings and data views. The constant itself performs no file conversion and does not rewrite an existing workbook.
-
-The example demonstrates source-defined normalization and was not executed; no workbook, migration, runtime or image-function test was run.
 
 **Related Code Library entries**
 

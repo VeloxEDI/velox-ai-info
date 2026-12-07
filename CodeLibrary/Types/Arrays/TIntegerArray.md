@@ -15,13 +15,18 @@ TIntegerArray = array of LongInt
 ### Example
 
 ```Delphi
-function TotalValues(const Values: TIntegerArray): Int64;
+procedure ScriptEvent(var Value: variant);
 var
   I: Integer;
+  Values: TIntegerArray;
 begin
-  Result := 0;
+  // TIntegerArray stores a zero-based managed sequence of signed 32-bit integer values in Velox scripts.
+  SetLength(Values, 2);
+  Values[0] := 3;
+  Values[1] := 4;
+  Value := 0;
   for I := 0 to High(Values) do
-    Result := Result + Values[I];
+    Value := Value + Values[I];
 end;
 ```
 
@@ -29,15 +34,9 @@ end;
 
 `TIntegerArray` stores a zero-based managed sequence of signed 32-bit integer values in Velox scripts.
 
-#### Allocation and indexing
+- External counts must be checked before allocation.
 
-- `SetLength(Values, N)` sets the element count. Newly added elements are initialized to 0.
-- Valid indexes are zero through `Length(Values) - 1`; the integer stored at an index has no relationship to that index.
-- Shrinking retains the first `N` values. Clearing with length zero yields an empty managed array.
-- External counts must be checked before allocation. Multiplication, accumulation and narrowing can overflow even when every individual element is valid.
-- An out-of-range index raises a Velox scripting range error. Do not use an element value as an index without a separate bounds check.
-
-The example accumulates into `Int64` so that adding multiple valid 32-bit elements has a wider result. The caller must still define its acceptable count and total range.
+The caller must still define its acceptable count and total range.
 
 #### Assignment and mutation
 
@@ -46,17 +45,12 @@ Array assignment does not immediately copy all elements. Changing `CopyOfValues[
 Do not assume that a `TIntegerArray` is sorted, unique or stable unless the function returning it explicitly guarantees those properties.
 
 ### Additional Technical Info
-`TIntegerArray` is registered by the Velox common scripting importer as `array of Integer`. The generated declaration displays `LongInt` because public PascalScript [`Integer`](../DataTypes/Integer.md) is a signed 32-bit alias of `LongInt`; the two declarations describe the same current element representation.
+
+`TIntegerArray` is registered by the Velox common scripting importer as `array of Integer`. The generated declaration displays `LongInt` because public Velox Scripting [`Integer`](../DataTypes/Integer.md) is a signed 32-bit alias of `LongInt`; the two declarations describe the same current element representation.
 
 **Related Code Library entries**
 
 - [Integer](../DataTypes/Integer.md) - signed 32-bit element behavior.
 - [Arrays](../Arrays.md) - shared dynamic-array behavior and safe-copy guidance.
-
-**External references**
-
-- [Embarcadero structured types](https://docwiki.embarcadero.com/RADStudio/Athens/en/Structured_Types_%28Delphi%29) - dynamic arrays and valid indexes.
-- [Embarcadero System.SetLength](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SetLength) - resize and element initialization.
-- [Free Pascal dynamic arrays](https://www.freepascal.org/docs-html/ref/refsu14.html) - compatible allocation and indexing model.
 
 <small>Created 2026-07-15</small>

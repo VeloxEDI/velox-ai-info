@@ -15,12 +15,16 @@ TStringArray = array of String
 ### Example
 
 ```Delphi
-procedure BuildColumns(var Columns: TStringArray);
+procedure ScriptEvent(var Value: variant);
+var
+  Columns: TStringArray;
 begin
+  // TStringArray stores an ordered zero-based sequence of managed Unicode strings for Velox text operations.
   SetLength(Columns, 3);
   Columns[0] := 'OrderNumber';
   Columns[1] := '';
   Columns[2] := 'Amount';
+  Value := Length(Columns);
 end;
 ```
 
@@ -48,17 +52,12 @@ This distinction matters to delimited data and configuration lists: a blank fiel
 Array assignment does not immediately copy all elements. Replacing an element through one variable can be visible through the other. Changing the length can separate the arrays, but a same-length `SetLength` call does not. Copy each element into a separately allocated destination when independent editing is required.
 
 ### Additional Technical Info
+
 `TStringArray` is registered by the Velox common-string scripting importer. Every element is the current managed Unicode [`String`](../DataTypes/String.md) type, and array indexes are zero-based.
 
 **Related Code Library entries**
 
 - [String](../DataTypes/String.md) - Unicode element semantics and encoding boundaries.
 - [Arrays](../Arrays.md) - shared dynamic-array behavior and safe-copy guidance.
-
-**External references**
-
-- [Embarcadero structured types](https://docwiki.embarcadero.com/RADStudio/Athens/en/Structured_Types_%28Delphi%29) - dynamic-array assignment, bounds and lifetime.
-- [Embarcadero System.SetLength](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SetLength) - resize and initialization contract.
-- [Free Pascal dynamic arrays](https://www.freepascal.org/docs-html/ref/refsu14.html) - compatible managed-array model.
 
 <small>Created 2026-07-15</small>

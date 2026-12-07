@@ -13,9 +13,11 @@ property Database: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Reads or changes the driver-specific database/catalog name stored on this Velox connection module.
   if DBCon <> nil then
     Value := DBCon.Database
   else
@@ -35,19 +37,14 @@ Reads or changes the driver-specific database/catalog name stored on this Velox 
 - Reading can expose infrastructure naming; avoid returning it to untrusted clients unnecessarily.
 
 ### Additional Technical Info
+
 `Database` is the stored database/catalog value applied when Velox configures a new database session.
 
 The exact syntax and whether the field is required depend on the configured driver/database type. A new generic module defaults to empty; default system modules can load the value from global connection configuration.
 
-**Implementation and behaviour**
+On connect, Velox processes tags in the value with no action-locals list and passes the result into driver parameter setup.
 
-The getter/setter directly read/write the module field. On connect, Velox processes tags in the value with no action-locals list and passes the result into driver parameter setup.
-
-Assignment performs no validation, connection, disconnection or module save. If SQLDATA is already connected, ConnectDatabase returns success without reapplying parameters, so the current session remains on its existing database until an intentional safe disconnect/reconnect/reacquisition.
-
-**Performance and concurrency**
-
-Field access is constant-time. Reconfiguration is not synchronised as a script-level atomic reconnect operation.
+If SQLDATA is already connected, ConnectDatabase returns success without reapplying parameters, so the current session remains on its existing database until an intentional safe disconnect/reconnect/reacquisition.
 
 **Related entries**
 

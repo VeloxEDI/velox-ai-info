@@ -15,9 +15,13 @@ Type_SupplierASN = 2
 ### Example
 
 ```Delphi
-function IsSupplierASN(const ASNType: Variant): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  ASNType: Variant;
 begin
-  Result := (not VarIsNull(ASNType)) and (ASNType = Type_SupplierASN);
+  // Type_SupplierASN identifies canonical Velox ASN type 2 for an ASN in the supplier-direction vocabulary.
+  ASNType := Value;
+  Value := (not VarIsNull(ASNType)) and (ASNType = Type_SupplierASN);
 end;
 ```
 
@@ -26,6 +30,7 @@ end;
 `Type_SupplierASN` identifies canonical Velox ASN type 2 for an ASN in the supplier-direction vocabulary.
 
 ### Additional Technical Info
+
 `Type_SupplierASN` is the canonical Velox ASN type number `2`, paired with [`Type_SupplierASN_String`](Type_SupplierASN_String.md), `SupplierASN`.
 
 Prefer it to the deprecated alias [`ASN_Type_SupplierASN`](ASN_Type_SupplierASN.md). The compiled numeric value is the same; replacing the legacy name is a source-maintenance change.
@@ -35,7 +40,5 @@ Prefer it to the deprecated alias [`ASN_Type_SupplierASN`](ASN_Type_SupplierASN.
 The classification does not by itself establish an EDI message standard, transport, trading-party identity or validation result. Those come from the containing Velox flow/data contract.
 
 Number 2 is reused by many unrelated type/status families. Never infer interchangeability from the integer alone.
-
-Reading the constant has no side effects. The example is source-reviewed only.
 
 <small>Created 2026-07-15</small>

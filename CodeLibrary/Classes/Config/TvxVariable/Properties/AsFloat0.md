@@ -13,9 +13,11 @@ property AsFloat0: Double read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // AsFloat0 returns zero when the variable is blank; otherwise it returns the same value as AsFloat.
   Locals['OptionalAmount'].AsString := '';
   Value := Locals['OptionalAmount'].AsFloat0;
 end;
@@ -26,6 +28,7 @@ end;
 `AsFloat0` returns zero when the variable is blank; otherwise it returns the same value as `AsFloat`. Assigning it sets `AsFloat`.
 
 ### Additional Technical Info
+
 On read, `AsFloat0` first obtains [`AsStringTrim`](AsStringTrim.md). If that is empty it returns zero; otherwise it reads [`AsFloat`](AsFloat.md). Those are two separately locked snapshots, so another thread can change Value between them.
 
 Nonempty invalid text still becomes zero because AsFloat catches failed coercion. Thus empty, whitespace, invalid content and numeric zero are indistinguishable in the result.

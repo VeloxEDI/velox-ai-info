@@ -17,6 +17,7 @@ Type_GateOut = 2
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -39,15 +40,12 @@ end;
 | Data field | `ContainerMove.MovementTypeNum` |
 
 ### Additional Technical Info
-`Type_GateOut` is the script-visible `LongInt` identifier for the **Gate Out** container-movement type. Its fixed value is `2`, paired with [`Type_GateOut_String`](./Type_GateOut_String.md).
+
+`Type_GateOut` is the `LongInt` identifier for the **Gate Out** container-movement type. Its fixed value is `2`, paired with [`Type_GateOut_String`](./Type_GateOut_String.md).
 
 It identifies a movement type only. It does not create a `ContainerMove`, record a physical gate event, validate a container or trigger a workflow.
 
-**Implementation**
-
-Velox declares and registers fixed value `2`. The numeric name is in the Velox tag map, so `<!Type_GateOut!>` expands to `2`. No container-movement type converter is registered.
-
-Fresh-build VxData inserts application-1 `ContainerMove_Type` row `2` with Code `GateOut` and Description `Gate Out`; `ContainerMove.MovementTypeNum` references the identity-keyed table.
+Velox declares and registers fixed value `2`.
 
 **Behaviour**
 
@@ -59,7 +57,7 @@ Use the numeric value only when the target deployment retains the seeded row ide
 - The code has no space (`GateIn`/`GateOut`), while the seeded Description contains a space.
 - The tag expansion produces the number `2`, not the code `GateOut`.
 - Reading a type does not prove that a container crossed a gate or that an event row exists.
-- PascalScript retains no movement-type domain after the integer/string is evaluated; values 1 and 2 overlap other families.
+- Velox Scripting retains no movement-type domain after the integer/string is evaluated; values 1 and 2 overlap other families.
 
 **Side effects**
 
@@ -67,15 +65,11 @@ Reading `Type_GateOut`, comparing it, or expanding its tag has no I/O or state-c
 
 **Errors**
 
-Reading the constant does not raise an error. Persisting a number that does not identify a row in the target deployment can fail the `MovementTypeNum` foreign key.
-
-**Performance and concurrency**
-
-This is immutable compiled metadata. Access is constant-time; database identity and movement concurrency belong to caller operations.
+Persisting a number that does not identify a row in the target deployment can fail the `MovementTypeNum` foreign key.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. It does not create or process a container movement.
+It does not create or process a container movement.
 
 **Related entries**
 

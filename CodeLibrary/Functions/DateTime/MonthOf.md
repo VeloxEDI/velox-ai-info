@@ -19,6 +19,7 @@ Function MonthOf(const AValue: TDateTime): Word
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -61,34 +62,12 @@ A `Word` from 1 for January through 12 for December.
 Use the month-name helpers only when converting locale-specific text. `MonthOf` itself is independent of locale.
 
 ### Additional Technical Info
+
 `MonthOf` returns the calendar month number encoded in a `TDateTime`, where January is 1 and December is 12.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MonthOf`. It calls `DecodeDate`, retains the decoded month and discards the year and day outputs.
-
-**Side effects**
-
-None.
-
-**Errors**
-
-Velox does not catch or translate date decode exceptions.
-
-**Performance and concurrency**
-
-Constant-time calendar decoding with no external I/O or shared mutable state.
 
 **Related entries**
 
 - [`MonthOfTheYear`](MonthOfTheYear.md) is an exact alias.
 - [`MonthNoFromLongName`](MonthNoFromLongName.md) maps a locale-specific name to the same numeric domain.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MonthOf`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MonthOf)
-- [Free Pascal `MonthOf`](https://www.freepascal.org/docs-html/rtl/dateutils/monthof.html)
 
 <small>Created 2026-07-15</small>

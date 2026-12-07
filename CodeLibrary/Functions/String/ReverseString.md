@@ -1,6 +1,6 @@
 ---
 title: "ReverseString"
-description: "Returns text in reverse UTF-16 code-unit order using Delphi's direct StrUtils implementation."
+description: "Use ReverseString to reverse the UTF-16 code units in a string."
 sidebar_position: 48
 classification: public
 status: review-required
@@ -18,10 +18,15 @@ Function ReverseString( const AText : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := ReverseString('ABC-123'); // 321-CBA
+  // Use the text from the incoming record.
+  InputText := 'ABC-123';
+  Value := ReverseString(InputText); // 321-CBA
 end;
 ```
 
@@ -34,9 +39,8 @@ Use `ReverseString` to reverse the UTF-16 code units in a string. It is suitable
 `AText` is not modified.
 
 ### Additional Technical Info
-`ReverseString` allocates a result with the same Delphi `Length` as `AText`, then copies source positions from `High(AText)` down to `Low(AText)`. It reverses UTF-16 `Char` code units, not user-perceived Unicode characters.
 
-The example is fictional and source-reviewed only.
+`ReverseString` allocates a result with the same `Length` as `AText`, then copies source positions from `High(AText)` down to `Low(AText)`. It reverses UTF-16 `Char` code units, not user-perceived Unicode characters.
 
 **Important Unicode behavior**
 
@@ -46,14 +50,5 @@ The example is fictional and source-reviewed only.
 - Applying `ReverseString` twice restores the original code-unit sequence, even when the once-reversed intermediate text is not valid/meaningful Unicode.
 
 Use this function for code-unit-oriented ASCII or controlled BMP text. It is not a locale-aware reversal, word reversal or grapheme-cluster reversal.
-
-**Performance and concurrency**
-
-Runtime is linear in UTF-16 length with one result allocation. No shared state is read.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.StrUtils.ReverseString`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.StrUtils.ReverseString)
-- [Free Pascal: `StrUtils.ReverseString`](https://www.freepascal.org/docs-html/rtl/strutils/reversestring.html) - compatible code-unit-oriented intent; implementation details may differ.
 
 <small>Created 2026-07-15</small>

@@ -15,9 +15,15 @@ property RecordCount: Cardinal read;
 ### Example
 
 ```Delphi
-function RowCount(const View: TdaSQLQueryDataView): Cardinal;
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaSQLQueryDataView;
 begin
-  Result := View.RecordCount;
+  // Read the concrete active client dataset's materialized record count as an unsigned Cardinal, with lifecycle and sentinel-conversion caveats.
+  // Run in a Map event where Dataview is a database-backed view.
+  View := Dataview;
+  if View = nil then Exit;
+  Value := View.RecordCount;
 end;
 ```
 
@@ -30,17 +36,11 @@ end;
 - For simple traversal prefer EOF loops and avoid repeated count reads in hot paths.
 
 ### Additional Technical Info
+
 `RecordCount` exposes the record count of the `TvxClientDataSet` owned by the concrete DataView.
 
-#### Source-backed behaviour
+SQL/CDS descendants return `FQuery.RecordCount`/`Query.RecordCount`. `TCustomClientDataSet.GetRecordCount` requires an active dataset and asks DSBase for the count.
 
-The hidden getter is abstract. SQL/CDS descendants return `FQuery.RecordCount`/`Query.RecordCount`. `TCustomClientDataSet.GetRecordCount` requires an active dataset and asks DSBase for the count. Velox SQL datasets normally fetch the complete result on open; file/CDS views are locally materialized, so the count ordinarily represents the complete current client view.
-
-The script property is unsigned while Delphi's underlying count is signed. It cannot represent negative sentinel values faithfully; under different range-check contexts such a value can raise or appear as a very large Cardinal. The concrete active client getter normally returns a non-negative count, but inactive access raises before a useful value is produced. Filters/ranges and deletions affect what is counted.
-
-#### Official terminal references
-
-- [Embarcadero: TDataSet.RecordCount](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.RecordCount)
-- [Free Pascal: TDataSet.RecordCount](https://www.freepascal.org/docs-html/current/fcl/db/tdataset.recordcount.html)
+It cannot represent negative sentinel values faithfully; under different range-check contexts such a value can raise or appear as a very large Cardinal. The concrete active client getter normally returns a non-negative count, but inactive access raises before a useful value is produced.
 
 <small>Created 2026-07-15</small>

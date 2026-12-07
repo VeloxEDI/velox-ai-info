@@ -13,9 +13,11 @@ procedure GetFilenames(const aList: TStrings)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Clears a supplied string list and fills it with the base names from the current and remaining entries while exhausting the shared search cursor.
   Files.Search('C:\VeloxExamples\Inbound', '*.csv', 0);
   try
     Files.GetFilenames(List);
@@ -51,11 +53,10 @@ After normal completion, `Exists` is false. The method neither restarts the sear
 Errors while clearing or adding to the supplied list are raised to the script. Directory-enumeration failures are not raised. Always call `Close` in a `finally` block so the search is released even after an error.
 
 ### Additional Technical Info
+
 `GetFilenames` replaces a supplied string list with the names from the helper's current entry through the end of its active search.
 
-**Implementation**
-
-The method calls `aList.Clear` unconditionally. While `Exists` is true, it adds the current [`FileName`](../Properties/FileName.md) and calls [`Next`](Next.md). It uses only the base name stored in `TSearchRec`; it does not combine the original path, sort, deduplicate or inspect file contents.
+The method calls `aList.Clear` unconditionally. While `Exists` is true, it adds the current [`FileName`](../Properties/FileName.md) and calls [`Next`](Next.md).
 
 **Edge cases and quirks**
 
@@ -72,20 +73,9 @@ The method calls `aList.Clear` unconditionally. While `Exists` is true, it adds 
 
 The supplied list is cleared and repopulated. The shared file cursor is consumed. No file is modified.
 
-**Performance and concurrency**
-
-The operation performs one `Add` and one native enumeration step per remaining entry, with memory proportional to the accumulated names. Neither the helper nor the list is synchronized; do not share them with concurrent/asynchronous script work.
-
 **Related entries**
 
 - [`Count`](../Properties/Count.md) consumes the same remaining range but then restarts the stored search.
 - [`Search`](Search.md) controls which names can be included.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.TSearchRec`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TSearchRec)
-- [Embarcadero DocWiki: `System.SysUtils.FindNext`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FindNext)
-- [Free Pascal: `TSearchRec`](https://www.freepascal.org/docs-html/rtl/sysutils/tsearchrec.html)
-- [Free Pascal: `FindNext`](https://www.freepascal.org/docs-html/rtl/sysutils/findnext.html)
 
 <small>Created 2026-07-15</small>

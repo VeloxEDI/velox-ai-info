@@ -15,9 +15,19 @@ TIdAttachmentFile = class(TIdAttachment)
 ### Example
 
 ```Delphi
-procedure ExportIfAvailable(const Attachment: TIdAttachmentFile;
-  const ApprovedDestination: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Attachment: TIdAttachmentFile;
+  ApprovedDestination: String;
 begin
+  // Implements a file-backed mail attachment as either a live outgoing source path or a destructor-managed received temporary file.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  if not (Email.MessageParts.Items[0] is TIdAttachmentFile) then Exit;
+  Attachment := TIdAttachmentFile(Email.MessageParts.Items[0]);
+  if Attachment = nil then Exit;
+  ApprovedDestination := 'C:\Example\Work\sample.txt';
   if not Attachment.AttachmentBlocked then
     Attachment.SaveToFile(ApprovedDestination);
 end;
@@ -36,6 +46,7 @@ Do **not** assign it on a received or otherwise temporary attachment. The hidden
 On an outgoing non-temporary attachment, path reassignment changes the future byte source but leaves display `FileName` and MIME `ContentType` stale. Prefer creating/attaching the intended file through the owning mail API rather than mutating this property.
 
 ### Additional Technical Info
+
 `TIdAttachmentFile` is the normal concrete, file-backed implementation of [`TIdAttachment`](TIdAttachment.md). It appears in two operational states that look similar through the script API but have different storage and cleanup contracts.
 
 | State | Backing behavior |
@@ -49,7 +60,7 @@ Attachments are normally owned by a `TIdMessage.MessageParts` collection. A valu
 
 Velox's native `TvxEmail.AttachFile` helper first checks that the supplied file exists, constructs `TIdAttachmentFile` in the message's parts collection, and returns the borrowed item. It returns nil when the file is absent and also catches any constructor exception and converts it to nil. Construction records the full argument in [`StoredPathName`](TIdAttachmentFile/Properties/StoredPathName.md), extracts only its base name into inherited `FileName`, and infers `ContentType` from that base name.
 
-No byte copy or content snapshot occurs. If the source changes, disappears or becomes locked before encoding/sending, later attachment access observes that new state or fails. Keep the source stable for the whole mail operation and never assume an earlier `FileExists` check reserves it.
+No byte copy or content snapshot occurs. If the source changes, disappears or becomes locked before encoding/sending, later attachment access observes that new state or fails. Keep the source stable for the whole mail operation and never assume an earlier [`FileExists`](../../Functions/File/FileExists.md) check reserves it.
 
 #### Loading received or replacement content
 
@@ -63,15 +74,13 @@ Inherited [`SaveToStream`](TIdAttachment/Methods/SaveToStream.md) opens the curr
 
 The block flag is not a live `FileExists` property. An outgoing missing file can still show false; a path reassignment can leave a prior true value stale. Stream saving also does not short-circuit on the flag.
 
-Local paths can expose or overwrite any file available to the Velox service identity. Apply canonical-path/root policies outside these low-level methods and avoid logging `StoredPathName` where host topology is sensitive. Operations are synchronous, non-transactional and not thread-safe; object state and files must remain stable throughout transfer and cleanup.
+Local paths can expose or overwrite any file available to the Velox service identity. Apply canonical-path/root policies outside these low-level methods and avoid logging `StoredPathName` where host topology is sensitive.
 
-The source-reviewed example checks the one exposed blocked indicator before export. Normal return still requires application-level confirmation of the expected output. No filesystem or mail operation was executed by the documentation workflow.
+Normal return still requires application-level confirmation of the expected output.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdAttachmentFile.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachmentFile.pas) - upstream descendant context; Velox's bundled copy contains material modifications described above.
 - [Indy upstream: `IdAttachment.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachment.pas) - inherited complete-content transfer contract.
-- [Embarcadero DocWiki: `System.Classes.TFileStream`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TFileStream) - Delphi backing-stream reference.
-- [Free Pascal: `TFileStream`](https://www.freepascal.org/docs-html/rtl/classes/tfilestream.html) - compatible file-stream context only.
 
 <small>Created 2026-07-15</small>

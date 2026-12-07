@@ -18,6 +18,7 @@ Function StringIndex( const aString : String; const aCases : TStringArray; const
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -44,9 +45,10 @@ Current Velox reverses the declared flag: pass `True` for case-insensitive match
 Duplicate matching entries return the lowest index. Substrings do not match; both complete strings are compared.
 
 ### Additional Technical Info
+
 `StringIndex` returns the zero-based position of the first array element equal to `aString`, or `-1` when no element matches. The current implementation reverses the meaning of `aCaseSensitive`.
 
-The example is fictional and source-reviewed only. It deliberately demonstrates the flag defect.
+It deliberately demonstrates the flag defect.
 
 **Actual case behavior**
 
@@ -56,16 +58,5 @@ The example is fictional and source-reviewed only. It deliberately demonstrates 
 | `False` | `SameStr(aString, aCases[i])` | Case-sensitive. |
 
 This is not only a documentation naming issue; the branches in the product source call the opposite helper.
-
-**Performance and concurrency**
-
-Elements are compared sequentially until a match. Runtime is proportional to the number and length of candidates. The function does not mutate the array or shared Velox state.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.SameText`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.SameText)
-- [Embarcadero DocWiki: `System.SysUtils.SameStr`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.SameStr)
-- [Free Pascal: `SameText`](https://www.freepascal.org/docs-html/rtl/sysutils/sametext.html) - compatibility context.
-- [Free Pascal: `SameStr`](https://www.freepascal.org/docs-html/rtl/sysutils/samestr.html) - compatibility context.
 
 <small>Created 2026-07-15</small>

@@ -15,8 +15,14 @@ mfFlagged = 1
 ### Example
 
 ```Delphi
-procedure MarkForAttentionLocally(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // MfFlagged represents the IMAP Flagged system flag for a mailbox message marked for special attention.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Flags := Message.Flags + [mfFlagged];
 end;
 ```
@@ -35,17 +41,12 @@ end;
 Use the flag only as a mailbox attention marker. Put business workflow state in governed data when it needs stronger semantics, audit history or cross-mailbox portability.
 
 ### Additional Technical Info
-`mfFlagged` maps to IMAP `\Flagged` and represents a server/client marker for urgent or special attention. The meaning beyond that general contract is mailbox-policy or user-interface specific.
 
-The example updates only the in-memory [`TIdMessageFlagsSet`](../../Types/Sets/TIdMessageFlagsSet.md). It is source-reviewed and is not executed by the documentation workflow.
+`mfFlagged` maps to IMAP `\Flagged` and represents a server/client marker for urgent or special attention. The meaning beyond that general contract is mailbox-policy or user-interface specific.
 
 **Local versus remote state**
 
 Assigning `Message.Flags` does not update the server. Preserve other members with add/remove set operations, then use an explicit UID-based mailbox update where supported. Retrieved state can become stale immediately.
-
-**Errors, performance and concurrency**
-
-Local membership changes are constant-time. Remote mutation can fail for connection, authentication, selected-mailbox, UID or permission reasons; another client can clear or add the flag concurrently.
 
 **Related entries**
 
@@ -53,7 +54,7 @@ Local membership changes are constant-time. Remote mutation can fail for connect
 - [`mfDraft`](mfDraft.md) records incomplete composition.
 - [`TIdMessage.Flags`](../../Classes/Mail/TIdMessage/Properties/Flags.md) explains the snapshot boundary.
 
-**External references**
+**Further reading**
 
 - [RFC 3501 system flags](https://www.rfc-editor.org/rfc/rfc3501.html#section-2.3.2)
 - [RFC 9051 flags message attribute](https://www.rfc-editor.org/rfc/rfc9051.html#name-flags-message-attribute)

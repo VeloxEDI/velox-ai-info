@@ -15,12 +15,18 @@ property Test: Boolean read;
 ### Example
 
 ```Delphi
-function ExecutionLabel(const Data: TvxDBDef): string;
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxDBDef;
 begin
+  // Reports the per-object test execution context that Velox code propagates through related child and component objects.
+  // Use this in a Map with a database source Definition.
+  Data := Source;
+  if Data = nil then Exit;
   if Data.Test then
-    Result := 'Test'
+    Value := 'Test'
   else
-    Result := 'Production';
+    Value := 'Production';
 end;
 ```
 
@@ -33,15 +39,14 @@ Reports the per-object test execution context that Velox code propagates through
 - Because Velox propagation occurs on parent/owner lifecycle paths, do not cache this value across module reassignment.
 
 ### Additional Technical Info
-`Test` reports whether this Velox object is operating in its native test context. The Code Library exposes the property as read-only even though native code has a setter.
 
-#### Source-backed behaviour
+`Test` reports whether this Velox object is operating in its native test context. The Code Library exposes the property as read-only even though native code has a setter.
 
 A `TvxLogRelative` copies `Test` from a compatible owner during construction and from a compatible parent when its parent changes. Native `SetTest` stores the Boolean and recursively assigns it to all `TvxLogRelative` children and owned components. `Reset` deliberately does not clear the value.
 
-When [`Log`](Log.md) must create a private `TvxLog`, it copies this value into that log. The context can influence test/production paths, revisions, filenames and logging in concrete module workflows, but this property by itself performs none of those actions.
+When [`Log`](Log.md) must create a private `TvxLog`, it copies this value into that log.
 
-PascalScript registers no writer. A script cannot switch an object into test or production by assigning this property. It can also differ from the global `TestMode` configuration value if native orchestration supplied a particular object context.
+It can also differ from the global `TestMode` configuration value if native orchestration supplied a particular object context.
 
 #### Related entries
 

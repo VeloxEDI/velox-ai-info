@@ -15,8 +15,14 @@ property Log: TvxLog read;
 ### Example
 
 ```Delphi
-procedure RecordSQLContext(const Data: TvxDBDef);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxDBDef;
 begin
+  // Resolves on first access the live Velox log from a parent or owner, a system-log override, or a newly owned private log.
+  // Use this in a Map with a database source Definition.
+  Data := Source;
+  if Data = nil then Exit;
   if Data.Log <> nil then
     Data.Log.LogSQLComment('Preparing data-definition work');
 end;
@@ -31,25 +37,20 @@ resolves on first access the live Velox log from a parent or owner, a system-log
 - Logging mutates execution status/history and can cause database, notification or UI effects through the `TvxLog` operation.
 
 ### Additional Technical Info
-`Log` returns the live `TvxLog` associated with a Velox object. Reading it is lazy and may resolve or construct state; it is not a passive stored-field read.
 
-#### Source-backed resolution order
+`Log` returns the live `TvxLog` associated with a Velox object. Reading it is lazy and may resolve or construct state; it is not a passive stored-field read.
 
 When no cached log exists, `TvxLogRelative.GetLog` uses this order:
 
-1. the `Log` of a `TvxLogRelative` parent;
-2. the `Log` of a `TvxLogRelative` component owner;
 3. the global system log when the concrete class overrides `UseSystemLog=True`; or
 4. a new `TvxLog` owned by this object, with its `Test` value copied from the current object.
 
-A `TvxLog` object returns itself. The resolved object is cached and registered for free notification. Changing parent or owner clears the cache. A privately created log is freed by this object; a borrowed parent/owner/system log is not. If a borrowed log is destroyed, notification clears the reference and a later read resolves again.
-
-The source comment says this getter always returns a log, but a system-log override can still yield nil if the global system log has not been assigned. Allocation, recursive resolution and log construction can also raise. The nil check in the example is therefore intentional.
+A `TvxLog` object returns itself. Changing parent or owner clears the cache. If a borrowed log is destroyed, notification clears the reference and a later read resolves again.
 
 #### Related entries
 
 - [`Test`](Test.md) supplies the test context copied into a newly created private log.
 - [`TvxLog`](../../../Modules/TvxLog.md) documents the returned class.
-- [`LogSQLComment`](../../../Modules/TvxLog/Methods/LogSQLComment.md) is the operation used by the example.
+- [`LogSQLComment`](../../../Modules/TvxLog/Methods/LogSQLComment.md) writes a comment to the SQL log.
 
 <small>Created 2026-07-15</small>

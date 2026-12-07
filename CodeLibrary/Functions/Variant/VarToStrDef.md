@@ -19,6 +19,7 @@ Function VarToStrDef( const V : Variant; const ADefault : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -40,16 +41,13 @@ end;
 
 **Errors**
 
-The function does not catch a failed conversion. Variant arrays, incompatible interfaces/custom types, range/conversion failures and other non-Null errors propagate as `EVariantError` items. It also does not protect against allocation failure while constructing the result.
+It also does not protect against allocation failure while constructing the result.
 
 ### Additional Technical Info
-`VarToStrDef` returns `ADefault` when `V` is Null. For every non-Null value it performs the same Delphi Variant-to-native-string conversion used by [`VarToStr`](VarToStr.md).
 
-The example is fictional and source-reviewed only.
+`VarToStrDef` returns `ADefault` when `V` is Null. For every non-Null value it performs the same Velox Variant-to-native-string conversion used by [`VarToStr`](VarToStr.md).
 
-**Implementation**
-
-The Velox wrapper delegates to `System.Variants.VarToStrDef`. Delphi calls its Null predicate first. A Null value bypasses the cast and returns `ADefault`; any other value is assigned to the string result through Delphi's normal Variant conversion engine.
+Velox calls its Null predicate first. A Null value bypasses the cast and returns `ADefault`; any other value is assigned to the string result through normal Variant conversion engine.
 
 This means `ADefault` is a Null policy, not a general error default.
 
@@ -61,19 +59,9 @@ This means `ADefault` is a Null policy, not a general error default.
 - Non-Null numeric, date, Currency and Boolean formatting retains the host-dependent rules described for `VarToStr`.
 - If `ADefault` is also a possible real conversion result, the caller cannot tell from the returned text whether the source was Null. Test [`VarIsNull`](VarIsNull.md) first when provenance matters.
 
-**Performance and concurrency**
-
-The Null branch returns a managed-string copy/reference of `ADefault`; other paths have the allocation and formatting cost of the source type. The function has no mutation or I/O, but non-Null formatting can read process-wide locale and Variant settings.
-
 **Related entries**
 
-- [`VarToStr`](VarToStr.md) uses Delphi's process-global Null string value.
 - [`VarToWideStrDef`](VarToWideStrDef.md) provides the same Null-only contract for `WideString`.
 - [`VarIsNull`](VarIsNull.md) distinguishes the fallback branch explicitly.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Variants.VarToStrDef`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.VarToStrDef)
-- [Free Pascal: `Variants.VarToStrDef`](https://www.freepascal.org/docs-html/rtl/variants/vartostrdef.html) - compatibility context for the Null-only default contract.
 
 <small>Created 2026-07-15</small>

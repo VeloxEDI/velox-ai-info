@@ -1,6 +1,6 @@
 ---
 title: DWORD
-description: "Aliases PascalScript LongWord as a fixed unsigned 32-bit value for Windows-style fields, flags, sizes, and status values."
+description: "DWORD aliases Velox scripting LongWord as a fixed unsigned 32-bit value for Windows-style fields, flags, sizes, and status values."
 sidebar_position: 3
 classification: public
 status: review-required
@@ -15,9 +15,13 @@ DWORD = LongWord
 ### Example
 
 ```Delphi
-procedure SetHighBit(var Flags: DWORD);
+procedure ScriptEvent(var Value: variant);
+var
+  Flags: DWORD;
 begin
+  // DWORD aliases Velox scripting LongWord as a fixed unsigned 32-bit value for Windows-style fields, flags, sizes, and status values.
   Flags := $80000000;
+  Value := Flags;
 end;
 ```
 
@@ -36,7 +40,8 @@ Hexadecimal notation is useful for masks because it preserves the bit pattern. D
 Overflow, underflow and conversion behaviour depends on the operation being performed. Validate untrusted numeric input explicitly rather than relying on wraparound.
 
 ### Additional Technical Info
-Velox registers `DWORD` with `AddTypeS('DWORD', 'LongWord')`. In this PascalScript build `LongWord` is the hidden `btU32` base type, so `DWORD` stores an unsigned 32-bit integer from `0` through `4,294,967,295`. Its representation is the same as public [`Cardinal`](../DataTypes/Cardinal.md) on both Win32 and Win64 Velox.
+
+Velox registers `DWORD` with `AddTypeS('DWORD', 'LongWord')`. In this Velox Scripting build `LongWord` is the hidden `btU32` base type, so `DWORD` stores an unsigned 32-bit integer from `0` through `4,294,967,295`. Its representation is the same as public [`Cardinal`](../DataTypes/Cardinal.md) on both Win32 and Win64 Velox.
 
 The familiar Windows name is descriptive only. A value does not become a handle, pointer, error code, byte count, bit mask or time value merely because it is typed `DWORD`; interpret it according to the parameter/property that produced it. The alias adds no flag constants and owns no operating-system resource.
 
@@ -45,10 +50,8 @@ The familiar Windows name is descriptive only. A value does not become a handle,
 - [Cardinal](../DataTypes/Cardinal.md) - public name for the same script representation.
 - [Integer](../DataTypes/Integer.md) - signed 32-bit conversion boundary.
 
-**External references**
+**Further reading**
 
-- [Embarcadero integer types](https://docwiki.embarcadero.com/RADStudio/en/Integer_Types_(Delphi)) - Delphi LongWord/Cardinal width and range.
-- [Free Pascal integer types](https://www.freepascal.org/docs-html/ref/refsu5.html) - compatible unsigned-integer model.
 - [Microsoft Windows data types](https://learn.microsoft.com/en-us/windows/win32/winprog/windows-data-types) - Windows `DWORD` context; the exact Velox alias is defined above.
 
 <small>Created 2026-07-15</small>

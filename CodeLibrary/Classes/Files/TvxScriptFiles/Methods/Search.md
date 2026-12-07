@@ -1,6 +1,6 @@
 ---
 title: Search
-description: Replaces the shared search cursor with the first Windows directory entry matching a path, wildcard mask and Delphi attribute-inclusion value.
+description: "Replaces the shared search cursor with the first Windows directory entry matching a path, wildcard mask and Velox attribute-inclusion value."
 sidebar_position: 8
 classification: public
 status: review-required
@@ -13,6 +13,7 @@ procedure Search(const aPath, aSearchMask: String; const aSearchAttr: Integer)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -50,17 +51,16 @@ On success, `FileName`, `FileSize`, `FileAttr` and `FileTimeStamp` describe the 
 The search is by name. It does not recurse, open the file, verify that it will remain present, or lock it against changes. Windows can match long and short names. Files may be created, removed or replaced while the handle is open.
 
 ### Additional Technical Info
+
 `Search` starts a new non-recursive directory enumeration and positions the shared helper on its first matching entry.
 
-**Implementation**
-
-The method first calls [`Close`](Close.md), then stores all three input values. It builds the native pattern as:
+The method first calls [`Close`](Close.md), then stores all three input values.
 
 ```Delphi
 IncludeTrailingPathDelimiter(aPath) + aSearchMask
 ```
 
-It passes that pattern, the integer mask and the object's `TSearchRec` to Delphi `FindFirst`. A zero result sets `Exists` true and marks the search handle as needing closure; every nonzero result sets both states false. Delphi delegates the Windows search to `FindFirstFileW` and filters out hidden, system and directory entries whose inclusion bits were not supplied.
+A zero result sets `Exists` true and marks the search handle as needing closure; every nonzero result sets both states false.
 
 **Edge cases and quirks**
 
@@ -79,23 +79,14 @@ Any previous enumeration is closed. The helper's stored query, search record, cu
 
 Native enumeration errors are swallowed into `Exists = False`. String allocation or an invalid/freed helper object can still raise normally. Path permissions are evaluated under the Windows identity running Velox Designer, Velox Service or Velox API Service.
 
-**Performance and concurrency**
-
-The call opens one synchronous OS enumeration and obtains only the first result. It is not synchronized and cannot safely overlap another operation on the same helper. Treat the metadata as a point-in-time observation rather than an authoritative snapshot.
-
 **Related entries**
 
 - [`Exists`](../Properties/Exists.md) reports whether this search currently has an entry.
 - [`Count`](../Properties/Count.md) consumes the remainder and reruns this stored search.
 - [`Close`](Close.md) releases a successful enumeration.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `System.SysUtils.FindFirst`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FindFirst)
-- [Embarcadero DocWiki: `System.SysUtils.IncludeTrailingPathDelimiter`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IncludeTrailingPathDelimiter)
-- [Embarcadero DocWiki: `System.SysUtils.TSearchRec`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TSearchRec)
-- [Free Pascal: `FindFirst`](https://www.freepascal.org/docs-html/rtl/sysutils/findfirst.html)
-- [Free Pascal: `IncludeTrailingPathDelimiter`](https://www.freepascal.org/docs-html/rtl/sysutils/includetrailingpathdelimiter.html)
 - [Microsoft Learn: `FindFirstFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findfirstfilew)
 
 <small>Created 2026-07-15</small>

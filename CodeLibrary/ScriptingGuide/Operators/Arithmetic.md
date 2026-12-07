@@ -31,10 +31,10 @@ Multiplication, division, remainder and shifts bind more tightly than addition/s
 
 ## Numeric behaviour
 
-`TPSPascalCompiler.GetResultType` and the PascalScript calculation opcodes determine the result:
+`TPSPascalCompiler.GetResultType` and the Velox Scripting calculation opcodes determine the result:
 
 - `+`, `-` and `*` accept compatible integers and real types. With two integer operands the compiler selects the left operand's integer type. With a real operand it selects a real operand type.
-- `/` and `div` share a significant Velox/PascalScript rule described below. `mod` is integer-only.
+- `/` and `div` share a significant Velox rule described below. `mod` is integer-only.
 - `shl` and `shr` accept integer operands and return the left operand's integer type.
 - Variant operands defer arithmetic and conversion to the runtime Variant path.
 - Compatible sets overload `+` as union, `-` as difference and `*` as intersection.
@@ -48,6 +48,7 @@ var
   UnitPrice: Double;
   Discount: Double;
 begin
+  // Calculate the result before assigning it to the event output.
   Quantity := 3;
   UnitPrice := 12.50;
   Discount := 2.00;
@@ -59,14 +60,14 @@ Because `UnitPrice` is real, multiplication and the final result follow a real-n
 
 ## Division
 
-The current Velox source does not define PascalScript's `PS_DELPHIDIV` conditional. Consequently:
+The current Velox source does not define `PS_DELPHIDIV` conditional. Consequently:
 
 - `/` with two integer operands uses the runtime's integer division path and produces an integer-typed result selected from the left operand.
 - `/` with at least one real operand performs real division.
 - `div` is the explicit integer-division operator and requires integer-compatible operands in normal statically typed code.
 - `mod` returns the integer remainder.
 
-This differs from Delphi and Free Pascal, where `/` is defined as real division even for integer inputs. Write a real operand or explicit conversion when a fractional result is required; for example, use `7.0 / 2.0`, not `7 / 2`.
+Write a real operand or explicit conversion when a fractional result is required; for example, use `7.0 / 2.0`, not `7 / 2`.
 
 ## Common mistakes
 
@@ -90,9 +91,7 @@ This differs from Delphi and Free Pascal, where `/` is defined as real division 
 
 Statically incompatible operands cause a compile-time type mismatch. Divide-by-zero, Variant conversion and unsupported runtime types raise a script-runtime error. Operators do not mutate scalar operands, but function/property operands are evaluated and keep their side effects.
 
-## Performance and concurrency
-
-Primitive arithmetic is constant-time. Variant conversions, large managed values or operand functions can dominate cost. Operators provide no numeric atomicity or synchronisation when operands come from shared objects.
+Variant conversions, large managed values or operand functions can dominate cost.
 
 ## Related reference
 
@@ -100,9 +99,3 @@ Primitive arithmetic is constant-time. Variant conversions, large managed values
 - `Unary` — unary sign and negation.
 - `Boolean` — integer bit masks with `and`, `or` and `xor`.
 - `Relational (Comparison)` — compares numeric results.
-
-## External references
-
-- [Free Pascal: Arithmetic operators](https://www.freepascal.org/docs-html/current/ref/refsu44.html)
-- [Free Pascal: Logical operators](https://www.freepascal.org/docs-html/current/ref/refsu45.html)
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Expressions_%28Delphi%29)

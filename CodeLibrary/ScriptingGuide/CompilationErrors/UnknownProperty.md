@@ -14,7 +14,7 @@ keywords:
   - default-property
 ---
 
-`Unknown Property : '<name>'` is raised while a script-visible class is being registered with the compiler. It means an import nominated a default indexed property, but no registered item with that name exists on the compile-time class.
+`Unknown Property : '<name>'` is raised while a class is being registered with the compiler. It means an import nominated a default indexed property, but no registered item with that name exists on the compile-time class.
 
 ## Message shape
 
@@ -23,17 +23,6 @@ Unknown Property : '<registered member name>'
 ```
 
 The short catalogue title omits the member parameter. Preserve the complete message because the name identifies the failing import registration.
-
-## How it is produced
-
-Velox registers script-visible classes and their members before compiling the user's statements. An import can then call PascalScript's `SetDefaultPropery` operation (the misspelling is part of the shipped API). The operation normalises the requested name, searches the class item list from newest to oldest and then follows one of four outcomes:
-
-- an indexed property is found: it becomes the default property;
-- a non-property member with the name is found: `Not a property` is raised;
-- a property with no index parameter is found: `Not an array property` is raised;
-- no matching item is found: `Unknown Property` is raised.
-
-Current shipped imports nominate default members including `Strings`, `Variable`, `VariableByCode`, `Map`, `FieldName`, `Fields`, `Items` and `Values`. The list is implementation context, not a guarantee that every one is available on every class or in every event.
 
 ## What to do
 
@@ -57,10 +46,3 @@ Current shipped imports nominate default members including `Strings`, `Variable`
 - `Not an array property` - the property exists but has no index parameters.
 - `Unknown identifier` - an ordinary script name or member cannot be resolved.
 - `Write-only property` - the property is registered but exposes no getter.
-
-## External references
-
-- [Free Pascal: Property definition](https://www.freepascal.org/docs-html/ref/refsu33.html)
-- [Embarcadero DocWiki: Properties (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Properties_%28Delphi%29)
-
-These links explain the language concept of properties and default/indexed access. The `SetDefaultPropery` lookup and exception are specific to the embedded PascalScript host registration.

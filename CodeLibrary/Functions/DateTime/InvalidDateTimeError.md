@@ -21,9 +21,12 @@ Procedure InvalidDateTimeError(const AYear, AMonth, ADay, AHour, AMinute, ASecon
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Follow mandatory script failure handling: a caught failure is not a successful Boolean/message result; log it as an error and stop.
+  // InvalidDateTimeError raises a locale-formatted DateUtils invalid date/time error after resolving leave-as-is fields against a base value.
   try
     InvalidDateTimeError(2026, 2, 30, 9, 0, 0, 0, 0);
   except
@@ -32,8 +35,6 @@ begin
   end;
 end;
 ```
-
-Follow [mandatory script failure handling](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md): a caught failure is not a successful Boolean/message result; log it as an error and stop.
 
 ### Usage
 
@@ -65,20 +66,17 @@ Follow [mandatory script failure handling](https://github.com/VeloxEDI/velox-ai-
 For normal input handling, use [`IsValidDateTime`](IsValidDateTime.md) and produce a message appropriate to the business rule. This always-raising helper is primarily a low-level compatibility entry.
 
 ### Additional Technical Info
+
 `InvalidDateTimeError` deliberately constructs and raises DateUtils' general invalid date/time conversion error. It can resolve special leave-as-is field values from a base date/time before formatting the message; it does not validate the fields itself.
 
 The fictional example catches the API's expected exception, reports failure with LogError and stops. It was not compiled or executed in Velox during this documentation update.
 
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.InvalidDateTimeError`. The routine decodes `ABaseDate`, resolves every field equal to DateUtils' `RecodeLeaveFieldAsIs` sentinel, formats the date/time using the process-wide `FormatSettings` separators and immediately raises `EConvertError`.
-
 **Edge cases and quirks**
 
-- `ABaseDate = 0` is treated as “no base date”, even though zero is also Delphi's valid epoch value, 30 December 1899 at midnight. It therefore cannot be used as an actual base for sentinel resolution.
+- `ABaseDate = 0` is treated as “no base date”, even though zero is also valid epoch value, 30 December 1899 at midnight. It therefore cannot be used as an actual base for sentinel resolution.
 - The displayed date separator, time separator and decimal separator come from global host `FormatSettings`. Message punctuation can differ between machines or change while process-wide locale settings are changed.
 - The `Word` declaration excludes negative fields but accepts values far beyond normal date/time ranges.
-- This helper exposes a Delphi recoding implementation detail to scripts. Use it only when the standard DateUtils exception is specifically required.
+Use it only when the standard DateUtils exception is specifically required.
 
 **Side effects**
 
@@ -88,18 +86,9 @@ Control leaves by exception. Message formatting reads process-wide locale settin
 
 The intended result is an `EConvertError`. Decoding an unsuitable base value can itself raise before the final resource-formatted exception is constructed. Human-readable text is not a stable machine contract.
 
-**Performance and concurrency**
-
-Constant-time decoding and formatting. Concurrent mutation of global `FormatSettings` can affect the message and should be avoided by the hosting application.
-
 **Related entries**
 
 - [`IsValidDateTime`](IsValidDateTime.md) validates date/time fields without raising.
 - [`InvalidDateDayError`](InvalidDateDayError.md) and [`InvalidDateWeekError`](InvalidDateWeekError.md) build more specialised DateUtils conversion errors.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.InvalidDateTimeError`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.InvalidDateTimeError)
-- [Free Pascal `InvalidDateTimeError`](https://www.freepascal.org/docs-html/rtl/dateutils/invaliddatetimeerror.html)
 
 <small>Created 2026-07-15</small>

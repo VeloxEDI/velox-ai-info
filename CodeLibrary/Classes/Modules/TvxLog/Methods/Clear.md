@@ -13,6 +13,7 @@ procedure Clear;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -28,11 +29,8 @@ end;
 
 Destructively reinitialises the current execution log, freeing its messages, file/transport events and diagnostic traces before raising the cleared event.
 
-**Errors and concurrency**
-
-Callbacks can run when the cleared event is broadcast. Clearing during active execution or from a competing thread can race with logging and invalidate state another component is using. Only use it at a lifecycle boundary controlled by the owning action.
-
 ### Additional Technical Info
+
 `Clear` runs the Log's full `New` lifecycle and then broadcasts its log-cleared event.
 
 **What is reset/freed**

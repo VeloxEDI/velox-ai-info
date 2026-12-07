@@ -15,13 +15,17 @@ function NodeNew(AName: UTF8String): TXMLNode;
 ### Example
 
 ```Delphi
-procedure AddEmptyItem(Xml: TNativeXML);
+procedure ScriptEvent(var Value: variant);
 var
   Item: TXMLNode;
+  SampleXml: TNativeXML;
 begin
-  Item := Xml.NodeNew('Item');
+  // NodeNew allocates an empty named element associated with this document but leaves it unattached until a container accepts ownership.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  Item := SampleXml.NodeNew('Item');
   try
-    Xml.Root.NodeAdd(Item);
+    SampleXml.Root.NodeAdd(Item);
     Item := nil; // Root now owns the node.
   finally
     Item.Free;   // Only frees if NodeAdd was not reached.
@@ -34,6 +38,7 @@ end;
 `NodeNew` allocates an empty named element associated with this document but leaves it unattached until a container accepts ownership.
 
 ### Additional Technical Info
+
 `NodeNew` allocates a NativeXML `TsdElement`, associates it with this document's symbol table/debug owner, assigns `AName`, and returns it with an empty Value and no children or attributes.
 
 The node is **not** added to [`Root`](../Properties/Root.md) or any other container. Its Parent is nil and it will not be serialized merely because the document created it. Call [`TXMLNode.NodeAdd`](../../TXMLNode/Methods/NodeAdd.md) on exactly one document-owned container.
@@ -44,9 +49,7 @@ Before attachment, the caller is responsible for releasing the node if later wor
 
 If Name assignment raises, the factory has no exception cleanup around the newly allocated node, so that node can leak. Use conservative, validated input.
 
-The example is source-reviewed only; no node was allocated.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream node factory and ownership implementation lineage.
 - [W3C XML names](https://www.w3.org/TR/xml/#NT-Name) - XML Name grammar.

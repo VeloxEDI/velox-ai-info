@@ -13,6 +13,7 @@ function Add(const aInValue, aOutValue: string): Boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var TestMap: TvxMappingItem;
@@ -37,14 +38,13 @@ end;
 Returns True when the SQL statement completes, including when the input already exists and no row is inserted. Returns False when automatic map creation fails or a caught database exception occurs. It does not report affected-row count.
 
 ### Additional Technical Info
+
 `Add` ensures the cached mapping has a database definition and then conditionally inserts one mapping-data row.
 
-**Implementation**
-
-1. If [`MapNum`](../Properties/MapNum.md) is zero, calls [`CreateMap('', '')`](CreateMap.md). Failure exits with False.
-2. Executes one SQL Server statement: `IF NOT EXISTS` for the `(MapNum, InValue)` pair, followed by `INSERT` only when absent.
-3. Quotes both string values with `SafeSQL`; NUL characters are removed and apostrophes doubled.
-4. Executes synchronously through the Velox system connection. On completion it returns True.
+If [`MapNum`](../Properties/MapNum.md) is zero, calls [`CreateMap('', '')`](CreateMap.md).
+Executes one SQL Server statement: `IF NOT EXISTS` for the `(MapNum, InValue)` pair, followed by `INSERT` only when absent.
+Quotes both string values with `SafeSQL`; NUL characters are removed and apostrophes doubled.
+On completion it returns True.
 
 **Edge cases and quirks**
 

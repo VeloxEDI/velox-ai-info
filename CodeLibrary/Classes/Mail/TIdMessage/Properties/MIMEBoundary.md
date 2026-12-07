@@ -15,10 +15,11 @@ property MIMEBoundary: TIdMIMEBoundary read;
 ### Example
 
 ```Delphi
-procedure ReportCurrentBoundary(var Value: Variant);
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Read the live message-owned boundary stack used by header parsing and MIME generation, including non-obvious push, regeneration and pop side effects.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 `MIMEBoundary` returns the live message-owned boundary stack used by header parsing and MIME generation, including non-obvious push, regeneration and pop side effects.
 
 ### Additional Technical Info
+
 `MIMEBoundary` returns the live [`TIdMIMEBoundary`](../../TIdMIMEBoundary.md) stack owned by the message. The property cannot be replaced, but its exposed `Push`, `Pop` and `Clear` methods mutate the parser/generator state. Do not free the returned object or retain it beyond the message lifetime.
 
 `Boundary` and `ParentPart` describe the stack's top entry. An empty stack reports an empty boundary and parent `-1`. Nested multipart processing pushes new entries at the front and pops back to parent contexts.
@@ -48,9 +50,7 @@ Manual stack edits do not update `ContentType`, raw [`Headers`](../Methods/Proce
 
 [`NoEncode`](NoEncode.md) bypasses MIME generation and does not use this stack. [`NoDecode`](NoDecode.md) suppresses MIME parsing of the body even though ProcessHeaders may already have pushed the header boundary.
 
-The example reads state only. It was source-reviewed without parsing, serializing or sending a message.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - stack implementation and header lifecycle.
 - [Indy upstream: `IdMessageClient.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - nested generation and pop behavior.

@@ -13,9 +13,11 @@ property Hostname: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Hostname reads or changes the driver-specific server/host value stored on this Velox connection module.
   if DBCon <> nil then
     Value := DBCon.Hostname
   else
@@ -35,19 +37,14 @@ end;
 - The value can reveal private infrastructure and should be protected in logs/responses.
 
 ### Additional Technical Info
+
 `Hostname` is the stored server/host endpoint applied when Velox configures a database session.
 
 Its grammar is connection-type/driver-specific and can represent more than a simple DNS hostname (for example, an instance or service syntax). Velox does not validate it in this setter.
 
-**Implementation and behaviour**
+ConnectDatabase processes tags with no action locals, then uses the resolved value in both main/sub connection parameter setup.
 
-The property directly accesses the module field. ConnectDatabase processes tags with no action locals, then uses the resolved value in both main/sub connection parameter setup.
-
-Assignment does not perform DNS lookup, authenticate, connect, disconnect or save configuration. An already-connected SQLDATA session is not retargeted; deliberate disconnect/reconnect is required before changed parameters can take effect.
-
-**Performance and concurrency**
-
-Access is constant-time; connection effects occur later. Do not mutate a module while another operation uses its current connection.
+An already-connected SQLDATA session is not retargeted; deliberate disconnect/reconnect is required before changed parameters can take effect.
 
 **Related entries**
 

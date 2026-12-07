@@ -37,10 +37,8 @@ Copy and move calls can create destination directories and replace existing file
 - [`File` functions](../Functions/File.md) provide individual path, attribute, size and purge helpers rather than the shared class cursor.
 - [`Lists`](Lists.md) contains the string-list classes accepted by `GetFilenames`.
 
-## External references
+## Further reading
 
-- [Embarcadero DocWiki: `System.SysUtils.TSearchRec`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TSearchRec)
-- [Free Pascal: `TSearchRec`](https://www.freepascal.org/docs-html/rtl/sysutils/tsearchrec.html)
 - [Microsoft Learn: `FindFirstFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findfirstfilew)
 - [Microsoft Learn: `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw)
 - [Microsoft Learn: `MoveFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw)

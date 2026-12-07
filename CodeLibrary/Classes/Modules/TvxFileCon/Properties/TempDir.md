@@ -13,9 +13,11 @@ property TempDir: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // TempDir stores the raw temporary-directory template, which any FileDir assignment replaces with the primary directory's TEMP child.
   if FileCon <> nil then
     Value := FileCon.TempDir
   else
@@ -45,18 +47,13 @@ A separate TempDir assignment survives only until the next FileDir assignment. F
 
 Normal configuration streaming or a later FileDir assignment usually establishes `<DefaultDir>\TEMP\`, but code should not infer a nonblank TempDir merely from the FileDir default before that lifecycle step.
 
-**Errors, security and concurrency**
-
-- The setter is silent and does not report an inaccessible/malformed path.
 - Folder checking ignores the Boolean return from its individual ForceDirectories calls; a caller must not treat a configured value alone as proof of success.
-- Relative/dynamic paths and untrusted tags can escape the intended root or disclose values.
-- Temporary data confidentiality, cleanup, capacity and service permissions remain deployment responsibilities.
-- FileDir/TempDir writes are unsynchronised and can race with processing.
 
 ### Additional Technical Info
+
 `TempDir` stores FileCon's raw temporary-directory template. Reading it does not resolve `<DefaultDir>` or other tags; use [`ProcessTempDir`](../Methods/ProcessTempDir.md) for the processed string.
 
-The direct setter applies Delphi `IncludeTrailingPathDelimiter` but does no filesystem work or validation. Empty input becomes a platform delimiter in Delphi-compatible behaviour.
+The direct setter applies `IncludeTrailingPathDelimiter` but does no filesystem work or validation. Empty input becomes a platform delimiter in behaviour.
 
 **Current native use**
 
@@ -69,10 +66,5 @@ Scripts may read/write TempDir and call ProcessTempDir, but an assignment is not
 - [`ProcessTempDir`](../Methods/ProcessTempDir.md) — current tag-resolved template.
 - [`FileDir`](FileDir.md) — unconditionally re-derives TempDir on assignment.
 - [`TvxFileCon`](../../TvxFileCon.md) — configuration and per-execution state lifecycle.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.IncludeTrailingPathDelimiter`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IncludeTrailingPathDelimiter) — delimiter helper used by the direct setter and FileDir derivation.
-- [Free Pascal `IncludeTrailingPathDelimiter`](https://www.freepascal.org/docs-html/rtl/sysutils/includetrailingpathdelimiter.html) — compatible behaviour, including empty input.
 
 <small>Created 2026-07-15</small>

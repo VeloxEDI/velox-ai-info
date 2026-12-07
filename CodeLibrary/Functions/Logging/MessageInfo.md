@@ -21,6 +21,7 @@ Procedure MessageInfo(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -41,12 +42,13 @@ end;
 | `HelpID` | `LongInt` | Accepted for legacy signature compatibility but ignored by Velox in both branches. Any value has the same behavior. |
 
 ### Additional Technical Info
+
 `MessageInfo` selects one of two destinations from process/thread context:
 
 - on the foreground main thread, it shows a modal information dialog titled `Info`; or
 - in background mode or on any non-main thread, it writes Information to the Velox system log and attempts a Windows Application event.
 
-It does **not** add an ordinary item to the current action log through either branch. Use [`LogInfo`](LogInfo.md) for action-log information. The example can be interactive and was not executed.
+It does **not** add an ordinary item to the current action log through either branch. Use [`LogInfo`](LogInfo.md) for action-log information.
 
 **Foreground main-thread path**
 
@@ -85,7 +87,7 @@ Messages can become visible to interactive users, Windows Event Viewer readers a
 - [`LogWarning`](LogWarning.md) and [`LogError`](LogError.md) add action-log status items and may show conditional foreground dialogs through a different path.
 - [`LogHighlight`](LogHighlight.md) adds a prominent Note in the action log.
 
-**External references**
+**Further reading**
 
 - [Microsoft `ReportEventW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-reporteventw)
 

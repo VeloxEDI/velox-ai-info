@@ -13,6 +13,7 @@ property AuditDir: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -41,15 +42,16 @@ Changing [`FileDir`](FileDir.md) outside component loading automatically relocat
 Velox preserves the matching suffix beneath the new FileDir. Any other custom AuditDir normally survives a FileDir change. Transfer and component loading bypass this relocation block.
 
 ### Additional Technical Info
+
 `AuditDir` is the stored directory template used for ordinary file-audit outcomes. Reading it returns the raw configured text; use [`ProcessAuditDir`](../Methods/ProcessAuditDir.md) when the current resolved path is required.
 
 The default for a new FileCon is `<DefaultDir>\AUDIT\`. The property is published native configuration, copied into execution instances by FileCon transfer and exposed to scripts through direct read/write helpers.
 
 **Setter behaviour**
 
-An assignment passes the supplied string through Delphi `IncludeTrailingPathDelimiter`. A missing final separator is appended and an existing separator is retained. The setter does not expand tags, canonicalise the path, check access, create a directory or save the module configuration.
+An assignment passes the supplied string through `IncludeTrailingPathDelimiter`. A missing final separator is appended and an existing separator is retained. The setter does not expand tags, canonicalise the path, check access, create a directory or save the module configuration.
 
-Empty input is a dangerous special case: the underlying Delphi-compatible routine returns a platform path delimiter for an empty string. On Windows, do not expect `FileCon.AuditDir := ''` to leave the property blank.
+On Windows, do not expect `FileCon.AuditDir := ''` to leave the property blank.
 
 **Runtime use**
 
@@ -76,10 +78,5 @@ The raw property alone is therefore not proof that the directory exists, is reac
 - [`FileDir`](FileDir.md) — controls conditional relocation.
 - [`DoMoveToAudit`](DoMoveToAudit.md) — one-shot finalisation latch.
 - [`IssueDir`](IssueDir.md) and [`DuplicateDir`](DuplicateDir.md) — status-specific alternatives.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.IncludeTrailingPathDelimiter`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IncludeTrailingPathDelimiter) — Delphi delimiter normalisation used by the setter.
-- [Free Pascal `IncludeTrailingPathDelimiter`](https://www.freepascal.org/docs-html/rtl/sysutils/includetrailingpathdelimiter.html) — compatible behaviour, including the empty-input delimiter result.
 
 <small>Created 2026-07-15</small>

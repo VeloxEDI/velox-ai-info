@@ -19,6 +19,7 @@ Function MonthOfTheYear(const AValue: TDateTime): Word
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -60,34 +61,12 @@ A `Word` from 1 through 12, identical to `MonthOf(AValue)`.
 Use either alias according to the naming pattern that best communicates the surrounding expression.
 
 ### Additional Technical Info
+
 `MonthOfTheYear` returns the one-based calendar month number encoded in a `TDateTime`. It is an exact implementation alias of `MonthOf`, provided for consistency with the other `...OfTheYear` entries.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MonthOfTheYear`. The terminal consists of a direct call to `MonthOf`, which extracts the month through `DecodeDate`.
-
-**Side effects**
-
-None.
-
-**Errors**
-
-Date decode exceptions propagate unchanged from Delphi.
-
-**Performance and concurrency**
-
-Constant-time delegation and calendar decoding with no shared mutable state.
 
 **Related entries**
 
 - [`MonthOf`](MonthOf.md) is the exact implementation target.
 - [`MinuteOfTheYear`](MinuteOfTheYear.md) is a zero-based position within the year, unlike this one-based component.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MonthOfTheYear`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MonthOfTheYear)
-- [Free Pascal `MonthOfTheYear`](https://www.freepascal.org/docs-html/rtl/dateutils/monthoftheyear.html)
 
 <small>Created 2026-07-15</small>

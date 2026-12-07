@@ -15,8 +15,14 @@ procedure Delete(aRelativeIndex: Integer);
 ### Example
 
 ```Delphi
-procedure DeleteCurrentRecord(const View: TdaCDSQueryDataView);
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaCDSQueryDataView;
 begin
+  // Moves by a signed offset from the current client record and deletes the record actually reached, without directly issuing a database DELETE statement.
+  // Run in a Map event where Dataview is a file-backed view.
+  View := Dataview;
+  if View = nil then Exit;
   View.Delete(0);
 end;
 ```
@@ -30,17 +36,11 @@ Moves by a signed offset from the current client record and deletes the record a
 - Expect cursor movement, dataset events, filtering/master-detail visibility changes and deletion errors.
 
 ### Additional Technical Info
+
 `Delete(aRelativeIndex)` removes one record from the concrete view's in-memory client dataset. The parameter is a movement distance, not an absolute zero-based record index.
 
-#### Source-backed behaviour
+`TvxClientDataSet.Delete` calls `MoveBy(aRelativeIndex)` when the value is nonzero, ignores the returned actual distance, then calls inherited `TDataSet.Delete` on the current record.
 
-The hidden base is a no-op stub. Both visible descendants call `FQuery.Delete(aRelativeIndex)`. `TvxClientDataSet.Delete` calls `MoveBy(aRelativeIndex)` when the value is nonzero, ignores the returned actual distance, then calls inherited `TDataSet.Delete` on the current record.
-
-If the requested move crosses BOF/EOF, `MoveBy` can stop at a boundary and the method still deletes the boundary record actually reached. Navigation first resolves a pending edit through browse-mode rules. Deletion changes the client dataset; it does not generate database `DELETE` SQL here. Whether a later DataView save flow persists any corresponding effect is separate and should not be inferred.
-
-#### Official terminal references
-
-- [Embarcadero: TDataSet.Delete](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Delete)
-- [Free Pascal: TDataSet.Delete](https://www.freepascal.org/docs-html/current/fcl/db/tdataset.delete.html)
+If the requested move crosses BOF/EOF, `MoveBy` can stop at a boundary and the method still deletes the boundary record actually reached. Navigation first resolves a pending edit through browse-mode rules. Deletion changes the client dataset; it does not generate database `DELETE` SQL here.
 
 <small>Created 2026-07-15</small>

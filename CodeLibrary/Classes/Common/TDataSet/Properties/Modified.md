@@ -15,8 +15,14 @@ property Modified: Boolean read;
 ### Example
 
 ```Delphi
-procedure ResolvePending(const Data: TvxClientDataSet);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
 begin
+  // Modified reports whether the current edit or insert record buffer has been changed since entering/resetting that state.
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
   if Data.Modified then
     Data.Post
   else
@@ -33,21 +39,15 @@ end;
 - Validation can still fail even when Modified is true.
 
 ### Additional Technical Info
+
 `Modified` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). It is not a dataset-wide change log or database dirty indicator.
 
-#### Source-backed behaviour
+Field edits/data events set it, while insert completion, Post, Cancel and temporary state transitions reset it.
 
-The property exposes `FModified`. Field edits/data events set it, while insert completion, Post, Cancel and temporary state transitions reset it. `CheckBrowseMode` uses it: modified edit/insert state is posted, while unmodified state is cancelled.
-
-`TvxClientDataSet` normally sets `LogChanges=False` after opening outside data-edit mode, so Modified must not be confused with the client dataset's update log. It says nothing about prior posted rows or database application.
+`TvxClientDataSet` normally sets `LogChanges=False` after opening outside data-edit mode, so Modified must not be confused with the client dataset's update log.
 
 #### Related members
 
 [`Edit`](../Methods/Edit.md), [`Post`](../Methods/Post.md) and [`Cancel`](../Methods/Cancel.md) define its lifecycle.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.Modified](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Modified)
-- [Free Pascal: TDataSet.Modified](https://www.freepascal.org/docs-html/fcl/db/tdataset.modified.html)
 
 <small>Created 2026-07-15</small>

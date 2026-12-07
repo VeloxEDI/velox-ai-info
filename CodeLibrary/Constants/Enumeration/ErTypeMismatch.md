@@ -1,6 +1,6 @@
 ---
 title: ErTypeMismatch
-description: "Indicates that known PascalScript runtime values or types are incompatible for the requested operation."
+description: "ErTypeMismatch indicates that known Velox scripting runtime values or types are incompatible for the requested operation."
 sidebar_position: 40
 classification: public
 status: review-required
@@ -15,9 +15,13 @@ ErTypeMismatch = 12
 ### Example
 
 ```Delphi
-function IsRuntimeTypeMismatch(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  ErrorType: TIFException;
 begin
-  Result := ErrorType = ErTypeMismatch;
+  // ErTypeMismatch indicates that known Velox scripting runtime values or types are incompatible for the requested operation.
+  ErrorType := ExceptionType;
+  Value := ErrorType = ErTypeMismatch;
 end;
 ```
 
@@ -30,10 +34,11 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Type Mismatch`. Automatic producers do not include source/destination type names.
 
 ### Additional Technical Info
-`ErTypeMismatch` is member ordinal 12 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 40 is alphabetical navigation metadata and is not its enumeration value.
+
+`ErTypeMismatch` is member ordinal 12 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 40 is alphabetical navigation metadata and is not its enumeration value.
 
 `ErTypeMismatch` is the runtime incompatibility category used by value assignment/conversion, arithmetic/comparison/set operators, class/interface operations and imported-call adapters. Both involved type records may be valid, but the requested combination or conversion is not supported.
-Many static mismatches are rejected by the PascalScript compiler. This runtime category remains important for Variants, imported values, dynamically selected operations and corrupted/incompatible bytecode whose types cannot be proven at compile time.
+Many static mismatches are rejected by the Velox Scripting compiler. This runtime category remains important for Variants, imported values, dynamically selected operations and corrupted/incompatible bytecode whose types cannot be proven at compile time.
 
 #### Behavior, recovery and quirks
 
@@ -52,9 +57,5 @@ Many static mismatches are rejected by the PascalScript compiler. This runtime c
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

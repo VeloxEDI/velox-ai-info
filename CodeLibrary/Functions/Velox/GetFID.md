@@ -19,6 +19,7 @@ Function GetFID( const aTable, aName : string) : TGuid
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -52,19 +53,12 @@ end;
 `aName` is treated as data, but `aTable` is inserted into the SQL statement as executable syntax. Never pass user input, message data or other untrusted text as `aTable`. An attacker-controlled value can alter the query. Prefer the module-specific FID lookup functions where available; call `GetFID` directly only with a fixed table identifier controlled by the script author.
 
 ### Additional Technical Info
+
 `GetFID` searches a Velox system/configuration table for a row whose `MODULENAME` equals `aName`, then returns that row's binary `TGuid` FID. It is the shared implementation behind functions such as `GetMapFID`, `GetActionFID` and `GetVariableFID`.
 
-The table and module name in the example are source-reviewed but fictional; the documentation workflow did not execute the query. Prefer a fixed-table wrapper such as [`GetMapFID`](GetMapFID.md) because `aTable` becomes an SQL identifier without validation or quoting.
+Prefer a fixed-table wrapper such as [`GetMapFID`](GetMapFID.md) because `aTable` becomes an SQL identifier without validation or quoting.
 
-**Implementation**
-
-The scripting import registers the public function against the Velox FID helper. The implementation:
-
-1. obtains a new query from `gSystemConnection.SQLC`;
-2. builds `select FID from <aTable> where MODULENAME = <SQLString(aName)>`;
-3. opens the query;
 4. reads `Fields[0].AsGuid` when the cursor is not at end-of-file, otherwise returns `EmptyGuid`; and
-5. closes and frees the query in a `finally` block.
 
 There is no cache, table allow-list, uniqueness check or `order by` clause.
 
@@ -80,11 +74,7 @@ There is no cache, table allow-list, uniqueness check or `order by` clause.
 
 **Side effects and errors**
 
-This is a read-only database operation, but it allocates a query and uses the shared system connection. Invalid table syntax, missing tables or columns, database availability and permission failures, SQL execution errors and invalid GUID field data propagate as exceptions. Only a successfully executed query with no returned row becomes `EmptyGuid`.
-
-**Performance and concurrency**
-
-Every call performs a live query. Resolve a stable name once outside record-level loops and reuse the `TGuid`. The query object is always freed, while connection pooling, transaction visibility, locking and concurrent configuration changes are governed by `gSystemConnection` and the database.
+This is a read-only database operation, but it allocates a query and uses the shared system connection. Only a successfully executed query with no returned row becomes `EmptyGuid`.
 
 **Related entries**
 

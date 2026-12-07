@@ -13,9 +13,11 @@ property HandleRedirects: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Controls whether the HTTP client automatically follows redirect responses and documents its fixed limit, method handling and trust implications.
   Http.HandleRedirects := False;
   Http.Get('https://api.example.invalid/v1/status');
 
@@ -34,6 +36,7 @@ Set `HandleRedirects := True` when the HTTP client may safely follow redirect re
 Disable automatic redirects for authenticated requests, uploads, webhooks or externally influenced URLs unless every possible target is trusted. A redirect can change host or scheme and can replay credentials or a non-idempotent request body. The fixed redirect limit is 15 and is not script-configurable.
 
 ### Additional Technical Info
+
 `HandleRedirects` maps directly to Indy's redirect switch. Although Indy itself defaults the switch to `False`, a new `TvxHTTP` explicitly sets it to `True`. The value persists for the lifetime of the HTTP object.
 
 When enabled, current Indy treats 3xx responses other than 304 as redirects when they contain `Location`. It increments an internal count and follows while the count is below its fixed `RedirectMaximum` of 15. Scripts cannot change that maximum or intercept the redirect event. In practice, the fifteenth redirect response is retained rather than followed.
@@ -46,7 +49,7 @@ The [`URL`](URL.md) property and raw-wire log key remain the original URL suppli
 
 When disabled, a redirect is normally returned for inspection rather than raising because Velox enables `hoNoProtocolErrorException`. A malformed redirect response or operational network failure can still raise.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 section 15.4: Redirection responses](https://www.rfc-editor.org/rfc/rfc9110#section-15.4)
 - [RFC 9110 section 10.2.2: Location](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.2)

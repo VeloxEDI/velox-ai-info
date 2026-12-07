@@ -15,13 +15,17 @@ TVariantArray = array of Variant
 ### Example
 
 ```Delphi
-procedure BuildValues(var Values: TVariantArray);
+procedure ScriptEvent(var Value: variant);
+var
+  Values: TVariantArray;
 begin
+  // TVariantArray stores a zero-based managed sequence whose elements can carry independent Variant types and null states.
   SetLength(Values, 4);
   Values[0] := 42;
   Values[1] := 'ready';
   Values[2] := Null;
   Values[3] := True;
+  Value := Length(Values);
 end;
 ```
 
@@ -50,18 +54,12 @@ Array assignment does not immediately copy all elements. Changing an element thr
 When a Velox function returns a Variant array, the runtime can convert its first dimension into a Velox scripting dynamic array. Lower bounds are normalized into the script's zero-based result, and each element is converted to the destination element type. Multidimensional or provider-specific Variant-array behavior must be confirmed at the function boundary rather than assumed from this type declaration.
 
 ### Additional Technical Info
-`TVariantArray` is a standard type created by the modified PascalScript compiler. It is a PascalScript dynamic array whose elements are independent [`Variant`](../DataTypes/Variant.md) values. This is not the same representation as a single COM/Delphi Variant that happens to contain a `VarArray`.
+
+`TVariantArray` is a standard type created by the modified Velox Scripting compiler. It is a Velox Scripting dynamic array whose elements are independent [`Variant`](../DataTypes/Variant.md) values. This is not the same representation as a single COM/Velox Variant that happens to contain a `VarArray`.
 
 **Related Code Library entries**
 
 - [Variant](../DataTypes/Variant.md) - element type tags, Empty, Null and conversion rules.
 - [Arrays](../Arrays.md) - shared dynamic-array behavior and size controls.
-
-**External references**
-
-- [Embarcadero structured types](https://docwiki.embarcadero.com/RADStudio/Athens/en/Structured_Types_%28Delphi%29) - dynamic-array assignment and bounds.
-- [Embarcadero System.SetLength](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SetLength) - resizing managed arrays.
-- [Free Pascal dynamic arrays](https://www.freepascal.org/docs-html/ref/refsu14.html) - compatible zero-based dynamic arrays.
-- [Free Pascal managed types](https://www.freepascal.org/docs-html/ref/refse20.html) - compatible managed-type lifetime concepts.
 
 <small>Created 2026-07-15</small>

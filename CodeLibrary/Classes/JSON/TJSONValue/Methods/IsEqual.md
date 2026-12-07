@@ -13,11 +13,13 @@ function IsEqual(const aOther: TJSONValue): Boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   LeftValue, RightValue: TJSONString;
 begin
+  // IsEqual compares JSON kind, exact name and current AsString output rather than object identity or complete hidden state.
   LeftValue := TJSONString.Create;
   RightValue := TJSONString.Create;
   try
@@ -37,6 +39,7 @@ end;
 `IsEqual` compares JSON kind, exact name and current AsString output rather than object identity or complete hidden state.
 
 ### Additional Technical Info
+
 | Parameter | Meaning |
 |---|---|
 | `aOther` | Existing non-nil JSON value to compare. Ownership is unchanged. |
@@ -53,7 +56,7 @@ Those choices create important equivalence rules:
 - array item names do not affect equality because array serialization ignores them; and
 - top-level names remain significant even though root serialization normally omits them.
 
-The method has no nil guard and reads `aOther.ValueType` immediately; passing nil raises an access violation. Serialization/conversion exceptions also propagate. Container comparison constructs complete compact strings, so time and temporary memory are proportional to the serialized trees. It is not constant-time, canonical JSON comparison, structural schema comparison or safe for concurrent mutation.
+The method has no nil guard and reads `aOther.ValueType` immediately; passing nil raises an access violation. Serialization/conversion exceptions also propagate. Container comparison constructs complete compact strings, so time and temporary memory are proportional to the serialized trees.
 
 Use explicit `IsNull`, concrete-class checks and field-by-field logic when null identity, numeric precision, object key order independence or duplicate handling matters.
 

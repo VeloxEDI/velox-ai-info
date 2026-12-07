@@ -1,6 +1,6 @@
 ---
 title: Classes
-description: Script-visible object types and their physically owned methods and properties.
+description: "Script-visible object types and their physically owned methods and properties."
 sidebar_position: 5
 classification: public
 status: approved
@@ -29,7 +29,7 @@ Many objects are created and owned by Velox and are merely exposed to a script. 
 
 ## Edge cases and quirks
 
-Only imported members are available. Public Delphi members that were not registered cannot be called from the script. Properties may be read-only, write-only, indexed or backed by an adapter whose behaviour differs from direct Delphi property access. Thread safety, database effects and object validity are specific to the owning class and current script context.
+Only imported members are available. Public Velox members that were not registered cannot be called from the script. Properties may be read-only, write-only, indexed or backed by an adapter whose behaviour differs from direct property access. Thread safety, database effects and object validity are specific to the owning class and current script context.
 
 ## Related groups
 

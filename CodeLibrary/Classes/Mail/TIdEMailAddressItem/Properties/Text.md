@@ -15,8 +15,16 @@ property Text: string read write;
 ### Example
 
 ```Delphi
-procedure ParseRecipient(const Item: TIdEMailAddressItem);
+procedure ScriptEvent(var Value: variant);
+var
+  Item: TIdEMailAddressItem;
 begin
+  // Parses combined mailbox text destructively or formats the current name and address through Velox's permissive quoting rules.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.Recipients.Count = 0 then Exit;
+  Item := Email.Recipients.Items[0];
+  if Item = nil then Exit;
   Item.Text := '"Operations, North" <ops@example.invalid>';
   // Inspect Item.Address and Item.Name; do not treat parsing as validation.
 end;
@@ -27,6 +35,7 @@ end;
 Parses combined mailbox text destructively or formats the current name and address through Velox's permissive quoting rules.
 
 ### Additional Technical Info
+
 `Text` combines or splits the raw [`Name`](Name.md) and [`Address`](Address.md) fields. Its getter is a formatter; its setter is a hand-written permissive parser. The property has no Boolean success result and is not a strict RFC validator.
 
 #### Reading: formatting current fields
@@ -51,11 +60,9 @@ Do not use `Item.Text := ExternalValue` as an email-validation test. After assig
 
 Parse then format is a canonicalizing operation, not byte preservation. Comments may disappear, spacing and quoting can change, escapes are interpreted, and invalid content can be silently reshaped. [`EMailAddresses`](../../TIdEMailAddressList/Properties/EMailAddresses.md), filtering and sorting use this behavior for list-level operations.
 
-Time is typically O(n), but repeated String concatenation can increase allocation/copy cost. Impose header length limits. The item is mutable and not thread-safe.
+Impose header length limits.
 
-The source-reviewed example uses a fictional `.invalid` address and explicitly separates parsing from validation. It was not executed by the documentation workflow.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdEMailAddress.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - complete `SetText`, `GetText` and `ConvertAddress` implementation.
 - [RFC 5322 section 3.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4) - normative address and address-list syntax.

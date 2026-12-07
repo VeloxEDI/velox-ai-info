@@ -15,8 +15,15 @@ fatBearer = 2
 ### Example
 
 ```Delphi
-procedure ConfigureBearer(Client: TvxHTTP; const AccessToken: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
+  AccessToken: String;
 begin
+  // Selects direct bearer-token authentication using a token already supplied by the caller rather than acquiring one through Velox OAuth.
+  Client := Http;
+  if Client = nil then Exit;
+  AccessToken := 'sample-token';
   Client.AuthType := fatBearer;
   Client.Password := AccessToken;
 end;
@@ -27,6 +34,7 @@ end;
 `fatBearer` selects direct bearer-token authentication using a token already supplied by the caller rather than acquiring one through Velox OAuth.
 
 ### Additional Technical Info
+
 `fatBearer` is ordinal 2 of [`TvxAuthType`](../../Types/Enumerations/TvxAuthType.md). In the current HTTP implementation it selects Indy's `TIdBearerAuthentication` and treats the configured `Password` value as the bearer credential. It does **not** call the Velox OAuth authenticator, discover endpoints, refresh a token or validate its expiry.
 
 This makes the member appropriate when another trusted process has already acquired the exact token required by the target resource. The receiving client copies Username and Password into the authentication object; for bearer use, the significant value is Password. The token is applied during later request authentication, not when the enum is assigned.
@@ -40,7 +48,7 @@ This makes the member appropriate when another trusted process has already acqui
 - Do not confuse this member with [`fatMicrosoftOAuth`](fatMicrosoftOAuth.md), [`fatGoogleOAuth`](fatGoogleOAuth.md), [`fatNetsuiteOAuth`](fatNetsuiteOAuth.md) or [`fatCustomOAuth`](fatCustomOAuth.md). Those branches acquire a token before supplying it to the same bearer handler.
 - Mail provider-table entries for this member are Login/Plain rather than an OAuth SASL class. Treat direct bearer behavior as HTTP-specific unless the selected module's own documentation explicitly states otherwise.
 
-The constant is read-only and constant-time to read/compare. Side effects arise only when a receiver configures or performs authentication. The example was source-reviewed and no token, network, OAuth or image-function test was executed.
+Side effects arise only when a receiver configures or performs authentication.
 
 **Related Code Library entries**
 
@@ -48,7 +56,7 @@ The constant is read-only and constant-time to read/compare. Side effects arise 
 - [`TvxHTTP.Password`](../../Classes/HTTP/TvxHTTP/Properties/Password.md) - current bearer-token carrier.
 - [`fatNone`](fatNone.md) and [`fatBasic`](fatBasic.md) - no-authentication and password alternatives.
 
-**External references**
+**Further reading**
 
 - [RFC 6750: OAuth 2.0 Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750) - token transport and protection requirements.
 

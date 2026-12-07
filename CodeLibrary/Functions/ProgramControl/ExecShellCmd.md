@@ -21,9 +21,11 @@ function ExecShellCmd(const aCommand, aParams: string): boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ExecShellCmd opens an executable, document, folder or URL through the Windows Shell open verb without waiting.
   if not ExecShellCmd('C:\Data\summary.pdf', '') then
   begin
     LogError('Windows could not open the summary.');
@@ -57,34 +59,20 @@ Opening an untrusted path or URL can execute code through the selected handler. 
 In a service context, desktop-interactive applications can hang invisibly, display prompts no operator can answer, fail because there is no association for the service account, or behave differently from the Designer. Mapped drives and per-user file associations may also be unavailable.
 
 ### Additional Technical Info
+
 `ExecShellCmd` asks the Windows Shell to perform the `open` verb for a command or item and returns immediately. Unlike [`ExecCmdLine`](ExecCmdLine.md), it can use registered file and URL associations: `aCommand` may be an executable, document, folder or URI, and Windows chooses the associated handler.
 
-This function is most predictable in interactive Designer use. A Velox service normally has no interactive desktop and can have different or missing per-user associations. The example is fictional and source-reviewed only.
+This function is most predictable in interactive Designer use. A Velox service normally has no interactive desktop and can have different or missing per-user associations.
 
-**Implementation**
-
-Velox calls `ShellExecuteW` with:
-
-- the explicit verb `open`;
-- `aCommand` as `lpFile` and `aParams` as `lpParameters`;
 - an empty working-directory argument;
-- `SW_SHOWNA`, which shows a window without activating it; and
 - owner window zero in a background/non-main thread, otherwise the Designer application's window handle.
-
-The Shell interprets the item using the registrations, policies and session of the running account.
-
-**Errors and concurrency**
-
-The Boolean result collapses every Shell failure code into `False`; Velox does not expose the specific code or log the failing item. The call is non-blocking and cannot be cancelled or joined by Velox afterward. Multiple records can issue concurrent open requests, and an existing application can service several requests within one process.
-
-Use [`ExecShellCmdAndWait`](ExecShellCmdAndWait.md) only when the association is expected to return a usable process handle and its exit status has a defined meaning. Even that function cannot always wait when an existing application handles the item.
 
 **Related entries**
 
 - [`ExecShellCmdAndWait`](ExecShellCmdAndWait.md) requests a process handle and waits when one is supplied.
 - [`ExecCmdLine`](ExecCmdLine.md) directly creates a named process without Shell association resolution.
 
-**External references**
+**Further reading**
 
 - [Microsoft Learn: `ShellExecuteW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecutew)
 

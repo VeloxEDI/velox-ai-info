@@ -19,6 +19,7 @@ Function MonthNoFromLongName(const aMonthName: String): integer
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -49,20 +50,17 @@ An `Integer` from 1 through 12 for the first matching month, or 0 when no entry 
 
 **Errors**
 
-Ordinary no-match input is reported as zero. Unexpected allocation or runtime string-comparison exceptions are not caught by Velox.
+Ordinary no-match input is reported as zero.
 
 **Usage notes**
 
 Treat the accepted names as deployment-locale data. When a configuration contract requires a stable machine-independent token, prefer numeric month values or validate the expected locale outside this helper.
 
 ### Additional Technical Info
+
 `MonthNoFromLongName` searches the Velox process's global long-month-name array and returns the matching one-based month number. Matching is case-insensitive but otherwise requires the complete locale-specific name; an unmatched value returns zero.
 
-The example is source-reviewed and intentionally locale-dependent. It was not executed by the documentation workflow.
-
-**Implementation**
-
-Velox's date-tools import binds to the Velox wrapper. The wrapper constructs a local `TFormatSettings` for the Windows system-default locale, but does not use that variable. It instead passes the process-wide global `FormatSettings.LongMonthNames` array to Delphi `System.StrUtils.IndexText`, then adds one to the returned zero-based index. `IndexText` returns `-1` when no match exists, producing the public zero sentinel.
+The wrapper constructs a local `TFormatSettings` for the Windows system-default locale, but does not use that variable. It instead passes the process-wide global `FormatSettings.LongMonthNames` array to `System.StrUtils.IndexText`, then adds one to the returned zero-based index. `IndexText` returns `-1` when no match exists, producing the public zero sentinel.
 
 **Edge cases and quirks**
 
@@ -75,18 +73,9 @@ Velox's date-tools import binds to the Velox wrapper. The wrapper constructs a l
 
 The wrapper reads process-wide locale state and creates a temporary local format-settings record. It does not modify the input or global settings.
 
-**Performance and concurrency**
-
-At most 12 case-insensitive full-string comparisons are performed. Concurrent mutation of global `FormatSettings` can make results inconsistent across calls; host code should not change global locale data while scripts are running.
-
 **Related entries**
 
 - [`MonthNoFromShortName`](MonthNoFromShortName.md) searches the separate short-month-name array.
 - [`MonthOf`](MonthOf.md) extracts a numeric month from an encoded date/time.
-
-**External references**
-
-- [Embarcadero `System.StrUtils.IndexText`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.StrUtils.IndexText)
-- [Free Pascal `IndexText`](https://www.freepascal.org/docs-html/rtl/strutils/indextext.html)
 
 <small>Created 2026-07-15</small>

@@ -13,12 +13,14 @@ function AddObject: TJSONObject;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Values: TJSONArray;
   Item: TJSONObject;
 begin
+  // AddObject creates and appends an owned JSON object and returns a borrowed reference for field population.
   Values := TJSONArray.Create;
   try
     Item := Values.AddObject;
@@ -36,6 +38,7 @@ end;
 `AddObject` creates and appends an owned JSON object and returns a borrowed reference for field population.
 
 ### Additional Technical Info
+
 `AddObject` constructs an empty `TJSONObject`, assigns an unused blank child name, appends it and returns it for population. The parent array owns the object and every descendant subsequently owned by that object.
 
 Do not free the returned reference. Deleting its array entry, erasing/replacing/freeing the array or clearing an owning ancestor frees the object recursively and leaves retained references dangling.
@@ -44,9 +47,8 @@ The protected add step writes the inherited private null-storage bit to false be
 
 Object field names are inserted between quotes without escaping. A name containing quote, backslash or control characters can also produce invalid JSON. Restrict names to the endpoint's reviewed schema and validate the final representation before sending it.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 section 4: Objects](https://www.rfc-editor.org/rfc/rfc8259#section-4)
-- [Embarcadero `TObjectList.OwnsObjects`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Contnrs.TObjectList.OwnsObjects)
 
 <small>Created 2026-07-20</small>

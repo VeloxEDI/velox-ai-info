@@ -36,7 +36,7 @@ Value := TextValue;
 
 ## Compiler contexts
 
-The modified PascalScript compiler uses this diagnostic across several grammar families, including:
+The modified Velox Scripting compiler uses this diagnostic across several grammar families, including:
 
 - adjacent statements in a block;
 - variable, constant, type, class, interface and routine declarations;
@@ -53,7 +53,7 @@ The current statement parser does not require a separator when the next token is
 
 An inner procedure or function declaration is different: its completed body is a declaration and therefore ends with `end;`.
 
-## Correction procedure
+## How to fix it
 
 1. Inspect the complete statement or declaration immediately before the reported token.
 2. Balance its parentheses and brackets first; an unclosed expression can consume the expected separator.
@@ -74,8 +74,3 @@ An inner procedure or function declaration is different: its completed body is a
 - `END expected` - a block terminator is missing rather than its separator.
 - `Closing parenthesis expected` - an expression remains open before the apparent boundary.
 - `'THEN' expected` - the conditional header is incomplete.
-
-## External references
-
-- [Free Pascal: Compound statements](https://www.freepascal.org/docs-html/ref/refsu55.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

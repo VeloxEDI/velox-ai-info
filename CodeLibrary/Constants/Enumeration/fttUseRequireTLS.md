@@ -15,9 +15,13 @@ fttUseRequireTLS = 2
 ### Example
 
 ```Delphi
-function RequiresStartTLS(Mode: TvxTLSType): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Mode: TvxTLSType;
 begin
-  Result := Mode = fttUseRequireTLS;
+  // FttUseRequireTLS requires a successful explicit STARTTLS-style upgrade and fails when TLS is unavailable or negotiation fails.
+  Mode := fttUseRequireTLS;
+  Value := Mode = fttUseRequireTLS;
 end;
 ```
 
@@ -26,15 +30,14 @@ end;
 `fttUseRequireTLS` requires a successful explicit STARTTLS-style upgrade and fails when TLS is unavailable or negotiation fails.
 
 ### Additional Technical Info
+
 `fttUseRequireTLS` is ordinal 2 of [`TvxTLSType`](../../Types/Enumerations/TvxTLSType.md). It maps directly to Indy `utUseRequireTLS`. Like explicit mode, the client begins on the regular/explicit protocol port and performs the protocol upgrade.
 
 This is the fail-closed explicit mode. Installed Indy raises when TLS capability is unavailable, the negotiation command fails or the handshake fails. Application authentication/data should proceed only after a successful encrypted upgrade.
 
 Required TLS still does not by itself validate server identity, choose a safe protocol version or configure trust roots/client certificates. Combine it with the SSL client/certificate settings and use an endpoint/port that supports the correct STARTTLS-style command. Use implicit mode instead when the server expects TLS from connect.
 
-The example only compares metadata and was source-reviewed; no STARTTLS, network, certificate, runtime or image test ran.
-
-**External references**
+**Further reading**
 
 - [Indy `TIdUseTLS` source](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdExplicitTLSClientServerBase.pas).
 

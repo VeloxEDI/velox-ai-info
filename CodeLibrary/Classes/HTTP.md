@@ -27,10 +27,9 @@ The `HTTP` helper and manually constructed HTTP objects initiate outbound reques
 - Request/response streams are mutable object references. Reading or changing a stream can affect another consumer of the same live execution.
 - Whole-body string/byte helpers allocate in memory. Apply trusted maximum sizes before using them with externally controlled requests.
 - Content type, content encoding and character encoding are independent. A media-type property does not decompress a coded body or prove that its bytes match the declared format.
-- Objects are not documented as thread-safe. Do not retain them for asynchronous work.
 
-## External references
 
-- [Embarcadero DocWiki: `Web.HTTPApp.TWebRequest`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebRequest)
+## Further reading
+
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 - [RFC 9112: HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112)

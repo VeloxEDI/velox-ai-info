@@ -15,11 +15,12 @@ property BccList: TIdEmailAddressList read write;
 ### Example
 
 ```Delphi
-procedure AddBlindCopy;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
   Recipient: TIdEmailAddressItem;
 begin
+  // Holds blind-copy recipients used by the default SMTP envelope while normal generated output deliberately suppresses the Bcc header.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -34,6 +35,7 @@ end;
 `BccList` holds blind-copy recipients used by the default SMTP envelope while normal generated output deliberately suppresses the Bcc header.
 
 ### Additional Technical Info
+
 `BccList` returns the live [`TIdEMailAddressList`](../../TIdEMailAddressList.md) owned by the message. Its items identify blind-copy recipients. The message creates/frees the list; scripts must not free it or retain returned items beyond the message/action lifetime.
 
 Assigning another list calls `BccList.Assign(value)` and copies entries into the existing owned collection. It does not replace ownership. Direct `Add`, `Clear`, default-index and `EMailAddresses` operations mutate the live list. Nil assignment is not guarded.
@@ -50,9 +52,7 @@ Suppression is not an absolute scrub: `ExtraHeaders` are appended later and may 
 
 [`ProcessHeaders`](../Methods/ProcessHeaders.md) destructively parses raw `Bcc` into this list and MIME-decodes display names. Parsing/formatting is permissive and canonicalizing, not mailbox validation. [`ClearHeader`](../Methods/ClearHeader.md) clears the list.
 
-The example uses a reserved `.invalid` address and was source-reviewed only; no SMTP operation occurred.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - owned list, parse and conditional header generation.
 - [Indy upstream: `TIdSMTPBase.Send`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdSMTPBase.pas) - default envelope aggregation.

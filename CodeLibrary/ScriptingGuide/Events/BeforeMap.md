@@ -47,7 +47,7 @@ begin
 end;
 ```
 
-This source-reviewed pattern skips a destination record whose configured source order number is null or empty. The exact data variable is configuration-specific.
+The exact data variable is configuration-specific.
 
 ## Side effects
 

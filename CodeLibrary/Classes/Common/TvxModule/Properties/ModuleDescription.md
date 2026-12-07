@@ -15,9 +15,14 @@ property ModuleDescription: string read write;
 ### Example
 
 ```Delphi
-function DescribeModule(const Module: TvxDBCon): string;
+procedure ScriptEvent(var Value: variant);
+var
+  Module: TvxDBCon;
 begin
-  Result := Module.ModuleDescription + ': ' + Module.ModuleName;
+  // Gets or sets the live human-readable module-kind label used by Velox diagnostics and export naming rather than the concrete class identity.
+  Module := DBCon;
+  if Module = nil then Exit;
+  Value := Module.ModuleDescription + ': ' + Module.ModuleName;
 end;
 ```
 
@@ -30,14 +35,11 @@ end;
 - Do not change it merely to rename a module; use `ModuleName` through the supported configuration workflow.
 
 ### Additional Technical Info
+
 `ModuleDescription` is a human-readable type label such as a descendant's configured description. It is distinct from [`ModuleName`](ModuleName.md), [`ModuleType`](ModuleType.md) and the module GUID.
 
-#### Source-backed behaviour
+Base `New` assigns `BASE MODULE`; concrete descendants normally replace it with their own type label. Velox uses the value in error/log messages, confirmation text, default names and Config Template export naming.
 
-The property directly accesses `FModuleDescription`. Base `New` assigns `BASE MODULE`; concrete descendants normally replace it with their own type label. Velox uses the value in error/log messages, confirmation text, default names and Config Template export naming.
-
-Assignment has no validation and does not change the Delphi class, configuration table, `ModuleType`, permissions or processing behaviour. The base module add/save SQL and serialised published template do not persist a separate description value; it normally comes from the concrete class's `New` initialisation.
-
-Changing it can make subsequent logs and dialogs misleading even though the module still behaves as its original concrete type.
+Assignment has no validation and does not change the class, configuration table, `ModuleType`, permissions or processing behaviour. The base module add/save SQL and serialised published template do not persist a separate description value; it normally comes from the concrete class's `New` initialisation.
 
 <small>Created 2026-07-15</small>

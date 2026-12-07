@@ -15,9 +15,15 @@ property Fields[aFieldName: string]: TvxField read;
 ### Example
 
 ```Delphi
-function CustomerReference(const View: TdaSQLQueryDataView): string;
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaSQLQueryDataView;
 begin
-  Result := View['Customer Reference'].AsString;
+  // Resolves a ReportBuilder DataPipeline field alias to its physical dataset field and returns that live field as the default indexed property.
+  // Run in a Map event where Dataview is a database-backed view.
+  View := Dataview;
+  if View = nil then Exit;
+  Value := View['Customer Reference'].AsString;
 end;
 ```
 
@@ -30,17 +36,11 @@ end;
 - Do not free or retain the field after the dataset fields are recreated.
 
 ### Additional Technical Info
+
 `Fields[...]` is the default DataView property. Unlike [`FieldByName`](../Methods/FieldByName.md), its input is a DataPipeline/report field alias.
 
-#### Source-backed behaviour
+When a physical name is returned, it calls `FieldByName` and casts the live native `TField` to the `TvxField` API overlay. If resolution returns an empty string, it raises `EDatabaseError` with “Field '...' not found”.
 
-The PascalScript helper delegates to `GetFieldForAlias`. That method calls `DataPipelines[0].FieldNameForFieldAlias(aFieldName)`. When a physical name is returned, it calls `FieldByName` and casts the live native `TField` to the `TvxField` API overlay. If resolution returns an empty string, it raises `EDatabaseError` with “Field '...' not found”.
-
-The returned object is dataset-owned and represents the current record. Alias mapping can differ from `SQLFieldName`/physical field name and can change with DataView configuration. The overlay exposes Velox helpers but does not make an incompatible native field safe for every cast-based helper.
-
-#### Official terminal references
-
-- [Embarcadero: TFields.FieldByName](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TFields.FieldByName)
-- [Free Pascal: TFields.FieldByName](https://www.freepascal.org/docs-html/current/fcl/db/tfields.fieldbyname.html)
+Alias mapping can differ from `SQLFieldName`/physical field name and can change with DataView configuration.
 
 <small>Created 2026-07-15</small>

@@ -15,13 +15,19 @@ function NodeNewText(AName, AValue: UTF8String): TXMLNode;
 ### Example
 
 ```Delphi
-procedure AddReference(Xml: TNativeXML; const RefValue: UTF8String);
+procedure ScriptEvent(var Value: variant);
 var
   Node: TXMLNode;
+  SampleXml: TNativeXML;
+  RefValue: UTF8String;
 begin
-  Node := Xml.NodeNewText('Reference', RefValue);
+  // NodeNewText allocates an unattached named element and assigns nonempty UTF-8 text before ownership is transferred to a container.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  RefValue := 'Ready';
+  Node := SampleXml.NodeNewText('Reference', RefValue);
   try
-    Xml.Root.NodeAdd(Node);
+    SampleXml.Root.NodeAdd(Node);
     Node := nil;
   finally
     Node.Free;
@@ -34,6 +40,7 @@ end;
 `NodeNewText` allocates an unattached named element and assigns nonempty UTF-8 text before ownership is transferred to a container.
 
 ### Additional Technical Info
+
 `NodeNewText` allocates an unattached element for this document, assigns `AName`, and assigns `AValue` only when AValue is nonempty. For an empty value it is currently equivalent to [`NodeNew`](NodeNew.md); no explicit empty character-data child is created.
 
 The returned node has Parent nil and is not serialized until a container accepts it through [`TXMLNode.NodeAdd`](../../TXMLNode/Methods/NodeAdd.md). Ownership rules are critical: free it on the unattached failure path, but after successful attachment let the parent/document free it. Do not attach one node twice or across documents.
@@ -44,9 +51,7 @@ The factory has no try/finally around allocation, Name assignment, Value assignm
 
 Assigning `Value` on an element uses NativeXML's text-node model; later child additions can create mixed content. Consumers that expect element-only structure should validate that design explicitly.
 
-The example is source-reviewed only; no node was allocated or attached.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream text-node factory implementation lineage.
 - [W3C XML character data](https://www.w3.org/TR/xml/#syntax) - element content and escaped character rules.

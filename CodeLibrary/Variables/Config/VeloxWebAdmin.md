@@ -18,16 +18,18 @@ VeloxWebAdmin = <configured HTTPS base URL>
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // VeloxWebAdmin contains a value captured when the script is compiled of the configured Velox Web HTTPS base URL.
   Value := VeloxWebAdmin + 'health';
 end;
 ```
 
 ### Usage
 
-`VeloxWebAdmin` contains a value captured when the script is compiled of the configured Velox Web HTTPS base URL.
+`VeloxWebAdmin` contains the value at script compilation of the configured Velox Web HTTPS base URL.
 
 **Lifecycle and safety**
 
@@ -39,11 +41,12 @@ end;
 [`Setup.VeloxWebUrl`](Setup.md) computes the live value when current configuration rather than compilation-time stability is required.
 
 ### Additional Technical Info
+
 `VeloxWebAdmin` is the configured Velox Web base URL captured when the script is compiled.
 
 **Effective declaration**
 
-The generated index embeds the URL from the machine on which documentation was generated; public documentation intentionally redacts that environment-specific host. Product source defines the actual contract: `RegisterConstants` locks Setup and copies `lSetup.VeloxWebUrl` into a string constant.
+Product source defines the actual contract: `RegisterConstants` locks Setup and copies `lSetup.VeloxWebUrl` into a string constant.
 
 `TvxSetup.GetVeloxWebUrl` always formats `https://<VeloxWebDomain>:<VeloxWebPort>/`. It includes the port and trailing slash, even when the port is the HTTPS default. Despite the constant name, the value contains no automatic `/admin` path and grants no administrative permission.
 

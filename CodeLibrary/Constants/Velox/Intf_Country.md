@@ -18,9 +18,11 @@ Intf_Country = 30
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Identifies the Country reference interface by its fixed Interface.Num value 30 for scripts, database references and Velox numeric tags.
   if DATA_Interface['Num'].AsInteger = Intf_Country then
     Value := Intf_Country_String;
 end;
@@ -42,15 +44,12 @@ end;
 | Fresh-build default | `Active = 0`; `IsConfigured = 0` |
 
 ### Additional Technical Info
-`Intf_Country` is the script-visible `LongInt` identifier for the Country reference interface. Its fixed value is `30`, the current `Interface.Num` primary key paired with code `Country`.
+
+`Intf_Country` is the `LongInt` identifier for the Country reference interface. Its fixed value is `30`, the current `Interface.Num` primary key paired with code `Country`.
 
 Use it where Velox explicitly expects an interface number or `InterfaceNum`. It identifies a reference-data category; it does not execute a module or load that category's records.
 
-#### Implementation
-
-`vxVeloxEDI.pas` declares this value, `uPSI_vxVeloxEDI.pas` registers it as a PascalScript `LongInt`, and the fresh-build database seeds the same key/code pair.
-
-`InitVeloxConstMap` also inserts `Intf_Country` into the case-insensitive numeric tag dictionary. Configuration processed by `ProcessVeloxTags` can therefore replace `<!Intf_Country!>` with the unquoted decimal text `30`.
+Configuration processed by `ProcessVeloxTags` can therefore replace `<!Intf_Country!>` with the unquoted decimal text `30`.
 
 #### Behaviour
 
@@ -76,10 +75,6 @@ Reading or comparing the constant has no side effects. A downstream lookup or da
 
 The constant cannot fail. Consumers can fail when the deployed interface row is missing, inaccessible, inactive or not accepted for that operation. An unknown numeric tag name raises an invalid-tag exception.
 
-#### Performance and concurrency
-
-Constant access and tag lookup are constant-time and thread-safe. Database configuration and category data remain mutable shared state and may require an explicit query/transaction for a consistent decision.
-
 #### Remarks
 
 Prefer `Intf_Country` over the literal `30`. The name preserves the reference-category meaning and avoids confusing this key with unrelated identifiers that reuse the same number.
@@ -89,9 +84,5 @@ Prefer `Intf_Country` over the literal `30`. The name preserves the reference-ca
 - [`Intf_Country_String`](./Intf_Country_String.md) — exact String code for this interface.
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — expands the supported numeric tag name.
-
-#### External references
-
-No Delphi or Free Pascal equivalent applies. This identifier and its database meaning are Velox-owned.
 
 <small>Created 2026-07-15</small>

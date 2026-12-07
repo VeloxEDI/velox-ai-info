@@ -22,12 +22,20 @@ loCaseInsensitive = 0
 ### Example
 
 ```Delphi
-procedure FindCustomer(DataSet: TDataSet; var Found: Boolean);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleDataSet: TDataSet;
+  Found: Boolean;
 begin
-  Found := DataSet.Locate(
+  // LoCaseInsensitive requests case-insensitive text matching when a dataset Locate supports that option.
+  SampleDataSet := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not SampleDataSet.Active then Exit;
+  Found := SampleDataSet.Locate(
     'CustomerCode',
     'abc-100',
     [loCaseInsensitive]);
+  Value := Found;
 end;
 ```
 
@@ -36,15 +44,14 @@ end;
 `loCaseInsensitive` requests case-insensitive text matching when a dataset `Locate` supports that option.
 
 ### Additional Technical Info
+
 `loCaseInsensitive` is a [`TLocateOption`](../../Types/Enumerations/TLocateOption.md) member that requests a case-insensitive comparison for supported text keys in a dataset `Locate` operation. It belongs inside a [`TLocateOptions`](../../Types/Sets/TLocateOptions.md) set; its ordinal zero is an implementation detail, not the options value to pass directly.
 
-The example searches `CustomerCode` without treating letter case as significant. The actual result depends on the active dataset, stored values and its text comparison rules. It is source-reviewed and is not executed by the documentation workflow.
+The actual result depends on the active dataset, stored values and its text comparison rules.
 
-**Velox registration and dispatch**
+The dataset import defines `TLocateOption = (loCaseInsensitive, loPartialKey)`, defines `TLocateOptions` as its set, and exposes the virtual `TDataSet.Locate` method.
 
-The dataset import defines `TLocateOption = (loCaseInsensitive, loPartialKey)`, defines `TLocateOptions` as its set, and exposes the virtual `TDataSet.Locate` method. The option is handled by the concrete dataset instance at runtime.
-
-Velox's modified base `TDataSet.Locate` simply returns `False`. A class that does not override it will therefore appear to find no match rather than raising a not-implemented error. `TvxClientDataSet` inherits the substantive `TCustomClientDataSet` implementation, and its convenience `Find` method always supplies `[loCaseInsensitive]`.
+Velox's modified base `TDataSet.Locate` simply returns `False`.
 
 **Current client-dataset behavior**
 
@@ -68,17 +75,11 @@ The locate process:
 - With multiple key fields the option applies to supported text comparisons in the constructed expression; numeric/date/Boolean keys keep their type-specific comparison.
 - Combine it with [`loPartialKey`](loPartialKey.md) only when a case-insensitive prefix search is intended.
 
-**Dataset state, events and concurrency**
-
-`CheckBrowseMode` can finish pending edit/insert state according to the dataset contract. `BeforeScroll` code can raise or change application state, and a successful locate changes the current record and calls `AfterScroll`. Do not call Locate as though it were a pure predicate and do not concurrently navigate a shared dataset instance.
-
 **Errors**
 
 The option itself does not raise. Locate can fail or raise for inactive datasets, invalid/missing fields, misaligned Variant arrays, unsupported key field types, failed conversions, provider/filter errors or event-handler exceptions.
 
-**Performance**
-
-The current client-dataset path starts at BOF and evaluates a filter to find the first match. Repeated case-insensitive locates over a large in-memory dataset can be expensive; do not assume a database index or server-side query is used.
+Repeated case-insensitive locates over a large in-memory dataset can be expensive; do not assume a database index or server-side query is used.
 
 **Related entries**
 
@@ -86,12 +87,5 @@ The current client-dataset path starts at BOF and evaluates a filter to find the
 - [`TLocateOption`](../../Types/Enumerations/TLocateOption.md) defines both members.
 - [`TLocateOptions`](../../Types/Sets/TLocateOptions.md) shows valid option combinations.
 - [`TvxClientDataSet.Find`](../../Classes/Data/TvxClientDataSet/Methods/Find.md) always uses this option.
-
-**External references**
-
-- [Embarcadero `TLocateOption`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TLocateOption)
-- [Embarcadero `TDataSet.Locate`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TDataSet.Locate)
-- [Free Pascal `TLocateOption`](https://www.freepascal.org/docs-html/fcl/db/tlocateoption.html)
-- [Free Pascal `TDataSet.Locate`](https://www.freepascal.org/docs-html/fcl/db/tdataset.locate.html) - compatibility reference; Velox's modified Delphi/client-dataset source is authoritative.
 
 <small>Created 2026-07-15</small>

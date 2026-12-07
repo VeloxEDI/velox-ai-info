@@ -13,6 +13,7 @@ property StatusCode: Integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -30,6 +31,7 @@ end;
 `StatusCode` gets or sets Velox's numeric response status, resetting its reason and potentially closing the connection, before Velox normally applies its configured outcome status.
 
 ### Additional Technical Info
+
 `StatusCode` maps to Indy's `ResponseNo`. A valid response starts at 200. The setter accepts any script `Integer`; it does not enforce the HTTP three-digit range. Known codes select Indy's built-in [`ReasonString`](ReasonString.md), while every other value selects `Unknown Response Code`.
 
 Setting 404 has an additional sticky side effect: Indy sets the connection to close. A later status assignment does not reset that flag, so a script can set 404, have Velox later replace it with success, yet still cause `Connection: close`.
@@ -47,9 +49,8 @@ The final status affects body handling: Indy suppresses content for HEAD, all 1x
 
 Assignment does not send immediately. Avoid deriving status directly from untrusted numeric input. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.StatusCode`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.StatusCode)
 - [RFC 9110 section 15: Status Codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
 - [RFC 9112 section 4: Status Line](https://www.rfc-editor.org/rfc/rfc9112#section-4)
 

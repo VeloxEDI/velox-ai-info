@@ -42,13 +42,7 @@ Value := Text[1];
 
 Attributes use the same punctuation but have a separate `Attributes not closed` diagnostic when a registered attribute list reaches its final delimiter check.
 
-## How Velox detects it
-
-The modified PascalScript compiler emits `ecCloseBlockExpected` after parsing the content of an index, array/set construct or bracketed type. Velox records the current parser position, which is commonly the semicolon, comma, parenthesis or following operator at which `]` was required.
-
-The diagnostic only proves that the current bracketed production could not close. An invalid expression inside the brackets can cause the parser to reach the same condition even when a visible `]` exists later.
-
-## Correction procedure
+## How to fix it
 
 1. Find the closest unmatched `[` before the reported location.
 2. Confirm whether it is an index, set value or type declaration; each permits different content.
@@ -69,7 +63,3 @@ The diagnostic only proves that the current bracketed production could not close
 - `Opening square bracket ('[') expected` — constructs that require an opening bracket.
 - `Arrays` — registered and script-declared array types.
 - `Sets` — set values and membership operations.
-
-## External references
-
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Expressions_%28Delphi%29)

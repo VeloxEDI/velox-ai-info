@@ -1,6 +1,6 @@
 ---
 title: "vxFormatCurr"
-description: "Formats a fixed-point Currency value with a Delphi numeric mask and explicit system-locale settings."
+description: "vxFormatCurr formats a fixed-point Currency value with a Velox numeric mask and explicit system-locale settings."
 sidebar_position: 7
 classification: public
 status: review-required
@@ -12,7 +12,7 @@ keywords:
   - currency
   - numeric-mask
   - locale
-  - delphi
+  - object-pascal
 ---
 
 ```Delphi
@@ -20,11 +20,13 @@ Function vxFormatCurr(const Format: string; Value: Currency): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Amount: Currency;
 begin
+  // VxFormatCurr formats a fixed-point Currency value with a Velox numeric mask and explicit system-locale settings.
   Amount := 1234.5678;
   Value := vxFormatCurr('#,##0.00;(#,##0.00);Zero', Amount);
 end;
@@ -55,20 +57,17 @@ The formatted amount. Display rounding, separators, grouping and literal text ar
 
 **Errors**
 
-A mask longer than 224 characters raises Velox's format-too-long conversion error. Other Velox runtime/allocation failures propagate; Velox supplies no default result.
+A mask longer than 224 characters raises Velox's format-too-long conversion error.
 
 **Usage notes**
 
 Keep the monetary unit separate from the numeric value. Choose an explicit mask and know the server locale when the result leaves Velox as text.
 
 ### Additional Technical Info
-`vxFormatCurr` formats Delphi `Currency`, a signed fixed-point value stored with exactly four decimal places, using the same numeric-mask family as `FormatFloat`. It captures the Windows system-default locale on every call.
 
-The example is fictional and source-reviewed. Its result is rounded to two displayed places and its punctuation depends on the Velox host locale. It was not executed by the documentation workflow.
+`vxFormatCurr` formats `Currency`, a signed fixed-point value stored with exactly four decimal places, using the same numeric-mask family as `FormatFloat`. It captures the Windows system-default locale on every call.
 
-**Implementation**
-
-The script import points to `vxFormats.vxFormatCurr`. It builds `TFormatSettings.Create(LOCALE_SYSTEM_DEFAULT)` and invokes `System.SysUtils.FormatCurr(Format, Value, lFormatSettings)`. Installed Delphi uses the same `FloatToTextFmt` mask engine as `FormatFloat`, but passes a `Currency` input rather than binary floating point.
+Its result is rounded to two displayed places and its punctuation depends on the Velox host locale.
 
 **Mask behavior**
 
@@ -96,19 +95,10 @@ The value is rounded for display to the number of digit positions after the deci
 
 Reads Windows locale data and allocates a string. It does not mutate `Value` or global settings.
 
-**Performance and concurrency**
-
-One locale snapshot, mask parse and fixed-point conversion per call. The local settings record avoids mutable-global-format races.
-
 **Related entries**
 
 - [`vxFormatFloat`](vxFormatFloat.md) uses the same mask family for binary floating-point input.
 - [`FormatFloat`](FormatFloat.md) is the unprefixed floating wrapper.
 - [`vxFormat`](vxFormat.md) offers the distinct `%m` general-format placeholder.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.FormatCurr`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FormatCurr)
-- [Free Pascal `FormatCurr`](https://www.freepascal.org/docs-html/rtl/sysutils/formatcurr.html) - compatibility context, not the installed Velox terminal.
 
 <small>Created 2026-07-15</small>

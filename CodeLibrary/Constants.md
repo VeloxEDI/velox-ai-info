@@ -23,7 +23,7 @@ Constants are fixed named values available to the scripting compiler. They inclu
 
 ## Important behaviour
 
-The declaration or value on a child page is the registered scripting value. Its semantic meaning is established from the source registration and consumers; a familiar Delphi name alone is not sufficient evidence. Some constants are direct Delphi values, while others are Velox-specific aliases or snapshots created during compiler setup.
+The declaration or value on a child page is the registered scripting value.
 
 Constants cannot be assigned. A group can share a value model, but each physical page documents its own literal, aliases, valid consumers and any counter-intuitive numbering. Bit flags must be combined only when the underlying API accepts a set or mask.
 

@@ -18,9 +18,11 @@ procedure LogTest(const aMesg: string);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // LogTest adds a user Test item only while the current Velox execution is in test mode, without changing overall flow status.
   LogTest('Calculated test value: ' + VarToStr(Value));
 end;
 ```
@@ -36,23 +38,12 @@ end;
 | `aMesg` | `string`, `const` | Text to add as a level-7 user Test item when test mode is active. Velox evaluates the expression used to produce the message even when test mode is off. |
 
 ### Additional Technical Info
+
 `LogTest` adds a user Test item only when the current scripter's `Test` property is true. In production/non-test execution the procedure does nothing and gives no indication that its message was discarded.
 
-It does not change overall status in either mode. Use it for diagnostic detail that should be present in Velox Test runs but absent from normal production logs. The example is fictional and was reviewed from source rather than executed.
+It does not change overall status in either mode. Use it for diagnostic detail that should be present in Velox Test runs but absent from normal production logs. and was reviewed from source rather than executed.
 
-**Implementation trace**
-
-1. PascalScript evaluates `aMesg` and calls `TvxScripter.LogTest`.
-2. The wrapper checks `if Test then`.
-3. In test mode it calls `Log.LogTest(aMesg)`, which creates a level-7 item.
-4. Level 7 maps the item to `flsTest` and `User=True`, with caption `User Test`.
-5. `MessageLog` deliberately does not change the enclosing log's overall status for level 7.
-
-In non-test mode steps 3-5 do not occur. There is no Boolean return, counter or fallback log entry.
-
-**Performance implication of eager arguments**
-
-String concatenation, conversions and function calls used to build `aMesg` happen even in production, because ordinary PascalScript arguments are evaluated before the native wrapper checks `Test`. Avoid expensive or side-effecting expressions inside a `LogTest` argument. If needed, guard the call with a script-visible test condition available in the relevant context.
+Avoid expensive or side-effecting expressions inside a `LogTest` argument.
 
 **Persistence and Test rollback**
 

@@ -21,11 +21,13 @@ function ExecuteFlow(const aFID: TGuid; const aTest: boolean): boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   ChildFlowFID: TGuid;
 begin
+  // Synchronously checks out, loads and executes another flow by GUID with a supplied Test flag.
   ChildFlowFID := StringToGUID('{11111111-2222-3333-4444-555555555555}');
   if not ExecuteFlow(ChildFlowFID, Test) then
   begin
@@ -55,20 +57,17 @@ Returns `True` when the referenced action manager's `Execute` method returns `Tr
 An unknown, missing or unloadable FID returns `False` silently at this function level. The routine does not add a specific “linked flow not found” message to the caller's log. The called flow creates and maintains its own execution log, where its detailed result should be investigated.
 
 ### Additional Technical Info
+
 `ExecuteFlow` synchronously executes another configured Velox flow identified by its FID. It obtains an independent action manager from the global action pool, sets that action's `Test` property to the supplied flag, calls its normal `Execute` method and returns the resulting Boolean status.
 
 The global scripting function starts a standalone run. It resets the action and clears the REST and Sub Action flags before execution. Use [Action.ExecuteFlow](../../Classes/Modules/TvxActionMan/Methods/ExecuteFlow.md) when the child needs the caller’s locals or Sub Action log context.
 
-**Implementation and lifecycle**
+The pool removes an available action instance from that FID's free list, or creates and loads a new `TvxActionMan` when none is available.
+Return `False` if no instance could be loaded.
+Check `ModuleLoaded`, apply the requested Test flag, clear Sub Action and REST modes, reset the action and execute synchronously.
+Designer can retain a successfully checked-out action when manual action caching is enabled. Reload-on-error, an incomplete run or cleanup failure can require disposal.
 
-1. Initialise the result to `False`.
-2. Ask the global action pool for `aFID`.
-3. The pool removes an available action instance from that FID's free list, or creates and loads a new `TvxActionMan` when none is available.
-4. Return `False` if no instance could be loaded.
-5. Check `ModuleLoaded`, apply the requested Test flag, clear Sub Action and REST modes, reset the action and execute synchronously.
-6. Release the thread’s database connections in the cleanup path. Designer can retain a successfully checked-out action when manual action caching is enabled. Reload-on-error, an incomplete run or cleanup failure can require disposal.
-
-Checked-out objects are absent from the free pool while in use, allowing concurrent callers to receive separate instances. A reused action remains a pooled mutable object whose normal reset/execution lifecycle is responsible for clearing run-specific state.
+Checked-out objects are absent from the free pool while in use, allowing concurrent callers to receive separate instances.
 
 **Independent execution boundary**
 
@@ -80,12 +79,7 @@ Execution is synchronous: the calling script and its worker remain blocked until
 
 `aTest=True` is forwarded to the action, so action implementations can use their normal test-mode transaction behaviour. It is not a universal guarantee of “no side effects.” File operations, external processes, network requests, email, remote endpoints and custom actions can have effects that a database rollback cannot reverse. Review every action in the referenced flow before using `ExecuteFlow(..., True)` as a safe test.
 
-**Errors and implementation quirks**
-
-- Missing/load-failed actions return `False` without a wrapper diagnostic.
-- A checked-out action that cannot run is freed on the cleanup path.
-- Cleanup covers exceptions during execution and connection release. Check the caller’s log and any external effects before considering a retry.
-- Recursion is not prevented. A flow can call itself, or flows can form a cycle, consuming stack, worker and pooled action instances until another failure occurs.
+Check the caller’s log and any external effects before considering a retry.
 - Multiple callers can execute the same FID concurrently; downstream resources must tolerate that concurrency.
 
 <small>Created 2026-07-15</small>

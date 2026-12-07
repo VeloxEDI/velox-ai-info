@@ -44,6 +44,7 @@ procedure ScriptEvent(var Value: Variant);
 var
   Text: string;
 begin
+  // Check the placement of the statement and its declarations when diagnosing Variable Expected.
   SetPrepared(Text);
   Value := Text;
 end;
@@ -62,7 +63,7 @@ The modified compiler emits this diagnostic when:
 
 The check occurs before or alongside type compatibility. A literal passed to a `var` parameter produces `Variable Expected`; a real variable of the wrong type proceeds to the stricter check and produces `Type mismatch`.
 
-## Correction procedure
+## How to fix it
 
 1. Identify why the construct needs storage: assignment target, counter, `var`/`out` parameter, address or mutable element/member.
 2. Declare a local variable of the required type.
@@ -87,11 +88,3 @@ The check occurs before or alongside type compatibility. A literal passed to a `
 - `Assignment (':=') expected` - a writable target was resolved but the assignment token is missing.
 - `Read-only property` - a property has no registered setter.
 - `Write-only property` - a property has no registered getter.
-
-## External references
-
-- [Free Pascal: Variable parameters](https://www.freepascal.org/docs-html/ref/refsu65.html)
-- [Embarcadero DocWiki: E2036 Variable required](https://docwiki.embarcadero.com/RADStudio/Florence/en/E2036_Variable_required_%28Delphi%29)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)
-
-The Embarcadero E2036 page describes the address-of form of the same storage requirement. Velox uses one broader PascalScript diagnostic for the additional variable-only contexts listed above.

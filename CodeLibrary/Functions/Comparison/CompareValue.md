@@ -1,6 +1,6 @@
 ---
 title: "CompareValue"
-description: "Returns the ordering of two Extended values using Delphi's calculated default tolerance."
+description: "CompareValue returns the ordering of two Extended values using Velox's calculated default tolerance."
 sidebar_position: 4
 classification: public
 status: review-required
@@ -19,10 +19,13 @@ Function CompareValue( const A, B : Extended): Integer
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // CompareValue returns the ordering of two Extended values using Velox's calculated default tolerance.
   Value := CompareValue(10.0, 10.0);
+  // Returns 0.
 end;
 ```
 
@@ -60,13 +63,10 @@ There is no normal data-dependent exception for finite, infinity or `NaN` operan
 Use [`CompareValueEpsilon`](CompareValueEpsilon.md) when the integration rule defines an allowed absolute difference. Neither form should replace currency minor-unit rules, decimal rounding or explicit finite-value validation.
 
 ### Additional Technical Info
-`CompareValue` returns `-1`, `0` or `1` after comparing two `Extended` values with Delphi's calculated default tolerance. It is a Velox wrapper around the `Extended` overload of `System.Math.CompareValue`.
 
-The example returns `0`. It is source-reviewed and is not executed by the documentation workflow.
+`CompareValue` returns `-1`, `0` or `1` after comparing two `Extended` values with calculated default tolerance. It is a Velox wrapper around the `Extended` overload of `System.Math.CompareValue`.
 
-**Implementation**
-
-The wrapper calls `System.Math.CompareValue(A, B)`. Delphi first calls `SameValue`. For the `Extended` overload and default `Epsilon = 0`, current source calculates approximately:
+Velox first calls `SameValue`. For the `Extended` overload and default `Epsilon = 0`, current source calculates approximately:
 
 ```text
 Epsilon = max(min(abs(A), abs(B)) * ExtendedResolution,
@@ -75,8 +75,6 @@ same    = abs(A - B) <= Epsilon
 ```
 
 If the values are not the same, the implementation returns `-1` when `A < B`; otherwise it returns `1`.
-
-`ExtendedResolution` is `1E-16` where Delphi uses a true 80-bit `Extended` and `1E-12` where `Extended` aliases `Double`. Current Win32 and Win64 builds can therefore have different calculated tolerances.
 
 **Edge cases and quirks**
 
@@ -89,21 +87,12 @@ If the values are not the same, the implementation returns `-1` when `A < B`; ot
 
 **Side effects**
 
-None. The wrapper and Delphi comparison do not mutate either input.
-
-**Performance and concurrency**
-
-The operation is constant-time, allocates no managed data and uses no mutable shared state. Floating-point results still depend on operand values and platform precision.
+None. The wrapper and Velox comparison do not mutate either input.
 
 **Related entries**
 
 - [`CompareValueEpsilon`](CompareValueEpsilon.md) supplies an explicit tolerance.
 - [`IsZero`](IsZero.md) compares one value with zero using the same default-resolution family.
 - [`LessThanValue`](LessThanValue.md) returns a Boolean from this ordering operation.
-
-**External references**
-
-- [Embarcadero `System.Math.CompareValue`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Math.CompareValue)
-- [Free Pascal `CompareValue`](https://www.freepascal.org/docs-html/rtl/math/comparevalue.html) — compatibility reference; current Delphi `Extended` source and platform constants define Velox's exact result.
 
 <small>Created 2026-07-15</small>

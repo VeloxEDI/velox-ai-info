@@ -15,10 +15,19 @@ hmPut = 2
 ### Example
 
 ```Delphi
-procedure PutJSON(Client: TvxHTTP; const URL, JSON: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
+  URL: String;
+  SampleJSON: String;
 begin
+  // HmPut selects an outbound HTTP PUT request using staged content to create or replace the target representation.
+  Client := Http;
+  if Client = nil then Exit;
+  URL := 'https://example.invalid/status';
+  SampleJSON := '{"status":"ready"}';
   Client.Header['Content-Type'] := 'application/json';
-  Client.ContentAsUTF8 := JSON;
+  Client.ContentAsUTF8 := SampleJSON;
   Client.Put(URL);
 end;
 ```
@@ -28,6 +37,7 @@ end;
 `hmPut` selects an outbound HTTP PUT request using staged content to create or replace the target representation.
 
 ### Additional Technical Info
+
 `hmPut` is ordinal 2 of [`TvxHTTPMethod`](../../Types/Enumerations/TvxHTTPMethod.md). [`TvxHTTP.Put`](../../Classes/HTTP/TvxHTTP/Methods/Put.md) selects it and passes the staged `Content` stream to Indy when nonempty; an empty stream becomes no content stream.
 
 Clear `Client.Content` before replacing a payload more than once prior to sending. The `ContentAs*` setters overwrite from position zero but do not truncate a longer existing stream, and `LoadFromStream` copies at the current destination position without clearing. Stale trailing or appended bytes otherwise become part of the request because Indy transmits the whole stream size.
@@ -38,15 +48,13 @@ PUT is idempotent under HTTP semantics, but repeated requests can still produce 
 
 Velox clears staged request content and disconnects after every attempt, and exposes HTTP error status/content through `Response`. Generated OpenAPI maps this enum to PUT. The current inbound Velox API runtime has no PUT execution branch and does not compare stored `RESTMethod` when GET/POST arrive.
 
-The example is source-reviewed only; no PUT, API, concurrency, network, runtime or image test ran.
-
 **Related Code Library entries**
 
 - [`hmPatch`](hmPatch.md) - partial modification.
 - [`hmPost`](hmPost.md) - resource-specific processing/create.
 - [`TvxHTTP.Put`](../../Classes/HTTP/TvxHTTP/Methods/Put.md) - outbound call.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 PUT](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.4).
 - [RFC 9110 idempotent methods](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2).

@@ -19,6 +19,7 @@ Function EmptyGuid: TGuid
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -45,13 +46,8 @@ A value copy of `GUID_NULL`, equivalent to `{00000000-0000-0000-0000-00000000000
 - Do not compare a formatted string manually when [`IsEmptyGuid`](IsEmptyGuid.md) can compare the record directly.
 
 ### Additional Technical Info
-`EmptyGuid` returns Delphi's `GUID_NULL` constant: a 16-byte `TGuid` record whose every field and byte is zero. It is a sentinel value, not a null reference, unassigned variable, empty string or SQL `NULL`.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The common import binds directly to `vxCommon.EmptyGuid`. The function consists of `Result := GUID_NULL`. There is no allocation, parsing, operating-system call or lazy initialization.
+`EmptyGuid` returns `GUID_NULL` constant: a 16-byte `TGuid` record whose every field and byte is zero. It is a sentinel value, not a null reference, unassigned variable, empty string or SQL `NULL`.
 
 **Value structure**
 
@@ -59,21 +55,12 @@ The common import binds directly to `vxCommon.EmptyGuid`. The function consists 
 
 **Side effects and errors**
 
-None. The function reads a compile-time/RTL constant and cannot fail under ordinary execution.
-
-**Performance and concurrency**
-
-Constant-time 16-byte value return with no shared mutable state.
+None.
 
 **Related entries**
 
 - [`IsEmptyGuid`](IsEmptyGuid.md) tests for this exact value.
 - [`EmptyGuidString`](EmptyGuidString.md) returns its standard 38-character text.
 - [`SafeStringToGuid`](SafeStringToGuid.md) maps exact empty input to this value.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.IsEqualGUID`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IsEqualGUID) - documents the equality terminal used by the companion test.
-- [Free Pascal `IsEqualGUID`](https://www.freepascal.org/docs-html/rtl/sysutils/isequalguid.html) - compatible GUID equality context.
 
 <small>Created 2026-07-15</small>

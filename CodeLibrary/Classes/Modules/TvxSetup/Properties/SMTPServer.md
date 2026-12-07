@@ -13,9 +13,11 @@ property SMTPServer: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // SMTPServer gets or sets the global SMTP host copied when a new non-relay Velox email helper is constructed.
   if Setup <> nil then
     Value := Setup.SMTPServer
   else
@@ -28,6 +30,7 @@ end;
 `SMTPServer` gets or sets the global SMTP host copied when a new non-relay Velox email helper is constructed.
 
 ### Additional Technical Info
+
 `SMTPServer` is the raw SMTP host name/address in General Setup. It defaults to an empty string.
 
 The locked getter/setter only read/write the field. When a new email helper is created in configured-server mode (`SMTPRelay = False`), it copies SMTPServer into the SMTP client's Host along with separate setup port, credentials, authentication and TLS settings.
@@ -36,6 +39,6 @@ When direct SMTP relay mode is enabled, the helper constructs the relay componen
 
 No trimming, DNS resolution, port parsing, connection attempt, TLS validation, credential check or setup save occurs. Supply a host only—not a URL or `host:port` pair—and configure the separately governed SMTP fields consistently.
 
-A script can redirect future outbound mail to another server for the whole process. Treat assignment as a privileged security change; do not accept an untrusted host and do not infer success until an authorised end-to-end mail test is performed outside this documentation workflow.
+A script can redirect future outbound mail to another server for the whole process.
 
 <small>Created 2026-07-15</small>

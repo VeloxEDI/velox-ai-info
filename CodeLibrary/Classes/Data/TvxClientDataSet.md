@@ -13,9 +13,11 @@ TvxClientDataSet = class(TClientDataSet)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Use Velox's host-owned in-memory client dataset for DATA variables, view queries, navigation, lookup, mutation, and packet persistence.
   if DATA1.Find('CustomerCode', 'ABC') then
   begin
     if DATA1['CustomerName'].IsNull then
@@ -38,7 +40,7 @@ Prefer business-key searches and named fields. To change data, use `Append`, `In
 
 `TvxClientDataSet` is Velox's in-memory `TClientDataSet` descendant. Scripts encounter host-created instances as `DATA1`, other configured `DATA*` variables, variable `Data` values and client/SQL view `Query` objects. The host owns these objects; no script constructor is registered, so do not create or free them.
 
-The example performs a single-field case-insensitive search, then uses the dataset's default named-field property. It preserves record null and relies on a configured schema. It is source-reviewed and was not executed by the documentation workflow.
+It preserves record null and relies on a configured schema.
 
 **Public surface**
 
@@ -58,7 +60,7 @@ Closing or reloading rebuilds cursor buffers and can invalidate field/bookmark/r
 
 One instance has one mutable current record. `Find`, index changes, RecordPosition, inherited navigation, delete and load operations can all reposition or rebuild it. A saved `TvxField` reference follows that cursor and is invalid after schema destruction. Snapshot scalar values before calling helpers that may navigate.
 
-The object, buffers, indexes and reusable check-string builder are unsynchronised. Keep every instance in its owning Velox flow/thread; do not share it concurrently.
+The object, buffers, indexes and reusable check-string builder are unsynchronised.
 
 **Velox-specific traps**
 
@@ -67,23 +69,14 @@ The object, buffers, indexes and reusable check-string builder are unsynchronise
 - `FieldByIndex` searches native `FieldNo`; it is not zero-based ordinal access and can return nil.
 - `RecordPosition` is a Cardinal wrapper over signed client-dataset `RecNo`; it is a mutable sequence position, not a durable record identifier.
 - `CheckAll`/`CheckFields` concatenate formatted text without delimiters, so different values can produce the same result.
-- `Find` accepts only a string KeyValues argument even though multi-field Delphi Locate requires a Variant array; use it for one key field.
+- `Find` accepts only a string KeyValues argument even though multi-field Velox Locate requires a Variant array; use it for one key field.
 
 **Mutation and persistence**
 
 Delete operations change the in-memory dataset and can post a pending edit, fire events and move the cursor. Normal non-edit instances have change logging disabled, so do not assume a delta exists for ApplyUpdates. `EmptyDataSet` resets all records/change state without row-by-row delete events. External database/file persistence occurs only through the surrounding Velox flow or an explicit packet save; none of these in-memory operations commits an external transaction by itself.
 
-**Performance**
-
-Indexed/named field access is constant-time or hash/scan bounded as documented on its member page. Find may scan/filter the dataset; sorting builds an index; delete-all is a dataset reset. Packet operations are proportional to complete packet size and can allocate the packet in memory.
-
 **Remarks**
 
 Prefer named fields and business keys. Treat cursor position as transient, use BOF and EOF together for an empty cursor test, and let the owning Velox process control activation, updates and transactions.
-
-**External references**
-
-- [Embarcadero DocWiki: `TClientDataSet`](https://docwiki.embarcadero.com/Libraries/Florence/en/Datasnap.DBClient.TClientDataSet) - authoritative client-dataset and provider/snapshot context.
-- [Free Pascal: `TDataSet`](https://www.freepascal.org/docs-html/fcl/db/tdataset.html) - compatible generic dataset concepts; Velox executes the Delphi client-dataset and custom implementations detailed above.
 
 <small>Created 2026-07-15</small>

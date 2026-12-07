@@ -15,9 +15,17 @@ mfSeen = 4
 ### Example
 
 ```Delphi
-procedure CheckReadState(Message: TIdMessage; var HasBeenSeen: Boolean);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
+  HasBeenSeen: Boolean;
 begin
+  // MfSeen represents IMAP Seen state and the read flag affected by Velox's non-PEEK full-message retrieval.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   HasBeenSeen := mfSeen in Message.Flags;
+  Value := HasBeenSeen;
 end;
 ```
 
@@ -26,9 +34,8 @@ end;
 `mfSeen` represents IMAP Seen state and the read flag affected by Velox's non-PEEK full-message retrieval.
 
 ### Additional Technical Info
-`mfSeen` maps to IMAP `\Seen` and represents read state in the retrieved [`TIdMessage.Flags`](../../Classes/Mail/TIdMessage/Properties/Flags.md) snapshot.
 
-The example tests that snapshot. It is source-reviewed and is not executed by the documentation workflow.
+`mfSeen` maps to IMAP `\Seen` and represents read state in the retrieved [`TIdMessage.Flags`](../../Classes/Mail/TIdMessage/Properties/Flags.md) snapshot.
 
 **Velox retrieval quirk**
 
@@ -45,17 +52,13 @@ When `AfterReceiving` is Read, Velox initially skips messages whose fetched snap
 - A server/client can add or remove it concurrently, subject to permanent flags and policy.
 - Use an external processing/audit key for exactly-once workflow decisions; read state alone is not a durable transaction marker.
 
-**Errors, performance and concurrency**
-
-Local testing is constant-time. Flag retrieval, full-message fetch and explicit STORE are separate network operations with separate failure points and snapshots.
-
 **Related entries**
 
 - [`mfRecent`](mfRecent.md) is session-managed arrival state, not unread state.
 - [`mfDeleted`](mfDeleted.md) participates in Velox delete/move handling.
 - [`TIdMessageFlagsSet`](../../Types/Sets/TIdMessageFlagsSet.md) documents local replacement and remote boundaries.
 
-**External references**
+**Further reading**
 
 - [RFC 3501 Seen and BODY.PEEK semantics](https://www.rfc-editor.org/rfc/rfc3501.html#section-6.4.5)
 - [RFC 9051 FETCH command](https://www.rfc-editor.org/rfc/rfc9051.html#name-fetch-command)

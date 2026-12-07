@@ -15,9 +15,19 @@ procedure SaveToFile(const FileName: String);
 ### Example
 
 ```Delphi
-procedure ExportAttachment(const Attachment: TIdAttachment;
-  const ApprovedDestination: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Attachment: TIdAttachment;
+  ApprovedDestination: String;
 begin
+  // SaveToFile writes the attachment to a local path.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  if not (Email.MessageParts.Items[0] is TIdAttachment) then Exit;
+  Attachment := TIdAttachment(Email.MessageParts.Items[0]);
+  if Attachment = nil then Exit;
+  ApprovedDestination := 'C:\Example\Work\sample.txt';
   // The caller has already confined this path to an approved export folder.
   Attachment.SaveToFile(ApprovedDestination);
 end;
@@ -31,9 +41,10 @@ end;
 
 Both the source [`StoredPathName`](../../TIdAttachmentFile/Properties/StoredPathName.md) and destination are local authority boundaries. A script that can influence them can read or overwrite files visible to the Velox service account. Use canonical-path and approved-root checks outside this method; extensions and display `FileName` metadata are not security controls.
 
-The operation is synchronous and O(n) in attachment size. The Velox Windows copy can use operating-system buffering, while other items use Velox stream copying. The object, source file and destination must remain stable for the call. Concurrent saves, cleanup or path mutation are unsupported.
+The Velox Windows copy can use operating-system buffering, while other items use Velox stream copying. The object, source file and destination must remain stable for the call. Concurrent saves, cleanup or path mutation are unsupported.
 
 ### Additional Technical Info
+
 `SaveToFile` writes the attachment's complete bytes to `FileName`. The method is virtual, so the exact file operation and blocked-attachment behavior are selected from the attachment's runtime class.
 
 | Parameter | Meaning |
@@ -54,10 +65,8 @@ If [`AttachmentBlocked`](../../TIdAttachmentFile/Properties/AttachmentBlocked.md
 
 This special blocked behavior applies only to the file-backed override. [`SaveToStream`](SaveToStream.md) does not check the flag and normally fails while trying to reopen the missing backing file.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdAttachmentFile.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachmentFile.pas) - upstream file-backed override; Velox adds operating-system error detail and save notification.
-- [Embarcadero DocWiki: `System.Classes.TFileStream`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TFileStream) - base-descendant file-stream context.
-- [Free Pascal: `TFileStream`](https://www.freepascal.org/docs-html/rtl/classes/tfilestream.html) - compatible file-stream context, not evidence for Velox's Windows `CopyFile` override.
 
 <small>Created 2026-07-15</small>

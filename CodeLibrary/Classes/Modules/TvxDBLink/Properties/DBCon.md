@@ -18,12 +18,14 @@ property DBCon: TvxDBCon read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   Link: TvxDBLink;
   Con: TvxDBCon;
 begin
+  // DBCon loads on first access and returns the database-connection module configured for this data-definition link.
   Value := Null;
   if Source <> nil then
     if Source.DBConCount > 0 then
@@ -61,11 +63,10 @@ Do not free, replace or retain the result beyond the owning execution/definition
 When obtaining the link from `DBCons[Index]`, check the data-definition reference and `DBConCount` in separate nested tests before indexing. Do not assume Boolean evaluation will protect an unsafe dereference in a combined expression.
 
 ### Additional Technical Info
+
 `DBCon` returns the [`TvxDBCon`](../../TvxDBCon.md) module referenced by this link, loading it from Velox configuration on first access.
 
 The property is read-only, can return nil and returns a Velox-owned live object rather than a copy.
-
-**Getter implementation**
 
 When the cached field is nil, the getter:
 
@@ -73,12 +74,6 @@ When the cached field is nil, the getter:
 2. calls `LoadModule` with the link's configured connection FID and an empty parent FID;
 3. frees/nils the object when loading returns normally but `ModuleLoaded` is false; and
 4. otherwise retains and returns the object for subsequent accesses.
-
-This configuration load can query VxConfig. It does not itself call the connection's target-database `ConnectDatabase` path; methods/properties on the returned object determine whether target connection/pool work follows.
-
-**Performance and concurrency**
-
-The first/failed access can perform configuration I/O and logging; cached reads are constant-time. No locking protects the lazy cache. Resolve/use it within one action thread.
 
 **Related entries**
 

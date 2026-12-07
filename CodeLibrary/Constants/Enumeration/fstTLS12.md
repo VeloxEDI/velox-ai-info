@@ -15,9 +15,10 @@ fstTLS12 = 3
 ### Example
 
 ```Delphi
-procedure ConfigureTLS12(Client: TvxHTTP);
+procedure ScriptEvent(var Value: variant);
 begin
-  Client.SSLClientType := fstTLS12;
+  // Check which TLS setting is selected before a request.
+  Value := Http.SSLClientType = fstTLS12;
 end;
 ```
 
@@ -29,7 +30,7 @@ Sets the minimum client version to TLS 1.2. A successful connection can negotiat
 
 `fstTLS12` is ordinal 3 in [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display label is **TLS v1.2**. See [SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) for local HTTP client settings and certificate checks.
 
-**External references**
+**Further reading**
 
 - [RFC 5246: TLS 1.2](https://www.rfc-editor.org/rfc/rfc5246).
 

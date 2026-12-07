@@ -1,6 +1,6 @@
 ---
 title: erInvalidOpcode
-description: "Indicates that the PascalScript executor encountered a bytecode opcode it does not recognise."
+description: "erInvalidOpcode indicates that the Velox scripting executor encountered a bytecode opcode it does not recognise."
 sidebar_position: 26
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erInvalidOpcode = 5
 ### Example
 
 ```Delphi
-function IsUnknownBytecodeOperation(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erInvalidOpcode;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erInvalidOpcode;
 end;
 ```
 
@@ -30,7 +31,8 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Invalid Opcode`. The runtime does not include the opcode byte in the parameter, so retain the procedure/position and matching compiled artifact for diagnosis.
 
 ### Additional Technical Info
-`erInvalidOpcode` is member ordinal 5 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 26 is alphabetical navigation metadata and is not its enumeration value.
+
+`erInvalidOpcode` is member ordinal 5 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 26 is alphabetical navigation metadata and is not its enumeration value.
 
 `erInvalidOpcode` is raised by the interpreter's default opcode branch after it fetches an operation byte for which the current runtime has no implementation. The procedure number and bytecode position identify where execution stopped.
 This is an execution-time bytecode/runtime compatibility or integrity failure. It is not a Pascal source syntax/compiler error: valid source is normally rejected earlier if it cannot be compiled.
@@ -52,9 +54,5 @@ This is an execution-time bytecode/runtime compatibility or integrity failure. I
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

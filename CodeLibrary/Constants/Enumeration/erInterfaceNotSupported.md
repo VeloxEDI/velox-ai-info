@@ -1,6 +1,6 @@
 ---
 title: erInterfaceNotSupported
-description: "Indicates that PascalScript could not obtain the requested interface while converting an object value."
+description: "erInterfaceNotSupported indicates that Velox scripting could not obtain the requested interface while converting an object value."
 sidebar_position: 23
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erInterfaceNotSupported = 23
 ### Example
 
 ```Delphi
-function IsUnsupportedInterfaceConversion(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erInterfaceNotSupported;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erInterfaceNotSupported;
 end;
 ```
 
@@ -30,7 +31,8 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Interface not supported`. The automatic producer does not save the requested GUID, interface name or object class, so those details must come from the failing declaration and call context.
 
 ### Additional Technical Info
-`erInterfaceNotSupported` is member ordinal 23 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 23 is alphabetical navigation metadata and is not its enumeration value.
+
+`erInterfaceNotSupported` is member ordinal 23 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 23 is alphabetical navigation metadata and is not its enumeration value.
 
 `erInterfaceNotSupported` is emitted by the runtime value-conversion path when an object is being assigned/converted to an interface and `TObject.GetInterface` cannot return the destination interface. It is about that specific object-to-interface conversion, not a general “feature unavailable” status.
 The current condition combines a nil source object and a non-nil object whose interface table does not contain the requested GUID. Consequently, this path can report `erInterfaceNotSupported` for a nil object instead of [`erNullPointerException`](erNullPointerException.md). Other nil receiver paths use the latter category.
@@ -52,11 +54,5 @@ The current condition combines a nil source object and a non-nil object whose in
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
-- [Embarcadero `TObject.GetInterface`](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.TObject.GetInterface) - exact Delphi lookup used by the conversion.
-- [Free Pascal `TObject.GetInterface`](https://www.freepascal.org/docs-html/rtl/system/tobject.getinterface.html) - compatible lookup context; it does not define PascalScript's error mapping.
 
 <small>Created 2026-07-15</small>

@@ -38,6 +38,7 @@ procedure ScriptEvent(var Value: Variant);
 var
   Attempts: Integer;
 begin
+  // Run the body before checking the stopping condition.
   Attempts := 0;
   repeat
     Attempts := Attempts + 1;
@@ -65,19 +66,12 @@ The body runs three times. Even if `Attempts` began at `3`, it would be incremen
 
 ## Errors and side effects
 
-A missing `until`, invalid condition or malformed body prevents compilation. Body side effects happen before every test, including the first. Runtime exceptions propagate unless an enclosing script `try..except` handles them.
+A missing `until`, invalid condition or malformed body prevents compilation. Body side effects happen before every test, including the first.
 
-## Performance and concurrency
-
-Cost is at least one body execution plus one condition evaluation. No built-in timeout or iteration cap exists, so ensure some body path advances the termination condition. The loop is synchronous and adds no concurrency protection.
+No built-in timeout or iteration cap exists, so ensure some body path advances the termination condition.
 
 ## Related reference
 
 - `while loop` — tests before the body and may run zero times.
 - `for loop` — counted iteration with automatic counter updates.
 - `Boolean` and `Relational (Comparison)` — build the termination condition.
-
-## External references
-
-- [Free Pascal: The Repeat..until statement](https://www.freepascal.org/docs-html/current/ref/refsu60.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

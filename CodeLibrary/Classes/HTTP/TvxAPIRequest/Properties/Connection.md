@@ -13,9 +13,11 @@ property Connection: string read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Read the first raw Connection header selected by Velox, without controlling socket persistence or end-to-end behaviour.
   if Request <> nil then
     Value := Request.Connection
   else
@@ -28,6 +30,7 @@ end;
 Returns the first raw Connection header selected by Velox, without controlling socket persistence or end-to-end behaviour.
 
 ### Additional Technical Info
+
 `Connection` returns the first `Connection` raw-header value selected case-insensitively by Indy. It is an unparsed string; duplicate fields are not combined by this getter.
 
 `Connection` is hop-by-hop HTTP metadata. A proxy is expected to consume the nominated connection options before forwarding a message, so the value seen by Velox describes at most the immediately received hop. It is not an end-to-end client preference, caller identity, TLS-state indicator or durable record of how every intermediary handled the request.
@@ -36,9 +39,8 @@ Reading the property does not close, keep alive or otherwise control the socket.
 
 Treat the value as untrusted and possibly empty. Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`; use server/network configuration and trusted proxy data rather than this string for operational connection decisions.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebRequest.Connection`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebRequest.Connection)
 - [RFC 9110 section 7.6.1: Connection](https://www.rfc-editor.org/rfc/rfc9110#section-7.6.1)
 
 <small>Created 2026-07-15</small>

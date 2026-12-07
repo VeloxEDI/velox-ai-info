@@ -13,10 +13,12 @@ property Data: TvxClientDataSet read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var D: TvxClientDataSet;
 begin
+  // Creates on first access and returns a borrowed TvxClientDataSet named from the variable's current Code.
   D := Locals['LookupData'].Data;
   Value := D.DataSetName;
 end;
@@ -27,6 +29,7 @@ end;
 creates on first access and returns a borrowed TvxClientDataSet named from the variable's current Code.
 
 ### Additional Technical Info
+
 On first read, Data locks the variable, creates `TvxClientDataSet.Create(nil)`, sets DataSetName to the current Code, stores it and returns it. Later reads return the same object until [`FreeData`](../Methods/FreeData.md) or variable destruction.
 
 The dataset has nil component owner but is owned manually by `TvxVariable`. Scripts must not free it. Code changes after creation do not rename DataSetName.

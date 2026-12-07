@@ -13,9 +13,11 @@ property Certificate: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Select the private-key file for a NetSuite or Microsoft OAuth client assertion.
   Http.AuthType := fatNetsuiteOAuth;
   Http.GrantType := gtClientCredentials;
   Http.Certificate := 'C:\ProgramData\Velox\Secrets\netsuite-private-key.pem';
@@ -28,6 +30,7 @@ end;
 Set `Certificate` to the protected EC private-key file registered for the application’s client assertion. NetSuite uses this path for client credentials. Microsoft uses it when a certificate path is supplied. The process running the script needs read access.
 
 ### Additional Technical Info
+
 The default is empty. On first use, `CreateJWTToken` reads the PEM as ASCII and caches it. The key must contain a supported EC private key.
 
 For both supported assertion paths the client builds these JWT values.
@@ -45,7 +48,7 @@ The file is opened using the Velox process account and can therefore expose any 
 
 This key signs OAuth assertions. Configure HTTPS trust separately for the token endpoint and the protected resource.
 
-**External references**
+**Further reading**
 
 - [RFC 7523 section 2.2: JWTs for OAuth client authentication](https://www.rfc-editor.org/rfc/rfc7523#section-2.2)
 - [Oracle NetSuite OAuth 2.0 client-credentials flow](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_162730264820.html)

@@ -18,6 +18,7 @@ Function GetShipmentManifestTypeCode(const aShipmentType : Variant) : Variant;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -51,20 +52,13 @@ end;
 - Reused labels or numbers in another Velox status/type family are not semantically interchangeable. Use the function matching the field.
 
 ### Additional Technical Info
+
 `GetShipmentManifestTypeCode` converts a numeric shipment-manifest type to its canonical Velox code. The complete map is compiled into product source and is not read from customer configuration.
 
-**Implementation**
-
-The source evaluates `aShipmentType = Null`, then uses a `case` over the listed constants. A recognized branch returns its fixed counterpart; the fallback returns `Null`. No database or alias configuration is consulted.
-
-**Side effects, errors and performance**
-
-For supported input the function is pure, does no I/O and runs over a small fixed mapping. Variant comparison or conversion errors propagate.
+A recognized branch returns its fixed counterpart; the fallback returns `Null`.
 
 **Related entries**
 
 - [`GetShipmentManifestTypeNum`](GetShipmentManifestTypeNum.md) performs the reverse conversion.
-- [Embarcadero: `System.Variants.NullEqualityRule`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.NullEqualityRule)
-- [Free Pascal: `NullEqualityRule`](https://www.freepascal.org/docs-html/rtl/variants/nullequalityrule.html)
 
 <small>Created 2026-07-15</small>

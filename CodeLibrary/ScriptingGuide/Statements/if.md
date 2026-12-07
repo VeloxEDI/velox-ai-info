@@ -44,6 +44,7 @@ Velox enables Boolean short-circuit evaluation. In a Boolean `A and B`, `B` is s
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Set the output only when the condition is true.
   if VarIsNull(Value) then
     Value := 'No value supplied';
 end;
@@ -61,17 +62,13 @@ The assignment runs only for a Null Variant. Empty strings, numeric zero and `Fa
 ## Edge cases and quirks
 
 - A semicolon immediately after `then` creates an empty controlled statement, so the following statement runs unconditionally.
-- The compiler's short-circuit option is fixed by the Velox host setup. Do not rely on Delphi compiler directives to change it from an individual script.
+- The compiler's short-circuit option is fixed by the Velox host setup.
 - Variant operations inside the condition can still raise runtime conversion, Null or type errors. Short-circuit guards are useful for preventing an unsafe right-hand access, but only when the left operand is itself safe.
-- A bare `if` has no value result. It controls statement execution; it is not Delphi's newer conditional expression syntax.
+- A bare `if` has no value result. It controls statement execution; it is not newer conditional expression syntax.
 
 ## Errors and side effects
 
-A malformed expression or non-Boolean-compatible result produces a compile-time syntax/type error. Runtime errors from evaluated operands propagate through the current script exception path. Any function calls made while evaluating the condition keep their normal side effects, except when short-circuiting prevents their evaluation.
-
-## Performance and concurrency
-
-The branch itself is constant-time. Cost and thread-safety are determined by the condition and the selected statement, particularly calls into datasets or shared module objects.
+A malformed expression or non-Boolean-compatible result produces a compile-time syntax/type error. Any function calls made while evaluating the condition keep their normal side effects, except when short-circuiting prevents their evaluation.
 
 ## Related reference
 
@@ -79,8 +76,3 @@ The branch itself is constant-time. Cost and thread-safety are determined by the
 - `Boolean` — documents `and`, `or` and `xor` operand rules.
 - `Relational (Comparison)` — documents the comparisons normally used to form conditions.
 - `Testing values` — distinguishes Null, Empty, empty text, zero and `False`.
-
-## External references
-
-- [Free Pascal: The If..then..else statement](https://www.freepascal.org/docs-html/current/ref/refsu57.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

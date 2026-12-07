@@ -13,12 +13,14 @@ property AsDisplayText: String read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Document: TJSONObject;
   Lines: TJSONArray;
 begin
+  // AsDisplayText returns a fully materialized CRLF-formatted object or array while retaining uneven indentation and serializer defects.
   Document := TJSONObject.Create;
   try
     Document.AddString('reference', 'DEMO-1001');
@@ -37,7 +39,8 @@ end;
 `AsDisplayText` returns a fully materialized CRLF-formatted object or array while retaining uneven indentation and serializer defects.
 
 ### Additional Technical Info
-`AsDisplayText` recursively formats the actual `TJSONObject` or `TJSONArray` into one Delphi String. It always uses CRLF line endings. It is a presentation serializer, not a standards validator or canonicalizer, and it does not modify the tree.
+
+`AsDisplayText` recursively formats the actual `TJSONObject` or `TJSONArray` into one String. It always uses CRLF line endings. It is a presentation serializer, not a standards validator or canonicalizer, and it does not modify the tree.
 
 Empty containers have special forms: an array is `[ ]`; an object is `{\r\n\r\n}`. The latter avoids compact object's `}` defect. Nonempty objects indent fields by two spaces per level. Array formatting is uneven: root scalar items start at column zero, null items receive two literal leading spaces, and nested arrays/objects receive an extra two-space prefix plus their recursive indentation.
 
@@ -45,11 +48,11 @@ For every array child, display formatting checks `IsNull` before `ValueType`. A 
 
 String values use the same partial encoder as compact output: quote, backslash and five named controls are escaped, while other U+0000-U+001F characters remain raw. Object field names are inserted without any escaping. Duplicate names/order are preserved. Numbers retain locale-sensitive Double formatting, 15-digit precision and non-finite-token risks.
 
-A semantic object/array null cannot be represented because native `TJSONText.IsNull` always returns false and native `NotNull` always returns true. Assigning `IsNull=True` only changes an inherited private bit that these getters and the serializers ignore. The Velox script runtime misbinds `NotNull` to the `IsNull` helper, so scripts read false from both properties; use `not Document.IsNull` instead. The fallback text `Not a JSON text Value` exists for an invalid/corrupt raw ancestor, but normal constructible instances are arrays or objects.
+Use `not Document.IsNull` when testing an object or array. Both `IsNull` and `NotNull` read as false on these values. Assigning `IsNull := True` leaves their serialised content unchanged.
 
 Formatting uses repeated String concatenation and materializes the complete result. Deep or large trees can consume substantial temporary memory and stack depth; cyclic graphs are not normally constructible through the cloning/ownership API. Concurrent mutation is unsafe.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 section 2: Insignificant whitespace](https://www.rfc-editor.org/rfc/rfc8259#section-2)
 - [RFC 8259 section 7: String escaping](https://www.rfc-editor.org/rfc/rfc8259#section-7)

@@ -18,6 +18,7 @@ Function CheckDigit( const aData : string) : integer;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -45,20 +46,17 @@ The complete input participates in the calculation. The function does not remove
 
 **Errors**
 
-`SysUtils.StrToInt` raises `EConvertError` for a character it cannot convert. The function does not catch or translate that exception. An arithmetic overflow can also surface when overflow checking is enabled.
+`SysUtils.StrToInt` raises `EConvertError` for a character it cannot convert. An arithmetic overflow can also surface when overflow checking is enabled.
 
 **Usage notes**
 
 `CheckDigit` and `CheckSum` are not aliases. They use equivalent alternating-weight orientation for normal digit strings, but their zero-remainder and empty-input results differ.
 
 ### Additional Technical Info
+
 `CheckDigit` scans a decimal data string from left to right, applies alternating factors of `1` and `3`, and returns ten minus the weighted sum modulo ten. For ordinary non-zero remainders this produces the expected GS1 modulo-10 check digit.
 
-**Implementation**
-
-Velox registers the function directly. The implementation obtains the Delphi string `Length`, selects the initial factor index from `Length mod 2`, and scans positions `1` through `Length`. Each one-character indexed string value is passed to `SysUtils.StrToInt`, multiplied by factor `1` or `3`, and added to an `Integer` accumulator. The factor alternates after every character. The final statement is exactly `10 - (sum mod 10)`; it does not apply a second modulo operation.
-
-The parity choice gives the rightmost source digit a factor of `3`: an even-length input starts with factor `1`, while an odd-length input starts with factor `3`.
+Each one-character indexed string value is passed to `SysUtils.StrToInt`, multiplied by factor `1` or `3`, and added to an `Integer` accumulator. The factor alternates after every character.
 
 **Edge cases and quirks**
 
@@ -66,26 +64,14 @@ The parity choice gives the rightmost source digit a factor of `3`: an even-leng
 - An empty input skips the loop and returns `10` rather than signalling missing data.
 - A space, sign, letter or other character that cannot be converted as a standalone integer raises a conversion exception. There is no preliminary digit validation.
 - The function accepts arbitrary length. It does not distinguish GTIN-8, GTIN-12, GTIN-13, GTIN-14 or other GS1 structures.
-- The accumulator is a Delphi `Integer`. Extremely long inputs can overflow; the outcome then depends on the product build's overflow-checking setting because the function supplies no guard.
-
-**Side effects**
-
-The operation reads its input and local variables only. It does not mutate state, log or perform I/O.
-
-**Performance and concurrency**
-
-Time is linear in the number of characters and auxiliary storage is constant. One conversion is performed per character. The function uses no shared state and is re-entrant.
+- The accumulator is a `Integer`. Extremely long inputs can overflow; the outcome then depends on the product build's overflow-checking setting because the function supplies no guard.
 
 **Related entries**
 
 - [`CheckSum`](CheckSum.md) returns `0` for a zero remainder and is the safer existing helper when that GS1 result is required.
 
-**External references**
+**Further reading**
 
 - [GS1 General Specifications, release 26.0](https://ref.gs1.org/standards/genspecs/26.0.0/)
-- [Free Pascal: `Length`](https://www.freepascal.org/docs-html/rtl/system/length.html)
-- [Free Pascal: `StrToInt`](https://www.freepascal.org/docs-html/rtl/sysutils/strtoint.html)
-- [Embarcadero DocWiki: `System.Length`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Length)
-- [Embarcadero DocWiki: `System.SysUtils.StrToInt`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StrToInt)
 
 <small>Created 2026-07-15</small>

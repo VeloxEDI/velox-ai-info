@@ -18,9 +18,11 @@ Dataview: TdaQueryDataView
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Read the current record from Dataview.
   Value := Null;
   if Dataview <> nil then
   begin
@@ -35,6 +37,7 @@ end;
 `Dataview` exposes the active field or view map's live query data view, with its value type when known.
 
 ### Additional Technical Info
+
 `Dataview` exposes the live query data view that owns the current map record. It is context, not a copied dataset: navigation, edits and field assignments operate on the same object that the map engine is processing.
 
 **Value**
@@ -72,7 +75,7 @@ Outside those contexts the name can be nil/unbound. Check it before dereferencin
 
 **Edge cases and quirks**
 
-The base `TdaQueryDataView` contains no-op bodies for several virtual script methods because PascalScript cannot call abstract methods directly. Concrete SQL/CDS/XML/JSON descendants override the real operations. If only an unavailable base view were ever bound, methods such as `Next`, `Edit`, `Insert`, `Post` and `FieldByName` would have placeholder behaviour; normal map bindings use a concrete descendant.
+The base `TdaQueryDataView` contains no-op bodies for several virtual script methods because Velox Scripting cannot call abstract methods directly. Concrete SQL/CDS/XML/JSON descendants override the real operations. If only an unavailable base view were ever bound, methods such as `Next`, `Edit`, `Insert`, `Post` and `FieldByName` would have placeholder behaviour; normal map bindings use a concrete descendant.
 
 The compile-time subtype is selected from the current `MapItem` before execution. A script compiled for one view family should not assume subtype-only members exist when reused under another family. The view and its fields are host-owned and can be reset or destroyed with the map/data definition; never free or retain them beyond the current execution.
 
@@ -83,10 +86,5 @@ Errors from missing fields, invalid dataset state, conversion or an underlying q
 - [`Field`](Field.md) exposes the active destination field in a field-map context.
 - [`Datasets`](../../ScriptingGuide/Datasets.md) explains map cursor and ownership rules.
 - [`TdaSQLQueryDataView`](../../Classes/Data/TdaSQLQueryDataView.md) and [`TdaCDSQueryDataView`](../../Classes/Data/TdaCDSQueryDataView.md) document the visible concrete class surfaces.
-
-**External references**
-
-- [Embarcadero DocWiki: `TDataSet`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TDataSet) documents the upstream Delphi cursor/dataset concepts used by concrete views.
-- [Free Pascal: `TDataSet`](https://www.freepascal.org/docs-html/fcl/db/tdataset.html) provides compatibility context only; `TdaQueryDataView` and its map bindings are Velox/ReportBuilder-specific.
 
 <small>Created 2026-07-15</small>

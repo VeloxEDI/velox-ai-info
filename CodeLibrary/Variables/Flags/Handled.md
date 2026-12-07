@@ -18,9 +18,11 @@ Handled: Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Signals that the custom script handled the surrounding transport response/message so standard handling should change.
   Handled := True;
   Value := Handled;
 end;
@@ -38,9 +40,7 @@ Set `Handled := True` only in a custom transport script whose calling module doc
 
 | Property | Detail |
 |---|---|
-| Runtime binding | Current `TvxScripter.FHandled` |
 | Reset/default | Boolean storage begins false; transport script-item setup explicitly sets `Handled := False` before each custom transport execution. |
-| Thread safety | Direct mutable state; not for asynchronous/concurrent mutation |
 
 **Intended meaning**
 
@@ -48,7 +48,7 @@ Signals that the custom script handled the surrounding transport response/messag
 
 **Executable effect**
 
-The effect is context-specific. The HTTP template documents `True` as suppressing standard error messages after custom logging; the IMAP template documents it as accepting the handled email for processed handling. `TvxScriptItem` copies the scripter flag back after execution.
+The effect is context-specific. The HTTP template documents `True` as suppressing standard error messages after custom logging; the IMAP template documents it as accepting the handled email for processed handling. `TvxScriptItem` copies the script flag back after execution.
 
 **Context and lifecycle**
 
@@ -65,9 +65,5 @@ Assignment is in-memory state mutation. It does not authenticate a caller, valid
 **Related entry**
 
 - [`Flags`](../Flags.md) compares bindings, defaults and proven consumers for the complete group.
-
-**External references**
-
-- This entry is a Velox pointer binding rather than a wrapped Delphi/FPC core function; current product source and the consuming workflow are the behavioural contract.
 
 <small>Created 2026-07-15</small>

@@ -18,9 +18,11 @@ DefaultDir = <configured string value>
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // DefaultDir contains the General Setup default file path as it was when the script was compiled.
   Value := DefaultDir + 'Inbound\orders.xml';
 end;
 ```
@@ -39,6 +41,7 @@ end;
 Use the named [`AppDataScriptPath`](AppDataScriptPath.md), [`AppDataFilePath`](AppDataFilePath.md) or other Config path when the intended location is specifically a Velox-managed shared directory.
 
 ### Additional Technical Info
+
 `DefaultDir` is the value of General Setup's `DefaultFilePath` at the time the script is compiled.
 
 **Effective declaration**

@@ -18,6 +18,7 @@ Tracking_Updated = 2
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -40,15 +41,14 @@ end;
 | Data fields | `Shipment_Tracking.StatusNum` and `Shipment_Tracking_Event.StatusNum` |
 
 ### Additional Technical Info
-`Tracking_Updated` is the script-visible `LongInt` identifier for the **Updated** shipment-tracking state. Its fixed value is `2`, paired with [`Tracking_Updated_String`](./Tracking_Updated_String.md).
+
+`Tracking_Updated` is the `LongInt` identifier for the **Updated** shipment-tracking state. Its fixed value is `2`, paired with [`Tracking_Updated_String`](./Tracking_Updated_String.md).
 
 It identifies a shipment tracking record and its event history. It does not load a row, validate a transition, persist a value or trigger delivery processing.
 
-**Implementation**
+Velox declares and registers the fixed `LongInt` value `2`.
 
-Velox declares and registers the fixed `LongInt` value `2`. [`GetTrackingStatusCode`](../../Functions/Velox/GetTrackingStatusCode.md) maps it to `Updated`; [`GetTrackingStatusNum`](../../Functions/Velox/GetTrackingStatusNum.md) performs the reverse mapping. The numeric name is registered in the Velox tag map, so `<!Tracking_Updated!>` expands to `2`.
-
-Fresh-build SQL seeds only row `1=Delivered` in `Shipment_Tracking_Status`, although product source exposes `Updated=2` and `Cancelled=3`. Tracking and tracking-event `StatusNum` fields reference the tracking status table. This page's value `2` is therefore recognised by product code but is not seeded by that fresh-build script.
+This page's value `2` is therefore recognised by product code but is not seeded by that fresh-build script.
 
 **Behaviour**
 
@@ -59,7 +59,7 @@ Tracking lifecycle `StatusNum` is separate from the general issue/presentation `
 **Edge cases and quirks**
 
 - Tracking and POD use the same three numbers and text, but have separate constants, converters and database tables.
-- PascalScript integers and strings retain no lifecycle-domain type information after evaluation; using a value with the wrong converter or field can silently express another meaning.
+- Velox Scripting integers and strings retain no lifecycle-domain type information after evaluation; using a value with the wrong converter or field can silently express another meaning.
 - The text-to-number converter is case-insensitive but non-trimming. An empty string, surrounding whitespace or unsupported text returns `Null`.
 - The number-to-text converter returns `Null` for a `Null` or unsupported number rather than selecting a default.
 - The tag expansion produces the number `2`, not the text `Updated`.
@@ -71,15 +71,11 @@ Reading `Tracking_Updated`, comparing it, expanding its tag or using the fixed c
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`. A database write can still fail validation or a foreign-key constraint, particularly where the deployed Shipment_Tracking_Status rows do not include the script-visible value.
-
-**Performance and concurrency**
-
-This is an immutable compiled value. Access and the short fixed-case conversions are constant-time for practical purposes and carry no shared mutable lifecycle state.
+Converter misses return `Null`. A database write can still fail validation or a foreign-key constraint, particularly where the deployed Shipment_Tracking_Status rows do not include the value.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. It performs only fixed in-process conversion; it does not test or change a live shipment.
+It performs only fixed in-process conversion; it does not test or change a live shipment.
 
 **Related entries**
 

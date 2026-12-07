@@ -26,11 +26,13 @@ Function ResizeImageStreamToFile(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Source: TMemoryStream;
 begin
+  // Detects JPEG or PNG in a stream, proportionally fits it inside a box and writes the format selected by destination extension.
   Source := TMemoryStream.Create;
   try
     Source.LoadFromFile('C:\VeloxData\Examples\source.png');
@@ -64,27 +66,17 @@ end;
 
 **Errors**
 
-Seek/decode/dimension/GDI/quality/encode/path/write/memory errors propagate. False covers recognized guards only.
+False covers recognized guards only.
 
 **Usage notes**
 
 Set source position explicitly, validate remaining bytes/dimensions/output suffix/quality, enforce pixel limits, normalize orientation/transparency where required and save to a temporary path for robust replacement.
 
 ### Additional Technical Info
+
 `ResizeImageStreamToFile` detects JPEG/PNG from source bytes at current position, fits decoded pixels proportionally within a bounding box, and writes JPEG/PNG selected by destination filename extension. It supports JPEG-to-PNG and PNG-to-JPEG conversion through a 32-bit bitmap/GDI stretch.
 
-The source is consumed and existing destination is replaced non-atomically. The example is fictional/source-reviewed only; no image function was executed.
-
-**Implementation trace**
-
-1. Reject nil source or total `Size = 0`; verify/create destination folder.
-2. Allocate source/target bitmaps and initialize graphic pointers nil.
-3. Probe JPEG then PNG at current source position; probes restore position.
-4. Decode from that position, force JPEG DIB if needed, assign to `pf32bit` DIB bitmap.
-5. Calculate minimum width/height scale and rounded proportional target size.
-6. GDI `HALFTONE` `StretchDraw` source bitmap to target bitmap.
-7. Select fresh JPEG/PNG from destination extension, apply compression/non-progressive JPEG, assign target bitmap.
-8. Delete existing destination, save, return true; free temporaries and leave source caller-owned.
+The source is consumed and existing destination is replaced non-atomically.
 
 **Source stream contract**
 
@@ -131,21 +123,12 @@ The function creates new bitmap/encoder objects and has no copy policy for EXIF/
 
 Reads/advances source, may create directories, allocates GDI resources, may delete destination and writes a file. Caller retains source ownership.
 
-**Performance, limits and concurrency**
-
-Multiple full pixel representations coexist, with no compressed-size, dimension or pixel-count limit. Untrusted images can exhaust memory/CPU/GDI handles. The wrapper supplies no VCL/GDI concurrency synchronization.
+Multiple full pixel representations coexist, with no compressed-size, dimension or pixel-count limit.
 
 **Related entries**
 
 - [`ResizeImageStreamToStream`](ResizeImageStreamToStream.md) preserves detected source format in a stream.
 - [`ResizeImageFileToFile`](ResizeImageFileToFile.md) chooses source type from filename extension.
 - [`CompressImageStreamToFile`](CompressImageStreamToFile.md) re-encodes without resizing and ignores output suffix for format.
-
-**External references**
-
-- [Embarcadero `TCanvas.StretchDraw`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Graphics.TCanvas.StretchDraw)
-- [Embarcadero `TStream.Position`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Position)
-- [Embarcadero `TJPEGImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.jpeg.TJPEGImage) and [`TPngImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.pngimage.TPngImage)
-- [Free Pascal `TStream`](https://www.freepascal.org/docs-html/rtl/classes/tstream.html) - compatible stream context; VCL/GDI define current image behavior.
 
 <small>Created 2026-07-15</small>

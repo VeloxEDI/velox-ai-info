@@ -19,6 +19,7 @@ Function NoBraces(const aGuid: string): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -47,13 +48,8 @@ end;
 Use this helper only when the input is already known to be Velox's brace-wrapped GUID form. To validate and parse external input, use [`SafeStringToGuid`](SafeStringToGuid.md), noting that it still raises on malformed text.
 
 ### Additional Technical Info
+
 `NoBraces` is a small lexical helper. If the first character is `{`, it removes the first and last character. Otherwise it returns the input unchanged. It does not parse or validate a GUID and does not verify that the last character is `}`.
-
-The example is fictional, deterministic, source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-The direct runtime pointer reaches `vxCommon.NoBraces`. Its only condition is `(Length(aGuid) = 0) or (aGuid[1] <> '{')`. The true removal branch relies on Delphi's 1-based `Copy` semantics.
 
 **Edge cases and quirks**
 
@@ -67,23 +63,12 @@ The direct runtime pointer reaches `vxCommon.NoBraces`. Its only condition is `(
 
 **Side effects and errors**
 
-No side effects. Empty and short strings are handled by the condition/Delphi `Copy`; normal allocation failures are the only expected failure class.
-
-**Performance and concurrency**
-
-One first-character check and, on removal, one substring allocation proportional to input length. No shared state.
+No side effects. Empty and short strings are handled by the condition/`Copy`; normal allocation failures are the only expected failure class.
 
 **Related entries**
 
-- [`GUIDToStringNoBraces`](GUIDToStringNoBraces.md) invokes this helper on a guaranteed Delphi-generated string.
+- [`GUIDToStringNoBraces`](GUIDToStringNoBraces.md) invokes this helper on a guaranteed Velox-generated string.
 - [`NewGuidStringNoBraces`](NewGuidStringNoBraces.md) uses it through the same safe generated path.
 - [`SafeStringToGuid`](SafeStringToGuid.md) performs actual GUID parsing after limited normalization.
-
-**External references**
-
-`NoBraces` is custom Velox string logic. The official GUID references show the validated shape that makes its intended use safe:
-
-- [Embarcadero `System.SysUtils.GUIDToString`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.GUIDToString)
-- [Free Pascal `GUIDToString`](https://www.freepascal.org/docs-html/rtl/sysutils/guidtostring.html)
 
 <small>Created 2026-07-15</small>

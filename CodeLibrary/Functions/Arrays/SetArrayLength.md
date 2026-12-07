@@ -18,6 +18,7 @@ procedure SetArrayLength;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
@@ -32,7 +33,7 @@ end;
 
 ### Usage
 
-`SetArrayLength` resizes a dynamic array through the embedded script runtime.
+`SetArrayLength` resizes a dynamic array through the embedded Velox.
 
 **Parameters**
 
@@ -47,20 +48,19 @@ When growing an array, existing elements keep their indexes and newly added mana
 
 **Errors**
 
-An unsupported array type or invalid runtime argument reaches the executor's “Could not call proc” error path. Allocation and element finalisation failures propagate; the procedure has no Velox-specific recovery or logging.
+An unsupported array type or invalid runtime argument reaches the executor's “Could not call proc” error path.
 
 **Usage notes**
 
 Validate external counts before resizing, especially before allocating from file, message or database values. Use `GetArrayLength` when a loop needs the resulting bounds.
 
 ### Additional Technical Info
+
 `SetArrayLength` allocates or resizes one dynamic array. It can grow the array, shrink it, or release its storage by setting the length to zero.
 
-The effective Velox call is `SetArrayLength(Arr, Count)`. The generated declaration omits these synthetic parameters because the modified PascalScript compiler adds them directly: the array as an untyped in/out argument and the count as a signed 32-bit integer.
+The effective Velox call is `SetArrayLength(Arr, Count)`. The generated declaration omits these synthetic parameters because the modified Velox Scripting compiler adds them directly: the array as an untyped in/out argument and the count as a signed 32-bit integer.
 
-**Implementation**
-
-The embedded compiler and runtime register `SetArrayLength` as a PascalScript built-in. The runtime validates that `Arr` is a dynamic array and calls its dynamic-array allocator. When the array storage is uniquely referenced, the allocator can resize it in place. When storage is shared, it allocates new storage and copies the preserved prefix. Removed managed elements are finalised and newly added elements are initialised.
+When the array storage is uniquely referenced, the allocator can resize it in place. When storage is shared, it allocates new storage and copies the preserved prefix.
 
 **Side effects**
 
@@ -70,21 +70,12 @@ The embedded compiler and runtime register `SetArrayLength` as a PascalScript bu
 
 - Negative `Count` values are silently treated as zero by this shipped runtime. Do not rely on this as input validation; reject invalid business values explicitly.
 - Static arrays are not supported, even though `GetArrayLength` can read their size.
-- Velox exposes one count and therefore resizes one array dimension per call. It does not expose the string or multidimensional forms of Delphi/Free Pascal `SetLength`.
+- Velox exposes one count and therefore resizes one array dimension per call.
 - Passing an expression instead of a writable array variable is invalid because `Arr` is an in/out parameter.
 - Very large requested lengths can exhaust memory. The runtime uses signed 32-bit counts and its allocation-size arithmetic should not be treated as a robust business limit check.
-
-**Performance and concurrency**
-
-Resizing may initialise or finalise a number of elements proportional to the size change. Copy-on-write can additionally copy the preserved prefix. The operation allocates memory as required and provides no locking for concurrent access to the same variable.
 
 **Related entries**
 
 - [`GetArrayLength`](GetArrayLength.md) — returns the current element count.
-
-**External references**
-
-- [Free Pascal: `SetLength`](https://www.freepascal.org/docs-html/rtl/system/setlength.html)
-- [Embarcadero DocWiki: `System.SetLength`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SetLength)
 
 <small>Created 2026-07-15</small>

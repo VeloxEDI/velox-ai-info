@@ -15,9 +15,10 @@ Event_SendCompany_String = SendCompany
 ### Example
 
 ```Delphi
-procedure SetEventCode(var EventCode: String);
+procedure ScriptEvent(var Value: variant);
 begin
-  EventCode := Event_SendCompany_String;
+  // Use the event code in a text field.
+  Value := Event_SendCompany_String;
 end;
 ```
 
@@ -26,7 +27,8 @@ end;
 `Event_SendCompany_String` provides the exact SendCompany token paired with Velox event type 1 for general company send routing.
 
 ### Additional Technical Info
-`Event_SendCompany_String` is the script string literal `SendCompany` associated with general company send routing and numeric event type [`Event_SendCompany`](Event_SendCompany.md) (`1`). The generated declaration omits display quotes, but the compiled value is a Delphi `String`.
+
+`Event_SendCompany_String` is the script string literal `SendCompany` associated with general company send routing and numeric event type [`Event_SendCompany`](Event_SendCompany.md) (`1`). The generated declaration omits display quotes, but the compiled value is a `String`.
 
 [`GetEventTypeNum`](../../Functions/Velox/GetEventTypeNum.md) accepts this token case-insensitively but without trimming or numeric parsing and returns [`Event_SendCompany`](Event_SendCompany.md) (`1`). [`GetEventTypeCode`](../../Functions/Velox/GetEventTypeCode.md) emits the exact capitalization shown here for that number. Unknown inputs return Null.
 
@@ -34,6 +36,6 @@ The token is a product routing/category value, not a command or completion resul
 
 Do not localize, add whitespace or derive event tokens from display labels. The event vocabulary is a fixed 21-member source table; its numeric ranges and names are not a user-extensible algorithm.
 
-Reading the constant is side-effect free. The example is source-reviewed only; no event was converted or processed.
+Reading the constant is side-effect free.
 
 <small>Created 2026-07-15</small>

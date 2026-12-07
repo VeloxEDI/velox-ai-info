@@ -19,9 +19,11 @@ Function StringtoDateTime( const DateTimeFormat : string; const DateTimeStr : st
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // StringtoDateTime parses date/time text against a supplied Velox format mask using system-locale settings.
   Value := StringtoDateTime(
     'YYYY-MM-DD HH:NN:SS',
     '2026-07-16 14:30:00');
@@ -51,22 +53,15 @@ A time-only parse, with all date parts still zero and at least one valid time pa
 
 **Errors**
 
-Ordinary syntax/range failures collapse to `0.0`. Allocation or locale-initialisation exceptions can still propagate. The function provides no separate success flag; use [`vxStringtoDateTimeValid`](vxStringtoDateTimeValid.md) when its distinct contract has been reviewed for the flow.
+Ordinary syntax/range failures collapse to `0.0`.
 
 **Usage notes**
 
 Prefer four-digit years, explicit numeric fields and checked separators upstream. Treat zero as ambiguous and validate the result against the integration's permitted date range.
 
 ### Additional Technical Info
-`StringtoDateTime` is Velox's custom mask-driven date/time parser. It extracts numeric or system-locale name fields from the supplied text and returns a Delphi `TDateTime`. It is not Delphi `StrToDateTime` or the inverse of every `FormatDateTime` mask.
 
-The example parses a deterministic fictional timestamp. It is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-The date-tools import binds to `vxDateTools.StringtoDateTime`, a one-line wrapper over the Velox-owned `vxStringtoDateTime` parser. It captures `TFormatSettings.Create(LOCALE_SYSTEM_DEFAULT)`, scans the mask and destructively consumes a working copy of the input, then calls `System.DateUtils.TryEncodeDateTime`.
-
-Supported effective tokens are:
+`StringtoDateTime` is Velox's custom mask-driven date/time parser. It extracts numeric or system-locale name fields from the supplied text and returns a `TDateTime`. It is not `StrToDateTime` or the inverse of every `FormatDateTime` mask.
 
 | Token | Meaning |
 |---|---|
@@ -85,7 +80,7 @@ Supported effective tokens are:
 - The main loop uses `i < Length(Format)`. A one-character format and a token that begins only at the final character are not processed.
 - `Y` and `YYY` can be recognised while building a token but have no evaluation branch. Only `YY` and `YYYY` assign a year.
 - `YY` first converts two characters with a default of zero and then applies the century window. Consequently, non-numeric text and `00` can both become the first year of the current century instead of failing at the year parse.
-- A single `H` greedily reads two digits only when they form `0`-`23`. For input beginning `24`, it accepts the leading `2` as the hour and can leave `4` unvalidated; `HH` reads `24` and the final Delphi range check rejects it.
+- A single `H` greedily reads two digits only when they form `0`-`23`. For input beginning `24`, it accepts the leading `2` as the hour and can leave `4` unvalidated; `HH` reads `24` and the final Velox range check rejects it.
 - `DDD` discards three input characters without validating a weekday. `DDDD` compares only the first three letters to system long names, deletes the matched full name and never checks it against the resulting date.
 - Literal separators are positional wildcards: `YYYY-MM-DD` also accepts different separator characters in those positions.
 - Parsing stops when either the scan condition or input is exhausted. Remaining format or input is not rejected.
@@ -98,19 +93,10 @@ Supported effective tokens are:
 
 No persistent state is changed. The result can depend on system locale, current date/time and process environment.
 
-**Performance and concurrency**
-
-The parser repeatedly copies and deletes managed strings and scans locale name arrays. Cost is roughly linear for normal short masks but includes allocation overhead. Calls use local state; time and locale changes can make identical two-digit-year or time-only inputs produce different dates.
-
 **Related entries**
 
 - [`vxStringtoDateTimeValid`](vxStringtoDateTimeValid.md) exposes a related parser with a success output.
 - [`vxStringtoDateTime`](vxStringtoDateTime.md) exposes the underlying parser directly.
 - [`vxStringtoTime`](vxStringtoTime.md) parses a time using Velox's configured format handling.
-
-**External references**
-
-- [Embarcadero `TryEncodeDateTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.TryEncodeDateTime) - the Delphi range-validation terminal used after Velox parses the fields.
-- [Free Pascal `TryEncodeDateTime`](https://www.freepascal.org/docs-html/rtl/dateutils/tryencodedatetime.html) - compatible field-encoding context; it does not define Velox's mask parser or its quirks.
 
 <small>Created 2026-07-15</small>

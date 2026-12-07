@@ -13,9 +13,11 @@ property VeloxAPIDomain: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // VeloxAPIDomain gets or sets the raw Velox API host used by computed API URLs and copied by some REST/service consumers.
   if Setup <> nil then
     Value := Setup.VeloxAPIDomain
   else
@@ -28,6 +30,7 @@ end;
 `VeloxAPIDomain` gets or sets the raw Velox API host used by computed API URLs and copied by some REST/service consumers.
 
 ### Additional Technical Info
+
 `VeloxAPIDomain` is the raw host portion of the configured Velox API address. New setup state defaults it to `localhost`.
 
 The locked setter stores the value unchanged. [`VeloxAPIUrl`](VeloxAPIUrl.md) combines it with the hidden API SSL flag and [`VeloxAPIPort`](VeloxAPIPort.md). Action REST URL logic and service REST managers also read or snapshot the domain.

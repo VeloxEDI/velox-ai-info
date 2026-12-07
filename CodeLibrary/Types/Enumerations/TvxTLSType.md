@@ -15,9 +15,13 @@ TvxTLSType = (fttNoTLSSupport, fttImplicitTLS, fttUseRequireTLS, fttUseExplicitT
 ### Example
 
 ```Delphi
-procedure RequireExplicitTLS(var Mode: TvxTLSType);
+procedure ScriptEvent(var Value: variant);
+var
+  Mode: TvxTLSType;
 begin
+  // TvxTLSType controls whether a transport uses no TLS, implicit TLS or an optional or required explicit TLS upgrade.
   Mode := fttUseRequireTLS;
+  Value := Mode;
 end;
 ```
 
@@ -44,6 +48,7 @@ end;
 - The same enum is reused by different Velox protocols; exact command sequencing and defaults come from the transport.
 
 ### Additional Technical Info
+
 `TvxTLSType` maps directly to Indy's `TIdUseTLS` policy for mail and other TLS-upgradable protocols. It answers *when and whether TLS is required*; `TvxSSLClientType` separately selects the SSL/TLS protocol mapping.
 
 Implicit TLS starts encryption as soon as the connection opens. Explicit modes connect in plaintext and request a protocol-specific upgrade such as STARTTLS.
@@ -52,12 +57,10 @@ Implicit TLS starts encryption as soon as the connection opens. Explicit modes c
 
 - [TvxSSLClientType](TvxSSLClientType.md) - protocol-version mapping used after TLS is selected.
 
-**External references**
+**Further reading**
 
 - [RFC 3207 SMTP STARTTLS](https://www.rfc-editor.org/rfc/rfc3207) - explicit TLS upgrade semantics for SMTP.
 - [RFC 8314 email TLS](https://www.rfc-editor.org/rfc/rfc8314) - current guidance for cleartext, STARTTLS and implicit TLS.
 - [RFC 8996 TLS deprecation](https://www.rfc-editor.org/rfc/rfc8996) - deprecated older TLS protocol versions.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

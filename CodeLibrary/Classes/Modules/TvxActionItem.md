@@ -18,11 +18,13 @@ TvxActionItem = class(TvxLogRelative)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   Step: TvxActionItem;
 begin
+  // TvxActionItem represents one configured action step returned by a Velox action manager.
   if Action.ActionCount > 0 then
   begin
     Step := Action.Actions[0];
@@ -42,15 +44,12 @@ end;
 Treat the object as borrowed from Velox. Do not call `Free`, retain it after its parent module is reloaded or destroyed, or cast it to an unregistered Velox type merely because the object is a item.
 
 ### Additional Technical Info
-`TvxActionItem` is the script-visible base type for one configured step in a Velox action or flow. Scripts normally receive a concrete descendant through `TvxActionMan.Actions[Index]` and use the two registered Boolean properties to inspect or control whether the manager should execute that step.
 
-**Implementation**
+`TvxActionItem` is the base type for one configured step in a Velox action or flow. Scripts normally receive a concrete descendant through `TvxActionMan.Actions[Index]` and use the two registered Boolean properties to inspect or control whether the manager should execute that step.
 
-The scripting compiler registers `TvxActionItem` beneath a hidden logging-aware implementation ancestor. Runtime registration exposes exactly [`Active`](TvxActionItem/Properties/Active.md) and [`ItemActive`](TvxActionItem/Properties/ItemActive.md); both property names use the same native `ItemActive` read/write helpers.
+Runtime registration exposes exactly [`Active`](TvxActionItem/Properties/Active.md) and [`ItemActive`](TvxActionItem/Properties/ItemActive.md); both property names use the same native `ItemActive` read/write helpers.
 
-The native class has additional members used by the engine, but they are not registered on this scripting class. Their presence in product source does not make them callable from a Velox script.
-
-No constructor is registered for scripts. Obtain an instance from [`TvxActionMan.Actions`](TvxActionMan/Properties/Actions.md) or another documented live context rather than attempting to create one.
+Obtain an instance from [`TvxActionMan.Actions`](TvxActionMan/Properties/Actions.md) or another documented live context rather than attempting to create one.
 
 **Behaviour**
 
@@ -66,10 +65,6 @@ The object is live and shared with its parent manager. Changes through one refer
 - `ItemActive` and `Active` can never hold different values on the same instance.
 - A valid item can still refer to an unavailable or invalid concrete action module. The active flag does not prove that the step is assigned, loadable or guaranteed to succeed.
 - An invalid `Actions` index or an unavailable parent/context fails before a member can be read. Guard the source reference and index as documented by the property that returns the item.
-
-**Performance and concurrency**
-
-Reading or writing the active field is constant-time and performs no I/O. The field has no script-facing lock. Do not read and change the same loaded action item concurrently from multiple executions; the manager consumes the current live value and a racing result is not defined as an atomic configuration decision.
 
 **Related entries**
 

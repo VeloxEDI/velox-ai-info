@@ -19,10 +19,15 @@ Function HourOfTheDay(const AValue: TDateTime): Word
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  EventTime: TDateTime;
 begin
-  Value := HourOfTheDay(EncodeTime(23, 59, 59, 999)); // 23
+  // Use the date or time from the record being processed.
+  EventTime := EncodeTime(23, 59, 59, 999);
+  Value := HourOfTheDay(EventTime); // 23
 end;
 ```
 
@@ -52,30 +57,12 @@ A `Word` in `0..23`. Fractions within the current hour are discarded because the
 Unsupported raw values can fail in `DecodeTime`; no handler is present.
 
 ### Additional Technical Info
-`HourOfTheDay` returns the complete zero-based hour within a day. In the installed Delphi implementation it is an inline alias of `HourOf`, so both functions have the same result and edge behaviour.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.HourOfTheDay`. The RTL implementation delegates exactly to `HourOf(AValue)`, which calls `DecodeTime` and returns its hour output.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time extraction with no allocation or shared state.
+`HourOfTheDay` returns the complete zero-based hour within a day.
 
 **Related entries**
 
 - [`HourOf`](HourOf.md) is the exact terminal alias target.
 - [`HourOfTheMonth`](HourOfTheMonth.md) adds complete prior days in the month.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.HourOfTheDay`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.HourOfTheDay)
-- [Free Pascal `HourOfTheDay`](https://www.freepascal.org/docs-html/rtl/dateutils/houroftheday.html)
 
 <small>Created 2026-07-15</small>

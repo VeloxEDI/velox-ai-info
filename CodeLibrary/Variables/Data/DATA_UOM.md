@@ -18,9 +18,11 @@ DATA_UOM: TvxClientDataSet
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Create the working fields before adding the sample record.
   CreateData(DATA_UOM, ['Num,integer', 'Code,string,50', 'UomCode,string,50', 'Description,string,100']);
   if not DATA_UOM.Active then
   begin
@@ -54,22 +56,14 @@ This convention guides queries and field names; it is not a runtime schema contr
 - `Post` updates the client dataset; it does not prove an external database write or transaction commit. Persistence belongs to the function or SQL used for that purpose.
 - Data helpers commonly catch and log SQL or creation failures, potentially leaving the object inactive or reset. Invalid field, conversion and dataset-state operations can still raise.
 - Action cleanup closes friendly datasets. Velox owns the object; scripts must not free it or rely on its records surviving another action execution.
-- The mutable dataset and cursor are not thread-safe. Do not pass the reference to asynchronous work or allow nested code to reposition it without an explicit contract.
 
 ### Additional Technical Info
+
 `DATA_UOM` is an action-owned friendly dataset intended for the role described below. It is a live `TvxClientDataSet` reference; its name does not load data, select a connection, execute SQL or impose a field layout.
 
-**Runtime binding and identity**
+`CreateData`, Data query helpers and load methods can each replace its schema and records.
 
-Velox constructs the object with the action and binds `DATA_UOM` to `TvxActionMan.FData20`. Its diagnostic dataset name is `DATA_UOM`.
-
-The dataset begins inactive and without fields. `CreateData`, Data query helpers and load methods can each replace its schema and records. Every script using the action observes the same live cursor, filters, indexes and edits until it is closed or repopulated.
-
-**Implementation and naming cautions**
-
-`Code` and `UomCode` can differ, and neither field alone supplies a conversion factor, dimensional category or rounding rule. Use an explicit product/UOM mapping or configured conversion contract when quantities change basis.
-
-The friendly suffix does not validate record type, authenticate a user or party, enforce application/tenant scope, apply foreign keys or prevent reuse for unrelated data.
+Use an explicit product/UOM mapping or configured conversion contract when quantities change basis.
 
 **Related entries**
 
@@ -78,11 +72,5 @@ The friendly suffix does not validate record type, authenticate a user or party,
 - [`GetData`](../../Functions/Data/GetData.md) and [`GetDataFromDB`](../../Functions/Data/GetDataFromDB.md) explicitly populate a dataset.
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_ProductUom`](DATA_ProductUom.md) documents the independent product-specific conversion/packaging workspace.
-
-**External references**
-
-- [Embarcadero DocWiki: `TClientDataSet`](https://docwiki.embarcadero.com/Libraries/Athens/en/Datasnap.DBClient.TClientDataSet) documents the inherited Delphi in-memory dataset.
-- [Embarcadero DocWiki: `TDataSet`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TDataSet) documents the inherited cursor and edit model.
-- [Free Pascal: `TDataSet`](https://www.freepascal.org/docs-html/fcl/db/tdataset.html) provides compatibility context; Velox uses Delphi and its own descendant.
 
 <small>Created 2026-07-15</small>

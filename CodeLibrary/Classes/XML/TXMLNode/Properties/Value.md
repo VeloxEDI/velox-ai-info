@@ -15,8 +15,15 @@ property Value: UTF8String read write;
 ### Example
 
 ```Delphi
-procedure SetSimpleElementText(Node: TXMLNode);
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
+  // Value reads or mutates node-kind-specific UTF-8 content, with aggregate element text and restrictive mixed-content behaviour.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
   if (Node <> nil) and (Node.ElementType = xeElement) and
      (Node.ElementCount = 0) then
     Node.Value := 'Ready';
@@ -28,6 +35,7 @@ end;
 `Value` reads or mutates node-kind-specific UTF-8 content, with aggregate element text and restrictive mixed-content behaviour.
 
 ### Additional Technical Info
+
 `Value` is a virtual node-kind-specific property. Check [`ElementType`](../Methods/ElementType.md) before assuming how a read or write behaves.
 
 For an ordinary element, reading Value scans its immediate raw children and concatenates the values of every `xeCharData`, `xeWhiteSpace` and `xeCData` node in stored order. It does not include descendant-element text. This can allocate a new string proportional to the combined immediate text size on every read.
@@ -43,11 +51,9 @@ The first-assignment versus update paths therefore differ: trailing whitespace i
 
 For attributes and character-data nodes, Value reads decoded/replaced text and writing normalizes line endings and escapes content into the document symbol table. CDATA stores its literal value. Other node classes provide their own implementation or can reject assignment through the base `Cannot set value` exception.
 
-`UTF8String` is a PascalScript `AnsiString` alias. Supply UTF-8 bytes for non-ASCII data. The writer handles XML escaping for character/attribute nodes; do not pre-escape normal text or it can be double escaped. This property performs no schema or business validation.
+`UTF8String` is a Velox Scripting `AnsiString` alias. Supply UTF-8 bytes for non-ASCII data. The writer handles XML escaping for character/attribute nodes; do not pre-escape normal text or it can be double escaped. This property performs no schema or business validation.
 
-The example is source-reviewed only; no value was assigned.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - virtual value implementations and element mixed-text mutation rules.
 - [W3C XML character data](https://www.w3.org/TR/xml/#syntax) - XML character-data and markup rules.

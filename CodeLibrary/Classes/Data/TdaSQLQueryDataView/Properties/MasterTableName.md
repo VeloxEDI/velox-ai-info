@@ -13,6 +13,7 @@ property MasterTableName: string read
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -43,17 +44,12 @@ Wrong master class, missing SQL/table metadata, destroyed master references and 
 Do not use this property as a general “has master” test. Confirm the data definition uses an SQL master. Treat the returned raw name as metadata, not safe SQL text.
 
 ### Additional Technical Info
-`MasterTableName` returns the *raw, unencoded* name of the first selected table in this view's master data view. Use it only when configuration guarantees that `MasterDataView` is another `TdaSQLQueryDataView` with at least one selected table.
 
-The example states that prerequisite explicitly. It is source-reviewed and was not executed by the documentation workflow.
+`MasterTableName` returns the *raw, unencoded* name of the first selected table in this view's master data view. Use it only when configuration guarantees that `MasterDataView` is another `TdaSQLQueryDataView` with at least one selected table.
 
 Unlike `TableName`, this getter uses `RawTableName`; it is not guaranteed to contain the connection's quoting/encoding for direct SQL use.
 
-**Implementation**
-
-While its cache is empty, the getter tests only whether `MasterDataView` is assigned. It then performs an unchecked cast to `TdaSQLQueryDataView` and reads `MasterDataView.SQL.SelectTables[0].RawTableName`. With no master it returns an empty string.
-
-The view's separate runtime link code can accept either an SQL master or a `TdaCDSQueryDataView` master, so assignment alone does not prove that this getter's cast is valid.
+While its cache is empty, the getter tests only whether `MasterDataView` is assigned. With no master it returns an empty string.
 
 **Edge cases and quirks**
 
@@ -66,8 +62,6 @@ The view's separate runtime link code can accept either an SQL master or a `TdaC
 
 Reading populates the local cache on a non-empty result. It does not activate the master, navigate data or execute SQL.
 
-**Performance and concurrency**
-
-The first successful read is constant-time metadata access and later reads are cached. The references and cache are unsynchronised and must remain in the configured flow lifecycle.
+The references and cache are unsynchronised and must remain in the configured flow lifecycle.
 
 <small>Created 2026-07-15</small>

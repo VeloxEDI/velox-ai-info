@@ -1,6 +1,6 @@
 ---
 title: TIFException
-description: Identifies the PascalScript virtual-machine error category returned, raised and formatted by exception helper functions.
+description: "TIFException identifies the Velox scripting error category returned, raised and formatted by exception helper functions."
 sidebar_position: 9
 classification: public
 status: review-required
@@ -19,10 +19,11 @@ TIFException = (ErNoError, erCannotImport, erInvalidType, ErInternalError, erInv
 **Exception API reference only — not a recommended generated-script failure pattern.** These APIs remain documented accurately. Generated Velox scripts must use [LogError with explicit stop/propagation](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md).
 
 ```Delphi velox-role="api-reference" reason="Demonstrates exception API semantics; not a generated-script recommendation"
-procedure ReRaiseLastScriptError;
+procedure ScriptEvent(var Value: variant);
 var
   E: TIFException;
 begin
+  // TIFException identifies the Velox scripting error category returned, raised and formatted by exception helper functions.
   E := ExceptionType;
   if E <> ErNoError then
     RaiseException(E, ExceptionParam);
@@ -72,9 +73,10 @@ end;
 - Do not persist ordinal values across Velox scripting runtime versions. Store the member name and captured human-readable message.
 
 ### Additional Technical Info
-`TIFException` is the script-visible declaration of the PascalScript runtime's `TPSError`. It is used by `ExceptionType`, `RaiseException` and `ExceptionToString`; it is not the Delphi class of the caught exception.
 
-The generated Code Library index stores only 300 declaration characters and ends at `ErMathError`. Product source registers the complete 25-member declaration shown above.
+`TIFException` is the declaration of the Velox Scripting runtime's `TPSError`. It is used by `ExceptionType`, `RaiseException` and `ExceptionToString`; it is not the class of the caught exception.
+
+Product source registers the complete 25-member declaration shown above.
 
 **Related Code Library entries**
 
@@ -85,10 +87,8 @@ The generated Code Library index stores only 300 declaration characters and ends
 - [ExceptionToString](../../Functions/Exceptions/ExceptionToString.md) - format a category and parameter.
 - [RaiseException](../../Functions/Exceptions/RaiseException.md) - raise a selected VM error.
 
-**External references**
+**Further reading**
 
 - [RemObjects PascalScript source](https://github.com/remobjects/pascalscript) - upstream compiler/runtime project.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

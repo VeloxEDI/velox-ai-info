@@ -19,6 +19,7 @@ Function IncludeCorrectPathDelimeter( const S : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -49,20 +50,15 @@ end;
 - `'relative/path'` selects backslash and becomes `'relative/path\'`; existing separators are not converted.
 - Empty input remains empty.
 
-**Errors**
-
-No normal content-dependent exception; conversion/allocation failures can propagate.
-
 **Usage notes**
 
 Use [`EnsureCorrectPathDelimiter`](EnsureCorrectPathDelimiter.md) when existing separators must also be normalised. Preserve the misspelled identifier in code for compatibility.
 
 ### Additional Technical Info
+
 `IncludeCorrectPathDelimeter` appends one selected trailing delimiter to a non-empty string when it does not already end in that delimiter. The selected delimiter is `/` when the input begins `/` or case-insensitive `'http'`; otherwise it is `\`.
 
-The callable's public name is historically misspelled **Delimeter**. Scripts must use that exact identifier. The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
+The callable's public name is historically misspelled **Delimeter**. Scripts must use that exact identifier.
 
 The Velox function selects `/` when `S.StartsWith('/')` or `S.StartsWith('http', True)`; all other strings select `\`. It compares only the final character and appends the selected value when different.
 
@@ -74,24 +70,10 @@ The Velox function selects `/` when `S.StartsWith('/')` or `S.StartsWith('http',
 - No leading delimiter, path normalisation, traversal resolution, URL encoding, existence check or filesystem action occurs.
 - The corrected-spelling [`IncludeTrailingPathDelimiter`](IncludeTrailingPathDelimiter.md) is a different platform-RTL function and is not a rename of this heuristic.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Linear result copy with constant-time boundary tests and no shared state.
-
 **Related entries**
 
 - [`EnsureCorrectPathDelimiter`](EnsureCorrectPathDelimiter.md) normalises separators before calling this helper.
 - [`IncludeWebPathDelimeter`](IncludeWebPathDelimeter.md) additionally enforces a leading `/` for non-HTTP text.
 - [`IncludeTrailingPathDelimiter`](IncludeTrailingPathDelimiter.md) uses only the current platform delimiter.
-
-**External references**
-
-- [Embarcadero `TStringHelper.StartsWith`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TStringHelper.StartsWith) - the exact core prefix helper used beneath Velox; delimiter selection itself is Velox-owned.
-
-No applicable same-symbol Free Pascal function exists for this Velox-specific, historically misspelled heuristic.
 
 <small>Created 2026-07-15</small>

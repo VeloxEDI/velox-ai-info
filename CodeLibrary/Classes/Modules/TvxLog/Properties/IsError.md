@@ -13,9 +13,11 @@ property IsError: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // IsError tests for exact Error status; its setter can change Boolean execution Status without making this computed value match.
   if Action <> nil then
     if Action.Log <> nil then
       Value := Action.Log.IsError
@@ -31,6 +33,7 @@ end;
 `IsError` tests for exact Error status; its setter can change Boolean execution Status without making this computed value match.
 
 ### Additional Technical Info
+
 `IsError` is true only when overall [`StatusType`](StatusType.md) is exactly `flsError`.
 
 Writing true requests Error and always sets the separate Boolean Status false. If current StatusType is Test/Highlight (higher ordinal), the type remains unchanged and this getter remains false despite Boolean failure.

@@ -17,6 +17,7 @@ Type_Tie_String = 'Tie'
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -39,15 +40,10 @@ end;
 | Referencing fields | `Uom.TypeNum`, `Product_Uom.UomTypeNum`, `Product_Price.UomTypeNum` |
 
 ### Additional Technical Info
-`Type_Tie_String` is the script-visible `String` partner for [`Type_Tie`](./Type_Tie.md). Its exact value is `Tie`.
+
+`Type_Tie_String` is the `String` partner for [`Type_Tie`](./Type_Tie.md). Its exact value is `Tie`.
 
 It classifies a unit-of-measure record; it does not define an actual UOM code, pack size, price, quantity, conversion factor or inventory amount.
-
-**Implementation**
-
-Velox declares and registers exact text `Tie`. [`GetUomTypeNum`](../../Functions/Velox/GetUomTypeNum.md) maps it to `6`; [`GetUomTypeCode`](../../Functions/Velox/GetUomTypeCode.md) performs the reverse mapping. String names are not tag entries.
-
-Fresh-build VxData seeds `Uom_Type` row `6` with Description `Tie`. The database describes the domain as controlling whether UOMs can be used in quantity, tie and pallet contexts; a null `Uom.TypeNum` means the UOM is global.
 
 The converter pair contains a distinct branch for this value and canonical text.
 
@@ -64,7 +60,7 @@ Use this family only for UOM classification. It does not validate `Uom.Code`, `U
 - The String identifier is not a tag-map entry.
 - Text conversion accepts case differences but not leading/trailing whitespace.
 - A null `Uom.TypeNum` has database meaning (global UOM); none of these constants represents null/global.
-- PascalScript retains no UOM-domain type after evaluation, so same-valued constants from other families are not interchangeable.
+- Velox Scripting retains no UOM-domain type after evaluation, so same-valued constants from other families are not interchangeable.
 
 **Side effects**
 
@@ -72,15 +68,11 @@ Reading `Type_Tie_String`, comparing it or using the fixed converters has no I/O
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`. Persisting a number outside the seeded/configured UOM type table can fail a foreign key.
-
-**Performance and concurrency**
-
-This is immutable compiled metadata. Access and the short fixed converter cases are constant-time for practical purposes and carry no shared mutable UOM state.
+Converter misses return `Null`. Persisting a number outside the seeded/configured UOM type table can fail a foreign key.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. It does not load a UOM record or calculate quantities.
+It does not load a UOM record or calculate quantities.
 
 **Related entries**
 

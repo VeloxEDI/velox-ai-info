@@ -15,10 +15,11 @@ property Priority: TIdMessagePriority read write;
 ### Example
 
 ```Delphi
-procedure MarkUrgentMessage;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Maps a five-level message priority to three generated headers and applies precedence-based, lossy parsing of incoming conventions.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -31,6 +32,7 @@ end;
 Maps a five-level message priority to three generated headers and applies precedence-based, lossy parsing of incoming conventions.
 
 ### Additional Technical Info
+
 `Priority` is a [`TIdMessagePriority`](../../../../Types/Enumerations/TIdMessagePriority.md) value used to express a delivery/display hint. It does not change Velox queue order, SMTP scheduling, retry behavior, service priority or guaranteed recipient behavior. Mail clients and gateways can ignore or rewrite these fields.
 
 The property is a direct enum field. New and cleared messages default to `mpNormal`. Normal [`GenerateHeader`](../Methods/GenerateHeader.md) maps it as follows:
@@ -61,9 +63,7 @@ When no recognized word occurs, only the first space-delimited token is parsed a
 
 [`NoEncode`](NoEncode.md) bypasses generation, so changing Priority has no raw-output effect in that mode. Assignment itself has no side effect and performs no policy check.
 
-The example is source-reviewed only; no message was generated or sent.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - exact generation table, parse precedence and textual/numeric mapping.
 - [RFC 5322 section 3.6.8](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.8) - extension-field syntax; the generated priority fields are interoperability conventions rather than core RFC 5322 fields.

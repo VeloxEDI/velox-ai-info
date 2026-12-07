@@ -19,10 +19,15 @@ Function EndOfTheMonth(const AValue: TDateTime): TDateTime
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  EventTime: TDateTime;
 begin
-  Value := EndOfTheMonth(EncodeDate(2028, 2, 10)); // 29 February, 23:59:59.999
+  // Use the date or time from the record being processed.
+  EventTime := EncodeDate(2028, 2, 10);
+  Value := EndOfTheMonth(EventTime); // 29 February, 23:59:59.999
 end;
 ```
 
@@ -49,33 +54,15 @@ The final valid calendar day of `AValue`'s month at `23:59:59.999`.
 
 **Errors**
 
-Invalid or unsupported raw values propagate RTL conversion/range failures. Valid `TDateTime` dates do not raise.
+Valid `TDateTime` dates do not raise.
 
 ### Additional Technical Info
+
 `EndOfTheMonth` derives the calendar year and month from `AValue`, selects that month's final valid date and returns its final millisecond.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds to Delphi 37.0 `System.DateUtils.EndOfTheMonth`. It decodes year/month/day, reads the month's length (including leap-year February), encodes that final day and delegates to `EndOfTheDay`.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time field extraction, table lookup and encoding with read-only shared tables.
 
 **Related entries**
 
 - [`EndOfAMonth`](EndOfAMonth.md) accepts a year/month pair.
 - [`EndOfTheDay`](EndOfTheDay.md) changes only the time boundary.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.EndOfTheMonth`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.EndOfTheMonth)
-- [Free Pascal `EndOfTheMonth`](https://www.freepascal.org/docs-html/rtl/dateutils/endofthemonth.html)
 
 <small>Created 2026-07-15</small>

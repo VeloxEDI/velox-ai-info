@@ -1,11 +1,11 @@
 ---
 title: erException
-description: "Represents a caught Delphi host exception that has no more specific PascalScript runtime mapping."
+description: "erException represents a caught Velox host exception that has no more specific Velox scripting runtime mapping."
 sidebar_position: 22
 classification: public
 status: review-required
 owner: Cam Hart
-keywords: [velox, scripting, constant, exception, pascalscript, host-exception, delphi]
+keywords: [velox, scripting, constant, exception, pascalscript, host-exception]
 ---
 
 ```Delphi
@@ -15,9 +15,10 @@ erException = 20
 ### Example
 
 ```Delphi
-function IsGeneralHostException(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erException;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erException;
 end;
 ```
 
@@ -30,10 +31,11 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) returns `Exception: ` followed by `Param`. It does not apply the control-character filtering used by `erCannotImport`. An explicit `RaiseException(erException, Text)` supplies only a category and parameter, not a Velox exception object.
 
 ### Additional Technical Info
-`erException` is member ordinal 20 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 22 is alphabetical navigation metadata and is not its enumeration value.
 
-`erException` is the PascalScript runtime's fallback for a caught Delphi `Exception` object that was not already classified as `EPSException`, `EDivByZero`, `EZeroDivide` or another `EMathError`. Imported functions, conversions and external procedure dispatch can therefore map many unrelated host failures to this single category.
-For a Delphi `Exception`, the runtime saves `Exception.Message` as `ExceptionParam` and retains the acquired exception object. If an acquired raised object is not an `Exception` descendant, the category is still used but the saved parameter is empty. At the outer host boundary, `RaiseCurrentException` can re-raise the retained native object; script code cannot inspect its Delphi class.
+`erException` is member ordinal 20 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 22 is alphabetical navigation metadata and is not its enumeration value.
+
+`erException` is the Velox Scripting runtime's fallback for a caught `Exception` object that was not already classified as `EPSException`, `EDivByZero`, `EZeroDivide` or another `EMathError`. Imported functions, conversions and external procedure dispatch can therefore map many unrelated host failures to this single category.
+For a `Exception`, the runtime saves `Exception.Message` as `ExceptionParam` and retains the acquired exception object. If an acquired raised object is not an `Exception` descendant, the category is still used but the saved parameter is empty. At the outer host boundary, `RaiseCurrentException` can re-raise the retained native object; script code cannot inspect its class.
 
 #### Behavior, recovery and quirks
 
@@ -52,11 +54,5 @@ For a Delphi `Exception`, the runtime saves `Exception.Message` as `ExceptionPar
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
-- [Embarcadero `System.SysUtils.Exception`](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.Exception) - Delphi base class whose message is captured by this fallback.
-- [Free Pascal `Exception`](https://www.freepascal.org/docs-html/rtl/sysutils/exception.html) - compatible exception-class context; Velox uses the Delphi/PascalScript implementation.
 
 <small>Created 2026-07-15</small>

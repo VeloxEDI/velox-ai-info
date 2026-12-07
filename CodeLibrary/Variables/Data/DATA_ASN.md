@@ -18,9 +18,11 @@ DATA_ASN: TvxClientDataSet
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Create the working fields before adding the sample record.
   CreateData(DATA_ASN, ['ASNNo,string,50', 'OrderNo,string,50', 'Code,string,100']);
   if not DATA_ASN.Active then
   begin
@@ -52,20 +54,16 @@ The active query or field definitions determine which columns are available. Use
 - `Post` updates the client dataset; it is not proof of an external database write or transaction commit. SQL/file effects belong to the function used to populate or persist it.
 - After `CreateData`, check `Active` before appending a row. A definition error is logged and the previous contents may already be gone.
 - Action cleanup closes every friendly dataset. Velox owns the object; never free it or depend on records surviving another action execution.
-- The mutable dataset and cursor are not thread-safe. Do not hand the reference to asynchronous work or let nested code reposition it without an explicit contract.
 
 **Alias and naming cautions**
 
 The friendly suffix communicates intended use only. It does not validate record type, authenticate a party/application, enforce foreign keys or protect the dataset from being reused for unrelated data.
 
 ### Additional Technical Info
+
 `DATA_ASN` is the friendly dataset conventionally used for advance shipping notice header data. It is a live `TvxClientDataSet` reference; the friendly name does not load data, choose a connection, execute SQL or impose a field layout.
 
-**Runtime binding and identity**
-
-Velox constructs the object with the action and binds `DATA_ASN` to `TvxActionMan.FData21`. Its diagnostic dataset name is `DATA_ASN`.
-
-The dataset begins inactive and without fields. `CreateData`, the Data query helpers and load methods can each replace its current schema/records. All scripts using this action see the same live cursor, filters, indexes and edits until the dataset is closed or repopulated.
+`CreateData`, the Data query helpers and load methods can each replace its current schema/records.
 
 **Related entries**
 
@@ -75,11 +73,5 @@ The dataset begins inactive and without fields. `CreateData`, the Data query hel
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_ASNIN`](DATA_ASNIN.md) is the exact alias.
 - [`DATA_ASNConsignee`](DATA_ASNConsignee.md), [`DATA_ASNPackage`](DATA_ASNPackage.md) and [`DATA_ASNLine`](DATA_ASNLine.md) are distinct child working datasets.
-
-**External references**
-
-- [Embarcadero DocWiki: `TClientDataSet`](https://docwiki.embarcadero.com/Libraries/Athens/en/Datasnap.DBClient.TClientDataSet) documents the inherited Delphi in-memory dataset.
-- [Embarcadero DocWiki: `TDataSet`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TDataSet) documents the inherited cursor/edit model.
-- [Free Pascal: `TDataSet`](https://www.freepascal.org/docs-html/fcl/db/tdataset.html) provides compatibility context; Velox uses Delphi and its own descendant.
 
 <small>Created 2026-07-15</small>

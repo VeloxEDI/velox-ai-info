@@ -15,10 +15,17 @@ property Handle: THandle read;
 ### Example
 
 ```Delphi
-procedure InspectHandle(const Stream: TFileStream; var HandleValue: THandle);
+procedure ScriptEvent(var Value: variant);
+var
+  Input: TFileStream;
 begin
-  HandleValue := Stream.Handle;
-  // Treat HandleValue as borrowed and valid only while Stream remains alive.
+  // Open an existing file and check its handle while the stream is open.
+  Input := TFileStream.Create('C:\Example\Work\sample.txt', fmOpenRead or fmShareDenyWrite);
+  try
+    Value := Input.Handle;
+  finally
+    Input.Free;
+  end;
 end;
 ```
 
@@ -31,21 +38,15 @@ Returns the opaque operating-system handle used by a THandleStream item without 
 - Velox operations performed through the handle and stream share state and are not coordinated by this property.
 
 ### Additional Technical Info
+
 `Handle` is declared by hidden ancestor `THandleStream` and is available on visible [`TFileStream`](../../../Stream/TFileStream.md) instances. It exposes the native file handle stored in `FHandle`; it is not a Velox record identifier or a portable file name.
 
-#### Source-backed behaviour
+The Velox Scripting runtime helper returns the current native `THandle` value directly. Reading it does not duplicate the operating-system handle, increase its lifetime, change the stream position or transfer responsibility for closing it.
 
-The PascalScript runtime helper returns the current native `THandle` value directly. Reading it does not duplicate the operating-system handle, increase its lifetime, change the stream position or transfer responsibility for closing it.
-
-A `THandleStream` constructed around an external handle does not itself add a closing destructor. `TFileStream`, however, overrides destruction and closes a valid handle. Therefore a handle read from a script-created `TFileStream` becomes invalid when that stream is freed. External native operations can also move the shared file pointer or invalidate the handle behind the stream.
+A `THandleStream` constructed around an external handle does not itself add a closing destructor. Therefore a handle read from a script-created `TFileStream` becomes invalid when that stream is freed.
 
 #### Related members
 
 Use [`TFileStream.Create`](../../../Stream/TFileStream/Methods/Create.md) to establish the file access/share mode and keep the stream alive for all operations that depend on this handle.
-
-#### Official RTL references
-
-- [Embarcadero: THandleStream.Handle](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.THandleStream.Handle)
-- [Free Pascal: THandleStream.Handle](https://www.freepascal.org/docs-html/rtl/classes/thandlestream.handle.html)
 
 <small>Created 2026-07-15</small>

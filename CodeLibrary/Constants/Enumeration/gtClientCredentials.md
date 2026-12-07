@@ -15,8 +15,13 @@ gtClientCredentials = 2
 ### Example
 
 ```Delphi
-procedure ConfigureServiceGrant(Client: TvxHTTP);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
 begin
+  // GtClientCredentials requests an OAuth token for the client itself using Velox's form-body or NetSuite certificate-assertion branch.
+  Client := Http;
+  if Client = nil then Exit;
   Client.GrantType := gtClientCredentials;
 end;
 ```
@@ -26,6 +31,7 @@ end;
 `gtClientCredentials` requests an OAuth token for the client itself using Velox's form-body or NetSuite certificate-assertion branch.
 
 ### Additional Technical Info
+
 `gtClientCredentials` is ordinal 2 of [`TvxGrantType`](../../Types/Enumerations/TvxGrantType.md). It selects a non-interactive token request in which the OAuth client acts on its own behalf, not as an interactive end user. It is also the current provider-table default for Microsoft, Google, NetSuite, Windows and legacy NTLM entries, although endpoint support and provider configuration remain decisive.
 
 #### Standard form branch
@@ -52,8 +58,6 @@ On a successful JSON response, Velox stores `access_token`, optional `refresh_to
 
 Do not use client credentials where user delegation or per-user consent is required. Grant only the scopes needed by the integration, keep secrets/private keys out of scripts and logs, and require validated TLS and server identity independently.
 
-The example only selects the branch and was source-reviewed; no OAuth, token-endpoint, certificate, network, credential, runtime or image test ran.
-
 **Related Code Library entries**
 
 - [`gtAuto`](gtAuto.md) - provider-default selection and fallback behavior.
@@ -61,7 +65,7 @@ The example only selects the branch and was source-reviewed; no OAuth, token-end
 - [`TvxHTTP.ClientId`](../../Classes/HTTP/TvxHTTP/Properties/ClientId.md) - client identity.
 - [`TvxHTTP.Secret`](../../Classes/HTTP/TvxHTTP/Properties/Secret.md) - preferred client secret input.
 
-**External references**
+**Further reading**
 
 - [RFC 6749 client-credentials grant](https://www.rfc-editor.org/rfc/rfc6749#section-4.4).
 

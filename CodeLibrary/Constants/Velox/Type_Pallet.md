@@ -17,6 +17,7 @@ Type_Pallet = 4
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -39,15 +40,12 @@ end;
 | Referencing fields | `Uom.TypeNum`, `Product_Uom.UomTypeNum`, `Product_Price.UomTypeNum` |
 
 ### Additional Technical Info
-`Type_Pallet` is the script-visible `LongInt` identifier for the **Pallet** UOM classification. Its fixed value is `4`, paired with [`Type_Pallet_String`](./Type_Pallet_String.md).
+
+`Type_Pallet` is the `LongInt` identifier for the **Pallet** UOM classification. Its fixed value is `4`, paired with [`Type_Pallet_String`](./Type_Pallet_String.md).
 
 It classifies a unit-of-measure record; it does not define an actual UOM code, pack size, price, quantity, conversion factor or inventory amount.
 
-**Implementation**
-
-Velox declares and registers fixed value `4`. [`GetUomTypeCode`](../../Functions/Velox/GetUomTypeCode.md) maps it to `Pallet`; [`GetUomTypeNum`](../../Functions/Velox/GetUomTypeNum.md) performs the reverse mapping. The numeric name is in the tag map, so `<!Type_Pallet!>` expands to `4`.
-
-Fresh-build VxData seeds `Uom_Type` row `4` with Description `Pallet`. The database describes the domain as controlling whether UOMs can be used in quantity, tie and pallet contexts; a null `Uom.TypeNum` means the UOM is global.
+Velox declares and registers fixed value `4`.
 
 The converter pair contains a distinct branch for this value and canonical text.
 
@@ -64,7 +62,7 @@ Use this family only for UOM classification. It does not validate `Uom.Code`, `U
 - The tag expansion produces the number `4`, not the text `Pallet`.
 - Text conversion accepts case differences but not leading/trailing whitespace.
 - A null `Uom.TypeNum` has database meaning (global UOM); none of these constants represents null/global.
-- PascalScript retains no UOM-domain type after evaluation, so same-valued constants from other families are not interchangeable.
+- Velox Scripting retains no UOM-domain type after evaluation, so same-valued constants from other families are not interchangeable.
 
 **Side effects**
 
@@ -72,15 +70,11 @@ Reading `Type_Pallet`, comparing it, expanding its tag or using the fixed conver
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`. Persisting a number outside the seeded/configured UOM type table can fail a foreign key.
-
-**Performance and concurrency**
-
-This is immutable compiled metadata. Access and the short fixed converter cases are constant-time for practical purposes and carry no shared mutable UOM state.
+Converter misses return `Null`. Persisting a number outside the seeded/configured UOM type table can fail a foreign key.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. It does not load a UOM record or calculate quantities.
+It does not load a UOM record or calculate quantities.
 
 **Related entries**
 

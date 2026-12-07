@@ -13,9 +13,11 @@ property Counter: Integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Gets or sets the map-level insertion counter that Velox view insert and cancellation paths adjust with RecordCount.
   if Map <> nil then
     Value := Map.Counter
   else
@@ -32,6 +34,7 @@ Gets or sets the map-level insertion counter that Velox view insert and cancella
 - If an event needs a per-view line, use the documented view context rather than assuming this aggregate counter is equivalent.
 
 ### Additional Technical Info
+
 `Counter` is a mutable map-level Integer reset to zero at the start of a normal map execution. Native processing increments it for each [`TvxViewMap`](../../TvxViewMap.md) insertion and decrements it when that insertion is cancelled through the matching engine path.
 
 The script helpers read or assign the backing field directly. No validation, recalculation, event, persistence or synchronisation occurs.

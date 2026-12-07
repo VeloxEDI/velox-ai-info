@@ -15,10 +15,15 @@ TIdMessageFlagsSet = set of TIdMessageFlags
 ### Example
 
 ```Delphi
-procedure MarkForFollowUp(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
 var
   Flags: TIdMessageFlagsSet;
+  Message: TIdMessage;
 begin
+  // TIdMessageFlagsSet holds the six IMAP-style state flags exposed through a Velox script TIdMessage instance.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Flags := Message.Flags;
   Include(Flags, mfFlagged);
   Exclude(Flags, mfDeleted);
@@ -49,6 +54,7 @@ Velox's full-message download is non-PEEK and can set Seen before message filter
 Message-file/MIME serialization does not provide a portable contract for this mailbox metadata. Persist the UID, mailbox identity and desired operation explicitly when a later flow must reconcile state.
 
 ### Additional Technical Info
+
 `TIdMessageFlagsSet` holds zero or more [`TIdMessageFlags`](../Enumerations/TIdMessageFlags.md): [`mfAnswered`](../../Constants/Enumeration/mfAnswered.md), [`mfFlagged`](../../Constants/Enumeration/mfFlagged.md), [`mfDeleted`](../../Constants/Enumeration/mfDeleted.md), [`mfDraft`](../../Constants/Enumeration/mfDraft.md), [`mfSeen`](../../Constants/Enumeration/mfSeen.md) and [`mfRecent`](../../Constants/Enumeration/mfRecent.md). The modified Indy importer exposes the set through the read/write [`TIdMessage.Flags`](../../Classes/Mail/TIdMessage/Properties/Flags.md) property.
 
 **Related Code Library entries**
@@ -56,9 +62,8 @@ Message-file/MIME serialization does not provide a portable contract for this ma
 - [TIdMessageFlags](../Enumerations/TIdMessageFlags.md) - all members and per-flag quirks.
 - [Sets](../Sets.md) - set replacement and mutation rules.
 
-**External references**
+**Further reading**
 
 - [RFC 9051 message flags](https://www.rfc-editor.org/rfc/rfc9051.html#name-flags-message-attribute) - IMAP system flag semantics.
-- [Free Pascal set operators](https://www.freepascal.org/docs-html/ref/refsu49.html) - compatible `in`, Include, Exclude and set combination operations.
 
 <small>Created 2026-07-15</small>

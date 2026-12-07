@@ -19,6 +19,7 @@ Function RecodeDay(const AValue: TDateTime; const ADay: Word): TDateTime
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -63,13 +64,8 @@ A newly encoded value with the resolved day and every other decoded component pr
 Validate external day values against the resolved month or handle `EConvertError` explicitly.
 
 ### Additional Technical Info
+
 `RecodeDay` replaces the day-of-month field and preserves the encoded year, month and time fields. The replacement must exist in the base value's calendar month.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.RecodeDay`. It calls the shared `RecodeDateTime` terminal with `ADay` and the internal leave-as-is sentinel for every other field. The terminal decodes, resolves, validates through `TryEncodeDateTime`, and raises on failure.
 
 **Side effects**
 
@@ -77,21 +73,12 @@ None on success. Locale globals are read only if an exception message must be fo
 
 **Errors**
 
-An invalid day or unsuitable base value raises `EConvertError`; Velox does not catch it. Failure-message punctuation depends on global `FormatSettings`.
-
-**Performance and concurrency**
-
-Constant-time decoding and encoding. Successful calls have no shared mutable state; only failure-message formatting reads global locale data.
+Failure-message punctuation depends on global `FormatSettings`.
 
 **Related entries**
 
 - [`RecodeDate`](RecodeDate.md) replaces year, month and day together.
 - [`RecodeDateTime`](RecodeDateTime.md) documents the shared sentinel and encoder path.
 - [`IncDay`](IncDay.md) performs interval arithmetic instead of field replacement.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.RecodeDay`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.RecodeDay)
-- [Free Pascal `RecodeDay`](https://www.freepascal.org/docs-html/rtl/dateutils/recodeday.html)
 
 <small>Created 2026-07-15</small>

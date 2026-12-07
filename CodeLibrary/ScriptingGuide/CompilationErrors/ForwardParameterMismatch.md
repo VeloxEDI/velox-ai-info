@@ -49,7 +49,7 @@ end;
 
 ## What the compiler compares
 
-The modified PascalScript compiler resolves the implementation to the forward routine and calls its signature comparison. `TPSParametersDecl.Same` checks:
+The modified Velox Scripting compiler resolves the implementation to the forward routine and calls its signature comparison. `TPSParametersDecl.Same` checks:
 
 - the number of parameters;
 - the result type identity for a function;
@@ -62,7 +62,7 @@ Parameter names are not compared. Renaming `Value` to `Text` alone does not caus
 
 The comparison uses the compiler's resolved type objects, not a broad “convertible at runtime” rule. Two types that can be assigned between each other may still be different forward-signature types. Use the same declared type name and shape on both headings.
 
-## Correction procedure
+## How to fix it
 
 1. Locate the preceding `forward` declaration for the routine.
 2. Compare procedure versus function and confirm the result type.
@@ -83,7 +83,3 @@ The comparison uses the compiler's resolved type objects, not a broad “convert
 - `Forward declarations` — declaring routines before their bodies.
 - `Unsatisfied forward` — a forward declaration with no implementation.
 - `Invalid number of parameters` — a call-site argument-count failure.
-
-## External references
-
-- [Embarcadero DocWiki: Procedures and Functions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Procedures_and_Functions_%28Delphi%29)

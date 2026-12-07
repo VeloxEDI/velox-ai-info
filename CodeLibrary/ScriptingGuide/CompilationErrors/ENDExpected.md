@@ -52,6 +52,7 @@ Close both the inner block and routine:
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Check the placement of the statement and its declarations when diagnosing 'END' expected.
   if VarIsNull(Value) then
   begin
     Value := 'missing';
@@ -59,17 +60,11 @@ begin
 end;
 ```
 
-## How Velox detects it
-
-The modified PascalScript compiler emits `ecEndExpected` from routine/block, `case`, `try`, class, record and related structured parsers. The current parser position is where the active construct could no longer accept another statement or declaration without its close.
-
-Velox enables `icAllowNoEnd` for the outer script source, so some top-level wrapper-free event scripts can finish without a conventional outer `end`. This does not make `end` optional for a declared routine, nested `begin`, `case`, `try`, class or record.
-
 ## Why the location can be misleading
 
 The parser cannot always know that `end` is missing at the line where it should appear. It may continue consuming subsequent source and report the next routine, `else`, end of file or other structural token. A missing semicolon, `until`, `except` or `finally` earlier can also alter which structure the parser believes is open.
 
-## Correction procedure
+## How to fix it
 
 1. Work backwards from the reported location and list every open `begin`, `case`, `try`, class and record.
 2. Match each with the correct `end`; indentation is helpful but source keywords are authoritative.
@@ -90,8 +85,3 @@ The parser cannot always know that `end` is missing at the line where it should 
 - `begin..end` — compound-statement rules.
 - `'BEGIN' expected` — opening a declared routine body.
 - `Unexpected end of file` — source ending while a different structure remains incomplete.
-
-## External references
-
-- [Free Pascal: Compound statements](https://www.freepascal.org/docs-html/current/ref/refsu55.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

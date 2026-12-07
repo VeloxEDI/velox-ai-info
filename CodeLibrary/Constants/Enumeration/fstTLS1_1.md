@@ -15,9 +15,10 @@ fstTLS1_1 = 8
 ### Example
 
 ```Delphi
-function IsLegacyTLS11Name(const Value: TvxSSLClientType): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := Value = fstTLS1_1;
+  // Check which TLS setting is selected before a request.
+  Value := Http.SSLClientType = fstTLS1_1;
 end;
 ```
 

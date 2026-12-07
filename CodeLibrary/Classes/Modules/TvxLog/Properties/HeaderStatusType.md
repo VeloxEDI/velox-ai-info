@@ -13,9 +13,11 @@ property HeaderStatusType: TvxLogStatusType read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // HeaderStatusType gets or directly replaces the temporary header-status mirror without consuming it or changing the overall log status.
   if Action <> nil then
     if Action.Log <> nil then
       Value := Action.Log.HeaderStatusType
@@ -38,6 +40,7 @@ end;
 - The field is unsynchronised and one GetHeaderStatus consumer can reset it before another reads it.
 
 ### Additional Technical Info
+
 `HeaderStatusType` is a temporary `TvxLogStatusType` intended for a header/group output status.
 
 The property getter is non-destructive. [`GetHeaderStatus`](../Methods/GetHeaderStatus.md) returns its ordinal and resets this property to `flsOK`.

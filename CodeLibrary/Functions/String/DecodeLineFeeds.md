@@ -19,10 +19,15 @@ Function DecodeLineFeeds(aInputString: string; aReplace: string): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := DecodeLineFeeds('first{LF}second', '{LF}');
+  // Use the text from the incoming record.
+  InputText := 'first{LF}second';
+  Value := DecodeLineFeeds(InputText, '{LF}');
   // Result is 'first' + #13 + #10 + 'second'.
 end;
 ```
@@ -48,18 +53,12 @@ An empty `aReplace` returns the original input unchanged in Velox. Existing CRLF
 Choose a marker that cannot occur as ordinary data, or escape the data at the format boundary. Otherwise legitimate occurrences are indistinguishable and will become line breaks.
 
 ### Additional Technical Info
-`DecodeLineFeeds` replaces every non-overlapping, exact occurrence of `aReplace` in `aInputString` with the two-character Windows CRLF sequence (`#13#10`). It returns a new string and leaves the input unchanged.
 
-The example is fictional and source-reviewed only.
+`DecodeLineFeeds` replaces every non-overlapping, exact occurrence of `aReplace` in `aInputString` with the two-character Windows CRLF sequence (`#13#10`). It returns a new string and leaves the input unchanged.
 
 **Related entries**
 
 - [`EncodeLineBreaks`](EncodeLineBreaks.md) converts CRLF and lone LF to a marker.
 - [`EncodeLineFeeds`](EncodeLineFeeds.md) converts CRLF pairs only.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.StringReplace)
-- [Free Pascal: `SysUtils.StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html)
 
 <small>Created 2026-07-15</small>

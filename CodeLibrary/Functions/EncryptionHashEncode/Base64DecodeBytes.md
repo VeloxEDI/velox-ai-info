@@ -18,6 +18,7 @@ Function Base64DecodeBytes( const Value : string) : TBytes
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -51,16 +52,13 @@ A dynamic byte array containing the decoded binary value. Empty input produces a
 
 **Errors**
 
-Do not expect malformed text to raise an exception consistently. Allocation and Velox exceptions are not caught and propagate to the script.
+Do not expect malformed text to raise an exception consistently.
 
 ### Additional Technical Info
+
 `Base64DecodeBytes` decodes standard Base64 text to a `TBytes` value without interpreting the result as text. It is the appropriate Base64 decoder for binary payloads, file content and data whose character encoding is unknown.
 
-The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-The Velox wrapper creates a new Delphi `TBase64Encoding` with line length `0`, calls `DecodeStringToBytes`, and frees the encoder in a `finally` block. No character-set conversion is applied to the decoded bytes.
+Decoded bytes retain their original encoding.
 
 **Edge cases and quirks**
 
@@ -73,10 +71,6 @@ The Velox wrapper creates a new Delphi `TBase64Encoding` with line length `0`, c
 
 None beyond temporary allocation. The helper performs no file or network I/O.
 
-**Performance and concurrency**
-
-Memory use is proportional to the supplied text and decoded result. A fresh encoder is used for every call, with no Velox shared mutable state.
-
 **Remarks**
 
 Apply independent length, format or cryptographic-integrity checks when the decoded bytes cross a trust boundary. Successful decoding means only that some bytes could be reconstructed.
@@ -86,10 +80,5 @@ Apply independent length, format or cryptographic-integrity checks when the deco
 - [`Base64Decode`](Base64Decode.md) converts decoded bytes to UTF-8 text.
 - [`Base64EncodeBytes`](Base64EncodeBytes.md) performs the reverse byte-array encoding.
 - [`Base64DecodeFile`](Base64DecodeFile.md) writes decoded bytes directly to a named file.
-
-**External references**
-
-- [Embarcadero DocWiki: `TNetEncoding.DecodeStringToBytes`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.NetEncoding.TNetEncoding.DecodeStringToBytes) - the exact Delphi core operation called by the wrapper.
-- [Free Pascal: `DecodeStringBase64`](https://www.freepascal.org/docs-html/fcl/base64/decodestringbase64.html) - related cross-compiler Base64 decoding documentation; its detailed acceptance rules may differ.
 
 <small>Created 2026-07-15</small>

@@ -15,12 +15,28 @@ procedure LoadFromStream(Stream: TStream);
 ### Example
 
 ```Delphi
-procedure ReplaceBuffer(Source: TStream; Dest: TMemoryStream);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleSource: TStream;
+  Dest: TMemoryStream;
 begin
-  if (Source = nil) or (Dest = nil) then Exit;
+  // Rewinds a sized source, resizes the destination exactly and reads all bytes directly without resetting the destination cursor.
+  SampleSource := TMemoryStream.Create;
+  try
+    SampleSource.Size := 16;
+    SampleSource.Position := 0;
+    Dest := TMemoryStream.Create;
+    try
+      if (SampleSource = nil) or (Dest = nil) then Exit;
 
-  Dest.LoadFromStream(Source);
-  Dest.Position := 0;
+      Dest.LoadFromStream(SampleSource);
+      Dest.Position := 0;
+    finally
+      Dest.Free;
+    end;
+  finally
+    SampleSource.Free;
+  end;
 end;
 ```
 
@@ -29,6 +45,7 @@ end;
 `LoadFromStream` rewinds a sized source, resizes the destination exactly and reads all bytes directly without resetting the destination cursor.
 
 ### Additional Technical Info
+
 `LoadFromStream` replaces the destination's content with the complete logical content of `Stream`. Its exact sequence is:
 
 1. set source Position to `0`;
@@ -45,12 +62,5 @@ The bytes are read directly into the memory pointer, not through the destination
 The operation is not transactional. SetSize happens before ReadBuffer. If reading fails, Size already equals the advertised source size and the buffer may contain a mixture of new partial bytes and preserved/allocation contents. Validate Size limits and discard or clear the destination after a caught failure.
 
 Passing the same TMemoryStream as both source and destination is not a copy operation. With the current implementation and an unchanged Size, it effectively copies the buffer onto itself and leaves Position at the end. Use distinct instances when a snapshot or independent cursor is required.
-
-The example is source-reviewed only; no stream was loaded.
-
-**External references**
-
-- [Embarcadero: `TMemoryStream.LoadFromStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TMemoryStream.LoadFromStream) - source rewind, exact sizing and full read.
-- [Free Pascal: `TMemoryStream.LoadFromStream`](https://www.freepascal.org/docs-html/rtl/classes/tmemorystream.loadfromstream.html) - compatible full-buffer behavior and Size limitation.
 
 <small>Created 2026-07-15</small>

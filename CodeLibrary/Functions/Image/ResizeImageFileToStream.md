@@ -25,12 +25,14 @@ Function ResizeImageFileToStream(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Output: TMemoryStream;
   Succeeded: Boolean;
 begin
+  // Fits a JPEG or PNG file proportionally inside a requested box and writes the source format to a caller-owned stream.
   Output := TMemoryStream.Create;
   try
     Succeeded := ResizeImageFileToStream(
@@ -69,31 +71,21 @@ Stream output format matches source extension because no destination extension e
 
 **Errors**
 
-Decoder, dimension, GDI, quality, encoder, stream and memory errors propagate. No rollback of destination bytes.
+No rollback of destination bytes.
 
 **Usage notes**
 
 Use a new empty destination stream where possible. Validate source suffix/content, positive bounded dimensions and format-specific quality. Do not expect `out` allocation or metadata/alpha preservation.
 
 ### Additional Technical Info
+
 `ResizeImageFileToStream` loads JPEG/PNG selected by source extension, proportionally fits it within a bounding box, and writes the same source format into an already existing destination stream. It uses a 32-bit bitmap and GDI `HALFTONE` `StretchDraw` and can upscale.
 
-The `out TStream` parameter is misleading: the caller must construct and own it. The example is fictional/source-reviewed only; no image function was executed.
-
-**Implementation trace**
-
-1. Reject absent source/nil destination.
-2. Allocate source/target bitmaps and initialize graphic pointers nil.
-3. Create JPEG/PNG from source extension and load it.
-4. Convert to `pf32bit` DIB source bitmap (`DIBNeeded` first for JPEG).
-5. Calculate `Aspect := Min(NewWidth / sourceWidth, NewHeight / sourceHeight)` and rounded proportional target size.
-6. Stretch with GDI `HALFTONE` over the whole target bitmap.
-7. Create a fresh encoder of the source format. JPEG is non-progressive; PNG receives `MapTo10(aQuality)`.
-8. Save at destination's current position, return true, free only temporaries.
+The `out TStream` parameter is misleading: the caller must construct and own it.
 
 **`out` stream defect and ownership**
 
-The body reads and uses the existing `aNewImageStream`; it never returns a new object through the `out` slot. Modified PascalScript passes the current variable by address, so the caller must instantiate it first. Treat it as `var` and retain responsibility for freeing it on false, success or exception.
+The body reads and uses the existing `aNewImageStream`; it never returns a new object through the `out` slot. Modified Velox Scripting passes the current variable by address, so the caller must instantiate it first. Treat it as `var` and retain responsibility for freeing it on false, success or exception.
 
 **Destination position and stale bytes**
 
@@ -124,22 +116,11 @@ Fresh bitmap/encoder creation discards the original encoded representation and p
 
 Reads/decodes the source file and mutates destination stream at its current position. Caller stream remains open/owned by caller.
 
-**Performance, limits and concurrency**
-
-Multiple full decoded/bitmap representations coexist; compressed source size is not a safe memory estimate. No pixel/dimension limits or VCL/GDI synchronization are provided.
-
 **Related entries**
 
 - [`ResizeImageFileToFile`](ResizeImageFileToFile.md) selects/possibly converts output format by destination suffix.
 - [`ResizeImageStreamToStream`](ResizeImageStreamToStream.md) detects source bytes and preserves that format.
 - [`CompressImageFileToStream`](CompressImageFileToStream.md) re-encodes without resizing.
 - [`SaveStreamToFile`](../File/SaveStreamToFile.md) persists a completed stream under its own position/error rules.
-
-**External references**
-
-- [Embarcadero `TCanvas.StretchDraw`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Graphics.TCanvas.StretchDraw)
-- [Embarcadero `TStream.Position`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Position)
-- [Embarcadero `TJPEGImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.jpeg.TJPEGImage) and [`TPngImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.pngimage.TPngImage)
-- [Free Pascal `TStream`](https://www.freepascal.org/docs-html/rtl/classes/tstream.html) - compatible stream context; resizing/codecs are VCL/GDI-specific.
 
 <small>Created 2026-07-15</small>

@@ -15,10 +15,19 @@ property NameValueSeparator: Char read write;
 ### Example
 
 ```Delphi
-procedure ConfigureAssignments(const Items: TStringList);
+procedure ScriptEvent(var Value: variant);
+var
+  Items: TStringList;
 begin
-  Items.NameValueSeparator := '=';
-  Items.Values['Mode'] := 'Test';
+  // NameValueSeparator specifies the single character separating names from values and defaults to equals.
+  Items := TStringList.Create;
+  try
+    Items.Add('Ready');
+    Items.NameValueSeparator := '=';
+    Items.Values['Mode'] := 'Test';
+  finally
+    Items.Free;
+  end;
 end;
 ```
 
@@ -31,21 +40,15 @@ end;
 - Duplicate names remain possible.
 
 ### Additional Technical Info
-`NameValueSeparator` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). Changing it changes how existing strings are interpreted; it does not rewrite them.
 
-#### Source-backed behaviour
+`NameValueSeparator` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). Changing it changes how existing strings are interpreted; it does not rewrite them.
 
 `TStrings.Create` initializes the separator to `=` and the property stores a `Char` directly. [`Names`](Names.md), [`Values`](Values.md), [`ValueFromIndex`](ValueFromIndex.md) and [`IndexOfName`](../Methods/IndexOfName.md) use the first occurrence in each string.
 
-No validation, escaping or whitespace trimming is applied. A value can contain further separator characters because only the first is structural. A null separator has ambiguous PChar/search behaviour and should not be used.
+A value can contain further separator characters because only the first is structural.
 
 #### Related members
 
 [`Names`](Names.md) and [`Values`](Values.md) interpret entries using this character. [`Strings`](Strings.md) exposes the original text.
-
-#### Official RTL references
-
-- [Embarcadero: TStrings.NameValueSeparator](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.NameValueSeparator)
-- [Free Pascal: TStrings.NameValueSeparator](https://www.freepascal.org/docs-html/rtl/classes/tstrings.namevalueseparator.html)
 
 <small>Created 2026-07-15</small>

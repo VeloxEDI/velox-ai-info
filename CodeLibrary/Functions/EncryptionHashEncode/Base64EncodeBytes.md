@@ -18,6 +18,7 @@ Function Base64EncodeBytes( Value : TBytes) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -63,35 +64,13 @@ Unwrapped standard Base64 text with `=` padding when required. A zero-length arr
 Use this function for binary values already held in memory. Use [`Base64EncodeFile`](Base64EncodeFile.md) for a file path, while noting that the file helper also reads the whole file into memory.
 
 ### Additional Technical Info
+
 `Base64EncodeBytes` converts the exact contents of a `TBytes` array to standard Base64 text. It performs no character-set conversion and inserts no line breaks.
-
-The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-Velox creates `TBase64Encoding` with line length `0`, calls Delphi's `EncodeBytesToString`, and frees the encoder in a `finally` block.
-
-**Side effects**
-
-None beyond temporary allocation.
-
-**Errors**
-
-Memory-allocation and underlying Delphi exceptions propagate to the script.
-
-**Performance and concurrency**
-
-The entire output is built in memory and is approximately four characters for every three input bytes, plus padding. Each call owns a separate encoder; independent arrays can be encoded concurrently.
 
 **Related entries**
 
 - [`Base64DecodeBytes`](Base64DecodeBytes.md) performs the reverse operation.
 - [`Base64Encode`](Base64Encode.md) first converts a string to UTF-8.
 - [`HMACSHA256`](HMACSHA256.md) uses this helper to format its 32-byte MAC.
-
-**External references**
-
-- [Embarcadero DocWiki: `TNetEncoding.EncodeBytesToString`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.NetEncoding.TNetEncoding.EncodeBytesToString) - the exact Delphi operation called by the wrapper.
-- [Free Pascal: `EncodeStringBase64`](https://www.freepascal.org/docs-html/fcl/base64/encodestringbase64.html) - related Free Pascal Base64 encoding documentation.
 
 <small>Created 2026-07-15</small>

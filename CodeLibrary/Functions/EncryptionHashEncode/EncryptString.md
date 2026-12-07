@@ -19,6 +19,7 @@ Function EncryptString( aPlaintext : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -50,22 +51,17 @@ LockBox Base64 ciphertext compatible with [`DecryptString`](DecryptString.md). E
 
 **Errors**
 
-Random-generation, allocation, character-conversion and LockBox errors propagate to the script. Avoid placing plaintext, key material or complete ciphertext in routine logs and exception messages.
+Avoid placing plaintext, key material or complete ciphertext in routine logs and exception messages.
 
 **Usage notes**
 
 This function exists for Velox's established encrypted-configuration compatibility. For new high-value designs, use centrally managed secrets and authenticated encryption with explicit key rotation. Never hard-code an additional secret in a public script merely to compensate for the application-wide key.
 
 ### Additional Technical Info
+
 `EncryptString` encrypts a string in Velox's established LockBox compatibility format and returns Base64 ciphertext. It uses AES-256 in CBC mode with fixed application-wide key material and prefixes eight random bytes before the plaintext so that repeated encryption of the same value normally produces different ciphertext.
 
-The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-For non-empty input, the global wrapper constructs a new internal encryption object and frees it in a `finally` block. That object configures the shipped TurboPower LockBox library for AES-256/CBC and derives the cryptographic key from fixed Velox application key material. It generates eight random salt bytes, encrypts them immediately before the plaintext and formats the result as Base64.
-
-Plaintext is converted using Delphi `TEncoding.ANSI`; it is not explicitly encoded as UTF-8.
+For non-empty input, the global wrapper constructs a new internal encryption object and frees it in a `finally` block. It generates eight random salt bytes, encrypts them immediately before the plaintext and formats the result as Base64.
 
 **Edge cases and quirks**
 
@@ -78,10 +74,6 @@ Plaintext is converted using Delphi `TEncoding.ANSI`; it is not explicitly encod
 **Side effects**
 
 Consumes pseudorandom state and creates temporary plaintext, salt, key and ciphertext data in process memory. It performs no file or network I/O. LockBox burn/reset operations do not constitute a guarantee that all managed copies are erased.
-
-**Performance and concurrency**
-
-The complete plaintext and ciphertext are held in memory. A separate encryption object is created for each call, avoiding a shared codec instance. Work grows with the input length.
 
 **Related entries**
 

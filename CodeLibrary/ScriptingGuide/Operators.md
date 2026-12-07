@@ -18,12 +18,14 @@ Operators combine or transform values inside an expression. The generated child 
 ## Core distinction
 
 ```Delphi
-Value := Total + Tax;       // assignment uses :=
-if Value = Expected then   // equality comparison uses =
-  LogInfo('Matched');
+procedure ScriptEvent(var Value: variant);
+begin
+  // Calculate a total, then compare it with the expected amount.
+  Value := 100 + 15;
+  if Value = 115 then
+    LogInfo('Matched');
+end;
 ```
-
-The source-reviewed example shows the most important Pascal distinction: `:=` stores a result, while `=` compares two operands.
 
 ## Evaluation
 
@@ -32,8 +34,15 @@ Operator precedence determines grouping. Unary operations bind tightly; multipli
 Velox explicitly enables Boolean short-circuit evaluation. In `A and B`, `B` is not evaluated when `A` is false. In `A or B`, `B` is not evaluated when `A` is true. This is useful for guards:
 
 ```Delphi
-if Assigned(DATA_Order) and not DATA_Order.EOF then
-  Value := DATA_Order['OrderNumber'].Value;
+procedure ScriptEvent(var Value: variant);
+begin
+  // Read the order number only when there is a current record.
+  Value := Null;
+  if not DATA_Order.Active then Exit;
+  if DATA_Order.EOF then Exit;
+  if DATA_Order.FindField('OrderNo') <> nil then
+    Value := DATA_Order['OrderNo'].Value;
+end;
 ```
 
 The second operand is not evaluated when the object is unavailable. The exact configured variable remains context-specific.
@@ -55,7 +64,7 @@ Variant operands defer type selection and conversion until runtime. A comparison
 
 ## Edge cases and quirks
 
-- The PascalScript parser and runtime are the authority for Velox. Current Delphi and Free Pascal have additional operators and dialect differences that may not apply.
+- The Velox Scripting parser and runtime are the authority for Velox.
 - Short-circuiting is set by Velox's compiler options rather than left to a script directive.
 - Expression errors can be compile-time type mismatches or runtime Variant/conversion errors depending on operand types.
 - Parentheses document intent and protect the expression from a later change that introduces an operator with different precedence.
@@ -65,8 +74,3 @@ Variant operands defer type selection and conversion until runtime. A comparison
 - **Testing values** — Null and Variant-safe guards.
 - **Statements** — assignments and conditional/loop expressions.
 - **Functions** — calls used as operands and their side effects.
-
-## External references
-
-- [Free Pascal: Expressions](https://www.freepascal.org/docs-html/ref/refch12.html)
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/Athens/en/Expressions_%28Delphi%29)

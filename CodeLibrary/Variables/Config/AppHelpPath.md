@@ -18,9 +18,11 @@ Function AppHelpPath : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // AppHelpPath returns the expected full filename of the Velox CHM help file beside the executable.
   Value := AppHelpPath;
 end;
 ```
@@ -30,6 +32,7 @@ end;
 `AppHelpPath` returns the expected full filename of the Velox CHM help file beside the executable.
 
 ### Additional Technical Info
+
 `AppHelpPath` returns the expected complete path and filename of the installed compiled Velox help file.
 
 The value is constructed as [`AppPath`](AppPath.md) + `Help\` + `Velox Help.chm`. For an executable in `C:\Program Files\Velox\`, the result would be `C:\Program Files\Velox\Help\Velox Help.chm`.
@@ -42,8 +45,6 @@ The function acquires the shared path critical section and obtains the cached ex
 
 - [`AppPath`](AppPath.md) is the base executable directory.
 - [`AppName`](AppName.md) identifies the current host executable.
-
-No Free Pascal or Embarcadero terminal link is applicable to the final operation: the public behaviour is Velox's fixed path concatenation.
 
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

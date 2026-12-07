@@ -19,6 +19,7 @@ Function MakeUniqueFilename( const aFilename : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -51,20 +52,17 @@ The exact original string when it does not currently identify a non-directory fi
 
 **Errors**
 
-Most missing/inaccessible existence outcomes are folded into the normal return path by `FileExists`. Conversion, allocation and unexpected GUID/runtime failures can propagate.
+Most missing/inaccessible existence outcomes are folded into the normal return path by `FileExists`.
 
 **Usage notes**
 
 Use an atomic create/open mode and handle “already exists” when exclusive ownership matters. Do not treat this helper as a security or locking mechanism.
 
 ### Additional Technical Info
+
 `MakeUniqueFilename` returns `aFilename` unchanged when [`FileExists`](FileExists.md) is false. When it is true, the function inserts an underscore and a new brace-free GUID before the final extension, repeating only while that generated candidate also exists.
 
-The example uses a fictional path and was not executed by the documentation workflow. The returned candidate is not created or reserved.
-
-**Implementation**
-
-On an existing file, `vxFiles.MakeUniqueFilename` splits the path/name/final extension with the approved Delphi wrappers, removes the final extension from the base, then repeatedly builds `lPath + lFilename + '_' + NewGuidStringNoBraces + lExt` until `FileExists` returns false. GUID generation reaches Delphi `CreateGUID`/`GUIDToString`; Velox does not inspect the returned GUID-generation `HResult`.
+The returned candidate is not created or reserved.
 
 **Edge cases and quirks**
 
@@ -79,20 +77,10 @@ On an existing file, `vxFiles.MakeUniqueFilename` splits the path/name/final ext
 
 No persistent change. It performs one or more file-system existence queries and requests GUID values only when the original exists.
 
-**Performance and concurrency**
-
-Normally one metadata query; an existing original adds GUID generation and another query, repeating on collision. Remote storage can block. The lack of atomic reservation is the primary concurrency constraint.
-
 **Related entries**
 
 - [`AppendIdFilename`](AppendIdFilename.md) always adds a GUID without any existence query.
 - [`MakeUniqueFilenameNumber`](MakeUniqueFilenameNumber.md) uses sequential numeric suffixes.
 - [`FileExists`](FileExists.md) defines the query's file/link/directory behaviour.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.CreateGUID`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.CreateGUID)
-- [Embarcadero `System.SysUtils.GUIDToString`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.GUIDToString)
-- [Free Pascal `CreateGUID`](https://www.freepascal.org/docs-html/rtl/sysutils/createguid.html) and [Free Pascal `GUIDToString`](https://www.freepascal.org/docs-html/rtl/sysutils/guidtostring.html) - compatibility context; installed Delphi/Windows source defines Velox GUID generation/formatting.
 
 <small>Created 2026-07-15</small>

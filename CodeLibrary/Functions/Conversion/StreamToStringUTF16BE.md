@@ -19,11 +19,13 @@ function StreamToStringUTF16BE(M : TStream) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Buffer: TMemoryStream;
 begin
+  // StreamToStringUTF16BE reads an entire stream from the beginning and decodes it as big-endian UTF-16.
   Buffer := TMemoryStream.Create;
   try
     StringToStreamUTF16BE('AB', Buffer);
@@ -50,20 +52,17 @@ The decoded Velox string, or an empty string for empty input.
 
 **Errors**
 
-Nil-object, seek, read and allocation errors propagate. Odd length and malformed surrogate structure are not rejected by this installed decoder.
+Odd length and malformed surrogate structure are not rejected by this installed decoder.
 
 **Usage notes**
 
 Big-endian UTF-16 is less common on Windows. Confirm the wire contract explicitly; do not select it solely because a payload contains a BOM.
 
 ### Additional Technical Info
+
 `StreamToStringUTF16BE` interprets the complete stream as big-endian UTF-16 code units. It does not negotiate byte order or strip a preamble.
 
-The example round-trips fictional text through the matching writer. It is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-The wrapper calls `MemoryStreamToString(M, TEncoding.BigEndianUnicode)`. The installed `TBigEndianUnicodeEncoding` inherits the UTF-16 character-count calculation and combines each pair of bytes in big-endian order into one Delphi `WideChar` code unit.
+The installed `TBigEndianUnicodeEncoding` inherits the UTF-16 character-count calculation and combines each pair of bytes in big-endian order into one `WideChar` code unit.
 
 **Edge cases and quirks**
 
@@ -77,19 +76,10 @@ The wrapper calls `MemoryStreamToString(M, TEncoding.BigEndianUnicode)`. The ins
 
 Changes `M.Position`; no content or ownership change.
 
-**Performance and concurrency**
-
-Linear time and memory. The input array and output string coexist; do not mutate a shared stream concurrently.
-
 **Related entries**
 
 - [`StringToStreamUTF16BE`](StringToStreamUTF16BE.md) writes BOM-free UTF-16BE.
 - [`StreamToStringUTF16`](StreamToStringUTF16.md) selects little-endian UTF-16.
 - [`StreamToString`](StreamToString.md) detects and consumes supported BOMs.
-
-**External references**
-
-- [Embarcadero `TEncoding.BigEndianUnicode`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TEncoding.BigEndianUnicode) and [`TEncoding.GetString`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TEncoding.GetString) - the exact Delphi selection and decode API.
-- [Free Pascal `TEncoding.BigEndianUnicode`](https://www.freepascal.org/docs-html/rtl/sysutils/tencoding.bigendianunicode.html) and [`TBigEndianUnicodeEncoding`](https://www.freepascal.org/docs-html/rtl/sysutils/tbigendianunicodeencoding.html) - compatible byte-order context; Velox follows Delphi source.
 
 <small>Created 2026-07-15</small>

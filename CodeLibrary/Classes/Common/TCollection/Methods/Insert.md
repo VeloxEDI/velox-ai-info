@@ -15,9 +15,17 @@ function Insert(Index: Integer): TCollectionItem;
 ### Example
 
 ```Delphi
-function InsertFirstItem(const Items: TCollection): TCollectionItem;
+procedure ScriptEvent(var Value: variant);
+var
+  Items: TCollection;
+  FoundItem: TCollectionItem;
 begin
-  Result := Items.Insert(0);
+  // Insert creates a collection item by appending it and then moves the new item to the requested zero-based index.
+  if Email = nil then Exit;
+  Items := Email.Recipients;
+  if Items = nil then Exit;
+  FoundItem := Items.Insert(0);
+  Value := FoundItem <> nil;
 end;
 ```
 
@@ -41,35 +49,19 @@ end;
 Item construction, callbacks and index movement can raise. Because append happens before movement and there is no rollback block in `Insert`, an invalid move or callback failure can leave the newly created item present.
 
 ### Additional Technical Info
-`Insert` is a script-visible method declared on hidden ancestor `TCollection`. Visible descendant classes inherit it even though `Classes/Common` is intentionally omitted from the Velox and Docusaurus Code Library menus.
+
+`Insert` is a method declared on hidden ancestor `TCollection`. Visible descendant classes inherit it even though `Classes/Common` is intentionally omitted from the Velox and Docusaurus Code Library menus.
 
 `Insert` constructs a new instance of the collection's configured item class and places it at a requested index. The returned item remains owned by the collection.
-
-**Implementation trace**
-
-The current Delphi implementation calls `Add` first, which constructs and appends the item and runs add notifications, then assigns the new item's `Index`. That setter moves the already-added item and runs the collection's change path again.
 
 **Side effects and ownership**
 
 Allocates an item, mutates order and invokes item construction/collection notifications. Existing indexes can change.
-
-**Performance and concurrency**
-
-Construction/callback cost dominates; the move is O(n) in the internal list. Use `BeginUpdate`/`EndUpdate` for notification batching, not thread safety.
-
-**Remarks**
-
-This entry describes the installed Delphi Studio 37.0 terminal reached by the Velox-modified PascalScript registration. Free Pascal is linked for compatible Object Pascal context; where implementations differ, the traced Delphi behaviour above is authoritative. The example is source-reviewed and non-destructive except where the named operation is inherently destructive.
 
 **Related entries**
 
 - [`BeginUpdate`](BeginUpdate.md) can batch the add-and-move notifications.
 - [`Count`](../Properties/Count.md) helps calculate a valid destination.
 - [`Delete`](Delete.md) destroys a current indexed item.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Classes.TCollection.Insert`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TCollection.Insert)
-- [Free Pascal: `TCollection.Insert`](https://www.freepascal.org/docs-html/rtl/classes/tcollection.insert.html)
 
 <small>Created 2026-07-15</small>

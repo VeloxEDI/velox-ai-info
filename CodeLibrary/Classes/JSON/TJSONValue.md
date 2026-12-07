@@ -13,12 +13,14 @@ TJSONValue = class(TObject)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Item: TJSONValue;
   Text: TJSONString;
 begin
+  // TJSONValue defines the shared identity, conversion, naming, null-state, comparison and copying contract for Velox JSON values.
   Text := TJSONString.Create;
   try
     Item := Text;
@@ -36,6 +38,7 @@ end;
 `TJSONValue` defines the shared identity, conversion, naming, null-state, comparison and copying contract for Velox JSON values.
 
 ### Additional Technical Info
+
 `TJSONValue` is the visible common scripting type for correctly registered JSON Boolean, null, String, array and object nodes. It owns a case-preserving [`Name`](TJSONValue/Properties/Name.md), an immutable [`ValueType`](TJSONValue/Properties/ValueType.md) and a virtual payload/null interface. The actual descendant determines how conversion properties read, write, parse or serialize the payload.
 
 The class is an ancestor, not a usable generic container. Direct [`TJSONValue.Create`](TJSONValue/Methods/Create.md) raises `EJSONError` because the constructor cannot classify a raw base instance and its payload reader is abstract. Construct a concrete class, use an object/array add method, or obtain a parser-created value. A directly constructed concrete value is caller-owned; a value obtained from a parent object or array is normally borrowed and parent-owned.
@@ -48,20 +51,18 @@ Use the generic surface only through a `TJSONValue` expression whose actual obje
 
 #### Nulls and identity
 
-For ordinary scalars, [`Clear`](TJSONValue/Methods/Clear.md) and [`IsNull`](TJSONValue/Properties/IsNull.md) change a separate flag without erasing the retained payload or name. Objects and arrays override `Clear` to erase children and override the null reader to remain non-null. `TJSONNull` always reads null. The PascalScript runtime has a registration defect: [`NotNull`](TJSONValue/Properties/NotNull.md) is bound to the `IsNull` reader, so the two script properties return the same value. Use `not Item.IsNull` when a non-null predicate is required.
+For ordinary scalars, [`Clear`](TJSONValue/Methods/Clear.md) and [`IsNull`](TJSONValue/Properties/IsNull.md) change a separate flag without erasing the retained payload or name. Objects and arrays override `Clear` to erase children and override the null reader to remain non-null. `TJSONNull` always reads null. Use `not Item.IsNull` when a non-null predicate is required.
 
 [`Clone`](TJSONValue/Methods/Clone.md) creates the same runtime class and copies its state; the result is caller-owned. [`CopyFrom`](TJSONValue/Methods/CopyFrom.md) is not a cross-type conversion and has no runtime type guard. [`IsEqual`](TJSONValue/Methods/IsEqual.md) compares the kind, exact name and `AsString`, not object identity or the stored null flag.
 
 #### Conversion boundaries
 
-Integer and floating conversions use Delphi `System.SysUtils` routines. Floating text is locale-sensitive because no `TFormatSettings` is supplied; it is not a locale-invariant JSON-number boundary and the selected global-settings routines are not thread-safe. Date/time conversion uses ISO 8601 with the UTC flags set to true. GUID text is parsed strictly and written with braces.
+Date/time conversion uses ISO 8601 with the UTC flags set to true. GUID text is parsed strictly and written with braces.
 
 `AsSQL` and `AsSQLTrim` are legacy quoted-text helpers, not SQL parameterization. Their setters contain a traced length defect and are not inverses of their getters. Prefer database parameters where available and treat every conversion property as synchronous mutable access to the same underlying node.
 
-**External references**
+**Further reading**
 
-- [Embarcadero `TObject.ClassType`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.TObject.ClassType)
-- [Free Pascal `TObject.ClassType`](https://www.freepascal.org/docs-html/rtl/system/tobject.classtype.html) - compatible runtime-class context; Velox executes the traced Delphi/Deltics implementation.
 - [RFC 8259: The JavaScript Object Notation data interchange format](https://www.rfc-editor.org/rfc/rfc8259)
 
 <small>Created 2026-07-15</small>

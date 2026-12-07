@@ -15,10 +15,21 @@ property Value: Variant read write;
 ### Example
 
 ```Delphi
-procedure CopyFieldValue(const Source, Target: TvxClientDataSet; const Name: string);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleSource: TvxClientDataSet;
+  Target: TvxClientDataSet;
+  Name: string;
 begin
+  SampleSource := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not SampleSource.Active then Exit;
+  Target := DATA2;
+  // Use a working dataset with the fields referenced below.
+  if not Target.Active then Exit;
+  Name := 'Order';
   Target.Edit;
-  Target.FieldByName(Name).Value := Source.FieldByName(Name).Value;
+  Target.FieldByName(Name).Value := SampleSource.FieldByName(Name).Value;
 end;
 ```
 
@@ -31,17 +42,11 @@ Reads or writes the field's generic Variant value, with fields able to redeclare
 - Never treat a successful assignment or `Post` as proof that a database transaction was executed.
 
 ### Additional Technical Info
+
 On `TField`, `Value` is an alias of [`AsVariant`](AsVariant.md) and is the general-purpose field value used extensively by Velox mapping and DataView code.
 
-#### Source-backed behaviour
+The setter calls `SetAsVariant`: Variant `Null` calls [`Clear`](../Methods/Clear.md), while other values are passed to the descendant `SetVarValue` and variant conversion failures become field-value database errors. Client-dataset writes require a write state, enforce read-only rules for ordinary fields, invoke `OnValidate`, verify through DSBase, mutate the active buffer and normally emit a field-change event.
 
-The getter invokes the concrete field's `GetAsVariant`; the base implementation raises. The setter calls `SetAsVariant`: Variant `Null` calls [`Clear`](../Methods/Clear.md), while other values are passed to the descendant `SetVarValue` and variant conversion failures become field-value database errors. Client-dataset writes require a write state, enforce read-only rules for ordinary fields, invoke `OnValidate`, verify through DSBase, mutate the active buffer and normally emit a field-change event.
-
-Concrete descendants can redeclare `Value` with a static type: [`TBooleanField`](../../../Data/TBooleanField.md) uses Boolean, [`TDateTimeField`](../../../Data/TDateTimeField.md) uses `TDateTime`, and [`TBlobField`](../../../Data/TBlobField.md) uses string. The expression's compile-time field type therefore affects PascalScript typing even when all objects inherit `TField`. `Post` commits the client record buffer; persistence to a database is a separate DataView/module operation.
-
-#### Official RTL references
-
-- [Embarcadero: TField.Value](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TField.Value)
-- [Free Pascal: TField.Value](https://www.freepascal.org/docs-html/current/fcl/db/tfield.value.html)
+Concrete descendants can redeclare `Value` with a static type: [`TBooleanField`](../../../Data/TBooleanField.md) uses Boolean, [`TDateTimeField`](../../../Data/TDateTimeField.md) uses `TDateTime`, and [`TBlobField`](../../../Data/TBlobField.md) uses string. The expression's compile-time field type therefore affects Velox Scripting typing even when all objects inherit `TField`.
 
 <small>Created 2026-07-15</small>

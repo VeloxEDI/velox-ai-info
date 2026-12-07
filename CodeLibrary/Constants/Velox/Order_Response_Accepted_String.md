@@ -18,6 +18,7 @@ Order_Response_Accepted_String = 'Accepted'
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -40,13 +41,12 @@ end;
 | Numeric field | `Order_Hdr.ResponseStatusNum` |
 
 ### Additional Technical Info
-`Order_Response_Accepted_String` is the canonical script-visible text `Accepted` paired with order-response outcome value [`Order_Response_Accepted`](./Order_Response_Accepted.md) = 1. It is a fixed conversion token, not an instruction to change order data.
 
-**Implementation**
+`Order_Response_Accepted_String` is the canonical text `Accepted` paired with order-response outcome value [`Order_Response_Accepted`](./Order_Response_Accepted.md) = 1. It is a fixed conversion token, not an instruction to change order data.
 
-Velox declares and registers the exact string `Accepted`. [`GetOrderResponseStatusNum`](../../Functions/Velox/GetOrderResponseStatusNum.md) uses Delphi `SameText`, so recognised ASCII text is case-insensitive but is not trimmed. [`GetOrderResponseStatusCode`](../../Functions/Velox/GetOrderResponseStatusCode.md) returns this exact casing for value `1`.
+[`GetOrderResponseStatusCode`](../../Functions/Velox/GetOrderResponseStatusCode.md) returns this exact casing for value `1`.
 
-The fresh-build `Order_Response_Status` row `1` stores `Accepted` in `Description`. The converter is compiled and does not read that table at runtime.
+The fresh-build `Order_Response_Status` row `1` stores `Accepted` in `Description`.
 
 **Behaviour**
 
@@ -67,15 +67,11 @@ Reading or comparing `Order_Response_Accepted_String` has no I/O or state-changi
 
 **Errors**
 
-Reading the constant does not raise an error. The converter returns `Null` for unknown or whitespace-padded text instead of raising a domain-specific exception.
-
-**Performance and concurrency**
-
-This immutable compiled string and its small fixed mapping require no persistent resource and carry no shared mutable state.
+The converter returns `Null` for unknown or whitespace-padded text instead of raising a domain-specific exception.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. Use the exact constant casing when emitting canonical text.
+Use the exact constant casing when emitting canonical text.
 
 **Related entries**
 

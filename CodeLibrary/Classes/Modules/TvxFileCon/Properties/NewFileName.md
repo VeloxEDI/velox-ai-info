@@ -13,9 +13,11 @@ property NewFileName: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // NewFileName gets or sets the pending tag-capable fallback name consumed by selected copy, move and routing paths.
   if FileCon <> nil then
   begin
     FileCon.NewFileName := 'routed-<YYYY><MM><DD>.xml';
@@ -29,6 +31,7 @@ end;
 `NewFileName` gets or sets the pending tag-capable fallback name consumed by selected copy, move and routing paths.
 
 ### Additional Technical Info
+
 `NewFileName` is a pending optional rename used when `CopyFile`, `CopyFileFrom` or `MoveFile` receives an empty explicit destination name.
 
 The script property directly reads/writes the stored string. Reading it through this property does **not** clear it. Reset clears it.

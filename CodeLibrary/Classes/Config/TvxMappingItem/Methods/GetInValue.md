@@ -13,10 +13,12 @@ function GetInValue(const aOutValue: string): string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var CountryMap: TvxMappingItem;
 begin
+  // GetInValue performs a live reverse lookup from an output value to one matching input value in Mapping_Data.
   CountryMap := Mappings['CountryCode'];
   if CountryMap.MapNum > 0 then
     Value := CountryMap.GetInValue('New Zealand')
@@ -41,11 +43,10 @@ end;
 - On a caught database error: no distinct error sentinel; the managed string result remains empty/default and a warning is logged.
 
 ### Additional Technical Info
+
 `GetInValue` performs a reverse mapping: it queries for an InValue whose OutValue equals the supplied text.
 
-**Implementation**
-
-For a valid cached MapNum, Velox opens a new system-database query selecting `InValue` from `[Mapping_Data]` by MapNum and OutValue. It reads only `Fields[0]` from the first current row, closes/frees the query and returns. No mapping-data value is cached, so every call performs synchronous database I/O.
+It reads only `Fields[0]` from the first current row, closes/frees the query and returns. No mapping-data value is cached, so every call performs synchronous database I/O.
 
 **Edge cases and quirks**
 

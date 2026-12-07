@@ -13,6 +13,7 @@ TvxViewMap = class
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -51,7 +52,8 @@ At completion Velox logs each view's RecordCount and the map total before destin
 The fields are unsynchronised mutable execution state. Prefer read-only use, avoid concurrent writes and validate durable outcomes at the destination boundary.
 
 ### Additional Technical Info
-`TvxViewMap` is the live mapping object for one configured destination data view. Its own script-visible members are [`LineNo`](TvxViewMap/Properties/LineNo.md) and [`RecordCount`](TvxViewMap/Properties/RecordCount.md).
+
+`TvxViewMap` is the live mapping object for one configured destination data view. Its own members are [`LineNo`](TvxViewMap/Properties/LineNo.md) and [`RecordCount`](TvxViewMap/Properties/RecordCount.md).
 
 **Acquisition and naming**
 

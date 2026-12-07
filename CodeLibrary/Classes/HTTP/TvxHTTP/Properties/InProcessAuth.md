@@ -13,9 +13,11 @@ property InProcessAuth: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // InProcessAuth chooses challenge-first rather than pre-emptive authentication for the Velox HTTP request pipeline.
   Http.ClearAuthentication;
   Http.AuthType := fatBasic;
   Http.InProcessAuth := True;
@@ -31,6 +33,7 @@ end;
 `InProcessAuth` chooses challenge-first rather than pre-emptive authentication for the Velox HTTP request pipeline.
 
 ### Additional Technical Info
+
 `InProcessAuth` defaults to `False` and determines when local authentication is attempted:
 
 - `False` makes Velox select and create the configured authentication object before the resource request. Basic, bearer and Windows credentials—or an acquired OAuth access token—can therefore be sent on the first request.
@@ -44,7 +47,7 @@ When `False`, OAuth acquisition failure can leave `FAuthed` false. `SendRequest`
 
 Writing this property does not clear an existing authentication object. Set it before first use and call [`ClearAuthentication`](../Methods/ClearAuthentication.md) when changing Basic, bearer or Windows behavior. A fresh client remains the safe boundary for OAuth changes because an unexpired access token survives that clear.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 section 11: HTTP authentication](https://www.rfc-editor.org/rfc/rfc9110#section-11)
 - [RFC 6750 section 3: Bearer-token error response](https://www.rfc-editor.org/rfc/rfc6750#section-3)

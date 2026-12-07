@@ -13,6 +13,7 @@ function ExecSQLDestCommit(const aSQL: string): boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -41,13 +42,10 @@ end;
 `ParamCheck := False`; concatenated external input can produce injection or quoting failures, and literal data is logged. SQL and transaction completion are synchronous and may block. The connection is mutable map state, not a reusable concurrent resource.
 
 ### Additional Technical Info
+
 `ExecSQLDestCommit` executes non-query SQL on destination connection index `0`, then requests a normal commit or, when the Velox `Test` flag is set, a rollback. This is an exact wrapper around [`ExecSQLStatementAndCommit`](ExecSQLStatementAndCommit.md). The transaction operations are skipped when that DB Connection module disables transactions.
 
-The SQL is fictional and was not executed. The example is source-reviewed and intentionally calls attention to the transaction boundary.
-
-**Implementation**
-
-The wrapper calls `ExecSQLStatementAndCommit(aSQL, 0)`. The selected destination connection creates a query, disables parameter checking, asks the DB Connection module to start/reuse a transaction, logs and directly executes the SQL. After setting the result to `True`, the method calls `vxRollbackTran` when `Test` is true, otherwise `vxCommitTran`.
+The selected destination connection creates a query, disables parameter checking, asks the DB Connection module to start/reuse a transaction, logs and directly executes the SQL. After setting the result to `True`, the method calls `vxRollbackTran` when `Test` is true, otherwise `vxCommitTran`.
 
 **Transaction consequences**
 
@@ -57,7 +55,7 @@ When the DB Connection module has `DisableTransactions` enabled, its start, comm
 
 **Errors and critical quirk**
 
-Destination lookup and query creation are outside the protected query block and can propagate. Later exceptions are caught and logged. The handler does **not** explicitly roll back; if execution fails, `False` remains, while a completion failure after successful execution can leave `True`. An active or partially resolved transaction can remain for later connection/flow handling. A successfully created temporary query is still freed.
+Later exceptions are caught and logged. The handler does **not** explicitly roll back; if execution fails, `False` remains, while a completion failure after successful execution can leave `True`. An active or partially resolved transaction can remain for later connection/flow handling. A successfully created temporary query is still freed.
 
 **Remarks**
 
@@ -67,9 +65,5 @@ With transactions enabled, Test mode attempts to prevent the successful statemen
 
 - [`ExecSQLStatementAndCommit`](ExecSQLStatementAndCommit.md) selects the destination index explicitly.
 - [`ExecSQLDest`](ExecSQLDest.md) leaves completion to normal flow ownership.
-
-**External references**
-
-- [Embarcadero `Data.SqlExpr.TSQLQuery.ExecSQL`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.SqlExpr.TSQLQuery.ExecSQL) - underlying Delphi non-query operation; commit, rollback, Test mode and exception suppression are Velox behaviour.
 
 <small>Created 2026-07-15</small>

@@ -12,7 +12,7 @@ keywords:
   - unary
 ---
 
-Unary operators act on one following operand. Velox supports unary `+`, unary `-`, `not` and a restricted `@` procedure-address form in its modified PascalScript expression parser.
+Unary operators act on one following operand. Velox supports unary `+`, unary `-`, `not` and a restricted `@` procedure-address form in its modified Velox Scripting expression parser.
 
 ## Syntax
 
@@ -23,7 +23,7 @@ not BooleanOrIntegerExpression
 @ScriptProcedure
 ```
 
-`not` binds to the following factor. The current parser handles unary `+` and a non-literal unary `-` differently: each consumes the following multiplying-level term. This is a Velox/PascalScript precedence quirk, so parenthesise a signed operand whenever it contains `*`, `/`, `div`, `mod`, `and`, `shl`, `shr` or `as`.
+`not` binds to the following factor. The current parser handles unary `+` and a non-literal unary `-` differently: each consumes the following multiplying-level term. This is a Velox precedence quirk, so parenthesise a signed operand whenever it contains `*`, `/`, `div`, `mod`, `and`, `shl`, `shr` or `as`.
 
 ## How it works
 
@@ -42,6 +42,7 @@ var
   Delta: Integer;
   Enabled: Boolean;
 begin
+  // Apply the operator to one value.
   Delta := -5;
   Enabled := not False;
   if Enabled then
@@ -68,21 +69,19 @@ Do not use integer `not` as though it returned a Boolean condition.
 
 ## Restricted address-of behaviour
 
-The Velox parser's `@` path is narrower than Delphi and Free Pascal:
-
 - it expects an identifier;
 - `FindProc` must resolve it;
 - the resolved procedure must be script-internal, not merely an imported/external function; and
 - it returns a procedural pointer used by a compatible procedural type/call path.
 
-It does not implement the general Delphi rule that `@` can take the address of an arbitrary variable or imported method. Most Velox configuration scripts do not need procedure pointers; use them only when a registered declaration explicitly requires one.
+It does not implement the general Velox rule that `@` can take the address of an arbitrary variable or imported method. Most Velox configuration scripts do not need procedure pointers; use them only when a registered declaration explicitly requires one.
 
 ## Common mistakes
 
 - Using `not` on an integer when Boolean negation was intended, or on a Variant without first establishing its subtype.
 - Assuming unary `+` performs numeric conversion.
 - Negating unsigned values and expecting a portable positive/negative mathematical result.
-- Copying Delphi pointer examples that take `@Variable` or `@ImportedFunction`; this parser rejects those forms.
+- Copying Velox pointer examples that take `@Variable` or `@ImportedFunction`; this parser rejects those forms.
 - Omitting parentheses around a negated comparison. Write `not (A = B)` to show the intended Boolean operand.
 
 ## Edge cases and quirks
@@ -93,18 +92,8 @@ It does not implement the general Delphi rule that `@` can take the address of a
 - Type checking for some unary nodes is completed when the calculation is emitted/executed; a permissive Variant or unsuitable runtime subtype can fail at runtime.
 - Address-of produces a procedural reference, not object ownership and not permission to call unregistered code.
 
-## Errors, performance and concurrency
-
-Unknown/internal-procedure restrictions, unsuitable operand types and incompatible procedural-pointer assignment cause compile-time or runtime type errors. Unary scalar operations are constant-time. They do not mutate their operand or provide synchronisation; evaluated property/function operands keep their normal side effects.
-
 ## Related reference
 
 - `Arithmetic (Math)` — binary numeric operations and fixed-width behaviour.
 - `Boolean` — binary logical and bitwise operations.
 - `Relational (Comparison)` — parenthesise a comparison when applying Boolean `not`.
-
-## External references
-
-- [Free Pascal: Arithmetic operators](https://www.freepascal.org/docs-html/current/ref/refsu44.html)
-- [Free Pascal: The @ operator](https://www.freepascal.org/docs-html/current/ref/refse87.html)
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Expressions_%28Delphi%29)

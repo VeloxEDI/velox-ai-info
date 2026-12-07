@@ -30,7 +30,7 @@ end;
 
 ## How it works
 
-The compiler emits an exception-handler frame with a `finally` offset. The PascalScript VM records any pending runtime exception, transfers to the cleanup code, and then restores propagation when the cleanup finishes. When no exception occurs, normal control still passes through the cleanup sequence before continuing after `end`.
+The compiler emits an exception-handler frame with a `finally` offset. The Velox Scripting VM records any pending runtime exception, transfers to the cleanup code, and then restores propagation when the cleanup finishes. When no exception occurs, normal control still passes through the cleanup sequence before continuing after `end`.
 
 The compiler also tracks exits from structured regions. `break` and `continue` within a protected region emit the required handler-unwind operations, so applicable cleanup code runs before control reaches the loop target. A procedure `exit` emits the VM return opcode; the runtime walks active handler frames for that call, records the return point and runs their pending `finally` blocks before completing the return. The same handler mechanism is used for runtime exception propagation.
 
@@ -39,6 +39,7 @@ The compiler also tracks exits from structured regions. `break` and `continue` w
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Release the resource even when the operation fails.
   Value := 'started';
   try
     Value := Value + '|work';
@@ -64,26 +65,19 @@ In real scripts, use `finally` for a verified cleanup action such as restoring s
 ## Edge cases and quirks
 
 - If cleanup raises a new exception, it can replace or obscure the pending failure. Keep cleanup small, defensive and limited to operations whose failure contract is understood.
-- The modified parser accepts combined `try ... finally ... except ... end` and `try ... except ... finally ... end` forms. These are not standard Delphi constructs. Prefer explicit nesting: use an inner `try..finally` for cleanup and an outer `try..except` for recovery, or the reverse when recovery itself needs cleanup.
+- The modified parser accepts combined `try ... finally ... except ... end` and `try ... except ... finally ... end` forms. These are not standard Velox constructs. Prefer explicit nesting: use an inner `try..finally` for cleanup and an outer `try..except` for recovery, or the reverse when recovery itself needs cleanup.
 - Structured `break`/`continue` paths are compiled with handler unwinding, and the runtime return path unwinds cleanup before `exit` completes. Arbitrary jumps across protected regions are checked and can fail compilation.
-- Cleanup is attempted during VM-managed script errors. Catastrophic process termination or failures outside the script runtime cannot be made recoverable by this statement.
+- Cleanup is attempted during VM-managed script errors. Catastrophic process termination or failures outside Velox cannot be made recoverable by this statement.
 - A cleanup block can observe state changed before the exception; it does not receive a typed exception object.
 
 ## Errors and side effects
 
-Malformed structure prevents compilation. Side effects before an exception remain unless cleanup or the called API explicitly reverses them. Cleanup has its own side effects and failure modes; any outstanding exception propagates after a successful cleanup.
+Malformed structure prevents compilation. Side effects before an exception remain unless cleanup or the called API explicitly reverses them.
 
-## Performance and concurrency
-
-The handler frame adds modest bytecode/runtime overhead. The statement is not a transaction, lock or concurrency boundary. Keep resource ownership explicit and avoid holding scarce resources across expensive or unbounded script work.
+Keep resource ownership explicit and avoid holding scarce resources across expensive or unbounded script work.
 
 ## Related reference
 
 - `try..except` — handles a runtime exception rather than only cleaning up.
 - `begin..end` — groups statements without exception semantics.
 - `Datasets` — follow dataset ownership and edit-state rules; do not infer ownership from access.
-
-## External references
-
-- [Free Pascal: The try...finally statement](https://www.freepascal.org/docs-html/current/ref/refse120.html)
-- [Embarcadero DocWiki: Exceptions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Exceptions_%28Delphi%29)

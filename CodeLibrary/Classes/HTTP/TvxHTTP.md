@@ -13,9 +13,11 @@ TvxHTTP = class(TObject);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Use Velox scripts with a reusable synchronous Indy HTTP client, pending request body, response facade and authentication configuration.
   Http.Header['Accept'] := 'application/json';
   Http.Get('https://api.example.invalid/v1/status');
 
@@ -31,6 +33,7 @@ end;
 Use `Http` to build a request and inspect its response in the same script. Use `ContentAsUTF8` for JSON text, a binary loader for a byte payload, or `Multipart` when the endpoint expects named form fields and files. Before reusing a client, choose the body and headers for the next request.
 
 ### Additional Technical Info
+
 `TvxHTTP` is Velox's stateful outbound HTTP helper. It wraps one Indy client, a pending request-body memory stream, a response facade, a request-header list, a per-instance in-memory cookie manager, authentication/OAuth state and optional proxy/SSL/intercept objects.
 
 Use the [`Http`](../../Variables/Helpers/Http.md) helper in ordinary scripts. It lazily returns the client owned by the current scripter, or a client injected by the host; never free that object. [`Create`](TvxHTTP/Methods/Create.md) instead returns a separate caller-owned instance that must be freed and requires a valid log object.
@@ -44,6 +47,7 @@ Find the ordinary verbs under **Methods** and response data under [`Response`](T
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Read a JSON response only after a successful request.
   Http.Multipart.Clear;
   try
     Http.Multipart.AddField('reference', 'EXAMPLE-1001');
@@ -102,11 +106,10 @@ When HTTP communication logging is enabled, the intercept buffers and stores dec
 
 Use one client per concurrent script. Headers, cookies, authentication settings, response metadata and multipart parts can persist between sequential calls.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 section 9: Methods](https://www.rfc-editor.org/rfc/rfc9110#section-9)
 - [RFC 9110 section 15: Status Codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)
-- [Embarcadero DocWiki: `TMemoryStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TMemoryStream)
 
 <small>Created 2026-07-15</small>

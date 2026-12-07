@@ -15,10 +15,11 @@ property CharSet: string read write;
 ### Example
 
 ```Delphi
-procedure ConfigureUtf8Body;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Stores the unvalidated MIME charset label used for body conversion and Content-Type generation, with unknown labels silently falling back to 8-bit handling.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 Stores the unvalidated MIME charset label used for body conversion and Content-Type generation, with unknown labels silently falling back to 8-bit handling.
 
 ### Additional Technical Info
+
 `CharSet` is the message-level MIME charset label, such as `utf-8` or `us-ascii`. Its setter is a direct String assignment: no normalization, registry lookup or support check occurs at assignment time.
 
 Normal Body serialization calls Indy's `CharsetToEncoding(CharSet)`. That helper first offers a global custom-encoding callback, then tries the known charset/code-page mapping. Unknown or unavailable labels do not normally raise; Indy silently returns its 8-bit fallback, even though the declared label can still be written to the message. A typo can therefore produce bytes that do not match the advertised charset.
@@ -50,14 +52,12 @@ Set ContentType first and CharSet second when an explicit charset must win. Conv
 
 Single-part MIME takes content headers from its one part, whose own CharSet can differ. Automatic [`ConvertPreamble`](ConvertPreamble.md) copies this message value into the appended `TIdText`. Header display names and Subject use Indy's separate platform-default header charset selection, not this property.
 
-[`NoEncode`](NoEncode.md) bypasses typed header/body generation. The example is source-reviewed only; no byte conversion or mail operation ran.
+[`NoEncode`](NoEncode.md) bypasses typed header/body generation.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - charset extraction, defaults and header projection.
 - [Indy upstream: `CharsetToEncoding`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdGlobalProtocols.pas) - lookup and silent 8-bit fallback.
-- [Embarcadero DocWiki: `System.SysUtils.TEncoding`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.TEncoding) - Delphi text-encoding abstraction beneath Indy adapters.
-- [Free Pascal: `TEncoding`](https://www.freepascal.org/docs-html/rtl/sysutils/tencoding.html) - comparable RTL encoding reference; Velox executes Delphi/Indy.
 - [RFC 2046 section 4.1.2](https://www.rfc-editor.org/rfc/rfc2046#section-4.1.2) - MIME text charset parameter semantics.
 
 <small>Created 2026-07-15</small>

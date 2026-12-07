@@ -15,9 +15,10 @@ fstSSL3 = 6
 ### Example
 
 ```Delphi
-function IsObsoleteSSL(const Value: TvxSSLClientType): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := Value = fstSSL3;
+  // Check which TLS setting is selected before a request.
+  Value := Http.SSLClientType = fstSSL3;
 end;
 ```
 
@@ -29,7 +30,7 @@ Sets the obsolete SSL 3.0 minimum. Use a modern TLS minimum for new connections.
 
 `fstSSL3` is ordinal 6 in [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display label is **SSL v3**. See [SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) for local HTTP client settings and certificate checks.
 
-**External references**
+**Further reading**
 
 - [RFC 7568: Deprecating SSLv3](https://www.rfc-editor.org/rfc/rfc7568) - prohibition and migration context.
 

@@ -18,10 +18,15 @@ Function StringContainsOnly( const S : string; const aValid : TvxChars) : Boolea
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := StringContainsOnly('2048', ['0'..'9']); // True
+  // Use the text from the incoming record.
+  InputText := '2048';
+  Value := StringContainsOnly(InputText, ['0'..'9']); // True
 end;
 ```
 
@@ -43,9 +48,8 @@ end;
 - Reaching NUL without seeing an invalid character returns `True`.
 
 ### Additional Technical Info
-`StringContainsOnly` returns `True` when the source is non-empty and every character scanned before the first NUL belongs to `aValid`. It is a narrow set-membership check, not a numeric, identifier or Unicode-category validator.
 
-The example is fictional and source-reviewed only.
+`StringContainsOnly` returns `True` when the source is non-empty and every character scanned before the first NUL belongs to `aValid`. It is a narrow set-membership check, not a numeric, identifier or Unicode-category validator.
 
 **Critical embedded-NUL behavior**
 
@@ -56,13 +60,9 @@ Do not use this function to validate untrusted or binary-derived text unless emb
 **Other limitations**
 
 - Matching is exact and case-sensitive.
-- `TvxChars` is a Delphi ordinal set, not a Unicode property set; it cannot express arbitrary Unicode categories or grapheme clusters.
+- `TvxChars` is a ordinal set, not a Unicode property set; it cannot express arbitrary Unicode categories or grapheme clusters.
 - Whitespace is accepted only when explicitly included.
 - The function does not trim, normalise or mutate the source.
-
-**Performance and concurrency**
-
-The prefix is scanned once with constant-time set membership. The function reads no shared state.
 
 **Related entries**
 

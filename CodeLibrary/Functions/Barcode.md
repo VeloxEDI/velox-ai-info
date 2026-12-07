@@ -38,7 +38,7 @@ ReportBuilder normally uses automatic Code 128 encoding. Its shipped automatic e
 - `EAN13toEAN128` hard-codes application identifiers `02` and `17`, takes only the first 12 characters after trimming the barcode, and adds its two `TDateTime` values numerically before formatting one date.
 - Successful string construction does not prove GS1 conformance. Validate application-identifier rules, field lengths, permitted characters, required separators, report settings, printed quality and scanner behaviour in the owning solution.
 
-## External references
+## Further reading
 
 - [GS1 Application Identifiers](https://ref.gs1.org/ai/?lang=en)
 - [GS1 General Specifications, release 26.0](https://ref.gs1.org/standards/genspecs/26.0.0/)

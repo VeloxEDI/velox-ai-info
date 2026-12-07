@@ -15,9 +15,13 @@ WEDNESDAY = 3
 ### Example
 
 ```Delphi
-function IsWednesday(const Value: TDateTime): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  SampleValue: TDateTime;
 begin
-  Result := DayOfTheWeek(Value) = WEDNESDAY;
+  // Represents Wednesday as 3 in Velox's Monday-first weekday numbering.
+  SampleValue := EncodeDate(2026, 7, 20);
+  Value := DayOfTheWeek(SampleValue) = WEDNESDAY;
 end;
 ```
 
@@ -26,15 +30,11 @@ end;
 Represents Wednesday as 3 in Velox's Monday-first weekday numbering.
 
 ### Additional Technical Info
+
 The Velox date-tools importer registers `WEDNESDAY` as a signed `LongInt`. It is value 3 in the Monday-first sequence used by [`DayOfTheWeek`](../../Functions/DateTime/DayOfTheWeek.md).
 
 SysUtils [`DayOfWeek`](../../Functions/DateTime/DayOfWeek.md) represents Wednesday as `4`. The numeric values require an explicit convention at database, JSON, EDI and configuration boundaries.
 
-The constant does not identify a particular calendar date or business day. Holiday and cutoff rules remain external configuration. The example is source-reviewed only; no weekday or calendar rule was evaluated.
-
-**External references**
-
-- [Embarcadero DayOfTheWeek](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.DayOfTheWeek) - Monday-first numbering.
-- [Free Pascal DayOfTheWeek](https://www.freepascal.org/docs-html/rtl/dateutils/dayoftheweek.html) - compatible numbering.
+The constant does not identify a particular calendar date or business day. Holiday and cutoff rules remain external configuration.
 
 <small>Created 2026-07-15</small>

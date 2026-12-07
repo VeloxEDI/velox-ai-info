@@ -13,6 +13,7 @@ property Expires: TDateTime read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -30,6 +31,7 @@ end;
 Gets or sets a UTC absolute response-expiry time, omitting the Expires field when the converted Velox value is nonpositive.
 
 ### Additional Technical Info
+
 `Expires` supplies an absolute HTTP cache-expiry time. The valid response constructor initialises it to `-1`.
 
 The script-facing value follows this bridge's UTC convention: the setter converts UTC to the server's local time for Indy, and the getter converts the stored local time back to UTC. `TDateTime` carries no timezone identity. The special `-1` value is preserved.
@@ -40,9 +42,8 @@ The property does not calculate freshness, create validators, inspect request ca
 
 Assignment accepts any representable value and performs no I/O. Local/UTC conversion can be ambiguous around daylight-saving transitions. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.Expires`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.Expires)
 - [RFC 9111 section 5.3: Expires](https://www.rfc-editor.org/rfc/rfc9111#section-5.3)
 - [RFC 9111 section 5.2: Cache-Control](https://www.rfc-editor.org/rfc/rfc9111#section-5.2)
 

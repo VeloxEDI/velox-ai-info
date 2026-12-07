@@ -18,6 +18,7 @@ Function ExtractFilePath( const FileName : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -50,20 +51,17 @@ The prefix through the final backslash or drive colon on the current Windows bui
 
 **Errors**
 
-There is no normal path-content exception. Argument conversion and allocation failures can propagate.
+There is no normal path-content exception.
 
 **Usage notes**
 
 This return form is convenient for lexical concatenation because it retains the final delimiter. Prefer [`IncludeTrailingPathDelimiter`](IncludeTrailingPathDelimiter.md) when starting from directory text whose delimiter state is unknown.
 
 ### Additional Technical Info
+
 `ExtractFilePath` returns the drive and directory prefix through the final recognised path or drive delimiter. Unlike [`ExtractFileDir`](ExtractFileDir.md), an ordinary trailing delimiter is retained.
 
-The example is source-reviewed and was not executed by the documentation workflow. Parsing is lexical and does not require a real path.
-
-**Implementation**
-
-Velox's wrapper calls installed `System.SysUtils.ExtractFilePath`. The terminal routine finds the last platform path delimiter or drive delimiter and copies the string up to and including it.
+Parsing is lexical and does not require a real path.
 
 **Edge cases and quirks**
 
@@ -73,24 +71,11 @@ Velox's wrapper calls installed `System.SysUtils.ExtractFilePath`. The terminal 
 - UNC and device prefixes are preserved only lexically.
 - Concatenating an unvalidated suffix can still escape the intended location through `..` or rooted input. Enforce an approved path policy separately.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-The implementation scans backward and copies a prefix, so work is linear in path length. It has no mutable shared state.
-
 **Related entries**
 
 - [`ExtractFileDir`](ExtractFileDir.md) normally removes the final delimiter.
 - [`ExtractFileName`](ExtractFileName.md) returns the complementary suffix.
 - [`ExtractFileDrive`](ExtractFileDrive.md) returns only the leading drive or UNC share.
 - [`IncludeTrailingPathDelimiter`](IncludeTrailingPathDelimiter.md) ensures a directory string ends in the platform delimiter.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.ExtractFilePath`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.ExtractFilePath)
-- [Free Pascal `ExtractFilePath`](https://www.freepascal.org/docs-html/rtl/sysutils/extractfilepath.html) - compatible API context; installed Delphi source defines Velox's exact Windows delimiters.
 
 <small>Created 2026-07-15</small>

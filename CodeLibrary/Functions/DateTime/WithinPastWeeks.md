@@ -17,6 +17,7 @@ Function WithinPastWeeks( const ANow, AThen : TDateTime; const AWeeks : Integer)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -55,28 +56,18 @@ Fractional weeks are discarded. A distance up to one millisecond short of three 
 
 **Errors**
 
-Velox catches no exceptions. Invalid or non-representable encoded inputs can propagate RTL conversion/arithmetic failures.
+Velox catches no exceptions.
 
 ### Additional Technical Info
+
 Reports whether the absolute distance between two date/time values is no more than `AWeeks` complete seven-day periods. It is a duration predicate, not an ISO week-number or week-boundary comparison.
 
-**Implementation**
-
-Velox binds directly to `System.DateUtils.WithinPastWeeks`. The installed function delegates to `WeeksBetween`, which converts both endpoints to millisecond timestamps, takes their absolute distance and performs integer division by 604,800,000 before the inclusive comparison.
-
-**Performance and concurrency**
-
-The routine uses constant-time integer arithmetic with no allocation or shared Velox state.
+The installed function delegates to `WeeksBetween`, which converts both endpoints to millisecond timestamps, takes their absolute distance and performs integer division by 604,800,000 before the inclusive comparison.
 
 **Related entries**
 
 - [`WeeksBetween`](WeeksBetween.md) — supplies the complete-week distance used here.
 - [`WeekSpan`](WeekSpan.md) — returns a fractional raw week span.
 - [`WeekOfTheYear`](WeekOfTheYear.md) — returns an ISO week number rather than a duration.
-
-**External references**
-
-- [Free Pascal: `WithinPastWeeks`](https://www.freepascal.org/docs-html/rtl/dateutils/withinpastweeks.html)
-- [Embarcadero DocWiki: `System.DateUtils.WithinPastWeeks`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.WithinPastWeeks)
 
 <small>Created 2026-07-15</small>

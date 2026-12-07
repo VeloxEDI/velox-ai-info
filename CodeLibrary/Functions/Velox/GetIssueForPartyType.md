@@ -18,6 +18,7 @@ Function GetIssueForPartyType(const aPartyType : integer) : integer;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -60,21 +61,14 @@ end;
 - A returned number identifies the standard issue definition, but the exact displayed wording and handling can depend on the issue-processing context.
 
 ### Additional Technical Info
+
 `GetIssueForPartyType` selects the standard Velox “not found” issue number for a party type. It gives the caller a consistent issue definition to use when customer, supplier, location or other party resolution fails.
 
-**Implementation**
+Each recognized type returns the corresponding integer literal shown in the table; the `else` branch returns literal `1029`.
 
-The function uses a fixed `case` statement over the party type constants. Each recognized type returns the corresponding integer literal shown in the table; the `else` branch returns literal `1029`. Every integer therefore produces a result.
+It only returns an issue number for the caller to use.
 
-No party record is loaded and no issue is raised, logged or created by this function. It only returns an issue number for the caller to use.
-
-**Implementation quirk**
-
-The Delphi function and PascalScript declaration return `integer`, and the implementation returns integer literals. By contrast, the separately exposed `I1014`, `I1015` and other issue constants are Delphi strings containing digit text and are registered with the scripting compiler as `String`. Direct calls to this function therefore have a numeric result, while named issue constants such as `I1015` have a text result. Code passing either form to another API must follow that API's declared parameter and conversion rules.
-
-**Side effects, errors and performance**
-
-The function is pure and constant-time. It performs no I/O, changes no state and has no ordinary error path for an integer argument.
+The function and Velox Scripting declaration return `integer`, and the implementation returns integer literals. Code passing either form to another API must follow that API's declared parameter and conversion rules.
 
 **Related entries**
 

@@ -1,6 +1,6 @@
 ---
 title: "Read-only property"
-description: "Why assignment fails when a script-visible class property has no registered setter."
+description: "Why assignment fails when a class property has no registered setter."
 sidebar_position: 35
 classification: public
 status: approved
@@ -33,13 +33,7 @@ Read the value, or change the object through an appropriate documented method or
 Value := Item.ID;
 ```
 
-## How Velox detects it
-
-The compiler resolves the property and parses any index parameters. When it sees `:=`, it asks the compile-time class registration for the property's setter procedure. If `Property_Set` returns false, the compiler emits `ecReadOnlyProperty` and does not generate a call.
-
-The same check applies to simple, indexed/default and registered static properties. A property's underlying Delphi class might have an internal field or protected setter; scripts can use only the accessor that the Velox import explicitly registered.
-
-## Correction procedure
+## How to fix it
 
 1. Confirm that the identifier is a property and that the assignment targets the property itself.
 2. Check its Code Library page for read/write availability.
@@ -58,8 +52,3 @@ The same check applies to simple, indexed/default and registered static properti
 - `Write-only property` - a setter exists but no getter is registered.
 - `Not a property` - a host default-property registration named a non-property item.
 - `Assignment (':=') expected` - assignment syntax rather than property accessibility.
-
-## External references
-
-- [Free Pascal: Property definition](https://www.freepascal.org/docs-html/ref/refsu33.html)
-- [Embarcadero DocWiki: Properties (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Properties_%28Delphi%29)

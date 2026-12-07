@@ -13,11 +13,13 @@ constructor Create
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Hasher: TvxHash;
 begin
+  // Create allocates a caller-owned LockBox SHA-384 helper with an initially empty RowHash state.
   Hasher := TvxHash.Create;
   try
     Value := Hasher.HashString('ABC');
@@ -32,6 +34,7 @@ end;
 `Create` allocates a caller-owned LockBox SHA-384 helper with an initially empty RowHash state.
 
 ### Additional Technical Info
+
 `Create` allocates a new script-owned hash helper.
 
 It creates a LockBox `TCryptographicLibrary`, creates a `THash`, attaches the library, selects `native.hash.SHA-384` and initializes `RowHash` to the empty string.
@@ -44,7 +47,7 @@ Release the returned object with inherited `Free` in `finally`. Its destructor b
 
 Allocation or algorithm registration failures can raise. Construction performs no file/network/database I/O but creates multiple native objects. The result is mutable and unsynchronised; callers must serialize access.
 
-**External references**
+**Further reading**
 
 - [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) defines the selected SHA-384 algorithm.
 

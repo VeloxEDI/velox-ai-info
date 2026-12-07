@@ -1,6 +1,6 @@
 ---
 title: erCouldNotCallProc
-description: "Indicates that a resolved PascalScript procedure target could not be invoked successfully."
+description: "erCouldNotCallProc indicates that a resolved Velox scripting procedure target could not be invoked successfully."
 sidebar_position: 19
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erCouldNotCallProc = 17
 ### Example
 
 ```Delphi
-function IsProcedureDispatchFailure(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erCouldNotCallProc;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erCouldNotCallProc;
 end;
 ```
 
@@ -30,7 +31,8 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) returns `Could not call proc`. When `Param` is non-empty it appends ` (` + `Param` + `)`. Current automatic producer sites normally supply no parameter; a parenthesised detail is most likely to come from an explicit [`RaiseException`](../../Functions/Exceptions/RaiseException.md) call or another host integration.
 
 ### Additional Technical Info
-`erCouldNotCallProc` is member ordinal 17 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 19 is alphabetical navigation metadata and is not its enumeration value.
+
+`erCouldNotCallProc` is member ordinal 17 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 19 is alphabetical navigation metadata and is not its enumeration value.
 
 `erCouldNotCallProc` means that the VM found a procedure target but the runtime adapter could not complete the call. This is later than [`erCannotImport`](erCannotImport.md): the procedure record exists and was resolved, but invocation failed.
 The main external-call paths emit it when a registered procedure returns `False` without first setting a more specific executor error. Class/interface dispatch helpers also emit it when their method adapter cannot make the requested call. If the adapter already set another `TPSError`, the VM preserves that category instead of overwriting it with this generic one.
@@ -52,9 +54,5 @@ The main external-call paths emit it when a registered procedure returns `False`
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

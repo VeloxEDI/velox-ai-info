@@ -13,6 +13,7 @@ property ContentLength: Integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -29,7 +30,8 @@ end;
 `ContentLength` exposes a provisional script-Integer content length that automatic sending discards and recalculates from encoded text or stream size.
 
 ### Additional Technical Info
-The native WebBroker/Indy property is `Int64`; Velox exposes it through a PascalScript `Integer` helper. A write accepts only the script integer range. A read narrows the current native value and can raise `ERangeError` when a stream or native producer has established a size outside that range.
+
+The native WebBroker/Indy property is `Int64`; Velox exposes it through a Velox Scripting `Integer` helper. A write accepts only the script integer range. A read narrows the current native value and can raise `ERangeError` when a stream or native producer has established a size outside that range.
 
 During script execution the value is provisional:
 
@@ -43,9 +45,8 @@ Indy gives nonempty text priority over the stream when calculating and writing. 
 
 Do not add a separate `Content-Length` custom header: duplicate or conflicting framing is unsafe. Bound the data before storing it, choose one body source, and let automatic sending calculate the field. Reading this property does not measure the final encoded wire length. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.ContentLength`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.ContentLength)
 - [RFC 9110 section 8.6: Content-Length](https://www.rfc-editor.org/rfc/rfc9110#section-8.6)
 - [RFC 9112 section 6.3: Message Body Length](https://www.rfc-editor.org/rfc/rfc9112#section-6.3)
 

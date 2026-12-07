@@ -44,6 +44,7 @@ procedure ScriptEvent(var Value: Variant);
 var
   Remaining: Integer;
 begin
+  // Check the condition before each pass.
   Remaining := 3;
   while Remaining > 0 do
   begin
@@ -74,17 +75,8 @@ The body runs three times and leaves `Value` as `0`.
 
 Missing `do`, an incompatible condition or malformed body causes compilation to fail. Runtime exceptions in the condition or body leave the loop through normal script exception propagation. Calls made by the condition occur once per test unless short-circuited.
 
-## Performance and concurrency
-
-Total cost is the condition plus body cost multiplied by the number of tests/iterations. Cache invariant expensive data outside the loop. A tight loop can delay the map event that owns it, and the statement provides no cancellation polling or synchronisation by itself.
-
 ## Related reference
 
 - `for loop` — counted iteration.
 - `repeat loop` — post-test iteration that always executes once.
 - `Boolean` and `Relational (Comparison)` — condition construction and short-circuit rules.
-
-## External references
-
-- [Free Pascal: The While..do statement](https://www.freepascal.org/docs-html/current/ref/refsu61.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

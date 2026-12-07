@@ -13,9 +13,11 @@ property FileData: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // FileData gets or replaces the deprecated in-memory string representation of current file content and conditionally recomputes its hash.
   if FileCon <> nil then
     Value := Length(FileCon.FileData)
   else
@@ -41,13 +43,10 @@ Assignment does not write a disk file, update `CurrentFileName`, set FileEvent, 
 - Writable content can diverge from the current file/log and mislead downstream code that reads it.
 
 ### Additional Technical Info
+
 `FileData` exposes FileCon's legacy in-memory `String` buffer for file content. Native source marks it deprecated in favour of stream-based content, but active file engines still populate it for logging/hash workflows.
 
 The getter returns the stored string. The setter stores the supplied string and, when it is nonempty, immediately recomputes [`FileHash`](FileHash.md) through Velox's SHA-384 wrapper.
-
-**Concurrency**
-
-The buffer/hash pair is unsynchronised; a concurrent read can observe mismatched content/hash. Use one owning action thread.
 
 **Related entries**
 

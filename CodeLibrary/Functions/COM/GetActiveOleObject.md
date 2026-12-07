@@ -20,11 +20,13 @@ function GetActiveOleObject(const ClassName: string): IDispatch;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Existing: IDispatch;
 begin
+  // Follow mandatory script failure handling: a caught failure is not a successful Boolean/message result; log it as an error and stop.
   try
     // Replace this fictional ProgID with one documented by the vendor.
     Existing := GetActiveOleObject('Fictional.Application');
@@ -35,8 +37,6 @@ begin
   end;
 end;
 ```
-
-Follow [mandatory script failure handling](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md): a caught failure is not a successful Boolean/message result; log it as an error and stop.
 
 ### Usage
 
@@ -67,25 +67,14 @@ An unknown ProgID, absent ROT entry, incompatible session or identity, failed lo
 Use `CreateOleObject` when starting or activating a new object is acceptable. Use this function only when attaching to an existing instance is an explicit part of the vendor's Automation contract.
 
 ### Additional Technical Info
+
 `GetActiveOleObject` retrieves an Automation object that is already running and has registered itself in the Windows Running Object Table (ROT). It resolves a ProgID, obtains the registered object's `IUnknown`, then requests `IDispatch`.
 
-The source-reviewed example deliberately uses a fictional ProgID and is not executed by the documentation workflow. It demonstrates the required failure handling without starting or attaching to a real desktop application.
-
-**Implementation**
-
-Velox registers the PascalScript declaration directly to Delphi's `System.Win.ComObj.GetActiveOleObject`. The Delphi implementation:
-
-1. resolves the ProgID to a CLSID with `ProgIDToClassID`/`CLSIDFromProgID`;
-2. calls the Windows `GetActiveObject` API for that CLSID;
-3. checks the returned `HRESULT` through `OleCheck`; and
-4. calls `IUnknown.QueryInterface` for `IDispatch`, again checking the result.
-
-No activation call is made. The helper neither starts the COM server nor waits for an object to register itself.
+It demonstrates the required failure handling without starting or attaching to a real desktop application.
 
 **Edge cases and quirks**
 
 - Service and desktop sessions may have different Running Object Tables. A Designer test under an interactive user does not prove that the same call works in Velox Service.
-- Registration and ProgID resolution remain process-bitness-sensitive even though the target is already running.
 - A running object can be found but still fail because it does not expose `IDispatch`.
 - There is a race between lookup and later use: the external application can close or reject calls after the interface is returned.
 - The function cannot select between multiple active instances and provides no creation fallback.
@@ -94,9 +83,7 @@ No activation call is made. The helper neither starts the COM server nor waits f
 
 Lookup itself does not create an object, but obtaining and later using the interface can affect the external server's reference count and lifecycle. Subsequent Automation calls can have any side effects documented by that server.
 
-**Performance and concurrency**
-
-Lookup and interface negotiation are synchronous and have no timeout or retry. Use the returned interface only in a compatible apartment, and do not share it between threads without correct COM marshalling and server support.
+Lookup and interface negotiation are synchronous and have no timeout or retry.
 
 **Related entries**
 
@@ -104,10 +91,8 @@ Lookup and interface negotiation are synchronous and have no timeout or retry. U
 - [`CreateOleObject`](CreateOleObject.md) activates an Automation object instead of requiring an ROT entry.
 - [`OleCheck`](OleCheck.md) documents the result-code check used internally.
 
-**External references**
+**Further reading**
 
-- [Embarcadero `System.Win.ComObj.GetActiveOleObject`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Win.ComObj.GetActiveOleObject)
-- [Free Pascal: Interfaces and COM](https://www.freepascal.org/docs-html/ref/refse49.html)
 - [Microsoft: `GetActiveObject`](https://learn.microsoft.com/en-us/windows/win32/api/oleauto/nf-oleauto-getactiveobject)
 - [Microsoft: `CLSIDFromProgID`](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-clsidfromprogid)
 

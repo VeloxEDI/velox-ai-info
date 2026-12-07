@@ -13,6 +13,7 @@ property FileNo: Integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -37,13 +38,10 @@ end;
 - Normal Integer overflow/range behaviour is not guarded.
 
 ### Additional Technical Info
+
 `FileNo` is a stateful per-FileCon sequence used by `<FILENO>` filename expansion.
 
 The getter returns the backing integer and immediately increments it. Reset sets the next value to 1. The setter directly replaces the next value without validation, logging or persistence.
-
-**Performance and concurrency**
-
-Access is cheap but unsynchronised; concurrent readers can race/lose sequence integrity. Treat each read as a state mutation in one action thread.
 
 **Related entries**
 

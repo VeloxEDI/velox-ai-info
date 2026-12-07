@@ -19,10 +19,15 @@ Function HourOf(const AValue: TDateTime): Word
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  EventTime: TDateTime;
 begin
-  Value := HourOf(EncodeTime(14, 30, 45, 0)); // 14
+  // Use the date or time from the record being processed.
+  EventTime := EncodeTime(14, 30, 45, 0);
+  Value := HourOf(EventTime); // 14
 end;
 ```
 
@@ -52,30 +57,12 @@ A `Word` in `0..23`. Midnight returns `0`; values from 23:00 through 23:59:59.99
 Unsupported or non-finite raw values can fail during timestamp conversion. No function catches the exception.
 
 ### Additional Technical Info
+
 `HourOf` returns the hour field encoded in a `TDateTime`, using 24-hour numbering from `0` through `23`. The calendar date does not affect the result.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.HourOf`. The terminal calls `DecodeTime`, writes the hour into the function result and discards the decoded minute, second and millisecond fields. `DecodeTime` converts through Delphi's millisecond timestamp representation.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time field extraction with no allocation or shared state.
 
 **Related entries**
 
 - [`HourOfTheDay`](HourOfTheDay.md) is an exact alias.
 - [`HourOfTheWeek`](HourOfTheWeek.md) combines this component with the ISO weekday.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.HourOf`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.HourOf)
-- [Free Pascal `HourOf`](https://www.freepascal.org/docs-html/rtl/dateutils/hourof.html)
 
 <small>Created 2026-07-15</small>

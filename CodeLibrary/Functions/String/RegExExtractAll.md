@@ -18,6 +18,7 @@ Function RegExExtractAll( const aExpression, aInput : String; var aStrings : TSt
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -48,9 +49,8 @@ end;
 - Matching is unanchored and case-sensitive unless the expression changes those rules.
 
 ### Additional Technical Info
-`RegExExtractAll` writes the complete first match and each capture group belonging to that match into `aStrings`. The name is misleading: it does **not** return all matches in the input.
 
-The example is fictional and source-reviewed only.
+`RegExExtractAll` writes the complete first match and each capture group belonging to that match into `aStrings`. The name is misleading: it does **not** return all matches in the input.
 
 **Return value and output layout**
 
@@ -65,21 +65,13 @@ On a normal `False` result, `aStrings` remains an empty array.
 
 **How it works**
 
-Velox clears the output, calls `TRegEx.Match(aInput, aExpression)`, then copies `Match.Groups[i].Value` for `i = 0` through `Groups.Count - 1`. It never calls `Matches` or advances to another match. Delphi's default `roNotEmpty` option prevents a solely empty match from succeeding.
+Velox clears the output, calls `TRegEx.Match(aInput, aExpression)`, then copies `Match.Groups[i].Value` for `i = 0` through `Groups.Count - 1`. It never calls `Matches` or advances to another match. default `roNotEmpty` option prevents a solely empty match from succeeding.
 
-**Errors, performance and concurrency**
-
-Invalid patterns and regex engine errors propagate as exceptions. If evaluation raises, `aStrings` has already been cleared. Each call constructs a new regex object and then allocates/copies the group array. Pathological expressions can consume excessive CPU or memory; do not apply untrusted expressions to large untrusted input without independent limits.
+Pathological expressions can consume excessive CPU or memory; do not apply untrusted expressions to large untrusted input without independent limits.
 
 **Related entries**
 
 - [`RegExExtract`](RegExExtract.md) - returns only the complete first match.
 - [`RegExMatch`](RegExMatch.md) - Boolean existence test.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.RegularExpressions.TRegEx.Match`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.RegularExpressions.TRegEx.Match)
-- [Embarcadero DocWiki: `System.RegularExpressions.TGroupCollection`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.RegularExpressions.TGroupCollection)
-- [Free Pascal: `TRegExpr`](https://www.freepascal.org/daily/packages/regexpr/regexpr/tregexpr.html) - compatibility context for first-match and capture access; not Velox's runtime engine.
 
 <small>Created 2026-07-15</small>

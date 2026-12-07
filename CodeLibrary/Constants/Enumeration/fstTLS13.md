@@ -15,9 +15,10 @@ fstTLS13 = 2
 ### Example
 
 ```Delphi
-function UsesTLS13Minimum(const Value: TvxSSLClientType): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := Value = fstTLS13;
+  // Check which TLS setting is selected before a request.
+  Value := Http.SSLClientType = fstTLS13;
 end;
 ```
 
@@ -29,7 +30,7 @@ Sets the minimum client version to TLS 1.3. Use for a service that requires TLS 
 
 `fstTLS13` is ordinal 2 in [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display label is **TLS v1.3**. See [SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) for local HTTP client settings and certificate checks.
 
-**External references**
+**Further reading**
 
 - [RFC 8446: TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446).
 

@@ -18,10 +18,15 @@ Function GetPODTypeNum(const aPODTypeCode : string) : Variant;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  IncomingCode: String;
 begin
-  Value := GetPODTypeNum('CustomerPOD'); // 1
+  // Use the code supplied on the incoming document.
+  IncomingCode := 'CustomerPOD';
+  Value := GetPODTypeNum(IncomingCode); // 1
 end;
 ```
 
@@ -48,24 +53,17 @@ end;
 - Matching is ordinal and case-insensitive for these ASCII identifiers; letter case may vary.
 - The function compares the whole input and does not trim. Leading/trailing whitespace, punctuation changes and inserted spaces prevent a match.
 - Empty and unknown text return `Null`; numeric text is not parsed.
-- Test `VarIsNull` before assigning the result to a non-nullable numeric destination.
+- Test [`VarIsNull`](../Variant/VarIsNull.md) before assigning the result to a non-nullable numeric destination.
 - Identical numbers or labels used by another status/type family do not make the domains interchangeable. Use the function for the field's actual semantic family.
 
 ### Additional Technical Info
+
 `GetPODTypeNum` converts a POD type code to the corresponding Velox number. Its complete mapping is compiled into the product and is not read from customer configuration.
 
-**Implementation**
-
-The source compares the input with each literal using installed Delphi `SameText`, in table order. The first match returns its integer constant; the final `else` returns `Null`. It performs no database query or configurable alias lookup.
-
-**Side effects, errors and performance**
-
-For supported input the function is pure, performs no I/O and runs over a small fixed mapping. Ordinary unmatched string input returns `Null` rather than raising a domain-specific error.
+The source compares the input with each literal using `SameText`, in table order. The first match returns its integer constant; the final `else` returns `Null`.
 
 **Related entries**
 
 - [`GetPODTypeCode`](GetPODTypeCode.md) performs the reverse conversion.
-- [Embarcadero: `System.SysUtils.SameText`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.SameText)
-- [Free Pascal: `SameText`](https://www.freepascal.org/docs-html/rtl/sysutils/sametext.html)
 
 <small>Created 2026-07-15</small>

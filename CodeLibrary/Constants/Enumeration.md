@@ -42,7 +42,7 @@ The 207 entries in this group are the names scripts use for enum members and a s
 
 ## Enum members, ordinals and sets
 
-An enum member has meaning only in its declaring domain. PascalScript ultimately evaluates most of these values as ordinals, so unrelated members with the same number can compare equal or be accepted by a weakly typed call while expressing the wrong intent. Prefer the public member name over a literal integer and verify the receiving property or parameter's enum type.
+An enum member has meaning only in its declaring domain. Velox Scripting ultimately evaluates most of these values as ordinals, so unrelated members with the same number can compare equal or be accepted by a weakly typed call while expressing the wrong intent. Prefer the public member name over a literal integer and verify the receiving property or parameter's enum type.
 
 Types such as `TComponentState`, `TLocateOptions` and `TIdMessageFlags` are **sets** of enum members. A member is not the complete set: use set syntax such as `[loCaseInsensitive, loPartialKey]` where the imported signature expects a set. Do not add ordinals arithmetically. Duplicate aliases may map to the same bit and do not create an additional state.
 
@@ -53,17 +53,8 @@ Enum ordinals are implementation contracts, not durable external interchange for
 - `fstTLS11`/`fstTLS1_1` and `fstTLS12`/`fstTLS1_2` are spelling aliases. A configured TLS label does not guarantee that the installed protocol stack or remote peer permits it.
 - `flsOK` has display wording `Successful`, while the general VxData status family uses code `Success`. Other lifecycle status families reuse ordinals differently.
 - `TFieldType` describes stored/provider metadata. Field classes, provider support, size, precision and conversion rules still determine what can be read or written.
-- `TIFException` identifies PascalScript failures. Some names preserve upstream capitalization (`Er...`) and all should be copied exactly as displayed.
+- `TIFException` identifies Velox Scripting failures. Some names preserve upstream capitalization (`Er...`) and all should be copied exactly as displayed.
 - Boolean `True` and `False` must not be substituted for same-valued business constants such as `Status_Success` or `Status_NotSet`.
 - XML, HTTP and mail members expose the versions/types compiled into Velox; they are not a complete catalogue of newer standards.
 
-Reading an enum member is constant-time and side-effect free. Effects, validation and errors occur when a consumer uses it—for example, opening a transport, locating a dataset record or serializing a packet. Each child page documents that terminal path and its quirks.
-
-**External references**
-
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/Athens/en/Simple_Types_(Delphi)#Enumerated_Types)
-- [Embarcadero set types](https://docwiki.embarcadero.com/RADStudio/Athens/en/Structured_Types_(Delphi)#Sets)
-- [Free Pascal ordinal and enumerated types](https://www.freepascal.org/docs-html/ref/refsu4.html)
-- [Free Pascal set types](https://www.freepascal.org/docs-html/ref/refsu16.html)
-
-<small>Created 2026-07-15</small>
+Effects, validation and errors occur when a consumer uses it—for example, opening a transport, locating a dataset record or serializing a packet. Each child page documents that terminal path and its quirks.

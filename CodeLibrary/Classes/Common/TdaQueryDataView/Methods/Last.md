@@ -15,8 +15,14 @@ procedure Last;
 ### Example
 
 ```Delphi
-procedure MoveToLastRow(const View: TdaSQLQueryDataView);
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaSQLQueryDataView;
 begin
+  // Positions the client dataset on its last visible record after resolving pending edit state and any required dataset fetch work.
+  // Run in a Map event where Dataview is a database-backed view.
+  View := Dataview;
+  if View = nil then Exit;
   View.Last;
 end;
 ```
@@ -30,17 +36,11 @@ Positions the client dataset on its last visible record after resolving pending 
 - Re-read fields and boundary state after the call.
 
 ### Additional Technical Info
+
 `Last` delegates to the `TvxClientDataSet` owned by the concrete DataView.
 
-#### Source-backed behaviour
+Both shipped descendants call `FQuery.Last`. The terminal dataset resolves pending edits through `CheckBrowseMode`, emits scroll events and positions on the last record visible under the current filter/master-detail range.
 
-The hidden base is a no-op. Both shipped descendants call `FQuery.Last`. The terminal dataset resolves pending edits through `CheckBrowseMode`, emits scroll events and positions on the last record visible under the current filter/master-detail range. A dataset that fetches incrementally may need to fetch to the end; `TvxClientDataSet` normally opens with `FetchOnDemand=False` and `PacketRecords=-1`, so its successful open normally already materializes the complete result.
-
-On an empty dataset both boundary flags remain true. The operation does not refresh or rerun SQL. Event, provider and active-state errors propagate.
-
-#### Official terminal references
-
-- [Embarcadero: TDataSet.Last](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Last)
-- [Free Pascal: TDataSet.Last](https://www.freepascal.org/docs-html/current/fcl/db/tdataset.last.html)
+On an empty dataset both boundary flags remain true.
 
 <small>Created 2026-07-15</small>

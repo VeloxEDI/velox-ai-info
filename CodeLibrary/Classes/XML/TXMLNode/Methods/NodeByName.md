@@ -15,10 +15,16 @@ function NodeByName(const AName: UTF8String): TXMLNode;
 ### Example
 
 ```Delphi
-procedure UpdateStatus(RootNode: TXMLNode);
+procedure ScriptEvent(var Value: variant);
 var
   StatusNode: TXMLNode;
+  RootNode: TXMLNode;
 begin
+  // NodeByName returns the first immediate raw child whose name matches case-insensitively, without recursing or filtering to elements.
+  // Start an XML document to work with its root element.
+  XML.New;
+  RootNode := XML.Root;
+  if RootNode = nil then Exit;
   if RootNode = nil then Exit;
 
   StatusNode := RootNode.NodeByName('Status');
@@ -32,6 +38,7 @@ end;
 `NodeByName` returns the first immediate raw child whose name matches case-insensitively, without recursing or filtering to elements.
 
 ### Additional Technical Info
+
 `NodeByName` scans the receiver's immediate raw child list in stored order and returns the first child whose virtual [`Name`](../Properties/Name.md) matches `AName` through NativeXML's case-insensitive UTF-8 comparison. It returns nil when there is no match.
 
 The lookup is shallow: grandchildren are not visited. Use [`FindNode`](FindNode.md) for recursive descendant search.
@@ -44,9 +51,7 @@ XML names are case-sensitive, but this implementation is not: `status` can match
 
 The result is a borrowed document-owned reference. Do not Free it, and do not retain it across clear, load or structural mutation without re-resolving it. Cost is linear in the immediate all-node count.
 
-The example is source-reviewed only; no node was looked up or updated.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - immediate child lookup and comparison implementation.
 - [W3C XML names](https://www.w3.org/TR/xml/#NT-Name) - XML name syntax and case significance.

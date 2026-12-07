@@ -15,8 +15,15 @@ TvxAuthType = (fatNone, fatBasic, fatBearer, fatMicrosoftOAuth, fatGoogleOAuth, 
 ### Example
 
 ```Delphi
-procedure ConfigureBearer(Client: TvxHTTP; const Token: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
+  Token: String;
 begin
+  // TvxAuthType selects no authentication, Basic, bearer, provider OAuth, custom OAuth or Windows SSPI for Velox HTTP and transport clients.
+  Client := Http;
+  if Client = nil then Exit;
+  Token := 'sample-token';
   Client.AuthType := fatBearer;
   Client.Password := Token;
 end;
@@ -49,9 +56,10 @@ end;
 - Authentication selection does not configure TLS. Set and verify transport security separately.
 
 ### Additional Technical Info
+
 `TvxAuthType` selects the authentication handler used by `TvxHTTP` and related transports. The meaning of credential properties depends on the selected member.
 
-The product's native enum contains a ninth trailing member, `fatNTLM`, labelled old. The PascalScript importer deliberately/accidentally stops at `fatWindows`; scripts cannot name `fatNTLM`. Shared members keep the same ordinals because the omission is trailing.
+The product's native enum contains a ninth trailing member, `fatNTLM`, labelled old. Shared members keep the same ordinals because the omission is trailing.
 
 **Related Code Library entries**
 
@@ -60,12 +68,10 @@ The product's native enum contains a ninth trailing member, `fatNTLM`, labelled 
 - [TvxHTTP.ClearAuthentication](../../Classes/HTTP/TvxHTTP/Methods/ClearAuthentication.md) - discard current authentication state.
 - [TvxHTTP.SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) - separate TLS protocol setting.
 
-**External references**
+**Further reading**
 
 - [RFC 7617 Basic authentication](https://www.rfc-editor.org/rfc/rfc7617) - Basic authentication and security considerations.
 - [RFC 6750 bearer tokens](https://www.rfc-editor.org/rfc/rfc6750) - bearer-token usage and protection.
 - [RFC 6749 OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) - OAuth authorization framework.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

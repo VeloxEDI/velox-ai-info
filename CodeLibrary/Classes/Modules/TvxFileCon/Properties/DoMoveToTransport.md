@@ -13,9 +13,11 @@ property DoMoveToTransport: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // DoMoveToTransport gets or sets the one-shot latch for staging the current file in the await-transport directory.
   if FileCon <> nil then
     Value := FileCon.DoMoveToTransport
   else
@@ -34,6 +36,7 @@ The Velox staging move requires a current path and true latch, then clears the l
 On a physical move success it updates the transport log-file event. If no log file exists, the access error is caught/logged **after the file may already have moved**, producing a false status/partial-success state.
 
 ### Additional Technical Info
+
 `DoMoveToTransport` is the runtime latch for moving a monitored/read file out of the primary directory while it awaits outbound transport.
 
 Setting true directly stores the value and also clears `DoMoveToAudit`; setting false does not restore audit. Reset sets it false.
@@ -45,10 +48,6 @@ Setting true directly stores the value and also clears `DoMoveToAudit`; setting 
 - Scripts can re-enable audit afterward, creating conflicting route attempts.
 - Forcing staging can remove a monitored file from its input directory; suppressing it can leave a file exposed to reprocessing.
 - Filesystem movement/logging are external effects and not transactional.
-
-**Performance and concurrency**
-
-Property access is constant-time; the eventual lock/move can block. Do not mutate route flags/current file concurrently with finalisation/transport actions.
 
 **Related entries**
 

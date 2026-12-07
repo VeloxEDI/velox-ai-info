@@ -15,10 +15,16 @@ function ElementTypeName: UTF8String;
 ### Example
 
 ```Delphi
-procedure ReadNodeKind(Node: TXMLNode);
+procedure ScriptEvent(var Value: variant);
 var
   KindName: UTF8String;
+  Node: TXMLNode;
 begin
+  // ElementTypeName returns Velox XML's fixed English display name for the node's TsdElementType value.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
   if Node = nil then Exit;
   KindName := Node.ElementTypeName;
 end;
@@ -29,6 +35,7 @@ end;
 `ElementTypeName` returns Velox XML's fixed English display name for the node's TsdElementType value.
 
 ### Additional Technical Info
+
 `ElementTypeName` calls [`ElementType`](ElementType.md) virtually, then indexes NativeXML's fixed name table. It is useful for diagnostics and explanatory output.
 
 The exact ordinal mapping is: `Element`, `Attribute`, `Text`, `Comment`, `CData`, `ConditionalSection`, `Declaration`, `Stylesheet`, `DocType`, `DtdElement`, `DtdAttList`, `DtdEntity`, `DtdNotation`, `Instruction`, `WhiteSpace`, `QuotedText`, `EndTag`, and `Error`.
@@ -37,13 +44,11 @@ The result is an implementation label, not an XML tag name. For example, a chara
 
 Use the enumeration from ElementType for branches and persisted logic. Treat ElementTypeName as display text because it is coupled to the vendor's table and does not carry namespace, path or schema information.
 
-The returned `UTF8String` is exposed as PascalScript `AnsiString`. Every current label is ASCII, so no code-page ambiguity arises for these values.
+The returned `UTF8String` is exposed as Velox Scripting `AnsiString`. Every current label is ASCII, so no code-page ambiguity arises for these values.
 
 The method has no side effects or allocation ownership for the caller. A stale node reference remains unsafe.
 
-The example is source-reviewed only; no node was inspected at runtime.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - fixed element-type name table.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - standard XML information-item terminology for comparison.

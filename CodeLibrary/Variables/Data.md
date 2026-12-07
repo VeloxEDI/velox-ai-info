@@ -35,9 +35,8 @@ A database-oriented name does not guarantee the current VxData base-table schema
 - Query helpers normally request the complete result, copy it into client memory and detach/close the provider-side SQL dataset. Large or binary results therefore consume action-process memory.
 - All references to the same object observe one shared schema, cursor, filter, index and edit state. Nested code can move or recreate the dataset.
 - `Append`, `Edit`, `Post` and `Delete` change the client dataset. `Post` alone is not proof that an external database, file, API or transaction was updated.
-- Helper functions may catch and log query or creation failures, leaving a dataset inactive or reset. Invalid field, conversion and state operations can still raise Delphi dataset exceptions.
+- Helper functions may catch and log query or creation failures, leaving a dataset inactive or reset.
 - Action cleanup closes the friendly datasets. Velox owns them: scripts must not free them or retain their fields, rows or references beyond the action.
-- The datasets are not thread-safe. Do not pass them to asynchronous work or concurrently mutate them.
 
 ## Aliases and independence
 

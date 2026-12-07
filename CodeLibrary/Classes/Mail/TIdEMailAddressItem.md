@@ -15,10 +15,16 @@ TIdEMailAddressItem = class(TCollectionItem)
 ### Example
 
 ```Delphi
-procedure AddRecipient(const Recipients: TIdEMailAddressList);
+procedure ScriptEvent(var Value: variant);
 var
   Recipient: TIdEMailAddressItem;
+  Recipients: TIdEMailAddressList;
 begin
+  // Represents one collection-owned mail address through independent raw address/name fields and permissive parsed or formatted views.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  Recipients := Email.Recipients;
+  if Recipients = nil then Exit;
   Recipient := Recipients.Add;
   Recipient.Address := 'integration@example.invalid';
   Recipient.Name := 'Integration Queue';
@@ -36,6 +42,7 @@ Normal items are owned by a [`TIdEMailAddressList`](TIdEMailAddressList.md), com
 The `Collection`, `Index` and `ID` properties describe its position in the address list. Do not retain an item after clearing or freeing its list, and do not free an item independently.
 
 ### Additional Technical Info
+
 `TIdEMailAddressItem` stores one address entry. Velox exposes the raw [`Address`](TIdEMailAddressItem/Properties/Address.md) and [`Name`](TIdEMailAddressItem/Properties/Name.md) fields, the combined parsed/formatted [`Text`](TIdEMailAddressItem/Properties/Text.md) view, and derived [`User`](TIdEMailAddressItem/Properties/User.md) and [`Domain`](TIdEMailAddressItem/Properties/Domain.md) views.
 
 The class parses and formats legacy Internet mail-header syntax, but it is not an address validator. It does not verify mailbox existence, DNS, permitted domain labels, RFC length limits, internationalized-domain conversion, SMTPUTF8 support or deliverability. Raw setters accept empty and malformed strings.
@@ -56,11 +63,9 @@ Collections copy items through `Assign`, which copies only `Address` and `Name`.
 
 The raw fields and custom setters do not call the inherited collection `Changed` notification. Editing `Address`, `Name`, `Text`, `User` or `Domain` can therefore mutate a list-owned item without notifying its owner or observers that expect standard `TCollectionItem` setter behavior.
 
-All state is mutable and not thread-safe. Parsing and formatting are O(n) for typical input but repeatedly concatenate managed strings and can allocate more than the final text. Impose sensible length limits before accepting external header data.
+Impose sensible length limits before accepting external header data.
 
-The source-reviewed example uses `Add`, then sets raw fields deliberately. The `.invalid` domain makes it non-deliverable; no mail operation was executed.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdEMailAddress.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - implementation source for the item parser and formatter used by Velox.
 - [RFC 5322 section 3.4: Address Specification](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4) - normative mailbox/address-list syntax; the Indy parser is deliberately more permissive in places.

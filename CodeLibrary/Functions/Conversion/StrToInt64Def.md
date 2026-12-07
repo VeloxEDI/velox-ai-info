@@ -19,10 +19,15 @@ function StrToInt64Def(S: string; def: Int64): Int64;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := StrToInt64Def('missing', 0);  // 0
+  // Use the text from the incoming record.
+  InputText := 'missing';
+  Value := StrToInt64Def(InputText, 0);  // 0
 end;
 ```
 
@@ -43,47 +48,28 @@ The parsed signed 64-bit value, or `def` after a conversion failure. A return eq
 
 **Errors**
 
-Normal `Val` conversion failures return `def`. Unexpected allocation or runtime failures are not part of the fallback contract and can still propagate.
+Normal `Val` conversion failures return `def`.
 
 **Usage notes**
 
 Choose `def` outside the valid business domain where possible, even though every `Int64` remains syntactically convertible. If the application must distinguish invalid text from that sentinel, validate separately rather than comparing only the return.
 
 ### Additional Technical Info
-`StrToInt64Def` parses signed decimal or Delphi-style hexadecimal text into `Int64`, returning `def` when conversion fails. It shares [`StrToInt64`](StrToInt64.md)'s parser and range but suppresses its ordinary conversion exception.
 
-The example is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-With PascalScript `Int64` support enabled, runtime dispatch case 41 passes the script string and stack `Int64` fallback to Delphi `System.SysUtils.StrToInt64Def`. The terminal calls `Val` with an `Int64` destination and substitutes `def` whenever the returned error position is non-zero.
+`StrToInt64Def` parses signed decimal or hexadecimal text into `Int64`, returning `def` when conversion fails. It shares [`StrToInt64`](StrToInt64.md)'s parser and range but suppresses its ordinary conversion exception.
 
 **Edge cases and quirks**
 
 - The fallback covers both malformed input and signed 64-bit overflow/underflow.
 - Decimal points, grouping characters and partially valid tokens fail as a whole.
-- Delphi's hexadecimal form is bit-pattern oriented for the signed destination. High-bit-set 16-digit values can produce negative results rather than the fallback; more than 16 hexadecimal digits fail.
+- hexadecimal form is bit-pattern oriented for the signed destination. High-bit-set 16-digit values can produce negative results rather than the fallback; more than 16 hexadecimal digits fail.
 - `def` can equal a legitimately parsed value. This API deliberately provides no success flag.
-- Free Pascal exposes the same high-level fallback shape, but its accepted prefixes and whitespace rules are dialect-specific.
-- The function is present in the current Velox build because PascalScript 64-bit integer support is enabled.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Linear in input length with no locale lookup or shared state.
+- The function is present in the current Velox build because Velox Scripting 64-bit integer support is enabled.
 
 **Related entries**
 
 - [`StrToInt64`](StrToInt64.md) raises on the same conversion failures.
 - [`StrToIntDef`](StrToIntDef.md) provides a 32-bit fallback conversion.
 - [`StrToUInt64Def`](StrToUInt64Def.md) covers the unsigned 64-bit range.
-
-**External references**
-
-- [Free Pascal `StrToInt64Def`](https://www.freepascal.org/daily/doc/rtl/sysutils/strtoint64def.html) - compatible fallback reference with dialect-specific parser details.
-- [Embarcadero `System.SysUtils.StrToInt64Def`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StrToInt64Def) - the exact Delphi terminal called by PascalScript.
 
 <small>Created 2026-07-15</small>

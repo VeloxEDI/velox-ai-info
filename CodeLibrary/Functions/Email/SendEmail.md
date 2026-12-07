@@ -18,12 +18,14 @@ function SendEmail(const aTo, aFrom, aFromName, aSubject, aMessageHTML: string; 
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Attachments: array of string;
   Sent: Boolean;
 begin
+  // Builds and sends an HTML email through Velox's configured email service with explicit sender details and optional file attachments.
   SetLength(Attachments, 0);
 
   Sent := SendEmail(
@@ -68,22 +70,19 @@ end;
 
 - Inactive sending, missing non-relay host and missing sender are logged and return `False`.
 - Missing or unreadable attachments can be silently omitted.
-- Address parsing, setup/object creation, DNS, file races, certificate/key loading, OAuth, authentication, MIME, network and SMTP/relay exceptions propagate to the script. There is no retry.
+There is no retry.
 
 ### Additional Technical Info
+
 `SendEmail` sends an HTML email to a To list using explicit sender inputs and an optional array of file attachments. It is a convenience wrapper over `SendEmailCC`; it supplies empty CC and BCC values, then uses exactly the same General Setup, message construction and SMTP/direct-relay path.
 
-The addresses in the example use the reserved `.invalid` domain and the attachment array is empty. Do not run it until `OverrideEmail` and all email settings have been reviewed: a configured override can reroute the message to a real address. The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-The scripter registers `TvxScripter.SendEmail` directly. Its complete body calls:
+The addresses in the example use the reserved `.invalid` domain and the attachment array is empty. Do not run it until `OverrideEmail` and all email settings have been reviewed: a configured override can reroute the message to a real address.
 
 ```text
 SendEmailCC(aTo, '', '', aFrom, aFromName, aSubject, aMessageHTML, aAttachment)
 ```
 
-`SendEmailCC` then creates a `TvxEmail`, snapshots General Setup under its lock, constructs the Indy message, adds each non-empty attachment and calls `TvxEmail.Send`. The terminal selects configured `TIdSMTP` connect/send/disconnect behaviour or `TIdSMTPRelay` direct-relay behaviour and frees all per-call objects in a `finally` block.
+`SendEmailCC` then creates a `TvxEmail`, snapshots General Setup under its lock, constructs the Indy message, adds each non-empty attachment and calls `TvxEmail.Send`.
 
 **Behaviour**
 
@@ -97,7 +96,7 @@ SendEmailCC(aTo, '', '', aFrom, aFromName, aSubject, aMessageHTML, aAttachment)
 
 - `SendEmail` does not call `IsEmailValid`. Recipient and sender strings reach Indy/configuration checks without the Code Library validation pattern.
 - An empty `aTo` with an empty `AdminEmail` is not rejected immediately. The downstream SMTP/relay operation can raise for the missing recipient.
-- Each attachment is included only if `FileExists` succeeds and Indy attachment construction does not raise. The attachment helper swallows its own exceptions, and this wrapper ignores its result, so the message can be sent successfully without an expected file.
+- Each attachment is included only if [`FileExists`](../File/FileExists.md) succeeds and Indy attachment construction does not raise. The attachment helper swallows its own exceptions, and this wrapper ignores its result, so the message can be sent successfully without an expected file.
 - When peer verification is enabled, a failed library preverification check stops the TLS handshake and is logged with its depth and error.
 - The email client uses the client-key password from General Setup when the TLS library requests it. Direct relay and authenticated SMTP have separate connection paths.
 - Relay status keeps only whether the latest callback action reports an exception, rather than a per-recipient result history.
@@ -107,9 +106,7 @@ SendEmailCC(aTo, '', '', aFrom, aFromName, aSubject, aMessageHTML, aAttachment)
 
 Reads General Setup and any nominated attachment files. Depending on configuration, it can resolve DNS, obtain an OAuth token, open SMTP/SSL/TLS connections, send an external message and write selected configuration/authentication failures to the Velox log.
 
-**Performance and concurrency**
-
-The call is synchronous and may block on file, DNS, OAuth and network work. It creates independent message and SMTP/relay objects for each call, but concurrent executions can still send duplicate messages or read different setup/file snapshots. Attachment and encoded-message size governs memory and network use; the connection intercept also retains protocol text in memory for the per-call object's lifetime. No size, timeout or retry argument is exposed.
+No size, timeout or retry argument is exposed.
 
 **Remarks**
 

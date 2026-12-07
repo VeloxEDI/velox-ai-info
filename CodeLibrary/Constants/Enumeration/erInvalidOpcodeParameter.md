@@ -1,6 +1,6 @@
 ---
 title: erInvalidOpcodeParameter
-description: "Indicates that a recognised PascalScript bytecode operation contains an unsupported or invalid selector or operand."
+description: "erInvalidOpcodeParameter indicates that a recognised Velox scripting bytecode operation contains an unsupported or invalid selector or operand."
 sidebar_position: 27
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erInvalidOpcodeParameter = 6
 ### Example
 
 ```Delphi
-function IsInvalidBytecodeOperand(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erInvalidOpcodeParameter;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erInvalidOpcodeParameter;
 end;
 ```
 
@@ -30,7 +31,8 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Invalid Opcode Parameter`. Automatic producer sites do not include the bad selector or operand in `Param`.
 
 ### Additional Technical Info
-`erInvalidOpcodeParameter` is member ordinal 6 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 27 is alphabetical navigation metadata and is not its enumeration value.
+
+`erInvalidOpcodeParameter` is member ordinal 6 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 27 is alphabetical navigation metadata and is not its enumeration value.
 
 `erInvalidOpcodeParameter` means the outer bytecode operation was recognised but a subordinate operation code, comparison selector, conversion/cast selector or other encoded operand was not valid for that instruction. The runtime emits it from several operator and dispatch switch defaults.
 It is distinct from [`erInvalidOpcode`](erInvalidOpcode.md), where the primary operation byte itself is unknown, and from [`ErTypeMismatch`](ErTypeMismatch.md), where the encoded operation is valid but the runtime values/types are incompatible.
@@ -52,9 +54,5 @@ It is distinct from [`erInvalidOpcode`](erInvalidOpcode.md), where the primary o
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

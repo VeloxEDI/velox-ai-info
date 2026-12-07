@@ -15,9 +15,16 @@ xeInstruction = 13
 ### Example
 
 ```Delphi
-function IsProcessingInstruction(Node: TXMLNode): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
-  Result := (Node <> nil) and (Node.ElementType = xeInstruction);
+  // XeInstruction identifies a general Velox XML processing-instruction node and its raw payload between the opening and closing delimiters.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
+  Value := (Node <> nil) and (Node.ElementType = xeInstruction);
 end;
 ```
 
@@ -26,6 +33,7 @@ end;
 `xeInstruction` identifies a general Velox XML processing-instruction node and its raw payload between the opening and closing delimiters.
 
 ### Additional Technical Info
+
 `xeInstruction` identifies a general XML processing instruction parsed from `<?...?>`, except `<?xml ...?>` and `<?xml-stylesheet ...?>`, which NativeXML classifies as [`xeDeclaration`](xeDeclaration.md) and [`xeStylesheet`](xeStylesheet.md).
 
 The concrete instruction class uses the fixed diagnostic `Name` `PI`. Its `Value` is the raw payload after `<?` and before `?>`, including the processing-instruction target and any associated data. Do not assume that `Name` contains the target.
@@ -34,7 +42,7 @@ Raw traversal can expose this node, while element-only accessors exclude it. The
 
 NativeXML stores the instruction; it does not execute it. The node is borrowed from the document and becomes invalid after clear, reload or destruction.
 
-**External references**
+**Further reading**
 
 - [W3C XML processing instructions](https://www.w3.org/TR/xml/#sec-pi)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)

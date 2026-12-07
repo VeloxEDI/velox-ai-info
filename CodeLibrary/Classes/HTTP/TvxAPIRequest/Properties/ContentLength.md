@@ -13,6 +13,7 @@ property ContentLength: Integer read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -30,7 +31,8 @@ end;
 `ContentLength` returns the current request-body stream size narrowed from Velox Int64 to a range-checked scripting Integer.
 
 ### Additional Technical Info
-Despite the inherited WebBroker name, this implementation does not return the original `Content-Length` header. The Indy bridge formats `FContentStream.Size`, parses that text to native Int64 and the Velox property helper assigns it to PascalScript `Integer`.
+
+Despite the inherited WebBroker name, this implementation does not return the original `Content-Length` header. The Indy bridge formats `FContentStream.Size`, parses that text to native Int64 and the Velox property helper assigns it to Velox Scripting `Integer`.
 
 The result is therefore the current body stream size after Indy has read/prepared the request. It can describe a chunked request or a bridge-created form/unparsed-parameter stream even when no original `Content-Length` field existed. If script/native code changes the stream size through [`Content`](Content.md), a later `ContentLength` read changes too.
 
@@ -40,10 +42,8 @@ This value is useful as a current-size guard, not as proof that the transport wa
 
 Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`. Reading this property does not allocate a body copy, but subsequent whole-body helpers do.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebRequest.ContentLength`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebRequest.ContentLength)
-- [Embarcadero DocWiki: `System.Classes.TStream.Size`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Size)
 - [RFC 9110 section 8.6: Content-Length](https://www.rfc-editor.org/rfc/rfc9110#section-8.6)
 
 <small>Created 2026-07-15</small>

@@ -15,9 +15,15 @@ property TextPartCount: Integer read;
 ### Example
 
 ```Delphi
-procedure ReadTextPartCount(const Parts: TIdMessageParts;
-  var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Parts: TIdMessageParts;
 begin
+  // TextPartCount returns the cached number of parts whose PartType was mptText during the most recent CountParts scan.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  Parts := Email.MessageParts;
+  if Parts = nil then Exit;
   Parts.CountParts;
   Value := Parts.TextPartCount;
 end;
@@ -28,15 +34,14 @@ end;
 `TextPartCount` returns the cached number of parts whose `PartType` was mptText during the most recent CountParts scan.
 
 ### Additional Technical Info
+
 `TextPartCount` returns the collection's cached text-part count. [`CountParts`](../Methods/CountParts.md) resets the cache and increments it once for every item whose virtual `PartType` returns `mptText`.
 
 Reading the property does not scan the collection. The cache initially contains zero and can be stale after additions, removals, assignments or metadata changes. Refresh immediately before reading when the result drives logic.
 
 Classification is based on the native runtime class's `PartType`, not MIME `ContentType`. A text part can therefore count as text even when its headers contain a surprising or malformed media type. A nonempty Content-ID also contributes to Indy's separate hidden related-part count without removing it from this count.
 
-The read is constant-time and side-effect free. Refresh is O(Count), non-transactional and not thread-safe. The source-reviewed example uses the required refresh-before-read pattern and was not runtime-tested.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessageParts`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - cached field, property and classification loop.
 

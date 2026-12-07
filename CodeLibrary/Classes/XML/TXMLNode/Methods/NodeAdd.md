@@ -15,15 +15,19 @@ function NodeAdd(ANode: TXMLNode): Integer;
 ### Example
 
 ```Delphi
-procedure AddStatus(Xml: TNativeXML);
+procedure ScriptEvent(var Value: variant);
 var
   StatusNode: TXMLNode;
   NodeIndex: Integer;
+  SampleXml: TNativeXML;
 begin
-  if Xml.Root = nil then Exit;
+  // NodeAdd appends a node to a container's owning raw-node list and sets Parent without defensive ownership or cycle checks.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  if SampleXml.Root = nil then Exit;
 
-  StatusNode := Xml.NodeNewText('Status', 'Ready');
-  NodeIndex := Xml.Root.NodeAdd(StatusNode);
+  StatusNode := SampleXml.NodeNewText('Status', 'Ready');
+  NodeIndex := SampleXml.Root.NodeAdd(StatusNode);
   // StatusNode is now owned by Xml.Root; do not Free it.
 end;
 ```
@@ -33,6 +37,7 @@ end;
 `NodeAdd` appends a node to a container's owning raw-node list and sets Parent without defensive ownership or cycle checks.
 
 ### Additional Technical Info
+
 `NodeAdd` appends `ANode` to a concrete NativeXML container's raw owning list, sets `ANode.Parent` to the receiver and returns the zero-based raw-list index. Ordinary element nodes are containers. A non-container node uses the base implementation and raises `Cannot add node`.
 
 Passing nil to a container returns `-1` and makes no change. A successful result counts every node kind, not just elements, so it need not equal `ElementCount - 1`.
@@ -49,9 +54,7 @@ Although the native comment says attributes should be placed before other nodes,
 
 The method performs no XML name, hierarchy, namespace, schema or document-element validation. A mutation is immediate and has no rollback if later processing fails. Stored child/sibling references and iteration order can change.
 
-The example is source-reviewed only; no node was allocated or attached.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - owning node-list and Parent assignment implementation.
 - [W3C XML document structure](https://www.w3.org/TR/xml/#sec-documents) - XML structural constraints that NodeAdd itself does not enforce.

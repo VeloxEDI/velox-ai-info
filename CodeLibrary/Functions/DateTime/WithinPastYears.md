@@ -17,6 +17,7 @@ Function WithinPastYears( const ANow, AThen : TDateTime; const AYears : Integer)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -46,16 +47,11 @@ end;
 
 The result is symmetric. A 365-day common-year interval contains 0 complete approximate years and therefore passes a limit of 0; a 366-day leap-year interval contains 1. This is duration arithmetic, not an age or anniversary calculation.
 
-**Errors**
-
-Velox does not catch conversion or arithmetic errors produced by invalid/non-representable values.
-
 ### Additional Technical Info
+
 Reports whether two encoded date/time values are no more than `AYears` complete approximate years apart. An approximate year is fixed at 365.25 days; calendar anniversaries, leap-day adjustment and matching month/day fields are not used.
 
-**Implementation**
-
-Velox binds directly to `System.DateUtils.WithinPastYears`. `YearsBetween` converts both values to millisecond timestamps, takes the absolute difference and divides it by `Round(86,400,000 * 365.25)`, or 31,557,600,000 milliseconds. Integer division floors that count before the inclusive comparison.
+`YearsBetween` converts both values to millisecond timestamps, takes the absolute difference and divides it by `Round(86,400,000 * 365.25)`, or 31,557,600,000 milliseconds. Integer division floors that count before the inclusive comparison.
 
 **Edge cases and quirks**
 
@@ -63,21 +59,12 @@ Velox binds directly to `System.DateUtils.WithinPastYears`. `YearsBetween` conve
 - Use `IncYear` and explicit date comparison when calendar-anniversary semantics are required.
 - Negative limits return `False`, even for equal inputs.
 - Inputs are millisecond-normalised, but no timezone/daylight-saving rules are applied.
-- Free Pascal documents the same approximate family. Velox exposes only Delphi's three-argument predicate and follows the installed 365.25-day constant.
-
-**Performance and concurrency**
-
-The operation is constant-time integer arithmetic, allocation-free and independent of shared Velox state.
+Velox exposes only three-argument predicate and follows the installed 365.25-day constant.
 
 **Related entries**
 
 - [`YearsBetween`](YearsBetween.md) — returns the complete approximate-year count used here.
 - [`YearSpan`](YearSpan.md) — returns a fractional approximate-year span through raw arithmetic.
 - [`IncYear`](IncYear.md) — shifts a date by calendar years with different leap-day behaviour.
-
-**External references**
-
-- [Free Pascal: `WithinPastYears`](https://www.freepascal.org/docs-html/rtl/dateutils/withinpastyears.html)
-- [Embarcadero DocWiki: `System.DateUtils.WithinPastYears`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.WithinPastYears)
 
 <small>Created 2026-07-15</small>

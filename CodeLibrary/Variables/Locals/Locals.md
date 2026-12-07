@@ -19,9 +19,11 @@ Locals: TvxVariableList
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Locals exposes the action-owned, case-insensitive named TvxVariableList shared with action scripts and linked child flows.
   Locals['BatchReference'].AsString := 'EXAMPLE';
   Value := Locals['BatchReference'].AsString;
 end;
@@ -42,6 +44,7 @@ API action setup can populate Locals from request query fields through `SetLocal
 `ExecuteFlow` and subaction paths assign the parent's variable-list contents to the child. The code treats those variables as parent-owned: subaction cleanup closes datasets but deliberately avoids nulling the values, then the child clears its borrowed list after execution. Child changes can therefore be visible to the parent and retry timing matters.
 
 ### Additional Technical Info
+
 `Locals` exposes the current `TvxActionMan.FLocals` list. It provides named variables shared by scripts operating in that action context.
 
 | Property | Detail |
@@ -60,20 +63,11 @@ API action setup can populate Locals from request query fields through `SetLocal
 - `RemoveVariable` and `FreeAllVariables` free objects and can invalidate references held by other scripts/borrowed child lists. Avoid them in ordinary flow logic.
 - Dataset values are closed during cleanup; retaining their fields/cursors is unsafe.
 
-**Concurrency and safety**
-
-List search/create and individual variable get/set paths use locks, but multi-step read/modify/write is not atomic. Locals are action coordination state, not a lock, queue or transaction. Do not store secrets or cross-tenant state, pass mutable references asynchronously, or rely on a value surviving cleanup/restart.
-
 **Related entries**
 
 - [`TvxVariableList`](../../Classes/Config/TvxVariableList.md) documents list operations.
 - [`TvxVariable`](../../Classes/Config/TvxVariable.md) documents typed views and optional dataset state.
 - [`Local1`](Local1.md) through [`Local10`](Local10.md) are separate scripter-field Variants.
 - [`Locals`](../Locals.md) compares both local-state models.
-
-**External references**
-
-- [Embarcadero: Variant Types (Delphi)](https://docwiki.embarcadero.com/RADStudio/Athens/en/Variant_Types_%28Delphi%29) explains `Null` and runtime conversion behaviour.
-- [Free Pascal Reference Guide: Variant types](https://www.freepascal.org/docs-html/current/ref/ref.html) provides compatibility context; Velox uses Delphi.
 
 <small>Created 2026-07-15</small>

@@ -14,13 +14,12 @@ keywords:
   - numeric
 ---
 
-The Format group turns typed values into text using Delphi masks or Velox wrappers. It covers placeholder-based argument formatting, numeric and currency masks, date/time tokens, and two Microsoft-SQL-oriented date/time literal helpers.
+The Format group turns typed values into text using masks or Velox wrappers. It covers placeholder-based argument formatting, numeric and currency masks, date/time tokens, and two Microsoft-SQL-oriented date/time literal helpers.
 
 ## Common tasks
 
 - Use [`Format`](Format/Format.md) or [`vxFormat`](Format/vxFormat.md) for placeholder-based text assembled from an open argument array; compare their locale-settings paths before choosing.
 - Use [`FormatFloat`](Format/FormatFloat.md), [`vxFormatFloat`](Format/vxFormatFloat.md) or [`vxFormatCurr`](Format/vxFormatCurr.md) for explicit numeric masks and the documented value type.
-- Use [`FormatDateTime`](Format/FormatDateTime.md) or [`vxFormatDateTime`](Format/vxFormatDateTime.md) for Delphi date/time tokens.
 - Use [`SQLDateTime`](Format/SQLDateTime.md) and [`SQLDateTimeString`](Format/SQLDateTimeString.md) only when their exact SQL text and zero-value convention match the target.
 
 ## Locale and determinism

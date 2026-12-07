@@ -35,7 +35,8 @@ end;
 `TCollectionItem` represents a normally collection-owned persistent item with collection-scoped identity, live ordering and display naming.
 
 ### Additional Technical Info
-`TCollectionItem` is Delphi's base for persistent objects managed by a typed collection. Velox exposes it because visible domain classes, including mail address and message-part items, inherit its collection membership, [`ID`](TCollectionItem/Properties/ID.md), [`Index`](TCollectionItem/Properties/Index.md) and [`DisplayName`](TCollectionItem/Properties/DisplayName.md) behavior.
+
+`TCollectionItem` is base for persistent objects managed by a typed collection. Velox exposes it because visible domain classes, including mail address and message-part items, inherit its collection membership, [`ID`](TCollectionItem/Properties/ID.md), [`Index`](TCollectionItem/Properties/Index.md) and [`DisplayName`](TCollectionItem/Properties/DisplayName.md) behavior.
 
 In ordinary use, obtain a concrete descendant from its host collection and treat it as borrowed. A compatible collection inserts the item, assigns an ID, reports it through a zero-based position and owns its lifetime. Clearing or destroying the collection frees its attached items. Freeing a borrowed item yourself removes and destroys it immediately and can invalidate other code that expects the host collection to retain it.
 
@@ -48,12 +49,5 @@ The registered virtual [`Create`](TCollectionItem/Methods/Create.md) accepts a h
 The base display name is the runtime class name. Assigning it on the base class stores nothing and only notifies an attached collection. Concrete descendants can override both accessors, so their displayed text and validation may differ.
 
 Collection operations are mutable, synchronous and unsynchronised. Looking up `Index` searches the collection linearly; reordering/removal also shifts array elements. Do not cache indexes across edits, retain an item after owner destruction, or share collection state across concurrent Velox flows.
-
-The source-reviewed example intentionally demonstrates the exceptional detached-base case and frees it. It was not executed by the documentation workflow.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Classes.TCollectionItem`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TCollectionItem) - authoritative Delphi class contract.
-- [Free Pascal: `TCollectionItem`](https://www.freepascal.org/docs-html/rtl/classes/tcollectionitem.html) - compatible ownership overview; Velox follows current Delphi implementation details where the dialects differ.
 
 <small>Created 2026-07-15</small>

@@ -15,9 +15,13 @@ varCurrency = 6
 ### Example
 
 ```Delphi
-function HasCurrencyStorage(const Value: Variant): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  SampleValue: Variant;
 begin
-  Result := (VarType(Value) and varTypeMask) = varCurrency;
+  // VarCurrency identifies a Variant Currency value stored as a signed 64-bit integer scaled by 10,000 for exact four-decimal arithmetic.
+  SampleValue := Value;
+  Value := (VarType(SampleValue) and varTypeMask) = varCurrency;
 end;
 ```
 
@@ -26,9 +30,10 @@ end;
 `varCurrency` identifies a Variant Currency value stored as a signed 64-bit integer scaled by 10,000 for exact four-decimal arithmetic.
 
 ### Additional Technical Info
-`varCurrency` is the base [`TVarType`](../../Types/DataTypes/TVarType.md) code `$0006`. The payload is Delphi `Currency`: a signed 64-bit integer scaled by 10,000, giving exact storage to four decimal places over approximately -922 trillion to +922 trillion.
 
-This representation is usually safer than binary floating point for monetary values that fit its range and scale. It is not an arbitrary-precision decimal and cannot preserve more than four fractional digits. Conversion from `Double`, text or database decimal values can round, overflow or reject according to Delphi Variant conversion rules.
+`varCurrency` is the base [`TVarType`](../../Types/DataTypes/TVarType.md) code `$0006`. The payload is `Currency`: a signed 64-bit integer scaled by 10,000, giving exact storage to four decimal places over approximately -922 trillion to +922 trillion.
+
+This representation is usually safer than binary floating point for monetary values that fit its range and scale. It is not an arbitrary-precision decimal and cannot preserve more than four fractional digits. Conversion from `Double`, text or database decimal values can round, overflow or reject according to Velox Variant conversion rules.
 
 **Integration guidance**
 
@@ -38,13 +43,5 @@ This representation is usually safer than binary floating point for monetary val
 - Null/Empty and text parsing require explicit policy. Locale-sensitive text conversion is unsuitable for a machine interchange format unless the locale is governed.
 
 The raw code can also include array/by-reference flags. [`VarType`](../../Functions/Variant/VarType.md) itself performs no conversion; mask to inspect the base type.
-
-The example is source-reviewed only; no monetary conversion or calculation was executed.
-
-**External references**
-
-- [Embarcadero `Currency`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Currency)
-- [Embarcadero Variant type-code table](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variant.Type)
-- [Free Pascal `varCurrency`](https://www.freepascal.org/docs-html/rtl/system/varcurrency.html)
 
 <small>Created 2026-07-15</small>

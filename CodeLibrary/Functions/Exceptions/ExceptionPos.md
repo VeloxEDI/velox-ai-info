@@ -1,6 +1,6 @@
 ---
 title: "ExceptionPos"
-description: "Returns the active exception handler's low-level position value, normally an internal sentinel inside a handler."
+description: "ExceptionPos returns the active exception handler's low-level position value."
 sidebar_position: 2
 classification: public
 status: review-required
@@ -20,6 +20,7 @@ function ExceptionPos: Cardinal;
 ```
 
 ### Example
+
 **Exception API reference only — not a recommended generated-script failure pattern.** These APIs remain documented accurately. Generated Velox scripts must use [LogError with explicit stop/propagation](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md).
 
 ```Delphi velox-role="api-reference" reason="Demonstrates exception API semantics; not a generated-script recommendation"
@@ -60,19 +61,14 @@ There is no invalid-state error and no stable sentinel intended for application 
 Use the Velox compilation or runtime log when you need an actionable source location. Log `ExceptionType` and the formatted exception text for script-level diagnostics; treat `ExceptionPos` as an diagnostic value only.
 
 ### Additional Technical Info
-`ExceptionPos` exposes the current PascalScript executor's low-level position field. Despite its name, the value returned from inside an active `except` handler is normally an internal handler-state sentinel, not the bytecode position at which the failure occurred and not a source line or column.
 
-The example deliberately treats the value as opaque. It is source-reviewed and was not executed by the documentation workflow.
+`ExceptionPos` exposes the current Velox Scripting executor's low-level position field. Despite its name, the value returned from inside an active `except` handler is normally an internal handler-state sentinel, not the bytecode position at which the failure occurred and not a source line or column.
 
-**Implementation**
+With an active exception frame, `LastExPos` returns that frame's `ExceptOffset`.
+On transfer into the frame's `except` block, the runtime first sets `ExceptOffset` to `InvalidVal - 1` to mark the handler as entered.
+Without a frame, `LastExPos` returns the executor's `ExPos`, which is set to the VM instruction position when an error is first routed through `CMD_Err3`.
 
-The compiler registers `ExceptionPos` as a PascalScript built-in. Runtime dispatch calls `TPSExec.LastExPos` and writes its 32-bit result to the script stack:
-
-1. With an active exception frame, `LastExPos` returns that frame's `ExceptOffset`.
-2. On transfer into the frame's `except` block, the runtime first sets `ExceptOffset` to `InvalidVal - 1` to mark the handler as entered.
-3. Without a frame, `LastExPos` returns the executor's `ExPos`, which is set to the VM instruction position when an error is first routed through `CMD_Err3`.
-
-The included PascalScript runtime disables Delphi range and overflow checking. Its internal `InvalidVal` is `Cardinal(-1)` (`$FFFFFFFF`), so the entered-handler marker has the 32-bit pattern `$FFFFFFFE` (4294967294 when viewed as `Cardinal`). These are implementation sentinels, not public source coordinates.
+The included Velox Scripting runtime disables Velox range and overflow checking. Its internal `InvalidVal` is `Cardinal(-1)` (`$FFFFFFFF`), so the entered-handler marker has the 32-bit pattern `$FFFFFFFE` (4294967294 when viewed as `Cardinal`).
 
 **Edge cases and quirks**
 
@@ -85,9 +81,7 @@ The included PascalScript runtime disables Delphi range and overflow checking. I
 
 None. It reads the current executor or top handler frame.
 
-**Performance and concurrency**
-
-The lookup is constant-time. The value is tied to one executor's current control-flow state; it provides no synchronisation and must not be used to coordinate concurrent Flow work.
+The value is tied to one executor's current control-flow state; it provides no synchronisation and must not be used to coordinate concurrent Flow work.
 
 **Related entries**
 

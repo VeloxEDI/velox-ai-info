@@ -15,9 +15,17 @@ property Owner: TComponent read;
 ### Example
 
 ```Delphi
-function IsCallerOwned(const Item: TComponent): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Item: TComponent;
 begin
-  Result := Item.Owner = nil;
+  // Owner returns the component that owns and normally controls the lifetime of this TComponent.
+  Item := TComponent.Create(nil);
+  try
+    Value := Item.Owner = nil;
+  finally
+    Item.Free;
+  end;
 end;
 ```
 
@@ -41,35 +49,19 @@ Read-only `TComponent` reference or nil. The returned owner remains Velox-provid
 A nil receiver fails. A nil result is valid and must be checked before dereferencing.
 
 ### Additional Technical Info
-`Owner` is a script-visible property declared on hidden ancestor `TComponent`. Visible descendant classes inherit it even though `Classes/Common` is intentionally omitted from the Velox and Docusaurus Code Library menus.
 
-`Owner` identifies the Delphi component responsible for including this component in its ownership list and normally freeing it. Ownership is a lifetime relationship, not necessarily a visual parent or Velox hierarchy.
+`Owner` is a property declared on hidden ancestor `TComponent`. Visible descendant classes inherit it even though `Classes/Common` is intentionally omitted from the Velox and Docusaurus Code Library menus.
 
-**Implementation trace**
-
-The PascalScript helper reads Delphi `TComponent.Owner` directly. `Create(AOwner)` establishes it through owner insertion; native remove/insert operations can change it, but no setter is exposed here.
+`Owner` identifies the component responsible for including this component in its ownership list and normally freeing it. Ownership is a lifetime relationship, not necessarily a visual parent or Velox hierarchy.
 
 **Side effects and ownership**
 
 Read-only and no reference counting/lifetime extension. The returned pointer can become stale when the owner is destroyed.
-
-**Performance and concurrency**
-
-O(1). Ownership does not provide thread safety.
-
-**Remarks**
-
-This entry describes the installed Delphi Studio 37.0 terminal reached by the Velox-modified PascalScript registration. Free Pascal is linked for compatible Object Pascal context; where implementations differ, the traced Delphi behaviour above is authoritative. The example is source-reviewed and non-destructive except where the named operation is inherently destructive.
 
 **Related entries**
 
 - [`Create`](../Methods/Create.md) establishes owner relationships.
 - [`DestroyComponents`](../Methods/DestroyComponents.md) enforces owner-managed cleanup.
 - [`Components`](Components.md) exposes an owner's child list.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Classes.TComponent.Owner`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TComponent.Owner)
-- [Free Pascal: `TComponent.Owner`](https://www.freepascal.org/docs-html/rtl/classes/tcomponent.owner.html)
 
 <small>Created 2026-07-15</small>

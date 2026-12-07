@@ -19,6 +19,7 @@ Function PurgeFiles( const AFileMask : string; AOlderThanDays : word; aIgnoreErr
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -60,21 +61,16 @@ With strict errors, an absent extracted directory or failed delete raises. Every
 Use a narrowly scoped absolute mask, a deliberately chosen retention threshold, and operational logging around the call. Do not treat its count as confirmed deletion when `aIgnoreError=True`.
 
 ### Additional Technical Info
+
 `PurgeFiles` enumerates one directory using `AFileMask` and attempts to delete each matching non-directory entry whose converted modification time satisfies Velox's day-age formula.
 
-The example is fictional, source-reviewed and was not executed by the documentation workflow. A real call permanently deletes eligible files.
-
-**Implementation**
-
-Velox captures local `Date` (today at midnight), extracts the mask's directory, optionally checks it, then uses Delphi `FindFirst(AFileMask, faAnyFile)`, `FindNext` and `FindClose`. It excludes `.`/`..` and entries carrying `faDirectory`.
-
-For each remaining entry it computes:
+A real call permanently deletes eligible files.
 
 ```text
 Trunc(Date - FileDateToDateTime(SearchRec.Time)) + 1 > AOlderThanDays
 ```
 
-Eligible entries are passed to [`DeleteFile`](DeleteFile.md). A false delete raises only when `aIgnoreError=False`; the counter is incremented regardless when false is ignored. Any caught exception is replaced by a new generic `Exception` prefixed with the mask.
+A false delete raises only when `aIgnoreError=False`; the counter is incremented regardless when false is ignored.
 
 **Edge cases and quirks**
 
@@ -89,20 +85,12 @@ Eligible entries are passed to [`DeleteFile`](DeleteFile.md). A false delete rai
 
 Permanently deletes zero or more files. There is no recycle bin, transaction, rollback or audit callback in this helper.
 
-**Performance and concurrency**
-
-Linear in matches, with a metadata conversion and possible delete per file. Large/remote directories can block the script thread. Enumeration and deletion are not atomic.
+Large/remote directories can block the script thread.
 
 **Related entries**
 
 - [`DeleteFile`](DeleteFile.md) returns a Boolean for one path without Velox's count/wrapping logic.
 - [`vxDeleteFile`](vxDeleteFile.md) raises a Velox OS error for one failed deletion.
 - [`ExtractFilePath`](ExtractFilePath.md) defines the directory check input.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.FindFirst`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FindFirst)
-- [Embarcadero `System.SysUtils.FileDateToDateTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FileDateToDateTime)
-- [Free Pascal `FindFirst`](https://www.freepascal.org/docs-html/rtl/sysutils/findfirst.html) and [Free Pascal `FileDateToDateTime`](https://www.freepascal.org/docs-html/rtl/sysutils/filedatetodatetime.html) - compatible API context; the age formula/error/count behavior is Velox-owned.
 
 <small>Created 2026-07-15</small>

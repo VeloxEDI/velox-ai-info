@@ -15,9 +15,10 @@ Event_NotifyIssueCompany = 23
 ### Example
 
 ```Delphi
-procedure SetEventType(var EventType: LongInt);
+procedure ScriptEvent(var Value: variant);
 begin
-  EventType := Event_NotifyIssueCompany;
+  // Use the event number in a numeric field.
+  Value := Event_NotifyIssueCompany;
 end;
 ```
 
@@ -26,6 +27,7 @@ end;
 `Event_NotifyIssueCompany` identifies Velox event type 23 for the company-side issue-notification routing intent.
 
 ### Additional Technical Info
+
 `Event_NotifyIssueCompany` is the sparse Velox event identifier `23` for the company-side issue-notification routing intent. Its paired canonical script token is [`Event_NotifyIssueCompany_String`](Event_NotifyIssueCompany_String.md), `NotifyIssueCompany`.
 
 [`GetEventTypeCode`](../../Functions/Velox/GetEventTypeCode.md) converts the number to the native product token `NotifyIssueCompany`; unknown numbers and Null return Null. [`GetEventTypeNum`](../../Functions/Velox/GetEventTypeNum.md) performs the reverse fixed lookup using case-insensitive, otherwise exact text.
@@ -34,6 +36,6 @@ The constant is a routing/category value, not an operation. Assigning it to a va
 
 The numeric ranges group product intents but are not arithmetic. Only the 21 documented event values are valid; do not derive another event by adding an offset. Validate externally supplied values and retain the applicable company/partner/POD context.
 
-Reading the constant is side-effect free. The example is source-reviewed only; no event was created or processed.
+Reading the constant is side-effect free.
 
 <small>Created 2026-07-15</small>

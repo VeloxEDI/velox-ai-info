@@ -1,6 +1,6 @@
 ---
 title: "ExceptionType"
-description: "Returns the TIFException value for the current PascalScript runtime exception."
+description: "ExceptionType returns the TIFException value for the current Velox scripting runtime exception."
 sidebar_position: 5
 classification: public
 status: review-required
@@ -20,11 +20,13 @@ function ExceptionType: TIFException;
 ```
 
 ### Example
+
 **Exception API reference only — not a recommended generated-script failure pattern.** These APIs remain documented accurately. Generated Velox scripts must use [LogError with explicit stop/propagation](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md).
 
 ```Delphi velox-role="api-reference" reason="Demonstrates exception API semantics; not a generated-script recommendation"
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ExceptionType returns the TIFException value for the current Velox scripting runtime exception.
   try
     RaiseException(erCustomError, 'Fictional validation failure');
   except
@@ -76,22 +78,19 @@ Use [`ExceptionToString`](ExceptionToString.md) for the exact display text. Some
 
 **Errors**
 
-There is no separate missing-state exception. An available but empty frame returns `ErNoError`; VM stack failures can still propagate.
+There is no separate missing-state exception.
 
 ### Additional Technical Info
-`ExceptionType` returns the PascalScript virtual machine's saved `TIFException` category. It identifies a runtime error code, not a Delphi exception class and not a script-visible exception object.
 
-The example handles only the deliberately expected custom category and re-raises anything else. It is source-reviewed and was not executed by the documentation workflow.
+`ExceptionType` returns the Velox Scripting virtual machine's saved `TIFException` category. It identifies a runtime error code, not a exception class and not a exception object.
 
-**Implementation**
+The compiler defines `TIFException` in the same order as the runtime's `TPSError` enumeration and registers `ExceptionType` as built-in dispatch 32.
 
-The compiler defines `TIFException` in the same order as the runtime's `TPSError` enumeration and registers `ExceptionType` as built-in dispatch 32. The runtime calls `TPSExec.LastEx`:
+If an exception-handler frame exists, it returns the top frame's `ExceptionData`.
+Otherwise it returns the executor-level `ExEx` field.
+Dispatch stores the enumeration ordinal as a 32-bit integer in the function result.
 
-1. If an exception-handler frame exists, it returns the top frame's `ExceptionData`.
-2. Otherwise it returns the executor-level `ExEx` field.
-3. Dispatch stores the enumeration ordinal as a 32-bit integer in the function result.
-
-When an error enters an `except` block, the VM copies the category to the handler frame and resets the executor-level `ExEx` to `ErNoError`. This is why the saved type remains readable from the active handler.
+When an error enters an `except` block, the VM copies the category to the handler frame and resets the executor-level `ExEx` to `ErNoError`.
 
 **Behaviour**
 
@@ -102,7 +101,7 @@ When an error enters an `except` block, the VM copies the category to the handle
 
 **Edge cases and quirks**
 
-- `TIFException` is PascalScript's VM error taxonomy. Delphi classes such as `EDivByZero` may be translated into one of these values, and several different native failures can therefore share a category.
+- `TIFException` is VM error taxonomy. classes such as `EDivByZero` may be translated into one of these values, and several different native failures can therefore share a category.
 - Host or imported-code exceptions can be caught, translated or logged at an event boundary rather than becoming a script-catchable value. The function does not guarantee that every process-level exception is visible in a script handler.
 - `ErNoError` means that the inspected frame/state has no saved VM error. It does not prove that prior Flow work succeeded or that earlier side effects were rolled back.
 - Enumeration ordinals are implementation data. Store the meaningful category/name when durable diagnostics are required rather than persisting the number.
@@ -110,10 +109,6 @@ When an error enters an `except` block, the VM copies the category to the handle
 **Side effects**
 
 None. The function reads the current executor or top handler frame.
-
-**Performance and concurrency**
-
-The lookup is constant-time and allocates no user-visible object. Exception state belongs to the current script executor and does not provide a lock or thread-safety boundary.
 
 **Remarks**
 

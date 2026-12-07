@@ -18,6 +18,7 @@ Procedure BreakStringTail(S: string; const aSep: string; var Head, Tail: string)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -44,9 +45,8 @@ end;
 The procedure overwrites both output variables and returns no value.
 
 ### Additional Technical Info
-`BreakStringTail` splits `S` at the first exact occurrence of `aSep`, discarding the separator. Its distinguishing rule is the no-match case: `Head` becomes empty and the complete original input is placed in `Tail`.
 
-The example is fictional and source-reviewed only.
+`BreakStringTail` splits `S` at the first exact occurrence of `aSep`, discarding the separator. Its distinguishing rule is the no-match case: `Head` becomes empty and the complete original input is placed in `Tail`.
 
 **Exact results**
 
@@ -58,7 +58,7 @@ The example is fictional and source-reviewed only.
 | `'ABC'`, separator `'::'` | `''` | `'ABC'` |
 | `'ABC'`, empty separator | `''` | `'ABC'` |
 
-The implementation uses literal, case-sensitive Delphi `Pos` and `Copy`. It does not interpret a regular expression, delimiter set, quoting or escape sequences, and only the first occurrence is consumed.
+The implementation uses literal, case-sensitive `Pos` and `Copy`. It does not interpret a regular expression, delimiter set, quoting or escape sequences, and only the first occurrence is consumed.
 
 Use [`BreakString`](BreakString.md) when the no-match input should be returned through `Head` instead.
 

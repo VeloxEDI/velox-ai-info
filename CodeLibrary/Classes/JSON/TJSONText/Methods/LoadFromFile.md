@@ -13,11 +13,13 @@ procedure LoadFromFile(const aFileName: String);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Document: TJSONObject;
 begin
+  // LoadFromFile reads JSON from a file and replaces the current value.
   Document := TJSONObject.Create;
   try
     Document.LoadFromFile('C:\Fictional\Inbound\payload.json');
@@ -33,6 +35,7 @@ end;
 `LoadFromFile` reads JSON from a file and replaces the current value. If the file is empty or the read or parse fails, the previous value has already been cleared.
 
 ### Additional Technical Info
+
 `LoadFromFile` opens `aFileName` through `TFileStream` using `fmOpenRead or fmShareDenyWrite`, passes that stream to the non-virtual ancestor [`LoadFromStream`](LoadFromStream.md), and always frees the file stream. Other readers can normally open the file, while writers are denied during this call.
 
 Opening happens before the receiver is erased. A missing/inaccessible file, sharing violation or open-time permission error therefore preserves existing children. After a successful open, the loader immediately calls the concrete receiver's `Erase`; empty input, decoding/parsing failure, nil/scalar result or copy failure occurs after prior content has been destroyed.
@@ -43,10 +46,8 @@ The reader detects five Unicode BOM forms and defaults BOM-less files to UTF-8, 
 
 Paths are resolved in the Velox process/service account and working-directory context. This method adds no allow-list, sandbox, path normalization policy, size limit or audit step. Use only trusted configured paths and avoid exposing arbitrary script/user input as `aFileName`. The entire parsed tree is held in memory.
 
-**External references**
+**Further reading**
 
-- [Embarcadero `TFileStream.Create`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TFileStream.Create)
-- [Free Pascal `TFileStream.Create`](https://www.freepascal.org/docs-html/rtl/classes/tfilestream.create.html) - analogous open/share context; Velox uses Delphi flags.
 - [RFC 8259 section 8.1: UTF-8 JSON](https://www.rfc-editor.org/rfc/rfc8259#section-8.1)
 
 <small>Created 2026-07-15</small>

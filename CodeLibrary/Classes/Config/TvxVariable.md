@@ -13,10 +13,12 @@ TvxVariable = class(TPersistent)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var WorkVar: TvxVariable;
 begin
+  // TvxVariable stores a named Variant with optional encryption, typed conversion aliases and an optional client dataset.
   WorkVar := Locals['WorkValue'];
   WorkVar.AsStringTrim := '  Example  ';
   Value := WorkVar.AsString;
@@ -28,6 +30,7 @@ end;
 `TvxVariable` stores a named Variant with optional encryption, typed conversion aliases and an optional client dataset.
 
 ### Additional Technical Info
+
 `TvxVariable` is Velox's named mutable Variant container. Variable lists, variable groups, Settings, Locals, Globals and AzureSecrets expose instances with different ownership/lifetime rules.
 
 The object owns a re-entrant monitor, an optional lazily created `TvxClientDataSet` and an internal Variant. Value, most aliases and dataset create/free operations lock the monitor, but returned datasets and object references remain usable after unlock and are not lifetime-protected.
@@ -40,7 +43,7 @@ Typed numeric/Boolean/date setters write the internal Variant directly, bypassin
 
 **Conversions and data**
 
-- String aliases use Delphi `VarToStr`; Trim variants remove leading/trailing spaces and control characters.
+- String aliases use [`VarToStr`](../../Functions/Variant/VarToStr.md); Trim variants remove leading/trailing spaces and control characters.
 - Float/Integer aliases catch failed Variant coercion and return zero; DateTime propagates failed conversion.
 - Boolean accepts Boolean values, nonzero ordinals, or exactly `True`/`true`; unsupported types can leave an undefined result.
 - SQL aliases create quoted SQL text, but their setters contain a lossy substring calculation and are not safe round-trip parsers.

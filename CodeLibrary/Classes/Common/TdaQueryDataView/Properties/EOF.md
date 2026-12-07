@@ -15,12 +15,19 @@ property EOF: Boolean read;
 ### Example
 
 ```Delphi
-procedure ProcessRows(const View: TdaSQLQueryDataView);
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaSQLQueryDataView;
 begin
+  // EOF reports whether the client cursor is at or beyond its last visible record and is the normal forward-loop boundary.
+  // Run in a Map event where Dataview is a database-backed view.
+  View := Dataview;
+  if View = nil then Exit;
+  Value := 0;
   View.First;
   while not View.EOF do
   begin
-    { process current row }
+    Value := Value + 1;  // Count this matching row.
     View.Next;
   end;
 end;
@@ -35,17 +42,11 @@ end;
 - Avoid retaining field references/values without copying them before the next movement.
 
 ### Additional Technical Info
+
 `EOF` is the forward cursor-boundary flag for a concrete DataView.
 
-#### Source-backed behaviour
+EOF is true on an empty dataset and after movement beyond the last visible row. It is false while positioned on a valid last row.
 
-The hidden base getter reads `DataPipelines[0].EOF`. `TdaSQLQueryDataView` and `TdaCDSQueryDataView` override it with `FQuery.EOF`, reading the underlying client dataset directly. EOF is true on an empty dataset and after movement beyond the last visible row. It is false while positioned on a valid last row.
-
-Filters and master/detail ranges define the visible result. The read does not fetch or move by itself. SQL-view `Next` performs primary-key capture before movement, so a conventional loop has that additional side effect.
-
-#### Official terminal references
-
-- [Embarcadero: TDataSet.EOF](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.EOF)
-- [Free Pascal: TDataSet.EOF](https://www.freepascal.org/docs-html/current/fcl/db/tdataset.eof.html)
+SQL-view `Next` performs primary-key capture before movement, so a conventional loop has that additional side effect.
 
 <small>Created 2026-07-15</small>

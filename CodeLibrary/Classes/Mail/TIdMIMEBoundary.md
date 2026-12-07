@@ -15,9 +15,14 @@ TIdMIMEBoundary = class(TObject)
 ### Example
 
 ```Delphi
-procedure ReadCurrentBoundary(const Message: TIdMessage;
-  var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // TIdMIMEBoundary represents the mutable last-in-first-out boundary stack used by a message while traversing nested MIME multipart content.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   if Message.MIMEBoundary.Count > 0 then
     Value := Message.MIMEBoundary.Boundary
   else
@@ -30,7 +35,8 @@ end;
 `TIdMIMEBoundary` represents the mutable last-in-first-out boundary stack used by a message while traversing nested MIME multipart content.
 
 ### Additional Technical Info
-`TIdMIMEBoundary` is Velox's script-visible view of the mutable stack used by `TIdMessage` while processing nested MIME multipart boundaries. [`Push`](TIdMIMEBoundary/Methods/Push.md) adds a boundary at the top, [`Pop`](TIdMIMEBoundary/Methods/Pop.md) removes the top, [`Clear`](TIdMIMEBoundary/Methods/Clear.md) empties the stack, [`Count`](TIdMIMEBoundary/Methods/Count.md) reports its depth, and [`Boundary`](TIdMIMEBoundary/Properties/Boundary.md) reads the current top string.
+
+`TIdMIMEBoundary` is Velox's view of the mutable stack used by `TIdMessage` while processing nested MIME multipart boundaries. [`Push`](TIdMIMEBoundary/Methods/Push.md) adds a boundary at the top, [`Pop`](TIdMIMEBoundary/Methods/Pop.md) removes the top, [`Clear`](TIdMIMEBoundary/Methods/Clear.md) empties the stack, [`Count`](TIdMIMEBoundary/Methods/Count.md) reports its depth, and [`Boundary`](TIdMIMEBoundary/Properties/Boundary.md) reads the current top string.
 
 Internally, boundary strings and their native parent-part indexes are held in two separate `TStringList` instances, both with top at index zero. The parent-part property exists in native code but is not registered for scripts. Consequently, scripts can manipulate the pair through `Push`, but can read only the boundary side.
 
@@ -40,13 +46,9 @@ The implementation permits empty boundary strings and arbitrary integer parent i
 
 The two-list implementation has no locking or transactional rollback. Allocation failure partway through `Push` or `Clear` can theoretically desynchronize the parallel lists. Normal message parsing keeps them paired, but callers should avoid concurrent or speculative mutation. Push/pop at index zero are O(depth) because list entries shift.
 
-The source-reviewed example uses the message-owned object and checks `Count` before interpreting `Boundary`; it was not runtime-tested.
-
-**External references**
+**Further reading**
 
 - [Velox's Indy baseline: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - upstream message/MIME context; Velox contains a modified stack implementation.
 - [RFC 2046 section 5.1.1](https://www.rfc-editor.org/rfc/rfc2046.html#section-5.1.1) - multipart boundary syntax and recognition rules.
-- [Embarcadero DocWiki: `System.Classes.TStringList`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStringList) - internal list behavior.
-- [Free Pascal: `TStringList`](https://www.freepascal.org/docs-html/rtl/classes/tstringlist.html) - compatible core list reference; Velox runs the Delphi implementation.
 
 <small>Created 2026-07-15</small>

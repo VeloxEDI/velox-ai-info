@@ -19,6 +19,7 @@ Function vxMoveFile( aSourceFile, aDestFile : string; aMoveFlags : Word): Boolea
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -53,9 +54,10 @@ Ordinary failures return `False` without last-error detail. A false result can o
 Choose flags explicitly, check the Boolean, and verify source/destination state after cross-volume or failure outcomes. Avoid delayed reboot from scripts unless it is an approved privileged operational design.
 
 ### Additional Technical Info
+
 `vxMoveFile` passes two paths and caller-supplied numeric flags directly to Windows `MoveFileExW`. It returns the Windows Boolean and does not raise or expose the last-error code for ordinary failure.
 
-The example is fictional, source-reviewed and was not executed by the documentation workflow. A real call moves/replaces data and can cross volumes because flag `2` is included.
+A real call moves/replaces data and can cross volumes because flag `2` is included.
 
 **Flag values**
 
@@ -71,9 +73,7 @@ The example is fictional, source-reviewed and was not executed by the documentat
 
 Combine usable values with addition/bitwise OR, such as `3` for replace plus cross-volume copy.
 
-**Implementation**
-
-The script `Word` is passed to Win32's `DWORD dwFlags`; only the low 16 bits are expressible. Velox adds no validation, path creation, logging, retry, exception or error-code adapter.
+Velox adds no validation, path creation, logging, retry, exception or error-code adapter.
 
 **Behaviour and quirks**
 
@@ -89,20 +89,14 @@ The script `Word` is passed to Win32's `DWORD dwFlags`; only the low 16 bits are
 
 Can rename, replace, copy/delete or schedule a reboot-time move. There is no transaction or rollback.
 
-**Performance and concurrency**
-
-Same-volume rename is usually metadata-only; cross-volume moves copy all data and can block. Flag `8` adds flush latency. Concurrent changes and destination races are governed only by Windows.
-
 **Related entries**
 
 - [`vxCopyFile`](vxCopyFile.md) copies without deleting the source or exposing flags.
 - [`vxDeleteFile`](vxDeleteFile.md) deletes one file and raises on failure.
 - [`CheckFolder`](CheckFolder.md) can create a destination parent before the move.
 
-**External references**
+**Further reading**
 
 - [Microsoft `MoveFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw) - exact terminal, flag values and cross-volume/reboot/security behavior.
-
-No applicable same-symbol Delphi or Free Pascal core routine is called; Velox invokes the Windows API directly.
 
 <small>Created 2026-07-15</small>

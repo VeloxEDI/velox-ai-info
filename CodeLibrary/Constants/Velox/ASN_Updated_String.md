@@ -15,9 +15,13 @@ ASN_Updated_String = Updated
 ### Example
 
 ```Delphi
-procedure SetUpdatedASNCode(var StatusCode: String);
+procedure ScriptEvent(var Value: variant);
+var
+  StatusCode: String;
 begin
+  // ASN_Updated_String provides the exact canonical Updated token paired with Velox ASN status number 2.
   StatusCode := ASN_Updated_String;
+  Value := StatusCode;
 end;
 ```
 
@@ -26,7 +30,8 @@ end;
 `ASN_Updated_String` provides the exact canonical Updated token paired with Velox ASN status number 2.
 
 ### Additional Technical Info
-`ASN_Updated_String` is the string literal `'Updated'`, paired with numeric [`ASN_Updated`](ASN_Updated.md) (`2`). The generated declaration omits display quotes, but the compiled value is a Delphi `String`.
+
+`ASN_Updated_String` is the string literal `'Updated'`, paired with numeric [`ASN_Updated`](ASN_Updated.md) (`2`). The generated declaration omits display quotes, but the compiled value is a `String`.
 
 Use this exact token for the ASN status vocabulary. It is neither localized display text nor an instruction that mutates an ASN.
 
@@ -34,6 +39,6 @@ Use this exact token for the ASN status vocabulary. It is neither localized disp
 
 Other families also expose Updated. Keep the field/family explicit and use the ASN converter rather than assuming global token uniqueness.
 
-Reading the constant is side-effect free. The example is source-reviewed only.
+Reading the constant is side-effect free.
 
 <small>Created 2026-07-15</small>

@@ -18,9 +18,11 @@ property UpdateIDFields: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Gets or sets persisted enablement for flagging successfully processed database source records.
   if Source <> nil then
     Value := Source.UpdateIDFields
   else
@@ -52,21 +54,16 @@ False makes the record-update operation return successfully without executing fl
 - Existing old-format definitions can ignore the setter because of the migration guard.
 
 ### Additional Technical Info
+
 `UpdateIDFields` is the persisted database-definition setting that enables Velox to mark successfully processed source records by executing configured update SQL after flow processing.
 
 New definitions default to `False`. Legacy ID-management configuration can migrate this value to true and initialise FloID-style field/value settings.
 
-**Setter implementation**
-
 The setter first checks a legacy-load guard. If old ID-management data was read for this object, it returns without changing the value; a scripting assignment can therefore appear to succeed but read back unchanged.
 
-Otherwise it stores the Boolean. During ordinary runtime writes (outside component loading), setting true also attempts to open/inspect the database definition. Velox checks for configured primary keys and logs guidance when the custom field/value is empty; inability to open the database logs an error. Setting false performs no corresponding close or rollback operation.
+Otherwise it stores the Boolean. Velox checks for configured primary keys and logs guidance when the custom field/value is empty; inability to open the database logs an error.
 
-The setter does not save the module. A script changes the currently loaded object unless a separate authorised host workflow persists it.
-
-**Performance and concurrency**
-
-Reading is constant-time. A true write can open/inspect configured data and later enables potentially multi-statement updates. Do not reconfigure a definition while another thread/action is using it.
+A script changes the currently loaded object unless a separate authorised host workflow persists it.
 
 **Related entries**
 

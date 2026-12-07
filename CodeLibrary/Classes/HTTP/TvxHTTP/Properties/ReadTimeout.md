@@ -13,9 +13,11 @@ property ReadTimeout: Integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ReadTimeout gets or sets the HTTP socket read timeout in whole seconds, with zero representing the effective infinite default.
   Http.ConnectTimeout := 15;
   Http.ReadTimeout := 60;
   Http.Get('https://api.example.invalid/v1/report');
@@ -28,6 +30,7 @@ end;
 `ReadTimeout` gets or sets the HTTP socket read timeout in whole seconds, with zero representing the effective infinite default.
 
 ### Additional Technical Info
+
 `ReadTimeout` exposes Indy's millisecond read timeout as whole seconds. The setter stores `Value * 1000`; the getter returns stored milliseconds `div 1000`.
 
 Velox does not explicitly set a default. The inherited Indy value is `-1` milliseconds (`IdTimeoutDefault`), which Velox reports as `0` seconds because integer division truncates toward zero. Setting the property to `0` stores zero; Indy treats both its default and zero as an infinite read wait. Therefore a new client reads as zero and has no finite read timeout.

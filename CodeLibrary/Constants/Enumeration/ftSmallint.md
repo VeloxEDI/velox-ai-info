@@ -15,9 +15,15 @@ ftSmallint = 2
 ### Example
 
 ```Delphi
-function IsSignedInt16(Field: TField): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Field: TField;
 begin
-  Result := Field.DataType = ftSmallint;
+  // Check the field type before reading this field from the current record.
+  if not DATA1.Active then Exit;
+  Field := DATA1.FindField('Payload');
+  if Field = nil then Exit;
+  Value := Field.DataType = ftSmallint;
 end;
 ```
 
@@ -26,10 +32,9 @@ end;
 `ftSmallint` identifies a signed 16-bit integer field with range -32,768 through 32,767.
 
 ### Additional Technical Info
+
 `ftSmallint` is declaration ordinal 2 of [`TFieldType`](../../Types/Enumerations/TFieldType.md). It identifies signed 16-bit values -32,768..32,767.
 
 Validate range before narrowing from Integer/Int64/decimal/text input and preserve Null separately. The enum does not define database column constraints or overflow handling; never depend on truncation/wraparound.
-
-The example only inspects metadata and was source-reviewed; no conversion/dataset/database/runtime/image test ran.
 
 <small>Created 2026-07-15</small>

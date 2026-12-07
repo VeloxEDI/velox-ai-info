@@ -18,6 +18,7 @@ Function SqidDecodeCustom( const aToken : string; const aEncodeChars : string) :
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
@@ -54,20 +55,17 @@ The one decoded value as `Int64`. A valid round-trip token produced by [`SqidEnc
 
 **Errors**
 
-Alphabet validation and token errors raise `ESqidsException`. Range-check, overflow, allocation and script conversion failures also propagate. No sentinel is returned.
+Alphabet validation and token errors raise `ESqidsException`. No sentinel is returned.
 
 **Usage notes**
 
 Treat the alphabet as versioned integration configuration. Changing its content or order makes existing tokens decode differently or fail. Validate the decoded business entity and caller permissions independently of the token format.
 
 ### Additional Technical Info
+
 `SqidDecodeCustom` decodes one Sqids token with an explicitly ordered alphabet and returns its value as `Int64`. The alphabet must match encoding exactly, including order and case. This lets an integration own its visible character set, but it does not make the numeric value secret.
 
-The example alphabet and value are fictional. The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-Velox constructs the shipped `TSqids` class with `aEncodeChars`, minimum length zero and the default blocklist, then calls `DecodeSingle`. The constructor substitutes `abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789` when the alphabet string is empty. It otherwise validates and deterministically shuffles the supplied alphabet, filters the shipped blocklist to usable words, and prepares the decoder. `DecodeSingle` requires one decoded `UInt64`; Velox converts it to `Int64`. The object is freed in `finally`.
+Velox constructs the shipped `TSqids` class with `aEncodeChars`, minimum length zero and the default blocklist, then calls `DecodeSingle`. The constructor substitutes `abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789` when the alphabet string is empty. `DecodeSingle` requires one decoded `UInt64`; Velox converts it to `Int64`.
 
 **Edge cases and quirks**
 
@@ -83,17 +81,13 @@ Velox constructs the shipped `TSqids` class with `aEncodeChars`, minimum length 
 
 None beyond per-call alphabet/blocklist preparation and temporary arrays.
 
-**Performance and concurrency**
-
-Construction validates/shuffles the alphabet and filters the default blocklist on every call; decoding then scales mainly with token length. Cache is not exposed by this wrapper. Bound untrusted inputs. Each call owns its object and has no shared mutable instance state.
-
 **Related entries**
 
 - [`SqidEncodeCustom`](SqidEncodeCustom.md) creates tokens using the same alphabet and default blocklist.
 - [`SqidDecode`](SqidDecode.md) uses Velox's fixed uppercase-and-digit alphabet.
 - [`SqidDecodeLower`](SqidDecodeLower.md) uses Velox's fixed lowercase-and-digit alphabet.
 
-**External references**
+**Further reading**
 
 - [Sqids FAQ](https://sqids.org/faq) - official guidance on custom alphabets, reversibility, limitations and canonical-token checks.
 

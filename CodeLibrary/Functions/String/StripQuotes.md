@@ -18,10 +18,15 @@ Function StripQuotes( const aValue : string; aChar : Char) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := StripQuotes('"A""B"', '"'); // A"B
+  // Use the text from the incoming record.
+  InputText := '"A""B"';
+  Value := StripQuotes(InputText, '"'); // A"B
 end;
 ```
 
@@ -45,17 +50,9 @@ end;
 - Only one outer layer is removed per call.
 
 ### Additional Technical Info
+
 `StripQuotes` transforms a string only when its first and last characters both exactly equal `aChar`. It removes that one outer pair, then replaces every doubled `aChar + aChar` in the interior with one `aChar`.
 
-The example is fictional and source-reviewed only. Pascal string literals are delimited by apostrophes, so the double-quote characters in the example are literal data.
-
-**Performance and concurrency**
-
-Balanced input is copied and then scanned by `StringReplace`; unbalanced input returns directly. No shared state is used.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StringReplace)
-- [Free Pascal: `StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html) - reference for the doubled-character collapse only.
+Pascal string literals are delimited by apostrophes, so the double-quote characters in the example are literal data.
 
 <small>Created 2026-07-15</small>

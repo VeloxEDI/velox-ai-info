@@ -11,7 +11,7 @@ keywords:
   - date
   - calendar
   - day-of-month
-  - delphi
+  - object-pascal
 ---
 
 ```Delphi
@@ -19,10 +19,15 @@ Function DayOf(const AValue: TDateTime): Word
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  EventTime: TDateTime;
 begin
-  Value := DayOf(EncodeDate(2026, 7, 18)); // 18
+  // Use the date or time from the record being processed.
+  EventTime := EncodeDate(2026, 7, 18);
+  Value := DayOf(EventTime); // 18
 end;
 ```
 
@@ -49,38 +54,19 @@ The date portion alone determines the result. Leap years and month lengths matte
 Valid `TDateTime` values do not raise. Unsupported non-finite or out-of-domain values are not validated by the binding.
 
 ### Additional Technical Info
-`DayOf` extracts the calendar day within the month from a `TDateTime`. For a valid Delphi date, the result is between `1` and `31`.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.DayOf`. It calls `System.SysUtils.DecodeDate(AValue, Year, Month, Result)` and discards the decoded year and month.
+`DayOf` extracts the calendar day within the month from a `TDateTime`. For a valid date, the result is between `1` and `31`.
 
 **Edge cases and quirks**
 
-- `DayOfTheMonth` is an exact wrapper around `DayOf` in the installed Delphi source; it does not use a different ordinal convention.
-- Raw `TDateTime` values before Delphi's supported year 1 boundary cause `DecodeDate` to return zero components. In that unsupported case this function can return `0`, outside the documented valid range, rather than raising locally.
+- Raw `TDateTime` values before supported year 1 boundary cause `DecodeDate` to return zero components. In that unsupported case this function can return `0`, outside the documented valid range, rather than raising locally.
 - The value `0.0` is valid and represents 30 December 1899, so `DayOf(0.0)` returns `30`.
 - No timezone conversion occurs. A UTC and local value with different encoded dates can return different components.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time calendar decoding with no allocation or shared state.
 
 **Related entries**
 
 - [`DayOfTheMonth`](DayOfTheMonth.md) is the same operation under an ordinal-style name.
 - [`DayOfTheYear`](DayOfTheYear.md) returns the day within the year.
 - [`DecodeDate`](DecodeDate.md) returns year, month and day together.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.DayOf`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.DayOf) - documents the exact Delphi function and valid result range.
-- [Free Pascal `DayOf`](https://www.freepascal.org/docs-html/rtl/dateutils/dayof.html) - documents the compatible Free Pascal routine.
 
 <small>Created 2026-07-15</small>

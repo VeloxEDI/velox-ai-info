@@ -15,9 +15,13 @@ MSecPerDay = 86400000
 ### Example
 
 ```Delphi
-function DaysToMilliseconds(const Days: Integer): Int64;
+procedure ScriptEvent(var Value: variant);
+var
+  Days: Integer;
 begin
-  Result := Int64(Days) * MSecPerDay;
+  // MSecPerDay defines a nominal 24-hour day as 86,400,000 milliseconds, with important signed 32-bit scaling limits.
+  Days := 2;
+  Value := Int64(Days) * MSecPerDay;
 end;
 ```
 
@@ -32,7 +36,8 @@ The constant itself fits signed 32-bit Integer. Multiplication by 24 produces 2,
 A local civil day can contain 23 or 25 elapsed hours across daylight-saving transitions. Leap seconds are also outside ordinary Velox `TDateTime` arithmetic. Use calendar functions for civil dates and a defined UTC/elapsed-time contract for instants.
 
 ### Additional Technical Info
-The modified PascalScript Classes compiler registers `MSecPerDay` from Delphi SysUtils as a signed `LongInt`. It is exactly `24 * 60 * 60 * 1000` nominal milliseconds. The published spelling is singular `MSec`, while Delphi source also describes the underlying RTL name as `MSecsPerDay`.
+
+The modified Velox Scripting Classes compiler registers `MSecPerDay` from Velox SysUtils as a signed `LongInt`. It is exactly `24 * 60 * 60 * 1000` nominal milliseconds.
 
 The value is useful for unit conversion of elapsed durations and timestamp fields whose contract explicitly uses nominal milliseconds. It is not a `TDateTime` day value and must not be added directly to one.
 
@@ -41,10 +46,5 @@ The value is useful for unit conversion of elapsed durations and timestamp field
 - [SecsPerDay](SecsPerDay.md) - nominal seconds per day.
 - [EIGHT_HOUR_MILL](EIGHT_HOUR_MILL.md) - nominal eight-hour millisecond interval.
 - [Int64](../../Types/DataTypes/Int64.md) - safe storage for scaled durations.
-
-**External references**
-
-- [Embarcadero System.SysUtils](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils) - declaring Delphi unit.
-- [Free Pascal MSecsPerDay](https://www.freepascal.org/docs-html/rtl/sysutils/msecsperday.html) - compatible constant and formula.
 
 <small>Created 2026-07-15</small>

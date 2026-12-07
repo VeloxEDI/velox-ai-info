@@ -15,9 +15,17 @@ property FieldName: string read write;
 ### Example
 
 ```Delphi
-function CurrentFieldName(const Data: TvxClientDataSet; const Name: string): string;
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
+  Name: string;
 begin
-  Result := Data.FieldByName(Name).FieldName;
+  // Gets or renames the field's technical dataset identifier, with inactive-dataset and case-insensitive uniqueness rules for substantive changes.
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
+  Name := 'Order';
+  Value := Data.FieldByName(Name).FieldName;
 end;
 ```
 
@@ -30,17 +38,11 @@ end;
 - Do not rely on case-only renames generating the same field-list events as substantive changes.
 
 ### Additional Technical Info
+
 `FieldName` is the programmatic name used by `FieldByName`, field dictionaries, mappings and many serialization paths.
 
-#### Source-backed behaviour
-
-Every assignment first calls `CheckInactive`; an open or opening dataset normally raises. A change that is not case-insensitively equal to the old name is treated as major: the owning collection rejects blank or duplicate names, removes the old lower-case dictionary key, assigns the new name, adds its lower-case key and reports a field-list change. A case-only rename assigns the new spelling but skips dictionary removal/addition and the `Changed` notification because the lower-case key is unchanged.
+Every assignment first calls `CheckInactive`; an open or opening dataset normally raises. A change that is not case-insensitively equal to the old name is treated as major: the owning collection rejects blank or duplicate names, removes the old lower-case dictionary key, assigns the new name, adds its lower-case key and reports a field-list change.
 
 If the stored `DisplayLabel` exactly equals the assigned name, the setter clears that label so effective [`DisplayName`](DisplayName.md) still falls back to the field name. Renaming only changes dataset metadata; it does not rename a database column, SQL alias or configured mapping elsewhere.
-
-#### Official RTL references
-
-- [Embarcadero: TField.FieldName](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TField.FieldName)
-- [Free Pascal: TField.FieldName](https://www.freepascal.org/docs-html/current/fcl/db/tfield.fieldname.html)
 
 <small>Created 2026-07-15</small>

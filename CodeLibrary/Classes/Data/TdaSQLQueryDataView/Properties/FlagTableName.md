@@ -13,6 +13,7 @@ property FlagTableName: string read write
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -42,17 +43,12 @@ end;
 Invalid syntax, missing objects/columns, permissions, constraint failures and unsafe target choices surface later as logged database errors. Assignment itself accepts any string.
 
 ### Additional Technical Info
-`FlagTableName` optionally overrides the table targeted when this SQL view marks captured rows as processed. An empty or whitespace-only value makes Velox use `TableName`, the database-formatted name of the first selected table.
 
-The example computes that effective target without constructing or executing SQL. It is source-reviewed and was not executed by the documentation workflow.
+`FlagTableName` optionally overrides the table targeted when this SQL view marks captured rows as processed. An empty or whitespace-only value makes Velox use `TableName`, the database-formatted name of the first selected table.
 
 The constructor default is an empty string. The value is persisted with the view and is editable in the query designer when processed-flag support is available.
 
-**Implementation**
-
-During the later `UpdateCustomIDFields` operation, Velox tests `Trim(FlagTableName)`. If empty it selects `TableName`; otherwise it copies the original, untrimmed `FlagTableName`. It then concatenates that value directly after `UPDATE`, followed by the configured Custom ID field, processed value and generated key WHERE clause.
-
-There is no identifier parser, quoting step, parameter binding or allow-list at this property boundary.
+If empty it selects `TableName`; otherwise it copies the original, untrimmed `FlagTableName`. It then concatenates that value directly after `UPDATE`, followed by the configured Custom ID field, processed value and generated key WHERE clause.
 
 **Edge cases and quirks**
 
@@ -65,9 +61,7 @@ There is no identifier parser, quoting step, parameter binding or allow-list at 
 
 Reading has none. Assignment replaces the stored string. The later successful end-of-flow operation can execute UPDATE statements against the selected target and log both flag and unflag SQL.
 
-**Performance and concurrency**
-
-Property access is constant-time. The override does not change batching; database cost depends on captured rows and the connection's maximum updates per transaction. Do not mutate shared configuration while another flow uses the view.
+The override does not change batching; database cost depends on captured rows and the connection's maximum updates per transaction.
 
 **Remarks**
 

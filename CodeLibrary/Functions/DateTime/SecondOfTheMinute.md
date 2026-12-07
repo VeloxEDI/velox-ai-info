@@ -19,6 +19,7 @@ Function SecondOfTheMinute( const AValue : TDateTime) : Word
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -59,37 +60,20 @@ Invalid encoded date/time input can raise an error.
 Prefer whichever name makes the script clearest; there is no semantic difference between this function and `SecondOf`.
 
 ### Additional Technical Info
-`SecondOfTheMinute` returns the second-within-minute field. In the installed Delphi implementation it is an exact alias of `SecondOf`.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`SecondOfTheMinute` returns the second-within-minute field.
 
-**Implementation**
-
-The DateUtils import binds to `System.DateUtils.SecondOfTheMinute`. That function immediately returns `SecondOf(AValue)`, which decodes the time and selects the second field.
+That function immediately returns `SecondOf(AValue)`, which decodes the time and selects the second field.
 
 **Edge cases and quirks**
 
 - The name describes the component boundary; it does not calculate elapsed seconds.
 - Leap seconds are unsupported.
 - Decode failures propagate.
-- Free Pascal provides the same-name routine with the same component meaning.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time alias call and decode with no shared state.
 
 **Related entries**
 
 - [`SecondOf`](SecondOf.md) is the delegated target.
 - [`SecondOfTheHour`](SecondOfTheHour.md) returns a wider index.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.SecondOfTheMinute`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.SecondOfTheMinute)
-- [Free Pascal `SecondOfTheMinute`](https://www.freepascal.org/docs-html/rtl/dateutils/secondoftheminute.html)
 
 <small>Created 2026-07-15</small>

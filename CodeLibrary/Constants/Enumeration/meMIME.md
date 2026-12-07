@@ -23,8 +23,14 @@ meMIME = 1
 ### Example
 
 ```Delphi
-procedure ConfigureMIMELayout(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // MeMIME selects Velox's MIME message layout with MIME headers, boundaries and encoded message parts.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Encoding := meMIME;
   Message.CharSet := 'utf-8';
 
@@ -37,9 +43,8 @@ end;
 `meMIME` selects Velox's MIME message layout with MIME headers, boundaries and encoded message parts.
 
 ### Additional Technical Info
-`meMIME` is the [`TIdMessageEncoding`](../../Types/Enumerations/TIdMessageEncoding.md) member for MIME message layout. It controls how Indy organizes the whole message; [`CharSet`](../../Classes/Mail/TIdMessage/Properties/CharSet.md), whole-body [`ContentTransferEncoding`](../../Classes/Mail/TIdMessage/Properties/ContentTransferEncoding.md) and each part's transfer encoding remain separate decisions.
 
-The example selects MIME layout and a character set before parts are built. It is source-reviewed and is not executed by the documentation workflow.
+`meMIME` is the [`TIdMessageEncoding`](../../Types/Enumerations/TIdMessageEncoding.md) member for MIME message layout. It controls how Indy organizes the whole message; [`CharSet`](../../Classes/Mail/TIdMessage/Properties/CharSet.md), whole-body [`ContentTransferEncoding`](../../Classes/Mail/TIdMessage/Properties/ContentTransferEncoding.md) and each part's transfer encoding remain separate decisions.
 
 **Assignment side effect**
 
@@ -85,9 +90,7 @@ Indy marks a message as single-part MIME only when `Encoding = meMIME`, there is
 
 Header/part/charset encoder lookup, malformed part relationships, I/O and transport can fail after generation has mutated the message. MIME improves modern interoperability but does not by itself guarantee a valid multipart tree, correct charset, safe filenames or accepted attachment size.
 
-**Performance and concurrency**
-
-Generation walks and can mutate all parts and allocates a fresh boundary. Sending large encoded attachments adds stream/encoding cost. Do not generate or mutate the same message concurrently.
+Sending large encoded attachments adds stream/encoding cost.
 
 **Related entries**
 
@@ -96,7 +99,7 @@ Generation walks and can mutate all parts and allocates a fresh boundary. Sendin
 - [`TIdMessage.MIMEBoundary`](../../Classes/Mail/TIdMessage/Properties/MIMEBoundary.md) exposes the regenerated boundary stack.
 - [`TIdMessage.Encoding`](../../Classes/Mail/TIdMessage/Properties/Encoding.md) documents the complete property contract.
 
-**External references**
+**Further reading**
 
 - [RFC 2045, Internet message bodies and transfer encodings](https://www.rfc-editor.org/rfc/rfc2045.html)
 - [RFC 2046, multipart media type](https://www.rfc-editor.org/rfc/rfc2046.html#section-5.1)

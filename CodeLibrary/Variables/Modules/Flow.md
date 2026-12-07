@@ -18,9 +18,11 @@ Flow: TvxActionMan
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Use an alias of Action for the current Velox flow object.
   Value := Flow.ModuleName;
 end;
 ```
@@ -39,22 +41,17 @@ Provides an alias of Action for the current Velox flow object.
 
 **Ownership, errors and side effects**
 
-Velox owns the instance. Never call `Free` on it. Reading the reference has no I/O, but accessed properties/methods can log, query, mutate, start work or raise exceptions as documented for `TvxActionMan`. Errors from member access propagate unless the called member handles them.
+Velox owns the instance. Never call `Free` on it. Reading the reference has no I/O, but accessed properties/methods can log, query, mutate, start work or raise exceptions as documented for `TvxActionMan`.
 
 ### Additional Technical Info
+
 `Flow` is the host-provided `TvxActionMan` for the current script. It exposes the live action/flow object and is exactly the same instance as [`Action`](Action.md).
 
 The object reference is available as execution context. Treat the reference itself as read-only and host-owned. Members exposed by `TvxActionMan` can read or change live action state according to their individual contracts.
 
-**Implementation**
+Before execution, `SetVariableInstances` resolves `lAction := TvxActionMan(Action)` and binds both names to that same pointer.
 
-During compilation, Velox registers both `Action` and `Flow` as `TvxActionMan`. Before execution, `SetVariableInstances` resolves `lAction := TvxActionMan(Action)` and binds both names to that same pointer.
-
-The backing `GetAction` resolver first uses the action associated with the current custom map item or script item. If no action is available, it creates a scripter-owned `TvxActionMan` fallback for map design. That fallback makes the reference non-nil but does not represent a configured, running production flow.
-
-**Performance and concurrency**
-
-Retrieving the already-bound reference is constant-time. The object represents mutable execution state and is not documented as a general cross-thread object; use it only inside the current script execution.
+The backing `GetAction` resolver first uses the action associated with the current custom map item or script item. If no action is available, it creates a script-owned `TvxActionMan` fallback for map design.
 
 **Related entries**
 

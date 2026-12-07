@@ -15,8 +15,14 @@ procedure Insert;
 ### Example
 
 ```Delphi
-procedure AddOutputRow(const View: TdaCDSQueryDataView);
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaCDSQueryDataView;
 begin
+  // Call Insert to append a pending record to the query DataView's client dataset.
+  // Run in a Map event where Dataview is a file-backed view.
+  View := Dataview;
+  if View = nil then Exit;
   View.Insert;
   View['Code'].AsString := 'A100';
   View.Post;
@@ -32,17 +38,11 @@ Call `Insert` to append a pending record to the query DataView's client dataset.
 - Treat SQL-view insertion as client-buffer staging; database INSERT is generated later by the save workflow when configured.
 
 ### Additional Technical Info
+
 Despite its name, `Insert` uses append-at-end semantics in both shipped descendants.
 
-#### Source-backed behaviour
+Each descendant returns immediately if `FQuery.State = dsInsert`; otherwise it calls `FQuery.Append`.
 
-The hidden base is a no-op. Each descendant returns immediately if `FQuery.State = dsInsert`; otherwise it calls `FQuery.Append`. The SQL DataView stops there. The file/CDS DataView then writes integer field index 1: for a detail view it copies the master's field index 0, otherwise it writes literal `1`. Its generated layout expects `ID` at index 0 and `MASTER_ID` at index 1; missing, reordered or non-integer fields can raise or corrupt linkage.
-
-The record remains pending. Entering insert alone does not make `Modified` true, and this DataView's [`Post`](Post.md) only posts when `Modified` is true. Therefore an untouched appended record can remain in insert state. Appending can first resolve any prior edit through dataset browse-mode rules.
-
-#### Official terminal references
-
-- [Embarcadero: TDataSet.Append](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Append)
-- [Free Pascal: TDataSet.Append](https://www.freepascal.org/docs-html/current/fcl/db/tdataset.append.html)
+Entering insert alone does not make `Modified` true, and this DataView's [`Post`](Post.md) only posts when `Modified` is true. Appending can first resolve any prior edit through dataset browse-mode rules.
 
 <small>Created 2026-07-15</small>

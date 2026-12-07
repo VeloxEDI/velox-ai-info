@@ -42,7 +42,7 @@ There is deliberately no semicolon between the `end` of the true branch and `els
 
 ## How it works
 
-The modified PascalScript compiler evaluates the condition into a Boolean temporary. A false result jumps to the `else` branch; a true result executes the first branch and then jumps past the alternative. Only one branch executes.
+The modified Velox Scripting compiler evaluates the condition into a Boolean temporary. A false result jumps to the `else` branch; a true result executes the first branch and then jumps past the alternative. Only one branch executes.
 
 When `if` statements are nested without explicit blocks, an `else` binds to the nearest preceding `if` that does not already have an `else`. This is implemented by the compiler's one-line `if` sub-block and its handling of the `else` token. Use `begin..end` to make a different association explicit.
 
@@ -55,6 +55,7 @@ procedure ScriptEvent(var Value: Variant);
 var
   Score: Integer;
 begin
+  // Set the output for both outcomes of the condition.
   Score := 72;
   if Score >= 50 then
     Value := 'pass'
@@ -63,7 +64,7 @@ begin
 end;
 ```
 
-Only one assignment is made. The example omits a semicolon after the true-branch assignment because the next token is `else`.
+Only one assignment is made.
 
 ## Common mistakes
 
@@ -77,15 +78,13 @@ Only one assignment is made. The example omits a semicolon after the true-branch
 - Either branch may be an empty statement, but an explicit empty compound block is clearer.
 - A branch may contain another `if..else`; use blocks whenever the intended pairing is not immediately obvious.
 - The condition is evaluated once, but only the chosen branch's calls and side effects occur.
-- Velox supports the statement form documented here. Do not assume newer Delphi conditional-expression syntax is accepted by the PascalScript parser.
+- Velox supports the statement form documented here. Do not assume newer Velox conditional-expression syntax is accepted by the Velox Scripting parser.
 
 ## Errors and side effects
 
-Compile-time errors include a missing `then`, unmatched `else`, invalid condition or incompatible assignment in either branch. Both branches must compile even though only one runs. Runtime exceptions propagate only from the evaluated condition and selected branch.
+Compile-time errors include a missing `then`, unmatched `else`, invalid condition or incompatible assignment in either branch. Both branches must compile even though only one runs.
 
-## Performance and concurrency
-
-Branch overhead is negligible. Avoid hiding expensive dataset navigation or external module operations inside a condition whose cost is not obvious. `if..else` provides no synchronisation for shared objects.
+Avoid hiding expensive dataset navigation or external module operations inside a condition whose cost is not obvious.
 
 ## Related reference
 
@@ -93,8 +92,3 @@ Branch overhead is negligible. Avoid hiding expensive dataset navigation or exte
 - `case` — expresses several mutually exclusive choices.
 - `begin..end` — groups multiple statements and disambiguates nested branches.
 - `Boolean` and `Relational (Comparison)` — form source-safe conditions.
-
-## External references
-
-- [Free Pascal: The If..then..else statement](https://www.freepascal.org/docs-html/current/ref/refsu57.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

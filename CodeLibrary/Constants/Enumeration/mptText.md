@@ -15,11 +15,21 @@ mptText = 0
 ### Example
 
 ```Delphi
-procedure InspectTextPart(Part: TIdMessagePart; var IsPlainText: Boolean);
+procedure ScriptEvent(var Value: variant);
+var
+  Part: TIdMessagePart;
+  IsPlainText: Boolean;
 begin
+  // MptText classifies a Velox message part as a TIdText runtime object for text counting and script body handling.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  Part := Email.MessageParts.Items[0];
+  if Part = nil then Exit;
   IsPlainText :=
     (Part.PartType = mptText) and
     (Part.ContentType = 'text/plain');
+  Value := IsPlainText;
 end;
 ```
 
@@ -28,9 +38,8 @@ end;
 `mptText` classifies a Velox message part as a TIdText runtime object for text counting and script body handling.
 
 ### Additional Technical Info
-`mptText` is returned by `TIdText.PartType`. It identifies the concrete text-part class and allows code to use `TIdText.Body` after an appropriate cast. It is not inferred from MIME `Content-Type`.
 
-The example checks the runtime classification before applying a separate media-type rule. It is source-reviewed and is not executed by the documentation workflow.
+`mptText` is returned by `TIdText.PartType`. It identifies the concrete text-part class and allows code to use `TIdText.Body` after an appropriate cast. It is not inferred from MIME `Content-Type`.
 
 **Class versus headers**
 
@@ -47,17 +56,13 @@ This distinction matters for safe casts and for message layout. Check PartType b
 
 Velox POP/IMAP automatic attachment download ignores `mptText` parts. Generated custom-script guidance handles them separately and distinguishes `text/plain` from `text/html`. Text bodies needed by a flow must therefore be handled in script or message-level processing rather than expected as downloaded attachment files.
 
-**Side effects, errors and performance**
-
-PartType is constant-time and side-effect free. Body interpretation or conversion can still fail because of malformed transfer data or charset metadata. Keep the owner alive and do not mutate the collection concurrently during iteration.
-
 **Related entries**
 
 - [`mptAttachment`](mptAttachment.md) identifies attachment/base runtime parts.
 - [`TIdText`](../../Classes/Mail/TIdText.md) documents the text class.
 - [`TIdMessageParts.TextPartCount`](../../Classes/Mail/TIdMessageParts/Properties/TextPartCount.md) exposes the cached count.
 
-**External references**
+**Further reading**
 
 - [RFC 2045 MIME body parts](https://www.rfc-editor.org/rfc/rfc2045.html)
 - [RFC 2046 text media type](https://www.rfc-editor.org/rfc/rfc2046.html#section-4.1)

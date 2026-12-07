@@ -33,6 +33,7 @@ procedure ScriptEvent(var Value: Variant);
 label
   Finished;
 begin
+  // Check the placement of the statement and its declarations when diagnosing Label '%s' not set.
   goto Finished;
   Value := 'not reached';
 Finished:
@@ -42,13 +43,7 @@ end;
 
 Prefer structured control flow where it expresses the same intent more clearly.
 
-## How Velox detects it
-
-Each routine stores declared labels with an unresolved bytecode offset. After compiling the routine body, `ProcessLabelForwards` checks every stored label. An offset still set to `-1` emits `ecUnSetLabel`, with the label name passed to the formatter. Compilation stops before unresolved `goto` offsets are patched.
-
-The definition is required even when no `goto` refers to the label. The declaration itself creates the obligation.
-
-## Correction procedure
+## How to fix it
 
 1. Find the exact label named in the diagnostic's full text.
 2. If it is unused, remove it from the `label` declaration.
@@ -68,8 +63,3 @@ The definition is required even when no `goto` refers to the label. The declarat
 - `Invalid jump` - the label exists but a jump crosses a protected boundary.
 - `Colon (':') expected` - malformed labelled-statement syntax.
 - `Duplicate identifier` - a conflicting declaration in the same scope.
-
-## External references
-
-- [Free Pascal: Goto statements](https://www.freepascal.org/docs-html/ref/refsu54.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

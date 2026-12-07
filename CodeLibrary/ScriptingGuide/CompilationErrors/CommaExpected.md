@@ -51,6 +51,7 @@ procedure ScriptEvent(var Value: Variant);
 label
   StartLabel, EndLabel;
 begin
+  // Check the placement of the statement and its declarations when diagnosing Comma (',') expected.
 StartLabel:
   Value := 'start';
 EndLabel:
@@ -60,19 +61,7 @@ end;
 
 Ordinary variable declarations can also contain comma-separated names, but their parser commonly reports `Colon (':') expected` rather than this diagnostic when the comma is omitted.
 
-## How Velox detects it
-
-The modified PascalScript compiler has three `ecCommaExpected` emission families:
-
-- actual routine-call or indexed-property arguments parsed by `ReadParameters`;
-- multiple names in a `label` declaration; and
-- values in an attribute argument list, if the host has registered that attribute type.
-
-The current Velox host does not register attribute types, so the third family is not normally reachable in standard scripts. Formal parameter declarations, ordinary variable-name groups and array/set syntax use other parser checks and may report a different expected token.
-
-The reported row and column identify the token found instead of the comma. If the preceding expression is malformed, that token may be well after the actual mistake. For example, an unclosed nested call can make a valid comma belong to the wrong nesting level.
-
-## Correction procedure
+## How to fix it
 
 1. Identify whether the location belongs to a call/property argument list or a `label` declaration.
 2. Check that the preceding item is complete, including its nested parentheses or brackets.
@@ -93,7 +82,3 @@ The reported row and column identify the token found instead of the comma. If th
 - `Closing parenthesis expected` — balancing a call or expression before interpreting its commas.
 - `Colon (':') expected` — the likely diagnostic for a malformed ordinary declaration name list.
 - `Semicolon (';') expected` — statement and formal parameter-group separation.
-
-## External references
-
-- [Embarcadero DocWiki: Procedures and Functions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Procedures_and_Functions_%28Delphi%29)

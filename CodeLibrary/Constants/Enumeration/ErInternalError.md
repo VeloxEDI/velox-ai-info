@@ -1,6 +1,6 @@
 ---
 title: ErInternalError
-description: "Retains the PascalScript internal-error category for explicit use and compatibility, although current runtime source has no automatic producer."
+description: "ErInternalError represents a Velox script-engine consistency failure."
 sidebar_position: 24
 classification: public
 status: review-required
@@ -15,9 +15,13 @@ ErInternalError = 3
 ### Example
 
 ```Delphi
-function IsInternalVmFailure(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  ErrorType: TIFException;
 begin
-  Result := ErrorType = ErInternalError;
+  // Use ErInternalError when choosing the value to pass to the script.
+  ErrorType := ExceptionType;
+  Value := ErrorType = ErInternalError;
 end;
 ```
 
@@ -30,10 +34,11 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Internal error`. A manually supplied parameter remains available through `ExceptionParam` even though the formatter does not show it.
 
 ### Additional Technical Info
-`ErInternalError` is member ordinal 3 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 24 is alphabetical navigation metadata and is not its enumeration value.
+
+`ErInternalError` is member ordinal 3 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 24 is alphabetical navigation metadata and is not its enumeration value.
 
 `ErInternalError` is ordinal 3 in the shared `TIFException`/`TPSError` taxonomy. It represents an internal virtual-machine consistency failure rather than invalid business data or a normal imported-function error.
-Current Velox PascalScript runtime source declares and formats the member but contains no explicit `CMD_Err`, `CMD_Err2` or exception-translation producer for it. It remains reachable through [`RaiseException`](../../Functions/Exceptions/RaiseException.md), persisted compatibility with compiled code, or host code that supplies the enumeration value.
+Current Velox script runtime source declares and formats the member but contains no explicit `CMD_Err`, `CMD_Err2` or exception-translation producer for it. It remains reachable through [`RaiseException`](../../Functions/Exceptions/RaiseException.md), persisted compatibility with compiled code, or host code that supplies the enumeration value.
 
 #### Behavior, recovery and quirks
 
@@ -52,9 +57,5 @@ Current Velox PascalScript runtime source declares and formats the member but co
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

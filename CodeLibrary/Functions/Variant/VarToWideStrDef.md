@@ -19,11 +19,13 @@ Function VarToWideStrDef( const V : Variant; const ADefault : WideString) : Wide
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Text: WideString;
 begin
+  // VarToWideStrDef converts a Variant to WideString and returns a caller-supplied value only for Null.
   Text := VarToWideStrDef(Null, '(missing)');
   Value := Text;
 end;
@@ -43,18 +45,13 @@ end;
 
 **Errors**
 
-Non-Null Variant arrays, incompatible interfaces/custom types and other failed conversions raise `EVariantError` items. The function does not catch those failures or substitute `ADefault` for them. BSTR allocation failures also propagate.
+Non-Null Variant arrays, incompatible interfaces/custom types and other failed conversions raise `EVariantError` items.
 
 ### Additional Technical Info
-`VarToWideStrDef` returns `ADefault` when `V` is Null. Every non-Null value follows Delphi's normal Variant-to-`WideString` conversion and can still raise if it is incompatible.
 
-The example is fictional and source-reviewed only.
+`VarToWideStrDef` returns `ADefault` when `V` is Null. Every non-Null value follows normal Variant-to-`WideString` conversion and can still raise if it is incompatible.
 
-**Implementation**
-
-The Velox wrapper directly calls `System.Variants.VarToWideStrDef`. Delphi uses `VarIsNull` to select the default branch. A non-Null value is assigned to the `WideString` result through the Variant conversion engine.
-
-The fallback is therefore narrower than its name can suggest: it is a Null substitute only.
+Velox uses `VarIsNull` to select the default branch. A non-Null value is assigned to the `WideString` result through the Variant conversion engine.
 
 **Behaviour and quirks**
 
@@ -64,19 +61,10 @@ The fallback is therefore narrower than its name can suggest: it is a Null subst
 - Date, Currency, floating and Boolean text retains the locale/global dependencies of [`VarToWideStr`](VarToWideStr.md).
 - If the same text can arise from a real value, the result cannot prove that the input was Null. Test [`VarIsNull`](VarIsNull.md) before conversion when provenance is required.
 
-**Performance and concurrency**
-
-The Null path returns a managed BSTR copy/reference of `ADefault`. Other paths allocate and format according to the source type. The wrapper has no side effects; non-Null conversions can read process-wide locale and Variant formatting state.
-
 **Related entries**
 
 - [`VarToWideStr`](VarToWideStr.md) uses the process-global Null string value.
 - [`VarToStrDef`](VarToStrDef.md) returns the native `string` type with the same Null-only default rule.
 - [`VarIsNull`](VarIsNull.md) explicitly identifies the default branch.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Variants.VarToWideStrDef`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.VarToWideStrDef)
-- [Free Pascal: `Variants.VarToWideStrDef`](https://www.freepascal.org/docs-html/rtl/variants/vartowidestrdef.html) - compatibility context for the Null-only WideString default.
 
 <small>Created 2026-07-15</small>

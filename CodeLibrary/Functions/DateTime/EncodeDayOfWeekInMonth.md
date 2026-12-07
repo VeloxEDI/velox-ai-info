@@ -20,6 +20,7 @@ Function EncodeDayOfWeekInMonth(const AYear, AMonth, ANthDayOfWeek,
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -42,42 +43,26 @@ end;
 
 **Errors**
 
-An invalid year/month or a supported occurrence that does not exist raises `EConvertError`; the exception propagates. An out-of-range occurrence or weekday is not reliably rejected: it can return a calculated date or fail, depending on the resulting day calculation. Do not use the exception as input validation.
+An out-of-range occurrence or weekday is not reliably rejected: it can return a calculated date or fail, depending on the resulting day calculation. Do not use the exception as input validation.
 
 ### Additional Technical Info
+
 `EncodeDayOfWeekInMonth` returns the literal nth occurrence of a weekday inside a named calendar month. This differs from ISO month-week ownership: the first occurrence is simply the first matching weekday on or after the first of the month.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.EncodeDayOfWeekInMonth`. The implementation finds the ISO weekday of the month's first day, calculates a day number from `ANthDayOfWeek` and `ADayOfWeek`, and passes that calculated day to `TryEncodeDate`. It does not first call a range validator for the occurrence or weekday.
+The implementation finds the ISO weekday of the month's first day, calculates a day number from `ANthDayOfWeek` and `ADayOfWeek`, and passes that calculated day to `TryEncodeDate`. It does not first call a range validator for the occurrence or weekday.
 
 **Edge cases and quirks**
 
 - A fifth occurrence is not guaranteed. Requesting the fifth Monday in a month with only four Mondays fails rather than returning a date in the next month.
-- The documented supported ranges remain occurrence `1..5` and weekday `1..7`, but the installed Delphi implementation does not enforce those ranges before its arithmetic. Some out-of-range combinations can still calculate a valid day in the named month and return it instead of raising. Validate both arguments before calling; Free Pascal's general out-of-range error statement does not describe this Delphi quirk.
+Some out-of-range combinations can still calculate a valid day in the named month and return it instead of raising.
 - `ANthDayOfWeek` is not an ISO week-of-month number. Use `EncodeDateMonthWeek` for the ISO four-day ownership model.
 - Weekday numbering is Monday `1` through Sunday `7`, not the Sunday-based numbering of `DayOfWeek`.
 - The implementation's final date validation is what rejects an occurrence that falls beyond the month.
 - The output is a timezone-neutral midnight value.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant bounded arithmetic with no allocation or shared state.
-
 **Related entries**
 
 - [`DecodeDayOfWeekInMonth`](DecodeDayOfWeekInMonth.md) returns the literal ordinal occurrence and weekday.
 - [`EncodeDateMonthWeek`](EncodeDateMonthWeek.md) uses ISO month-week ownership instead.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.EncodeDayOfWeekInMonth`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.EncodeDayOfWeekInMonth)
-- [Free Pascal `EncodeDayOfWeekInMonth`](https://www.freepascal.org/docs-html/rtl/dateutils/encodedayofweekinmonth.html)
 
 <small>Created 2026-07-15</small>

@@ -13,9 +13,11 @@ procedure RecordFileForTransport;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // RecordFileForTransport appends the current filename and borrowed log-file reference to this FileCon's outbound transport list.
   if FileCon <> nil then
     if FileCon.CurrentFileName <> '' then
     begin
@@ -40,24 +42,14 @@ For write events, the transport action iterates [`TransportFiles`](../Properties
 If an exception occurs before that clear, entries can remain. FileCon Reset itself does not clear the list. Manually added empty/duplicate/stale entries can therefore create missing, duplicate or unsafe transport/log associations.
 
 ### Additional Technical Info
+
 `RecordFileForTransport` appends the current file to the in-memory list consumed when an outbound file transport action creates transport events.
 
-**Implementation**
-
-The native method executes one `AddObject` call:
-
 - string value: current `CurrentFileName` exactly as stored;
-- associated object: the current native `LogFile` reference.
-
-The list accepts duplicates, is case-insensitive but unsorted, and does not own/free its associated objects. No validation checks that the path is nonempty, exists, was written successfully, is safe to transport or has a non-nil/live log object.
 
 **Ownership, side effects and errors**
 
-This procedure queues only in memory; it does not move/upload/send or confirm delivery. Do not free, replace or manufacture the borrowed log object. The method itself has no exception handler; allocation/list errors can propagate. Later transport effects are external and non-transactional.
-
-**Performance and concurrency**
-
-Append is normally cheap, but unbounded/stale accumulation increases memory and later transport work. The list and object references are unsynchronised; mutate them only in the owning action thread.
+This procedure queues only in memory; it does not move/upload/send or confirm delivery. Do not free, replace or manufacture the borrowed log object. Later transport effects are external and non-transactional.
 
 **Related entries**
 

@@ -59,12 +59,6 @@ begin
 end;
 ```
 
-## How Velox detects it
-
-The modified PascalScript compiler emits `ecDoExpected` in `ProcessFor`, `ProcessWhile` and `ProcessWith` after their control expression has been parsed. Velox reports the current token where `do` should have appeared.
-
-If the control expression is incomplete, the highlighted first body token may be a consequence rather than the root cause. Check missing parentheses, the `to`/`downto` keyword and the loop-control assignment before inserting `do` mechanically.
-
 ## Common causes
 
 - Omitting `do` after a `for` range or `while` condition.
@@ -73,7 +67,7 @@ If the control expression is incomplete, the highlighted first body token may be
 - Starting the loop body before completing the condition.
 - Forgetting `do` after a `with` expression because it is not visually a loop.
 
-## Correction procedure
+## How to fix it
 
 1. Identify the owning `for`, `while` or `with` keyword.
 2. Complete its control clause first.
@@ -87,9 +81,3 @@ If the control expression is incomplete, the highlighted first body token may be
 - `while loop` — pre-test condition behaviour.
 - `repeat loop` — the loop form that does not use `do`.
 - `with` — record/class member context.
-
-## External references
-
-- [Free Pascal: The for statement](https://www.freepascal.org/docs-html/current/ref/refsu58.html)
-- [Free Pascal: The while statement](https://www.freepascal.org/docs-html/current/ref/refsu61.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

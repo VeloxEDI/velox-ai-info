@@ -1,6 +1,6 @@
 ---
 title: "Request"
-description: "Returns the current externally assigned Velox API request object, which may be nil outside an API context."
+description: "Read the path and other details of the current API request."
 sidebar_position: 11
 classification: public
 status: review-required
@@ -18,45 +18,23 @@ function Request: TvxAPIRequest;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Return the request path without its query string.
+  Value := '';
   if Request <> nil then
-    Value := Request.URL
-  else
-    Value := '';
+    Value := Request.PathInfo;
 end;
 ```
 
 ### Usage
 
-`Request` returns the current Velox API request, or `nil` outside an API execution. Check for `nil` before using it.
-
-Use it to inspect the HTTP method, URL, path, query, headers, content, connection and caller/network information. Writable members change the live request seen by later processing. Reading `Request` does not parse or validate the business payload automatically and does not retain a request from a previous execution.
+Read the path and other details of the current API request. Use `Request` in a script that handles an incoming API call. Check for `nil` before reading request properties.
 
 ### Additional Technical Info
-`Request` is a no-argument Velox scripting helper that returns a live object. It does not copy the object or make the returned reference private to the calling statement.
 
-| Property | Detail |
-|---|---|
-| Return type | `TvxAPIRequest` |
-| Ownership | Execution context/action reference; not owned by the scripter |
-| Creation/access | Getter call; see lifecycle below |
-| Thread safety | Mutable and not safe for concurrent/asynchronous use |
-
-**Failures, safety and implementation cautions**
-
-Always test for `nil`. Treat all request fields and content as untrusted. Authentication/authorisation must come from the configured security boundary, not `From`, host, IP, headers or query values alone. Apply body/field size limits, safe decoding and explicit content-type handling; never free or retain the request.
-
-Class methods can raise on invalid state, parsing/conversion failures, I/O errors or invalid arguments unless their own contract documents a different result. Copy required scalar results before another script or operation can replace mutable state.
-
-**Related entry**
-
-- [`TvxAPIRequest`](../../Classes/HTTP/TvxAPIRequest.md) documents the returned class and its exposed methods/properties.
-- [`Helpers`](../Helpers.md) compares lifetime, sharing and context rules for all helper objects.
-
-**External references**
-
-- [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110) defines protocol semantics; the Velox request class defines the exposed representation.
+Velox manages the request for the API call. To set the status or content sent back to the caller, use [Response](Response.md). See [TvxAPIRequest](../../Classes/HTTP/TvxAPIRequest.md) for the available methods and properties.
 
 <small>Created 2026-07-15</small>

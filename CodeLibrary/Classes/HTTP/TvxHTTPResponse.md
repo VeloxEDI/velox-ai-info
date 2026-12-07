@@ -13,6 +13,7 @@ TvxHTTPResponse = class(TObject)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -39,7 +40,8 @@ end;
 `TvxHTTPResponse` represents the client-owned outbound HTTP response facade with a buffered final body and live Velox response metadata.
 
 ### Additional Technical Info
-`TvxHTTPResponse` is the script-visible view of an outbound [`TVxHTTP`](TvxHTTP.md) client's most recent response. A client creates one facade, returns that same object from `Http.Response` throughout its lifetime and frees it when the client is destroyed. Treat the reference as borrowed: do not call inherited `Free` on it and do not retain it after its owning client has been freed.
+
+`TvxHTTPResponse` is the view of an outbound [`TVxHTTP`](TvxHTTP.md) client's most recent response. A client creates one facade, returns that same object from `Http.Response` throughout its lifetime and frees it when the client is destroyed. Treat the reference as borrowed: do not call inherited `Free` on it and do not retain it after its owning client has been freed.
 
 Do not construct this class directly. Its native constructor requires the associated Indy client, but that constructor is not registered for scripts; the inherited no-argument constructor visible through `TObject` cannot initialise the required HTTP reference or content stream. The native `Clear` routine is also not registered.
 
@@ -61,11 +63,9 @@ The visible properties are:
 
 All body bytes, status text, filenames and headers are untrusted remote input. Bound expected response sizes outside this class, validate formats before parsing, never use `Filename` directly as a filesystem path and avoid logging secrets returned in headers or content.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 section 6: Message abstraction](https://www.rfc-editor.org/rfc/rfc9110#section-6)
 - [RFC 9110 section 15: Status codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
-- [Embarcadero `TMemoryStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TMemoryStream)
-- [Free Pascal `TMemoryStream`](https://www.freepascal.org/docs-html/rtl/classes/tmemorystream.html) - compatible stream context; Velox executes Delphi and Indy implementations.
 
 <small>Created 2026-07-20</small>

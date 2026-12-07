@@ -18,6 +18,7 @@ AzureSecret = <hidden string value>
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -41,11 +42,12 @@ end;
 The constant is immutable in script code. It can be empty when General Setup has no Azure secret. Reading it performs no network or database I/O after compilation and raises no error.
 
 ### Additional Technical Info
+
 `AzureSecret` is the OAuth client secret configured in General Setup. It is a string constant in each compiled script, not an Azure Key Vault lookup and not the same as [`AzureSecrets`](AzureSecrets.md).
 
 **Effective declaration**
 
-Velox deliberately hides the actual value in the Code Library declaration. During script compilation, `TvxScripter.RegisterConstants` locks the live Setup module, reads `Setup.AzureSecret` (which decrypts the stored field outside component streaming), and passes the plaintext to the PascalScript compiler as a constant.
+Velox deliberately hides the actual value in the Code Library declaration. During script compilation, `TvxScripter.RegisterConstants` locks the live Setup module, reads `Setup.AzureSecret` (which decrypts the stored field outside component streaming), and passes the plaintext to the Velox Scripting compiler as a constant.
 
 **Related entries**
 

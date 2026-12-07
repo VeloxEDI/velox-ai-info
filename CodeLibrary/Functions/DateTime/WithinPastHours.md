@@ -17,6 +17,7 @@ Function WithinPastHours( const ANow, AThen : TDateTime; const AHours : Int64) :
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -58,28 +59,16 @@ The fractional part of an hour is discarded before the inclusive comparison. A d
 
 **Errors**
 
-No Velox function catches failures. Invalid or non-representable encoded inputs can propagate RTL arithmetic or conversion errors.
+No Velox function catches failures.
 
 ### Additional Technical Info
+
 Reports whether two encoded date/time values are no more than `AHours` complete hours apart. The calculation is an absolute duration test, not a directional "past" test.
-
-**Implementation**
-
-Velox binds directly to `System.DateUtils.WithinPastHours`. The installed function calls `HoursBetween`, whose terminal converts both inputs to millisecond timestamps, takes their absolute difference and divides it by 3,600,000 using integer division.
-
-**Performance and concurrency**
-
-The routine performs fixed integer arithmetic, allocates no objects and reads no host or Velox shared state.
 
 **Related entries**
 
 - [`HoursBetween`](HoursBetween.md) — returns the complete-hour distance used here.
 - [`WithinPastMinutes`](WithinPastMinutes.md) — applies the same comparison in complete minutes.
 - [`HourSpan`](HourSpan.md) — returns a fractional raw span rather than a floored timestamp distance.
-
-**External references**
-
-- [Free Pascal: `WithinPastHours`](https://www.freepascal.org/docs-html/rtl/dateutils/withinpasthours.html)
-- [Embarcadero DocWiki: `System.DateUtils.WithinPastHours`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.WithinPastHours)
 
 <small>Created 2026-07-15</small>

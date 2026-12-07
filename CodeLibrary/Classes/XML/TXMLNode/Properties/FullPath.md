@@ -15,10 +15,16 @@ property FullPath: UTF8String read;
 ### Example
 
 ```Delphi
-procedure CapturePath(Node: TXMLNode);
+procedure ScriptEvent(var Value: variant);
 var
   Path: UTF8String;
+  Node: TXMLNode;
 begin
+  // FullPath returns a slash-prefixed path made from the names of this node and its containing nodes.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
   if Node <> nil then
     Path := Node.FullPath;
 end;
@@ -29,6 +35,7 @@ end;
 `FullPath` returns a slash-prefixed path made from the names of this node and its containing nodes. It does not escape names or include indexes or namespace details.
 
 ### Additional Technical Info
+
 `FullPath` recursively concatenates each ancestor's current [`Name`](Name.md), prefixing every segment with `/`. A top-level node named `Order` returns `/Order`; its child `Line` returns `/Order/Line`.
 
 The value is generated on demand. Renaming this node or any ancestor immediately changes it. A detached/top-level node has no Parent segment, so it still returns `/<Name>`; an unnamed node returns `/` at that level.
@@ -45,11 +52,9 @@ This is a NativeXML convenience string, not XPath and not a stable identifier. I
 
 The calculation recursively walks [`Parent`](Parent.md). Cost grows with tree depth and repeated FindNode full-path comparisons rebuild paths many times. A cycle created through unsafe [`NodeAdd`](../Methods/NodeAdd.md) use can cause unbounded recursion/stack exhaustion.
 
-The returned UTF8String is a value; the caller owns no node through it. Non-ASCII segments must remain valid UTF-8 bytes through PascalScript's AnsiString alias.
+The returned UTF8String is a value; the caller owns no node through it. Non-ASCII segments must remain valid UTF-8 bytes through AnsiString alias.
 
-The example is source-reviewed only; no path was evaluated.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - recursive raw-path implementation.
 - [W3C XPath](https://www.w3.org/TR/xpath/) - standard path language, which FullPath does not implement.

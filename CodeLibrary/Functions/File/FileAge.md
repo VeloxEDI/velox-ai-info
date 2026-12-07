@@ -18,11 +18,13 @@ Function FileAge( const FileName : string; out FileDateTime : TDateTime) : Boole
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   ModifiedAt: TDateTime;
 begin
+  // FileAge retrieves a file's last-write timestamp as local TDateTime and reports whether retrieval succeeded.
   if FileAge('C:\Fictional\Inbound\order.csv', ModifiedAt) then
     Value := ModifiedAt
   else
@@ -54,20 +56,15 @@ end;
 
 **Errors**
 
-Normal missing, wrong-kind and metadata failures return `False`. Argument-conversion and unexpected platform/runtime failures can still propagate.
+Normal missing, wrong-kind and metadata failures return `False`.
 
 **Usage notes**
 
 Always branch on the Boolean result before consuming the timestamp. For ordering across machines or zones, document the local-time assumption and prefer a source that exposes UTC when available.
 
 ### Additional Technical Info
-`FileAge` retrieves the named file's last-write timestamp into `FileDateTime` and reports whether retrieval and conversion succeeded. This is the modern Boolean overload; it does not return the deprecated packed DOS timestamp used by Delphi's older one-argument overload.
 
-The example uses a fictional path. It is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-The script wrapper calls installed `System.SysUtils.FileAge(FileName, FileDateTime)`. The omitted `FollowLink` parameter defaults to `True`. On Windows, the current RTL reads `ftLastWriteTime` via `GetFileAttributesEx`; sharing/lock failures trigger a `FindFirstFile`-based fallback. It rejects directory attributes, converts the UTC file time to local file time using the process's current time-zone rules, converts to system time, then calls `TrySystemTimeToDateTime`.
+`FileAge` retrieves the named file's last-write timestamp into `FileDateTime` and reports whether retrieval and conversion succeeded. This is the modern Boolean overload; it does not return the deprecated packed DOS timestamp used by older one-argument overload.
 
 **Edge cases and quirks**
 
@@ -81,19 +78,10 @@ The script wrapper calls installed `System.SysUtils.FileAge(FileName, FileDateTi
 
 No persistent change. The function performs file-system metadata queries and writes the output variable on success.
 
-**Performance and concurrency**
-
-The normal path uses a metadata query; certain lock/share failures add a directory-search fallback. Remote paths can block. The result is a snapshot and provides no lock or synchronisation.
-
 **Related entries**
 
 - [`FileExists`](FileExists.md) checks for a non-directory file without returning its timestamp.
 - [`vxFileSize`](vxFileSize.md) returns file size through a separate implementation.
 - [`PurgeFiles`](PurgeFiles.md) performs age-based file deletion and has its own rules and side effects.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.FileAge`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FileAge)
-- [Free Pascal `FileAge`](https://www.freepascal.org/docs-html/rtl/sysutils/fileage.html) - compatible overload context; installed Delphi/Windows conversion and link behaviour define Velox's exact result.
 
 <small>Created 2026-07-15</small>

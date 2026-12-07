@@ -15,10 +15,19 @@ property Tag: NativeInt read write;
 ### Example
 
 ```Delphi
-procedure MarkComponent(const Item: TComponent;
-  const Marker: NativeInt);
+procedure ScriptEvent(var Value: variant);
+var
+  Item: TComponent;
+  Marker: NativeInt;
 begin
-  Item.Tag := Marker;
+  // Use mutable NativeInt component metadata whose meaning is entirely defined by the surrounding application.
+  Item := TComponent.Create(nil);
+  try
+    Marker := 2;
+    Item.Tag := Marker;
+  finally
+    Item.Free;
+  end;
 end;
 ```
 
@@ -42,34 +51,18 @@ Read/write `NativeInt`. Width follows the running process target, so it is 32-bi
 A nil receiver fails. Assignments outside the running `NativeInt` range follow normal conversion/range behaviour.
 
 ### Additional Technical Info
-`Tag` is a script-visible property declared on hidden ancestor `TComponent`. Visible descendant classes inherit it even though `Classes/Common` is intentionally omitted from the Velox and Docusaurus Code Library menus.
 
-`Tag` is a general-purpose native-width signed integer stored on every `TComponent`. Delphi and Velox do not assign it a universal meaning.
+`Tag` is a property declared on hidden ancestor `TComponent`. Visible descendant classes inherit it even though `Classes/Common` is intentionally omitted from the Velox and Docusaurus Code Library menus.
 
-**Implementation trace**
-
-PascalScript directly reads and writes the native `TComponent.Tag` field. Object allocation zero-initialises it; native component streaming can persist published properties in contexts that actually stream the component.
+`Tag` is a general-purpose native-width signed integer stored on every `TComponent`.
 
 **Side effects and ownership**
 
 Writing changes live component metadata and may affect descendant/application code that also uses `Tag`.
 
-**Performance and concurrency**
-
-O(1), mutable and unsynchronised.
-
-**Remarks**
-
-This entry describes the installed Delphi Studio 37.0 terminal reached by the Velox-modified PascalScript registration. Free Pascal is linked for compatible Object Pascal context; where implementations differ, the traced Delphi behaviour above is authoritative. The example is source-reviewed and non-destructive except where the named operation is inherently destructive.
-
 **Related entries**
 
 - [`DesignInfo`](DesignInfo.md) is separate reserved designer metadata.
 - [`ClassName`](../../TObject/Properties/ClassName.md) is diagnostic runtime type text, not a Tag schema.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Classes.TComponent.Tag`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TComponent.Tag)
-- [Free Pascal: `TComponent.Tag`](https://www.freepascal.org/docs-html/rtl/classes/tcomponent.tag.html)
 
 <small>Created 2026-07-15</small>

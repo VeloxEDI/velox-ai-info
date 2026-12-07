@@ -15,8 +15,14 @@ mfAnswered = 0
 ### Example
 
 ```Delphi
-procedure MarkAnsweredLocally(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // MfAnswered represents the IMAP Answered system flag in a Velox message's local mailbox-state snapshot.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Flags := Message.Flags + [mfAnswered];
 end;
 ```
@@ -33,9 +39,10 @@ end;
 - Velox parses `\Answered` from server responses and includes it when serializing outbound flag sets.
 
 ### Additional Technical Info
+
 `mfAnswered` is the [`TIdMessageFlags`](../../Types/Enumerations/TIdMessageFlags.md) member mapped by Indy to IMAP `\Answered`. It indicates that a reply action has been recorded for the mailbox message.
 
-The example preserves the other local flags while adding this member. It does not send an IMAP command. It is source-reviewed and is not executed by the documentation workflow.
+It does not send an IMAP command.
 
 **Local versus remote state**
 
@@ -43,17 +50,13 @@ The example preserves the other local flags while adding this member. It does no
 
 Use a stable mailbox identity and UID, confirm the selected mailbox and server permissions, and choose add/remove rather than replace when unrelated flags must survive.
 
-**Errors, performance and concurrency**
-
-Reading or changing the local set is allocation-free and does not raise under ordinary typed use. A remote update can fail for connection, authentication, selected-mailbox, UID, permission or protocol reasons. Treat retrieved flags as a time-limited snapshot.
-
 **Related entries**
 
 - [`mfSeen`](mfSeen.md) records read state.
 - [`mfFlagged`](mfFlagged.md) records special attention.
 - [`TIdMessage.Flags`](../../Classes/Mail/TIdMessage/Properties/Flags.md) documents local storage and mailbox boundaries.
 
-**External references**
+**Further reading**
 
 - [RFC 3501 system flags](https://www.rfc-editor.org/rfc/rfc3501.html#section-2.3.2)
 - [RFC 9051 flags message attribute](https://www.rfc-editor.org/rfc/rfc9051.html#name-flags-message-attribute)

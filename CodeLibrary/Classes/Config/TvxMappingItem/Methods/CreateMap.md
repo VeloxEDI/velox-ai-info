@@ -13,6 +13,7 @@ function CreateMap(const aSyncURL, aDescription: string): Boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var TestMap: TvxMappingItem;
@@ -41,13 +42,12 @@ The persisted Code comes from the item's existing [`Code`](../Properties/Code.md
 - False when the insert/query fails or does not produce a positive identity.
 
 ### Additional Technical Info
+
 `CreateMap` inserts a row into the system database `[Mapping]` table when this cached item does not already hold a mapping number.
 
-**Implementation and state changes**
+For a zero item, Velox issues an SQL Server `INSERT ... String values are quoted with `SafeSQL`, which removes NUL characters and escapes apostrophes.
 
-For a zero item, Velox issues an SQL Server `INSERT ... OUTPUT INSERTED.Num`, opens the result, assigns the returned identity to MapNum, then copies both parameters into the cached fields. String values are quoted with `SafeSQL`, which removes NUL characters and escapes apostrophes.
-
-The method catches database exceptions, writes a generic Mapping-table warning to the event logger and does not propagate the exception. SyncURL and Description are assigned only after the identity is read, so an earlier failure normally leaves the cached item at its previous zero/blank state.
+SyncURL and Description are assigned only after the identity is read, so an earlier failure normally leaves the cached item at its previous zero/blank state.
 
 **Edge cases and quirks**
 

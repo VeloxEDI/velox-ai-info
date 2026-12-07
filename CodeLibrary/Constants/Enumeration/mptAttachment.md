@@ -15,9 +15,19 @@ mptAttachment = 1
 ### Example
 
 ```Delphi
-procedure InspectPart(Part: TIdMessagePart; var IsAttachment: Boolean);
+procedure ScriptEvent(var Value: variant);
+var
+  Part: TIdMessagePart;
+  IsAttachment: Boolean;
 begin
+  // MptAttachment classifies a Velox message part as a base or attachment runtime class for counting and Velox file-download handling.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  Part := Email.MessageParts.Items[0];
+  if Part = nil then Exit;
   IsAttachment := Part.PartType = mptAttachment;
+  Value := IsAttachment;
 end;
 ```
 
@@ -26,9 +36,10 @@ end;
 `mptAttachment` classifies a Velox message part as a base or attachment runtime class for counting and Velox file-download handling.
 
 ### Additional Technical Info
+
 `mptAttachment` is the attachment result of the virtual [`TIdMessagePart.PartType`](../../Classes/Mail/TIdMessagePart/Methods/PartType.md) method. `TIdAttachment` returns it explicitly; the base class also returns it, so custom descendants are classified as attachments unless they override the method.
 
-The result is based on runtime class behavior, not `Content-Type`, filename or `Content-Disposition`. The example is source-reviewed and is not executed by the documentation workflow.
+The result is based on runtime class behavior, not `Content-Type`, filename or `Content-Disposition`.
 
 **Counting and structure**
 
@@ -42,17 +53,13 @@ After classification Velox still requires a matching configured filename pattern
 
 Custom code must not assume every custom subclass returning this value is `TIdAttachmentFile`; test/know the concrete class before a downcast. A part labelled `text/plain` can still return Attachment.
 
-**Side effects, errors and performance**
-
-Reading PartType is constant-time and has no I/O or mutation. Later casts, filename processing, attachment streams and file saves can fail. The borrowed part becomes invalid if its owning collection/message is destroyed; do not mutate the collection concurrently while iterating.
-
 **Related entries**
 
 - [`mptText`](mptText.md) identifies `TIdText` runtime parts.
 - [`TIdMessagePartType`](../../Types/Enumerations/TIdMessagePartType.md) defines both results.
 - [`TIdMessageParts.AttachmentCount`](../../Classes/Mail/TIdMessageParts/Properties/AttachmentCount.md) exposes the cached count.
 
-**External references**
+**Further reading**
 
 - [RFC 2045 MIME body parts](https://www.rfc-editor.org/rfc/rfc2045.html)
 - [RFC 2046 media types](https://www.rfc-editor.org/rfc/rfc2046.html)

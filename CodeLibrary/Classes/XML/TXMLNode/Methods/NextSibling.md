@@ -15,11 +15,17 @@ function NextSibling(ANode: TXMLNode): TXMLNode;
 ### Example
 
 ```Delphi
-procedure ReadSecondChild(FirstChild: TXMLNode);
+procedure ScriptEvent(var Value: variant);
 var
   Sibling: TXMLNode;
   KindName: UTF8String;
+  FirstChild: TXMLNode;
 begin
+  // NextSibling returns the next raw sibling of a live child through its parent container, with strict provenance requirements.
+  // Start an XML document to work with its root element.
+  XML.New;
+  FirstChild := XML.Root;
+  if FirstChild = nil then Exit;
   if (FirstChild = nil) or (FirstChild.Parent = nil) then Exit;
 
   Sibling := FirstChild.Parent.NextSibling(FirstChild);
@@ -33,6 +39,7 @@ end;
 `NextSibling` returns the next raw sibling of a live child through its parent container, with strict provenance requirements.
 
 ### Additional Technical Info
+
 `NextSibling` returns the node immediately after `ANode` in its parent's raw child list. The list includes attributes, text, whitespace, comments and structural nodes as well as elements. The last child returns nil.
 
 Call the method on a concrete container, preferably exactly as `ANode.Parent.NextSibling(ANode)` after checking both references. The base `TXMLNode` implementation for non-container node classes simply returns nil. The container override dereferences `ANode` without a nil guard, so passing nil can raise an access violation.
@@ -45,9 +52,7 @@ A top-level node has Parent nil. The native helper then searches for it in the r
 
 This is raw sibling navigation, not next-element navigation. Check [`ElementType`](ElementType.md) or use the filtered [`Elements`](../Properties/Elements.md) view.
 
-The example is source-reviewed only; no sibling was read.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - `TsdNodeList.GetNextSiblingOf` behavior.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - ordered children and information-item kinds.

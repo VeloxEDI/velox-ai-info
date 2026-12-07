@@ -13,9 +13,11 @@ property ProtocolVersion: TIdHTTPProtocolVersion read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ProtocolVersion selects HTTP/1.0 or HTTP/1.1 for the next Velox request line, with version-specific method and connection rules.
   Http.ProtocolVersion := pv1_1;
   Http.Get('https://api.example.invalid/v1/status');
   Value := Http.Response.ResponseCode;
@@ -27,6 +29,7 @@ end;
 `ProtocolVersion` selects HTTP/1.0 or HTTP/1.1 for the next Velox request line, with version-specific method and connection rules.
 
 ### Additional Technical Info
+
 `ProtocolVersion` maps directly to Indy's two-value [`TIdHTTPProtocolVersion`](../../../../Types/Enumerations/TIdHTTPProtocolVersion.md): `pv1_0` writes `HTTP/1.0` and `pv1_1` writes `HTTP/1.1`. A new `TvxHTTP` explicitly uses `pv1_1`.
 
 The wrapper getter and setter map directly to the underlying Indy field. Request construction writes the selected enum through the exact string table `('1.0', '1.1')`.
@@ -43,7 +46,7 @@ Changing the value between requests is immediate and does not clear authenticati
 
 Use [`pv1_1`](../../../../Constants/Enumeration/pv1_1.md) unless a known endpoint requires legacy HTTP/1.0. Do not change this property as a TLS workaround: TLS selection, certificate validation, redirects, authentication, proxy routing, timeouts and request content are independent controls. Inspect actual wire logs only in a controlled environment because they may contain credentials and bodies.
 
-**External references**
+**Further reading**
 
 - [RFC 9112: HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112)
 - [RFC 1945: HTTP/1.0](https://www.rfc-editor.org/rfc/rfc1945)

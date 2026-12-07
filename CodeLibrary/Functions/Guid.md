@@ -13,7 +13,7 @@ keywords:
   - identifiers
 ---
 
-The GUID group works with Delphi `TGuid` records and common textual representations. Use it to create a Windows UUID, represent the all-zero sentinel, parse supplied text or convert an identifier for a filename, display field or legacy SQL fragment.
+The GUID group works with `TGuid` records and common textual representations. Use it to create a Windows UUID, represent the all-zero sentinel, parse supplied text or convert an identifier for a filename, display field or legacy SQL fragment.
 
 ## Common tasks
 

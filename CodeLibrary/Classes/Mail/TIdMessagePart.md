@@ -1,6 +1,6 @@
 ---
 title: TIdMessagePart
-description: Defines collection-owned MIME part metadata through a mixture of internal header values and independent fields used by text and attachment descendants.
+description: "TIdMessagePart provides MIME part metadata shared by text and attachment items, including headers, content type, transfer encoding, filename and related identifiers."
 sidebar_position: 6
 classification: public
 status: review-required
@@ -15,8 +15,16 @@ TIdMessagePart = class(TCollectionItem)
 ### Example
 
 ```Delphi
-procedure DescribePart(const Part: TIdMessagePart; var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Part: TIdMessagePart;
 begin
+  // Defines collection-owned MIME part metadata through a mixture of internal header values and independent fields used by text and attachment descendants.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  Part := Email.MessageParts.Items[0];
+  if Part = nil then Exit;
   Value := Part.ContentType + ' / ' + Part.ContentTransfer;
 end;
 ```
@@ -34,6 +42,7 @@ Both list references are live and must not be freed. Avoid `Part.ExtraHeaders :=
 The `TCollectionItem` ID/index/collection rules apply. A detached item has no owner message, so MIME default resolution and owner callbacks can differ.
 
 ### Additional Technical Info
+
 `TIdMessagePart` is the common base for [`TIdText`](TIdText.md) and [`TIdAttachment`](TIdAttachment.md). It supplies MIME header metadata, field-backed filename/charset/name state, [`PartType`](TIdMessagePart/Methods/PartType.md) classification and [`ResolveContentType`](TIdMessagePart/Methods/ResolveContentType.md) defaults.
 
 Do not create the base class directly. Its constructor inserts through `TCollectionItem` and then raises `EIdCanNotCreateMessagePart` when the runtime class is exactly `TIdMessagePart`. Obtain a concrete item from a message or construct it through an appropriate mail helper.
@@ -52,11 +61,9 @@ Native `Assign` copies `Headers`, `ExtraHeaders`, `CharSet`, `FileName` and `Nam
 
 `IsEncoded` initializes false. A complete source search finds no later assignment to the part field in this product version, so it remains false for current native parts and should not be used as an encoding decision.
 
-Metadata setters do not validate MIME tokens, media types, identifiers, URIs, filenames or transfer/body compatibility. Header operations can be non-transactional when callbacks/allocation fail. Parts, headers, fields and their owner collection are mutable and not thread-safe.
+Metadata setters do not validate MIME tokens, media types, identifiers, URIs, filenames or transfer/body compatibility. Header operations can be non-transactional when callbacks/allocation fail.
 
-The source-reviewed example reads an existing borrowed part and was not executed against mail infrastructure.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessageParts.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - complete base-part implementation.
 - [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045.html) - MIME content-header framework represented by these properties.

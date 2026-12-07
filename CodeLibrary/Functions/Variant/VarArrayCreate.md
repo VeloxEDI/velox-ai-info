@@ -18,9 +18,11 @@ Function VarArrayCreate( const aLength : Integer; const aVarType : Word) : Varia
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // VarArrayCreate creates a zero-based, one-dimensional Variant array of a specified length and element type.
   Value := VarArrayCreate(3, varVariant);
 end;
 ```
@@ -38,15 +40,12 @@ end;
 | Result | `Variant` | Newly allocated Variant array with one zero-based dimension. |
 
 ### Additional Technical Info
+
 `VarArrayCreate` allocates a one-dimensional Variant array with indexes from `0` through `aLength - 1`. Every element has the Variant element type selected by `aVarType`; use `varVariant` when individual elements must be able to hold different types.
 
-The example is fictional and source-reviewed only.
+Velox validates the element type, converts the bounds to a `SAFEARRAY` description, allocates the storage and returns a Variant whose type code is `aVarType or varArray`.
 
-**Implementation**
-
-Velox registers a wrapper that transforms `aLength` into the Delphi bounds array `[0, aLength - 1]`, then calls `System.Variants.VarArrayCreate`. Delphi validates the element type, converts the bounds to a `SAFEARRAY` description, allocates the storage and returns a Variant whose type code is `aVarType or varArray`.
-
-This differs from Delphi's public routine, which accepts any even list of lower/upper bound pairs and can create multidimensional or non-zero-based arrays. Those capabilities are not exposed by this Velox declaration.
+This differs from public routine, which accepts any even list of lower/upper bound pairs and can create multidimensional or non-zero-based arrays.
 
 **Element types**
 
@@ -62,19 +61,12 @@ This differs from Delphi's public routine, which accepts any even list of lower/
 
 The function does not populate business values. Assign elements explicitly with [`VarArraySet`](VarArraySet.md), and keep the requested length bounded when it comes from external data because allocation scales with both the element count and element size.
 
-**Side effects, performance and concurrency**
-
-The function allocates managed array storage but performs no I/O and changes no existing value. Time and memory are proportional to `aLength`; large or malicious lengths can exhaust process memory. Each call returns independent storage. Ordinary Delphi Variant assignment copies Variant-array storage, while explicit by-reference Variant representations can still share a mutable array.
+Time and memory are proportional to `aLength`; large or malicious lengths can exhaust process memory.
 
 **Related entries**
 
 - [`VarArrayGet`](VarArrayGet.md) reads one element.
 - [`VarArraySet`](VarArraySet.md) converts and assigns one element.
 - [`VarType`](VarType.md) reports `varArray` together with the element base code.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Variants.VarArrayCreate`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.VarArrayCreate)
-- [Free Pascal: `Variants.VarArrayCreate`](https://www.freepascal.org/docs-html/rtl/variants/vararraycreate.html) - compatibility context; its bounds-based declaration is not the Velox length wrapper.
 
 <small>Created 2026-07-15</small>

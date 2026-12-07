@@ -13,9 +13,11 @@ property AsSQL: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // AsSQL returns a single-quoted SQL string literal but uses a lossy, unvalidated substring parser when assigned.
   Locals['CustomerName'].AsString := 'O''Brien';
   Value := Locals['CustomerName'].AsSQL;
 end;
@@ -34,7 +36,8 @@ Do not use AsSQL as a round-trip read/write format and avoid its setter. Getter 
 Velox's SafeSQL and incorrect count expression are product-specific.
 
 ### Additional Technical Info
-The getter converts decrypted [`Value`](Value.md) with `VarToStr`, then calls Velox `SafeSQL`: embedded NULs are removed, apostrophes doubled, and the result wrapped in single quotes. Null normally becomes a quoted empty string, not SQL `NULL`.
+
+The getter converts decrypted [`Value`](Value.md) with [`VarToStr`](../../../../Functions/Variant/VarToStr.md), then calls Velox `SafeSQL`: embedded NULs are removed, apostrophes doubled, and the result wrapped in single quotes. Null normally becomes a quoted empty string, not SQL `NULL`.
 
 This is text quoting, not parameter binding and not type-aware SQL serialization. Prefer database parameters where available.
 

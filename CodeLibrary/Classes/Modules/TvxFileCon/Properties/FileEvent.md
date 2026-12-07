@@ -13,9 +13,11 @@ property FileEvent: TvxFileEventType read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // FileEvent gets or sets FileCon's current Velox file-event marker, subject to a shifted script/Velox enumeration defect.
   if FileCon <> nil then
     Value := Ord(FileCon.FileEvent)
   else
@@ -52,13 +54,10 @@ Until the import is fixed, only `fetNone`, `fetRead` and `fetWrite` are aligned.
 The setter only changes the marker. It does not perform/log/verify a file operation, change CurrentFileName, register transport or persist configuration. Arbitrary script writes can change outbound routing behaviour (especially `fetWrite`) without any corresponding file creation.
 
 ### Additional Technical Info
+
 `FileEvent` is the current read/write/routing event marker used by file engines and outbound transport decisions.
 
 Reset sets the native value to `fetNone`. File engines directly assign native `fetRead` or `fetWrite`; outbound transport creation checks native `fetWrite` to decide whether to iterate every recorded output file.
-
-**Performance and concurrency**
-
-Field access is constant-time and unsynchronised. Engines/actions can overwrite it as lifecycle state changes.
 
 **Related entries**
 

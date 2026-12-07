@@ -13,9 +13,11 @@ property DefaultFilePath: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // DefaultFilePath gets or sets the global base directory used to resolve default-directory tags and initialise file-processing objects.
   if Setup <> nil then
     Value := Setup.DefaultFilePath
   else
@@ -43,13 +45,9 @@ The property itself performs no filesystem I/O. Later consumers can enumerate, c
 Avoid assigning user-controlled or relative paths without canonical path-containment checks. Script assignment is shared across the Velox process and in-memory; it neither persists itself nor changes previously expanded paths.
 
 ### Additional Technical Info
+
 `DefaultFilePath` is Velox's process-wide base directory for `<DEFAULTDIR>` expansion and default file locations.
 
-The setter retains an empty string unchanged. For any nonempty value it applies Delphi `IncludeTrailingPathDelimiter`, adding a missing final separator. It does not expand environment variables/tags, canonicalise the path, create a directory, check access or save setup.
-
-**Delphi/Free Pascal references**
-
-- [Embarcadero `System.SysUtils.IncludeTrailingPathDelimiter`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IncludeTrailingPathDelimiter) — exact native delimiter helper used for nonblank assignments.
-- [Free Pascal `IncludeTrailingPathDelimiter`](https://www.freepascal.org/docs-html/rtl/sysutils/includetrailingpathdelimiter.html) — compatible trailing-delimiter behaviour.
+The setter retains an empty string unchanged. For any nonempty value it applies `IncludeTrailingPathDelimiter`, adding a missing final separator. It does not expand environment variables/tags, canonicalise the path, create a directory, check access or save setup.
 
 <small>Created 2026-07-15</small>

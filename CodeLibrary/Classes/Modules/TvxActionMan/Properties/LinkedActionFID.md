@@ -18,6 +18,7 @@ property LinkedActionFID: TGuid read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
@@ -31,7 +32,7 @@ end;
 
 ### Usage
 
-Do not read or assign `LinkedActionFID` in current Velox scripts because the property cannot be bound when the script executable loads.
+Do not read or assign `LinkedActionFID` in Velox scripts because the property cannot be bound when the script executable loads.
 
 For explicit nested execution, resolve the target with [`GetActionFID`](../../../../Functions/Velox/GetActionFID.md) and pass that identifier to [`ExecuteFlow`](../Methods/ExecuteFlow.md). Product-configured linked actions remain a separate flow configuration feature.
 
@@ -46,17 +47,12 @@ Use [`GetActionFID`](../../../../Functions/Velox/GetActionFID.md) to resolve an 
 A script that references this property can compile against the class declaration but fail when Velox binds the compiled script to runtime class helpers. No value-level try/except can make an unbound property reliable.
 
 ### Additional Technical Info
+
 `LinkedActionFID` is declared to the script compiler as the read/write `TGuid` identifier used by Velox linked-flow configuration, but the current runtime import does not bind that property name correctly.
 
 **Declared value**
 
 The native field defaults to the empty GUID and is used by the product's configured linked-action loading/saving behaviour.
-
-**Implementation defect**
-
-Compile-time registration declares `LinkedActionFID`. The matching runtime getter and setter exist, but runtime registration mistakenly registers them under the name `Actions`. A later registration adds the real indexed `Actions` getter under that same name, and the PascalScript importer resolves the newest matching class item first.
-
-Consequently, `Actions[Index]` has its intended current getter, while no runtime helper is registered under `LinkedActionFID`.
 
 **Edge cases and quirks**
 

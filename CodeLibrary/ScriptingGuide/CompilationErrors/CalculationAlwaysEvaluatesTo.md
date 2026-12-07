@@ -52,7 +52,7 @@ If the literal is intentional temporary control logic, remove the dead expressio
 
 ## How Velox detects it
 
-During compile-time result-type analysis, the modified PascalScript compiler recognises Boolean literals participating in `and` or `or`. It emits `ewCalculationAlwaysEvaluatesTo` with `True` or `False` as the message parameter. This is a compiler warning; it is not a runtime observation about actual Velox data.
+During compile-time result-type analysis, the modified Velox Scripting compiler recognises Boolean literals participating in `and` or `or`. It emits `ewCalculationAlwaysEvaluatesTo` with `True` or `False` as the message parameter. This is a compiler warning; it is not a runtime observation about actual Velox data.
 
 Velox compiles with Boolean short-circuit evaluation enabled. Consequently, an operand whose value cannot affect the result may not be evaluated at runtime. Do not rely on a function call, property access or other side effect placed in that operand.
 
@@ -77,8 +77,3 @@ Velox compiles with Boolean short-circuit evaluation enabled. Consequently, an o
 - `Boolean` — Boolean operators and short-circuit behaviour.
 - `if` and `if..else` — branch selection from Boolean conditions.
 - `Is not needed` — the companion warning for a redundant Boolean operand.
-
-## External references
-
-- [Free Pascal: Boolean operators](https://www.freepascal.org/docs-html/current/ref/refsu46.html)
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Expressions_%28Delphi%29)

@@ -15,10 +15,11 @@ property ConvertPreamble: Boolean read write;
 ### Example
 
 ```Delphi
-procedure PreserveLiteralPreamble;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Controls whether qualifying multipart output appends a quoted-printable text part copied from Body instead of emitting Body as the MIME preamble.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 `ConvertPreamble` controls whether qualifying multipart output appends a quoted-printable text part copied from Body instead of emitting Body as the MIME preamble.
 
 ### Additional Technical Info
+
 `ConvertPreamble` changes how normal MIME body generation handles a nonempty [`Body`](Body.md). Its default is `True`, and [`ClearHeader`](../Methods/ClearHeader.md)—therefore `Clear` and load—resets it to `True`.
 
 Conversion occurs only when all of these conditions are true during full body output:
@@ -52,9 +54,7 @@ To avoid hidden collection mutation, prefer explicit `TIdText` construction and 
 
 When the property is `False`, qualifying Body content is encoded/written as literal preamble; it is not promoted into a MIME entity and has no part headers. With no parts, Body is written directly regardless of this property. [`NoEncode`](NoEncode.md) bypasses this logic entirely.
 
-The example only changes an in-memory field and was source-reviewed, not executed or sent.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessageClient.SendBody`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - exact conversion conditions, appended part and output order.
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - default/reset behavior.

@@ -1,6 +1,6 @@
 ---
 title: "MidStr"
-description: "Returns up to ACount AnsiString units from a one-based start by delegating to Delphi StrUtils Copy."
+description: "MidStr returns up to ACount AnsiString units from a one-based start position."
 sidebar_position: 30
 classification: public
 status: review-required
@@ -20,10 +20,15 @@ Function MidStr(const AText: AnsiString;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := MidStr('ABCDEFGHIJ', 4, 3); // DEF
+  // Use the text from the incoming record.
+  InputText := 'ABCDEFGHIJ';
+  Value := MidStr(InputText, 4, 3); // DEF
 end;
 ```
 
@@ -47,13 +52,7 @@ Counts are ANSI bytes or code units in this version. A boundary can split a mult
 [`LeftStr`](LeftStr.md) fixes the start at one.
 
 ### Additional Technical Info
-`MidStr` returns up to `ACount` units from `AText`, beginning at one-based position `AStart`. It is the installed Delphi StrUtils ANSI wrapper around `Copy` and leaves the input unchanged.
 
-The example is fictional and source-reviewed only.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.StrUtils.MidStr`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.StrUtils.MidStr)
-- [Free Pascal: `StrUtils.MidStr`](https://www.freepascal.org/docs-html/rtl/strutils/midstr.html)
+`MidStr` returns up to `ACount` units from `AText`, beginning at one-based position `AStart`. It is the installed Velox StrUtils ANSI wrapper around `Copy` and leaves the input unchanged.
 
 <small>Created 2026-07-15</small>

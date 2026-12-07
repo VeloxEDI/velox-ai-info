@@ -1,6 +1,6 @@
 ---
 title: ErOutOfRange
-description: "Represents the PascalScript runtime's general data, index or encoded-value bounds failure."
+description: "ErOutOfRange represents the Velox scripting runtime's general data, index or encoded-value bounds failure."
 sidebar_position: 37
 classification: public
 status: review-required
@@ -15,9 +15,13 @@ ErOutOfRange = 10
 ### Example
 
 ```Delphi
-function IsGeneralVmRangeFailure(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  ErrorType: TIFException;
 begin
-  Result := ErrorType = ErOutOfRange;
+  // ErOutOfRange represents the Velox scripting runtime's general data, index or encoded-value bounds failure.
+  ErrorType := ExceptionType;
+  Value := ErrorType = ErOutOfRange;
 end;
 ```
 
@@ -30,7 +34,8 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Out Of Range`. Automatic producers normally provide no offending index, limit or value.
 
 ### Additional Technical Info
-`ErOutOfRange` is member ordinal 10 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 37 is alphabetical navigation metadata and is not its enumeration value.
+
+`ErOutOfRange` is member ordinal 10 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 37 is alphabetical navigation metadata and is not its enumeration value.
 
 `ErOutOfRange` is the broad range category used throughout bytecode loading and execution. Producers guard compiled-buffer reads, attribute/value lengths, array/string/set indexes, encoded variable data, temporary/runtime tables and several opcode-specific bounds. The exact cause must be determined from the failing procedure/position and operation.
 It is broader than [`erOutOfGlobalVarsRange`](erOutOfGlobalVarsRange.md), [`erOutOfProcRange`](erOutOfProcRange.md), [`erOutOfStackRange`](erOutOfStackRange.md) and the legacy-named [`erOutofRecordRange`](erOutofRecordRange.md), which identify narrower tables/checks.
@@ -52,9 +57,5 @@ It is broader than [`erOutOfGlobalVarsRange`](erOutOfGlobalVarsRange.md), [`erOu
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

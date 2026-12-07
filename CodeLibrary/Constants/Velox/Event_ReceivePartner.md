@@ -15,9 +15,10 @@ Event_ReceivePartner = 40
 ### Example
 
 ```Delphi
-procedure SetEventType(var EventType: LongInt);
+procedure ScriptEvent(var Value: variant);
 begin
-  EventType := Event_ReceivePartner;
+  // Use the event number in a numeric field.
+  Value := Event_ReceivePartner;
 end;
 ```
 
@@ -26,6 +27,7 @@ end;
 `Event_ReceivePartner` identifies Velox event type 40 for the partner-side receive routing intent.
 
 ### Additional Technical Info
+
 `Event_ReceivePartner` is the sparse Velox event identifier `40` for the partner-side receive routing intent. Its paired canonical script token is [`Event_ReceivePartner_String`](Event_ReceivePartner_String.md), `ReceivePartner`.
 
 [`GetEventTypeCode`](../../Functions/Velox/GetEventTypeCode.md) converts the number to the native product token `ReceivePartner`; unknown numbers and Null return Null. [`GetEventTypeNum`](../../Functions/Velox/GetEventTypeNum.md) performs the reverse fixed lookup using case-insensitive, otherwise exact text.
@@ -34,6 +36,6 @@ The constant is a routing/category value, not an operation. Assigning it to a va
 
 The numeric ranges group product intents but are not arithmetic. Only the 21 documented event values are valid; do not derive another event by adding an offset. Validate externally supplied values and retain the applicable company/partner/POD context.
 
-Reading the constant is side-effect free. The example is source-reviewed only; no event was created or processed.
+Reading the constant is side-effect free.
 
 <small>Created 2026-07-15</small>

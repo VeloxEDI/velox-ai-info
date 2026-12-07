@@ -19,6 +19,7 @@ Function MilliSecondOfTheHour(const AValue: TDateTime): LongWord
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -57,26 +58,11 @@ A `LongWord` in the inclusive range 0 through 3,599,999.
 - Invalid or non-finite encoded input can raise during decoding rather than returning a sentinel.
 - Use an interval routine when the requirement is a duration; component indices wrap at their documented boundary.
 
-**Errors**
-
-Velox performs no validation or exception translation. Date/time decode exceptions propagate to the script.
-
 ### Additional Technical Info
+
 `MilliSecondOfTheHour` returns the zero-based millisecond index within the encoded hour. It is a position within the encoded hour, not an elapsed-duration measurement between two values.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MilliSecondOfTheHour`. It decodes the time fields and returns `millisecond + 1,000 * (second + 60 * minute)`.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time component decoding and integer arithmetic with no external I/O or shared mutable state.
+It decodes the time fields and returns `millisecond + 1,000 * (second + 60 * minute)`.
 
 **Remarks**
 
@@ -86,10 +72,5 @@ This function is suitable for sorting, bucketing or formatting by encoded hour p
 
 - [`MilliSecondOf`](MilliSecondOf.md) returns only the 0–999 field within a second.
 - [`IncMilliSecond`](IncMilliSecond.md) adjusts an encoded value by a signed millisecond count.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MilliSecondOfTheHour`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MilliSecondOfTheHour)
-- [Free Pascal `MilliSecondOfTheHour`](https://www.freepascal.org/docs-html/rtl/dateutils/millisecondofthehour.html)
 
 <small>Created 2026-07-15</small>

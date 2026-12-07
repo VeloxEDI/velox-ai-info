@@ -15,9 +15,10 @@ fstNoSSL = 0
 ### Example
 
 ```Delphi
-procedure ConfigurePlaintext(Client: TvxHTTP);
+procedure ScriptEvent(var Value: variant);
 begin
-  Client.SSLClientType := fstNoSSL;
+  // Check which TLS setting is selected before a request.
+  Value := Http.SSLClientType = fstNoSSL;
 end;
 ```
 

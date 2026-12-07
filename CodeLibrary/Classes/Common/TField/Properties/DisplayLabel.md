@@ -15,8 +15,14 @@ property DisplayLabel: string read write;
 ### Example
 
 ```Delphi
-procedure LabelCustomerReference(const Data: TvxClientDataSet);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
 begin
+  // Gets or sets the optional presentation label used instead of FieldName and broadcasts a layout change when altered on an active dataset.
+  Data := DATA1;
+  // Prepare a working dataset with CustomerRef as a field.
+  if not Data.Active then Exit;
   Data.FieldByName('CustomerRef').DisplayLabel := 'Customer reference';
 end;
 ```
@@ -30,17 +36,11 @@ end;
 - Expect an active dataset's data-aware presentation to refresh when the value changes.
 
 ### Additional Technical Info
-`DisplayLabel` is optional presentation metadata for controls, errors and other consumers of [`DisplayName`](DisplayName.md). It does not rename the dataset field or its source column.
 
-#### Source-backed behaviour
+`DisplayLabel` is optional presentation metadata for controls, errors and other consumers of [`DisplayName`](DisplayName.md). It does not rename the dataset field or its source column.
 
 The getter returns `DisplayName`: an explicit stored label when non-empty, otherwise [`FieldName`](FieldName.md). On assignment, a value exactly equal to `FieldName` is normalised to an empty stored label. A changed stored value calls `PropertyChanged(True)`, which broadcasts `deLayoutChange` when the owning dataset is active.
 
-Because the runtime property helper has no extra logic, callback/UI consumers can react synchronously and their errors can propagate. The property affects diagnostic wording too: native field conversion and required-value errors commonly insert `DisplayName` into their messages. It does not change serialization keys, SQL names or `FieldByName` lookup.
-
-#### Official RTL references
-
-- [Embarcadero: TField.DisplayLabel](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TField.DisplayLabel)
-- [Free Pascal: TField.DisplayLabel](https://www.freepascal.org/docs-html/current/fcl/db/tfield.displaylabel.html)
+The property affects diagnostic wording too: native field conversion and required-value errors commonly insert `DisplayName` into their messages. It does not change serialization keys, SQL names or `FieldByName` lookup.
 
 <small>Created 2026-07-15</small>

@@ -51,13 +51,7 @@ A `case` branch has the same requirement:
 1: Value := 'Ready'; // Correct
 ```
 
-## How Velox detects it
-
-The modified PascalScript compiler emits `ecColonExpected` from numerous declaration, parameter, record, label and `case` parsing paths. It is not tied to one specific statement. Velox reports the current token position where the colon was required.
-
-Because the parser checks after reading the material to the left of the separator, the highlighted token is often the type name, branch statement or next declaration. An invalid name or missing comma before it can be the true root cause.
-
-## Correction procedure
+## How to fix it
 
 1. Determine whether the surrounding construct is a declaration, formal parameter, label or `case` branch.
 2. Insert `:` only at the grammar boundary; do not replace assignment `:=` or equality `=`.
@@ -78,7 +72,3 @@ Because the parser checks after reading the material to the left of the separato
 - `Comma (',') expected` — separating names and values within lists.
 - `Equals ('=') expected` — declaration forms that use equality instead.
 - `case..of` — selector and branch syntax.
-
-## External references
-
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

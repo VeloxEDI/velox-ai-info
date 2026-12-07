@@ -14,9 +14,11 @@ function GetSQLValueFromSource(const aSQL: string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Runs a query on a selected source connection and returns the first field value or Null.
   Value := GetSQLValueFromSource(
     'select count(*) from ExampleInbound where ReadFlag = 0', 0);
 end;
@@ -42,15 +44,14 @@ The first cell on success; otherwise the initialised `Null` for errors caught af
 Do not concatenate untrusted data or log secrets. Shape and bound the query so the database can return a scalar efficiently. The synchronous external call and mutable active-map connection are not suitable for concurrent reuse.
 
 ### Additional Technical Info
+
 `GetSQLValueFromSource` opens query SQL on a selected source connection and returns the first field's Variant value from the current first row.
 
-The table is fictional. The example is source-reviewed and was not executed.
+The table is fictional.
 
-**Implementation**
+The method creates a temporary query from `FSource.DBCons[aDBIndex].DBCon.SQLDATA`, disables parameter checking, adds/logs SQL, opens it, reads `Fields[0].Value`, closes it and frees it. A local `TField` variable is declared but never used; this does not change behaviour.
 
-The method creates a temporary query from `FSource.DBCons[aDBIndex].DBCon.SQLDATA`, disables parameter checking, adds/logs SQL, opens it, reads `Fields[0].Value`, closes it and frees it. It performs no explicit transaction operation. A local `TField` variable is declared but never used; this does not change behaviour.
-
-It does not verify record or field counts, call `First`, or reject multiple rows/columns. On an empty cursor, a Delphi field getter normally returns `Null`; if the result has no field at index `0`, access raises and is logged inside the inner handler. As in the destination variant, failures while evaluating the indexed `NewQuery` expression occur before both `try` blocks and propagate rather than reduce to `Null`.
+It does not verify record or field counts, call `First`, or reject multiple rows/columns. On an empty cursor, a Velox field getter normally returns `Null`; if the result has no field at index `0`, access raises and is logged inside the inner handler. As in the destination variant, failures while evaluating the indexed `NewQuery` expression occur before both `try` blocks and propagate rather than reduce to `Null`.
 
 **Side effects and errors**
 
@@ -60,9 +61,5 @@ The exact SQL is logged. Query-body errors are logged with script and SQL contex
 
 - [`GetSQLValueFromDest`](GetSQLValueFromDest.md) targets a destination.
 - [`GetDataSetFromSource`](GetDataSetFromSource.md) returns a full live dataset.
-
-**External references**
-
-- [Embarcadero `Data.DB.TDataSet.Active`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Active) - the query is opened as a dataset cursor.
 
 <small>Created 2026-07-15</small>

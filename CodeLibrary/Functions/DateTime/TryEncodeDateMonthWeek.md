@@ -20,6 +20,7 @@ Function TryEncodeDateMonthWeek(const AYear, AMonth, AWeekOfMonth,
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -53,13 +54,10 @@ end;
 Expected range failures return `False`. Velox does not raise for those failures.
 
 ### Additional Technical Info
+
 `TryEncodeDateMonthWeek` converts an ISO-style month-week year, owning month, week number and Monday-based weekday to midnight. Week 1 is the week containing at least four days of the named month, so a valid result can lie in an adjacent calendar month.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.TryEncodeDateMonthWeek`. It validates the broad year/month/week/weekday ranges, encodes the first of the month, gets its ISO weekday, calculates a week/day offset and adjusts for the ISO four-day ownership rule.
+It validates the broad year/month/week/weekday ranges, encodes the first of the month, gets its ISO weekday, calculates a week/day offset and adjusts for the ISO four-day ownership rule.
 
 **Edge cases and quirks**
 
@@ -71,21 +69,12 @@ The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.TryEncodeDa
 
 **Side effects**
 
-Writes `AValue` on success only. No shared state or I/O.
-
-**Performance and concurrency**
-
-Constant bounded calendar arithmetic with no allocation or shared state.
+Writes `AValue` on success only.
 
 **Related entries**
 
 - [`EncodeDateMonthWeek`](EncodeDateMonthWeek.md) raises for broad validation failures.
 - [`DecodeDateMonthWeek`](DecodeDateMonthWeek.md) returns the ISO month-week fields.
 - [`TryEncodeDayOfWeekInMonth`](TryEncodeDayOfWeekInMonth.md) selects a literal ordinal occurrence.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.TryEncodeDateMonthWeek`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.TryEncodeDateMonthWeek)
-- [Free Pascal `TryEncodeDateMonthWeek`](https://www.freepascal.org/docs-html/rtl/dateutils/tryencodedatemonthweek.html)
 
 <small>Created 2026-07-15</small>

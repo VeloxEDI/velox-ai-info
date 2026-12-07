@@ -15,8 +15,14 @@ fftExcelFile = 3
 ### Example
 
 ```Delphi
-procedure ConfigureExcel(FileDef: TvxFileDef);
+procedure ScriptEvent(var Value: variant);
+var
+  FileDef: TvxFileDef;
 begin
+  // FftExcelFile selects the current Velox Excel file-definition engine and is the normalization target for the legacy fftExcel member.
+  // Use this in a Map with a file source Definition.
+  FileDef := Source;
+  if FileDef = nil then Exit;
   FileDef.FileType := fftExcelFile;
 end;
 ```
@@ -26,6 +32,7 @@ end;
 `fftExcelFile` selects the current Velox Excel file-definition engine and is the normalization target for the legacy fftExcel member.
 
 ### Additional Technical Info
+
 `fftExcelFile` is ordinal 3 of [`TvxFileType`](../../Types/Enumerations/TvxFileType.md). It selects `TvxExcelFileEngine`, module class `TvxFileDefExcel`, data type `fdtExcelFile`, and the current source-defined MIME default `application/vnd.ms-excel`. Legacy [`fftExcel`](fftExcel.md) assignments are normalized to this member.
 
 The member selects the Excel engine family but does not specify workbook container/version, sheet, range, header layout, cell type conversion, formulas, date systems or multiple-data-view mapping. Those behaviors are configured on the Excel File Definition and interpreted by the engine at open/save time.
@@ -39,9 +46,7 @@ The member selects the Excel engine family but does not specify workbook contain
 - Write lifecycle logging can be created before all workbook processing completes. Use Flow/module status to determine success.
 - Avoid the legacy alias in all new scripts and persisted symbolic configuration.
 
-The example only selects the engine and was source-reviewed; no spreadsheet, Excel process, file lock, runtime or image-function test was executed.
-
-**External references**
+**Further reading**
 
 - [IANA `application/vnd.ms-excel`](https://www.iana.org/assignments/media-types/application/vnd.ms-excel) - media-type registration referenced by the product default.
 

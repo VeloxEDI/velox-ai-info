@@ -13,10 +13,12 @@ property Description: string read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var CountryMap: TvxMappingItem;
 begin
+  // Read the cached Mapping description loaded with the definition or assigned after successful CreateMap.
   CountryMap := Mappings['CountryCode'];
   Value := CountryMap.Description;
 end;
@@ -31,6 +33,7 @@ Returns the cached Mapping description loaded with the definition or assigned af
 Do not use Description as a stable identifier or translation value. Use Code for the requested name and MapNum for cached database identity.
 
 ### Additional Technical Info
+
 `Description` exposes the mapping definition's cached descriptive text.
 
 When [`TvxMappingList`](../../TvxMappingList.md) first loads an existing definition, it reads `[Mapping].[Description]` with the numeric identity and SyncURL. A database NULL is converted using the field's `AsString` behaviour, normally producing an empty string. A missing/failed definition load also leaves the property's default empty value.

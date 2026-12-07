@@ -13,9 +13,11 @@ function ProcessExcelTemplate: String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Read the configured Excel template path after replacing only its default-directory token with Velox's application Excel folder.
   if Dest <> nil then
     Value := Dest.ProcessExcelTemplate
   else
@@ -33,21 +35,11 @@ When the default token is present, obtaining the application Excel path calls Ve
 
 This subtle side effect does not create the configured workbook/template and is not proof that the final path is writable.
 
-**Errors, security and concurrency**
-
-- The processor itself does not log or catch path-helper exceptions.
-- Relative/untrusted configured text can escape the intended folder.
-- The folder and file are accessed in Velox process/service identity.
-- Repeated calls read live mutable configuration; concurrent changes are unsynchronised.
-
 ### Additional Technical Info
+
 `ProcessExcelTemplate` resolves the File Definition's configured Excel workbook template path.
 
-**Implementation**
-
-The method copies the stored template string. If it contains `<DEFAULTDIR>` (matched without case sensitivity by Velox's tag helper), that token is replaced with the application Excel path, normally the shared Velox data root plus `Excel\`.
-
-It does not process action locals, data fields, general/system tags, `<FILENO>` or `<COUNTER>`. It does not canonicalise the result, check the final file, validate the extension/password or open a workbook.
+If it contains `<DEFAULTDIR>` (matched without case sensitivity by Velox's tag helper), that token is replaced with the application Excel path, normally the shared Velox data root plus `Excel\`.
 
 **Downstream Excel behaviour**
 

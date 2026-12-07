@@ -15,10 +15,26 @@ function IndexOfObject(AObject: TObject): Integer;
 ### Example
 
 ```Delphi
-procedure FindContext(const Items: TStringList; const Context: TObject;
-  var FoundAt: Integer);
+procedure ScriptEvent(var Value: variant);
+var
+  Items: TStringList;
+  Context: TObject;
+  FoundAt: Integer;
 begin
-  FoundAt := Items.IndexOfObject(Context);
+  // IndexOfObject returns the first entry associated with the exact TObject reference, or minus one.
+  Items := TStringList.Create;
+  try
+    Items.Add('Ready');
+    Context := TComponent.Create(nil);
+    try
+      FoundAt := Items.IndexOfObject(Context);
+      Value := FoundAt;
+    finally
+      Context.Free;
+    end;
+  finally
+    Items.Free;
+  end;
 end;
 ```
 
@@ -31,21 +47,15 @@ end;
 - Do not dereference an object obtained from the list unless its external lifetime is still guaranteed.
 
 ### Additional Technical Info
+
 `IndexOfObject` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). It compares references, not class names, object state or values.
 
-#### Source-backed behaviour
-
-The base method scans from zero and tests `GetObject(Index) = AObject`. `TStringList` provides an equivalent optimized direct scan. The first identical pointer wins; duplicate associations are permitted.
+The base method scans from zero and tests `GetObject(Index) = AObject`. The first identical pointer wins; duplicate associations are permitted.
 
 Searching for nil returns the first entry with no associated object. A dangling reference previously stored in the list is still only a pointer value; this search does not validate that the target object remains alive.
 
 #### Related members
 
 [`Objects`](../Properties/Objects.md) reads and writes associations. [`AddObject`](AddObject.md) creates a pair. [`IndexOf`](IndexOf.md) searches text.
-
-#### Official RTL references
-
-- [Embarcadero: TStrings.IndexOfObject](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.IndexOfObject)
-- [Free Pascal: TStrings.IndexOfObject](https://www.freepascal.org/docs-html/rtl/classes/tstrings.indexofobject.html)
 
 <small>Created 2026-07-15</small>

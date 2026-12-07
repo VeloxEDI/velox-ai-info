@@ -14,9 +14,11 @@ function ExecSQLStatementSource(const aSQL: string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Executes SQL on a selected source database connection.
   Value := ExecSQLStatementSource(
     'update ExampleInbound set ReadFlag = 1 where MessageID = 1001', 1);
 end;
@@ -42,27 +44,18 @@ end;
 Parameter binding is unavailable through this helper. Do not concatenate untrusted input, expose credentials in SQL, or modify a source system without explicit authorisation. Execution is synchronous and may wait on the remote database.
 
 ### Additional Technical Info
+
 `ExecSQLStatementSource` executes non-query SQL on a source connection selected by zero-based index. Unlike the destination form, its current implementation does not explicitly start a Velox transaction.
 
-The example is fictional, source-reviewed and was not executed.
-
-**Implementation**
-
-The function selects `SourceDBCons[aDBIndex].SQLDATA`, creates a query, sets `ParamCheck := False`, appends and logs `aSQL`, calls `ExecSQL(True)`, and frees the query. A declared local `TField` variable is unused; it has no runtime effect.
-
-There is no `vxStartTransaction`, commit or rollback in this source path. Autocommit or transaction participation depends on existing connection state and driver configuration.
+The function selects `SourceDBCons[aDBIndex].SQLDATA`, creates a query, sets `ParamCheck := False`, appends and logs `aSQL`, calls `ExecSQL(True)`, and frees the query.
 
 **Side effects and errors**
 
-The statement may change the external source system and is logged in full. Lookup/creation exceptions can propagate; later query exceptions are logged and suppressed into `False`. No explicit transaction recovery occurs.
+The statement may change the external source system and is logged in full.
 
 **Related entries**
 
 - [`ExecSQLSource`](ExecSQLSource.md) fixes the source index at `0`.
 - [`ExecSQLStatementDest`](ExecSQLStatementDest.md) explicitly starts/reuses a destination transaction.
-
-**External references**
-
-- [Embarcadero `Data.SqlExpr.TSQLQuery.ExecSQL`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.SqlExpr.TSQLQuery.ExecSQL) - direct statement operation used by the current implementation.
 
 <small>Created 2026-07-15</small>

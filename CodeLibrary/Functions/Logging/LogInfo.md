@@ -18,9 +18,11 @@ procedure LogInfo(const aMesg: string);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // LogInfo adds a user information item to the current flow log without changing the flow's overall status.
   LogInfo('The optional reference value was not supplied; processing continues.');
 end;
 ```
@@ -36,19 +38,10 @@ end;
 | `aMesg` | `string`, `const` | Text stored as custom level 50, which maps to a `User Info` log item. Empty and multiline text are accepted. |
 
 ### Additional Technical Info
+
 `LogInfo` adds a user-classified information item to the current flow log. It does not change overall flow status, control execution, display an information dialog or write directly to the Windows event log.
 
-Use [`MessageInfo`](MessageInfo.md) when the requirement is an interactive foreground message or background system/Windows event. Use `LogInfo` when the information belongs in the action execution log. The example is fictional and source-reviewed only.
-
-**Implementation trace**
-
-1. `TvxScripter.LogInfo` calls `Log.MessageLog(aMesg, 50)`.
-2. Level 50 has no overall-status branch in `MessageLog`.
-3. A `TvxLogItem` is created with the description and level.
-4. `TvxLogItem.SetLevel(50)` assigns item status `flsOK` and `User=True`.
-5. The log end time is advanced to the item's creation time.
-
-The item caption is `User Info`. Existing Warning, Issue, Duplicate, Cancelled or Error status remains unchanged.
+Use [`MessageInfo`](MessageInfo.md) when the requirement is an interactive foreground message or background system/Windows event. Use `LogInfo` when the information belongs in the action execution log.
 
 **Persistence and notifications**
 

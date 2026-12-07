@@ -1,6 +1,6 @@
 ---
 title: "CreateBlobValue"
-description: "Creates a byte-array Variant from part of a Delphi string, subject to a critical Unicode buffer defect."
+description: "CreateBlobValue creates a byte-array Variant from part of a Velox string, subject to a critical Unicode buffer defect."
 sidebar_position: 1
 classification: public
 status: review-required
@@ -19,6 +19,7 @@ Function CreateBlobValue(S: string; L: integer): Variant
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -60,32 +61,19 @@ Variant-array creation and access errors are raised to the script. Memory corrup
 Use a supported, encoding-aware binary or blob path instead. This page records the shipped behaviour so technical users and agents do not mistake the public declaration for a safe serialiser.
 
 ### Additional Technical Info
-`CreateBlobValue` is intended to copy a Delphi string into a zero-based Variant byte array, optionally limiting the number of characters copied. **The current Unicode implementation allocates too little memory and can overwrite the array buffer. Do not call it until the product implementation is corrected.**
 
-The example intentionally does not invoke the function. It is source-reviewed and was not executed by the documentation workflow.
+`CreateBlobValue` is intended to copy a string into a zero-based Variant byte array, optionally limiting the number of characters copied. **The current Unicode implementation allocates too little memory and can overwrite the array buffer. Do not call it until the product implementation is corrected.**
 
-**Implementation**
+The function chooses `Len := Length(S)`, reduces it to `L` when `L <> 0` and `Len > L`, creates `VarArrayCreate([0, Len - 1], varByte)`, locks the array, copies from the string pointer with `Move`, then unlocks it in a `finally` block.
 
-The PascalScript import binds directly to `vxCommonString.CreateBlobValue`. The function chooses `Len := Length(S)`, reduces it to `L` when `L <> 0` and `Len > L`, creates `VarArrayCreate([0, Len - 1], varByte)`, locks the array, copies from the string pointer with `Move`, then unlocks it in a `finally` block.
-
-The defect is in the size units: the array contains `Len` **bytes**, but `Move` copies `Len * SizeOf(Char)` bytes. The current Delphi build uses a two-byte Unicode `Char`, so every non-empty call attempts to write twice the allocated payload. Variant-array locking does not enlarge the destination.
+The defect is in the size units: the array contains `Len` **bytes**, but `Move` copies `Len * SizeOf(Char)` bytes. The current Velox build uses a two-byte Unicode `Char`, so every non-empty call attempts to write twice the allocated payload.
 
 **Side effects**
 
 The function allocates a Variant array and temporarily locks its data. The current overflow can corrupt memory outside that array; resulting behaviour is undefined.
 
-**Performance and concurrency**
-
-The intended operation is linear in the selected string length. The current implementation is unsafe regardless of input size or concurrency; locking only protects the Variant array from relocation while accessed.
-
 **Related entries**
 
 - [`ReadBlobValue`](ReadBlobValue.md) contains a separate stream-position and byte/character defect.
-
-**External references**
-
-- [Embarcadero `System.Variants.VarArrayCreate`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.VarArrayCreate) - describes creating a Variant array from bounds and an element type.
-- [Free Pascal `VarArrayCreate`](https://www.freepascal.org/docs-html/rtl/variants/vararraycreate.html) - documents the compatible bounds and homogeneous-element model.
-- [Free Pascal `VarArrayLock`](https://www.freepascal.org/docs-html/rtl/variants/vararraylock.html) - explains that locking returns a data pointer and requires a matching unlock; it does not make an oversized copy safe.
 
 <small>Created 2026-07-15</small>

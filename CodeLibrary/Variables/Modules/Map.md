@@ -18,9 +18,11 @@ Map: TvxMap
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Use the active TvxMap when the script is executing for a custom map item.
   if Map <> nil then
     Value := Map.ModuleName
   else
@@ -32,18 +34,15 @@ end;
 
 Provides the active TvxMap when the script is executing for a custom map item.
 
-**Ownership, errors and performance**
-
-Velox owns the map. Never free it or retain it outside the current execution. Reading the bound reference is constant-time. Nil dereference and errors from called map members propagate; the variable itself performs no I/O.
+Velox owns the current Map. Do not free it in the script.
 
 ### Additional Technical Info
+
 `Map` exposes the live `TvxMap` associated with the current `TvxCustomMapItem`. Velox declares the name in every scripter so reusable script source can compile, but binds an instance only in a custom-map context.
 
 The variable is a host-owned object reference and can be nil/unbound outside map execution.
 
-**Implementation**
-
-`RegisterVariables` always registers `Map` as `TvxMap`; the source comment explicitly says this allows other scripts such as Velox scriptlets to compile even though they cannot always reference a current custom map. During instance binding, Velox calls `SetVarToInstance('Map', TvxCustomMapItem(MapItem).Map)` only when `MapItem is TvxCustomMapItem`.
+During instance binding, Velox calls `SetVarToInstance('Map', TvxCustomMapItem(MapItem).Map)` only when `MapItem is TvxCustomMapItem`.
 
 **Behaviour and edge cases**
 

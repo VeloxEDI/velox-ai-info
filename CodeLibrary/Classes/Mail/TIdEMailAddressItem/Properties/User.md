@@ -15,8 +15,16 @@ property User: string read write;
 ### Example
 
 ```Delphi
-procedure RedirectMailbox(const Item: TIdEMailAddressItem);
+procedure ScriptEvent(var Value: variant);
+var
+  Item: TIdEMailAddressItem;
 begin
+  // Reads the local part before the last at-sign but replaces content through the first at-sign when writing an unvalidated user component.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.Recipients.Count = 0 then Exit;
+  Item := Email.Recipients.Items[0];
+  if Item = nil then Exit;
   if Item.Address = 'old@example.invalid' then
     Item.User := 'new';
 end;
@@ -27,6 +35,7 @@ end;
 Reads the local part before the last at-sign but replaces content through the first at-sign when writing an unvalidated user component.
 
 ### Additional Technical Info
+
 `User` is Indy's name for the local part of [`Address`](Address.md). It is computed on demand and is not a separately stored field.
 
 The getter scans backward to the last `@` and returns everything before it. If there is no at-sign it returns empty. Thus `a@b@c` reads as `a@b`, not `a`.
@@ -47,11 +56,9 @@ No local-part syntax validation occurs. The setter accepts whitespace, quotes, d
 
 "User" does not imply an operating-system or Velox account and performs no identity lookup. Treat it only as an address-string component. Internationalized local parts need an explicit end-to-end SMTPUTF8 policy.
 
-Reads scan O(n); writes allocate a replacement String. No network or mailbox I/O occurs. The item is mutable, collection-owned and not thread-safe.
+No network or mailbox I/O occurs.
 
-The source-reviewed example guards on a known simple address before replacement and uses the reserved `.invalid` domain.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdEMailAddress.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - exact `GetUsername` and `SetUsername` behavior.
 - [RFC 5322 section 3.4.1](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4.1) - normative local-part grammar not enforced here.

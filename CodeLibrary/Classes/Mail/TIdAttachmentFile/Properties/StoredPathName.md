@@ -15,9 +15,17 @@ property StoredPathName: String read write;
 ### Example
 
 ```Delphi
-procedure ReportBackingPath(const Attachment: TIdAttachmentFile;
-  var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Attachment: TIdAttachmentFile;
 begin
+  // Gets or directly replaces the local backing path without copying bytes, validating the path or transferring temporary-file cleanup state.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  if not (Email.MessageParts.Items[0] is TIdAttachmentFile) then Exit;
+  Attachment := TIdAttachmentFile(Email.MessageParts.Items[0]);
+  if Attachment = nil then Exit;
   // Reading is useful for diagnostics; avoid exposing the path to untrusted output.
   Value := Attachment.StoredPathName;
 end;
@@ -36,6 +44,7 @@ If a script replaces the path while that flag is true, destruction can delete th
 The safe pattern is to treat the property as read-only in scripts. To use different bytes, construct/attach a new outgoing attachment through the owning mail API, or copy bytes with the documented load/save methods while preserving the owner and metadata contracts.
 
 ### Additional Technical Info
+
 `StoredPathName` is the local path used by [`TIdAttachmentFile`](../../TIdAttachmentFile.md) when it opens, saves or cleans up attachment bytes. It is distinct from inherited `FileName`, which is normally only the display/MIME base name.
 
 For an outgoing attachment created with a path, the property initially contains that argument and later send/save operations read the live file. For content decoded or loaded through [`LoadFromStream`](../../TIdAttachment/Methods/LoadFromStream.md), it contains a Velox-generated system temporary filename.
@@ -59,14 +68,10 @@ Consequently, assigning an outgoing attachment changes which live file future op
 
 Paths are resolved by the Velox process identity. Relative paths are dependent on service working context; use controlled absolute paths for outgoing files. Path existence is a race, not a reservation: a file can change between any validation and later send/save.
 
-Property reads and writes allocate only the managed String and perform no direct I/O. Later operations can synchronously read, overwrite or delete the named file. The property and attachment are not thread-safe; never mutate the path while another flow is sending, saving, loading or destroying the item.
+Property reads and writes allocate only the managed String and perform no direct I/O. Later operations can synchronously read, overwrite or delete the named file.
 
-The source-reviewed example deliberately reads rather than assigns the path and warns about disclosure. It was not executed by the documentation workflow.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdAttachmentFile.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachmentFile.pas) - upstream stored-path and temporary-file design; the documented Velox hazards are confirmed against its modified descendant.
-- [Embarcadero DocWiki: `System.SysUtils.DeleteFile`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.DeleteFile) - Delphi cleanup primitive called by the destructor.
-- [Free Pascal: `DeleteFile`](https://www.freepascal.org/docs-html/rtl/sysutils/deletefile.html) - compatible cleanup reference; Velox executes Delphi and its bundled modified class.
 
 <small>Created 2026-07-15</small>

@@ -42,15 +42,10 @@ Add the required compound statement:
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Check the placement of the statement and its declarations when diagnosing 'BEGIN' expected.
   Value := 'Ready';
 end;
 ```
-
-## How Velox detects it
-
-The modified PascalScript compiler's routine and source-unit parsers emit `ecBeginExpected` when the next token cannot begin the required body. Velox records the parser's current module, row and column and renders the result with Error severity.
-
-Velox enables the compiler option `icAllowNoBegin`, so a top-level event script may omit a conventional outer program wrapper. That option does not make `begin` optional in a declared procedure or function, nor where several statements must be grouped into one compound statement.
 
 ## Common causes
 
@@ -60,7 +55,7 @@ Velox enables the compiler option `icAllowNoBegin`, so a top-level event script 
 - Missing `end;` for a preceding nested routine, which changes the context in which the next `begin` is expected.
 - Copying a top-level wrapper-free script pattern into a procedure or function body.
 
-## Correction procedure
+## How to fix it
 
 1. Find the procedure, function or source-unit heading that owns the reported location.
 2. Complete all declarations before the executable body.
@@ -73,8 +68,3 @@ Velox enables the compiler option `icAllowNoBegin`, so a top-level event script 
 - `begin..end` — compound statements, separators and the top-level Velox exception.
 - `'END' expected` — locating a missing closing keyword.
 - `Semicolon (';') expected` — routine headings and statement separation.
-
-## External references
-
-- [Free Pascal: Compound statements](https://www.freepascal.org/docs-html/current/ref/refsu55.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

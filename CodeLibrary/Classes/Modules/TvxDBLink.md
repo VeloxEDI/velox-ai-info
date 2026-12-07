@@ -18,12 +18,14 @@ TvxDBLink = class(TvxLogRelative)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   Link: TvxDBLink;
   Con: TvxDBCon;
 begin
+  // TvxDBLink represents a data definition's configured database connection.
   Value := '';
   if Source <> nil then
     if Source.DBConCount > 0 then
@@ -44,7 +46,8 @@ end;
 `TvxDBLink` represents a data definition's configured database connection. The connection is loaded when first requested.
 
 ### Additional Technical Info
-`TvxDBLink` is the script-visible link object between a data definition and one configured [`TvxDBCon`](TvxDBCon.md) module. It stores the connection-module identity/name natively and resolves that configuration to a live connection object on demand.
+
+`TvxDBLink` is the link object between a data definition and one configured [`TvxDBCon`](TvxDBCon.md) module. It stores the connection-module identity/name natively and resolves that configuration to a live connection object on demand.
 
 **Acquisition and public surface**
 
@@ -66,10 +69,6 @@ The link owns the cached `TvxDBCon`; callers must not free or replace it. Destro
 - A nil result can become retryable on a later read because the getter attempts resolution whenever its cache is nil.
 - Access can query VxConfig and can change the shared Velox log/status when loading fails.
 - Link identity/name are not writable through the scripting surface, but writable properties and state on the returned `TvxDBCon` retain their own side effects and security constraints.
-
-**Performance and concurrency**
-
-The first access can perform VxConfig I/O; cached reads are constant-time. Target database connection/pooling occurs only when later connection operations require it. The link/cache is mutable and unsynchronised, so do not resolve or use one link concurrently across execution threads.
 
 **Related entries**
 

@@ -15,8 +15,16 @@ property Name: String read write;
 ### Example
 
 ```Delphi
-procedure NameMimePart(const Part: TIdMessagePart);
+procedure ScriptEvent(var Value: variant);
+var
+  Part: TIdMessagePart;
 begin
+  // Stores raw MIME part name metadata independently and updates only when ContentType supplies a nonempty name parameter.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  Part := Email.MessageParts.Items[0];
+  if Part = nil then Exit;
   Part.Name := 'result.csv';
 end;
 ```
@@ -26,17 +34,16 @@ end;
 Stores raw MIME part name metadata independently and updates only when ContentType supplies a nonempty name parameter.
 
 ### Additional Technical Info
+
 `Name` is the independent field associated with a MIME `Content-Type` `name` parameter. It is not a collection display name, address display name or local storage path.
 
 Setting [`ContentType`](ContentType.md) with a nonempty `name` parameter extracts that value here and removes it from the stored header. A later ContentType without the parameter leaves Name stale. Direct Name assignment does not rebuild a header parameter.
 
 [`FileName`](FileName.md) is a separate field normally associated with `Content-Disposition filename`. The two can differ. Neither setter validates paths, extensions, encoding or consistency with the body.
 
-Native Assign copies Name. The raw String mutation does not issue a special collection change notification, performs no I/O and is not thread-safe.
+Native Assign copies Name.
 
-The source-reviewed example sets metadata only.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessagePart.SetContentType`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - name extraction and field storage.
 - [RFC 2045 section 5.1](https://www.rfc-editor.org/rfc/rfc2045.html#section-5.1) - MIME media-type parameter syntax.

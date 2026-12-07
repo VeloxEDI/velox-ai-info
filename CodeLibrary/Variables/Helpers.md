@@ -13,42 +13,20 @@ keywords:
   - tools
 ---
 
-Helper variables are no-argument functions that return live objects exposed to Velox scripts. Call them by name as shown in each declaration, then use the returned object's documented properties and methods. They are conveniences, not isolated values: ownership and sharing determine how long mutations remain visible.
+Use a helper when a script needs a list, a document or access to the current request. Velox manages these objects. Call their methods directly and let Velox free them.
 
-## Choose by purpose
-
-- `Text` and `List` provide separate scripter-local `TStringList` workspaces in the current implementation.
-- `Sql` provides an action-shared string list for assembling SQL text; it never executes SQL by itself.
-- `Json`, `Json2`, `JsonArray`, `JsonArray2` and `ExtraData` provide independent structured-data workspaces owned by the action.
-- `Hash` exposes the action-shared hashing helper.
-- `AI` returns a blank prompt object shared by scripts on the same action. Use a configured `AI_…` name when you want the saved instructions and schema of a named module. [AI Prompt scripting](../ScriptingGuide.md#use-a-configured-ai-prompt-in-a-script)
-- `Files` exposes scripter-local file search/copy/move state.
-- `XML` exposes one scripter-local XML document.
-- `Http` exposes a stateful HTTP client, either created for the scripter or injected by an HTTP transport.
-- `Email`, `Request` and `Response` expose the current execution context and can return `nil` when that context was not supplied.
-
-## Ownership and lifetime
-
-| Lifetime | Helpers | Consequence |
-|---|---|---|
-| Action-owned and shared across map scripts | `AI`, `ExtraData`, `Hash`, `Json`, `Json2`, `JsonArray`, `JsonArray2`, `Sql` | Later scripts on the same action can see changed state. The action owns the objects. |
-| Scripter-owned | `Files`, `List`, `Text`, `XML`; normally `Http` | The object is created lazily and freed with that scripter. It is not a cross-action cache. |
-| Externally assigned execution context | `Email`, `Request`, `Response`; injected `Http` | The helper does not own the object. It can be absent or replaced between executions; never retain or free it. |
-
-All helpers are mutable and not safe for concurrent, asynchronous use. Clear or initialise a workspace before relying on its content. Avoid retaining returned references after the script/action that owns them.
-
-## Important implementation details
-
-The product source contains comments saying `Text` and `List` are the same object, but the executable getters allocate distinct fields (`FTEXT` and `FList`). Treat them as independent workspaces. Conversely, the two JSON objects and two JSON arrays are intentionally independent but are each shared across scripts through the action.
-
-`Http` retains request configuration and response state. In custom HTTP response processing, Velox injects the transport's existing client and the scripter deliberately does not free it. A script can therefore affect the surrounding transport if it changes headers, authentication, URL, request body or other state.
-
-`Sql` is only a text buffer. `Post`, `Execute`, database transactions and parameterisation belong to the separate function that consumes the text. Never treat construction of a SQL string as execution or safety validation.
-
-## Security boundaries
-
-These helpers do not authorise URLs, files, recipients, SQL, API callers or data. Validate untrusted paths and URLs, use parameterised database functions where supported, restrict outbound destinations, avoid logging secrets or message bodies, and minimise personal or commercially sensitive data. Check `Email`, `Request` and `Response` for `nil` before dereferencing them.
-
-Each child page documents the exact declaration, lazy getter, sharing/ownership rule, reset behaviour, side effects and related class reference.
+| Task | Helper | What to remember |
+| --- | --- | --- |
+| Collect, sort or search strings | [List](Helpers/List.md) | Each Map event has its own list. Clear it when the next record needs a fresh list. |
+| Work with lines of text | [Text](Helpers/Text.md) | Add a line at a time or set the complete text. The same script keeps the lines between executions. |
+| Prepare a SQL statement | [Sql](Helpers/Sql.md) | Build the text, then pass it to the function that runs the query. |
+| Read or build a JSON object | [Json](Helpers/Json.md), [Json2](Helpers/Json2.md) | Use the second object when a script needs to keep both documents. |
+| Collect JSON array entries | [JsonArray](Helpers/JsonArray.md), [JsonArray2](Helpers/JsonArray2.md) | Erase the array before building a fresh set of entries. |
+| Pass additional values between action scripts | [ExtraData](Helpers/ExtraData.md) | Store named properties for the current action. |
+| Build or read an XML document | [XML](Helpers/XML.md) | Start a fresh document or load one before working with its nodes. |
+| Find or copy files | [Files](Helpers/Files.md) | Close the search when finished. |
+| Compare a digest | [Hash](Helpers/Hash.md) | Use matching input and hash settings. |
+| Call an HTTP endpoint | [Http](Helpers/Http.md) | Check the response before using its content. |
+| Work with the current email or API call | [Email](Helpers/Email.md), [Request](Helpers/Request.md), [Response](Helpers/Response.md) | Check that the helper is available in this event. |
 
 <small>Created 2026-07-19</small>

@@ -15,10 +15,16 @@ property Parent: TXMLNode read;
 ### Example
 
 ```Delphi
-procedure ReadParentName(Node: TXMLNode);
+procedure ScriptEvent(var Value: variant);
 var
   ParentName: UTF8String;
+  Node: TXMLNode;
 begin
+  // Read the borrowed current parent node assigned by Velox XML's owning tree, or nil for top-level and detached nodes.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
   if (Node <> nil) and (Node.Parent <> nil) then
     ParentName := Node.Parent.Name;
 end;
@@ -29,6 +35,7 @@ end;
 Returns the borrowed current parent node assigned by Velox XML's owning tree, or nil for top-level and detached nodes.
 
 ### Additional Technical Info
+
 `Parent` returns the node pointer currently stored in the native node's `FParent` field. [`NodeAdd`](../Methods/NodeAdd.md) sets it to the receiving container.
 
 Top-level document nodes, including [`TNativeXML.Root`](../../TNativeXML/Properties/Root.md), have nil Parent because the document's root list is not exposed as a `TXMLNode`. Nodes created by `TNativeXML.NodeNew` or NodeNewText also have nil Parent until attached.
@@ -41,9 +48,7 @@ Native extraction outside the exposed scripting surface can also remove a pointe
 
 Use `Node.Parent.NextSibling(Node)` for a normal attached child after nil checks. Do not use Parent as a durable document identity or synchronization mechanism.
 
-The example is source-reviewed only; no parent was read.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - parent-pointer assignment and owning-list model.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - parent/children relationships in an XML information set.

@@ -13,9 +13,11 @@ procedure LoadFromFile(const aFileName: string);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // LoadFromFile opens a file for shared reading and replaces the pending HTTP request body with its complete current byte content.
   Http.LoadFromFile('C:\VeloxData\outbound\request.json');
   Http.Header['Content-Type'] := 'application/json';
   Http.Post('https://api.example.invalid/import');
@@ -39,12 +41,5 @@ The path is interpreted by the Velox process account and current Windows environ
 Body-capable methods send the internal stream only when its size is positive. The complete pending body is normally cleared after the request, including after network errors, while an authentication preflight exit can preserve it. This method does not infer or set the media type from the filename.
 
 Copying duplicates the entire file in memory before any network send. Check file size and operational limits before loading large inputs.
-
-**External references**
-
-- [Embarcadero DocWiki: `TFileStream.Create`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TFileStream.Create)
-- [Embarcadero DocWiki: `TStream.CopyFrom`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.CopyFrom)
-- [Free Pascal: `TFileStream.Create`](https://www.freepascal.org/docs-html/rtl/classes/tfilestream.create.html)
-- [Free Pascal: `TStream.CopyFrom`](https://www.freepascal.org/docs-html/rtl/classes/tstream.copyfrom.html)
 
 <small>Created 2026-07-15</small>

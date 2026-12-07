@@ -13,6 +13,7 @@ procedure RemoveMap(const aCode: string);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -31,13 +32,12 @@ end;
 `aCode` is the process-cache identifier to invalidate. Comparison is case-insensitive and does not query or normalise against the database.
 
 ### Additional Technical Info
-`RemoveMap` removes and frees every cached item whose Code matches the supplied string using `AnsiCompareText`.
 
-**Implementation and result**
+`RemoveMap` removes and frees every cached item whose Code matches the supplied string using `AnsiCompareText`.
 
 Velox locks the list, scans backwards, frees each matching object, sets its slot to nil, then packs the list to remove nil entries. The method returns no value: callers cannot distinguish one removal from no cached match.
 
-The next `Mappings[aCode]` access creates a new item and performs a fresh `[Mapping]` definition query. That query uses database collation and may choose a different case/duplicate Code row from the one previously cached.
+The next `Mappings[aCode]` access creates a new item and performs a fresh `[Mapping]` definition query.
 
 **Side effects and quirks**
 

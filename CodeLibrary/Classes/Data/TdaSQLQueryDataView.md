@@ -13,6 +13,7 @@ TdaSQLQueryDataView = class(TdaQueryDataView)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -42,15 +43,12 @@ View methods, Query, DataSource and the report pipeline share one mutable record
 Configure SQL, links and processed-flag options in the Velox application wherever possible. Scripts may inspect these properties, control the one-shot capture latch for a row and work through Query, but must not free host objects. Use the public `LinkDataView` helper instead of assigning Query directly.
 
 ### Additional Technical Info
+
 `TdaSQLQueryDataView` is Velox's database-backed ReportBuilder data view. It combines a configured SQL definition, a live client dataset and report pipeline with metadata used to save mapped records and optionally flag successfully processed source records.
 
-The example observes the current SQL view without taking ownership or navigating its cursor. It is source-reviewed and was not executed by the documentation workflow.
+Its constructor creates an owned `TdaChildSQLClientDataSet`, connects an owned DataSource and pipeline, creates separate find/update query objects and initialises the primary-key capture list and SQL command buffers.
 
-**Implementation**
-
-Velox registers this class below the hidden `TdaQueryDataView`. Its constructor creates an owned `TdaChildSQLClientDataSet`, connects an owned DataSource and pipeline, creates separate find/update query objects and initialises the primary-key capture list and SQL command buffers. No constructor or own method is exposed to scripts; the public surface consists of the nine properties documented below.
-
-Scripts normally receive host instances. Source views use their uppercased configured Description, destination views use `D_` plus that name, and the current mapped view can be available as `Dataview`. Velox also exposes known views such as `DEvent` and `DIssue`. A Description must become a valid, non-colliding script identifier because this registration path does not sanitise it.
+Source views use their uppercased configured Description, destination views use `D_` plus that name, and the current mapped view can be available as `Dataview`. A Description must become a valid, non-colliding script identifier because this registration path does not sanitise it.
 
 **Saving and processed-record flagging**
 
@@ -66,12 +64,6 @@ Primary-key descriptors support generated SQL for destination inserts/updates an
 - `FlagTableName` is inserted verbatim into generated SQL. Never set it from a file, message, API request or other untrusted input.
 - Query's setter is used internally by `LinkDataView`, but a direct first replacement permanently frees the view's normal owned dataset. Nil, wrong-specialisation and dangling references are not guarded.
 
-**Performance and concurrency**
-
-The selected rows are represented by a client dataset; record count, field width, indexes and BLOBs affect memory and opening cost. Saving builds SQL and can issue per-record or batched database operations. The view, queries, key list and pipeline have no object-level synchronisation and must remain within their owning flow/thread.
-
-**External references**
-
-- [Embarcadero DocWiki: `Datasnap.DBClient.TClientDataSet`](https://docwiki.embarcadero.com/Libraries/Florence/en/Datasnap.DBClient.TClientDataSet) - inherited client-dataset context; Velox adds SQL-view ownership, saving, link and flagging behaviour.
+The view, queries, key list and pipeline have no object-level synchronisation and must remain within their owning flow/thread.
 
 <small>Created 2026-07-15</small>

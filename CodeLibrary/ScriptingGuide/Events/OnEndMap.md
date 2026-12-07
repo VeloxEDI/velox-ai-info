@@ -24,8 +24,6 @@ begin
 end;
 ```
 
-The example is source-reviewed and writes a diagnostic log entry.
-
 ## How it works
 
 At the end of `ProcessDataView`, Velox calls OnEndMap only when the view is neither cancelled nor marked for reprocessing. The first use compiles a no-parameter delegate with Source, Dest and Global Script context.

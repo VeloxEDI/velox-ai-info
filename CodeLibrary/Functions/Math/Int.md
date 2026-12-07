@@ -18,6 +18,7 @@ function Int(E: Extended): Extended;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -49,18 +50,12 @@ The integer-valued `Extended` nearest to `E` in the direction of zero.
 This is truncation, not floor: `Int(-12.875)` is `-12`, not `-13`.
 
 ### Additional Technical Info
+
 `Int` removes the fractional part of a real value by rounding toward zero. Unlike [`Trunc`](../Numeric/Trunc.md), it returns an `Extended` floating-point result rather than an integer result.
 
-This is the PascalScript standard function and delegates directly to Delphi's `System.Int`. The example is fictional and source-reviewed only.
+This is the Velox Scripting standard function and delegates directly to `System.Int`.
 
-**Implementation**
-
-1. The modified PascalScript compiler declares `Int` in its standard Math group.
-2. Runtime selector 20 reads the argument through `Stack.GetReal`.
-3. Delphi `System.Int` rounds toward zero while retaining a floating-point return type.
-4. The result is written back with `Stack.SetReal`.
-
-The product project targets Win32 and Win64 and currently defaults to Win64. The Win32 RTL temporarily selects x87 round-toward-zero mode for this operation and restores the original control word. The Win64 path uses its SSE/double-precision implementation.
+`System.Int` rounds toward zero while retaining a floating-point return type.
 
 **Edge cases and quirks**
 
@@ -72,16 +67,11 @@ The product project targets Win32 and Win64 and currently defaults to Win64. The
 
 **Errors and side effects**
 
-The operation is pure. The wrapper performs no range check or exception translation. Exceptional floating-point input can signal through Delphi according to the process floating-point environment.
+The operation is pure. The wrapper performs no range check or exception translation. Exceptional floating-point input can signal through Velox according to the process floating-point environment.
 
 **Related entries**
 
 - [`Abs`](Abs.md) removes a sign without removing a fraction.
 - [`Trunc`](../Numeric/Trunc.md) also rounds toward zero but returns an integer.
-
-**External references**
-
-- [Free Pascal: `System.Int`](https://www.freepascal.org/docs-html/rtl/system/int.html)
-- [Embarcadero DocWiki: `System.Int`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Int)
 
 <small>Created 2026-07-15</small>

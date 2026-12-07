@@ -15,9 +15,15 @@ property BOF: Boolean read;
 ### Example
 
 ```Delphi
-function AtBeginning(const View: TdaSQLQueryDataView): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaSQLQueryDataView;
 begin
-  Result := View.BOF;
+  // Reports whether the view cursor is at or before its first visible record; an empty view has both BOF and EOF true.
+  // Run in a Map event where Dataview is a database-backed view.
+  View := Dataview;
+  if View = nil then Exit;
+  Value := View.BOF;
 end;
 ```
 
@@ -30,17 +36,11 @@ Reports whether the view cursor is at or before its first visible record; an emp
 - Master/detail ranges and filters define the visible beginning.
 
 ### Additional Technical Info
+
 `BOF` is a cursor boundary flag, not a record-existence count.
 
-#### Source-backed behaviour
+The base getter returns `DataPipelines[0].BOF`; both shipped descendants override it with `FQuery.BOF`. BOF becomes true before the first visible record and is also true on an empty dataset. On the first valid record it can remain true until an attempted backward move depending on standard dataset semantics.
 
-The base getter returns `DataPipelines[0].BOF`; both shipped descendants override it with `FQuery.BOF`. These normally track the same underlying client dataset but the override bypasses pipeline aliasing/state. BOF becomes true before the first visible record and is also true on an empty dataset. On the first valid record it can remain true until an attempted backward move depending on standard dataset semantics.
-
-Reading requires a valid created view/pipeline/dataset lifecycle. It does not move the cursor or query the database.
-
-#### Official terminal references
-
-- [Embarcadero: TDataSet.BOF](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.BOF)
-- [Free Pascal: TDataSet.BOF](https://www.freepascal.org/docs-html/current/fcl/db/tdataset.bof.html)
+Reading requires a valid created view/pipeline/dataset lifecycle.
 
 <small>Created 2026-07-15</small>

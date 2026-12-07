@@ -18,10 +18,15 @@ Function RemoveLeadingZero( S : String) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := RemoveLeadingZero('000120'); // 120
+  // Use the text from the incoming record.
+  InputText := '000120';
+  Value := RemoveLeadingZero(InputText); // 120
 end;
 ```
 
@@ -50,16 +55,11 @@ end;
 - The source argument is not declared `const`, but it is still passed by value and the caller's variable is not mutated.
 
 ### Additional Technical Info
-`RemoveLeadingZero` deletes consecutive ASCII `'0'` characters from the start of a string, but never examines or removes the last character. This ensures an all-zero non-empty input retains one zero.
 
-The example is fictional and source-reviewed only.
+`RemoveLeadingZero` deletes consecutive ASCII `'0'` characters from the start of a string, but never examines or removes the last character. This ensures an all-zero non-empty input retains one zero.
 
 **How it works**
 
 Velox scans from index 1 only while `i <= Length(Result) - 1` and the current character is `'0'`. It then deletes positions `1..i-1` in one operation.
-
-**Performance and concurrency**
-
-The prefix is scanned once and removed once. No shared state is read.
 
 <small>Created 2026-07-15</small>

@@ -13,6 +13,7 @@ property WWWAuthenticate: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -31,6 +32,7 @@ end;
 `WWWAuthenticate` gets or sets a CRLF-delimited list of authentication challenges that Velox emits as separate WWW-Authenticate fields.
 
 ### Additional Technical Info
+
 `WWWAuthenticate` maps a script string to `FResponseInfo.WWWAuthenticate.Text`, where the native object is an Indy header list. Assigning the string parses line breaks into list entries; reading returns `TStrings.Text`, normally including CRLF separators and a trailing line break for nonempty content.
 
 At header construction, Indy emits each nonempty entry as a separate `WWW-Authenticate` field. Use one complete challenge per line. A challenge itself can contain comma-separated authentication parameters, so a comma is not the delimiter between native list entries despite generic WebBroker wording.
@@ -41,9 +43,8 @@ An empty string clears the explicit challenge list. No scheme, token68, quoted-s
 
 The field advertises how a client can authenticate; it does not authenticate or authorise the current request. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.WWWAuthenticate`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.WWWAuthenticate)
 - [RFC 9110 section 11.6.1: WWW-Authenticate](https://www.rfc-editor.org/rfc/rfc9110#section-11.6.1)
 - [RFC 9110 section 11.3: Challenge and Response](https://www.rfc-editor.org/rfc/rfc9110#section-11.3)
 - [RFC 6750 section 3: Bearer Challenge](https://www.rfc-editor.org/rfc/rfc6750#section-3)

@@ -13,9 +13,11 @@ property IsDuplicate: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // IsDuplicate tests for exact Duplicate status; assignments request Duplicate or OK but false does not normally clear the current type.
   if Action <> nil then
     if Action.Log <> nil then
       Value := Action.Log.IsDuplicate
@@ -31,6 +33,7 @@ end;
 `IsDuplicate` tests for exact Duplicate status; assignments request Duplicate or OK but false does not normally clear the current type.
 
 ### Additional Technical Info
+
 `IsDuplicate` returns true only for exact overall `flsDuplicate`.
 
 - Writing true requests [`StatusType`](StatusType.md)=Duplicate. It succeeds only when Duplicate's ordinal is greater than the current type.

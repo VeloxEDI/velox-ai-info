@@ -18,11 +18,13 @@ Function LoadFileToBytes( const aFileName : string) : TBytes;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Data: TBytes;
 begin
+  // LoadFileToBytes reads an entire file into a new byte array without text decoding.
   Data := LoadFileToBytes('C:\Fictional\Inbound\order.bin');
   Value := Length(Data);
 end;
@@ -57,13 +59,10 @@ Missing files, directories passed as files, invalid paths, access restrictions, 
 Use this entry for binary payloads or when the encoding is not yet known. Validate size and provenance before loading an untrusted file into memory.
 
 ### Additional Technical Info
+
 `LoadFileToBytes` synchronously reads a complete file into a newly allocated `TBytes` array. It preserves the bytes exactly and performs no text decoding, BOM handling, decompression or content validation.
 
-The example reads a fictional file and returns its byte count. It is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-The script import binds directly to `vxFiles.LoadFileToBytes`. The function creates a `TFileStream` with `fmOpenRead or fmShareDenyNone`, sizes the result from `lFile.Size`, then calls Delphi `TStream.ReadBuffer(TBytes)` with a second live `Size` value. `ReadBuffer` requires that requested count to be read and raises `EReadError` when it cannot complete it. A `finally` block always closes the file stream.
+`ReadBuffer` requires that requested count to be read and raises `EReadError` when it cannot complete it.
 
 **Edge cases and quirks**
 
@@ -76,19 +75,10 @@ The script import binds directly to `vxFiles.LoadFileToBytes`. The function crea
 
 Opens and reads the named file. It does not deliberately alter the file.
 
-**Performance and concurrency**
-
-Time and additional memory are linear in file size. The entire file is held in memory. The shared-open mode means this is not an atomic snapshot; coordinate writers or use a stable input file when byte consistency matters.
-
 **Related entries**
 
 - [`LoadFileToStream`](LoadFileToStream.md) replaces a caller-owned memory stream with the file bytes.
 - [`LoadFileToStringUTF8`](LoadFileToStringUTF8.md) reads a file under an explicit UTF-8 contract.
 - [`SaveBytesToFile`](SaveBytesToFile.md) writes a byte array to a file.
-
-**External references**
-
-- [Embarcadero `TFileStream.Create`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TFileStream.Create) and [`TStream.ReadBuffer`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.ReadBuffer) - the exact Delphi open and fixed-count read APIs reached by Velox.
-- [Free Pascal `TFileStream.Create`](https://www.freepascal.org/docs-html/rtl/classes/tfilestream.create.html) and [`TStream.ReadBuffer`](https://www.freepascal.org/docs-html/rtl/classes/tstream.readbuffer.html) - compatible stream context; current buffer and race behaviour follows installed Delphi source.
 
 <small>Created 2026-07-15</small>

@@ -13,9 +13,11 @@ property IsCancelled: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // IsCancelled tests for exact Cancelled status; false assignment uniquely forces the Log back through NotSet to a genuine OK reset.
   if Action <> nil then
     if Action.Log <> nil then
       Value := Action.Log.IsCancelled
@@ -31,6 +33,7 @@ end;
 `IsCancelled` tests for exact Cancelled status; false assignment uniquely forces the Log back through NotSet to a genuine OK reset.
 
 ### Additional Technical Info
+
 `IsCancelled` is true only when overall [`StatusType`](StatusType.md) is exactly `flsCancelled`.
 
 Writing true requests StatusType=Cancelled. Because overall status only increases by ordinal, the request does not replace an existing Error/Test/Highlight; the getter then remains false.
@@ -43,9 +46,5 @@ Writing false is intentionally different from every other quick-status false set
 4. Boolean Status becomes true.
 
 This is a real status reset, but it adds no message and does not remove existing log items/evidence. Use it only when cancellation is intentionally being cleared; it can also erase Error/Test/Highlight status.
-
-**Concurrency and related entries**
-
-Mutation is unsynchronised and can alter action continuation/routing. [`Clear`](../Methods/Clear.md) additionally destroys current log content; [`StatusType`](StatusType.md) documents the ordinal model.
 
 <small>Created 2026-07-15</small>

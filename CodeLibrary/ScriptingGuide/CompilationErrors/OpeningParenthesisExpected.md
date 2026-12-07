@@ -38,18 +38,12 @@ Value := Ord('A');
 | Character conversion | `Chr(Expression)` |
 | Successor/predecessor | `Succ(Expression)` or `Pred(Expression)` |
 | Assignment test | `Assigned(Identifier)` |
-| PascalScript interface | `interface(AncestorInterface)` |
+| Velox Scripting interface | `interface(AncestorInterface)` |
 | Registered attribute | `AttributeName(ConstantArguments)` |
 
-The interface shape is a PascalScript compiler rule. Unlike general Delphi syntax, this parser path requires an explicit ancestor in parentheses before the GUID brackets.
+The interface shape is a Velox Scripting compiler rule. Unlike general syntax, this parser path requires an explicit ancestor in parentheses before the GUID brackets.
 
-## How Velox detects it
-
-Each listed parser branch consumes the keyword or registered attribute name and immediately checks for token `CSTI_OpenRound`. A different next token emits `ecOpenRoundExpected` before argument or type checking begins.
-
-Ordinary registered function calls use the general call/parameter parser and can report `Invalid number of parameters`, `Comma expected` or another expression diagnostic instead. This page should not be treated as a catalogue of every possible missing `(`.
-
-## Correction procedure
+## How to fix it
 
 1. Identify the exact construct immediately before the reported token.
 2. Insert `(` after the built-in, interface keyword or registered attribute name.
@@ -68,8 +62,3 @@ Ordinary registered function calls use the general call/parameter parser and can
 - `Closing parenthesis expected` - the construct opened correctly but was not closed.
 - `Invalid number of parameters` - a normal callable has the wrong actual argument count.
 - `Class type expected` - an interface/class-related expression has the wrong resolved type.
-
-## External references
-
-- [Free Pascal: Function calls](https://www.freepascal.org/docs-html/ref/refse82.html)
-- [Embarcadero DocWiki: Object Interfaces (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Object_Interfaces_%28Delphi%29)

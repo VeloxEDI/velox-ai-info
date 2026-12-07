@@ -18,9 +18,11 @@ function MatchesSearchPattern(aFileName: String): Boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // MatchesSearchPattern tests a filename's basename against the tag-expanded FilePattern using Velox wildcard matching.
   if FileCon <> nil then
     Value := FileCon.MatchesSearchPattern('Inbound-20260719.csv')
   else
@@ -47,13 +49,10 @@ Tag processing can use mutable locals/globals/time and can raise for invalid or 
 Recursive `*` matching can become expensive for long/ambiguous patterns. Although the 400-character cap bounds input, avoid repeated broad/complex calls in tight record loops.
 
 ### Additional Technical Info
+
 `MatchesSearchPattern` returns whether the final filename portion of `aFileName` matches this connection's processed `FilePattern`.
 
-**Implementation**
-
-The method applies Delphi-style basename extraction to the argument, obtains the stored pattern through native `ProcessFilePattern`, and passes both strings to Velox's custom recursive matcher.
-
-`ProcessFilePattern` expands the same action-local/system tag categories as other FileCon string processing, but it does not replace `<DEFAULTDIR>` or process definition data tags. The native runtime importer registers that helper, while the compiler importer does not; scripts can use it only indirectly through this method and other FileCon internals.
+`ProcessFilePattern` expands the same action-local/system tag categories as other FileCon string processing, but it does not replace `<DEFAULTDIR>` or process definition data tags.
 
 **Side effects and security**
 

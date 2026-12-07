@@ -18,6 +18,7 @@ Function vxCopyFile( aSourceFile, aDestFile : string) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -51,20 +52,17 @@ end;
 
 **Errors**
 
-Ordinary operating-system failures return `False`; no Velox exception or error code is supplied. Unexpected interop/runtime failures can propagate.
+Ordinary operating-system failures return `False`; no Velox exception or error code is supplied.
 
 **Usage notes**
 
 Create the destination parent first, check the Boolean, and verify/clean up destination state on failure. Use unique/staged paths and an explicit replacement policy for important deliveries.
 
 ### Additional Technical Info
+
 `vxCopyFile` calls Windows `CopyFileExW` to copy one existing file to a destination. It supplies no progress callback, no callback data, a cancellation flag that remains false, and copy flags `0`, so an ordinary existing destination may be overwritten.
 
-The example is fictional, source-reviewed and was not executed by the documentation workflow. A real call creates or replaces destination data.
-
-**Implementation**
-
-The exact call is equivalent to `CopyFileExW(Source, Destination, nil, nil, @CancelFalse, 0)`. Because `COPY_FILE_FAIL_IF_EXISTS` is absent, replacement is enabled. Because the cancellation Boolean is local and never changed, script code cannot cancel the operation.
+A real call creates or replaces destination data.
 
 **Edge cases and quirks**
 
@@ -79,9 +77,7 @@ The exact call is equivalent to `CopyFileExW(Source, Destination, nil, nil, @Can
 
 Creates or overwrites the destination. The source remains.
 
-**Performance and concurrency**
-
-Copies all file content synchronously and can block for large or remote files. No progress/cancellation surface is exposed. Concurrent changes can yield a source snapshot or destination outcome governed only by Windows sharing/filesystem semantics.
+Copies all file content synchronously and can block for large or remote files.
 
 **Related entries**
 
@@ -89,10 +85,8 @@ Copies all file content synchronously and can block for large or remote files. N
 - [`CheckFolder`](CheckFolder.md) can create a destination path's parent chain.
 - [`FileExists`](FileExists.md) is only a non-atomic preflight snapshot.
 
-**External references**
+**Further reading**
 
 - [Microsoft `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw) - exact terminal, flags, metadata, link, encryption and failure behavior.
-
-No applicable same-symbol Delphi or Free Pascal core routine is called; Velox invokes the Windows API directly.
 
 <small>Created 2026-07-15</small>

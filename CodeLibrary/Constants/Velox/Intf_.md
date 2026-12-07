@@ -1,6 +1,6 @@
 ---
 title: Intf_
-description: Records an unsupported Code Library collision created by six blank reserved interface registrations and explains why scripts must not use it.
+description: "Intf_ records an unsupported Code Library collision created by six blank reserved interface registrations and explains why scripts must not use it."
 sidebar_position: 303
 classification: public
 status: review-required
@@ -18,6 +18,7 @@ Intf_ = 18
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -31,23 +32,16 @@ end;
 `Intf_` records an unsupported Code Library collision created by six blank reserved interface registrations and explains why scripts must not use it.
 
 ### Additional Technical Info
+
 > Do not use `Intf_` in scripts or configuration.
 
-`Intf_` is not a supported Velox interface identifier. The page exists because the scripting importer registers the same incomplete name six times for reserved database slots 14-19, and the Code Library index collapsed those duplicate registrations into one generated record.
+`Intf_` is not a supported Velox interface identifier.
 
 The current `_Index.json` declaration displays `Intf_ = 18`. That value is a generator/index collision artefact, not a stable public contract for reserved interface 18.
 
 #### Generated declaration
 
 This declaration reports the current Code Library snapshot only. It must not be used as proof of the effective runtime value.
-
-#### Implementation
-
-The fresh-build `Interface` table reserves rows 14, 15, 16, 17, 18 and 19. Every row has a blank `Code`, is not a module, is not configured and is inactive.
-
-`vxVeloxEDI.pas` deliberately declares no native `Intf_` constant. However, `uPSI_vxVeloxEDI.pas` contains six registrations with the identical name `Intf_` and values 14 through 19, plus six duplicate blank-code registrations named `Intf__String`.
-
-The current Code Library index retained one numeric record and reports value 18. It did not produce an `Intf__String.md` page. `InitVeloxConstMap` has no `Intf_` entry.
 
 #### Behaviour
 
@@ -72,10 +66,6 @@ Reading a compile-time name has no intrinsic side effect, but relying on this co
 
 Compilation or evaluation may vary with duplicate-registration handling. Configuration tag expansion always rejects `Intf_` in the current product. Database consumers can also fail or behave incorrectly because rows 14-19 have blank codes and no configured interface role.
 
-#### Performance and concurrency
-
-No meaningful performance contract applies. The reserved rows are mutable database state, while the conflicting registrations are fixed in the deployed executable.
-
 #### Remarks
 
 This page documents a known product/importer defect so technical users and AI agents do not mistake generated visibility for supported API status. Use only complete named interface entries documented in this folder.
@@ -85,9 +75,5 @@ This page documents a known product/importer defect so technical users and AI ag
 - [`Intf_Order`](./Intf_Order.md) — supported module identifier example.
 - [`Intf_ASN`](./Intf_ASN.md) — supported module identifier with its paired String code.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — rejects names absent from the numeric Velox tag map.
-
-#### External references
-
-No Delphi or Free Pascal equivalent applies. This collision is specific to the Velox importer and Code Library generator.
 
 <small>Created 2026-07-15</small>

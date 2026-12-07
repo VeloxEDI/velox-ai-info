@@ -25,12 +25,14 @@ Function ResizeImageStreamToStream(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Source, Destination: TMemoryStream;
   Succeeded: Boolean;
 begin
+  // Detects JPEG or PNG in a source stream, proportionally fits it inside a box and writes the same format to a destination stream.
   Source := TMemoryStream.Create;
   Destination := TMemoryStream.Create;
   try
@@ -68,31 +70,21 @@ end;
 
 **Errors**
 
-Seek/read/decode/dimension/GDI/quality/encode/write/memory errors propagate. No position/content rollback.
+No position/content rollback.
 
 **Usage notes**
 
 Use distinct streams, explicit positions and an empty/truncated destination. Enforce source/target pixel limits, validate positive dimensions/quality, and verify orientation/alpha requirements in the future image test bed before operational reliance.
 
 ### Additional Technical Info
+
 `ResizeImageStreamToStream` detects JPEG/PNG at the source's current position, proportionally fits decoded pixels inside a bounding box, and writes a newly encoded image of the same detected format to an existing destination stream. It can upscale and uses a 32-bit DIB plus GDI `HALFTONE` stretch.
 
-Both streams remain caller-owned. The `out` destination is not allocated. The example is fictional/source-reviewed only; no image function was executed.
+Both streams remain caller-owned. The `out` destination is not allocated.
 
 **Destination `out` defect**
 
-The native function immediately tests `Assigned(aNewImageStream)` and invokes it, but never assigns a new stream reference. Modified PascalScript passes the existing variable address. Construct the destination before entry and free it afterward; treat the parameter as `var` with no ownership transfer.
-
-**Implementation trace**
-
-1. Reject nil/zero-total-size source and nil destination.
-2. Allocate bitmaps, initialize graphic pointers nil.
-3. Probe JPEG then PNG and create the detected source graphic; probes restore position.
-4. Decode from source position and assign to `pf32bit` DIB bitmap.
-5. Compute minimum bounding-box scale; round proportional dimensions.
-6. GDI `HALFTONE` stretch to target bitmap.
-7. Create same-format target graphic. JPEG is non-progressive; PNG receives `MapTo10` level.
-8. Save at destination current position, return true; free only temporary images/bitmaps.
+The native function immediately tests `Assigned(aNewImageStream)` and invokes it, but never assigns a new stream reference. Modified Velox Scripting passes the existing variable address. Construct the destination before entry and free it afterward; treat the parameter as `var` with no ownership transfer.
 
 **Source position and detection**
 
@@ -129,21 +121,10 @@ Fresh bitmap/encoder conversion has no preservation contract for metadata, color
 
 Advances/reads source, mutates destination and allocates codec/GDI resources. Does not close either stream.
 
-**Performance, limits and concurrency**
-
-Several decoded pixel buffers can coexist. No source-size, pixel-count or target-dimension cap protects against decompression/resource exhaustion. No VCL/GDI synchronization or shared-stream locking is provided.
-
 **Related entries**
 
 - [`ResizeImageStreamToFile`](ResizeImageStreamToFile.md) selects/possibly converts output by destination suffix.
 - [`ResizeImageFileToStream`](ResizeImageFileToStream.md) selects source format from filename extension.
 - [`CompressImageStreamToStream`](CompressImageStreamToStream.md) re-encodes without resizing.
-
-**External references**
-
-- [Embarcadero `TCanvas.StretchDraw`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Graphics.TCanvas.StretchDraw)
-- [Embarcadero `TStream.Position`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Position)
-- [Embarcadero `TJPEGImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.jpeg.TJPEGImage) and [`TPngImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.pngimage.TPngImage)
-- [Free Pascal `TStream`](https://www.freepascal.org/docs-html/rtl/classes/tstream.html) - compatible stream context; current image behavior follows VCL/GDI.
 
 <small>Created 2026-07-15</small>

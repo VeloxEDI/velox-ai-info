@@ -18,11 +18,13 @@ property ItemActive: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   Step: TvxActionItem;
 begin
+  // ItemActive provides the Velox-name alias of the action step's shared execution-enable flag.
   if Action.ActionCount > 0 then
   begin
     Step := Action.Actions[0];
@@ -52,13 +54,10 @@ Direct access on a valid item has no range check or validation failure. Errors a
 Prefer `Active` in new scripts when its meaning is clearer, but retain `ItemActive` when matching existing configuration or script conventions. Both are supported by the current runtime.
 
 ### Additional Technical Info
+
 `ItemActive` is the read/write native-name property for the same execution-enable field exposed more concisely as [`Active`](Active.md).
 
 The native constructor initializes the field to `True`. Loaded configuration can supply `False`. The parent manager skips the step when the current value is false.
-
-**Implementation**
-
-The native property reads and writes a private Boolean field. Scripting runtime registration connects both `ItemActive` and `Active` to the same getter and setter. The names are aliases, not independent settings.
 
 **Edge cases and quirks**
 
@@ -70,10 +69,6 @@ The native property reads and writes a private Boolean field. Scripting runtime 
 **Side effects**
 
 Writing the field changes a shared in-memory execution decision. It does not directly execute the action, cancel a running action, log, perform I/O or save configuration.
-
-**Performance and concurrency**
-
-Access is constant-time and unsynchronised. Do not use the property as cross-thread coordination; concurrent reads and writes can race with the manager's live check.
 
 **Related entries**
 

@@ -18,6 +18,7 @@ function VarIsEmpty(const V: Variant): Boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -40,15 +41,8 @@ end;
 | Result | `Boolean` | `True` only when the resolved stored type is `varEmpty`; otherwise `False`. |
 
 ### Additional Technical Info
+
 `VarIsEmpty` returns `True` only when `V` contains the Variant Empty state represented by `varEmpty` and normally produced by `Unassigned` or an uninitialised Variant.
-
-The example is fictional and source-reviewed only.
-
-**Implementation and behaviour**
-
-The modified PascalScript runtime registers `System.Variants.VarIsEmpty` directly. Delphi resolves the underlying Variant data and compares its type code with `varEmpty`; it does not convert or compare the value.
-
-Consequently:
 
 - `Null` is not Empty;
 - `''`, zero and `False` are not Empty;
@@ -58,19 +52,10 @@ Consequently:
 
 Use this predicate when the distinction between never-assigned and explicitly missing/Null is meaningful. Do not use it as a general blank-value test.
 
-**Side effects, errors, performance and concurrency**
-
-The routine performs a type inspection only. It has no side effects, I/O, allocation or locale dependency and is constant-time apart from following Variant indirection. Normal built-in values do not raise. Concurrent access is safe only while the same underlying Variant is not being changed by another execution context.
-
 **Related entries**
 
 - [`VarIsClear`](VarIsClear.md) also recognises nil interfaces and custom clear values.
 - [`VarIsNull`](VarIsNull.md) recognises the explicit Null state.
 - [`VarType`](VarType.md) returns the actual type code rather than a Boolean classification.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Variants.VarIsEmpty`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.VarIsEmpty)
-- [Free Pascal: `Variants.VarIsEmpty`](https://www.freepascal.org/docs-html/rtl/variants/varisempty.html) - compatibility context for Empty/Unassigned testing.
 
 <small>Created 2026-07-15</small>

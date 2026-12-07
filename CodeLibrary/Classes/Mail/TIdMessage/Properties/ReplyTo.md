@@ -15,11 +15,12 @@ property ReplyTo: TIdEmailAddressList read write;
 ### Example
 
 ```Delphi
-procedure SetReplyRoute;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
   ReplyAddress: TIdEmailAddressItem;
 begin
+  // Holds the address list projected into Reply-To for response routing, without changing the default SMTP sender or recipient envelope.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -34,6 +35,7 @@ end;
 `ReplyTo` holds the address list projected into Reply-To for response routing, without changing the default SMTP sender or recipient envelope.
 
 ### Additional Technical Info
+
 `ReplyTo` returns the live message-owned [`TIdEMailAddressList`](../../TIdEMailAddressList.md) used for the `Reply-To` header. It tells a recipient user agent where replies should be addressed; it does not redirect the original delivery.
 
 Assignment calls `ReplyTo.Assign(value)` into the existing owned collection. Direct methods mutate it in place. The list/items are borrowed, nil assignment is not guarded, and permissive parsing is not strict address validation.
@@ -44,9 +46,7 @@ Indy's default SMTP envelope construction ignores ReplyTo: recipients come from 
 
 [`NoEncode`](NoEncode.md) writes raw Headers, so typed ReplyTo edits are omitted unless the raw field is also synchronized. Validate externally supplied reply addresses to avoid redirecting users to attacker-controlled destinations, and make the change visible in business/security review when it crosses trust boundaries.
 
-The example uses a reserved `.invalid` destination and was not executed or sent.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - Reply-To ownership, generation and parsing.
 - [Indy upstream: `IdSMTPBase.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdSMTPBase.pas) - envelope fields that do not include ReplyTo.

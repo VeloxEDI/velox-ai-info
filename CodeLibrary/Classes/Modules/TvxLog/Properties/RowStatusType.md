@@ -13,9 +13,11 @@ property RowStatusType: TvxLogStatusType read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // RowStatusType gets or directly replaces the temporary row-status mirror without consuming it or changing the overall log status.
   if Action <> nil then
     if Action.Log <> nil then
       Value := Action.Log.RowStatusType
@@ -38,6 +40,7 @@ end;
 - It is unsynchronised mutable state; use one deterministic consumer per row.
 
 ### Additional Technical Info
+
 `RowStatusType` is the temporary `TvxLogStatusType` used for a row/line status.
 
 Reading the property does not reset it. [`GetRowStatus`](../Methods/GetRowStatus.md) returns its ordinal and then resets only this mirror to `flsOK`.

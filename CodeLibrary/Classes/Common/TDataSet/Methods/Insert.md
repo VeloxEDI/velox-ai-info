@@ -17,11 +17,17 @@ procedure Insert;
 ### Example
 
 ```Delphi
-function InsertRecord(const Data: TvxClientDataSet): Boolean;
+procedure ScriptEvent(var Value: variant);
 var
   EditStarted: Boolean;
+  Data: TvxClientDataSet;
 begin
-  Result := False;
+  // This helper returns False after logging failure. The calling event must check the result and Exit before doing further work; an Exit inside the helper does not exit its caller. Follow mandatory script failure handling. Cancellation is explicit best-effort cleanup of this example's edit; it does not reverse a posted or committed external change.
+  // Starts a new pending record near the current cursor and leaves the dataset in insert state.
+  Data := DATA1;
+  // Prepare a working dataset with Code as a field.
+  if not Data.Active then Exit;
+  Value := False;
   EditStarted := False;
   try
     Data.Insert;
@@ -40,11 +46,9 @@ begin
     end;
     Exit;
   end;
-  Result := True;
+  Value := True;
 end;
 ```
-
-This helper returns `False` after logging failure. The calling event must check the result and `Exit` before doing further work; an `Exit` inside the helper does not exit its caller. Follow [mandatory script failure handling](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md). Cancellation is explicit best-effort cleanup of this example's edit; it does not reverse a posted or committed external change.
 
 ### Usage
 
@@ -56,11 +60,9 @@ After `Insert`, assign the field values and call [`Post`](Post.md) to accept the
 
 `Insert` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). Concrete datasets decide the final physical/order placement.
 
-#### Source-backed behaviour
-
 After common browse/modify/events checks, the base saves the current bookmark, shifts its record buffer, initializes a new record, marks it at BOF when appropriate or copies the prior bookmark, invokes descendant `InternalInsert`, then enters `dsInsert`, runs new-record and insert/scroll notifications.
 
-The row remains pending until [`Post`](Post.md). For a sorted/indexed client dataset, logical order is index-driven; the requested insertion location is not a durable row order contract.
+For a sorted/indexed client dataset, logical order is index-driven; the requested insertion location is not a durable row order contract.
 
 #### Operational guidance
 
@@ -72,10 +74,5 @@ The row remains pending until [`Post`](Post.md). For a sorted/indexed client dat
 #### Related members
 
 [`Append`](Append.md) starts at the logical end. [`InsertRecord`](InsertRecord.md) supplies positional values and completes immediately.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.Insert](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Insert)
-- [Free Pascal: TDataSet.Insert](https://www.freepascal.org/docs-html/fcl/db/tdataset.insert.html)
 
 <small>Created 2026-07-15</small>

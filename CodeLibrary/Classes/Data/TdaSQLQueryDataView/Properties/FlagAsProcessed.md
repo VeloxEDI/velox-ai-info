@@ -13,6 +13,7 @@ property FlagAsProcessed: Boolean read write
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -42,17 +43,12 @@ Assignment does not raise by itself. Key capture can fail through invalid/destro
 Use False only as a deliberate current-row exclusion. Do not use this property to enable the feature globally; that is the role of `FlagIdFields` plus the database-definition settings.
 
 ### Additional Technical Info
-`FlagAsProcessed` is the preferred name for a one-shot Boolean latch used while Velox records key values for later “flag as processed” database updates. Set it to False before the cursor advances when the current row must be excluded from the next capture event.
 
-The example assumes a configured Boolean field named `SkipProcessing`; adapt the condition to the actual data definition. It is source-reviewed and was not executed by the documentation workflow.
+`FlagAsProcessed` is the preferred name for a one-shot Boolean latch used while Velox records key values for later “flag as processed” database updates. Set it to False before the cursor advances when the current row must be excluded from the next capture event.
 
 The default is True. `FlagAsProcessed` and `RecordPKValue` read and write the same native field, so changing either changes both immediately.
 
-**Implementation**
-
 Before direct view `Next` movement, and through the report pipeline's `OnNext` handler, Velox calls `RecordPrimaryKeyValuesEvent`. When the latch is True, that handler appends the current values of every tracked primary/foreign-key descriptor to its capture list. When False, it captures nothing, sets the latch back to True and returns.
-
-The captured values are consumed later by the database definition's successful end-of-flow processed-flag update. This property does not itself call that update routine.
 
 **Edge cases and quirks**
 
@@ -64,9 +60,5 @@ The captured values are consumed later by the database definition's successful e
 **Side effects**
 
 Assignment changes only the in-memory latch. The next capture event can append key-value strings or skip them and restore True. Database writes occur later through the surrounding flow lifecycle.
-
-**Performance and concurrency**
-
-Assignment is constant-time. An allowed capture scales with the number of tracked key fields. The latch and capture lists are unsynchronised flow state; concurrent or nested navigation makes its meaning unreliable.
 
 <small>Created 2026-07-15</small>

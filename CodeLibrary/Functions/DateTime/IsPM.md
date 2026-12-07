@@ -19,6 +19,7 @@ Function IsPM(const AValue: TDateTime): Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -59,34 +60,16 @@ end;
 Use the result as the documented field or date predicate only. It does not establish a timezone, business calendar or input provenance.
 
 ### Additional Technical Info
-`IsPM` reports whether a `TDateTime` has an encoded hour from 12 through 23.
 
-The example is fictional and source-reviewed. It is deterministic for the supplied fields. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.IsPM`. It obtains the hour with `HourOf`, which decodes the time component, and evaluates `HourOf(AValue) >= 12`.
-
-**Side effects**
-
-None.
+It is deterministic for the supplied fields.
 
 **Errors**
 
-There is no wrapper exception handling. Invalid or non-finite encoded values can raise during decoding or produce non-useful comparisons rather than a meaningful Boolean.
-
-**Performance and concurrency**
-
-Constant-time field decoding or comparison with no external I/O. The routine uses no shared mutable state.
+Invalid or non-finite encoded values can raise during decoding or produce non-useful comparisons rather than a meaningful Boolean.
 
 **Related entries**
 
 - [`HourOf`](HourOf.md) returns the decoded hour component.
 - [`IsValidTime`](IsValidTime.md) validates explicit time fields.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.IsPM`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.IsPM)
-- [Free Pascal `IsPM`](https://www.freepascal.org/docs-html/rtl/dateutils/ispm.html)
 
 <small>Created 2026-07-15</small>

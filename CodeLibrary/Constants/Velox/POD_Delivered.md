@@ -18,6 +18,7 @@ POD_Delivered = 1
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -40,15 +41,12 @@ end;
 | Data fields | `Shipment_POD.StatusNum` and `Shipment_POD_Event.StatusNum` |
 
 ### Additional Technical Info
-`POD_Delivered` is the script-visible `LongInt` identifier for the **Delivered** proof-of-delivery state. Its fixed value is `1`, paired with [`POD_Delivered_String`](./POD_Delivered_String.md).
+
+`POD_Delivered` is the `LongInt` identifier for the **Delivered** proof-of-delivery state. Its fixed value is `1`, paired with [`POD_Delivered_String`](./POD_Delivered_String.md).
 
 It identifies a shipment POD record and its event history. It does not load a row, validate a transition, persist a value or trigger delivery processing.
 
-**Implementation**
-
-Velox declares and registers the fixed `LongInt` value `1`. [`GetPODStatusCode`](../../Functions/Velox/GetPODStatusCode.md) maps it to `Delivered`; [`GetPODStatusNum`](../../Functions/Velox/GetPODStatusNum.md) performs the reverse mapping. The numeric name is registered in the Velox tag map, so `<!POD_Delivered!>` expands to `1`.
-
-Fresh-build SQL seeds only row `1=Delivered` in `Shipment_POD_Status`, although product source exposes `Updated=2` and `Cancelled=3`. `Shipment_POD.StatusNum` and `Shipment_POD_Event.StatusNum` reference that table.
+Velox declares and registers the fixed `LongInt` value `1`.
 
 **Behaviour**
 
@@ -59,7 +57,7 @@ POD lifecycle `StatusNum` is separate from the general issue/presentation `Statu
 **Edge cases and quirks**
 
 - POD and tracking use the same three numbers and text, but have separate constants, converters and database tables.
-- PascalScript integers and strings retain no lifecycle-domain type information after evaluation; using a value with the wrong converter or field can silently express another meaning.
+- Velox Scripting integers and strings retain no lifecycle-domain type information after evaluation; using a value with the wrong converter or field can silently express another meaning.
 - The text-to-number converter is case-insensitive but non-trimming. An empty string, surrounding whitespace or unsupported text returns `Null`.
 - The number-to-text converter returns `Null` for a `Null` or unsupported number rather than selecting a default.
 - The tag expansion produces the number `1`, not the text `Delivered`.
@@ -71,15 +69,11 @@ Reading `POD_Delivered`, comparing it, expanding its tag or using the fixed conv
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`. A database write can still fail validation or a foreign-key constraint, particularly where the deployed Shipment_POD_Status rows do not include the script-visible value.
-
-**Performance and concurrency**
-
-This is an immutable compiled value. Access and the short fixed-case conversions are constant-time for practical purposes and carry no shared mutable lifecycle state.
+Converter misses return `Null`. A database write can still fail validation or a foreign-key constraint, particularly where the deployed Shipment_POD_Status rows do not include the value.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. It performs only fixed in-process conversion; it does not test or change a live shipment.
+It performs only fixed in-process conversion; it does not test or change a live shipment.
 
 **Related entries**
 

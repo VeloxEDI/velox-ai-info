@@ -37,13 +37,12 @@ end;
 | Tag-map entry | Yes: `<!Type_PickLoadOut!>` expands to `3` |
 
 ### Additional Technical Info
+
 `Type_PickLoadOut` is the canonical numeric identifier for the **PickLoadOut** member of the Velox order-type vocabulary. Its fixed `LongInt` value is `3`, paired with [`Type_PickLoadOut_String`](./Type_PickLoadOut_String.md).
 
 It selects a domain value; it does not create, load, validate, send, receive, post or change the status of a transaction.
 
-**Implementation**
-
-Velox declares and registers fixed value `3`. [`GetOrderTypeCode`](../../Functions/Velox/GetOrderTypeCode.md) maps it to `PickLoadOut`; [`GetOrderTypeNum`](../../Functions/Velox/GetOrderTypeNum.md) performs the reverse mapping. The numeric name is in the Velox tag map, so `<!Type_PickLoadOut!>` expands to `3`.
+Velox declares and registers fixed value `3`.
 
 No reviewed invoice-to-order or ASN-to-order bridge helper returns `PickLoadOut`. Those helpers cover only the sales/purchase direction pair; scripts must select this warehouse-operation type explicitly when the flow contract requires it.
 
@@ -63,7 +62,7 @@ The numeric value has meaning only inside its order-type domain. Identical integ
 
 - The database description is `Pick / Load Out`, while the canonical code has no spaces or slash: `PickLoadOut`.
 - This is an order-type identity, not proof that stock was allocated, picked, loaded, dispatched or decremented.
-- Numeric PascalScript constants do not retain a domain type after evaluation; validate the target field/table contract before assignment.
+- Numeric Velox Scripting constants do not retain a domain type after evaluation; validate the target field/table contract before assignment.
 - The preferred name is numerically indistinguishable from its deprecated alias after evaluation.
 - A nullable header `TypeNum` may contain `Null` even though the seed vocabulary defines this value.
 - The constant does not enforce event configuration, party relationships, lifecycle transitions or business-document validity.
@@ -74,15 +73,11 @@ Reading, comparing or tag-expanding `Type_PickLoadOut` has no database, file, ne
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`; inputs outside the documented String/number contract can still encounter normal PascalScript Variant conversion behaviour. Persisting a value absent from the target type table can fail a database foreign key.
-
-**Performance and concurrency**
-
-This is immutable compiled metadata. Constant access, fixed converters and fixed bridge lookups are constant-time for practical purposes and do not carry mutable transaction state.
+Converter misses return `Null`; inputs outside the documented String/number contract can still encounter normal Velox Scripting Variant conversion behaviour. Persisting a value absent from the target type table can fail a database foreign key.
 
 **Remarks**
 
-Customer/supplier and sales/purchase naming expresses Velox's transaction vocabulary, not a universal accounting or EDI interpretation. Confirm the mapping contract, parties, signs and downstream process independently. The example is source-reviewed and non-destructive.
+Customer/supplier and sales/purchase naming expresses Velox's transaction vocabulary, not a universal accounting or EDI interpretation. Confirm the mapping contract, parties, signs and downstream process independently.
 
 **Related entries**
 

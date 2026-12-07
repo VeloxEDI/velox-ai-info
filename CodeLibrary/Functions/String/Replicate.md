@@ -18,10 +18,15 @@ function Replicate(C: Char; I: LongInt): String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := Replicate('-', 5); // -----
+  // Use the text from the incoming record.
+  InputText := '-';
+  Value := Replicate(InputText, 5); // -----
 end;
 ```
 
@@ -45,17 +50,7 @@ end;
 - Very large counts can raise an allocation or integer-overflow exception.
 
 ### Additional Technical Info
-`Replicate` returns `I` copies of the character `C`. In the modified PascalScript runtime it is an exact alias of [`StringOfChar`](StringOfChar.md): both names use the same runtime selector and Delphi terminal.
 
-The example is fictional and source-reviewed only.
-
-**Performance and concurrency**
-
-The Delphi terminal allocates the result once and fills it. It does not read shared Velox state.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.StringOfChar`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.StringOfChar)
-- [Free Pascal: `System.StringOfChar`](https://www.freepascal.org/docs-html/rtl/system/stringofchar.html) - compatible repeated-character reference.
+`Replicate` returns `I` copies of the character `C`.
 
 <small>Created 2026-07-15</small>

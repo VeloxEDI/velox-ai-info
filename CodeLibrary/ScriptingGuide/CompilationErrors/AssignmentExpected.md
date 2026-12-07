@@ -38,6 +38,7 @@ Use the assignment token:
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Check the placement of the statement and its declarations when diagnosing Assignment (':=') expected.
   Value := 'Ready';
 end;
 ```
@@ -49,12 +50,6 @@ for Index = 1 to 10 do       // Incorrect
 for Index := 1 to 10 do      // Correct
 ```
 
-## How Velox detects it
-
-Velox uses its modified PascalScript compiler. `ProcessIdentifier` emits this diagnostic when an identifier statement resolves to a writable value but is not followed by `:=`. `ProcessFor` emits it independently after the loop-control variable. The compiler records the current parser position, module, severity and message, then Velox displays the formatted result as `[Error] Module(Row:Column): Assignment (':=') expected`.
-
-The row and column identify the token at which the parser established that `:=` was absent. Inspect the complete statement immediately before that position, not only the highlighted token.
-
 ## Common causes
 
 - Using `=` because the intended operation is described as “set” or “equals”.
@@ -64,7 +59,7 @@ The row and column identify the token at which the parser established that `:=` 
 - Omitting `:=` after the counter in a `for` statement.
 - Leaving an earlier expression or delimiter incomplete, causing the next identifier to be interpreted as a new assignment statement.
 
-## Correction procedure
+## How to fix it
 
 1. Identify whether the line is intended to change a value or compare values.
 2. For storage, use a writable variable, field, property or indexed target followed by `:=`.
@@ -77,8 +72,3 @@ The row and column identify the token at which the parser established that `:=` 
 - `Assignment` — writable targets, conversion and side-effect rules.
 - `Relational (Comparison)` — using `=` and `<>` to produce Boolean results.
 - `for loop` — the required loop-control assignment form.
-
-## External references
-
-- [Free Pascal: Assignments](https://www.freepascal.org/docs-html/current/ref/refsu52.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

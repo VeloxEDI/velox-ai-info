@@ -15,8 +15,13 @@ TvxSSLClientType = (fstNoSSL, fstAuto, fstTLS13, fstTLS12, fstTLS11, fstTLS1, fs
 ### Example
 
 ```Delphi
-procedure ConfigureTLS(Client: TvxHTTP);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
 begin
+  // Selects the TLS minimum version for Velox clients and identifies legacy saved values.
+  Client := Http;
+  if Client = nil then Exit;
   // Require TLS 1.2 or later.
   Client.SSLClientType := fstTLS12;
 end;
@@ -48,11 +53,9 @@ Choose the earliest TLS version the remote service and your deployment allow. Wi
 - [TvxHTTP.Certificate](../../Classes/HTTP/TvxHTTP/Properties/Certificate.md) - separate certificate configuration input.
 - [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md) - credentials that require protected transport.
 
-**External references**
+**Further reading**
 
 - [RFC 8446 TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446) - TLS 1.3 protocol specification.
 - [RFC 8996 TLS deprecation](https://www.rfc-editor.org/rfc/rfc8996) - deprecates TLS 1.0 and TLS 1.1.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

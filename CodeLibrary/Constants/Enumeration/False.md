@@ -1,6 +1,6 @@
 ---
 title: 'False'
-description: Represents the Boolean false condition and the zero-valued member of PascalScript's Boolean type.
+description: "Represents the Boolean false condition and the zero-valued member of Velox scripting's Boolean type."
 sidebar_position: 43
 classification: public
 status: review-required
@@ -25,6 +25,7 @@ procedure ScriptEvent(var Value: variant);
 var
   IsReady: Boolean;
 begin
+  // Represents the Boolean false condition and the zero-valued member of Velox scripting's Boolean type.
   IsReady := False;
 
   if not IsReady then
@@ -47,13 +48,12 @@ An `if`, `while` or Boolean expression treats `False` as the unsatisfied branch.
 Do not put required side effects in the right-hand side of an `and` expression, because they will not run when the left side is `False`.
 
 ### Additional Technical Info
-`False` is the negative member of PascalScript's [`Boolean`](../../Types/DataTypes/Boolean.md) type. Use it for a logical condition that is not satisfied, a disabled switch or the initial state of a Boolean flag.
 
-The example assigns a genuine Boolean value, so the `not` expression evaluates to `True` and sets `Value` to `Not ready`. It is source-reviewed and is not executed by the documentation workflow.
+`False` is the negative member of [`Boolean`](../../Types/DataTypes/Boolean.md) type. Use it for a logical condition that is not satisfied, a disabled switch or the initial state of a Boolean flag.
 
 **Type and value**
 
-Velox's modified PascalScript compiler creates the type as `Boolean = (False, True)`. `False` is therefore an enum member with ordinal zero, not a Velox-imported mutable variable and not merely an untyped numeric macro.
+Velox's modified Velox Scripting compiler creates the type as `Boolean = (False, True)`. `False` is therefore an enum member with ordinal zero, not a Velox-imported mutable variable and not merely an untyped numeric macro.
 
 The compiler can use the ordinal representation internally, and converting a Boolean to an ordinal context produces zero for `False`. Keep the logical type in normal script code; its storage representation is not a good substitute for a documented integer or database flag contract.
 
@@ -71,9 +71,7 @@ None. `False` is a compile-time language value.
 
 Referencing `False` itself does not raise. Conversion of an incompatible dynamic or textual value to `Boolean` can fail before the assignment or condition is evaluated.
 
-**Performance and concurrency**
-
-Reading the value requires no allocation, I/O or shared mutable state. Short-circuiting can avoid evaluation of the right operand.
+Short-circuiting can avoid evaluation of the right operand.
 
 **Related entries**
 
@@ -81,10 +79,5 @@ Reading the value requires no allocation, I/O or shared mutable state. Short-cir
 - [`Boolean`](../../Types/DataTypes/Boolean.md) defines the logical type.
 - [`Same`](Same.md) is the numeric zero result of Velox comparison functions; it is not a Boolean alias.
 - [`Boolean operators`](../../ScriptingGuide/Operators/Boolean.md) explains logical expressions.
-
-**External references**
-
-- [Embarcadero Boolean types](https://docwiki.embarcadero.com/RADStudio/en/Boolean_Types_(Delphi))
-- [Free Pascal Boolean types](https://www.freepascal.org/docs-html/ref/refsu4.html)
 
 <small>Created 2026-07-15</small>

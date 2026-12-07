@@ -18,9 +18,11 @@ Function ForceDirectories( const Directory : string) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ForceDirectories creates every missing directory in a path and reports whether the complete path exists afterward.
   Value := ForceDirectories('C:\Fictional\Work\Archive');
 end;
 ```
@@ -48,20 +50,17 @@ end;
 
 **Errors**
 
-An empty string explicitly raises. Many operating-system creation failures are represented by `False`, while argument-conversion, path/runtime and I/O exceptions can still propagate. Do not assume every failure is Boolean-only.
+An empty string explicitly raises. Do not assume every failure is Boolean-only.
 
 **Usage notes**
 
 Use only with a path already constrained to an approved root. Check the Boolean result and handle exceptions. If later steps fail, explicitly decide whether empty directories should be retained or cleaned by a separately governed process.
 
 ### Additional Technical Info
+
 `ForceDirectories` ensures that every directory component in `Directory` exists. It returns `True` when the requested directory already exists or the complete missing chain was created.
 
-The example uses a fictional path. It is source-reviewed and was not executed by the documentation workflow. The routine has real file-system side effects and creates no rollback point.
-
-**Implementation**
-
-Velox's wrapper calls installed `System.SysUtils.ForceDirectories`. The RTL removes one ordinary trailing delimiter while preserving a drive root, exits successfully when `DirectoryExists` already accepts the path, then recursively calls itself for `ExtractFilePath(Dir)` before calling `CreateDir(Dir)`. Boolean short-circuiting stops creation below a failed parent.
+The routine has real file-system side effects and creates no rollback point.
 
 **Edge cases and quirks**
 
@@ -76,19 +75,12 @@ Velox's wrapper calls installed `System.SysUtils.ForceDirectories`. The RTL remo
 
 Creates zero or more directories. Partial changes remain after a later failure or exception. The function does not delete, secure, assign permissions to or log the created directories by itself.
 
-**Performance and concurrency**
-
-The routine performs an existence query for each recursive level and up to one create request per missing level. Network storage can block. It offers no cross-thread/process serialisation; callers must tolerate another actor changing the path concurrently.
+It offers no cross-thread/process serialisation; callers must tolerate another actor changing the path concurrently.
 
 **Related entries**
 
 - [`ForceFolders`](ForceFolders.md) is an exact Velox alias.
 - [`DirectoryExists`](DirectoryExists.md) performs the underlying existence query without creation.
 - [`CheckFolder`](CheckFolder.md) is a Velox-owned folder helper with a separate implementation and contract.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.ForceDirectories`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.ForceDirectories)
-- [Free Pascal `ForceDirectories`](https://www.freepascal.org/docs-html/rtl/sysutils/forcedirectories.html) - compatible recursive-creation context; installed Delphi source defines Velox's empty-path exception and exact recursion.
 
 <small>Created 2026-07-15</small>

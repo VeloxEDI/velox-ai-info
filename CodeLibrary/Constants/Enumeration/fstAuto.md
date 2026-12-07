@@ -15,9 +15,10 @@ fstAuto = 1
 ### Example
 
 ```Delphi
-procedure ConfigureCurrentDefault(Client: TvxHTTP);
+procedure ScriptEvent(var Value: variant);
 begin
-  Client.SSLClientType := fstAuto;
+  // Check which TLS setting is selected before a request.
+  Value := Http.SSLClientType = fstAuto;
 end;
 ```
 
@@ -29,7 +30,7 @@ Sets the minimum client version to TLS 1.2. The peer and client can negotiate a 
 
 `fstAuto` is ordinal 1 in [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display label is **Auto**. See [SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) for local HTTP client settings and certificate checks.
 
-**External references**
+**Further reading**
 
 - [RFC 8446: TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446) — TLS 1.3 negotiation.
 

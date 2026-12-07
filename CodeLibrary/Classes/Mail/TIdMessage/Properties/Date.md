@@ -15,10 +15,11 @@ property Date: TDateTime read write;
 ### Example
 
 ```Delphi
-procedure SetMessageDate;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Stores the message's local date-time or the zero sentinel that makes each normal header generation use the current clock.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,7 +33,8 @@ end;
 Stores the message's local date-time or the zero sentinel that makes each normal header generation use the current clock.
 
 ### Additional Technical Info
-`Date` is the typed, local-time value behind the Internet message `Date` header. It is a Delphi [`TDateTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.TDateTime): the whole-number portion counts days and the fractional portion represents time of day.
+
+`Date` is the typed, local-time value behind the Internet message `Date` header.
 
 This property also carries control state. A value of exactly `0` means “use the current time later” and makes [`UseNowForDate`](UseNowForDate.md) read `True`. Any nonzero value makes UseNowForDate read `False`. Assigning Date therefore changes UseNowForDate without calling its setter.
 
@@ -56,14 +58,9 @@ The formatter expects a local value. It writes the local clock fields and append
 
 [`NoEncode`](NoEncode.md) bypasses normal generation, so changing Date does not change raw output until normal generation is restored. Date represents message authorship time, not SMTP delivery time, receipt time or IMAP internal date.
 
-The example is source-reviewed only; no message was generated.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage` date parsing and generation](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - implementation used by the Velox-modified class.
-- [Embarcadero: `TDateTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.TDateTime) - Delphi representation and range.
-- [Embarcadero: `Now`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.Now) - current local date-time source.
-- [Free Pascal: `TDateTime`](https://www.freepascal.org/docs-html/rtl/system/tdatetime.html) and [Free Pascal: `Now`](https://www.freepascal.org/docs-html/rtl/sysutils/now.html) - compatible core type and clock routine.
 - [RFC 5322 section 3.6.1](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.1) - origination date semantics and syntax.
 
 <small>Created 2026-07-15</small>

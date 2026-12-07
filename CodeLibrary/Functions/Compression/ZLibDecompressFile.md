@@ -18,9 +18,11 @@ Function ZLibDecompressFile( const aFileName : string) : TBytes
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ZLibDecompressFile reads a zlib-compressed file and returns its decompressed bytes.
   Value := Base64EncodeBytes(ZLibDecompressFile('C:\Example\input.zlib'));
 end;
 ```
@@ -45,16 +47,13 @@ The operation expects zlib framing regardless of filename extension. It returns 
 
 **Errors**
 
-File-open, access, read, allocation, stream and `EZDecompressionError` exceptions propagate. No partial result or Boolean failure is returned.
+No partial result or Boolean failure is returned.
 
 ### Additional Technical Info
-`ZLibDecompressFile` opens a file containing a zlib-wrapped deflate stream, expands it through Delphi's stream routine and returns the complete original bytes in memory. The source file is not modified.
 
-The example path and extension are fictional; the function inspects the data, not the name. The example is source-reviewed and is not executed by the documentation workflow.
+`ZLibDecompressFile` opens a file containing a zlib-wrapped deflate stream, expands it through stream routine and returns the complete original bytes in memory. The source file is not modified.
 
-**Implementation**
-
-The direct registration calls `vxCompression.ZLibDecompressFile`. It opens a `TFileStream` with `fmOpenRead or fmShareDenyNone`, creates an empty `TBytesStream`, and calls `System.ZLib.ZDecompressStream`. The installed RTL uses 32 KiB input and output buffers and inflates until `Z_STREAM_END`, raising if it cannot complete. Velox then copies exactly the in-memory output stream size to a new result array.
+It opens a `TFileStream` with `fmOpenRead or fmShareDenyNone`, creates an empty `TBytesStream`, and calls `System.ZLib.ZDecompressStream`.
 
 **Edge cases and quirks**
 
@@ -69,10 +68,6 @@ The direct registration calls `vxCompression.ZLibDecompressFile`. It opens a `TF
 
 Opens and reads the nominated source. It allocates the complete expanded payload but writes no file.
 
-**Performance and concurrency**
-
-Compressed input is streamed in 32 KiB chunks, while all expanded data accumulates in memory and is copied once more into the result. The call is synchronous. Concurrent source modification is an external race.
-
 **Remarks**
 
 Only process trusted or size-governed inputs. If the flow requires a physical expanded file, a bounded streaming component is safer for large data than materialising the complete result in a script variable.
@@ -81,11 +76,6 @@ Only process trusted or size-governed inputs. If the flow requires a physical ex
 
 - [`ZLibDecompress`](ZLibDecompress.md) expands bytes already in memory.
 - [`ZLibCompressFile`](ZLibCompressFile.md) creates the matching zlib-wrapped bytes from a file.
-- [`GZipDecompressFile`](GZipDecompressFile.md) is not a gzip equivalent in the current implementation because it returns the input unchanged.
-
-**External references**
-
-- [Embarcadero `System.ZLib.ZDecompressStream`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.ZLib.ZDecompressStream)
-- [Free Pascal `TDecompressionStream`](https://www.freepascal.org/docs-html/fcl/zstream/tdecompressionstream.html) - compatible stream model; Velox runs the Delphi routine.
+- [`GZipDecompressFile`](GZipDecompressFile.md) is not a gzip equivalent in Velox because it returns the input unchanged.
 
 <small>Created 2026-07-15</small>

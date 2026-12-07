@@ -18,6 +18,7 @@ Function RegExExtract( const aExpression, aInput : String; var aPiece : String) 
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -53,22 +54,11 @@ end;
 - Use [`RegExExtractAll`](RegExExtractAll.md) for the first match's capture groups; despite its name, it also does not enumerate every match.
 
 ### Additional Technical Info
-`RegExExtract` finds the first non-empty match of a Delphi regular expression and assigns the complete matched text to `aPiece`. It returns whether that match succeeded.
 
-The example is fictional and source-reviewed only.
+`RegExExtract` finds the first non-empty match of a Velox regular expression and assigns the complete matched text to `aPiece`. It returns whether that match succeeded.
 
 **How it works**
 
-Velox clears `aPiece`, calls the static two-string `TRegEx.Match(aInput, aExpression)` overload, copies `TMatch.Success` to the Boolean result and, on success, copies `TMatch.Value` to `aPiece`. The default Delphi options include `roNotEmpty`.
-
-**Errors, performance and concurrency**
-
-An invalid pattern or regex engine failure raises a Delphi regular-expression exception; the function does not convert it to `False`. `aPiece` has already been cleared at that point. A fresh regex object is created for each call, so repeated use of a complex pattern pays compilation/setup cost each time. The object is local, but CPU and memory use can become excessive for pathological patterns or hostile input.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.RegularExpressions.TRegEx.Match`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.RegularExpressions.TRegEx.Match)
-- [Embarcadero DocWiki: `System.RegularExpressions.TMatch`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.RegularExpressions.TMatch)
-- [Free Pascal: `TRegExpr.Exec`](https://www.freepascal.org/daily/packages/regexpr/regexpr/tregexpr.exec.html) - conceptual compatibility only; Free Pascal uses a different regex API and may differ in syntax and defaults.
+Velox clears `aPiece`, calls the static two-string `TRegEx.Match(aInput, aExpression)` overload, copies `TMatch.Success` to the Boolean result and, on success, copies `TMatch.Value` to `aPiece`. The default Velox options include `roNotEmpty`.
 
 <small>Created 2026-07-15</small>

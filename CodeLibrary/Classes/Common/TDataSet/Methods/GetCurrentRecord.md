@@ -15,10 +15,19 @@ function GetCurrentRecord(Buffer: PChar): Boolean;
 ### Example
 
 ```Delphi
-procedure ReadCurrentSafely(const Data: TvxClientDataSet; var Code: string);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
+  Code: string;
 begin
+  // Copies the current record into a caller-supplied native record buffer.
+  Data := DATA1;
+  // Prepare a working dataset with Code as a field.
+  if not Data.Active then Exit;
+  Code := 'ORD';
   // Use typed fields; do not pass a script String as a native record buffer.
   Code := Data.FieldByName('Code').AsString;
+  Value := Code;
 end;
 ```
 
@@ -31,21 +40,11 @@ end;
 - Never treat output as null-terminated text.
 
 ### Additional Technical Info
+
 `GetCurrentRecord` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). This is a binary internal-buffer API, not a text serialization function.
-
-#### Source-backed behaviour
-
-The importer declares `PChar`, but the current Delphi terminal accepts `TRecBuf`/`TRecordBuffer` and descendants write their private native record layout into that address. `TCustomClientDataSet` succeeds only for a nonempty current buffer flagged current, updates cursor position, then asks its DS cursor to copy the native record.
-
-The required allocation size/layout includes descendant data, record metadata and bookmarks. The script surface exposes no safe typed allocation/decoder contract for it, and a Delphi String/PChar is not a valid substitute. An undersized or immutable buffer risks memory corruption, access violations and process instability.
 
 #### Related members
 
 [`Fields`](../Properties/Fields.md) provides typed current-record access. [`IsEmpty`](IsEmpty.md) checks whether a current record exists.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.GetCurrentRecord](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.GetCurrentRecord)
-- [Free Pascal: TDataSet.GetCurrentRecord](https://www.freepascal.org/docs-html/fcl/db/tdataset.getcurrentrecord.html)
 
 <small>Created 2026-07-15</small>

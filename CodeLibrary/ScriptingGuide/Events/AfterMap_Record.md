@@ -27,8 +27,6 @@ begin
 end;
 ```
 
-The source-reviewed example protects record-wide work when BeforeMap or earlier processing has already marked the record to be skipped.
-
 ## How it works
 
 If BeforeMap allowed normal processing, Velox runs the OnMap pass for all fields, then the field-level AfterMap pass for all fields. It posts the record and re-enters edit state before invoking the record AfterMap event. This lets the script see completed field values and, if needed, use `Insert`/`Post` to create an additional record without automatically overwriting the mapped one.

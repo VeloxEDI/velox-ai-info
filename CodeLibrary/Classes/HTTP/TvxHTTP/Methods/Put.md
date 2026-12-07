@@ -13,9 +13,11 @@ procedure Put(const aURL: string);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Sends a synchronous PUT request with the complete nonempty pending body and captures the resulting response content and metadata.
   Http.ContentAsUTF8 := '{"status":"ready"}';
   Http.Header['Content-Type'] := 'application/json';
   Http.Header['If-Match'] := '"example-version"';
@@ -29,6 +31,7 @@ end;
 Sends a synchronous PUT request with the complete nonempty pending body and captures the resulting response content and metadata.
 
 ### Additional Technical Info
+
 `Put` selects the multipart form when one has been prepared. Otherwise it sends the complete nonempty raw [`Content`](../Properties/Content.md) stream. With neither prepared, it passes no body. [Multipart request example](../../TvxHTTP.md#send-multipart-form-data)
 
 Velox does not define the representation, set `Content-Type`, add preconditions, validate the target or decide whether PUT creates/replaces a resource. The endpoint contract controls those meanings. Although PUT is idempotent by HTTP definition, concurrency and ambiguous failures still require care; use service-supported validators such as `If-Match` to avoid overwriting another change.
@@ -39,7 +42,7 @@ Inspect the response for HTTP errors. Network, proxy, TLS and stream failures ca
 
 Unlike [`Post`](Post.md), this wrapper calls Indy `DoRequest` directly and does not temporarily force HTTP/1.0; it uses the selected protocol version.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 section 9.3.4: PUT](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.4)
 - [RFC 9110 section 9.2.2: Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2)

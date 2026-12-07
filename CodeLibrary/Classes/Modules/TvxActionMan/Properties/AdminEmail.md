@@ -18,9 +18,11 @@ property AdminEmail: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // AdminEmail returns or configures the resolved error-recipient text for the current Velox flow.
   Value := Action.AdminEmail;
 end;
 ```
@@ -43,19 +45,14 @@ The property represents recipient configuration only. Assignment does not send e
 - An empty value does not prove that notifications are disabled, because setup/default selection and downstream handling remain separate.
 
 ### Additional Technical Info
-`AdminEmail` returns the recipient text selected for error-oriented flow log notifications. Depending on the action's non-script-visible `UseDefaultEmail` configuration, it resolves either the global setup value or the action-specific stored value.
+
+`AdminEmail` returns the recipient text selected for error-oriented flow log notifications. Depending on the action's non-`UseDefaultEmail` configuration, it resolves either the global setup value or the action-specific stored value.
 
 At ordinary runtime, the getter processes Velox tags in the selected text using the current action locals. During component loading/saving it returns the raw stored action field instead.
-
-**Implementation**
 
 When default email is enabled, the getter processes the global setup AdminEmail and the setter clears the action-specific field regardless of the supplied string. When default email is disabled, the getter processes the action-specific field and the setter stores the supplied string.
 
 The flow's status-to-recipient selection uses this value for unset/error log status; other status categories use [`NotifyEmail`](NotifyEmail.md).
-
-**Performance and concurrency**
-
-Tag processing scans the string and current locals. It performs no email delivery. Locals and loaded action configuration are mutable; do not resolve or change this property concurrently on one manager.
 
 **Related entries**
 

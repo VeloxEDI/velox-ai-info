@@ -21,6 +21,7 @@ Function CoalesceFloat(const v1, v2: variant): double
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -51,37 +52,29 @@ A 64-bit IEEE-754 `Double` converted from the selected Variant, or `0.0` when bo
 
 **Errors**
 
-Invalid/null comparison rules, invalid numeric text, unsupported Variant kinds and conversion failures propagate as Velox Variant exceptions. There is no try/default behavior.
+There is no try/default behavior.
 
 **Usage notes**
 
 Use an explicit parse/validation path when input text has a governed decimal convention. Use a separate missing-value flag when zero and absence must remain distinguishable.
 
 ### Additional Technical Info
-`CoalesceFloat` selects `v2` only when `v1` compares equal to Variant Null, then converts the selected value to Delphi `Double`. If both compare as Null, it returns `0`. It deliberately does not treat numeric zero as absent.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`CoalesceFloat` selects `v2` only when `v1` compares equal to Variant Null, then converts the selected value to `Double`. If both compare as Null, it returns `0`. It deliberately does not treat numeric zero as absent.
 
-**Implementation**
-
-The import points directly to `vxCommonString.CoalesceFloat`:
-
-1. Compare `v1 = Null` with Delphi Variant equality.
-2. If true, compare `v2 = Null`; assign integer literal `0` to the Double result when true, otherwise assign `v2`.
-3. If false, assign `v1` to the Double result.
-
-The assignments invoke installed Delphi's Variant-to-Double conversion. No explicit parse format, bounds check, NaN policy or exception handling is added by Velox.
+If true, compare `v2 = Null`; assign integer literal `0` to the Double result when true, otherwise assign `v2`.
+If false, assign `v1` to the Double result.
 
 **Input behavior under installed defaults**
 
 | Selected Variant | Double behavior |
 |---|---|
 | Null fallback | `0.0`, because the function handles it before conversion. |
-| Empty/unassigned first value | Does not select `v2`; Delphi converts Empty to `0.0`. |
+| Empty/unassigned first value | Does not select `v2`; Object Pascal converts Empty to `0.0`. |
 | Integer, floating or Currency | Numeric conversion to Double; large 64-bit integers may lose exact integer precision. |
 | Boolean | Installed `_VarToDouble` converts the Variant `WordBool`: `False` becomes `0.0` and `True` becomes `-1.0`, not `1.0`. |
 | Date Variant | Its `TDateTime` day/fraction number becomes a Double. |
-| Numeric text | Installed source first tries Delphi floating parsing and then Windows `VarR8FromStr` with the user-default locale; accepted punctuation can therefore be host-dependent. |
+| Numeric text | Installed source first tries floating parsing and then Windows `VarR8FromStr` with the user-default locale; accepted punctuation can therefore be host-dependent. |
 | Empty/invalid text, array or unsupported value | Conversion error; `v2` is not used unless `v1` was Null. |
 
 **Null and zero distinctions**
@@ -100,20 +93,10 @@ The assignments invoke installed Delphi's Variant-to-Double conversion. No expli
 
 The function itself only compares and converts. Both argument expressions are evaluated eagerly, and object/custom Variant conversion can invoke external code.
 
-**Performance and concurrency**
-
-Constant-time selection plus Variant conversion. Text and automation conversions may allocate or consult host locale. Process-global Variant comparison/conversion settings are shared between calls.
-
 **Related entries**
 
 - [`CoalesceInteger`](CoalesceInteger.md) returns a 32-bit rounded Integer.
 - [`Coalesce`](Coalesce.md) returns selected text.
 - [`IfNull`](IfNull.md) preserves the selected Variant without forcing a numeric conversion.
-
-**External references**
-
-- [Embarcadero `System.Variants.NullEqualityRule`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.NullEqualityRule)
-- [Embarcadero `System.Variants.VarIsNull`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.VarIsNull) - documents the explicit type test not used by this implementation.
-- [Free Pascal `VarIsNull`](https://www.freepascal.org/docs-html/rtl/variants/varisnull.html) - portability reference; conversion details remain Delphi-specific here.
 
 <small>Created 2026-07-15</small>

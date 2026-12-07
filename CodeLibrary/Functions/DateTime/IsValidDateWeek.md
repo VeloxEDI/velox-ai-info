@@ -19,6 +19,7 @@ Function IsValidDateWeek(const AYear, AWeekOfYear, ADayOfWeek: Word): Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -59,34 +60,18 @@ end;
 Use the result as the documented field or date predicate only. It does not establish a timezone, business calendar or input provenance.
 
 ### Additional Technical Info
-`IsValidDateWeek` validates an ISO week-numbering year, week and Monday-based weekday.
 
-The example is fictional and source-reviewed. It is deterministic for the supplied fields. It was not executed by the documentation workflow.
+It is deterministic for the supplied fields.
 
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.IsValidDateWeek`. It validates the year, compares the week with `WeeksInAYear(AYear)` and directly checks the weekday range.
-
-**Side effects**
-
-None.
+It validates the year, compares the week with `WeeksInAYear(AYear)` and directly checks the weekday range.
 
 **Errors**
 
-There is no wrapper exception handling. Ordinary out-of-range `Word` fields return `False` rather than raising.
-
-**Performance and concurrency**
-
-Constant-time field decoding or comparison with no external I/O. The routine uses no shared mutable state.
+Ordinary out-of-range `Word` fields return `False` rather than raising.
 
 **Related entries**
 
 - [`IsValidDateMonthWeek`](IsValidDateMonthWeek.md) checks the separate week-within-month field form.
 - [`InvalidDateWeekError`](InvalidDateWeekError.md) unconditionally raises the associated conversion error.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.IsValidDateWeek`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.IsValidDateWeek)
-- [Free Pascal `IsValidDateWeek`](https://www.freepascal.org/docs-html/rtl/dateutils/isvaliddateweek.html)
 
 <small>Created 2026-07-15</small>

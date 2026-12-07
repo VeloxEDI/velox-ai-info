@@ -25,11 +25,13 @@ Function CompressImageStreamToFile(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Source: TMemoryStream;
 begin
+  // Detects JPEG or PNG at the source stream's current position and re-encodes that format to a destination file.
   Source := TMemoryStream.Create;
   try
     Source.LoadFromFile('C:\VeloxData\Examples\source.png');
@@ -67,20 +69,10 @@ Seek, read, codec, quality, path, permission, write and memory errors are raised
 Set `Position` explicitly, validate the encoded type, use a destination suffix matching that type, enforce size/dimension limits upstream and write to a temporary path when prior output must survive failure.
 
 ### Additional Technical Info
+
 `CompressImageStreamToFile` probes the source stream at its current position for JPEG and then PNG, decodes the detected format, applies its compression setting, and writes the same format to a destination file. The destination extension is ignored for format selection.
 
-It consumes the source stream and can create directories/delete a prior destination. The example is fictional and source-reviewed only; no image function or codec was executed.
-
-**Implementation trace**
-
-1. Reject nil source or `aOriginalImageStream.Size = 0`.
-2. Call `CheckFolder(aNewImageFile)` to verify/create the directory.
-3. Call `TJPEGImage.CanLoadFromStream` at the current position; if false, call `TPngImage.CanLoadFromStream`.
-4. Instantiate the detected VCL graphic and call `LoadFromStream` from the same starting position.
-5. Set JPEG quality and call `Compress`, or set PNG `MapTo10(aQuality)`.
-6. Delete an existing destination, ignoring the deletion result.
-7. Save the same graphic class to the destination; return true.
-8. Free the temporary graphic; never free the caller stream.
+It consumes the source stream and can create directories/delete a prior destination.
 
 **Detection and source-position contract**
 
@@ -117,21 +109,10 @@ Do not use PNG input 90 or greater until the implementation is corrected and cov
 
 Reads and advances the source, may create directories, deletes/replaces destination content and performs substantial codec allocation. Caller retains/frees the source.
 
-**Performance, limits and concurrency**
-
-Full decode and re-encode; no remaining-length, file-size, pixel-count or dimension cap. Untrusted compressed data can cause disproportionate CPU/memory use. The wrapper provides no VCL thread-safety synchronization.
-
 **Related entries**
 
 - [`CompressImageStreamToStream`](CompressImageStreamToStream.md) writes to a caller-owned stream.
 - [`CompressImageFileToFile`](CompressImageFileToFile.md) chooses input format from a filename extension.
 - [`ResizeImageStreamToFile`](ResizeImageStreamToFile.md) selects output format from the destination suffix and resizes.
-
-**External references**
-
-- [Embarcadero `Vcl.Imaging.jpeg.TJPEGImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.jpeg.TJPEGImage)
-- [Embarcadero `Vcl.Imaging.pngimage.TPngImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.pngimage.TPngImage)
-- [Embarcadero `TStream.Position`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Position)
-- [Free Pascal `TStream`](https://www.freepascal.org/docs-html/rtl/classes/tstream.html) - compatible stream contract context; signature/codec behavior here is VCL-specific.
 
 <small>Created 2026-07-15</small>

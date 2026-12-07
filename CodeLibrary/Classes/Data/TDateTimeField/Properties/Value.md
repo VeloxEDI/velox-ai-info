@@ -13,16 +13,19 @@ property Value: TDateTime read write
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   DateTimeValue: TDateTimeField;
 begin
+  // Gets or sets the current record's typed TDateTime value, with a null read collapsing to numeric zero.
   DateTimeValue := TDateTimeField(Dataview.Query.FieldByName('ProcessedAt'));
   if DateTimeValue.IsNull then
     Value := Null
   else
     Value := DateTimeValue.Value;
+  // Preserves that distinction and retains no field reference beyond the event.
 end;
 ```
 
@@ -43,17 +46,16 @@ Gets or sets the current record's typed TDateTime value, with a null read collap
 Writes can raise when the dataset is missing, inactive/read-only/not editing, the field is read-only/calculated, validation or constraints fail, conversion is unsupported, or the provider/database rejects the value. Reads can raise for invalid/destroyed dataset state.
 
 ### Additional Technical Info
-`Value` reads or writes the current record's date/time as Delphi `TDateTime`. It is the typed version of `AsDateTime`. **A null read returns numeric zero**, so always check `IsNull` or use `AsVariant` when null must remain distinct from 30 December 1899.
 
-The example preserves that distinction and retains no field reference beyond the event. The cast requires a configured `TDateTimeField`/date/time descendant. It is source-reviewed and was not executed by the documentation workflow.
+`Value` reads or writes the current record's date/time as `TDateTime`. It is the typed version of `AsDateTime`. **A null read returns numeric zero**, so always check `IsNull` or use `AsVariant` when null must remain distinct from 30 December 1899.
+
+The cast requires a configured `TDateTimeField`/date/time descendant.
 
 `TDateTime` is an eight-byte `Double`: whole-number days are relative to 30 December 1899 and the fraction represents time of day. It contains no timezone or offset.
 
-**Implementation**
+When the reusable I/O buffer exists and the field is not currently validating, the getter first writes Double zero to that buffer. When data exists, it reads a Double from the buffer. When the dataset reports null, `GetAsDateTime` returns zero. `AsFloat` delegates to the same getter; `AsVariant` instead returns a date Variant or Null.
 
-When the reusable I/O buffer exists and the field is not currently validating, the getter first writes Double zero to that buffer. It then calls the owning dataset's `GetFieldData` in converted/non-native mode. When data exists, it reads a Double from the buffer. When the dataset reports null, `GetAsDateTime` returns zero. `AsFloat` delegates to the same getter; `AsVariant` instead returns a date Variant or Null.
-
-The setter writes the supplied Double to that I/O buffer and calls `SetFieldData` in converted/non-native mode. The field class performs no local range, finite-value, timezone or subtype check before delegating. The dataset/provider converts to its native representation and applies edit-state, validation, constraints and change events.
+The field class performs no local range, finite-value, timezone or subtype check before delegating. The dataset/provider converts to its native representation and applies edit-state, validation, constraints and change events.
 
 **Edge cases and quirks**
 
@@ -67,17 +69,8 @@ The setter writes the supplied Double to that I/O buffer and calls `SetFieldData
 
 Reading calls dataset field access only. Writing mutates the current record buffer and can trigger field validation, calculated/dependent-field work and dataset change events. It does not itself post, apply or commit.
 
-**Performance and concurrency**
-
-Typed access is constant-time. The field, I/O buffer and cursor are unsynchronised and must remain in one owning Velox flow/thread.
-
 **Remarks**
 
 Preserve `IsNull`, define the integration's timezone convention separately and let the surrounding Velox lifecycle own edit/post/apply/transaction decisions.
-
-**External references**
-
-- [Embarcadero DocWiki: `TDateTimeField.Value`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDateTimeField.Value) - authoritative Delphi typed-value contract.
-- [Free Pascal: `TDateTimeField.Value`](https://www.freepascal.org/docs-html/fcl/db/tdatetimefield.value.html) - compatible typed-property overview.
 
 <small>Created 2026-07-15</small>

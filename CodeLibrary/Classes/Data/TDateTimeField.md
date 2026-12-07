@@ -13,6 +13,7 @@ TDateTimeField = class(TField)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -24,6 +25,7 @@ begin
     Value := Null
   else
     Value := DateTimeValue.AsDateTime;
+  // Preserves database null and returns the typed value without converting through locale-dependent text.
 end;
 ```
 
@@ -42,9 +44,8 @@ Scripts can read or write `Value: TDateTime` and `DisplayFormat: string`. Use `T
 Use typed values plus an explicit timezone convention in integration designs. Preserve null explicitly, keep edit/post/apply ownership with the Velox process and reserve `DisplayFormat` for human-readable output.
 
 ### Additional Technical Info
-`TDateTimeField` is Delphi's dataset field class for a combined calendar date and clock time. Velox exposes its typed `Value` and display-only `DisplayFormat` properties. Generic dataset-field operations come from the hidden `TField` ancestor and are not duplicated under this path.
 
-The example preserves database null and returns the typed value without converting through locale-dependent text. It is source-reviewed and was not executed by the documentation workflow.
+`TDateTimeField` is dataset field class for a combined calendar date and clock time. Velox exposes its typed `Value` and display-only `DisplayFormat` properties. Generic dataset-field operations come from the hidden `TField` ancestor and are not duplicated under this path.
 
 **Native representation**
 
@@ -71,14 +72,5 @@ Empty string assignment clears. A non-empty `ftDateTime` string uses `StrToDateT
 - Value assignment performs no class-level finite/range/timezone validation before passing the Double to the dataset. NaN, infinity or out-of-range civil values can fail later in formatting, provider conversion or database constraints.
 - `TDateField`/`TTimeField` provider conversion can discard the component their subtype does not represent; do not use them as interchangeable full timestamps.
 - `DisplayFormat` changes presentation and sends an active dataset-change notification; it does not modify or post the stored value.
-
-**Performance and concurrency**
-
-Typed access and formatting are constant-time. The field, reusable I/O buffer, dataset cursor and display property are mutable and unsynchronised. Use them only in the owning Velox flow/thread and snapshot scalar values before helpers that may navigate.
-
-**External references**
-
-- [Embarcadero DocWiki: `Data.DB.TDateTimeField`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDateTimeField) - authoritative Delphi class and combined date/time semantics.
-- [Free Pascal: `TDateTimeField`](https://www.freepascal.org/docs-html/fcl/db/tdatetimefield.html) - compatible class/property overview; Velox executes the Delphi implementation described above.
 
 <small>Created 2026-07-15</small>

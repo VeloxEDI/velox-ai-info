@@ -37,13 +37,12 @@ end;
 | Tag-map entry | Yes: `<!Type_SalesOrder!>` expands to `1` |
 
 ### Additional Technical Info
+
 `Type_SalesOrder` is the canonical numeric identifier for the **SalesOrder** member of the Velox order-type vocabulary. Its fixed `LongInt` value is `1`, paired with [`Type_SalesOrder_String`](./Type_SalesOrder_String.md).
 
 It selects a domain value; it does not create, load, validate, send, receive, post or change the status of a transaction.
 
-**Implementation**
-
-Velox declares and registers fixed value `1`. [`GetOrderTypeCode`](../../Functions/Velox/GetOrderTypeCode.md) maps it to `SalesOrder`; [`GetOrderTypeNum`](../../Functions/Velox/GetOrderTypeNum.md) performs the reverse mapping. The numeric name is in the Velox tag map, so `<!Type_SalesOrder!>` expands to `1`.
+Velox declares and registers fixed value `1`.
 
 `GetOrderTypeNumForInvoiceType` maps both customer invoice tokens to this value, and `GetOrderTypeNumForASNType` maps `CustomerASN` to this value. Their String-returning partners return `SalesOrder`.
 
@@ -63,7 +62,7 @@ The numeric value has meaning only inside its order-type domain. Identical integ
 
 - `SalesOrder` is a Velox transaction direction/type, not proof of party roles, commercial ownership, message standard or completion state.
 - A sales/purchase bridge result loses the source invoice-versus-credit or ASN distinction; retain that source domain separately if it matters.
-- Numeric PascalScript constants do not retain a domain type after evaluation; validate the target field/table contract before assignment.
+- Numeric Velox Scripting constants do not retain a domain type after evaluation; validate the target field/table contract before assignment.
 - The preferred name is numerically indistinguishable from its deprecated alias after evaluation.
 - A nullable header `TypeNum` may contain `Null` even though the seed vocabulary defines this value.
 - The constant does not enforce event configuration, party relationships, lifecycle transitions or business-document validity.
@@ -74,15 +73,11 @@ Reading, comparing or tag-expanding `Type_SalesOrder` has no database, file, net
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`; inputs outside the documented String/number contract can still encounter normal PascalScript Variant conversion behaviour. Persisting a value absent from the target type table can fail a database foreign key.
-
-**Performance and concurrency**
-
-This is immutable compiled metadata. Constant access, fixed converters and fixed bridge lookups are constant-time for practical purposes and do not carry mutable transaction state.
+Converter misses return `Null`; inputs outside the documented String/number contract can still encounter normal Velox Scripting Variant conversion behaviour. Persisting a value absent from the target type table can fail a database foreign key.
 
 **Remarks**
 
-Customer/supplier and sales/purchase naming expresses Velox's transaction vocabulary, not a universal accounting or EDI interpretation. Confirm the mapping contract, parties, signs and downstream process independently. The example is source-reviewed and non-destructive.
+Customer/supplier and sales/purchase naming expresses Velox's transaction vocabulary, not a universal accounting or EDI interpretation. Confirm the mapping contract, parties, signs and downstream process independently.
 
 **Related entries**
 

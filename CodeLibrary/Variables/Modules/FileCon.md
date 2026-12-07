@@ -18,11 +18,13 @@ function FileCon: TvxFileCon;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Connection: TvxFileCon;
 begin
+  // FileCon returns the file connection explicitly supplied to the current Velox script item.
   Connection := FileCon;
   if Connection <> nil then
     Value := Connection.ModuleName
@@ -39,16 +41,11 @@ end;
 
 The function returns `FFileConInstance` when assigned, otherwise nil. `TvxScriptItem.SetFileCon` supplies this field when the host assigns the script item's `FileCon` property.
 
-**Ownership, errors and performance**
-
-Velox owns the returned `TvxFileCon`; never free it or retain it beyond the current execution. The getter is constant-time and its absent-context path returns nil. Errors and side effects from member calls follow the documented connection member.
+Velox owns the current File Connection. Do not free it in the script.
 
 ### Additional Technical Info
+
 `FileCon` is a function-backed context value that returns the `TvxFileCon` explicitly injected into the current scripter. It is intended to expose the most recent connection associated with the script item/action execution.
-
-**Implementation**
-
-`EngineCompile` registers `TvxScripter.FileCon` as a method in the Modules variable category. Each call checks the current `FFileConInstance`; it does not derive a file connection from [`Source`](Source.md), search configuration or allocate a new module.
 
 **Behaviour and edge cases**
 

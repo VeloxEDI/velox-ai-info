@@ -15,9 +15,16 @@ xeComment = 3
 ### Example
 
 ```Delphi
-function IsCommentNode(Node: TXMLNode): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
-  Result := (Node <> nil) and (Node.ElementType = xeComment);
+  // XeComment identifies a Velox XML comment node preserved by Velox defaults and written without validating XML comment delimiters.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
+  Value := (Node <> nil) and (Node.ElementType = xeComment);
 end;
 ```
 
@@ -38,11 +45,12 @@ Conditional sections restored from binary XML are reported as `xeComment`, not [
 Borrowed comment references remain owned by the document and become invalid after clear, reload or destruction.
 
 ### Additional Technical Info
+
 `xeComment` identifies an XML `<!-- ... -->` node. Comments can occur in the document root list or inside containers, are visible to raw traversal and are excluded from `ElementCount`, `Elements[...]` and an element's aggregated `Value`.
 
 NativeXML can drop comments while parsing, but its default is to preserve them. The Velox `TNativeXML` script wrapper does not expose `DropCommentsOnParse`, so a script-created parser keeps comments unless native product code configured the underlying object before use.
 
-**External references**
+**Further reading**
 
 - [W3C XML comments](https://www.w3.org/TR/xml/#sec-comments)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)

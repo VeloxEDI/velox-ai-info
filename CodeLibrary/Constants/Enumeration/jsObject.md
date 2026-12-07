@@ -15,10 +15,19 @@ jsObject = 4
 ### Example
 
 ```Delphi
-function HasCustomer(Value: TJSONValue): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  SampleValue: TJSONValue;
 begin
-  Result := (Value.ValueType = jsObject) and
-            Value.AsObject.Contains('customer');
+  // JsObject identifies an owned Velox JSONObject whose name lookup and compact serialisation have Velox-specific side effects and defects.
+  SampleValue := TJSONObject.Create;
+  try
+    // Inspect the type of the new JSON container.
+    Value := (SampleValue.ValueType = jsObject) and
+              SampleValue.AsObject.Contains('customer');
+  finally
+    SampleValue.Free;
+  end;
 end;
 ```
 
@@ -27,6 +36,7 @@ end;
 `jsObject` identifies an owned Velox JSONObject whose name lookup and compact serialisation have Velox-specific side effects and defects.
 
 ### Additional Technical Info
+
 `jsObject` is ordinal 4 of [`TJSONValueType`](../../Types/Enumerations/TJSONValueType.md). The base constructor assigns it to `TJSONObject`. Check it before [`TJSONValue.AsObject`](../../Classes/JSON/TJSONValue/Properties/AsObject.md), which is a checked class cast.
 
 Objects own their child values; delete, clear and destruction free them. Lookup is case-insensitive and returns the first matching name, while `Add` permits duplicate names. This differs from systems that require case-sensitive or unique member names. Preserve insertion order only when the downstream contract permits it; JSON consumers can handle duplicates differently.
@@ -39,15 +49,13 @@ The compiled compact `AsString` implementation returns only `}` for an empty obj
 
 Do not use this serializer for an empty object or arbitrary external property names without validating/correcting the output. A standards-compliant serializer is safer for public interchange.
 
-The example uses `Contains` specifically to avoid the missing-value mutation and was source-reviewed; no JSON parsing, serialization, ownership, runtime or image test ran.
-
 **Related Code Library entries**
 
 - [`jsArray`](jsArray.md) - ordered container.
 - [`jsNull`](jsNull.md) - value inserted by missing-name lookup.
 - [`TJSONObject`](../../Classes/JSON/TJSONObject.md) - object class reference.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 objects](https://www.rfc-editor.org/rfc/rfc8259#section-4).
 - [RFC 8259 string escaping](https://www.rfc-editor.org/rfc/rfc8259#section-7).

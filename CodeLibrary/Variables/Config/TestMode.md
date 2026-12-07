@@ -18,9 +18,11 @@ TestMode = <True or False>
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // TestMode reports the process system-connection mode captured as an immutable Boolean when the script was compiled.
   if TestMode then
     Value := 'Test'
   else
@@ -33,11 +35,12 @@ end;
 `TestMode` reports the process system-connection mode captured as an immutable Boolean when the script was compiled.
 
 ### Additional Technical Info
+
 `TestMode` is a Boolean constant containing the global Velox system-connection mode at script compilation.
 
 **Effective declaration**
 
-The generated index snapshot displays `TestMode = 1` because the documentation generator ran while test mode was true. That is not a universal fixed value. `RegisterConstants` calls `TestMode.ToInteger` and supplies `1` for true or `0` for false to a PascalScript Boolean constant.
+That is not a universal fixed value. `RegisterConstants` calls `TestMode.ToInteger` and supplies `1` for true or `0` for false to a Velox Scripting Boolean constant.
 
 Switching system mode updates the process global and connection object, clears connection pools and—during the normal Designer mode-change path—releases/reloads modules and Setup. However, the value inside an already compiled script is immutable. Code must not use it as the only last-moment safeguard before a destructive operation; validate the actual configured connection/environment through governed flow design and permissions.
 

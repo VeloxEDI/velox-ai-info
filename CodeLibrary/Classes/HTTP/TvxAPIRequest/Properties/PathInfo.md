@@ -13,9 +13,11 @@ property PathInfo: string read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // PathInfo returns Velox's percent-decoded request-target path without the query, but without canonicalisation or filesystem safety.
   if Request <> nil then
     Value := Request.PathInfo
   else
@@ -28,6 +30,7 @@ end;
 `PathInfo` returns Velox's percent-decoded request-target path without the query, but without canonicalisation or filesystem safety.
 
 ### Additional Technical Info
+
 `PathInfo` returns Indy's `Document`. The HTTP server separates the query at `?`, parses the remaining request target as a `TIdURI`, URL-decodes its path and document components, and concatenates them. The asterisk-form target is preserved as `*`.
 
 This is the decoded routing path, not the raw wire text. Percent-encoded octets can therefore become separators or other characters before the property is read. [`RawPathInfo`](RawPathInfo.md) returns Indy's encoded target path, while [`Query`](Query.md) contains the separate encoded query.
@@ -38,9 +41,8 @@ Do not concatenate `PathInfo` into a Windows path, SQL statement, module name, U
 
 The property can differ from generic WebBroker deployment expectations and is not guaranteed to contain a script/application prefix. Velox API routing should rely on configured routes and explicit parameters, not ad hoc substring tests. Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebRequest.PathInfo`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebRequest.PathInfo)
 - [RFC 9110 section 7.1: Determining the target resource](https://www.rfc-editor.org/rfc/rfc9110#section-7.1)
 - [RFC 3986 section 3.3: Path](https://www.rfc-editor.org/rfc/rfc3986#section-3.3)
 

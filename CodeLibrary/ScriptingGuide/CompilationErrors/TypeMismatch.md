@@ -35,6 +35,7 @@ procedure ScriptEvent(var Value: Variant);
 var
   Count: Integer;
 begin
+  // Check the placement of the statement and its declarations when diagnosing Type mismatch.
   Count := 3;
   Value := Count;
 end;
@@ -42,7 +43,7 @@ end;
 
 ## What Velox validates
 
-The current modified PascalScript compiler uses this diagnostic for several distinct families:
+The current modified Velox Scripting compiler uses this diagnostic for several distinct families:
 
 | Family | What must be compatible |
 |---|---|
@@ -68,7 +69,7 @@ Assignments ultimately pass through the compiler's compatibility check before by
 
 ## Edge cases and quirks
 
-- Velox emits only `Type mismatch`; unlike Delphi's E2010 message, it does not print the expected and supplied type names.
+- Velox emits only `Type mismatch`; unlike E2010 message, it does not print the expected and supplied type names.
 - Script identifiers are case-insensitive, but types remain semantically distinct even when their names look related.
 - `Variant` permits many operations to be selected at compile time, but it does not make every structured, class, set, array or `var`-parameter combination compatible. Some `Variant` failures are deferred until runtime instead.
 - A `var` or `out` argument must first be writable storage. A literal or expression produces `Variable Expected`; writable storage of the wrong type produces `Type mismatch`.
@@ -76,11 +77,9 @@ Assignments ultimately pass through the compiler's compatibility check before by
 - Assigning `nil` is implemented only for supported pointer, dynamic-array, class, external-class, interface and procedural targets. Other targets produce `Type mismatch`.
 - String and array indexes must be integer types. A valid integer index can still be outside the runtime bounds; that is not this compile-time diagnostic.
 - Constant expressions may be folded during compilation. Incompatible operands fail before the event runs; arithmetic exceptions use the separate `Divide by Zero` or `Math Error` diagnostics.
-- The exact compatibility rules come from the shipped embedded PascalScript compiler. Free Pascal and Delphi documentation is useful language context, not proof that every upstream implicit conversion is available in Velox.
+- The exact compatibility rules come from the shipped embedded Velox Scripting compiler.
 
-## Performance and concurrency
-
-This diagnostic is produced during compilation and has no runtime concurrency effect. Correcting it may change whether a conversion occurs at compile time or runtime, so avoid using `Variant` merely to silence the compiler when a stable typed value is available.
+Correcting it may change whether a conversion occurs at compile time or runtime, so avoid using `Variant` merely to silence the compiler when a stable typed value is available.
 
 ## Related reference
 
@@ -88,9 +87,3 @@ This diagnostic is produced during compilation and has no runtime concurrency ef
 - `Unknown type` - a type name could not be resolved at all.
 - `Unknown identifier` - a value, routine or member name could not be resolved.
 - `Invalid number of parameters` - the call has the wrong argument count rather than incompatible argument types.
-
-## External references
-
-- [Free Pascal: Value typecasts](https://www.freepascal.org/docs-html/ref/refse84.html)
-- [Embarcadero DocWiki: Type Compatibility and Identity (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Type_Compatibility_and_Identity)
-- [Embarcadero DocWiki: E2010 Incompatible types](https://docwiki.embarcadero.com/RADStudio/en/E2010_Incompatible_types_-_%27%25s%27_and_%27%25s%27_%28Delphi%29)

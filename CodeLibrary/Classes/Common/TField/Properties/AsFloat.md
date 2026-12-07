@@ -15,9 +15,15 @@ property AsFloat: Double read write;
 ### Example
 
 ```Delphi
-function GrossWeight(const Data: TvxClientDataSet): Double;
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
 begin
-  Result := Data.FieldByName('NetWeight').AsFloat +
+  // AsFloat reads or writes a numeric-compatible field as an IEEE Double, subject to field rounding, scale, range and text-conversion rules.
+  Data := DATA1;
+  // Prepare a working dataset with NetWeight, PackagingWeight as fields.
+  if not Data.Active then Exit;
+  Value := Data.FieldByName('NetWeight').AsFloat +
     Data.FieldByName('PackagingWeight').AsFloat;
 end;
 ```
@@ -31,17 +37,11 @@ end;
 - Do not rely on machine/locale-dependent string parsing; parse governed external text explicitly before assignment.
 
 ### Additional Technical Info
-`AsFloat` asks the runtime field descendant to represent its value as a Delphi `Double` or to accept a `Double` assignment.
 
-#### Source-backed behaviour
+`AsFloat` asks the runtime field descendant to represent its value as a `Double` or to accept a `Double` assignment.
 
-Base `TField` raises a field-access error. Numeric descendants implement the conversion; integer fields return their integer value as `Double` and round a `Double` assignment before range checking, while string fields parse using Delphi numeric conversion and current format settings. Currency/BCD descendants can apply their own scale rules. These paths mean the same script assignment can round, overflow or fail differently according to the runtime field class.
+Numeric descendants implement the conversion; integer fields return their integer value as `Double` and round a `Double` assignment before range checking, while string fields parse using numeric conversion and current format settings. These paths mean the same script assignment can round, overflow or fail differently according to the runtime field class.
 
 A null compatible numeric field normally reads `0.0`; use [`IsNull`](IsNull.md) to retain null semantics. IEEE `Double` cannot exactly represent every decimal database value or every 64-bit integer. Assignment goes through dataset write-state, read-only, `OnValidate`, provider verification and change-event handling.
-
-#### Official RTL references
-
-- [Embarcadero: TField.AsFloat](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TField.AsFloat)
-- [Free Pascal: TField.AsFloat](https://www.freepascal.org/docs-html/current/fcl/db/tfield.asfloat.html)
 
 <small>Created 2026-07-15</small>

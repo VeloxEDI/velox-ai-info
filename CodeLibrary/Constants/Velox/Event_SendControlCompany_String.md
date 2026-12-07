@@ -15,9 +15,10 @@ Event_SendControlCompany_String = SendControlCompan
 ### Example
 
 ```Delphi
-procedure SetEventCode(var EventCode: String);
+procedure ScriptEvent(var Value: variant);
 begin
-  EventCode := Event_SendControlCompany_String;
+  // Use the event code in a text field.
+  Value := Event_SendControlCompany_String;
 end;
 ```
 
@@ -26,11 +27,12 @@ end;
 `Event_SendControlCompany_String` exposes the defective script token SendControlCompan, which does not round-trip to Velox SendControlCompany event type 3.
 
 ### Additional Technical Info
-`Event_SendControlCompany_String` is the script string literal `SendControlCompan` associated with company control-message send routing and numeric event type [`Event_SendControlCompany`](Event_SendControlCompany.md) (`3`). The generated declaration omits display quotes, but the compiled value is a Delphi `String`.
+
+`Event_SendControlCompany_String` is the script string literal `SendControlCompan` associated with company control-message send routing and numeric event type [`Event_SendControlCompany`](Event_SendControlCompany.md) (`3`). The generated declaration omits display quotes, but the compiled value is a `String`.
 
 **Known non-round-trip defect**
 
-The native product constant and both conversion functions use `SendControlCompany` with a final `y`; only the Pascal Script import uses `SendControlCompan`. Therefore:
+Therefore:
 
 - `GetEventTypeNum(Event_SendControlCompany_String)` returns Null.
 - `GetEventTypeCode(Event_SendControlCompany)` returns `SendControlCompany`, not this script constant.
@@ -42,6 +44,6 @@ The token is a product routing/category value, not a command or completion resul
 
 Do not localize, add whitespace or derive event tokens from display labels. The event vocabulary is a fixed 21-member source table; its numeric ranges and names are not a user-extensible algorithm.
 
-Reading the constant is side-effect free. The example is source-reviewed only; no event was converted or processed.
+Reading the constant is side-effect free.
 
 <small>Created 2026-07-15</small>

@@ -45,12 +45,6 @@ Runtime storage still uses `:=`:
 RetryCount := MaximumRetries;
 ```
 
-## How Velox detects it
-
-The modified PascalScript compiler emits the internal error enum `ecIsExpected` after reading a name in a `type` or `const` block when the next token is not `=`. Velox overrides the public message text to `Equals ('=') expected` and displays it as an Error.
-
-The internal enum name is an implementation detail and does not mean the script should contain the word `is`. The required source token is exactly `=`.
-
 ## Distinguishing the operators
 
 - `Name = Value` in a `const` block defines a compile-time constant.
@@ -60,7 +54,7 @@ The internal enum name is an implementation detail and does not mean the script 
 
 The token has to be interpreted from its surrounding grammar, not from its English meaning.
 
-## Correction procedure
+## How to fix it
 
 1. Find the owning `type` or `const` block.
 2. Confirm that the declaration has a valid identifier before the separator.
@@ -81,7 +75,3 @@ The token has to be interpreted from its surrounding grammar, not from its Engli
 - `Assignment (':=') expected` — the executable storage operator.
 - `Constants` — values registered or declared for scripts.
 - `Types` — type aliases and exposed type definitions.
-
-## External references
-
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

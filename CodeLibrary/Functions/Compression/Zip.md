@@ -18,11 +18,13 @@ Function Zip( zip : string; const files : TStringArray) : boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Files: TStringArray;
 begin
+  // Creates or replaces a ZIP archive from readable files, normally storing each successful source under its backslash-delimited base filename.
   SetLength(Files, 2);
   Files[0] := 'C:\Example\input\orders.csv';
   Files[1] := 'C:\Example\input\readme.txt';
@@ -54,22 +56,8 @@ Missing, locked, allocation-failed or short-read sources are silently omitted wh
 Pre-validate every source, ensure base filenames are unique, write to a dedicated temporary destination and move it into place only after `True` if the surrounding flow needs stronger atomicity. Because the function does not report omissions, compare the archive against the requested manifest outside this call when completeness is mandatory.
 
 ### Additional Technical Info
+
 `Zip` creates a new ZIP archive, or truncates and replaces an existing writable archive, from the readable source paths in `files`. Each included source is normally stored under the part after its final Windows backslash and compressed with deflate method 8. The function returns a Boolean rather than raising for ordinary per-source skips or low-level write failure.
-
-The example uses fictional paths and would replace `package.zip` if it existed. It is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-The PascalScript import points to `vxCompression.Zip`, which calls `vxZip.Zip(zip, files, nil)`. Because `zipAs` is `nil`, the terminal Windows-only writer strips every source path through its final backslash and uses the remaining base filename.
-
-The writer:
-
-1. opens the destination with `CreateFileW`/`CreateFileA`, exclusive write access and `CREATE_ALWAYS`;
-2. opens each source with read access while permitting other readers and writers;
-3. gets its 32-bit size, allocates one source buffer and a second buffer sized to roughly 110% plus 12 bytes, and reads the complete file;
-4. calculates CRC-32, raw-deflates the data and writes a local header, UTF-8 name and compressed payload;
-5. records DOS local modification time and Windows attributes in a central-directory record; and
-6. writes all accumulated central-directory records and a single end-of-central-directory record.
 
 It sets general-purpose bit 11 (`$0800`) for UTF-8 names, method 8 for deflate and required version 2.0. It adds no archive comment, per-entry extra field or encryption data.
 
@@ -93,11 +81,7 @@ Creates, truncates, writes and sometimes deletes `zip`. Opens and reads every so
 
 **Errors**
 
-Many Win32 failures are collapsed into `False` or a silent per-file skip; `GetLastError` is not exposed. Internal compression failure can also be collapsed to a zero compressed size without forcing `False`. Exceptional conditions such as range, integer-overflow, memory-manager or conversion failures can still propagate. There is no rollback beyond deleting the output path, and no list of omitted files.
-
-**Performance and concurrency**
-
-Files are processed sequentially and each is compressed synchronously in memory. Peak memory is at least the current source size plus its approximately 110% destination allocation and archive bookkeeping. The destination is opened with no sharing, but sources allow concurrent reads and writes. Do not run competing calls against the same destination.
+Many Win32 failures are collapsed into `False` or a silent per-file skip; `GetLastError` is not exposed. Internal compression failure can also be collapsed to a zero compressed size without forcing `False`. There is no rollback beyond deleting the output path, and no list of omitted files.
 
 **Related entries**
 
@@ -105,7 +89,7 @@ Files are processed sequentially and each is compressed synchronously in memory.
 - [`ZLibCompressFile`](ZLibCompressFile.md) returns zlib-wrapped bytes and does not preserve a filename.
 - [`File`](../File.md) contains related filesystem operations.
 
-**External references**
+**Further reading**
 
 - [Library of Congress: ZIP File Format (PKWARE)](https://www.loc.gov/preservation/digital/formats/fdd/fdd000354.shtml)
 - [Microsoft `CreateFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) - documents the `CREATE_ALWAYS` truncation semantics used for the destination.

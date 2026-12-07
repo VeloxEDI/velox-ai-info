@@ -19,10 +19,13 @@ Function IsNumber( const S : string) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // IsNumber checks a non-empty lexical number made from digits, one period and an optional leading sign.
   Value := IsNumber('-12.50');
+  // Returns True.
 end;
 ```
 
@@ -49,15 +52,10 @@ Conventional forms such as `12`, `-12`, `+12.5`, `.5` and `5.` pass. The decimal
 The lexical scan has no normal exception path. Subsequent conversion can still raise for sign-only/period-only text, range overflow or a mismatched decimal-format contract.
 
 ### Additional Technical Info
+
 `IsNumber` checks a small, locale-independent lexical shape: ASCII digits, at most one period, and `+` or `-` only in the first character. It does not parse the text or guarantee that a numeric conversion will succeed.
 
-The example returns `True`. It is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
 The Velox routine scans a `PChar` until the first null character. It permits characters in `['0'..'9', '.', '-', '+']`, tracks whether a period has already appeared, and tracks whether it is still at the first character for sign placement.
-
-It does not track whether any digit appeared.
 
 **Edge cases and quirks**
 
@@ -67,14 +65,6 @@ It does not track whether any digit appeared.
 - The function performs no range, precision or overflow check.
 - An embedded `#0` ends scanning and hides later characters. A nonempty string starting with `#0` can return `True` without supplying a digit.
 - `True` means only that the inspected prefix fits this state machine; it is not a successful parse result.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Time is linear in the inspected prefix. The routine allocates no transformed string and uses no shared mutable state.
 
 **Remarks**
 

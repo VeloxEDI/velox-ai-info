@@ -15,8 +15,14 @@ mpLow = 3
 ### Example
 
 ```Delphi
-procedure ConfigureLowPriorityMessage(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // MpLow selects Velox's low mail-priority hint, generating non-urgent/low text headers and numeric X-Priority 4.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Priority := mpLow;
 end;
 ```
@@ -26,9 +32,8 @@ end;
 `mpLow` selects Velox's low mail-priority hint, generating non-urgent/low text headers and numeric X-Priority 4.
 
 ### Additional Technical Info
-`mpLow` is the first below-normal [`TIdMessagePriority`](../../Types/Enumerations/TIdMessagePriority.md) member. Generation emits `Priority: non-urgent`, `X-Priority: 4` and `Importance: low`.
 
-The example is source-reviewed and is not executed by the documentation workflow.
+`mpLow` is the first below-normal [`TIdMessagePriority`](../../Types/Enumerations/TIdMessagePriority.md) member. Generation emits `Priority: non-urgent`, `X-Priority: 4` and `Importance: low`.
 
 **Behavior and boundaries**
 
@@ -43,9 +48,7 @@ Numeric first token `4` preserves `mpLow`. Text containing `non-urgent` or `low`
 
 Generated values overwrite matching raw headers copied before generation; later `ExtraHeaders` can reintroduce conflicts.
 
-**Errors, performance and concurrency**
-
-Assignment is constant-time. Generation can fail through ordinary mail encoding/I/O paths and must not race with mutation.
+Generation can fail through ordinary mail encoding/I/O paths and must not race with mutation.
 
 **Related entries**
 
@@ -53,7 +56,7 @@ Assignment is constant-time. Generation can fail through ordinary mail encoding/
 - [`mpNormal`](mpNormal.md) removes generated priority headers.
 - [`TIdMessage.Priority`](../../Classes/Mail/TIdMessage/Properties/Priority.md) documents receive precedence.
 
-**External references**
+**Further reading**
 
 - [RFC 5322 optional fields](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.8)
 - [RFC 6648 on X- prefixes](https://www.rfc-editor.org/rfc/rfc6648.html)

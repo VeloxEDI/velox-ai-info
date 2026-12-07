@@ -13,9 +13,11 @@ property FileType: TvxFileType read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Gets or changes the File Definition format discriminator that selects its engine, data type and downstream format-specific behaviour.
   if Source <> nil then
     Value := Source.FileType
   else
@@ -27,13 +29,10 @@ end;
 
 `FileType` gets or changes the File Definition format discriminator that selects its engine, data type and downstream format-specific behaviour.
 
-**Errors and concurrency**
-
-The setter does not report incompatibility. If later engine creation has no supported branch, Velox logs a critical error and subsequent use can fail because no engine exists. Script enum assignments should use named values and avoid ordinal casts.
-
-FileType is unsynchronised mutable state. Do not change it while the definition is active or being used by another action/thread.
+Script enum assignments should use named values and avoid ordinal casts.
 
 ### Additional Technical Info
+
 `FileType` identifies the configured file format and controls which native engine/branches are used.
 
 | Value | Meaning and principal native selection |

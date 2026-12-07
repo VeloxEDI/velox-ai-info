@@ -19,9 +19,11 @@ function ProcessMasterRecord: boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ProcessMasterRecord cancels the current linked view and requests reprocessing of its immediate master record.
   if DATA_Self.FieldByName('NeedsMoreDetail').AsBoolean then
   begin
     ProcessMasterRecord;
@@ -40,9 +42,10 @@ end;
 Always returns `True`, including when the current view has no master. The result reports neither whether a master existed nor whether reprocessing later occurred. Use the function for its state changes, not as a success test.
 
 ### Additional Technical Info
+
 `ProcessMasterRecord` stops the current view-map pass and asks its immediate master view map to be processed again. It supports master/detail mapping patterns in which a detail record discovers that its parent must be revisited before detail processing can continue.
 
-The callable is dynamically registered only for scripts whose current `MapItem` is a `TvxViewMap`. It is visible in the generated Code Library because the generator uses a reference-discovery mode, but that does not make it available in unrelated action or field contexts. The example is fictional and source-reviewed only; its condition and `Value` meaning must be adapted to the specific view event.
+The callable is dynamically registered only for scripts whose current `MapItem` is a `TvxViewMap`. It is visible in the generated Code Library because the generator uses a reference-discovery mode, but that does not make it available in unrelated action or field contexts.
 
 **State changes**
 

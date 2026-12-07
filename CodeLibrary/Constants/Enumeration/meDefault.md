@@ -22,8 +22,14 @@ meDefault = 0
 ### Example
 
 ```Delphi
-procedure ConfigureAutomaticLayout(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // MeDefault defers a Velox mail message's whole-message layout choice until header generation examines its message parts.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Encoding := meDefault;
 
   { Add Body and MessageParts before the message is sent or saved. }
@@ -35,9 +41,10 @@ end;
 `meDefault` defers a Velox mail message's whole-message layout choice until header generation examines its message parts.
 
 ### Additional Technical Info
+
 `meDefault` is the automatic member of [`TIdMessageEncoding`](../../Types/Enumerations/TIdMessageEncoding.md). It defers the choice between MIME and non-MIME layout until [`TIdMessage.GenerateHeader`](../../Classes/Mail/TIdMessage/Methods/GenerateHeader.md) counts the message parts.
 
-Despite the property name, this is not a character encoding and does not select UTF-8, base64 or quoted-printable. The example is source-reviewed and is not executed by the documentation workflow.
+Despite the property name, this is not a character encoding and does not select UTF-8, base64 or quoted-printable.
 
 **Automatic selection**
 
@@ -58,7 +65,7 @@ Set an intentional attachment-encoder override after setting `Encoding`. Encoder
 
 **Construction, clearing and reuse**
 
-New messages and `ClearHeader` set the internal field to `meDefault` directly. That direct assignment bypasses the property setter. In particular, clearing a reused message can show `Encoding = meDefault` while retaining a previous `AttachmentEncoding` value. Reset both properties explicitly when object reuse must reproduce new-message defaults.
+That direct assignment bypasses the property setter. In particular, clearing a reused message can show `Encoding = meDefault` while retaining a previous `AttachmentEncoding` value. Reset both properties explicitly when object reuse must reproduce new-message defaults.
 
 **Header-generation mutations**
 
@@ -72,10 +79,6 @@ Received messages never resolve to `meDefault`. `ProcessHeaders` chooses `mePlai
 
 The constant itself does not raise. Assigning it can fail while selecting the `UUE` attachment encoder. Later generation can fail in header, charset, part or encoder processing after mutating message state.
 
-**Performance and concurrency**
-
-Reading the enum is constant-time, but resolving it occurs during a stateful full header/part preparation pass. Do not generate, send, save or mutate one `TIdMessage` concurrently.
-
 **When to use it**
 
 Use `meDefault` when the final part collection is known before output and Indy's simple zero-parts/has-parts decision is appropriate. Choose `meMIME` explicitly for modern multipart, alternative-body or attachment messages. Avoid relying on automatic `mePlainText` when legacy UUE output is not acceptable.
@@ -87,7 +90,7 @@ Use `meDefault` when the final part collection is known before output and Indy's
 - [`TIdMessage.Encoding`](../../Classes/Mail/TIdMessage/Properties/Encoding.md) documents property mutation and receive behavior.
 - [`TIdMessage.ClearHeader`](../../Classes/Mail/TIdMessage/Methods/ClearHeader.md) resets the field directly.
 
-**External references**
+**Further reading**
 
 - [RFC 2045, MIME-Version](https://www.rfc-editor.org/rfc/rfc2045.html#section-4)
 - [RFC 2046, MIME media types](https://www.rfc-editor.org/rfc/rfc2046.html)

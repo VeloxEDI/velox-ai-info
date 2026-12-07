@@ -18,6 +18,7 @@ Function vxDeleteFile( aFileName : string) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -56,15 +57,14 @@ All ordinary Win32 false results raise `EvxOSError` through Velox's error functi
 Use `try..except` for failure handling and perform governed logging before deletion. Do not write logic that expects `if not vxDeleteFile(...)` to handle ordinary failure—the exception occurs first.
 
 ### Additional Technical Info
+
 `vxDeleteFile` calls Windows `DeleteFileW`. Success returns `True`; any false operating-system result immediately raises a Velox operating-system exception, so the declared function does not normally return `False`.
 
-The example is fictional and source-reviewed. A real call permanently deletes or marks a file for deletion.
+A real call permanently deletes or marks a file for deletion.
 
-**Implementation**
+When false, it constructs `Unable to delete file "<path>"` through the locale-aware `vxFormat`, then calls its `RaiseLastOSError` overload.
 
-Velox assigns the Boolean result of `Winapi.Windows.DeleteFileW(PChar(aFileName))`. When false, it constructs `Unable to delete file "<path>"` through the locale-aware `vxFormat`, then calls its `RaiseLastOSError` overload.
-
-The wrapper does not save `GetLastError` immediately after `DeleteFileW`. Locale/format work happens before `RaiseLastOSError` reads the thread value, so the resulting `EvxOSError.ErrorCode`/system text can theoretically be cleared or replaced by intervening work. The path/context remains useful, but do not rely on the attached code as guaranteed to be the original deletion error.
+The wrapper does not save `GetLastError` immediately after `DeleteFileW`. Locale/format work happens before `RaiseLastOSError` reads the thread value, so the resulting `EvxOSError.ErrorCode`/system text can theoretically be cleared or replaced by intervening work.
 
 **Edge cases and quirks**
 
@@ -78,20 +78,14 @@ The wrapper does not save `GetLastError` immediately after `DeleteFileW`. Locale
 
 Irreversibly deletes or schedules deletion of one file-system entry.
 
-**Performance and concurrency**
-
-One synchronous metadata operation, potentially remote. Open-handle sharing and concurrent rename/delete/create operations determine the result; no retry is performed.
-
 **Related entries**
 
 - [`DeleteFile`](DeleteFile.md) returns a Boolean instead of adding the Velox exception wrapper.
 - [`PurgeFiles`](PurgeFiles.md) deletes a wildcard-selected set with different error/count semantics.
 - [`RemoveReadOnly`](RemoveReadOnly.md) changes attributes but has broad reset behavior.
 
-**External references**
+**Further reading**
 
 - [Microsoft `DeleteFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew) - exact operating-system terminal and deletion/link/sharing constraints.
-
-No applicable same-symbol Delphi or Free Pascal core routine is called; this wrapper deliberately uses Win32 directly.
 
 <small>Created 2026-07-15</small>

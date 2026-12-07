@@ -22,6 +22,7 @@ function Low(X): Int64;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -53,24 +54,22 @@ Pass a value or variable. A bare type identifier is not part of the verified ext
 | `Int64` | `-9223372036854775808` |
 
 ### Additional Technical Info
+
 `Low` returns the lower index of a supported array/string value or the minimum value for a supported integer storage type.
 
-The generated declaration is incomplete: the compiler adds a required untyped argument named `X` after creating the displayed declaration. This external runtime helper is narrower than Delphi's compiler intrinsic. The example is fictional and source-reviewed only.
+The generated declaration is incomplete: the compiler adds a required untyped argument named `X` after creating the displayed declaration. This external runtime helper is narrower than compiler intrinsic.
 
-**Implementation**
+The compiler adds the synthetic input parameter.
+Arrays/strings return hard-coded/index metadata; integer branches return host type constants.
+The result is written to the declared `Int64` return slot.
+Unsupported types return failure and become a script call/type error.
 
-1. The compiler adds the synthetic input parameter.
-2. Runtime `Low_` resolves the parameter's PascalScript type.
-3. Arrays/strings return hard-coded/index metadata; integer branches return host type constants.
-4. The result is written to the declared `Int64` return slot.
-5. Unsupported types return failure and become a script call/type error.
-
-**Edge cases and differences from Delphi**
+**Edge cases and differences from Velox**
 
 - An empty dynamic array has `Low=0` and `High=-1`; an empty string has `Low=1` and `High=0`. A loop guarded only by `Low` is therefore unsafe for empties.
 - Characters, enumerations, sets, Variants, objects and pointers are not supported branches. `Low` does not return an enumeration's first declared member.
 - The value of a numeric argument is ignored; only its base type matters.
-- Delphi's intrinsic supports more type-identifier and ordinal forms and can return the argument/index type. Velox fixes the return to `Int64`.
+- intrinsic supports more type-identifier and ordinal forms and can return the argument/index type. Velox fixes the return to `Int64`.
 - Static arrays can have a non-zero or negative declared start offset; the runtime preserves that offset.
 
 **Side effects**
@@ -81,10 +80,5 @@ The function does not mutate `X`, though the argument expression itself is evalu
 
 - [`High`](High.md) returns the corresponding upper index/type boundary.
 - [`MinIntValue`](MinIntValue.md) examines actual elements rather than a type minimum.
-
-**External references**
-
-- [Free Pascal: `System.Low`](https://www.freepascal.org/docs-html/rtl/system/low.html)
-- [Embarcadero DocWiki: `System.Low`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Low)
 
 <small>Created 2026-07-15</small>

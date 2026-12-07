@@ -13,10 +13,12 @@ procedure LoadFromStream(const aStream: TStream);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var Body: TMemoryStream;
 begin
+  // Copies an entire source stream from position zero into the pending request stream at its current position without clearing or truncating existing content.
   Body := TMemoryStream.Create;
   try
     StringToStreamUTF8('{"status":"ok"}', Body);
@@ -36,6 +38,7 @@ end;
 `LoadFromStream` copies an entire source stream from position zero into the pending request stream at its current position without clearing or truncating existing content.
 
 ### Additional Technical Info
+
 `LoadFromStream` is not a replacement operation. For a nonempty source it sets `aStream.Position := 0`, then calls `FContent.CopyFrom(aStream, aStream.Size)` at the pending [`Content`](../Properties/Content.md) stream's **current** position. It neither clears nor truncates the destination.
 
 Consequences:
@@ -51,12 +54,5 @@ Clear the pending stream explicitly, as in the example, when replacement is inte
 The source remains caller-owned and is not freed. A copy error can leave partial destination content and a partially consumed source. The complete source is duplicated in memory.
 
 Body-capable HTTP methods later ask Indy to send the complete pending stream; Indy rewinds it for writing. The request `finally` normally clears the destination after use, but an early authentication preflight exit can preserve it. No media type or content coding is inferred.
-
-**External references**
-
-- [Embarcadero DocWiki: `TStream.CopyFrom`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.CopyFrom)
-- [Embarcadero DocWiki: `TStream.Position`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Position)
-- [Free Pascal: `TStream.CopyFrom`](https://www.freepascal.org/docs-html/rtl/classes/tstream.copyfrom.html)
-- [Free Pascal: `TStream.Position`](https://www.freepascal.org/docs-html/rtl/classes/tstream.position.html)
 
 <small>Created 2026-07-15</small>

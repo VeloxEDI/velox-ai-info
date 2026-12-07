@@ -13,6 +13,7 @@ property HeaderFoldLength: integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -28,6 +29,7 @@ end;
 `HeaderFoldLength` controls Velox's obsolete CRLF continuation folding for custom request headers, with zero disabling it by default.
 
 ### Additional Technical Info
+
 `HeaderFoldLength` configures Indy's `Request.CustomHeaders` list. A new `TVxHTTP` explicitly sets it to `0`, which disables folding. A positive value enables folding and supplies the target wrap length; zero or a negative value disables it.
 
 When enabled, current Indy wraps custom field text at whitespace or comma boundaries and inserts CRLF followed by a space for each continuation line. This is the historical `obs-fold` representation. HTTP/1.1 senders must not generate it, and recipients can reject it or normalise it differently. Such ambiguity is also unsafe across proxies and other intermediaries. Leave this property at zero.
@@ -38,7 +40,7 @@ There is no range validation. Very small positive lengths can split values into 
 
 Header folding is unrelated to HTTP response parsing, body encoding or UI line wrapping. It changes the bytes placed on the request wire and can therefore change protocol behavior.
 
-**External references**
+**Further reading**
 
 - [RFC 9112 section 5.2: Obsolete line folding](https://www.rfc-editor.org/rfc/rfc9112#section-5.2)
 - [RFC 9110 section 5.5: Field values](https://www.rfc-editor.org/rfc/rfc9110#section-5.5)

@@ -18,10 +18,15 @@ Function StuffString( const AText : string; AStart, ALength : Cardinal; const AS
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := StuffString('ABCDE', 2, 2, 'xy'); // AxyDE
+  // Use the text from the incoming record.
+  InputText := 'ABCDE';
+  Value := StuffString(InputText, 2, 2, 'xy'); // AxyDE
 end;
 ```
 
@@ -49,7 +54,7 @@ end;
 
 **Important behavior and quirks**
 
-The Velox is equivalent to concatenating:
+The result is equivalent to concatenating:
 
 ```Delphi
 Copy(AText, 1, AStart - 1) + ASubText +
@@ -61,17 +66,7 @@ Copy(AText, 1, AStart - 1) + ASubText +
 Positions and lengths are Velox string elements rather than user-perceived Unicode grapheme clusters. A position can therefore split a surrogate pair or combining sequence.
 
 ### Additional Technical Info
+
 `StuffString` returns a new string formed from the part of `AText` before `AStart`, followed by `ASubText`, followed by the part after the replaced range. `AStart` is one-based and `ALength` is the number of characters to replace.
-
-The example is fictional and source-reviewed only.
-
-**Performance and concurrency**
-
-The two retained portions and the replacement text are copied into a new result. The function uses no shared state.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.StrUtils.StuffString`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.StrUtils.StuffString)
-- [Free Pascal: `StuffString`](https://www.freepascal.org/docs-html/rtl/strutils/stuffstring.html) - compatibility context; Velox executes the installed Delphi implementation.
 
 <small>Created 2026-07-15</small>

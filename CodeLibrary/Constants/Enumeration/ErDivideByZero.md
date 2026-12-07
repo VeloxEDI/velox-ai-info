@@ -1,6 +1,6 @@
 ---
 title: ErDivideByZero
-description: "Represents both integer and floating-point divide-by-zero exceptions translated by the PascalScript runtime."
+description: "ErDivideByZero represents both integer and floating-point divide-by-zero exceptions translated by the Velox scripting runtime."
 sidebar_position: 21
 classification: public
 status: review-required
@@ -15,9 +15,13 @@ ErDivideByZero = 15
 ### Example
 
 ```Delphi
-function IsDivisionByZero(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  ErrorType: TIFException;
 begin
-  Result := ErrorType = ErDivideByZero;
+  // ErDivideByZero represents both integer and floating-point divide-by-zero exceptions translated by the Velox scripting runtime.
+  ErrorType := ExceptionType;
+  Value := ErrorType = ErDivideByZero;
 end;
 ```
 
@@ -30,10 +34,11 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns the Velox scripting resource text `divide by Zero`, including its historical capitalisation. An explicit `RaiseException(ErDivideByZero, ...)` creates the same category but no Velox `EDivByZero`/`EZeroDivide` object.
 
 ### Additional Technical Info
-`ErDivideByZero` is member ordinal 15 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 21 is alphabetical navigation metadata and is not its enumeration value.
 
-`ErDivideByZero` is the single VM category used when PascalScript catches either Delphi `EDivByZero` (integer division) or `EZeroDivide` (floating-point division). The runtime tests both exception classes before its broader `EMathError` and generic `Exception` branches, so the two native classes deliberately collapse to this one script-visible value.
-The caught native exception message is saved in `ExceptionParam`, and the native exception object can be retained for host-side re-raise. Script code sees only the `TIFException` category and parameter; it cannot recover the original Delphi class from this constant.
+`ErDivideByZero` is member ordinal 15 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 21 is alphabetical navigation metadata and is not its enumeration value.
+
+`ErDivideByZero` is the single VM category used when Velox Scripting catches either `EDivByZero` (integer division) or `EZeroDivide` (floating-point division). The runtime tests both exception classes before its broader `EMathError` and generic `Exception` branches, so the two native classes deliberately collapse to this one value.
+The caught native exception message is saved in `ExceptionParam`, and the native exception object can be retained for host-side re-raise. Script code sees only the `TIFException` category and parameter; it cannot recover the original class from this constant.
 
 #### Behavior, recovery and quirks
 
@@ -52,12 +57,5 @@ The caught native exception message is saved in `ExceptionParam`, and the native
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
-- [Embarcadero `EDivByZero`](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.EDivByZero) - integer divide-by-zero class translated by the runtime.
-- [Embarcadero `EZeroDivide`](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.EZeroDivide) - floating divide-by-zero class translated to the same category.
-- [Free Pascal `EDivByZero`](https://www.freepascal.org/docs-html/rtl/sysutils/edivbyzero.html) and [`EZeroDivide`](https://www.freepascal.org/docs-html/rtl/sysutils/ezerodivide.html) - compatible exception-class context, not evidence for Velox's mapping.
 
 <small>Created 2026-07-15</small>

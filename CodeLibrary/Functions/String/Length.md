@@ -19,10 +19,15 @@ function Length: Integer;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := Length('Velox'); // 5
+  // Use the text from the incoming record.
+  InputText := 'Velox';
+  Value := Length(InputText); // 5
 end;
 ```
 
@@ -39,11 +44,10 @@ Length(S): Integer
 ```
 
 ### Additional Technical Info
+
 `Length` returns a count appropriate to the runtime type of its one argument. It supports strings, dynamic and static arrays, `Char`, and a compatible `Variant`. The generated Code Library declaration is incomplete: the modified compiler injects an untyped input parameter named `S` after publishing the parameterless signature.
 
-Real scripts must pass one argument as shown. The example is fictional and source-reviewed only.
-
-**Generated declaration**
+Real scripts must pass one argument as shown.
 
 **Runtime type behavior**
 
@@ -54,16 +58,11 @@ Real scripts must pass one argument as shown. The example is fictional and sourc
 | Dynamic array | Current element count. Nil/empty is `0`. |
 | Static array | Declared number of elements, independent of its lower bound. |
 | `Char` | Always `1`. |
-| `Variant` | Delphi Variant length operation; string/array-like compatible values can return a count, while incompatible content can raise an exception. |
-| Any other runtime base type | PascalScript reports a type mismatch. |
+| `Variant` | Velox Variant length operation; string/array-like compatible values can return a count, while incompatible content can raise an exception. |
+| Any other runtime base type | Velox Scripting reports a type mismatch. |
 
 The compiler-injected parameter is untyped so one public entry can serve these categories. This also means the generated declaration does not document the accepted types and ordinary call-site typing must be understood from the actual expression.
 
 `Length` does not count user-perceived characters, words, encoded display width, collection capacity or the highest array index. For a zero-based dynamic array, the highest valid index is `Length(A) - 1`; when the array is empty that expression is `-1`. For a static array with a nonzero lower bound, use `Low`/`High` rather than assuming zero-based indexes.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Length`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Length)
-- [Free Pascal: `System.Length`](https://www.freepascal.org/docs-html/rtl/system/length.html)
 
 <small>Created 2026-07-15</small>

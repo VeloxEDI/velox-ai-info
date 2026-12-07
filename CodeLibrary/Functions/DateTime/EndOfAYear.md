@@ -19,6 +19,7 @@ Function EndOfAYear(const AYear: Word): TDateTime
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -49,33 +50,15 @@ end;
 
 **Errors**
 
-An out-of-range year raises `EConvertError` through `EncodeDate`.
+An out-of-range year raises `EConvertError` through [`EncodeDate`](EncodeDate.md).
 
 ### Additional Technical Info
+
 `EndOfAYear` constructs the final millisecond of the supplied Gregorian calendar year.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.EndOfAYear`. It encodes `AYear, 12, 31` and passes the date to `EndOfTheDay`.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time arithmetic with no shared state.
 
 **Related entries**
 
 - [`EndOfTheYear`](EndOfTheYear.md) derives the year from an existing value.
 - [`EndOfAMonth`](EndOfAMonth.md) returns a month boundary.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.EndOfAYear`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.EndOfAYear)
-- [Free Pascal `EndOfAYear`](https://www.freepascal.org/docs-html/rtl/dateutils/endofayear.html)
 
 <small>Created 2026-07-15</small>

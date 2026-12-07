@@ -16,11 +16,24 @@ procedure LoadFromStream(AStream: TStream;
 ### Example
 
 ```Delphi
-procedure LoadMessageStream(const Message: TIdMessage;
-  const Source: TStream);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
+  SampleSource: TStream;
 begin
-  Source.Position := 0;
-  Message.LoadFromStream(Source, False);
+  // Clears the message and parses headers plus optional body/MIME parts from the caller stream's current position without owning or rewinding it.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
+  SampleSource := TMemoryStream.Create;
+  try
+    SampleSource.Size := 16;
+    SampleSource.Position := 0;
+    SampleSource.Position := 0;
+    Message.LoadFromStream(SampleSource, False);
+  finally
+    SampleSource.Free;
+  end;
 end;
 ```
 
@@ -29,6 +42,7 @@ end;
 `LoadFromStream` clears the message and parses headers plus optional body/MIME parts from the caller stream's current position without owning or rewinding it.
 
 ### Additional Technical Info
+
 `LoadFromStream` immediately calls [`Clear`](Clear.md), creates a temporary `TIdMessageClient`, and parses from `AStream`. The adapter sets `FreeStreams=False`: the stream is borrowed, remains open, and is the caller's responsibility.
 
 Parsing begins at the stream's current Position. The method does not seek to zero or restore the original position. It reads in buffered chunks (up to 32 KiB at the stream-adapter layer), so headers-only parsing can advance the underlying Position beyond the logical blank-line boundary; unread bytes already buffered by the temporary adapter are not returned to the caller. Do not use the final Position as a precise body offset.
@@ -41,16 +55,12 @@ NoDecode and AttachmentTempDirectory survive the initial Clear and deliberately 
 
 There is no method-level nil guard, but the lower stream handler detects that no readable source is connected and raises before parsing a line. Because `Clear` has already run, a nil call still destroys the previous message. Pass a real readable stream and check it before the call.
 
-The old message is already cleared when allocation, I/O, header conversion, decoding or attachment creation fails. The stream can be advanced and the new message partially populated; there is no rollback. Parsing is synchronous, potentially memory/disk intensive, and not thread-safe.
+The old message is already cleared when allocation, I/O, header conversion, decoding or attachment creation fails. The stream can be advanced and the new message partially populated; there is no rollback.
 
-The source-reviewed example explicitly seeks because this method does not, passes the script-required Boolean, and was not runtime-tested.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage.LoadFromStream`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - clear/delegate/cleanup implementation.
 - [Indy upstream: `TIdMessageClient.ProcessMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - stream adapter, header/body and EOF framing behavior.
 - [RFC 5321 section 4.5.2](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.2) - dot transparency and end-of-mail framing.
-- [Embarcadero DocWiki: `System.Classes.TStream.Position`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStream.Position) - caller-controlled stream position.
-- [Free Pascal: `TStream.Position`](https://www.freepascal.org/docs-html/rtl/classes/tstream.position.html) - compatible stream-position context; Velox uses Delphi/Indy.
 
 <small>Created 2026-07-15</small>

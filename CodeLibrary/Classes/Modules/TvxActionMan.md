@@ -18,9 +18,11 @@ TvxActionMan = class(TvxModule)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // TvxActionMan represents the live Velox action or flow that owns configured steps and execution state.
   Value := Action.ModuleName + ': ' + IntToStr(Action.ActionCount) + ' step(s)';
 end;
 ```
@@ -34,13 +36,8 @@ end;
 Velox owns the manager. Never call `Free` on it. Treat configuration-like setters as changes to shared loaded state unless the member page states otherwise; assignment does not automatically save reviewed configuration.
 
 ### Additional Technical Info
+
 `TvxActionMan` is the live manager for one Velox action or flow. It owns the ordered action-step collection, definition manager, local execution data and status used while the flow runs. It also carries the request/response context and result policy when the flow is invoked through the Velox API.
-
-**Implementation**
-
-The scripting runtime registers this class beneath a hidden module ancestor and exposes one method plus 16 properties declared on `TvxActionMan`. Inherited module and logging members remain available according to their own registrations but are documented at their declaring ancestors.
-
-No constructor is registered for scripts. Obtain the current object through [`Action`](../../Variables/Modules/Action.md) or its exact `Flow` alias. [`ExecuteFlow`](TvxActionMan/Methods/ExecuteFlow.md) obtains another manager internally from the action pool; it does not transfer ownership to the script.
 
 **Behaviour**
 
@@ -57,10 +54,6 @@ An action normally owns its definition manager and action items. API request and
 - [`LinkedActionFID`](TvxActionMan/Properties/LinkedActionFID.md) has a current runtime-registration defect and must not be used from scripts.
 - [`REST`](TvxActionMan/Properties/REST.md) describes the current invocation; it does not publish or authenticate an endpoint.
 - A non-nil manager can be a design fallback with default or unloaded state. Check the exact member contract rather than treating object existence as proof of a running configured flow.
-
-**Performance and concurrency**
-
-Simple property reads are cheap, but `ExecuteFlow` performs synchronous flow execution and most inherited operations can log, query, commit, move files or call external services. `TvxActionMan` is not a general thread-safe scripting object. The action pool provides managers for executions, but that does not make concurrent mutation of one borrowed instance safe.
 
 **Related entries**
 

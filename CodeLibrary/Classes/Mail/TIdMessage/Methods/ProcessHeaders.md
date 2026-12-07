@@ -15,9 +15,14 @@ procedure ProcessHeaders;
 ### Example
 
 ```Delphi
-procedure ParseReplacementHeaders(const Message: TIdMessage;
-  var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // Projects the current raw Headers into typed message state using Indy decoding, defaults, priority precedence and MIME-layout selection.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.ClearHeader;
   Message.AddHeader('Subject: Example message');
   Message.AddHeader('Content-Type: text/plain; charset=utf-8');
@@ -31,6 +36,7 @@ end;
 `ProcessHeaders` projects the current raw Headers into typed message state using Velox decoding, defaults, priority precedence and MIME-layout selection.
 
 ### Additional Technical Info
+
 `ProcessHeaders` reads the current raw registered-but-ungenerated `Headers` list and replaces/normalizes the corresponding typed message properties. It does not parse body bytes and does not remove the raw lines.
 
 Content-Type receives special handling. A missing/empty header becomes `text/plain` with `us-ascii`. A present value has its `charset` parameter removed into CharSet; a text media type without a charset also defaults to `us-ascii`. Later, the method removes the `boundary` parameter from the stored ContentType and pushes its value into MIMEBoundary with parent `-1`.
@@ -45,9 +51,9 @@ Encoding is selected solely from MIME-Version: absent means `mePlainText`, prese
 
 Important quirk: the method does not clear MIMEBoundary before pushing. Normal `LoadFromStream` calls `Clear` first, but repeated direct `ProcessHeaders` calls can accumulate boundary entries; a later header with no boundary leaves an existing stack untouched. ClearHeader/MIMEBoundary.Clear before reparsing a replacement header set.
 
-The projection is sequential and non-transactional. A malformed later field can leave earlier properties/lists already replaced. Complexity is linear in header/address content plus decoder work, and the message is not thread-safe. The source-reviewed example establishes a clean header state first and was not runtime-tested.
+The projection is sequential and non-transactional. A malformed later field can leave earlier properties/lists already replaced.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage.ProcessHeaders`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - projection/default/priority pipeline baseline.
 - [RFC 2045 section 5.2](https://www.rfc-editor.org/rfc/rfc2045.html#section-5.2) - absent Content-Type default.

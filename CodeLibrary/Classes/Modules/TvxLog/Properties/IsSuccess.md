@@ -13,9 +13,11 @@ property IsSuccess: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Tests for exact OK status.
   if Action <> nil then
     if Action.Log <> nil then
       Value := Action.Log.IsSuccess
@@ -31,6 +33,7 @@ end;
 `IsSuccess` tests for exact OK status; true cannot downgrade an existing result and false requests Error rather than simply clearing success.
 
 ### Additional Technical Info
+
 `IsSuccess` is true only when overall [`StatusType`](StatusType.md) is exactly `flsOK`. It is not a direct view of the separate Boolean Status field.
 
 Writing true requests OK and sets Boolean Status true. Because OK cannot downgrade Warning or any higher type, IsSuccess can remain false while execution Status becomes true.

@@ -15,9 +15,15 @@ TFileName = String
 ### Example
 
 ```Delphi
-procedure GetLeafName(const Path: TFileName; var Leaf: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Path: TFileName;
+  Leaf: String;
 begin
+  // TFileName names a Unicode String intended for a file path while adding no normalization, existence, access, or security guarantee.
+  Path := 'C:\Example\Work\sample.txt';
   Leaf := ExtractFileName(Path);
+  Value := Leaf;
 end;
 ```
 
@@ -46,7 +52,8 @@ For partner-controlled names, define an allowed root and operation-specific exte
 Do not log full paths when they can contain customer identifiers, credentials, temporary secrets or private directory structure. An empty value is not automatically the current directory; its meaning is operation-specific and can be destructive if treated as a default.
 
 ### Additional Technical Info
-The SysUtils type importer registers `TFileName` as the normal PascalScript [`String`](../DataTypes/String.md). The current String is a managed UnicodeString. `TFileName` communicates intent to a reader and matches Delphi declarations; it does not create a distinct runtime representation or automatically call any path routine.
+
+The SysUtils type importer registers `TFileName` as the normal Velox Scripting [`String`](../DataTypes/String.md). The current String is a managed UnicodeString.
 
 Assignment and parameter passing use normal managed-string behavior. A value can be empty and can contain relative segments, mixed separators, wildcard characters, reserved device names, embedded NUL, invalid filesystem characters or text longer than a target API accepts. The alias validates none of these.
 
@@ -56,10 +63,8 @@ Assignment and parameter passing use normal managed-string behavior. A value can
 - [File functions](../../Functions/File.md) - operation-specific path parsing, I/O, side effects and failure behavior.
 - [ExtractFileName](../../Functions/File/ExtractFileName.md) - text-only leaf-name extraction used in the example.
 
-**External references**
+**Further reading**
 
-- [Embarcadero TFileName](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TFileName) - Delphi semantic String alias.
-- [Free Pascal TFileName](https://www.freepascal.org/docs-html/rtl/sysutils/tfilename.html) - compatible semantic filename type.
 - [Microsoft naming files, paths, and namespaces](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file) - Windows path forms and reserved-name context.
 
 <small>Created 2026-07-15</small>

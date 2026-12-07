@@ -15,8 +15,13 @@ fatGoogleOAuth = 4
 ### Example
 
 ```Delphi
-procedure ConfigureGoogleOAuth(Client: TvxHTTP);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
 begin
+  // FatGoogleOAuth selects Google OAuth using Velox's built-in Google endpoints and mail/openid scope defaults.
+  Client := Http;
+  if Client = nil then Exit;
   Client.AuthType := fatGoogleOAuth;
   Client.GrantType := gtAuthCode;
   Client.Scope := 'https://www.googleapis.com/auth/userinfo.email openid';
@@ -36,6 +41,7 @@ Velox does not validate consent configuration when this member is assigned. Miss
 `fatGoogleOAuth` is a provider preset, not a guarantee that every Google API is supported. The default HTTP scope is mail/openid-oriented, so override it for a different resource and verify the returned token's audience and scopes.
 
 ### Additional Technical Info
+
 `fatGoogleOAuth` is ordinal 4 of [`TvxAuthType`](../../Types/Enumerations/TvxAuthType.md). Velox supplies these current defaults when the corresponding property is blank:
 
 | Setting | Source-defined default |
@@ -54,7 +60,7 @@ Nonblank AuthURL, TokenURL and Scope override the table. After acquisition Velox
 - [`TvxHTTP.GrantType`](../../Classes/HTTP/TvxHTTP/Properties/GrantType.md), [`Scope`](../../Classes/HTTP/TvxHTTP/Properties/Scope.md) and [`CallbackURL`](../../Classes/HTTP/TvxHTTP/Properties/CallbackURL.md).
 - [`fatCustomOAuth`](fatCustomOAuth.md) - explicit provider contract without Google defaults.
 
-**External references**
+**Further reading**
 
 - [Google OAuth 2.0 for web-server applications](https://developers.google.com/identity/protocols/oauth2/web-server) - provider flow and consent requirements.
 - [RFC 6749: OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) - protocol framework.

@@ -15,10 +15,15 @@ function IsClear: Boolean;
 ### Example
 
 ```Delphi
-procedure InitializeRoot(Xml: TNativeXML);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleXml: TNativeXML;
 begin
-  if (Xml.Root <> nil) and Xml.Root.IsClear then
-    Xml.Root.Name := 'Document';
+  // IsClear tests whether a node has no child nodes, no value and an empty name.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  if (SampleXml.Root <> nil) and SampleXml.Root.IsClear then
+    SampleXml.Root.Name := 'Document';
 end;
 ```
 
@@ -27,6 +32,7 @@ end;
 `IsClear` tests whether a node has no child nodes, no value and an empty name.
 
 ### Additional Technical Info
+
 `IsClear` returns `IsEmpty and (Length(Name) = 0)`. It is a structural/native-state test, not a test for serialized XML validity.
 
 [`IsEmpty`](IsEmpty.md) requires a zero all-node child count and an empty virtual [`Value`](../Properties/Value.md). IsClear additionally requires an empty virtual [`Name`](../Properties/Name.md). The unnamed root created by `TNativeXML.Create(nil)` is therefore clear until it receives a name, value, attribute or child node.
@@ -37,9 +43,7 @@ Whitespace, comments, attributes and every other retained child kind make a cont
 
 The call has no side effect. Use it for the freshly created unnamed-root state, not as a substitute for schema, well-formedness or business-content validation.
 
-The example is source-reviewed only; no root was initialized.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - exact `IsClear` implementation.
 - [W3C XML document element](https://www.w3.org/TR/xml/#sec-documents) - document-element naming and structure requirements.

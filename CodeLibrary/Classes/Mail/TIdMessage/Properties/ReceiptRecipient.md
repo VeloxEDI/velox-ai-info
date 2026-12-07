@@ -15,10 +15,11 @@ property ReceiptRecipient: TIdEmailAddressItem read write;
 ### Example
 
 ```Delphi
-procedure RequestDispositionNotification;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Holds the single address emitted into both modern disposition-notification and legacy return-receipt headers, without guaranteeing a receipt.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 `ReceiptRecipient` holds the single address emitted into both modern disposition-notification and legacy return-receipt headers, without guaranteeing a receipt.
 
 ### Additional Technical Info
+
 `ReceiptRecipient` returns one live [`TIdEMailAddressItem`](../../TIdEMailAddressItem.md) owned directly by the message. It identifies where a recipient user agent is asked to send a disposition/read notification. It does not cause or guarantee a receipt; policy, user choice, privacy controls and transport behavior can ignore it.
 
 Assignment copies Address and Name into the existing owned item with `Assign`; it does not replace ownership. Direct edits mutate the same item. Nil assignment is not guarded, and its permissive `Text` parser is not mailbox validation.
@@ -44,9 +46,7 @@ Assignment copies Address and Name into the existing owned item with `Assign`; i
 
 Receipt requests disclose an address and can reveal message-reading behavior. Use only where policy permits, do not treat absence as delivery failure, and avoid using confidential/internal addresses in messages crossing trust boundaries.
 
-The example is source-reviewed and uses `.invalid`; no receipt request was sent.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - dual generation and parsing precedence.
 - [RFC 8098 section 2.1](https://www.rfc-editor.org/rfc/rfc8098#section-2.1) - Disposition-Notification-To semantics and consent considerations.

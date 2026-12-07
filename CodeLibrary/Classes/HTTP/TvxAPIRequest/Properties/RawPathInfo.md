@@ -13,9 +13,11 @@ property RawPathInfo: string read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // RawPathInfo returns Velox's encoded request target after query separation, before the URI path is percent-decoded into PathInfo.
   if Request <> nil then
     Value := Request.RawPathInfo
   else
@@ -28,6 +30,7 @@ end;
 `RawPathInfo` returns Velox's encoded request target after query separation, before the URI path is percent-decoded into PathInfo.
 
 ### Additional Technical Info
+
 `RawPathInfo` returns `TIdHTTPRequestInfo.URI`. Indy removes the query at `?` and stores the remaining request target before `TIdURI` percent-decodes components into [`PathInfo`](PathInfo.md). The property therefore preserves encoded path octets and excludes [`Query`](Query.md).
 
 For the usual origin-form request it is a slash-led encoded path. HTTP also permits other request-target forms; an absolute-form target can leave more than a path in this stored value, and the asterisk form is `*`. Do not assume it always names a local route or begins with `/`.
@@ -36,9 +39,8 @@ Raw does not mean safe or byte-for-byte request line. Indy has already tokenised
 
 Compare routing paths only after one controlled decoding/normalisation step and reject ambiguous encodings, encoded separators and dot traversal as appropriate. Avoid decoding both `RawPathInfo` and `PathInfo` in different layers. Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebRequest.RawPathInfo`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebRequest.RawPathInfo)
 - [RFC 9112 section 3.2: Request Target](https://www.rfc-editor.org/rfc/rfc9112#section-3.2)
 - [RFC 3986 section 2.1: Percent-Encoding](https://www.rfc-editor.org/rfc/rfc3986#section-2.1)
 

@@ -24,7 +24,7 @@ begin
 end;
 ```
 
-The example is source-reviewed and assumes `DATA_Order` is a configured dataset variable in the current map. `GetLinkedData` obtains the data-view wrapper used by the map engine.
+`GetLinkedData` obtains the data-view wrapper used by the map engine.
 
 ## How it works
 
@@ -40,11 +40,7 @@ The selected view's current record becomes the source context for mappings. Its 
 
 ## Errors
 
-A wrong signature fails event verification. Compilation errors are logged and leave no delegate. The getter itself does not wrap the event call in a local exception handler, but `ProcessDataView` evaluates it within the map's processing call chain; an exception is logged at the surrounding record/action boundary and can stop processing through log status.
-
-## Performance and concurrency
-
-The event can run more often than once per sequence. The loop deliberately calls the `LinkedView` property in its condition so user code can re-evaluate the reference for each iteration. Expensive database or allocation work inside LinkedData therefore multiplies across records. The selected view and its cursor are not an independent snapshot and should not be shared concurrently without explicit owning-code support.
+A wrong signature fails event verification. Compilation errors are logged and leave no delegate.
 
 ## Edge cases and quirks
 

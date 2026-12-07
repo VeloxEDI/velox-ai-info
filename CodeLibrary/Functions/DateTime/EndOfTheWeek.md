@@ -20,11 +20,16 @@ Function EndOfTheWeek(const AValue: TDateTime): TDateTime
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  EventTime: TDateTime;
 begin
+  // Use the date or time from the record being processed.
+  EventTime := EncodeDate(2026, 7, 18);
   // Saturday 18 July 2026 belongs to the week ending Sunday 19 July.
-  Value := EndOfTheWeek(EncodeDate(2026, 7, 18));
+  Value := EndOfTheWeek(EventTime);
 end;
 ```
 
@@ -55,30 +60,14 @@ The week-ending Sunday at `23:59:59.999`. The result can fall in a different cal
 Unsupported or non-finite raw values can fail during weekday/date decoding. No Velox handler is present.
 
 ### Additional Technical Info
+
 `EndOfTheWeek` returns Sunday at `23:59:59.999` for the ISO week containing `AValue`. ISO weeks start on Monday and end on Sunday.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds to Delphi 37.0 `System.DateUtils.EndOfTheWeek`. The terminal truncates `AValue` to its date, subtracts `DayOfTheWeek(AValue) - 1` to reach Monday, adds six whole days, then applies `EndOfTheDay`.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant bounded calendar arithmetic with no shared mutable state.
+The terminal truncates `AValue` to its date, subtracts `DayOfTheWeek(AValue) - 1` to reach Monday, adds six whole days, then applies `EndOfTheDay`.
 
 **Related entries**
 
 - [`EndOfAWeek`](EndOfAWeek.md) accepts explicit ISO week fields and a required selected weekday.
 - [`DayOfTheWeek`](DayOfTheWeek.md) supplies the Monday-based weekday number used internally.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.EndOfTheWeek`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.EndOfTheWeek)
-- [Free Pascal `EndOfTheWeek`](https://www.freepascal.org/docs-html/rtl/dateutils/endoftheweek.html)
 
 <small>Created 2026-07-15</small>

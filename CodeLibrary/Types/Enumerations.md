@@ -1,6 +1,6 @@
 ---
 title: Enumerations
-description: Source-backed ordinal contracts used by Velox scripts across data, JSON, XML, mail, HTTP, authentication, logging and errors.
+description: "Source-backed ordinal contracts used by Velox scripts across data, JSON, XML, mail, HTTP, authentication, logging and errors."
 sidebar_position: 2
 classification: public
 status: approved
@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [velox, scripting, types, enumerations, ordinal, api-contracts]
 ---
 
-Velox PascalScript enumerations are named ordinal types. Unless stated otherwise, the first declared member has ordinal 0 and each following member increases by one. The name is the stable scripting concept; the numeric ordinal is an implementation detail that can drift when an importer omits, inserts or reorders a host value.
+Velox script enumerations are named ordinal types. Unless stated otherwise, the first declared member has ordinal 0 and each following member increases by one. The name is the stable scripting concept; the numeric ordinal is an implementation detail that can drift when an importer omits, inserts or reorders a host value.
 
 ## Select an enumeration
 
@@ -22,7 +22,7 @@ Velox PascalScript enumerations are named ordinal types. Unless stated otherwise
 | Mail | [`TIdMessageFlags`](Enumerations/TIdMessageFlags.md) | IMAP message state | Flags normally travel in a set. |
 | Mail | [`TIdMessagePartType`](Enumerations/TIdMessagePartType.md) | Text versus attachment part | Result follows runtime class behavior. |
 | Mail | [`TIdMessagePriority`](Enumerations/TIdMessagePriority.md) | Five-level message priority | Ordinals map to X-Priority 1..5. |
-| PascalScript VM | [`TIFException`](Enumerations/TIFException.md) | Runtime error category | Parameter meaning depends on the error member. |
+| Velox Scripting VM | [`TIFException`](Enumerations/TIFException.md) | Runtime error category | Parameter meaning depends on the error member. |
 | JSON | [`TJSONValueType`](Enumerations/TJSONValueType.md) | Runtime JSON value kind | Guard conversions by kind and null state. |
 | Datasets | [`TLocateOption`](Enumerations/TLocateOption.md) | Locate matching behavior | Used through `TLocateOptions`; provider behavior matters. |
 | XML | [`TsdElementType`](Enumerations/TsdElementType.md) | NativeXML node kind | Raw navigation includes non-element nodes. |
@@ -42,11 +42,3 @@ Velox PascalScript enumerations are named ordinal types. Unless stated otherwise
 - Validate values entering through configuration, JSON, databases, Variants or numeric casts before assigning them to an enumeration.
 - Treat importer/host mismatches as type-boundary defects. `TvxFileEventType` has a shifted ordinal after omitted `fetDownload`; `TvxAuthType` omits trailing `fatNTLM`; `TFieldType` omits trailing `ftLargeUint`.
 - `Low`, `High`, `Ord`, `Pred` and `Succ` express ordinal mechanics but do not provide business meaning. Prefer explicit named mapping tables.
-- Code Library declarations for `TFieldType` and `TIFException` were truncated to 300 characters in the generated index; their child pages reconstruct the complete script registration from product source.
-
-**External references**
-
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal ordering and operations.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration language model.
-
-<small>Created 2026-07-15</small>

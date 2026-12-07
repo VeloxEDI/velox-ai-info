@@ -19,6 +19,7 @@ Function IsToday(const AValue: TDateTime): Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -57,13 +58,8 @@ end;
 Use the result as the documented field or date predicate only. It does not establish a timezone, business calendar or input provenance.
 
 ### Additional Technical Info
-`IsToday` reports whether a `TDateTime` falls on the host machine's current local date.
 
-The example is fictional and source-reviewed. Its result is deliberately host-clock dependent. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.IsToday`. It reads Delphi's `Date` function at call time and delegates to `IsSameDay(AValue, Date)`.
+Its result is deliberately host-clock dependent.
 
 **Side effects**
 
@@ -71,20 +67,11 @@ Reads the host machine's current local date. It does not modify state.
 
 **Errors**
 
-There is no wrapper exception handling. Invalid or non-finite encoded values can raise during decoding or produce non-useful comparisons rather than a meaningful Boolean.
-
-**Performance and concurrency**
-
-Constant-time field decoding or comparison with no external I/O. The result can change as the host clock crosses local midnight.
+Invalid or non-finite encoded values can raise during decoding or produce non-useful comparisons rather than a meaningful Boolean.
 
 **Related entries**
 
 - [`IsSameDay`](IsSameDay.md) implements the numeric day-interval comparison.
 - [`DateOf`](DateOf.md) extracts an encoded date part without consulting the clock.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.IsToday`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.IsToday)
-- [Free Pascal `IsToday`](https://www.freepascal.org/docs-html/rtl/dateutils/istoday.html)
 
 <small>Created 2026-07-15</small>

@@ -13,10 +13,12 @@ property Map[aCode: string]: TvxMappingItem read; default;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var StatusMap: TvxMappingItem;
 begin
+  // Read the case-insensitive cached mapping item for a Code, creating and database-loading one on a miss.
   StatusMap := Mappings.Map['OrderStatus'];
   if StatusMap.MapNum > 0 then
     Value := StatusMap.GetOutValue('N')
@@ -45,6 +47,7 @@ Returns the case-insensitive cached mapping item for a Code, creating and databa
 The metadata query catches database exceptions, writes a general event warning and still returns/caches the zero item. Allocation or other exceptions outside that inner database catch can propagate.
 
 ### Additional Technical Info
+
 `Map` is the read-only default property of `TvxMappingList`.
 
 Because it is the default property, these forms are equivalent:
@@ -53,16 +56,5 @@ Because it is the default property, these forms are equivalent:
 Item := Mappings.Map['OrderStatus'];
 Item := Mappings['OrderStatus'];
 ```
-
-**Edge cases, performance and concurrency**
-
-- Cache comparison is case-insensitive; SQL matching follows database collation. The exact first-request case remains in the cached Code.
-- Blank/whitespace Codes are accepted. `SafeSQL` removes NUL characters only for the query, so the cached Code can differ from queried text.
-- Mapping.Code is not unique and the query has no `ORDER BY`; duplicate definitions produce an arbitrary first row.
-- Missing and failed lookups are negatively cached. Database fixes/creation remain invisible until [`RemoveMap`](../Methods/RemoveMap.md) or [`FreeAllMaps`](../Methods/FreeAllMaps.md).
-- A cache hit is O(number of cached maps). A miss adds synchronous database latency while blocking every other list operation.
-- The lock ends before the caller uses the returned object. Invalidation can free that borrowed object concurrently, so do not retain it across cache-management operations.
-
-Check `MapNum > 0` before translating. Otherwise the item's lookup methods return an `Invalid Map` diagnostic string as ordinary data.
 
 <small>Created 2026-07-15</small>

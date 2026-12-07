@@ -15,10 +15,11 @@ property From: TIdEmailAddressItem read write;
 ### Example
 
 ```Delphi
-procedure SetMessageAuthor;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Aliases the first FromList item and creates a blank item merely when read from an empty list, with SMTP sender fallback implications.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 Aliases the first FromList item and creates a blank item merely when read from an empty list, with SMTP sender fallback implications.
 
 ### Additional Technical Info
+
 `From` is an alias for the first item of [`FromList`](FromList.md), not a separately owned sender. It returns a borrowed [`TIdEMailAddressItem`](../../TIdEMailAddressItem.md) owned by that list.
 
 #### Reading has a mutation side effect
@@ -46,9 +48,7 @@ Indy's default SMTP path chooses `Sender.Address` for the MAIL FROM envelope; if
 
 [`ProcessHeaders`](../Methods/ProcessHeaders.md) repopulates FromList from the raw `From` header and decodes display names. [`ClearHeader`](../Methods/ClearHeader.md) clears the whole list, invalidating a retained From item. [`NoEncode`](NoEncode.md) does not project changes into raw headers.
 
-The example uses a reserved `.invalid` address and was source-reviewed only; it did not send mail.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage.GetFrom`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - first-item alias and read-side creation.
 - [Indy upstream: `TIdSMTPBase.Send`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdSMTPBase.pas) - Sender-first envelope fallback.

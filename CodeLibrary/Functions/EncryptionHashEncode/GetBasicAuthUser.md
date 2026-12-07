@@ -18,6 +18,7 @@ function GetBasicAuthUser( const aAuth : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -48,20 +49,19 @@ The decoded text before the first `:`. If the decoded text contains no colon, th
 
 **Errors**
 
-The permissive Base64 path does not consistently reject malformed input. Allocation and decoding/conversion exceptions propagate to the script.
+The permissive Base64 path does not consistently reject malformed input.
 
 **Usage notes**
 
 Use this only after the surrounding HTTP or integration layer has established an appropriate trust and authentication policy. Do not log the original `Authorization` value: it contains a reversibly encoded password.
 
 ### Additional Technical Info
+
 `GetBasicAuthUser` decodes a Basic-authentication credential value and returns the text before the first colon. It is a parsing convenience only: it does not authenticate the user, verify the password, validate the header or authorise a request.
 
-The fictional example decodes `demo:example`. It is source-reviewed and was not executed by the documentation workflow.
+The fictional example decodes `demo:example`.
 
-**Implementation**
-
-Velox tests the beginning of `aAuth` with Delphi's case-insensitive `StartsText('Basic ', aAuth)`. When it matches, the first six characters are removed; otherwise the complete input is treated as Base64. The remainder is passed to [`Base64Decode`](Base64Decode.md), which decodes bytes as UTF-8. Finally, the shared `GetStringHead` helper returns everything before the first colon, or all decoded text when no colon exists.
+When it matches, the first six characters are removed; otherwise the complete input is treated as Base64. Finally, the shared `GetStringHead` helper returns everything before the first colon, or all decoded text when no colon exists.
 
 **Edge cases and quirks**
 
@@ -76,18 +76,9 @@ Velox tests the beginning of `aAuth` with Delphi's case-insensitive `StartsText(
 
 None beyond temporary allocation. It does not contact an identity provider or modify authentication state.
 
-**Performance and concurrency**
-
-Work and allocation are proportional to the input length. The invoked Base64 wrapper creates a fresh decoder and uses no Velox shared mutable state.
-
 **Related entries**
 
 - [`Base64Decode`](Base64Decode.md) supplies the permissive UTF-8 decoding behaviour.
 - [`Base64DecodeBytes`](Base64DecodeBytes.md) returns raw bytes when text interpretation is inappropriate.
-
-**External references**
-
-- [Embarcadero DocWiki: `TNetEncoding.Decode`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.NetEncoding.TNetEncoding.Decode) - the Delphi core decoding family reached through `Base64Decode`.
-- [Free Pascal: `DecodeStringBase64`](https://www.freepascal.org/docs-html/fcl/base64/decodestringbase64.html) - compatibility context for the Base64 step; Velox uses Delphi's implementation.
 
 <small>Created 2026-07-15</small>

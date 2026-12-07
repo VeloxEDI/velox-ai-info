@@ -18,10 +18,15 @@ Function SafeSQL (const aValue : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := SafeSQL('O''Brien'); // 'O''Brien' as a SQL literal: 'O' + doubled quote + 'Brien'
+  // Use the text from the incoming record.
+  InputText := 'O''Brien';
+  Value := SafeSQL(InputText); // 'O''Brien' as a SQL literal: 'O' + doubled quote + 'Brien'
 end;
 ```
 
@@ -41,9 +46,10 @@ end;
 `SafeSQL` and [`SQLString`](SQLString.md) currently have identical behaviour.
 
 ### Additional Technical Info
+
 `SafeSQL` converts a typed string into a single-quoted SQL literal. It removes every NUL character, doubles every apostrophe and adds one apostrophe at each end.
 
-The example is fictional and source-reviewed only. In the comment, the returned literal contains outer quotes and the source apostrophe is represented by two adjacent apostrophes.
+In the comment, the returned literal contains outer quotes and the source apostrophe is represented by two adjacent apostrophes.
 
 **Transformation**
 
@@ -59,14 +65,5 @@ The example is fictional and source-reviewed only. In the comment, the returned 
 | Apostrophe | Doubled according to common SQL string-literal syntax. |
 | NUL | Deleted, not escaped or rejected. |
 | Other characters | Copied unchanged between the outer quotes. |
-
-**Performance and concurrency**
-
-The value is scanned twice and intermediate strings are allocated. The function is otherwise stateless.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StringReplace)
-- [Free Pascal: `StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html) - compatible string operation; SQL behavior remains database-specific.
 
 <small>Created 2026-07-15</small>

@@ -13,9 +13,11 @@ TvxMap = class
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Read the number of records processed by the current Map.
   if Map <> nil then
     Value := Map.RecordCount
   else
@@ -34,7 +36,8 @@ Scripts do not construct `TvxMap`. Use the global [`Map`](../../Variables/Module
 The object is owned by Velox. Do not free it, replace it or retain its reference after the current execution.
 
 ### Additional Technical Info
-`TvxMap` is the live map module that coordinates configured view and field mappings between the active source and destination definitions. Its own script-visible surface contains only two writable Integer properties: [`Counter`](TvxMap/Properties/Counter.md) and [`RecordCount`](TvxMap/Properties/RecordCount.md).
+
+`TvxMap` is the live map module that coordinates configured view and field mappings between the active source and destination definitions. Its own surface contains only two writable Integer properties: [`Counter`](TvxMap/Properties/Counter.md) and [`RecordCount`](TvxMap/Properties/RecordCount.md).
 
 **Execution and reset lifecycle**
 
@@ -56,12 +59,6 @@ Every native view insertion increments the view's record count and line number, 
 This means both values describe mutable insertion/cancellation bookkeeping. They do not prove how many source rows were read, how many unique business records exist, whether destination saving succeeded or whether a database transaction committed. Counts are not rolled back when the later destination save fails.
 
 The properties are direct read/write fields. Script assignments bypass the native bookkeeping and can make them differ from one another, from view counts and from the final data. There is no bounds check, ownership check, persistence or locking around an assignment.
-
-**Failure and concurrency boundaries**
-
-The increment happens before the destination insert and the decrement before the destination cancel. If either downstream operation raises, the numeric state can already have changed. Incorrect or repeated cancellation can also drive counts below zero. Treat a count as operational context, not an audit or reconciliation total.
-
-A map is mutable execution state and is not safe for unsynchronised concurrent script mutation. Errors from dereferencing a nil/stale reference or from downstream map work propagate through the surrounding script/event handling.
 
 **Related entries**
 

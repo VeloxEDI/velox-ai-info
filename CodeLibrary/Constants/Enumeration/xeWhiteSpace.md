@@ -15,9 +15,16 @@ xeWhiteSpace = 14
 ### Example
 
 ```Delphi
-function IsWhitespaceNode(Node: TXMLNode): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
-  Result := (Node <> nil) and (Node.ElementType = xeWhiteSpace);
+  // Identifies a NativeXML whitespace-only character node, normally removed by compact parsing and not configurable through the Velox wrapper.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
+  Value := (Node <> nil) and (Node.ElementType = xeWhiteSpace);
 end;
 ```
 
@@ -26,6 +33,7 @@ end;
 `xeWhiteSpace` identifies a Velox XML whitespace-only character node, normally removed by compact parsing and not configurable through the Velox function.
 
 ### Additional Technical Info
+
 `xeWhiteSpace` identifies NativeXML's whitespace-only subclass of [`xeCharData`](xeCharData.md). The parser creates this distinct kind for some preserved non-default blank runs in container syntax, including attribute and DOCTYPE lists.
 
 Velox's `TNativeXML` wrapper does not expose NativeXML's `PreserveWhitespace` or `XmlFormat` setting. The vendor default is compact mode: whitespace nodes are normally removed and adjacent character data is trimmed during parsing. Code should therefore not rely on receiving indentation or line-break nodes through the standard Velox API.
@@ -36,7 +44,7 @@ When a whitespace node is present, raw traversal can return it and an element's 
 
 Whitespace at the start of otherwise non-whitespace character data can remain part of [`xeCharData`](xeCharData.md); the classifications are not equivalent to every leading or trailing space. Borrowed node references expire when the owning document is cleared, reloaded or destroyed.
 
-**External references**
+**Further reading**
 
 - [W3C XML white space handling](https://www.w3.org/TR/xml/#sec-white-space)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)

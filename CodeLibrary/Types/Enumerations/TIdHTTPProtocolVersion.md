@@ -15,8 +15,13 @@ TIdHTTPProtocolVersion = (pv1_0, pv1_1)
 ### Example
 
 ```Delphi
-procedure ConfigureHTTP(Client: TvxHTTP);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
 begin
+  // TIdHTTPProtocolVersion selects the HTTP/1.0 or HTTP/1.1 request version exposed by a TvxHTTP client.
+  Client := Http;
+  if Client = nil then Exit;
   Client.ProtocolVersion := pv1_1;
 end;
 ```
@@ -44,6 +49,7 @@ end;
 - Changing the property affects subsequent request construction. It does not renegotiate a completed request or reset headers, authentication, redirects, proxy settings, cookies or content.
 
 ### Additional Technical Info
+
 `TIdHTTPProtocolVersion` is the two-value Indy request-version selector exposed by `TvxHTTP.ProtocolVersion`. A new `TvxHTTP` instance, a new Velox HTTP transport and the underlying Indy client all default to `pv1_1`.
 
 This selector covers only HTTP/1.0 and HTTP/1.1. It does not enable HTTP/2 or HTTP/3, and it does not by itself define redirect, proxy, authentication, timeout or TLS behavior.
@@ -53,11 +59,9 @@ This selector covers only HTTP/1.0 and HTTP/1.1. It does not enable HTTP/2 or HT
 - [TvxHTTP.ProtocolVersion](../../Classes/HTTP/TvxHTTP/Properties/ProtocolVersion.md) - direct property wrapper and default.
 - [TvxHTTP](../../Classes/HTTP/TvxHTTP.md) - request lifecycle, authentication and response state.
 
-**External references**
+**Further reading**
 
 - [RFC 1945 HTTP/1.0](https://www.rfc-editor.org/rfc/rfc1945) - HTTP/1.0 protocol definition.
 - [RFC 9112 HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112) - current HTTP/1.1 message syntax and connection management.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal and enumeration semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration and ordinal concepts.
 
 <small>Created 2026-07-15</small>

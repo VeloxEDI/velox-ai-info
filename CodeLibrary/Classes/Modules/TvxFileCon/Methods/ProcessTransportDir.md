@@ -13,9 +13,11 @@ function ProcessTransportDir: String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ProcessTransportDir returns the configured await-transport directory after default-directory and action/system tag expansion.
   if FileCon <> nil then
     Value := FileCon.ProcessTransportDir
   else
@@ -36,19 +38,12 @@ end;
 - The stored setter normally adds a trailing delimiter; expansion does not guarantee one.
 
 ### Additional Technical Info
+
 `ProcessTransportDir` resolves the FileCon's stored [`TransportDir`](../Properties/TransportDir.md) directory for files waiting to be transported.
 
-**Implementation and use**
-
-The method copies the stored transport-directory string, replaces `<DEFAULTDIR>` case-insensitively with the setup default file path captured at module initialisation, then expands action-local and general system/global/setup/date/secret/constant tags. It does not process definition data-field tags.
+The method copies the stored transport-directory string, replaces `<DEFAULTDIR>` case-insensitively with the setup default file path captured at module initialisation, then expands action-local and general system/global/setup/date/secret/constant tags.
 
 Native move-to-transport logic uses this result when its routing latch is consumed. The method itself does not mark a file for transport, create/check the directory, move a file, enqueue a transport or prove later delivery.
-
-Changing `FileDir` through its native setter always realigns the stored transport directory to `<new FileDir>\TRANSPORT\`; that side effect precedes and is separate from this processor.
-
-**Performance and concurrency**
-
-The call performs in-memory expansion only. Actual staging/movement is filesystem I/O and can race with transports; capture/use a result within one governed execution context.
 
 **Related entries**
 

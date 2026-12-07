@@ -13,9 +13,11 @@ procedure LogSQLComment(const aSQLComment: String);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // LogSQLComment appends a double-hyphen-prefixed comment to the diagnostic SQL trace when SQL logging is enabled.
   if Action <> nil then
     if Action.Log <> nil then
       Action.Log.LogSQLComment('Customer lookup uses parameterised values');
@@ -27,11 +29,10 @@ end;
 
 `LogSQLComment` appends a double-hyphen-prefixed comment to the diagnostic SQL trace when SQL logging is enabled.
 
-**Security and performance**
-
-Never include passwords, access tokens, personal/customer data or raw parameter values. Log access can outlive the action and be available to support/operations users. Appending is cheap but unsynchronised; large/repeated comments increase memory and persisted log size.
+Appending is cheap but unsynchronised; large/repeated comments increase memory and persisted log size.
 
 ### Additional Technical Info
+
 `LogSQLComment` adds explanatory text to the Log's diagnostic SQL script list.
 
 When the host-controlled LogSQL flag is true, the implementation appends one string formed as:

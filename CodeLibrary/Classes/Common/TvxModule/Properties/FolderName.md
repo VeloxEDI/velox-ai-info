@@ -15,9 +15,14 @@ property FolderName: string read write;
 ### Example
 
 ```Delphi
-function ModuleLocationLabel(const Module: TvxDBCon): string;
+procedure ScriptEvent(var Value: variant);
+var
+  Module: TvxDBCon;
 begin
-  Result := Module.FolderName + ' / ' + Module.ModuleName;
+  // FolderName gets or sets the module's cached folder display name independently of its folder GUID and without performing a database lookup.
+  Module := DBCon;
+  if Module = nil then Exit;
+  Value := Module.FolderName + ' / ' + Module.ModuleName;
 end;
 ```
 
@@ -30,14 +35,13 @@ end;
 - If Velox code deliberately changes folder identity, keep both fields coherent through the supported configuration workflow.
 
 ### Additional Technical Info
+
 `FolderName` is a cached/display string associated with [`FolderFID`](FolderFID.md). The property itself never resolves the folder table.
 
-#### Source-backed behaviour
-
-The script helper directly reads/writes `FFolderName`. Native `LoadModule` fills it from a left join to `VX_FOLDER`. A separate native `GetFolderName` method can query by GUID only when the cached field is empty, but that method is not what this property getter calls.
+A separate native `GetFolderName` method can query by GUID only when the cached field is empty, but that method is not what this property getter calls.
 
 Setting this value does not change `FolderFID`, rename a folder, move the module or update configuration. A non-empty arbitrary/stale value can suppress the native fallback lookup and can later be written into module-relation description fields by a native save flow.
 
-An empty result can mean the module is at the root, the folder is missing, the object has not been fully loaded or the cache was cleared. It is not sufficient existence evidence.
+An empty result can mean the module is at the root, the folder is missing, the object has not been fully loaded or the cache was cleared.
 
 <small>Created 2026-07-15</small>

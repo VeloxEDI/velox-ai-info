@@ -19,6 +19,7 @@ function HexToBin(aHexString: String): TMemoryStream;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -56,15 +57,10 @@ Invalid hex characters do not raise in the normal decoder path; they cause a sho
 Require `Length mod 2 = 0` and every character to be hexadecimal. After a valid call, `Position` is already zero and the stream is ready for a current-position read. Do not attempt to detect malformed input only by comparing `Stream.Size`; that size was established before decoding.
 
 ### Additional Technical Info
-`HexToBin` allocates a `TMemoryStream` with one byte for each complete pair of input characters and asks Delphi to decode hexadecimal pairs directly into its memory. A successfully returned stream is caller-owned and positioned at zero.
 
-The example uses valid, even-length fictional text and always frees the returned stream. It is source-reviewed and is not executed by the documentation workflow.
+`HexToBin` allocates a `TMemoryStream` with one byte for each complete pair of input characters and asks Velox to decode hexadecimal pairs directly into its memory. A successfully returned stream is caller-owned and positioned at zero.
 
-**Implementation**
-
-The Velox common-number implementation creates a memory stream, sets `Size` to the input length divided by two, and calls Delphi `System.Classes.HexToBin(PChar(Input), Stream.Memory, Stream.Size)`. Because the decoder writes directly through `Memory`, it does not advance the stream position.
-
-Delphi's decoder stops when it reaches the requested output size or encounters the first invalid hexadecimal character and returns the number of bytes written. Velox ignores that count and leaves the preallocated stream size unchanged.
+decoder stops when it reaches the requested output size or encounters the first invalid hexadecimal character and returns the number of bytes written.
 
 **Critical validation warning**
 
@@ -88,19 +84,12 @@ For untrusted, very large or otherwise failure-prone input, prefer validating an
 
 Allocates a stream and its backing memory. No file or Velox dataset is accessed.
 
-**Performance and concurrency**
-
-Valid decoding is linear and preallocates the complete output. The operation is synchronous and uses only local state. Size-limit external input before allocating.
+Size-limit external input before allocating.
 
 **Related entries**
 
 - [`BinToHex`](BinToHex.md) formats a Variant array as hexadecimal text.
 - [`HexToInt`](HexToInt.md) strictly parses hexadecimal text to an `Int64` and raises on invalid content.
 - [`BytesToStream`](BytesToStream.md) safely copies an already decoded byte array into an existing stream.
-
-**External references**
-
-- [Embarcadero `System.Classes.HexToBin`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.HexToBin) - the exact Delphi buffer decoder called by Velox.
-- [Free Pascal `HexToBin`](https://www.freepascal.org/docs-html/rtl/classes/hextobin.html) - documents compatible stop-at-invalid and returned-count semantics; Velox's ignored count and exception path are product-specific.
 
 <small>Created 2026-07-15</small>

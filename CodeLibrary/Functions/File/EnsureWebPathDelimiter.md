@@ -19,6 +19,7 @@ Function EnsureWebPathDelimiter( const S : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -51,16 +52,13 @@ end;
 
 **Errors**
 
-There is no normal content-dependent exception. Conversion/allocation failures can propagate.
+There is no normal content-dependent exception.
 
 ### Additional Technical Info
+
 `EnsureWebPathDelimiter` replaces every backslash with `/`, adds a trailing `/`, and adds a leading `/` unless the resulting text already begins with `/` or case-insensitive `'http'`. It operates on text and does not parse or request a URL.
 
-The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-The function calls Delphi `StringReplace(S, '\', '/', [rfReplaceAll])`, then [`IncludeWebPathDelimeter`](IncludeWebPathDelimeter.md). That helper appends `/` when needed and prepends `/` unless `StartsWith('/')` or case-insensitive `StartsWith('http', True)` succeeds.
+That helper appends `/` when needed and prepends `/` unless `StartsWith('/')` or case-insensitive `StartsWith('http', True)` succeeds.
 
 **Edge cases and quirks**
 
@@ -70,14 +68,6 @@ The function calls Delphi `StringReplace(S, '\', '/', [rfReplaceAll])`, then [`I
 - The function does not encode spaces/reserved URL characters, validate percent escapes, resolve dot segments or separate scheme/authority/path.
 - Backslashes are replaced everywhere, including query/fragment data where that might not be intended.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Linear in input length with result allocation; no mutable shared state.
-
 **Remarks**
 
 This helper is suitable for Velox web-path conventions, not general URL canonicalisation. Parse a structured URL before changing its path, query or fragment independently.
@@ -86,11 +76,5 @@ This helper is suitable for Velox web-path conventions, not general URL canonica
 
 - [`IncludeWebPathDelimeter`](IncludeWebPathDelimeter.md) adds boundary slashes without converting backslashes.
 - [`EnsureCorrectPathDelimiter`](EnsureCorrectPathDelimiter.md) chooses web or Windows style from a leading heuristic.
-
-**External references**
-
-- [Embarcadero `TStringHelper.StartsWith`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TStringHelper.StartsWith)
-- [Embarcadero `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.StringReplace)
-- [Free Pascal `StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html) - compatible replacement context; boundary rules are Velox-owned.
 
 <small>Created 2026-07-15</small>

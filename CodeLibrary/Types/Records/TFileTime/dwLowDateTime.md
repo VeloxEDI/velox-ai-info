@@ -15,10 +15,15 @@ dwLowDateTime: LongWord
 ### Example
 
 ```Delphi
-procedure ClearFileTime(var Value: TFileTime);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleValue: TFileTime;
 begin
-  Value.dwLowDateTime := 0;
-  Value.dwHighDateTime := 0;
+  // DwLowDateTime stores bits 0 through 31 of the unsigned 64-bit interval count in a script TFileTime record.
+  SampleValue.dwHighDateTime := 0;
+  SampleValue.dwLowDateTime := 1;
+  SampleValue.dwLowDateTime := 0;
+  SampleValue.dwHighDateTime := 0;
 end;
 ```
 
@@ -37,6 +42,7 @@ end;
 Its all-zero value is a bit-pattern example, not a universal API-specific "missing timestamp" marker.
 
 ### Additional Technical Info
+
 `dwLowDateTime` is the low-order unsigned 32-bit field of [`TFileTime`](../TFileTime.md). Its range is 0..4,294,967,295, matching the current public [`Cardinal`](../../DataTypes/Cardinal.md)/LongWord representation.
 
 The field holds bits 0..31 of the combined interval count. It advances on every 100-nanosecond tick and wraps from `$FFFFFFFF` to 0 with a carry into `dwHighDateTime`. It therefore repeats roughly every 429.4967296 seconds and is not independently chronological.
@@ -46,9 +52,8 @@ The field holds bits 0..31 of the combined interval count. It advances on every 
 - [dwHighDateTime](dwHighDateTime.md) - high-order half used first for comparison.
 - [Records](../../Records.md) - record value and interchange rules.
 
-**External references**
+**Further reading**
 
 - [Microsoft FILETIME](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime) - authoritative low/high field definition.
-- [Free Pascal record types](https://www.freepascal.org/docs-html/current/ref/refsu15.html) - compatible record-field semantics.
 
 <small>Created 2026-07-15</small>

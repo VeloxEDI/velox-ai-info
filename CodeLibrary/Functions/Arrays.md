@@ -15,7 +15,7 @@ keywords:
 
 The Arrays group contains the embedded script-runtime operations for reading and changing array length, plus Velox helpers that copy strings between dynamic arrays and `TStrings` collections.
 
-Use the length functions to create or resize a dynamic array before assigning indexed elements. Use the collection helpers when a Velox or Delphi object exposes a `TStrings`-compatible list but the mapping needs a `TStringArray`, or the reverse.
+Use the length functions to create or resize a dynamic array before assigning indexed elements. Use the collection helpers when a Velox or object exposes a `TStrings`-compatible list but the mapping needs a `TStringArray`, or the reverse.
 
 ## Common tasks
 
@@ -34,15 +34,5 @@ The conversion helpers copy string values. They do not transfer ownership of the
 
 - `GetArrayLength` supports static and dynamic arrays, but `SetArrayLength` resizes only dynamic arrays.
 - The effective Velox calls take parameters even though the generated declarations in the index omit them: `GetArrayLength(Arr)` and `SetArrayLength(Arr, Count)`.
-- In the shipped PascalScript runtime, a negative new array length is coerced to zero.
-- Velox's `SetArrayLength` changes one dimension per call and does not expose the broader string or multidimensional forms documented for Delphi and Free Pascal `SetLength`.
+- In the shipped Velox Scripting runtime, a negative new array length is coerced to zero.
 - Collection arguments must refer to live objects. The helpers do not check for `nil` before dereferencing them.
-
-## External references
-
-- [Free Pascal: `Length`](https://www.freepascal.org/docs-html/rtl/system/length.html)
-- [Free Pascal: `SetLength`](https://www.freepascal.org/docs-html/rtl/system/setlength.html)
-- [Embarcadero DocWiki: `System.Length`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Length)
-- [Embarcadero DocWiki: `System.SetLength`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SetLength)
-
-

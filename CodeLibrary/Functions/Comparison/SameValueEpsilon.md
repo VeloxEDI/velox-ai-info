@@ -19,10 +19,13 @@ Function SameValueEpsilon( const A, B : Extended; Epsilon : Extended): Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // SameValueEpsilon tests whether two Extended values differ by no more than an explicit tolerance.
   Value := SameValueEpsilon(10.0, 10.04, 0.05);
+  // Returns True.
 end;
 ```
 
@@ -55,13 +58,10 @@ The Velox function does not reject negative, infinite or `NaN` epsilon values wi
 For conventional approximate equality, require a positive finite epsilon derived from the data domain and finite operands. For monetary values, prefer explicit decimal rounding or minor-unit comparison.
 
 ### Additional Technical Info
+
 `SameValueEpsilon` performs approximate equality for two `Extended` values using the supplied absolute tolerance.
 
-The example returns `True`. It is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-`vxCommonNumber.SameValueEpsilon` delegates directly to the `Extended` overload of `System.Math.SameValue(A, B, Epsilon)`. Current source compares the non-negative directional difference with the supplied epsilon. Only an epsilon equal to zero is replaced by Delphi's magnitude-scaled default.
+Only an epsilon equal to zero is replaced by magnitude-scaled default.
 
 **Edge cases and quirks**
 
@@ -74,23 +74,10 @@ The example returns `True`. It is source-reviewed and is not executed by the doc
 - Passing zero reintroduces the platform-dependent `ExtendedResolution` and magnitude scaling documented by [`SameValue`](SameValue.md).
 - Parameter conversion remains platform-dependent because `Extended` can be 80-bit or an alias of `Double`.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-The operation is constant-time, allocates no managed data and uses no shared mutable state.
-
 **Related entries**
 
 - [`SameValue`](SameValue.md) calculates a default tolerance.
 - [`CompareValueEpsilon`](CompareValueEpsilon.md) returns a three-way result using this same equality test.
 - [`IsZeroEpsilon`](IsZeroEpsilon.md) compares one value with zero using an explicit tolerance.
-
-**External references**
-
-- [Embarcadero `System.Math.SameValue`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Math.SameValue)
-- [Free Pascal `SameValue`](https://www.freepascal.org/docs-html/rtl/math/samevalue.html) - compatibility context; current Delphi source defines invalid-epsilon and exceptional-value results.
 
 <small>Created 2026-07-15</small>

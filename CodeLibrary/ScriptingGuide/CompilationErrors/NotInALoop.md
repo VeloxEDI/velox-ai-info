@@ -31,6 +31,7 @@ Use `exit` to leave the current procedure, or put `break` inside the loop it is 
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Check the placement of the statement and its declarations when diagnosing Not in a loop.
   while Value <> '' do
   begin
     if Value = 'stop' then
@@ -40,13 +41,7 @@ begin
 end;
 ```
 
-## How Velox detects it
-
-While compiling a loop, PascalScript creates lists for unresolved `break` and `continue` bytecode offsets. Outside a loop, that target context is absent. `ProcessSub` recognises either keyword, sees no active offset list and emits `ecNotInLoop`.
-
-Inside a loop, the compiler also emits cleanup operations for nested `try`, `except`, `finally` and `with` state before writing the jump. It later patches `break` to the loop end and `continue` to the loop's next-test or increment point.
-
-## Correction procedure
+## How to fix it
 
 1. Decide whether the intended target is a loop, the current routine or an enclosing business operation.
 2. Use `break` only to end the nearest active loop.
@@ -58,7 +53,7 @@ Inside a loop, the compiler also emits cleanup operations for nested `try`, `exc
 - An `if`, `case`, `begin..end` or `try` block does not by itself provide a loop target.
 - In nested loops, `break` and `continue` apply only to the nearest loop.
 - `break` and `continue` are recognised case-insensitively through the identifier path.
-- Unlike Delphi's separate restriction on leaving a `finally` clause, this compiler path only tests whether a loop target exists. When a transfer leaves active exception or `with` state, Velox emits cleanup operations before the jump. Treat this as a Velox implementation detail, not portable Delphi syntax.
+- Unlike separate restriction on leaving a `finally` clause, this compiler path only tests whether a loop target exists. When a transfer leaves active exception or `with` state, Velox emits cleanup operations before the jump. Treat this as a Velox implementation detail, not portable syntax.
 - This is a compile-time error; no partial iteration occurs.
 
 ## Related reference
@@ -67,10 +62,3 @@ Inside a loop, the compiler also emits cleanup operations for nested `try`, `exc
 - `while` - pre-test loop control.
 - `repeat..until` - post-test loop control.
 - `Invalid jump` - a `goto` crosses a protected structured region.
-
-## External references
-
-- [Free Pascal: Break](https://www.freepascal.org/docs-html/rtl/system/break.html)
-- [Free Pascal: Continue](https://www.freepascal.org/docs-html/rtl/system/continue.html)
-- [Embarcadero DocWiki: E2097 BREAK or CONTINUE outside of loop (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/E2097_BREAK_or_CONTINUE_outside_of_loop_%28Delphi%29)
-- [Embarcadero DocWiki: E2126 Cannot BREAK, CONTINUE or EXIT out of a FINALLY clause (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/E2126_Cannot_BREAK%2C_CONTINUE_or_EXIT_out_of_a_FINALLY_clause_%28Delphi%29)

@@ -15,10 +15,19 @@ function Locate(const KeyFields: string; const KeyValues: Variant; Options: TLoc
 ### Example
 
 ```Delphi
-procedure FindOrder(const Data: TvxClientDataSet; const OrderNo: string;
-  var Found: Boolean);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
+  OrderNo: string;
+  Found: Boolean;
 begin
+  // Locate searches dataset data for key values and moves the current cursor to a matching record.
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
+  OrderNo := 'ORD-1001';
   Found := Data.Locate('OrderNo', OrderNo, [loCaseInsensitive]);
+  Value := Found;
 end;
 ```
 
@@ -31,21 +40,15 @@ end;
 - A false result is not an error and should be handled explicitly.
 
 ### Additional Technical Info
+
 `Locate` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). The modified base is a stub; useful behaviour comes from the concrete descendant.
 
-#### Source-backed behaviour
+Compiled modified `TDataSet.Locate` always returns false. `TCustomClientDataSet` overrides it, resolves browse mode, fetches provider EOF, parses semicolon-separated `KeyFields`, pairs one scalar value or a Variant array, builds a local expression and searches from BOF.
 
-Compiled modified `TDataSet.Locate` always returns false. `TCustomClientDataSet` overrides it, resolves browse mode, fetches provider EOF, parses semicolon-separated `KeyFields`, pairs one scalar value or a Variant array, builds a local expression and searches from BOF. On success it resynchronizes the live cursor and runs scroll events.
-
-`loCaseInsensitive` enables case-insensitive string comparison. `loPartialKey` appends a wildcard only for the final string key. Null keys use `IS NULL`; unsupported field types, missing fields or mismatched Variant arrays raise. The search is client-side expression evaluation, not SQL.
+Null keys use `IS NULL`; unsupported field types, missing fields or mismatched Variant arrays raise.
 
 #### Related members
 
 [`Lookup`](Lookup.md) returns values without intentionally moving the current record. [`FindField`](FindField.md) validates optional keys.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.Locate](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Locate)
-- [Free Pascal: TDataSet.Locate](https://www.freepascal.org/docs-html/fcl/db/tdataset.locate.html)
 
 <small>Created 2026-07-15</small>

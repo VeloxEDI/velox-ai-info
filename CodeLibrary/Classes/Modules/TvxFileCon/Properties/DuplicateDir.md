@@ -13,9 +13,11 @@ property DuplicateDir: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Stores the raw duplicate-file directory template and follows recognised FileDir-relative date patterns when the primary directory changes.
   if FileCon <> nil then
     Value := FileCon.DuplicateDir
   else
@@ -46,15 +48,16 @@ The ordinary audit finaliser selects ProcessDuplicateDir when the log status is 
 The finaliser can skip only when processed FileDir and DuplicateDir are exactly the same string. Otherwise, it creates the destination on demand and applies unique/replace movement rules.
 
 ### Additional Technical Info
+
 `DuplicateDir` stores the raw destination template used when file processing has duplicate status. Reading it does not expand `<DefaultDir>` or any other tag; use [`ProcessDuplicateDir`](../Methods/ProcessDuplicateDir.md) for the current resolved string.
 
 The default for a new FileCon is `<DefaultDir>\DUPLICATE\`. The value is published configuration and is copied directly when Velox creates/transfers a FileCon execution instance.
 
 **Setter behaviour**
 
-The native setter calls Delphi `IncludeTrailingPathDelimiter`. It adds a missing separator but performs no tag processing, existence/access check, path validation, directory creation, logging or configuration save.
+It adds a missing separator but performs no tag processing, existence/access check, path validation, directory creation, logging or configuration save.
 
-Empty input is normalised to a platform delimiter by the Delphi-compatible routine. On Windows this can turn an attempted clear into a root-relative `\` value.
+Empty input is normalised to a platform delimiter by the routine. On Windows this can turn an attempted clear into a root-relative `\` value.
 
 **Errors, security and quirks**
 
@@ -69,10 +72,5 @@ Empty input is normalised to a platform delimiter by the Delphi-compatible routi
 - [`FileDir`](FileDir.md) — controls standard-path relocation.
 - [`AuditDir`](AuditDir.md) and [`IssueDir`](IssueDir.md) — other audit-status destinations.
 - [`DoMoveToAudit`](DoMoveToAudit.md) — enables the shared audit finaliser.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.IncludeTrailingPathDelimiter`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IncludeTrailingPathDelimiter) — Delphi routine used by the setter.
-- [Free Pascal `IncludeTrailingPathDelimiter`](https://www.freepascal.org/docs-html/rtl/sysutils/includetrailingpathdelimiter.html) — compatible behaviour and the empty-input edge case.
 
 <small>Created 2026-07-15</small>

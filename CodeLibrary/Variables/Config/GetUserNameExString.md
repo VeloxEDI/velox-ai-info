@@ -18,9 +18,11 @@ Function GetUserNameExString : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // GetUserNameExString returns the current Windows execution identity in SAM-compatible domain-backslash-user form.
   Value := GetUserNameExString;
 end;
 ```
@@ -30,6 +32,7 @@ end;
 `GetUserNameExString` returns the current Windows execution identity in SAM-compatible domain-backslash-user form.
 
 ### Additional Technical Info
+
 `GetUserNameExString` returns the Windows account currently executing the Velox process in `NameSamCompatible` form, commonly `DOMAIN\User`.
 
 The product allocates a fixed 1,024-character API buffer and calls `GetUserNameEx` every time. On success the string is resized to Windows' reported character count. On failure Velox calls its `RaiseLastOSError('Unable to get user name')`, raising `EvxOSError` with the last Windows error code/message (or a generic message when the OS supplies code zero).

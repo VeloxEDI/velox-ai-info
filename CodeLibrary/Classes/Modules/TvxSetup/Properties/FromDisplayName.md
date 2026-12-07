@@ -13,9 +13,11 @@ property FromDisplayName: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // FromDisplayName gets or sets the global sender display and organisation name copied by newly created email helpers.
   if Setup <> nil then
     Value := Setup.FromDisplayName
   else
@@ -28,6 +30,7 @@ end;
 `FromDisplayName` gets or sets the global sender display and organisation name copied by newly created email helpers.
 
 ### Additional Technical Info
+
 `FromDisplayName` is the process-wide default friendly sender name for email. It defaults to an empty string.
 
 The getter/setter lock Setup for a direct raw-string operation. A newly constructed email helper copies this value and uses it for both the message From name and Organisation. Message-specific code can subsequently supply a different nonblank name.

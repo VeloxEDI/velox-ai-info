@@ -18,11 +18,13 @@ function DBCon: TvxDBCon;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Connection: TvxDBCon;
 begin
+  // Read the first database connection currently attached to the script's Source definition.
   Connection := DBCon;
   if Connection <> nil then
     Value := Connection.ModuleName
@@ -39,16 +41,9 @@ end;
 
 The result is `FSource.DBCons[0].DBCon` when `FSource` is assigned and `DBConCount > 0`; otherwise it is nil. The function does not search later links, choose by name or create a connection.
 
-**Ownership, errors and performance**
-
-Velox owns the returned `TvxDBCon`; never free it or retain it beyond the current execution. The getter is constant-time and performs no database I/O. Its explicit absent-context path returns nil. Errors from later connection operations follow the called member and propagate as documented there.
-
 ### Additional Technical Info
+
 `DBCon` is a function-backed context value that returns the current Source data definition's first database connection object. It re-evaluates the Source on each call rather than returning a connection cached when the script compiled.
-
-**Implementation**
-
-`EngineCompile` registers `TvxScripter.DBCon` as a method in the Modules variable category. Its body checks the current `FSource` and its connection count every time. The source comment explains that this avoids retaining stale database objects when the database changes for each action execution.
 
 **Behaviour and edge cases**
 

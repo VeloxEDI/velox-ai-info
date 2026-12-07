@@ -13,6 +13,7 @@ TvxVariableGroup = class
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -28,11 +29,10 @@ end;
 
 `TvxVariableGroup` represents a Velox-provided cached global variable group exposed to scripts under its dynamically generated V_ identifier.
 
-**Security and concurrency**
-
-Variables can contain shared operational values or encrypted-at-rest secrets that are decrypted by their value accessors. Do not log/export values without classification and authorisation. Avoid read-modify-write sequences that assume isolation; another execution can change a variable between calls.
+Avoid read-modify-write sequences that assume isolation; another execution can change a variable between calls.
 
 ### Additional Technical Info
+
 `TvxVariableGroup` is a configured module containing process-global [`TvxVariable`](../Config/TvxVariable.md) objects. Velox caches groups and makes each one available to scripts under a generated global identifier.
 
 **Acquisition and naming**
@@ -45,7 +45,7 @@ V_ + ModuleName with spaces removed
 
 For example, a module named `My Group` is registered as `V_MyGroup`. The default group uses `V_Variables`. Pascal identifiers are case-insensitive, but setup must still produce a valid, unique identifier; punctuation and other invalid characters are not removed by this naming step.
 
-Velox registers/binds every cached group while preparing a scripter. A group that is missing from the cache at that time is not a declared identifier for that compiled script.
+Velox registers/binds every cached group while preparing a script. A group that is missing from the cache at that time is not a declared identifier for that compiled script.
 
 **Script-visible members**
 

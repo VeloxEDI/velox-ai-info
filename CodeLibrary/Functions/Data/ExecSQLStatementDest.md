@@ -14,9 +14,11 @@ function ExecSQLStatementDest(const aSQL: string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ExecSQLStatementDest executes SQL on a selected destination connection within its current Velox transaction.
   Value := ExecSQLStatementDest(
     'update ExampleTarget set Exported = 1 where DocumentNo = ''DEMO-1001''', 1);
 end;
@@ -42,17 +44,14 @@ end;
 Use only trusted SQL or correctly validated/quoted values because parameter recognition is disabled. Execution is synchronous and can hold locks until later flow completion. Destination connections are mutable map-context objects and cannot safely be shared or retained.
 
 ### Additional Technical Info
+
 `ExecSQLStatementDest` executes non-query SQL using a destination connection selected by zero-based index. It starts or joins that connection's Velox transaction but deliberately does not complete it.
-
-The example is fictional, source-reviewed and not executed.
-
-**Implementation**
 
 The method gets `DestDBCons[aDBIndex]`, creates a query, sets `ParamCheck := False`, asks the DB Connection module to start/reuse its transaction, appends and logs `aSQL`, calls direct `ExecSQL`, and frees a successfully created query. It contains no commit or rollback. When `DisableTransactions` is enabled on the module, its start wrapper is a no-op.
 
 **Side effects and errors**
 
-With transactions enabled, database changes and locks remain governed by the surrounding transaction. Index selection and `NewQuery` evaluation occur outside the handler and can propagate; errors after query creation are logged and returned as `False`. The handler does not roll back. The SQL text itself is included in logging.
+With transactions enabled, database changes and locks remain governed by the surrounding transaction. The handler does not roll back. The SQL text itself is included in logging.
 
 **Remarks**
 
@@ -62,9 +61,5 @@ This is the indexed form of [`ExecSQLDest`](ExecSQLDest.md). It is normally pref
 
 - [`ExecSQLDest`](ExecSQLDest.md) selects index `0`.
 - [`ExecSQLStatementAndCommit`](ExecSQLStatementAndCommit.md) requests immediate completion when module transactions are enabled.
-
-**External references**
-
-- [Embarcadero `Data.SqlExpr.TSQLQuery.ExecSQL`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.SqlExpr.TSQLQuery.ExecSQL) - generic non-query call wrapped by Velox.
 
 <small>Created 2026-07-15</small>

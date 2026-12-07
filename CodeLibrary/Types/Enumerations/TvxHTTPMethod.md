@@ -15,8 +15,15 @@ TvxHTTPMethod = (hmAny, hmGet, hmPut, hmPost, hmPatch, hmDelete, hmOptions, hmHe
 ### Example
 
 ```Delphi
-procedure SendStatus(Client: TvxHTTP; const URL: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
+  URL: String;
 begin
+  // TvxHTTPMethod represents Velox HTTP request methods plus Any and Custom routing or dispatch sentinels.
+  Client := Http;
+  if Client = nil then Exit;
+  URL := 'https://example.invalid/status';
   // Post sets the internal method to hmPost before sending.
   Client.Post(URL);
 end;
@@ -51,6 +58,7 @@ end;
 - HEAD does not fill the normal response-content stream. TRACE can reflect configured authentication/sensitive headers. Custom text must be allowlisted.
 
 ### Additional Technical Info
+
 `TvxHTTPMethod` is shared by three distinct surfaces: outbound `TvxHTTP` dispatch, stored REST action/OpenAPI metadata and inbound request classification. Those surfaces do not currently support the same members. Fixed client methods assign the matching enum before `SendRequest`; `CustomRequest` uses `hmCustom` plus a separate caller-supplied method string.
 
 `hmAny` is a label/sentinel, but current source does not implement it as action-method matching. `TvxHTTP.SendRequest` has no `hmAny` branch, and the API runtime does not compare stored `RESTMethod` at all.
@@ -62,10 +70,8 @@ end;
 - [TvxHTTP.CustomRequest](../../Classes/HTTP/TvxHTTP/Methods/CustomRequest.md) - custom method path.
 - [TvxAPIRequest](../../Classes/HTTP/TvxAPIRequest.md) - inbound request method mapping.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 methods](https://www.rfc-editor.org/rfc/rfc9110.html#name-methods) - HTTP method semantics, safety and idempotency.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

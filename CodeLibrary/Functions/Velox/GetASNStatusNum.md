@@ -18,10 +18,15 @@ Function GetASNStatusNum(const aASNStatusCode : string) : Variant;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  IncomingCode: String;
 begin
-  Value := GetASNStatusNum('Delivered'); // 1
+  // Use the code supplied on the incoming document.
+  IncomingCode := 'Delivered';
+  Value := GetASNStatusNum(IncomingCode); // 1
 end;
 ```
 
@@ -49,24 +54,17 @@ end;
 - Comparison is ordinal and case-insensitive. For these ASCII identifiers, letter case is ignored: for example, `delivered` matches `Delivered`.
 - `SameText` compares the entire string and this function performs no trimming. Leading or trailing whitespace, punctuation changes and embedded whitespace prevent a match.
 - Empty text and unknown codes return `Null`. Numeric text is not parsed as the corresponding number.
-- The result is a numeric `Variant`, not text. Test `VarIsNull` before assigning an unrecognized result to a non-nullable numeric destination.
+- The result is a numeric `Variant`, not text. Test [`VarIsNull`](../Variant/VarIsNull.md) before assigning an unrecognized result to a non-nullable numeric destination.
 - Only the documented names are accepted; changing database labels or configuration cannot add aliases.
 
 ### Additional Technical Info
+
 `GetASNStatusNum` converts a ASN status code to the corresponding numeric value used by Velox. The mapping is hard-coded in product source, so it is deterministic and does not read customer configuration.
 
-**Implementation**
-
-The implementation tests the input against each literal code with Delphi `SameText`, in the order shown. The first match assigns the corresponding integer; if none match, the function assigns `Null`. No database or configurable lookup table is involved.
-
-**Side effects, errors and performance**
-
-The function is pure for normal supported values: it performs no I/O, changes no Velox state and allocates no persistent resource. It runs in constant time over a small fixed mapping. Ordinary string inputs do not raise a domain-specific error; an unmatched value simply returns `Null`.
+The implementation tests the input against each literal code with `SameText`, in the order shown. The first match assigns the corresponding integer; if none match, the function assigns `Null`.
 
 **Related entries**
 
 - [`GetASNStatusCode`](GetASNStatusCode.md) performs the reverse conversion.
-- [Embarcadero: `System.SysUtils.SameText`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.SameText)
-- [Free Pascal: `SameText`](https://www.freepascal.org/docs-html/rtl/sysutils/sametext.html)
 
 <small>Created 2026-07-15</small>

@@ -13,11 +13,13 @@ procedure LoadFromString(const aJSONString: String);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Payload: TJSONObject;
 begin
+  // Replaces values from a complete object or auto-wrapped member fragment, with first-character whitespace and empty-input traps.
   Payload := TJSONObject.Create;
   try
     Payload.LoadFromString('"reference":"DEMO-1001","quantity":2');
@@ -33,6 +35,7 @@ end;
 `LoadFromString` replaces values from a complete object or auto-wrapped member fragment, with first-character whitespace and empty-input traps.
 
 ### Additional Technical Info
+
 `LoadFromString` accepts either a complete object beginning with `{` or a field fragment. For any nonempty input whose first character is not `{`, it prepends `{` and appends `}` before assigning inherited `AsString`.
 
 The first-character test happens before trimming. A fragment with leading whitespace is wrapped usefully, but a complete object preceded by whitespace is wrapped as a nested fragment and then fails because the outer object parser expects a quoted field name. The direct [`CreateFromString`](CreateFromString.md) path does not wrap and accepts leading JSON whitespace.
@@ -43,7 +46,7 @@ Malformed, wrong-type or wrapped-invalid input raises. Parsing occurs before rep
 
 Duplicate names and trailing input are accepted. `\uXXXX`, exponent-only numbers and locale-sensitive decimals retain the shared reader defects. A successfully parsed empty object later serializes as `}`.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 section 4: Objects](https://www.rfc-editor.org/rfc/rfc8259#section-4)
 

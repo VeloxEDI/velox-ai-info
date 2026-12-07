@@ -3,6 +3,7 @@
 ```Delphi
 procedure OnMapEvent(var Value: Variant);
 begin
+  // Return the line number for this pass through the Map view.
   Value := %s.LineNo;
 end;
 ```

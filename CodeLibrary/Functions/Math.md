@@ -14,7 +14,7 @@ keywords:
   - power
 ---
 
-The Math group exposes elementary operations over PascalScript/Delphi `Extended` values. Most are modified PascalScript standard functions or direct Delphi Math bindings; `NthRoot` is a Velox helper implemented through logarithm and exponentiation.
+The Math group exposes elementary operations over Velox Scripting/`Extended` values. Most are modified Velox Scripting standard functions or direct Velox Math bindings; `NthRoot` is a Velox helper implemented through logarithm and exponentiation.
 
 ## Common tasks
 
@@ -25,17 +25,24 @@ The Math group exposes elementary operations over PascalScript/Delphi `Extended`
 
 ## Numeric model
 
-These functions use binary floating-point. Results are approximations and can contain rounding error; they are not exact decimal currency calculations. Delphi `Extended` precision and storage are platform dependent, so do not make an interchange format or equality threshold depend on undocumented extra precision.
+These functions use binary floating-point. Results are approximations and can contain rounding error; they are not exact decimal currency calculations. `Extended` precision and storage are platform dependent, so do not make an interchange format or equality threshold depend on undocumented extra precision.
 
 Trigonometric inputs are radians, not degrees. Convert explicitly when source data uses degrees:
 
 ```Delphi
-Radians := Degrees * Pi / 180;
+procedure ScriptEvent(var Value: variant);
+var
+  Degrees: Extended;
+begin
+  // Convert an angle of 90 degrees to radians.
+  Degrees := 90;
+  Value := Degrees * Pi / 180;
+end;
 ```
 
 ## Domains and exceptional values
 
-Square root, logarithmic nth-root construction and power operations have mathematical domains. Negative bases, zero with a negative exponent, invalid root values, overflow and underflow can raise a math exception or produce a non-finite value according to the active floating-point environment and terminal routine.
+Square root, logarithmic nth-root construction and power operations have mathematical domains.
 
 `NaN` and infinity do not behave like ordinary ordered numbers. Validate externally supplied values before using a result in equality, range, array-size or loop decisions. Use the [Numeric](Numeric.md) group for integer bounds, rounding algorithms and pseudo-random values; those entries have different result widths and global-state behavior.
 

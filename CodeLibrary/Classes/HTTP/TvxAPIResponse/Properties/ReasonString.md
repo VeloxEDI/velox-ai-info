@@ -13,9 +13,11 @@ property ReasonString: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Gets or sets the HTTP/1.1 status-line reason text, which StatusCode replaces and Velox normally clears after action execution.
   if Response <> nil then
     Value := Response.ReasonString
   else
@@ -28,6 +30,7 @@ end;
 `ReasonString` gets or sets the HTTP/1.1 status-line reason text, which StatusCode replaces and Velox normally clears after action execution.
 
 ### Additional Technical Info
+
 `ReasonString` maps to Indy's `ResponseText`, the optional text written after the numeric status in the HTTP/1.1 status line. It is not the response body; use [`ContentString`](ContentString.md) for a client-facing error document.
 
 Every [`StatusCode`](StatusCode.md) assignment immediately replaces this value with Indy's known phrase or `Unknown Response Code`. If code controls both, set the status first and reason second. In the normal Velox GET/POST action lifecycle, however, the REST manager assigns the configured result status after the script has finished and then explicitly clears ReasonString. A script assignment is therefore normally not final.
@@ -38,9 +41,8 @@ Reason phrases are optional in HTTP/1.1 and absent from HTTP/2/HTTP/3 framing; c
 
 Reads expose mutable pre-finalisation state only. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.ReasonString`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.ReasonString)
 - [RFC 9112 section 4: Status Line](https://www.rfc-editor.org/rfc/rfc9112#section-4)
 - [RFC 9110 section 15: Status Codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
 

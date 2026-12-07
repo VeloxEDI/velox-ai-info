@@ -13,11 +13,11 @@ keywords:
   - functions
 ---
 
-`Function '<name>' never used` is a defined PascalScript Hint intended to identify a declared routine that is never referenced. It is listed in the Velox Code Library because the compiler exposes the message name, but the current Velox compiler source does not emit this hint.
+`Function '<name>' never used` is a defined Velox Scripting Hint intended to identify a declared routine that is never referenced. It is listed in the Velox Code Library because the compiler exposes the message name, but the current Velox compiler source does not emit this hint.
 
 ## Current Velox behaviour
 
-The modified PascalScript compiler defines `ehFunctionNotUsed` and knows how to format its function-name parameter. A complete source search shows no call that creates this hint. The compiler's implemented unused-declaration scan emits `Variable never used` for unused variables and for an unused function `Result`, but it does not scan for uncalled functions with `ehFunctionNotUsed`.
+The modified Velox Scripting compiler defines `ehFunctionNotUsed` and knows how to format its function-name parameter. A complete source search shows no call that creates this hint. The compiler's implemented unused-declaration scan emits `Variable never used` for unused variables and for an unused function `Result`, but it does not scan for uncalled functions with `ehFunctionNotUsed`.
 
 Consequently, standard scripts in the current product should not receive `Function never used`. Its presence in the diagnostic catalogue must not be interpreted as proof that Velox performs dead-function analysis.
 
@@ -33,6 +33,7 @@ end;
 
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Check the placement of the statement and its declarations when diagnosing Function never used.
   Value := 'Ready';
 end;
 ```
@@ -60,7 +61,3 @@ The defined message class is Hint, not Error. If a compiler variant emits it, th
 - `Variable never used` — the unused-declaration hint actually emitted by the current compiler.
 - `Unsatisfied forward` — a declared routine that lacks an implementation.
 - `Includes` — declarations and calls brought into the compilation unit.
-
-## External references
-
-No external language reference is linked because this page documents an un-emitted, PascalScript-specific hint rather than a Delphi or Free Pascal syntax rule.

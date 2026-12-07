@@ -18,6 +18,7 @@ Function RemoveLineBreaks( aInputString : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -38,9 +39,8 @@ end;
 - Empty input returns empty. The source is not mutated.
 
 ### Additional Technical Info
-`RemoveLineBreaks` removes Windows CRLF pairs and Unix-style LF characters. It does not remove an isolated carriage return (`#13`). No separator is inserted where a line ending was removed.
 
-The example is fictional and source-reviewed only.
+`RemoveLineBreaks` removes Windows CRLF pairs and Unix-style LF characters. It does not remove an isolated carriage return (`#13`). No separator is inserted where a line ending was removed.
 
 **How it works**
 
@@ -50,14 +50,5 @@ Velox performs two case-sensitive replace-all passes:
 2. replace every remaining `#10` with empty text.
 
 The first pass matters because it removes the carriage return that belongs to a Windows line ending. The second pass handles lone line feeds.
-
-**Performance and concurrency**
-
-The complete string is scanned and potentially allocated twice. The function is otherwise stateless.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StringReplace)
-- [Free Pascal: `StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html) - compatibility context.
 
 <small>Created 2026-07-15</small>

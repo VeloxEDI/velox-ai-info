@@ -18,10 +18,15 @@ function GetStringHead(const S: string; Sep: Char): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := GetStringHead('customer:1007:active', ':'); // customer
+  // Use the text from the incoming record.
+  InputText := 'customer:1007:active';
+  Value := GetStringHead(InputText, ':'); // customer
 end;
 ```
 
@@ -51,8 +56,7 @@ With no match it retains the complete copy. It has no external side effects.
 Use [`BreakString`](BreakString.md) when both head and tail or a multi-character separator are required.
 
 ### Additional Technical Info
-`GetStringHead` returns the portion of `S` before the first exact occurrence of the single character `Sep`. The separator and all following text are excluded. If no separator exists, the complete input is returned.
 
-The example is fictional and source-reviewed only.
+`GetStringHead` returns the portion of `S` before the first exact occurrence of the single character `Sep`. The separator and all following text are excluded. If no separator exists, the complete input is returned.
 
 <small>Created 2026-07-15</small>

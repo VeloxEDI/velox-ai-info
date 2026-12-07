@@ -18,6 +18,7 @@ Function SameTime( const A, B : TDateTime) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -60,38 +61,21 @@ Valid finite values do not normally raise. Velox does not add validation or exce
 Use `TimeOf` when the raw time fraction is required. Use `SameDateTime` when both date and time must match.
 
 ### Additional Technical Info
+
 `SameTime` compares only the time-of-day portions of two values after reducing them to integer milliseconds. Their calendar dates are ignored.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.SameTime`. It calls the internal `TimeToMilliSeconds` helper for both arguments. That helper obtains `TimeOf` using raw `Frac`, takes its absolute value, multiplies by 86,400,000 and rounds to the nearest integer before comparison.
+That helper obtains `TimeOf` using raw `Frac`, takes its absolute value, multiplies by 86,400,000 and rounds to the nearest integer before comparison.
 
 **Edge cases and quirks**
 
 - `SameTime` does not compare raw fractions. Values with slightly different binary representations can be equal after nearest-millisecond rounding.
-- Arbitrary raw fractions extremely close to the next day can round to 86,400,000. Properly encoded Delphi values normally resolve no later than 23:59:59.999.
+- Arbitrary raw fractions extremely close to the next day can round to 86,400,000. Properly encoded Velox values normally resolve no later than 23:59:59.999.
 - The function does not establish simultaneous instants or account for timezone offsets.
 - `TimeOf` itself returns a negative raw fraction for timed pre-epoch values; `SameTime` deliberately applies `Abs` inside its helper.
-- Free Pascal documents the public result through `CompareTime`; installed Delphi uses the explicit rounded millisecond helper above.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time fractional arithmetic and integer comparison with no I/O or shared mutable state.
 
 **Related entries**
 
 - [`TimeOf`](TimeOf.md) exposes the raw fractional part.
 - [`SameDateTime`](SameDateTime.md) includes the encoded calendar date.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.SameTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.SameTime)
-- [Free Pascal `SameTime`](https://www.freepascal.org/docs-html/rtl/dateutils/sametime.html)
 
 <small>Created 2026-07-15</small>

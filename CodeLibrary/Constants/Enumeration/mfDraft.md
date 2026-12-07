@@ -15,8 +15,14 @@ mfDraft = 3
 ### Example
 
 ```Delphi
-procedure MarkDraftLocally(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // MfDraft represents the IMAP Draft system flag for a mailbox message whose composition is not complete.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Flags := Message.Flags + [mfDraft];
 end;
 ```
@@ -35,15 +41,12 @@ end;
 Velox parses `\Draft` from IMAP responses and serializes it in outbound flag sets. Whether the selected mailbox permits changing it is controlled by server capabilities and permanent flags.
 
 ### Additional Technical Info
-`mfDraft` maps to IMAP `\Draft` and denotes incomplete composition in mailbox metadata. The example preserves other local flags but does not update a mailbox. It is source-reviewed and is not executed by the documentation workflow.
+
+`mfDraft` maps to IMAP `\Draft` and denotes incomplete composition in mailbox metadata.
 
 **Local versus remote state**
 
 Changing `Message.Flags` is local only. A remote workflow should address the message by UID and add/remove the single intended flag rather than replace every server flag from a stale snapshot.
-
-**Errors, performance and concurrency**
-
-Local set operations are constant-time. Remote updates can fail due to mailbox state, permissions, UID validity, connection or protocol errors. Another client can complete, move or delete the draft after it was retrieved.
 
 **Related entries**
 
@@ -51,7 +54,7 @@ Local set operations are constant-time. Remote updates can fail due to mailbox s
 - [`mfFlagged`](mfFlagged.md) is special-attention metadata.
 - [`TIdMessageFlags`](../../Types/Enumerations/TIdMessageFlags.md) defines the complete enum.
 
-**External references**
+**Further reading**
 
 - [RFC 3501 system flags](https://www.rfc-editor.org/rfc/rfc3501.html#section-2.3.2)
 - [RFC 9051 flags message attribute](https://www.rfc-editor.org/rfc/rfc9051.html#name-flags-message-attribute)

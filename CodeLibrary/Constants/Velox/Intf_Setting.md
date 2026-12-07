@@ -18,9 +18,11 @@ Intf_Setting = 37
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Identifies the Setting operational reference interface by fixed Interface.Num value 37 for scripts, database references and numeric tags.
   if DATA_Interface['Num'].AsInteger = Intf_Setting then
     Value := Intf_Setting_String;
 end;
@@ -42,15 +44,12 @@ end;
 | Fresh-build default | `Active = 0`; `IsConfigured = 0` |
 
 ### Additional Technical Info
-`Intf_Setting` is the script-visible `LongInt` identifier for the Setting operational reference interface. Its fixed value is `37`, paired with exact code `Setting` in the `Interface` table.
+
+`Intf_Setting` is the `LongInt` identifier for the Setting operational reference interface. Its fixed value is `37`, paired with exact code `Setting` in the `Interface` table.
 
 The name identifies an interface category. It does not by itself expose Setting records, select a database operation, execute a module, authenticate a caller or grant permissions.
 
-#### Implementation
-
-The native constant in `vxVeloxEDI.pas`, the PascalScript `LongInt` registration in `uPSI_vxVeloxEDI.pas`, the `gVeloxConstMap` entry and the fresh-build database row all use value 37.
-
-Configuration processed by `ProcessVeloxTags` can replace `<!Intf_Setting!>` with decimal text `37`. This tag feature reads the in-memory dictionary; it does not query the `Interface` table.
+Configuration processed by `ProcessVeloxTags` can replace `<!Intf_Setting!>` with decimal text `37`.
 
 #### Behaviour
 
@@ -76,10 +75,6 @@ Reading or comparing the constant has no side effects. Downstream operations ret
 
 The constant cannot fail. A consumer can reject a reference-interface key, fail to find the deployed row or deny the requested operation. An unknown `<!...!>` tag raises an invalid-tag exception.
 
-#### Performance and concurrency
-
-Constant access and in-memory tag lookup are constant-time and thread-safe. Explicit database checks observe mutable shared state and should use the transaction/consistency guarantees required by the operation.
-
 #### Remarks
 
 Prefer the named constant over literal `37`. It preserves category intent while making clear that the number belongs to the Interface key space.
@@ -89,9 +84,5 @@ Prefer the named constant over literal `37`. It preserves category intent while 
 - [`Intf_Setting_String`](./Intf_Setting_String.md) — exact String code for this category.
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — expands the supported numeric tag.
-
-#### External references
-
-No Delphi or Free Pascal equivalent applies. This identifier and its database meaning are Velox-owned.
 
 <small>Created 2026-07-15</small>

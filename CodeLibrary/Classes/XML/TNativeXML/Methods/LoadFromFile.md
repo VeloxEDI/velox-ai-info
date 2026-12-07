@@ -15,11 +15,18 @@ procedure LoadFromFile(const FileName: string);
 ### Example
 
 ```Delphi
-procedure LoadXmlFile(Xml: TNativeXML; const FileName: String);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleXml: TNativeXML;
+  FileName: String;
 begin
-  if Xml = nil then Exit;
+  // LoadFromFile opens a process-accessible file read-only with share-deny-write and destructively loads normal or Velox XML binary content.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  FileName := 'C:\Example\Work\sample.txt';
+  if SampleXml = nil then Exit;
 
-  Xml.LoadFromFile(FileName);
+  SampleXml.LoadFromFile(FileName);
 end;
 ```
 
@@ -28,6 +35,7 @@ end;
 `LoadFromFile` opens a process-accessible file read-only with share-deny-write and destructively loads normal or Velox XML binary content.
 
 ### Additional Technical Info
+
 `LoadFromFile` opens `FileName` with `fmOpenRead or fmShareDenyWrite`, delegates to [`LoadFromStream`](LoadFromStream.md), and closes the temporary file stream in a finally block.
 
 The path is resolved under the Velox process identity and its working/environment context. The method can read any path that account can access. Treat configuration-derived paths as an authority boundary, avoid user-controlled traversal, and do not expose sensitive file contents through later errors or output.
@@ -38,9 +46,7 @@ Content, not the filename extension, controls parsing. NativeXML binary XML is a
 
 The reviewed normal XML path represents DTD nodes but contains no external-file/network entity resolver. That does not make arbitrary XML harmless: input has no exposed byte, depth or node-count quota. Check file size and trust before loading.
 
-The example is source-reviewed only; no filesystem was accessed.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream file-load implementation lineage.
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - well-formed document and encoding requirements.

@@ -13,6 +13,7 @@ property AsSQL: string read write
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -40,6 +41,7 @@ The setter is therefore not the inverse of the getter. Avoid it; do not round-tr
 The getter allocates replacement strings proportional to display length. Neither accessor posts or commits; the setter changes the current record only.
 
 ### Additional Technical Info
+
 The `AsSQL` getter passes the field's formatted `DisplayText` to Velox `SafeSQL`.
 
 `SafeSQL` performs these text operations in order:
@@ -51,10 +53,5 @@ The `AsSQL` getter passes the field's formatted `DisplayText` to Velox `SafeSQL`
 For example, display text `O'Brien` becomes `'O''Brien'`. Database null normally has empty display text and becomes `''`, **not** SQL `NULL`. Numeric, Boolean and date values are also quoted as strings. Because the source is `DisplayText`, field display formats and `OnGetText` can change the literal independently of the raw value.
 
 This is product-specific SQL-shaped text, not type-aware serialization or parameter binding. Prefer parameters. Do not use it for identifiers, complete SQL fragments or authorization-sensitive construction.
-
-**External references**
-
-- [Embarcadero DocWiki: `TField.DisplayText`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TField.DisplayText) documents the formatted source used by the getter.
-- [Embarcadero DocWiki: `TField`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TField) documents concrete conversion behavior. The quoting and defective substring count are Velox-specific.
 
 <small>Created 2026-07-15</small>

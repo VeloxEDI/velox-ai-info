@@ -1,6 +1,6 @@
 ---
 title: erNullPointerException
-description: "Indicates a nil PascalScript pointer, object or interface receiver was required for a runtime operation."
+description: "erNullPointerException indicates a nil Velox scripting pointer, object or interface receiver was required for a runtime operation."
 sidebar_position: 32
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erNullPointerException = 21
 ### Example
 
 ```Delphi
-function IsNilReferenceFailure(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erNullPointerException;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erNullPointerException;
 end;
 ```
 
@@ -30,9 +31,10 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Null Pointer Exception`.
 
 ### Additional Technical Info
-`erNullPointerException` is member ordinal 21 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 32 is alphabetical navigation metadata and is not its enumeration value.
 
-`erNullPointerException` is emitted when the VM dereferences a PascalScript pointer whose destination is nil and from multiple class/interface import adapters when a method or property receiver is nil. It prevents the adapter from making the native call with that receiver.
+`erNullPointerException` is member ordinal 21 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 32 is alphabetical navigation metadata and is not its enumeration value.
+
+`erNullPointerException` is emitted when the VM dereferences a Velox Scripting pointer whose destination is nil and from multiple class/interface import adapters when a method or property receiver is nil. It prevents the adapter from making the native call with that receiver.
 The category does not identify which variable was nil and does not expose a memory address. Diagnose from the procedure/bytecode position, declaration and the object's construction/assignment/lifetime path.
 
 #### Behavior, recovery and quirks
@@ -52,9 +54,5 @@ The category does not identify which variable was nil and does not expose a memo
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

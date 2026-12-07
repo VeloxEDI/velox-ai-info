@@ -17,7 +17,7 @@ Velox compiles a script before installing its event delegate. The compiler check
 
 ## Diagnostic pipeline
 
-Velox passes the main script and any preprocessed includes to its modified PascalScript compiler. Compiler messages carry a severity, module, row and column. The Designer shows the collected output; event compile helpers also log a failure with the event and map/script-item context and attach the source and message text.
+Velox passes the main script and any preprocessed includes to its modified Velox Scripting compiler. Compiler messages carry a severity, module, row and column. The Designer shows the collected output; event compile helpers also log a failure with the event and map/script-item context and attach the source and message text.
 
 Hints from included modules are filtered from the main editor output, but errors in an include still fail compilation. A module name other than `Main` usually identifies Global Script, a scriptlet or a file include.
 
@@ -38,6 +38,7 @@ Incorrect:
 ```Delphi
 procedure ScriptEvent(Value: Variant);
 begin
+  // Set Value to the result that the calling event should receive.
   Value = 1;
 end;
 ```
@@ -47,11 +48,10 @@ Corrected:
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Set Value to the result that the calling event should receive.
   Value := 1;
 end;
 ```
-
-The source-reviewed correction restores the required parameter mode and uses the assignment operator.
 
 ## Common error families
 
@@ -67,7 +67,6 @@ The source-reviewed correction restores the required parameter mode and uses the
 
 - A missing include can resolve to empty text because the Velox include callback reports success with no content. The resulting error may be “Unknown identifier” rather than “include not found”.
 - An unclosed comment or string makes the parser reach end-of-file, so the reported later token can be secondary.
-- The error strings are from Velox's modified PascalScript compiler, not the current Delphi compiler; search the exact child page in this guide.
 - Runtime failures—database errors, nil objects, conversion errors during execution—are not compilation errors even when the script compiled successfully.
 - Correcting the first structural error often removes several later diagnostics without separate changes.
 

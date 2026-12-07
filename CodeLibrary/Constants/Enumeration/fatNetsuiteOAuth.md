@@ -15,8 +15,17 @@ fatNetsuiteOAuth = 5
 ### Example
 
 ```Delphi
-procedure ConfigureNetSuiteOAuth(Client: TvxHTTP; const Account, CertificateFile: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
+  Account: String;
+  CertificateFile: String;
 begin
+  // Uses an account-specific token endpoint and a signed OAuth client assertion for NetSuite.
+  Client := Http;
+  if Client = nil then Exit;
+  Account := 'Ready';
+  CertificateFile := 'C:\Example\Work\sample.txt';
   Client.AuthType := fatNetsuiteOAuth;
   Client.Tenant := Account;
   Client.Certificate := CertificateFile;
@@ -29,6 +38,7 @@ end;
 Use `fatNetsuiteOAuth` with the registered account, application and signing key to obtain a NetSuite bearer token.
 
 ### Additional Technical Info
+
 `fatNetsuiteOAuth` is ordinal 5 of [`TvxAuthType`](../../Types/Enumerations/TvxAuthType.md). It selects the product's NetSuite-specific client-credentials implementation.
 
 | Setting | Current source-defined default |
@@ -50,9 +60,7 @@ Use `fatNetsuiteOAuth` with the registered account, application and signing key 
 - Tokens, certificate private material, key IDs and account identifiers must be protected. Do not embed a production path/secret in reusable script examples.
 - Check any TokenURL or Scope override against the provider registration. A TokenURL override changes both where Velox sends the request and the assertion audience.
 
-The example only configures fields and was source-reviewed; no certificate read, JWT signing, NetSuite, network or image-function test was executed.
-
-**External references**
+**Further reading**
 
 - [RFC 7523: JWT profiles for OAuth 2.0 client authentication](https://www.rfc-editor.org/rfc/rfc7523) - client-assertion model.
 - [RFC 7518: JSON Web Algorithms](https://www.rfc-editor.org/rfc/rfc7518) - ES512 identifier and signing requirements.

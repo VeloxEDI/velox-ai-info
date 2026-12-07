@@ -15,10 +15,11 @@ TIdMessage = class(TComponent)
 ### Example
 
 ```Delphi
-procedure ReadCurrentSubject(var Value: Variant);
+procedure ScriptEvent(var Value: variant);
 var
   Message: TIdMessage;
 begin
+  // Represents the current mutable Internet message, owning its headers, addresses, preamble, MIME parts and boundary state across parsing and generation.
   Message := Email;
   if Message <> nil then
     Value := Message.Subject
@@ -32,7 +33,8 @@ end;
 `TIdMessage` represents the current mutable Internet message, owning its headers, addresses, preamble, MIME parts and boundary state across parsing and generation.
 
 ### Additional Technical Info
-`TIdMessage` is the mutable message model used by Velox mail-processing scripts. Native Indy derives it from `TIdBaseComponent`; the PascalScript importer deliberately presents `TComponent` as its ancestor. The class combines two representations that are synchronized only by explicit methods:
+
+`TIdMessage` is the mutable message model used by Velox mail-processing scripts. The class combines two representations that are synchronized only by explicit methods:
 
 - the registered-but-ungenerated `Headers` property holds raw message header lines.
 - typed properties such as Subject, recipients, ContentType and Date hold parsed/editable state.
@@ -47,16 +49,12 @@ The message owns its Body/NewsGroups string lists, address items/lists, raw and 
 
 Several methods mutate more state than their names might suggest. Header generation recounts parts, resolves default encoding, normalizes transfer encodings, creates a new MIME boundary, infers ContentType and replaces generated-header state. Header processing can replace address lists, normalize values, change attachment encoder selection and accumulate boundary entries if called repeatedly without clearing.
 
-The object and every owned collection are mutable and unsynchronized. Do not share one instance between threads or mutate it while a transport is parsing/sending. Operations are not transactional; exceptions can leave partially reset, parsed or generated state.
+Operations are not transactional; exceptions can leave partially reset, parsed or generated state.
 
-The source-reviewed example safely reads the current borrowed object and was not runtime-tested.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - message model and lifecycle baseline; Velox uses a modified implementation.
 - [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322.html) - Internet message syntax and semantics.
 - [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045.html) - MIME message headers and transfer encodings.
-- [Embarcadero DocWiki: `System.Classes.TComponent`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TComponent) - script-visible Delphi ancestor and ownership context.
-- [Free Pascal: `TComponent`](https://www.freepascal.org/docs-html/rtl/classes/tcomponent.html) - compatible component model reference; Velox uses Delphi/Indy.
 
 <small>Created 2026-07-15</small>

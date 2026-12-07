@@ -13,12 +13,14 @@ procedure LoadFromStream(const aStream: TStream);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Payload: TJSONObject;
   Input: TStringStream;
 begin
+  // LoadFromStream replaces object values from a borrowed current-position stream after BOM-aware parsing and object-type validation.
   Payload := TJSONObject.Create;
   Input := TStringStream.Create('{"reference":"DEMO-1001"}');
   try
@@ -36,6 +38,7 @@ end;
 `LoadFromStream` replaces object values from a borrowed current-position stream after BOM-aware parsing and object-type validation.
 
 ### Additional Technical Info
+
 `LoadFromStream` borrows `aStream` and begins at its current position. It does not free the stream. The Unicode decorator detects UTF-8, UTF-16 or UTF-32 BOMs and otherwise defaults to UTF-8. Parsing advances the supplied stream through the consumed value.
 
 Nil input, end-of-stream or an otherwise empty decoded value leaves existing fields and null state unchanged. Malformed input or a first value that is not an object raises before the old fields are erased, so the previous graph is retained on those failures.
@@ -46,10 +49,8 @@ Only the first JSON value is consumed semantically; trailing input is not reject
 
 Use [`LoadFromString`](LoadFromString.md) when deliberate member-fragment wrapping is required. Do not reuse the stream without accounting for its advanced position.
 
-**External references**
+**Further reading**
 
-- [Embarcadero `TStream.Position`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStream.Position)
-- [Free Pascal `TStream.Position`](https://www.freepascal.org/docs-html/rtl/classes/tstream.position.html) - compatible current-position context.
 - [RFC 8259 section 8.1: Character encoding](https://www.rfc-editor.org/rfc/rfc8259#section-8.1)
 
 <small>Created 2026-07-20</small>

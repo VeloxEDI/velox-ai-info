@@ -15,10 +15,11 @@ property AttachmentEncoding: string read write;
 ### Example
 
 ```Delphi
-procedure UseMIMEAttachmentEncoding;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Selects the message-parts encoder registry entry used for attachment layout, with Encoding assignments able to overwrite the selection.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 `AttachmentEncoding` selects the message-parts encoder registry entry used for attachment layout, with Encoding assignments able to overwrite the selection.
 
 ### Additional Technical Info
+
 `AttachmentEncoding` is a forwarding property over the `AttachmentEncoding` property of [`MessageParts`](MessageParts.md); the message does not keep a second attachment-encoding value. Reading it returns the selected Indy message-encoder registry name. A new parts collection initially selects `MIME`.
 
 Assignment performs a process-wide encoder-registry lookup before storing the name. Unknown or unregistered values raise `EIdException`, and lookup-before-store leaves the previous encoder selection intact. This property is therefore not an arbitrary `Content-Transfer-Encoding` header.
@@ -47,9 +49,9 @@ Set `Encoding` first and apply a deliberate attachment override afterwards. Duri
 
 Changing this property selects encoder metadata for later generation. It does not traverse or re-encode existing parts, refresh cached part counts, or update each part's `ContentTransfer`. [`GenerateHeader`](../Methods/GenerateHeader.md) and send/save processing can subsequently normalize or fill part encodings.
 
-The registry and message are shared mutable state without script-level synchronization. Configure the message before another operation starts serializing it. The example is source-reviewed only and was not sent or executed.
+The registry and message are shared mutable state without script-level synchronization. Configure the message before another operation starts serializing it.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - forwarding property and `Encoding` coupling.
 - [Indy upstream: `IdMessageParts.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - registry lookup and selected encoder storage.

@@ -18,10 +18,15 @@ Function GetNameForModuleType( aType : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  IncomingCode: String;
 begin
-  Value := GetNameForModuleType('TvxActionMan'); // 'Flow'
+  // Use the code supplied on the incoming document.
+  IncomingCode := 'TvxActionMan';
+  Value := GetNameForModuleType(IncomingCode); // 'Flow'
 end;
 ```
 
@@ -37,6 +42,7 @@ end;
 | Result | `string` | Fixed label for a recognized value; otherwise exactly `aType`. |
 
 ### Additional Technical Info
+
 `GetNameForModuleType` translates selected internal Velox module class names into short user-facing labels. It uses a fixed, case-sensitive source table. If `aType` is not recognized, the function returns the supplied text unchanged.
 
 This is a display-name helper, not a class lookup, type test or module loader.
@@ -60,9 +66,7 @@ This is a display-name helper, not a class lookup, type test or module loader.
 | `TvxLog` | `Log` |
 | `TvxFolder` | `Folder` |
 
-**Implementation**
-
-The scripting import binds directly to `vxCommon.GetNameForModuleType`. That function evaluates an `if`/`else if` chain of exact Delphi string equalities in the order represented above and falls back to `Result := aType`.
+That function evaluates an `if`/`else if` chain of exact string equalities in the order represented above and falls back to `Result := aType`.
 
 **Behaviour and edge cases**
 
@@ -74,13 +78,9 @@ The scripting import binds directly to `vxCommon.GetNameForModuleType`. That fun
 - `TvxActionMan` deliberately displays as `Flow`; scripts should not derive display labels by removing the `Tvx` prefix.
 - Because unknown text is returned rather than marked with `Null` or a Boolean, callers cannot detect recognition by testing for a non-empty result. Compare against a known input/label only when recognition matters.
 
-**Side effects, errors and performance**
-
-The function is pure, performs no I/O and changes no state. It performs a bounded fixed comparison chain. Ordinary string input has no domain-specific error path.
-
 **Related entries**
 
-- This helper accepts internal Delphi class names. The FID functions instead resolve configured `MODULENAME` values to persistent identifiers.
+- This helper accepts internal class names. The FID functions instead resolve configured `MODULENAME` values to persistent identifiers.
 - Treat the returned value as a label only; use the actual module metadata and APIs for type-sensitive behavior.
 
 <small>Created 2026-07-15</small>

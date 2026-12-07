@@ -1,6 +1,6 @@
 ---
 title: "RaiseLastException"
-description: "Re-raises the saved exception from the active PascalScript exception handler when available."
+description: "This page documents an existing exception API."
 sidebar_position: 7
 classification: public
 status: review-required
@@ -20,6 +20,7 @@ procedure RaiseLastException;
 ```
 
 ### Example
+
 **Exception API reference only — not a recommended generated-script failure pattern.** These APIs remain documented accurately. Generated Velox scripts must use [LogError with explicit stop/propagation](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md).
 
 ```Delphi velox-role="api-reference" reason="Demonstrates exception API semantics; not a generated-script recommendation"
@@ -40,7 +41,7 @@ end;
 
 ### Usage
 
-This page documents an existing exception API. Do not generate rethrow-based failure handling; use `LogError`, preserve cleanup explicitly, and stop/propagate failure according to the [mandatory standard](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md).
+This page documents an existing exception API. Do not generate rethrow-based failure handling; use [`LogError`](../Logging/LogError.md), preserve cleanup explicitly, and stop/propagate failure according to the [mandatory standard](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md).
 
 `RaiseLastException` re-raises the saved exception from the active Velox scripting exception handler when available.
 
@@ -53,26 +54,18 @@ This page documents an existing exception API. Do not generate rethrow-based fai
 
 **Errors**
 
-The saved exception is the normal propagated outcome. Failures during cleanup or outer handling can replace or accompany it according to those operations. Absence of a re-raisable top frame is not reported as an error.
+Failures during cleanup or outer handling can replace or accompany it according to those operations. Absence of a re-raisable top frame is not reported as an error.
 
 **Usage notes**
 
 Call `RaiseLastException` directly from a handler when it cannot fully and safely resolve the current failure. Do not call it as a generic raise operation outside `except`; use [`RaiseException`](RaiseException.md) with an explicit, meaningful category instead.
 
 ### Additional Technical Info
-`RaiseLastException` propagates the error saved in the currently executing PascalScript `except` frame. It is the script-runtime equivalent of re-raising the current caught failure without constructing a replacement type/parameter pair.
 
-The nested example is source-reviewed and was not executed by the documentation workflow.
+`RaiseLastException` propagates the error saved in the currently executing Velox Scripting `except` frame. It is the script-runtime equivalent of re-raising the current caught failure without constructing a replacement type/parameter pair.
 
-**Implementation**
-
-The compiler registers this parameterless procedure as built-in dispatch 30. At runtime it:
-
-1. Checks that the executor has at least one exception-handler frame.
-2. Selects the top frame and requires its `ExceptOffset` to equal the entered-handler marker `InvalidVal - 1`.
-3. Takes the saved native exception-object reference from that frame and sets the frame's reference to `nil`, preventing the frame destructor from freeing it during propagation.
-4. Calls `TPSExec.ExceptionProc` with the executor's saved procedure index, the frame's internal entered-handler position marker, and the frame's saved `ExceptionData`, `ExceptionParam` and optional object.
-5. The normal VM unwind then skips the already-entered handler, runs any pending cleanup and searches outward for another handler or the Velox host boundary.
+Selects the top frame and requires its `ExceptOffset` to equal the entered-handler marker `InvalidVal - 1`.
+Takes the saved native exception-object reference from that frame and sets the frame's reference to `nil`, preventing the frame destructor from freeing it during propagation.
 
 **Edge cases and quirks**
 
@@ -85,10 +78,6 @@ The compiler registers this parameterless procedure as built-in dispatch 30. At 
 **Side effects**
 
 When applicable, the procedure changes VM control flow, transfers ownership of a saved exception object, unwinds temporary stack state and can run pending `finally` code or fail the current script event. In its no-op states it changes nothing.
-
-**Performance and concurrency**
-
-Propagation cost depends on the number of active handler frames and cleanup blocks crossed. The state belongs to the current executor; the procedure neither locks shared resources nor makes prior operations transactional.
 
 **Related entries**
 

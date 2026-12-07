@@ -34,6 +34,7 @@ procedure ScriptEvent(var Value: Variant);
 var
   Count: Integer;
 begin
+  // Check the placement of the statement and its declarations when diagnosing Unknown type.
   Count := 3;
   Value := Count;
 end;
@@ -49,9 +50,9 @@ The current compiler emits this diagnostic while parsing:
 - an interface's nominated ancestor type; and
 - general type expressions handled by the compiler's type reader.
 
-Script declarations and host registrations both use the compiler's type table. A Delphi class or RTL type existing in the product executable is not automatically script-visible; it must be registered by the current Velox scripting imports or declared by supported script syntax.
+Script declarations and host registrations both use the compiler's type table.
 
-## Correction procedure
+## How to fix it
 
 1. Read the missing type name from the full message and inspect the highlighted declaration.
 2. Check spelling. Type identifiers are case-insensitive, so changing only letter case is not normally sufficient.
@@ -63,20 +64,14 @@ Script declarations and host registrations both use the compiler's type table. A
 ## Edge cases and quirks
 
 - `Unknown type` means lookup found no type. `Type mismatch` means the compiler resolved types but they are not compatible with the requested operation.
-- A same-named variable, routine or constant is not a substitute for a type. Delphi may describe that case as “not a type identifier”; Velox often reports the same practical fault as `Unknown type`.
+- A same-named variable, routine or constant is not a substitute for a type. Velox may describe that case as “not a type identifier”; Velox often reports the same practical fault as `Unknown type`.
 - Interface inheritance first resolves the nominated ancestor and then verifies that its base type is an interface. A missing ancestor produces `Unknown type`; an existing non-interface produces `Type mismatch`.
 - Host method-registration declarations are parsed from text and can emit this message when an import names a type it did not register. That is a product/import issue rather than a type the script can safely invent.
 - Custom parser paths can record the current token while normal source paths often record the original token. The name can therefore be a detection token after an earlier malformed declaration.
-- The public Free Pascal and Delphi type catalogues include types that Velox does not expose. Current Velox registrations remain authoritative.
+Current Velox registrations remain authoritative.
 
 ## Related reference
 
 - `Unknown identifier` - a value, routine, member or other name cannot be resolved.
 - `Type mismatch` - known types are incompatible.
 - `Identifier expected` - the declaration does not contain a valid name token.
-
-## External references
-
-- [Free Pascal: Types](https://www.freepascal.org/docs-html/ref/refch3.html)
-- [Embarcadero DocWiki: Data Types, Variables, and Constants Index (Delphi)](https://docwiki.embarcadero.com/RADStudio/Alexandria/en/Data_Types%2C_Variables%2C_and_Constants_Index_%28Delphi%29)
-- [Embarcadero DocWiki: E2005 is not a type identifier](https://docwiki.embarcadero.com/RADStudio/Sydney/en/E2005_%27%25s%27_is_not_a_type_identifier_%28Delphi%29)

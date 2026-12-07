@@ -15,10 +15,11 @@ property ContentDisposition: string read write;
 ### Example
 
 ```Delphi
-procedure InspectMessageDisposition(var Value: Variant);
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Exposes the parsed message-level Content-Disposition value, but current generated output does not project later typed-property edits.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 `ContentDisposition` exposes the parsed message-level Content-Disposition value, but current generated output does not project later typed-property edits.
 
 ### Additional Technical Info
+
 `ContentDisposition` stores the message-level value parsed from the raw `Content-Disposition` header. It is a direct, unvalidated String field. [`ProcessHeaders`](../Methods/ProcessHeaders.md) replaces it from raw Headers, and [`ClearHeader`](../Methods/ClearHeader.md) resets it to empty.
 
 #### Important output limitation
@@ -42,9 +44,9 @@ For outgoing MIME content, set `ContentDisposition` on the relevant `TIdText` or
 
 The String can include disposition parameters such as filenames, but this setter performs no quoting, parsing, sanitization or RFC validation. Do not concatenate untrusted filenames or CR/LF-bearing text into header lines. Prefer part properties that apply the encoder's normal header formatting.
 
-This property is therefore primarily useful for inspecting parsed state and for compatibility with native Indy code that reads it. The example only reads it and was not runtime-tested.
+This property is therefore primarily useful for inspecting parsed state and for compatibility with native Indy code that reads it.
 
-**External references**
+**Further reading**
 
 - [Velox-modified Indy: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - upstream field/parse shape; Velox source confirms the missing generation projection.
 - [Indy upstream: part disposition output](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - the active output paths for text and attachment parts.

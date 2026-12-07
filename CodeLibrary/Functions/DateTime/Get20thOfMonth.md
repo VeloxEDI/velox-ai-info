@@ -19,6 +19,7 @@ Function Get20thOfMonth(const aNow: TDateTime): TDateTime
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -55,29 +56,13 @@ The 20th day of `aNow`'s calendar month with the original hour, minute, second a
 Unsupported or non-finite raw values can fail while the recoder decodes and re-encodes the date. No Velox exception handler is present.
 
 ### Additional Technical Info
+
 `Get20thOfMonth` is a Velox convenience wrapper that changes only the calendar day field to 20. The year, month and complete time-of-day fields remain unchanged.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The Velox date-tools implementation is exactly `RecodeDay(aNow, 20)`. Delphi's recoder decodes all fields, substitutes day 20 and re-encodes the complete value. Because every calendar month has a day 20, a valid input cannot fail because of the replacement day.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time field decoding/encoding with no shared state.
+recoder decodes all fields, substitutes day 20 and re-encodes the complete value.
 
 **Related entries**
 
 - [`Get20thOfNextMonth`](Get20thOfNextMonth.md) moves forward one month before selecting day 20.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.RecodeDay`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.RecodeDay)
-- [Free Pascal `RecodeDay`](https://www.freepascal.org/docs-html/rtl/dateutils/recodeday.html)
 
 <small>Created 2026-07-15</small>

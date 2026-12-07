@@ -22,6 +22,7 @@ procedure InvoiceIssue(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -47,13 +48,14 @@ end;
 Descriptions become governed transaction data and can also appear in SQL trace text when SQL logging is enabled. Do not include credentials, tokens or unnecessary personal data. `CreateSQLString` escapes the value for the generated statement, but this API is not a general-purpose SQL execution interface.
 
 ### Additional Technical Info
+
 `InvoiceIssue` queues a business issue against an `Invoice_Hdr` row. The call does not immediately insert into `Invoice_Issue`; normal flow finalization later saves all queued issues through the VxData system-data transaction.
 
-This is transaction-data functionality, not a synonym for [`LogIssue`](LogIssue.md). `LogIssue` adds a message to the flow log; `InvoiceIssue` prepares an `Invoice_Issue` row, a header status update and a notification event. The example is fictional and source-reviewed and was not executed against a database.
+This is transaction-data functionality, not a synonym for [`LogIssue`](LogIssue.md). `LogIssue` adds a message to the flow log; `InvoiceIssue` prepares an `Invoice_Issue` row, a header status update and a notification event.
 
 **Immediate behavior**
 
-1. Cast the scripter's current `Action` to `TvxActionMan`.
+1. Cast the script's current `Action` to `TvxActionMan`.
 2. Create the in-memory invoice issue list and per-invoice status dictionary on first use.
 3. Create a `TvxIssue` with `Num=aInvoiceNum`, `LineNum=0`, the supplied issue number and description.
 4. Add it to the pending invoice list.

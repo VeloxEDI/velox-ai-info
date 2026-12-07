@@ -18,11 +18,13 @@ property Active: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   Step: TvxActionItem;
 begin
+  // Active reads or changes whether the action manager should execute this configured action step.
   if Action.ActionCount > 0 then
   begin
     Step := Action.Actions[0];
@@ -46,13 +48,10 @@ The getter and setter perform direct field access and do not raise a validation 
 The item is owned by Velox. Do not free it, and do not use this property as a durable scheduler, authorisation control or substitute for saving reviewed action configuration.
 
 ### Additional Technical Info
+
 `Active` is a read/write Boolean alias that controls whether the parent action manager should execute this configured action step.
 
 `True` allows the manager to attempt the step when it reaches it. `False` makes the manager skip the step. The native construction default is `True`; a loaded action can start with its saved/configured value instead.
-
-**Implementation**
-
-`Active` is registered only in the scripting layer. Its runtime getter and setter read and write the native [`ItemActive`](ItemActive.md) property, which is backed directly by one Boolean field. There is no second `Active` field and no conversion or validation.
 
 **Behaviour**
 
@@ -73,9 +72,7 @@ If a script changes `Active` on the step that is currently running, that step ha
 
 Assignment changes the execution decision for the shared in-memory action item. It performs no direct file, database, network or log operation and does not persist the module by itself.
 
-**Performance and concurrency**
-
-Access is constant-time. There is no script-facing lock or atomic compare-and-set operation. Avoid concurrent mutation of the same loaded step; the action manager uses whichever live value it observes when it reaches the check.
+Avoid concurrent mutation of the same loaded step; the action manager uses whichever live value it observes when it reaches the check.
 
 **Related entries**
 

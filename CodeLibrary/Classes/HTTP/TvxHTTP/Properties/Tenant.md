@@ -13,9 +13,11 @@ property Tenant: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Set the Microsoft tenant or NetSuite account identifier used by the provider’s endpoint templates.
   Http.AuthType := fatMicrosoftOAuth;
   Http.Tenant := '00000000-0000-0000-0000-000000000000';
   Http.ClientId := 'velox-integration-client';
@@ -29,6 +31,7 @@ end;
 Set the Microsoft tenant or NetSuite account identifier used by the provider’s endpoint templates.
 
 ### Additional Technical Info
+
 `Tenant` defaults to an empty string and affects built-in OAuth provider templates:
 
 - Microsoft inserts it as the path segment in both `login.microsoftonline.com/<Tenant>/oauth2/v2.0/authorize` and `/token`.
@@ -43,7 +46,7 @@ Explicit [AuthURL](AuthURL.md) and [TokenURL](TokenURL.md) override the correspo
 
 Writing a new tenant does not invalidate an unexpired OAuth access token or cached NetSuite private key. Create a new `TvxHTTP` object when moving between tenants and never reuse an authenticated client across security domains.
 
-**External references**
+**Further reading**
 
 - [Microsoft identity platform OAuth 2.0 client-credentials flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow)
 - [Oracle NetSuite OAuth 2.0 client-credentials flow](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_162730264820.html)

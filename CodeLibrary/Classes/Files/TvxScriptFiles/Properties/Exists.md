@@ -13,9 +13,11 @@ property Exists: Boolean read
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Reports whether the helper's shared search cursor currently has a usable entry, not whether an arbitrary filesystem path exists.
   Files.Search('C:\VeloxExamples\Inbound', '*.txt', 0);
   try
     Value := Files.Exists;
@@ -47,25 +49,15 @@ Reading the property itself performs no I/O. When true, the current-entry proper
 - A bulk copy/move operation reuses the same search fields and therefore overwrites any manual enumeration state.
 
 ### Additional Technical Info
+
 `Exists` is the read-only Boolean state of the current `TvxScriptFiles` directory cursor.
 
-**Implementation**
-
-The getter simply returns the object's `FExists` field. `Search` and `Next` set it from whether Delphi returned zero. `Close` sets it false. `GetFilenames` and `Count` change it indirectly by consuming/restarting the enumeration.
-
-**Performance and concurrency**
-
-The getter is constant-time, but its backing field is mutable and unsynchronized. Do not use it as a cross-thread readiness flag or as authorization to access a path.
+The getter simply returns the object's `FExists` field. `Search` and `Next` set it from whether Velox returned zero. `Close` sets it false. `GetFilenames` and `Count` change it indirectly by consuming/restarting the enumeration.
 
 **Related entries**
 
 - [`Search`](../Methods/Search.md) establishes the first-entry state.
 - [`Next`](../Methods/Next.md) advances and can make the state false.
 - [`FileName`](FileName.md) returns the current base name only while this property is true.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.FindFirst`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FindFirst)
-- [Free Pascal: `FindFirst`](https://www.freepascal.org/docs-html/rtl/sysutils/findfirst.html)
 
 <small>Created 2026-07-15</small>

@@ -13,9 +13,11 @@ TvxSetup = class(TvxModule)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Read the configured API URL when General Setup is available.
   if Setup <> nil then
     Value := Setup.VeloxAPIUrl
   else
@@ -25,15 +27,16 @@ end;
 
 ### Usage
 
-`TvxSetup` represents the Velox-provided shared across the Velox process Velox setup used by scripts, email, files and API/web integrations.
+`TvxSetup` represents the shared General Setup used by scripts, email, files and API/web integrations.
 
 **Acquisition and ownership**
 
-Scripts do not construct this class. Use the global [`Setup`](../../Variables/Config/Setup.md) reference and check it for nil. Velox binds the Velox-provided singleton when General Setup has been created and loaded.
+Scripts do not construct this class. Use the global [`Setup`](../../Variables/Config/Setup.md) reference and check it for nil. Velox binds the settings when General Setup has been created and loaded.
 
 Do not free, replace or retain the object beyond the current script execution. It is shared by unrelated actions and services in the same process, so a property assignment is a global configuration mutation rather than action-local state.
 
 ### Additional Technical Info
+
 `TvxSetup` is Velox's shared General Setup module. It supplies process-wide defaults for email, filesystem paths, reporting and Velox API/web addresses.
 
 **Script-visible members**
@@ -45,7 +48,7 @@ Do not free, replace or retain the object beyond the current script execution. I
 - Web address: [`VeloxWebDomain`](TvxSetup/Properties/VeloxWebDomain.md), [`VeloxWebPort`](TvxSetup/Properties/VeloxWebPort.md) and computed [`VeloxWebUrl`](TvxSetup/Properties/VeloxWebUrl.md).
 - [`VeloxWebInstallPath`](TvxSetup/Properties/VeloxWebInstallPath.md) is generated from a compiler declaration but is not usable because its compile-time type and runtime registration do not match the native property.
 
-There is no script-visible constructor, reload or save method on this class. Inherited members remain documented at their declaring classes.
+There is no constructor, reload or save method on this class. Inherited members remain documented at their declaring classes.
 
 **Locking, mutation and durability**
 

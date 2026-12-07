@@ -1,6 +1,6 @@
 ---
 title: fetTemp
-description: Names an intended move-to-temporary event but currently crosses the script boundary as native Issue because the script enum is shifted.
+description: "Selecting fetTemp records a Issue event in the flow log."
 sidebar_position: 58
 classification: public
 status: review-required
@@ -15,39 +15,23 @@ fetTemp = 6
 ### Example
 
 ```Delphi
-function IsIntendedTemporaryEvent(const Event: TvxFileEventType): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  SelectedEvent: TvxFileEventType;
 begin
-  Result := Event = fetTemp; // script-local classification only
+  SelectedEvent := fetTemp;
+  // Translate this script selection to the label that appears in the flow log.
+  if SelectedEvent = fetTemp then
+    Value := 'Issue';
 end;
 ```
 
 ### Usage
 
-`fetTemp` names an intended move-to-temporary event but currently crosses the script boundary as Velox Issue because the script enum is shifted.
-
-- Record the actual resulting path when the Velox operation exposes it; a generic path-only event can retain only the supplied path.
-- Define who removes temporary files and how abandoned files are recovered after service interruption.
-- Existing Velox ordinal 6 means Issue, so faulty script usage is indistinguishable by ordinal alone.
+The script name `fetTemp` represents a file temp event. Passing it to [LogFileEvent](../../Functions/Logging/LogFileEvent.md) records a **Issue** event. Omit this value when the log needs to show **Temp**.
 
 ### Additional Technical Info
-`fetTemp` is script ordinal 6 of [`TvxFileEventType`](../../Types/Enumerations/TvxFileEventType.md). The native display text for the intended member is “Moved Temp,” representing a temporary/staging disposition.
 
-**Current scripting defect:** native ordinal 6 is `fetIssue`; native `fetTemp` is ordinal 7 after `fetDownload`. Passing this member to [`LogFileEvent`](../../Functions/Logging/LogFileEvent.md) or a native-backed property records Issue, not Temp. Do not choose `fetTransport` as a workaround even though its current script ordinal is 7.
-
-The value neither creates a temporary filename nor moves/locks/deletes a file. Temporary-location ownership, cleanup, collision handling and retry behavior come from the operation that manages the file. A lifecycle label cannot substitute for those controls.
-
-#### Operational guidance
-
-- Record the actual resulting path when the native operation exposes it; a generic path-only event can retain only the supplied path.
-- Define who removes temporary files and how abandoned files are recovered after service interruption.
-- Existing native ordinal 6 means Issue, so faulty script usage is indistinguishable by ordinal alone.
-- Treat Temp as product lifecycle state, not as the operating system's `%TEMP%` location unless the owning module explicitly uses it.
-
-The example only compares a value and was source-reviewed; no temporary file, move, cleanup, runtime or image-function test was executed.
-
-**Related Code Library entries**
-
-- [`fetIssue`](fetIssue.md) - native event currently produced by this script ordinal.
-- [`fetTransport`](fetTransport.md) - next intended lifecycle disposition.
+Compare all file event labels in [TvxFileEventType](../../Types/Enumerations/TvxFileEventType.md). Use the dedicated [read](../../Functions/Logging/LogFileRead.md), [write](../../Functions/Logging/LogFileWrite.md) and [download](../../Functions/Logging/LogFileDownload.md) procedures to record those operations.
 
 <small>Created 2026-07-15</small>

@@ -15,8 +15,14 @@ procedure Post;
 ### Example
 
 ```Delphi
-procedure CommitPending(const Data: TvxClientDataSet);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
 begin
+  // Validates the current edit event path and commits the pending record into the concrete dataset buffer.
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
   Data.Post;
 end;
 ```
@@ -31,11 +37,9 @@ If assignment or validation fails while the record is still pending, call [`Canc
 
 `Post` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). It does not by itself prove or perform a database transaction commit.
 
-#### Source-backed behaviour
+The method first calls `UpdateRecord`, which raises unless state is an edit mode. It then runs browse-mode data checks, before-post, descendant `InternalPost` through post-error handling, frees field buffers, enters browse, resynchronizes and runs after-post.
 
-The method first calls `UpdateRecord`, which raises unless state is an edit mode. It then runs browse-mode data checks, before-post, descendant `InternalPost` through post-error handling, frees field buffers, enters browse, resynchronizes and runs after-post. `TCustomClientDataSet.InternalPost` modifies or inserts the current DS cursor record.
-
-Velox's compiled modified `Data.DB.InternalPost` has the standard `CheckRequiredFields` call deliberately commented out. `TvxClientDataSet` also disables constraints after open and normally sets `LogChanges=False` outside data-edit mode. Therefore `Required` metadata and client constraints are not a reliable validation gate here, and Post normally means accepted into the in-memory client dataset only.
+`TvxClientDataSet` also disables constraints after open and normally sets `LogChanges=False` outside data-edit mode.
 
 #### Operational guidance
 
@@ -47,10 +51,5 @@ Velox's compiled modified `Data.DB.InternalPost` has the standard `CheckRequired
 #### Related members
 
 [`Cancel`](Cancel.md) abandons the pending buffer. [`Modified`](../Properties/Modified.md) reports current edit-buffer changes.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.Post](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Post)
-- [Free Pascal: TDataSet.Post](https://www.freepascal.org/docs-html/fcl/db/tdataset.post.html)
 
 <small>Created 2026-07-15</small>

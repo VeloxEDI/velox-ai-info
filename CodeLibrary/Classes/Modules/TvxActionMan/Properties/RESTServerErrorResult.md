@@ -18,9 +18,11 @@ property RESTServerErrorResult: Integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // RESTServerErrorResult controls the HTTP status code selected when an assigned API action thread reports a fatal exception.
   Value := Action.RESTServerErrorResult;
 end;
 ```
@@ -41,19 +43,14 @@ Assignment changes the status code used after request processing completes. It d
 - Any Integer is accepted; invalid HTTP codes are not rejected here.
 
 ### Additional Technical Info
+
 `RESTServerErrorResult` is the Integer status code used when the REST action thread reports a fatal exception and still has an assigned action manager.
 
 The new-action default is `500` (Internal Server Error).
 
-**Implementation**
-
 The REST manager checks the thread's fatal-exception reference before normal log-status mapping. If an action object is assigned, it reads this field; if no action is assigned, it uses fixed 500. Ordinary completed flows with log error use [`RESTClientErrorResult`](RESTClientErrorResult.md), not this property.
 
 The setter stores any Integer without HTTP-range or semantics validation.
-
-**Performance and concurrency**
-
-Access is constant-time. Concurrent writes can race with the REST manager's final read; prefer stable reviewed configuration.
 
 **Related entries**
 
@@ -61,7 +58,7 @@ Access is constant-time. Concurrent writes can race with the REST manager's fina
 - [`RESTSuccessResult`](RESTSuccessResult.md) — remaining successful/fall-through mapping.
 - [`Response`](Response.md) — outgoing response object.
 
-**External references**
+**Further reading**
 
 - [IANA: HTTP Status Code Registry](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml)
 

@@ -18,9 +18,11 @@ DATA5: TvxClientDataSet
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Create the working fields before adding the sample record.
   CreateData(DATA5, ['Code,string,40', 'Quantity,integer']);
   if not DATA5.Active then
   begin
@@ -45,17 +47,15 @@ end;
 - `Post` only updates the client dataset; external persistence and commit are separate operations.
 - Query helpers generally catch/log exceptions and can leave an inactive/reset object. Direct access can raise field/state/conversion exceptions.
 - Closing or replacing the schema invalidates current-record and field references.
-- Full result materialisation consumes memory and the mutable dataset is not thread-safe.
 - Loading/saving files or issuing SQL has real side effects governed by the called function. Do not free this Velox-provided variable or treat it as durable storage.
 
 ### Additional Technical Info
+
 `DATA5` is the fifth independent action-owned `TvxClientDataSet` for temporary or query-backed script data. Its public number conveys no table, connection or schema.
 
 The runtime object is `TvxActionMan.FData5`. It is created once with the action, starts inactive/unstructured and carries `DATA5` only as its diagnostic dataset name.
 
-**Implementation and lifecycle**
-
-Use `CreateData`, Data query functions or load methods to define its current contents. Velox preserves string whitespace, turns off automatic calculated fields/fetch-on-demand and requests complete provider results. In normal non-edit mode it holds copied rows in memory after detaching/closing the provider-side dataset and disables constraints/change logging. Action cleanup closes it regardless of how it was populated.
+Use `CreateData`, Data query functions or load methods to define its current contents. Velox preserves string whitespace, turns off automatic calculated fields/fetch-on-demand and requests complete provider results. In normal non-edit mode it holds copied rows in memory after detaching/closing the provider-side dataset and disables constraints/change logging.
 
 **Related entries**
 
@@ -63,11 +63,5 @@ Use `CreateData`, Data query functions or load methods to define its current con
 - [`CreateData`](../../Functions/Data/CreateData.md)
 - [`GetConfig`](../../Functions/Data/GetConfig.md)
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md)
-
-**External references**
-
-- [Embarcadero DocWiki: `TClientDataSet`](https://docwiki.embarcadero.com/Libraries/Athens/en/Datasnap.DBClient.TClientDataSet)
-- [Embarcadero DocWiki: `TDataSet`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TDataSet)
-- [Free Pascal: `TDataSet`](https://www.freepascal.org/docs-html/fcl/db/tdataset.html) is compatibility context only.
 
 <small>Created 2026-07-15</small>

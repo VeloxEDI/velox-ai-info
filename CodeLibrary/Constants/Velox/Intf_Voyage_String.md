@@ -18,9 +18,11 @@ Intf_Voyage_String = 'Voyage'
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Intf_Voyage_String provides the exact Voyage Interface.Code token paired with operational reference-interface key 33.
   if DATA_Interface['Code'].AsString = Intf_Voyage_String then
     Value := Intf_Voyage;
 end;
@@ -42,22 +44,17 @@ end;
 | Fresh-build default | `Active = 0`; `IsConfigured = 0` |
 
 ### Additional Technical Info
-`Intf_Voyage_String` is the script-visible `String` code `Voyage` for operational reference-interface key [`Intf_Voyage`](./Intf_Voyage.md) = 33.
+
+`Intf_Voyage_String` is the `String` code `Voyage` for operational reference-interface key [`Intf_Voyage`](./Intf_Voyage.md) = 33.
 
 Use it for trusted interface-code comparisons or lookups. It identifies a category only; it does not load Voyage records, select an operation, authenticate a caller or confer access.
-
-#### Implementation
-
-`vxVeloxEDI.pas`, its PascalScript importer and the fresh-build `Interface.Code` field use the exact token `Voyage`. The String registration is maintained separately from numeric key 33.
-
-String names are absent from `gVeloxConstMap`; `<!Intf_Voyage_String!>` is invalid. Only the numeric name [`Intf_Voyage`](./Intf_Voyage.md) can be expanded as a Velox tag.
 
 #### Behaviour
 
 - Reading the constant returns immutable text without a database query.
 - It can be compared with `DATA_Interface['Code'].AsString` or passed to an operation documented to accept an interface code.
 - Canonical capitalization is part of the documented token. Database comparison still follows the deployed database collation.
-- No script-visible native converter currently maps arbitrary interface codes and numbers.
+- No native converter currently maps arbitrary interface codes and numbers.
 
 #### Edge cases and quirks
 
@@ -76,10 +73,6 @@ Constant access has no side effects. A separate lookup or operation uses its cal
 
 The constant cannot fail. Lookup can report not found for a missing/changed deployment row. Untrusted text passed to an interpolating helper can produce malformed SQL; use a constant or parameterized logic.
 
-#### Performance and concurrency
-
-Constant access is constant-time and thread-safe. Database lookup cost, collation and concurrent state apply only when a separate operation performs the query.
-
 #### Remarks
 
 Prefer `Intf_Voyage_String` over literal `Voyage` so the category dependency and its numeric pair remain explicit.
@@ -89,9 +82,5 @@ Prefer `Intf_Voyage_String` over literal `Voyage` so the category dependency and
 - [`Intf_Voyage`](./Intf_Voyage.md) — numeric key and supported `<!Intf_Voyage!>` tag.
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — numeric tag processing; this String name is not a tag.
-
-#### External references
-
-No Delphi or Free Pascal equivalent applies. This code token and its database meaning are Velox-owned.
 
 <small>Created 2026-07-15</small>

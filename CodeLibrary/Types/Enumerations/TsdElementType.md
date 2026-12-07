@@ -15,8 +15,15 @@ TsdElementType = (xeElement, xeAttribute, xeCharData, xeComment, xeCData, xeCond
 ### Example
 
 ```Delphi
-procedure DescribeNode(Node: TXMLNode; var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
+  // TsdElementType identifies every raw Velox XML node kind including elements, text, declarations, DTD constructs, end tags and errors.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
   case Node.ElementType of
     xeElement: Value := 'element';
     xeAttribute: Value := 'attribute';
@@ -58,7 +65,7 @@ end;
 
 - [`NodeNew`](../../Classes/XML/TNativeXML/Methods/NodeNew.md) and [`NodeNewText`](../../Classes/XML/TNativeXML/Methods/NodeNewText.md) create `xeElement` only. Other kinds normally originate in parsed input.
 - `ElementCount` and `Elements[...]` count/filter immediate `xeElement` children only. Raw siblings, document searches and node lookup can expose attributes, comments, text, declarations, instructions and DTD nodes. Test `ElementType` before assuming element semantics.
-- `xeEndTag` and `xeError` have no node-class mapping. They are control/error sentinels, not successful script-visible tree nodes.
+- `xeEndTag` and `xeError` have no node-class mapping. They are control/error sentinels, not successful tree nodes.
 - `xeCondSection` is not reliable: text parsing does not recognise DTD `INCLUDE` or `IGNORE` sections, and conditional sections restored from binary XML are reported as `xeComment`. Binary round trips therefore lose that distinction.
 - Velox exposes neither Velox XML's whitespace-preservation nor drop-comments parser setting. Vendor defaults compact whitespace but retain comments, so formatting whitespace is normally absent while comments can remain in raw traversal.
 - Reading an element `Value` concatenates only immediate `xeCharData`, `xeWhiteSpace` and `xeCData` children. It is not recursive item text. Assigning `Value` rejects mixed/multiple text shapes rather than flattening them.
@@ -68,6 +75,7 @@ end;
 - DTD and conditional-section members show that untrusted XML can create more than the visible element tree. Apply input size, depth, external-resource and trust controls outside this lightweight parser model.
 
 ### Additional Technical Info
+
 `TsdElementType` is NativeXML's complete raw node-kind enumeration. `TXMLNode.ElementType` returns it for any borrowed node in a document tree.
 
 The name `ElementType` is historical: most members are not XML elements. Element-only accessors filter to `xeElement`, while raw child and traversal APIs can expose many of the listed concrete kinds. The sentinel and defective cases are detailed below.
@@ -79,11 +87,9 @@ The name `ElementType` is historical: most members are not XML elements. Element
 - [TXMLNode.Elements](../../Classes/XML/TXMLNode/Properties/Elements.md) - element-only filtered access.
 - [TXMLNode.NextSibling](../../Classes/XML/TXMLNode/Methods/NextSibling.md) - raw sibling navigation.
 
-**External references**
+**Further reading**
 
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - standard XML constructs represented by these node kinds.
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream NativeXML source distribution represented by the vendored implementation.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

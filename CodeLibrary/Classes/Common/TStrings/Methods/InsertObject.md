@@ -15,10 +15,25 @@ procedure InsertObject(Index: Integer; S: string; AObject: TObject);
 ### Example
 
 ```Delphi
-procedure InsertContext(const Items: TStringList; const Context: TObject);
+procedure ScriptEvent(var Value: variant);
+var
+  Items: TStringList;
+  Context: TObject;
 begin
-  if not Items.Sorted then
-    Items.InsertObject(0, 'Context', Context);
+  // Call InsertObject to insert a string and associated TObject reference at a requested zero-based index.
+  Items := TStringList.Create;
+  try
+    Items.Add('Ready');
+    Context := TComponent.Create(nil);
+    try
+      if not Items.Sorted then
+        Items.InsertObject(0, 'Context', Context);
+    finally
+      Context.Free;
+    end;
+  finally
+    Items.Free;
+  end;
 end;
 ```
 
@@ -38,21 +53,15 @@ Call `InsertObject` to insert a string and associated `TObject` reference at a r
 - Other `TStrings` string lists can use the base two-step path and may be partially changed on setter failure.
 
 ### Additional Technical Info
+
 `InsertObject` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). The association remains subject to the descendant's ownership policy.
 
-#### Source-backed behaviour
+The base implementation calls virtual [`Insert`](Insert.md) and then sets [`Objects[Index]`](../Properties/Objects.md), so a failure in the second step can leave text inserted without the object.
 
-The base implementation calls virtual [`Insert`](Insert.md) and then sets [`Objects[Index]`](../Properties/Objects.md), so a failure in the second step can leave text inserted without the object. `TStringList` overrides the method and inserts the pair together.
-
-For `TStringList`, the index range is `0..Count`, and `Sorted=True` raises instead of accepting an explicit position. The parameterless script-created list borrows `AObject`; no clone or lifetime check is performed.
+For `TStringList`, the index range is `0..Count`, and `Sorted=True` raises instead of accepting an explicit position.
 
 #### Related members
 
 [`AddObject`](AddObject.md) lets the descendant choose the index. [`IndexOfObject`](IndexOfObject.md) searches associations by identity.
-
-#### Official RTL references
-
-- [Embarcadero: TStrings.InsertObject](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.InsertObject)
-- [Free Pascal: TStrings.InsertObject](https://www.freepascal.org/docs-html/rtl/classes/tstrings.insertobject.html)
 
 <small>Created 2026-07-15</small>

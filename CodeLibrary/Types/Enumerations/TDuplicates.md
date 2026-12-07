@@ -15,10 +15,19 @@ TDuplicates = (dupIgnore, dupAccept, dupError)
 ### Example
 
 ```Delphi
-procedure ConfigureNames(Names: TStringList);
+procedure ScriptEvent(var Value: variant);
+var
+  Names: TStringList;
 begin
-  Names.Sorted := True;
-  Names.Duplicates := dupError;
+  // TDuplicates controls whether a sorted string list ignores, accepts or rejects a value that compares equal to an existing item.
+  Names := TStringList.Create;
+  try
+    Names.Add('Ready');
+    Names.Sorted := True;
+    Names.Duplicates := dupError;
+  finally
+    Names.Free;
+  end;
 end;
 ```
 
@@ -42,6 +51,7 @@ end;
 - `dupError` is the safest validation policy when duplicate input indicates malformed configuration, but callers must handle the exception and preserve partial-list state.
 
 ### Additional Technical Info
+
 `TDuplicates` controls duplicate insertion policy for sorted list implementations such as `TStringList`. Equality follows the list's active comparison rules, including `CaseSensitive`; it is not necessarily byte-for-byte text identity.
 
 The policy is consulted while a sorted list inserts a value. It does not retroactively scan or remove entries that were present before the policy changed.
@@ -51,12 +61,5 @@ The policy is consulted while a sorted list inserts a value. It does not retroac
 - [TStringList.Duplicates](../../Classes/Lists/TStringList/Properties/Duplicates.md) - exact property behavior.
 - [TStringList.Sorted](../../Classes/Lists/TStringList/Properties/Sorted.md) - sorting prerequisite and reordering effects.
 - [TStringList](../../Classes/Lists/TStringList.md) - list ownership and comparison context.
-
-**External references**
-
-- [Embarcadero TDuplicates](https://docwiki.embarcadero.com/Libraries/en/System.Classes.TDuplicates) - Delphi duplicate-policy definitions.
-- [Free Pascal TDuplicates](https://www.freepascal.org/docs-html/rtl/classes/tduplicates.html) - compatible string-list duplicate type.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal and enumeration semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration and ordinal concepts.
 
 <small>Created 2026-07-15</small>

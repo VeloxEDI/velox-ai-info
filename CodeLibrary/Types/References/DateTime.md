@@ -15,9 +15,14 @@ DateTime = TDateTime
 ### Example
 
 ```Delphi
-procedure BuildDate(var Value: DateTime);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleValue: DateTime;
 begin
-  Value := EncodeDate(2026, 7, 20) + EncodeTime(14, 30, 0, 0);
+  // Aliases TDateTime's timezone-free Double serial value without conversion, validation, formatting, or added precision.
+  SampleValue := EncodeDate(2026, 7, 20);
+  SampleValue := EncodeDate(2026, 7, 20) + EncodeTime(14, 30, 0, 0);
+  Value := SampleValue;
 end;
 ```
 
@@ -34,18 +39,14 @@ The alias adds no validity range or precision guarantee. Raw day fractions are b
 Text conversion remains function- and locale-dependent. Assigning a string to the alias is not a documented parse operation; use the appropriate conversion function and handle its error/success contract. Likewise, assignment between `DateTime`, `TDateTime` and `Double` does not transform local time into UTC.
 
 ### Additional Technical Info
+
 `DateTime` is installed during every Velox script compilation with `AddTypeCopyN('DateTime', 'TDateTime')`. It is compile-time-equivalent to [`TDateTime`](../DataTypes/TDateTime.md), not a parser, formatter, timezone-aware record or conversion function.
 
-The target is stored as a Delphi/PascalScript `Double`: its integral portion represents days relative to 30 December 1899 and its fractional magnitude represents time of day. Assignment copies that floating value. Parameters declared with either spelling accept the same representation, and arithmetic and comparison have exactly the target type's behavior.
+The target is stored as a Velox `Double`: its integral portion represents days relative to 30 December 1899 and its fractional magnitude represents time of day. Assignment copies that floating value. Parameters declared with either spelling accept the same representation, and arithmetic and comparison have exactly the target type's behavior.
 
 **Related Code Library entries**
 
 - [TDateTime](../DataTypes/TDateTime.md) - full representation, epoch, precision and boundary guidance.
 - [Date & Time functions](../../Functions/DateTime.md) - supported construction, extraction, comparison and arithmetic.
-
-**External references**
-
-- [Embarcadero TDateTime](https://docwiki.embarcadero.com/Libraries/Athens/en/System.TDateTime) - Delphi representation and epoch.
-- [Free Pascal TDateTime](https://www.freepascal.org/docs-html/rtl/sysutils/tdatetime.html) - compatible serial-date reference.
 
 <small>Created 2026-07-15</small>

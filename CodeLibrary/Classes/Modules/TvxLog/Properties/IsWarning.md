@@ -13,9 +13,11 @@ property IsWarning: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // IsWarning tests for exact Warning status; assignments request Warning or OK but false does not normally clear the current type.
   if Action <> nil then
     if Action.Log <> nil then
       Value := Action.Log.IsWarning
@@ -31,6 +33,7 @@ end;
 `IsWarning` tests for exact Warning status; assignments request Warning or OK but false does not normally clear the current type.
 
 ### Additional Technical Info
+
 `IsWarning` returns true only for exact overall `flsWarning`.
 
 Writing true requests Warning through [`StatusType`](StatusType.md). It succeeds only from NotSet/OK; Issue or any higher ordinal remains unchanged and the getter stays false.

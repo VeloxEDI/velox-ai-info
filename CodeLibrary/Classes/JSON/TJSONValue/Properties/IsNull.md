@@ -13,6 +13,7 @@ property IsNull: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -36,6 +37,7 @@ end;
 `IsNull` reads or writes scalar null state while fixed container and JSON-null getters ignore the stored flag.
 
 ### Additional Technical Info
+
 For an ordinary Boolean, String or correctly initialized numeric value, `IsNull` reads/writes a private flag separate from the payload and [`Name`](Name.md). Setting true does not erase the stored value; it makes null-aware [`AsString`](AsString.md) blank and causes an enclosing object to emit JSON `null`. Setting false reveals the retained payload again. Assigning a valid scalar payload normally sets the flag false automatically.
 
 Two class families override only the getter:
@@ -45,9 +47,9 @@ Two class families override only the getter:
 
 Thus the property is not a generic reset operation. Use [`Clear`](../Methods/Clear.md) to follow runtime-class behavior, and use a real `TJSONNull` child when JSON null is required. Array serialization has additional null-marked scalar defects documented by the scalar/container pages.
 
-The PascalScript [`NotNull`](NotNull.md) registration is wrong and calls this same reader. Both script properties return the same Boolean; write `not Item.IsNull` for a non-null test. State access is constant-time and unsynchronized. A parent-owned child remains borrowed regardless of null state.
+The Velox Scripting [`NotNull`](NotNull.md) registration is wrong and calls this same reader. Both script properties return the same Boolean; write `not Item.IsNull` for a non-null test. A parent-owned child remains borrowed regardless of null state.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 section 3: JSON null](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 

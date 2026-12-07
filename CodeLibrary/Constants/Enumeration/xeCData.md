@@ -15,9 +15,16 @@ xeCData = 4
 ### Example
 
 ```Delphi
-function IsCDataNode(Node: TXMLNode): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
-  Result := (Node <> nil) and (Node.ElementType = xeCData);
+  // XeCData identifies a Velox XML CDATA-section node whose literal value joins element text but is written without delimiter validation.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
+  Value := (Node <> nil) and (Node.ElementType = xeCData);
 end;
 ```
 
@@ -26,6 +33,7 @@ end;
 `xeCData` identifies a Velox XML CDATA-section node whose literal value joins element text but is written without delimiter validation.
 
 ### Additional Technical Info
+
 `xeCData` identifies a parsed `<![CDATA[...]]>` section. NativeXML keeps the section as a distinct raw node and returns its contained text literally rather than applying the character-data entity replacement used by [`xeCharData`](xeCharData.md).
 
 An element's `Value` concatenates the values of its immediate CharData, WhiteSpace and CDATA nodes in raw order. CDATA is therefore text-like for `Value`, but it remains distinguishable through `ElementType`. Element-only child access excludes it.
@@ -46,7 +54,7 @@ Writing the parent element's `Value` is not an equivalent way to update CDATA. N
 
 CDATA nodes are owned by the document. Raw traversal can return them; `Elements[...]` cannot. A borrowed reference is invalid after document clear, reload or destruction. The constant itself is immutable and side-effect free.
 
-**External references**
+**Further reading**
 
 - [W3C XML CDATA sections](https://www.w3.org/TR/xml/#sec-cdata-sect)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)

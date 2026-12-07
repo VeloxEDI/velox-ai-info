@@ -15,9 +15,25 @@ procedure AddStrings(Strings: TStrings);
 ### Example
 
 ```Delphi
-procedure MergeNames(const Source, Target: TStringList);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleSource: TStringList;
+  Target: TStringList;
 begin
-  Target.AddStrings(Source);
+  // AddStrings adds every string and associated object reference from another TStrings object inside a balanced update batch.
+  SampleSource := TStringList.Create;
+  try
+    SampleSource.Add('Ready');
+    Target := TStringList.Create;
+    try
+      Target.Add('Ready');
+      Target.AddStrings(SampleSource);
+    finally
+      Target.Free;
+    end;
+  finally
+    SampleSource.Free;
+  end;
 end;
 ```
 
@@ -37,21 +53,15 @@ end;
 - Use `Assign` only when the API intentionally needs formatting/encoding settings copied as well; this method copies entry pairs only.
 
 ### Additional Technical Info
+
 `AddStrings` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). It copies entries rather than transferring them, and it does not copy formatting, encoding or comparison properties.
 
-#### Source-backed behaviour
+The base overload calls [`BeginUpdate`](BeginUpdate.md), loops from zero through the source count captured for the `for` bound, and calls [`AddObject`](AddObject.md) for each source `Strings[I]` and `Objects[I]`.
 
-The base overload calls [`BeginUpdate`](BeginUpdate.md), loops from zero through the source count captured for the `for` bound, and calls [`AddObject`](AddObject.md) for each source `Strings[I]` and `Objects[I]`. [`EndUpdate`](EndUpdate.md) runs in `finally`.
-
-`TStringList` overrides this path. An unsorted target inserts every pair directly at the end. It uses the same fast append path when the target is empty and both source and target are equally sorted `TStringList` instances with matching case, locale and duplicate settings; other sorted cases fall back to the base per-entry `AddObject` path. Object references remain shallow copies in every branch. Self-add duplicates the original bound's entries but sorting can change which source entry occupies a later index, so it is not a safe cloning operation. A failure partway through leaves already-added entries in place.
+It uses the same fast append path when the target is empty and both source and target are equally sorted `TStringList` instances with matching case, locale and duplicate settings; other sorted cases fall back to the base per-entry `AddObject` path. Self-add duplicates the original bound's entries but sorting can change which source entry occupies a later index, so it is not a safe cloning operation.
 
 #### Related members
 
 [`AddObject`](AddObject.md) defines each pair insertion. [`BeginUpdate`](BeginUpdate.md) and [`EndUpdate`](EndUpdate.md) define notification batching. [`Equals`](Equals.md) ignores object associations.
-
-#### Official RTL references
-
-- [Embarcadero: TStrings.AddStrings](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.AddStrings)
-- [Free Pascal: TStrings.AddStrings](https://www.freepascal.org/docs-html/rtl/classes/tstrings.addstrings.html)
 
 <small>Created 2026-07-15</small>

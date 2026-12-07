@@ -15,9 +15,10 @@ fstTLS1 = 5
 ### Example
 
 ```Delphi
-function UsesDeprecatedTLS10(const Value: TvxSSLClientType): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := Value = fstTLS1;
+  // Check which TLS setting is selected before a request.
+  Value := Http.SSLClientType = fstTLS1;
 end;
 ```
 
@@ -29,7 +30,7 @@ Sets a legacy minimum of TLS 1.0. Use a modern minimum for new connections. The 
 
 `fstTLS1` is ordinal 5 in [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display label is **TLS v1**. See [SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) for local HTTP client settings and certificate checks.
 
-**External references**
+**Further reading**
 
 - [RFC 8996: Deprecating TLS 1.0 and TLS 1.1](https://www.rfc-editor.org/rfc/rfc8996).
 

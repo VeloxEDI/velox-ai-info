@@ -15,8 +15,14 @@ fftFlatFile = 0
 ### Example
 
 ```Delphi
-procedure ConfigureFlatFile(FileDef: TvxFileDef);
+procedure ScriptEvent(var Value: variant);
+var
+  FileDef: TvxFileDef;
 begin
+  // FftFlatFile selects the flat-text file engine for delimited or fixed-width records, with a delimiter-sensitive MIME default.
+  // Use this in a Map with a file source Definition.
+  FileDef := Source;
+  if FileDef = nil then Exit;
   FileDef.FileType := fftFlatFile;
 end;
 ```
@@ -26,6 +32,7 @@ end;
 `fftFlatFile` selects the flat-text file engine for delimited or fixed-width records, with a delimiter-sensitive MIME default.
 
 ### Additional Technical Info
+
 `fftFlatFile` is ordinal 0 of [`TvxFileType`](../../Types/Enumerations/TvxFileType.md). It selects `TvxFlatFileEngine`, module class `TvxFileDefFlat`, and data type `fdtFlatFile` for delimited or fixed-width text records.
 
 The File Definition's current MIME calculation is conditional:
@@ -47,9 +54,7 @@ This is a broad product heuristic. A pipe/semicolon/custom-delimited file is sti
 - Review trimming, invalid/truncated data and undefined/null-record behavior because they affect whether a file is accepted or merely logged with warnings/issues.
 - Type selection does not inspect a sample file and does not migrate configuration from another engine.
 
-The example only selects the engine and was source-reviewed; no CSV, fixed-width, encoding, filesystem, runtime or image-function test was executed.
-
-**External references**
+**Further reading**
 
 - [RFC 4180: CSV common format](https://www.rfc-editor.org/rfc/rfc4180) - conventional CSV syntax; Velox can be configured more broadly.
 

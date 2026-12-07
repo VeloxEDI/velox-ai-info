@@ -19,6 +19,7 @@ Function MilliSecondOfTheWeek(const AValue: TDateTime): LongWord
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -62,34 +63,14 @@ A `LongWord` from 0 for Monday 00:00:00.000 through 604,799,999 for Sunday 23:59
 Use this entry when the start boundary must be ISO Monday. Do not infer a locale-specific Sunday start from the host machine.
 
 ### Additional Technical Info
+
 `MilliSecondOfTheWeek` returns the zero-based position of an encoded date/time within its Monday-to-Sunday ISO week, measured in whole milliseconds from Monday at midnight.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MilliSecondOfTheWeek`. The routine calculates the ISO weekday-based whole-second index, multiplies it by 1,000 and adds the decoded millisecond component.
-
-**Side effects**
-
-None.
-
-**Errors**
-
-Velox performs no validation or exception translation. Decode failures propagate.
-
-**Performance and concurrency**
-
-Constant-time field extraction and integer arithmetic with no shared mutable state.
+The routine calculates the ISO weekday-based whole-second index, multiplies it by 1,000 and adds the decoded millisecond component.
 
 **Related entries**
 
 - [`MinuteOfTheWeek`](MinuteOfTheWeek.md) returns the corresponding whole-minute index.
 - [`MilliSecondOfTheMonth`](MilliSecondOfTheMonth.md) uses the first day of the calendar month as its boundary.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MilliSecondOfTheWeek`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MilliSecondOfTheWeek)
-- [Free Pascal `MilliSecondOfTheWeek`](https://www.freepascal.org/docs-html/rtl/dateutils/millisecondoftheweek.html)
 
 <small>Created 2026-07-15</small>

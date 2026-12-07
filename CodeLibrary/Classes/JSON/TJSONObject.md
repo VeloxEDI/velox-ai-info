@@ -13,11 +13,13 @@ TJSONObject = class(TJSONText)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Payload: TJSONObject;
 begin
+  // TJSONObject builds and parses an ordered owning JSON object with case-insensitive lookup, duplicate names and a mutating default getter.
   Payload := TJSONObject.Create;
   try
     Payload.AddString('reference', 'DEMO-1001');
@@ -34,6 +36,7 @@ end;
 `TJSONObject` builds and parses an ordered owning JSON object with case-insensitive lookup, duplicate names and a mutating default getter.
 
 ### Additional Technical Info
+
 `TJSONObject` is Velox's mutable JSON name/value container. The inherited virtual [`Create`](TJSONValue/Methods/Create.md) constructor dispatches to the native object constructor, which allocates an owning object list. A directly created top-level object belongs to the script and must be freed. Values returned from an object or array are normally borrowed and owned by their parent.
 
 Every child is owned. [`Delete`](TJSONObject/Methods/Delete.md), [`DeleteByIndex`](TJSONObject/Methods/DeleteByIndex.md), [`Erase`](TJSONObject/Methods/Erase.md), virtual `Clear`, successful replacement and destruction free affected nodes recursively. Any retained reference to one of those nodes or descendants then becomes invalid.
@@ -47,7 +50,7 @@ The generated object-specific surface contains:
 - parsing: [`LoadFromStream`](TJSONObject/Methods/LoadFromStream.md) and [`LoadFromString`](TJSONObject/Methods/LoadFromString.md); and
 - access: [`ValueByIndex`](TJSONObject/Properties/ValueByIndex.md), [`ValueCount`](TJSONObject/Properties/ValueCount.md) and default [`Values`](TJSONObject/Properties/Values.md).
 
-The importer also declares `OptEnum`, `OptDate`, `OptTime`, `GetChildEnum`, `GetChildDate` and `GetChildTime`, but no pages for them exist in the generated tree or `_Index.json`. Treat them as an unresolved registration/generator surface until regeneration produces governed paths; do not infer their contract from the class page alone.
+Treat them as an unresolved registration/generator surface until regeneration produces governed paths; do not infer their contract from the class page alone.
 
 #### Names, duplicates and lookup side effects
 
@@ -69,12 +72,8 @@ The stream reader is BOM-aware and otherwise defaults to UTF-8. Object syntax re
 
 `LoadFromString` optionally wraps a member fragment but checks the first character before trimming. The constructor and `TryCreate` parse exact input instead. Although native `TryCreate` is a class function, Velox registers it as an ordinary method: a script needs a separate non-nil receiver, which the implementation ignores while constructing the returned object. Optional/nested getters return defaults only for missing/null paths; malformed non-null data can still raise. `GetObject` has an unassigned-result defect for missing/null values and must not be treated as a reliable nil-returning lookup.
 
-The object is mutable and not thread-safe.
-
-**External references**
+**Further reading**
 
 - [RFC 8259: The JavaScript Object Notation data interchange format](https://www.rfc-editor.org/rfc/rfc8259)
-- [Embarcadero `TObjectList`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Contnrs.TObjectList)
-- [Free Pascal `TObjectList`](https://www.freepascal.org/docs-html/fcl/contnrs/tobjectlist.html) - compatible owning-list context; Velox executes the traced Delphi/Deltics implementation.
 
 <small>Created 2026-07-20</small>

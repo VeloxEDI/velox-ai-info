@@ -29,6 +29,7 @@ The exact variable page tells you which object type a configured name provides. 
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Check the current record before reading its fields.
   DATA_Order.First;
   while not DATA_Order.EOF do
   begin
@@ -39,7 +40,7 @@ begin
 end;
 ```
 
-This source-reviewed example assumes a configured `DATA_Order` variable and uses fictional field names. Use the exact variable and field names in the current configuration.
+Use the exact variable and field names in the current configuration.
 
 `First` positions at the first available record. `Next` posts pending changes according to normal dataset behaviour, advances the cursor and sets `EOF` after an attempt to move past the last record. For an empty dataset, both boundary flags can indicate no current data. Test field null state before converting.
 
@@ -62,17 +63,7 @@ The ultimate database write can occur later when a client dataset applies update
 
 Map events already run inside an insert/edit/post sequence. Manual cursor movement, `Insert`, `Post` or `Cancel` can interfere with the map engine's current record and counters. Use those operations only when the event documentation explicitly describes the enclosing state.
 
-## Lifetime, ownership and concurrency
-
-Do not free datasets or data views supplied through Variables, Source, Dest, LinkedData or map context. Their owner controls connection state, query lifetime and cleanup. A dynamic object returned by a documented constructor may have different ownership; follow that entry.
-
-Datasets have a mutable current cursor. Sharing one instance between threads or advancing it from nested code changes what every consumer sees. Velox map processing is synchronous in its action thread, but this does not make arbitrary shared dataset access thread-safe.
-
-## Errors and performance
-
-Opening, locating, converting, posting and applying updates can raise database exceptions. Velox boundaries often catch and log them, changing log status rather than allowing another event to catch the original exception. Check the operation's page and action log.
-
-`RecordCount` is not a universal cheap emptiness test; descendants can fetch or calculate records differently. Prefer the documented `Empty`/`IsEmpty`, `EOF`/`BOF` or query-view property for the specific type. Repeated `FieldByName` and conversion in large loops also adds work; retain a field reference only while the dataset structure and lifetime remain stable.
+Repeated `FieldByName` and conversion in large loops also adds work; retain a field reference only while the dataset structure and lifetime remain stable.
 
 ## Common mistakes
 
@@ -88,8 +79,3 @@ Opening, locating, converting, posting and applying updates can raise database e
 - **LinkedData** — selecting the view whose cursor drives map records.
 - **Map processing flow** — the enclosing insert/edit/post sequence.
 - **Testing values** — field and Variant null handling.
-
-## External references
-
-- [Free Pascal: TDataSet](https://www.freepascal.org/docs-html/fcl/db/tdataset.html) — compatibility overview; Velox uses Delphi dataset implementations and its own descendants.
-- [Embarcadero DocWiki: Data.DB.TDataSet](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TDataSet) — Delphi base dataset contract.

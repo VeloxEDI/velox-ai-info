@@ -11,7 +11,7 @@ keywords:
   - date
   - encoding
   - validation
-  - delphi
+  - object-pascal
 ---
 
 ```Delphi
@@ -20,11 +20,13 @@ function TryEncodeDate(Year, Month, Day: Word;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   EncodedDate: TDateTime;
 begin
+  // TryEncodeDate validates Gregorian year, month and day fields and assigns their midnight date only on success.
   if TryEncodeDate(2028, 2, 29, EncodedDate) then
     Value := EncodedDate
   else
@@ -60,13 +62,10 @@ end;
 Expected field-range failures return `False`. Unexpected Velox errors can still raise instead of returning `False`.
 
 ### Additional Technical Info
+
 `TryEncodeDate` validates a Gregorian year, month and day and, on success, writes the corresponding midnight `TDateTime`. It reports invalid input with `False` instead of raising the normal date-encoding conversion exception.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The modified PascalScript runtime registers a Velox adapter with the exact script signature above. That adapter delegates directly to installed Delphi 37.0 `System.SysUtils.TryEncodeDate`. The terminal selects the normal/leap-year month table, checks all ranges, accumulates preceding month lengths and converts the Gregorian ordinal to Delphi's day number.
+The terminal selects the normal/leap-year month table, checks all ranges, accumulates preceding month lengths and converts the Gregorian ordinal to day number.
 
 **Edge cases and quirks**
 
@@ -77,21 +76,12 @@ The modified PascalScript runtime registers a Velox adapter with the exact scrip
 
 **Side effects**
 
-Writes `Date` only on success. No global state or I/O is used.
-
-**Performance and concurrency**
-
-Constant bounded calendar arithmetic with no allocation or shared mutable state.
+Writes `Date` only on success.
 
 **Related entries**
 
 - [`EncodeDate`](EncodeDate.md) raises when the same fields are invalid.
 - [`TryEncodeDateTime`](TryEncodeDateTime.md) combines date and millisecond time validation.
 - [`IsValidDate`](IsValidDate.md) validates without producing an output value.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.TryEncodeDate`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TryEncodeDate)
-- [Free Pascal `TryEncodeDate`](https://www.freepascal.org/docs-html/rtl/sysutils/tryencodedate.html)
 
 <small>Created 2026-07-15</small>

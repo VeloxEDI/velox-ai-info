@@ -19,6 +19,7 @@ Function MinuteOf(const AValue: TDateTime): Word
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -61,34 +62,12 @@ A `Word` in the inclusive range 0 through 59.
 Use `MinuteOfTheDay`, `MinuteOfTheWeek`, `MinuteOfTheMonth` or `MinuteOfTheYear` when a larger calendar-relative index is required.
 
 ### Additional Technical Info
+
 `MinuteOf` returns the minute-within-hour component encoded in a `TDateTime`. It extracts a field from one value; it does not calculate elapsed minutes.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MinuteOf`. It calls `DecodeTime`, retains the minute output and discards the decoded hour, second and millisecond fields.
-
-**Side effects**
-
-None.
-
-**Errors**
-
-Velox does not catch or translate date/time decode exceptions.
-
-**Performance and concurrency**
-
-Constant-time component decoding with no external I/O or shared mutable state.
 
 **Related entries**
 
 - [`MinuteOfTheHour`](MinuteOfTheHour.md) is an exact alias.
 - [`MinuteOfTheDay`](MinuteOfTheDay.md) includes the encoded hour position.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MinuteOf`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MinuteOf)
-- [Free Pascal `MinuteOf`](https://www.freepascal.org/docs-html/rtl/dateutils/minuteof.html)
 
 <small>Created 2026-07-15</small>

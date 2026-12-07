@@ -23,8 +23,14 @@ mePlainText = 2
 ### Example
 
 ```Delphi
-procedure ConfigureSimpleMessage(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // MePlainText selects Velox's non-MIME message layout with a text body and optional legacy UUE or XXE attachments.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Encoding := mePlainText;
   Message.CharSet := 'utf-8';
   Message.Body.Text := 'Processing completed.';
@@ -36,9 +42,10 @@ end;
 `mePlainText` selects Velox's non-MIME message layout with a text body and optional legacy UUE or XXE attachments.
 
 ### Additional Technical Info
+
 `mePlainText` is the non-MIME layout member of [`TIdMessageEncoding`](../../Types/Enumerations/TIdMessageEncoding.md). It writes the main [`Body`](../../Classes/Mail/TIdMessage/Properties/Body.md) first, followed by optional legacy text or UUE/XXE attachment blocks.
 
-The name describes layout, not character encoding. The example explicitly selects UTF-8 separately. It is source-reviewed and is not executed by the documentation workflow.
+The name describes layout, not character encoding.
 
 **Assignment side effect**
 
@@ -78,10 +85,6 @@ On input, Indy selects `mePlainText` whenever `MIME-Version` is absent, even if 
 
 The constant itself does not raise. Assignment, charset conversion, message/attachment encoder lookup, attachment stream access and output I/O can fail. Header generation can normalize transfer fields before a later failure.
 
-**Performance and concurrency**
-
-Body and every part are written sequentially; binary attachments incur UUE/XXE expansion and I/O. Do not send/save or mutate a shared message concurrently.
-
 **Related entries**
 
 - [`meDefault`](meDefault.md) automatically selects this layout only when no parts exist.
@@ -89,7 +92,7 @@ Body and every part are written sequentially; binary attachments incur UUE/XXE e
 - [`TIdMessage.ContentTransferEncoding`](../../Classes/Mail/TIdMessage/Properties/ContentTransferEncoding.md) controls whole-body transfer encoding.
 - [`TIdMessage.Encoding`](../../Classes/Mail/TIdMessage/Properties/Encoding.md) documents selection and mutation behavior.
 
-**External references**
+**Further reading**
 
 - [RFC 5322, Internet Message Format body](https://www.rfc-editor.org/rfc/rfc5322.html#section-2.3)
 - [RFC 2045, MIME and content-transfer encoding](https://www.rfc-editor.org/rfc/rfc2045.html)

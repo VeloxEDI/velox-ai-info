@@ -15,12 +15,25 @@ procedure LoadFromStream(Stream: TStream);
 ### Example
 
 ```Delphi
-procedure LoadXmlBytes(Xml: TNativeXML; Source: TStream);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleXml: TNativeXML;
+  SampleSource: TStream;
 begin
-  if (Xml = nil) or (Source = nil) then Exit;
+  // Clears the document and parses a borrowed stream, with special absolute rewind and whole-stream buffering for detected binary XML.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  SampleSource := TMemoryStream.Create;
+  try
+    SampleSource.Size := 16;
+    SampleSource.Position := 0;
+    if (SampleXml = nil) or (SampleSource = nil) then Exit;
 
-  Source.Position := 0;
-  Xml.LoadFromStream(Source);
+    SampleSource.Position := 0;
+    SampleXml.LoadFromStream(SampleSource);
+  finally
+    SampleSource.Free;
+  end;
 end;
 ```
 
@@ -29,6 +42,7 @@ end;
 `LoadFromStream` clears the document and parses a borrowed stream, with special absolute rewind and whole-stream buffering for detected binary XML.
 
 ### Additional Technical Info
+
 `LoadFromStream` destructively replaces the document from a borrowed stream. It never frees `Stream`, but it advances and, on one path, rewinds its shared cursor.
 
 The method first clears the symbol table and owned root-node list. It then constructs a NativeXML parser using `cParserChunkSize = $100` (256 bytes); the source comment claiming 64K chunks is stale. Normal XML parsing begins from the supplied current Position and proceeds to its terminal parser position.
@@ -45,9 +59,7 @@ The operation is not transactional. Parser construction, malformed data, unsuppo
 
 The reviewed parser does not resolve an external DTD through files or the network, but it accepts DTD/entity structures and exposes no input-size, nesting-depth or node-count limit. Bound untrusted input before calling, and avoid concurrent stream or document access.
 
-The example is source-reviewed only; no stream was parsed.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream stream parser and binary detection lineage.
 - [W3C XML encoding detection](https://www.w3.org/TR/xml/#charencoding) - XML byte encoding rules.

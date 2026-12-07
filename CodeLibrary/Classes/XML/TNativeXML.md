@@ -15,11 +15,12 @@ TNativeXML = class(TComponent)
 ### Example
 
 ```Delphi
-procedure BuildOrderDocument;
+procedure ScriptEvent(var Value: variant);
 var
   Xml: TNativeXML;
   Order: TXMLNode;
 begin
+  // Owns a NativeXML document tree and provides destructive parsing, depth-first traversal, node creation and encoded serialization.
   Xml := TNativeXML.Create(nil);
   try
     Xml.Root.Name := 'Order';
@@ -43,9 +44,10 @@ The document owns nodes after they are in its root list or a container's child l
 [`NodeNew`](TNativeXML/Methods/NodeNew.md) and [`NodeNewText`](TNativeXML/Methods/NodeNewText.md) allocate an unattached element associated with this document. Attach it exactly once with a container's NodeAdd. If attachment never occurs, free it explicitly; after attachment, do not free it separately.
 
 ### Additional Technical Info
+
 `TNativeXML` is the document owner for Velox's vendored NativeXML tree. It owns attached root/child nodes, a shared UTF-8 symbol table and serialization settings. The scripting surface covers document creation/reset, file/stream/String loading, file/stream output, depth-first traversal, detached element factories and the first top-level [`Root`](TNativeXML/Properties/Root.md).
 
-This is a DOM-like component, not Delphi's `IXMLDocument`. It does not expose XPath, schemas, namespace-aware lookup, validation configuration or most NativeXML options. Names and values use the importer alias `UTF8String = AnsiString`; ASCII is stable, but scripts must preserve actual UTF-8 bytes for non-ASCII data.
+This is a DOM-like component, not `IXMLDocument`. It does not expose XPath, schemas, namespace-aware lookup, validation configuration or most NativeXML options. Names and values use the importer alias `UTF8String = AnsiString`; ASCII is stable, but scripts must preserve actual UTF-8 bytes for non-ASCII data.
 
 #### Initial and reset state
 
@@ -59,13 +61,7 @@ Loads clear the current tree before parsing and are nontransactional. Normal XML
 
 [`SaveToStream`](TNativeXML/Methods/SaveToStream.md) writes at the current destination cursor without truncating a stale tail. [`SaveToFile`](TNativeXML/Methods/SaveToFile.md) truncates before serialization. [`WriteToString`](TNativeXML/Methods/WriteToString.md) has a current importer/native return-type mismatch; use a stream for reliable output.
 
-#### Security and concurrency
-
-The reviewed load path contains no external-file/network entity resolver, but it accepts DTD structures and exposes no depth, node-count or byte quota. Apply upstream size/complexity limits to untrusted XML. The object is mutable, unsynchronized and not thread-safe. Parsing, saving and tree changes can all leave partial state on exception.
-
-The example is source-reviewed only; no XML object was created.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream vendor source lineage.
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - XML document, encoding and well-formedness rules.

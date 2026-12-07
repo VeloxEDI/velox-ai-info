@@ -19,6 +19,7 @@ Function IsValidTime(const AHour, AMinute, ASecond, AMilliSecond: Word): Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -60,34 +61,18 @@ end;
 Use the result as the documented field or date predicate only. It does not establish a timezone, business calendar or input provenance.
 
 ### Additional Technical Info
-`IsValidTime` validates hour, minute, second and millisecond fields, including DateUtils' exact 24:00 special case.
 
-The example is fictional and source-reviewed. It is deterministic for the supplied fields. It was not executed by the documentation workflow.
+It is deterministic for the supplied fields.
 
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.IsValidTime`. It accepts the ordinary ranges hour 0–23, minute 0–59, second 0–59 and millisecond 0–999. A second branch accepts hour 24 only when every smaller field is zero.
-
-**Side effects**
-
-None.
+A second branch accepts hour 24 only when every smaller field is zero.
 
 **Errors**
 
-There is no wrapper exception handling. Ordinary out-of-range `Word` fields return `False` rather than raising.
-
-**Performance and concurrency**
-
-Constant-time field decoding or comparison with no external I/O. The routine uses no shared mutable state.
+Ordinary out-of-range `Word` fields return `False` rather than raising.
 
 **Related entries**
 
 - [`IsValidDateTime`](IsValidDateTime.md) combines this result with Gregorian date validation.
 - [`EncodeTime`](EncodeTime.md) constructs ordinary time values but does not accept the 24:00 validation special case.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.IsValidTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.IsValidTime)
-- [Free Pascal `IsValidTime`](https://www.freepascal.org/docs-html/rtl/dateutils/isvalidtime.html)
 
 <small>Created 2026-07-15</small>

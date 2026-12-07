@@ -15,11 +15,23 @@ property Names[Index: Integer]: string read;
 ### Example
 
 ```Delphi
-procedure ReadFirstName(const Items: TStringList; var Name: string);
+procedure ScriptEvent(var Value: variant);
+var
+  Items: TStringList;
+  Name: string;
 begin
-  Items.NameValueSeparator := '=';
-  if Items.Count > 0 then
-    Name := Items.Names[0];
+  // Names returns the text before the first NameValueSeparator at an indexed entry, or an empty string when no separator exists.
+  Items := TStringList.Create;
+  try
+    Items.Add('Ready');
+    Name := 'Order';
+    Items.NameValueSeparator := '=';
+    if Items.Count > 0 then
+      Name := Items.Names[0];
+    Value := Name;
+  finally
+    Items.Free;
+  end;
 end;
 ```
 
@@ -32,21 +44,15 @@ end;
 - Use [`IndexOfName`](../Methods/IndexOfName.md) or [`Values`](Values.md) for name-based lookup.
 
 ### Additional Technical Info
-`Names` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). It is a parsed view of [`Strings[Index]`](Strings.md), not separate stored metadata.
 
-#### Source-backed behaviour
+`Names` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). It is a parsed view of [`Strings[Index]`](Strings.md), not separate stored metadata.
 
 The installed getter reads the indexed string, finds the first [`NameValueSeparator`](NameValueSeparator.md) with `AnsiPos`, and returns everything before it. If no separator occurs, the result is empty. Later separator characters remain in the value portion.
 
-Index validation comes from the concrete string getter. A leading separator produces an empty name. Whitespace is not trimmed, case is not changed and duplicate names are permitted.
+A leading separator produces an empty name.
 
 #### Related members
 
 [`ValueFromIndex`](ValueFromIndex.md) extracts the corresponding value. [`NameValueSeparator`](NameValueSeparator.md) controls the split.
-
-#### Official RTL references
-
-- [Embarcadero: TStrings.Names](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.Names)
-- [Free Pascal: TStrings.Names](https://www.freepascal.org/docs-html/rtl/classes/tstrings.names.html)
 
 <small>Created 2026-07-15</small>

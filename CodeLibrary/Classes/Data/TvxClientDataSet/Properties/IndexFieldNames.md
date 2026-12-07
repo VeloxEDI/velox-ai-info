@@ -13,12 +13,15 @@ property IndexFieldNames: string read write
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // IndexFieldNames gets or sets an ascending case-sensitive client-dataset sort defined by ordered semicolon-separated field names.
   DATA1.IndexFieldNames := 'CustomerCode;DocumentDate';
   DATA1.First;
   Value := DATA1.IndexFieldNames;
+  // Sorts ascending by CustomerCode then DocumentDate and explicitly selects the first row.
 end;
 ```
 
@@ -35,9 +38,8 @@ Set once before deterministic traversal where possible. Use semicolons, not the 
 Missing/unsupported fields, too many key fields, pending-edit validation, provider fetch, sort/index creation, aggregate/buffer work or events can raise. A large sort can allocate and take material time. It does not edit record values or commit externally.
 
 ### Additional Technical Info
-`IndexFieldNames` is the inherited client-dataset property explicitly exposed by Velox. It creates/selects a runtime sort from ordered field names separated by semicolons.
 
-The example sorts ascending by CustomerCode then DocumentDate and explicitly selects the first row. It is source-reviewed and was not executed by the documentation workflow.
+`IndexFieldNames` is the inherited client-dataset property explicitly exposed by Velox. It creates/selects a runtime sort from ordered field names separated by semicolons.
 
 **Declaration and syntax**
 
@@ -52,14 +54,5 @@ On an active dataset, the setter enters browse mode (which can post a pending ed
 The current logical record may be resynchronised, but its numeric RecordPosition and all subsequent traversal order can change. Do not retain sequence positions across this assignment; call First/Locate or use a business key after sorting.
 
 On an inactive dataset, the requested value/mode is stored for later activation without an immediate sort or field validation against an open cursor.
-
-**Performance and concurrency**
-
-Building/switching the index depends on record count and key width; subsequent ordered access can be faster. The index/cursor is shared mutable state and unsynchronised.
-
-**External references**
-
-- [Embarcadero DocWiki: `TCustomClientDataSet.IndexFieldNames`](https://docwiki.embarcadero.com/Libraries/Florence/en/Datasnap.DBClient.TCustomClientDataSet.IndexFieldNames) - authoritative syntax, ordering and IndexName/grouping limits.
-- [Embarcadero DocWiki: `TClientDataSet`](https://docwiki.embarcadero.com/Libraries/Florence/en/Datasnap.DBClient.TClientDataSet) - in-memory index/cursor context.
 
 <small>Created 2026-07-15</small>

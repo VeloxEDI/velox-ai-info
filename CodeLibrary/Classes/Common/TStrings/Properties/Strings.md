@@ -15,10 +15,19 @@ property Strings[Index: Integer]: string read write; default;
 ### Example
 
 ```Delphi
-procedure NormaliseFirst(const Items: TStringList);
+procedure ScriptEvent(var Value: variant);
+var
+  Items: TStringList;
 begin
-  if Items.Count > 0 then
-    Items.Strings[0] := 'Normalised';
+  // Strings gets or replaces the string at a zero-based index through the string list's default indexed property.
+  Items := TStringList.Create;
+  try
+    Items.Add('Ready');
+    if Items.Count > 0 then
+      Items.Strings[0] := 'Normalised';
+  finally
+    Items.Free;
+  end;
 end;
 ```
 
@@ -31,21 +40,15 @@ end;
 - Saved indexes can become stale after any insertion, deletion, move or sort.
 
 ### Additional Technical Info
+
 `Strings` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). Because it is the default property, `Items[0]` and `Items.Strings[0]` are equivalent in script.
 
-#### Source-backed behaviour
+The base write accessor preserves the current object reference, deletes the entry and reinserts the new text at the same index; that multi-step path can be partially destructive. `TStringList` overrides the setter with an in-place text assignment, bounds checks and notifications, but rejects all string replacement when `Sorted=True` to protect ordering.
 
-The read accessor is abstract in `TStrings`. The base write accessor preserves the current object reference, deletes the entry and reinserts the new text at the same index; that multi-step path can be partially destructive. `TStringList` overrides the setter with an in-place text assignment, bounds checks and notifications, but rejects all string replacement when `Sorted=True` to protect ordering.
-
-Valid indexes are `0..Count-1`. Assigning text containing [`NameValueSeparator`](NameValueSeparator.md) makes it visible through the name/value properties but does not create separate storage.
+Assigning text containing [`NameValueSeparator`](NameValueSeparator.md) makes it visible through the name/value properties but does not create separate storage.
 
 #### Related members
 
 [`Objects`](Objects.md) is the paired association. [`Add`](../Methods/Add.md), [`Insert`](../Methods/Insert.md) and [`Delete`](../Methods/Delete.md) change the indexed set.
-
-#### Official RTL references
-
-- [Embarcadero: TStrings.Strings](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.Strings)
-- [Free Pascal: TStrings.Strings](https://www.freepascal.org/docs-html/rtl/classes/tstrings.strings.html)
 
 <small>Created 2026-07-15</small>

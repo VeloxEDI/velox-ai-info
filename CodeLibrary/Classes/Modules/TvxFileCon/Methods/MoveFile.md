@@ -13,6 +13,7 @@ function MoveFile(const aDestPath: String; aDestName: String): Boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -42,18 +43,15 @@ Those mutations occur even when lock waiting timed out or `MoveFileEx` failed. T
 
 `True` is not proof of movement for the early no-op case, and file movement is not rolled back with later action/database failure. Unique selection is a check-then-move race.
 
-**Security and concurrency**
-
-Explicit names are not sanitised/tagged/root-restricted. Cross-volume moves may copy then delete under Windows semantics and can be slow or partially exposed to external observers. Use trusted roots, one action thread and explicit postconditions where correctness is critical.
-
 ### Additional Technical Info
+
 `MoveFile` moves [`CurrentFileName`](../Properties/CurrentFileName.md) to `aDestPath`, using optional naming and overwrite/uniqueness policy.
 
 **Name, directory and Windows flags**
 
 Name precedence is explicit `aDestName`, otherwise tag-processed/consumed [`NewFileName`](../Properties/NewFileName.md), otherwise current basename. Only the pending-name branch extracts a basename. The destination directory is created if necessary.
 
-Velox waits up to 30 seconds for the source lock, then calls Windows `MoveFileEx` with `MOVEFILE_COPY_ALLOWED`. If the non-script-visible unique option is false it also enables replacement; otherwise it selects a GUID-suffixed free name. `MOVEFILE_WRITE_THROUGH` is deliberately not used.
+Velox waits up to 30 seconds for the source lock, then calls Windows `MoveFileEx` with `MOVEFILE_COPY_ALLOWED`. If the non-unique option is false it also enables replacement; otherwise it selects a GUID-suffixed free name. `MOVEFILE_WRITE_THROUGH` is deliberately not used.
 
 **Result and failure handling**
 
@@ -65,7 +63,7 @@ Filesystem errors are caught/logged and the method returns shared `Log.Status`. 
 - [`DoMoveToAudit`](../Properties/DoMoveToAudit.md) — latch disabled after every attempted move.
 - [`CurrentFileName`](../Properties/CurrentFileName.md) — updated even on failed attempts.
 
-**External references**
+**Further reading**
 
 - [Microsoft Learn: `MoveFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw)
 

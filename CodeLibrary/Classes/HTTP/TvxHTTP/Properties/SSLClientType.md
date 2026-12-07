@@ -13,9 +13,11 @@ property SSLClientType: TvxSSLClientType read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Set the minimum TLS version for requests using the local HTTP client.
   Http.SSLClientType := fstTLS12;
   Http.Get('https://api.example.invalid/v1/status');
   Value := Http.Response.ResponseCode;
@@ -32,7 +34,7 @@ Set this property before the request. The default `fstAuto` permits TLS 1.2 or l
 
 The local proxy selection also considers the SSL client type. Changing the property applies to subsequent requests and preserves existing authentication state.
 
-**External references**
+**Further reading**
 
 - [RFC 9325: Recommendations for Secure Use of TLS and DTLS](https://www.rfc-editor.org/rfc/rfc9325)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)

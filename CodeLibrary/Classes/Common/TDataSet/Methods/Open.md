@@ -15,8 +15,14 @@ procedure Open;
 ### Example
 
 ```Delphi
-procedure EnsureOpen(const Data: TvxClientDataSet);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
 begin
+  // Open activates the dataset and, for TvxClientDataSet, materialises provider data into its client buffer.
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
   if not Data.Active then
     Data.Open;
 end;
@@ -31,9 +37,8 @@ end;
 - Repeated Open while already Active is a no-op through the property equality check.
 
 ### Additional Technical Info
-`Open` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). It is equivalent to assigning [`Active := True`](../Properties/Active.md).
 
-#### Source-backed behaviour
+`Open` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). It is equivalent to assigning [`Active := True`](../Properties/Active.md).
 
 Base `TDataSet.Open` only sets Active. The modified active setter runs before-open, opens/initializes the descendant cursor and fields/buffers, enters browse state and runs after-open, cleaning up back to inactive on incomplete open.
 
@@ -42,10 +47,5 @@ Base `TDataSet.Open` only sets Active. The modified active setter runs before-op
 #### Related members
 
 [`Close`](Close.md) deactivates and releases buffers. [`RecordCount`](../Properties/RecordCount.md) describes materialized count.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.Open](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Open)
-- [Free Pascal: TDataSet.Open](https://www.freepascal.org/docs-html/fcl/db/tdataset.open.html)
 
 <small>Created 2026-07-15</small>

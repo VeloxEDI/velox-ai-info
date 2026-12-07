@@ -13,9 +13,11 @@ procedure Get(const aURL: string);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Sends a synchronous bodyless GET request through the configured Velox HTTP client and captures response content and metadata for inspection.
   Http.Header['Accept'] := 'application/json';
   Http.Get('https://api.example.invalid/v1/status');
 
@@ -31,6 +33,7 @@ end;
 Sends a synchronous bodyless GET request through the configured Velox HTTP client and captures response content and metadata for inspection.
 
 ### Additional Technical Info
+
 `Get` selects `hmGet`, stores `aURL`, and performs a synchronous Indy GET. It sends no request body. Any pending [`Content`](../Properties/Content.md) is ignored for the request and then normally cleared during finalisation.
 
 The method returns no value. A completed call places response bytes in [`Response.Content`](../../TvxHTTPResponse/Properties/Content.md), rewinds that stream, and exposes status, headers and decoded views through [`Response`](../Properties/Response.md). HTTP error statuses normally remain inspectable rather than raising because Velox enables protocol-error content. Operational failures still raise.
@@ -41,7 +44,7 @@ GET is defined as safe and idempotent at the protocol level, but the remote serv
 
 Requests use the Velox process’s network access. Select a trusted destination and check the [TLS client settings](../Properties/SSLClientType.md) when diagnosing an HTTPS failure.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 section 9.3.1: GET](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.1)
 - [RFC 9110 section 9.2.1: Safe Methods](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1)

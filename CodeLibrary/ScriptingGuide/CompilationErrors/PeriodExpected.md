@@ -40,7 +40,7 @@ type
 
 Velox enables `icAllowNoBegin` and `icAllowNoEnd`, so ordinary event scripts made only of procedure declarations do not need an artificial outer `begin..end.` block. The final-period branch matters only when that source form is present.
 
-## Correction procedure
+## How to fix it
 
 1. Determine whether the parser is reading a range, class/member expression, default property or final `end`.
 2. Use `..` between a range's lower and upper bounds.
@@ -61,9 +61,3 @@ Velox enables `icAllowNoBegin` and `icAllowNoEnd`, so ordinary event scripts mad
 - `Not an array property` - a host import nominated a scalar property as the default.
 - `Unknown Property` - the host default-property name is not registered.
 - `Closing square bracket (']') expected` - an array range was opened but not closed.
-
-## External references
-
-- [Free Pascal: Symbols](https://www.freepascal.org/docs-html/ref/refse1.html)
-- [Free Pascal: Programs, units and blocks](https://www.freepascal.org/docs-html/ref/refch16.html)
-- [Embarcadero DocWiki: Programs and Units (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Programs_and_Units_%28Delphi%29)

@@ -13,9 +13,11 @@ procedure Next
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Advances the shared directory cursor to the next matching entry and collapses both end-of-search and OS failure to Exists false.
   Files.Search('C:\VeloxExamples\Inbound', '*.txt', 0);
   try
     if Files.Exists then
@@ -46,11 +48,10 @@ When no further entry exists, `Exists` becomes false. The method does not call `
 The Velox error code is not exposed and no enumeration exception is raised by this function. Errors from later property/list code remain independent and can still raise.
 
 ### Additional Technical Info
+
 `Next` moves the helper's one shared directory enumeration to its next matching entry.
 
-**Implementation**
-
-The method passes the stored `TSearchRec` directly to Delphi `System.SysUtils.FindNext`. It sets `Exists` to true only when that call returns zero; every other return sets it false. Delphi delegates to Windows `FindNextFileW` and retains the filter established by `Search`.
+It sets `Exists` to true only when that call returns zero; every other return sets it false.
 
 **Edge cases and quirks**
 
@@ -63,9 +64,7 @@ The method passes the stored `TSearchRec` directly to Delphi `System.SysUtils.Fi
 
 The object's search record and `Exists` flag change. No file is modified.
 
-**Performance and concurrency**
-
-Each call is one synchronous OS enumeration step. The shared record has no lock; concurrent or re-entrant calls can skip entries, close the wrong sequence or expose mismatched metadata.
+The shared record has no lock; concurrent or re-entrant calls can skip entries, close the wrong sequence or expose mismatched metadata.
 
 **Related entries**
 
@@ -73,10 +72,8 @@ Each call is one synchronous OS enumeration step. The shared record has no lock;
 - [`GetFilenames`](GetFilenames.md) repeatedly consumes `Next` into a list.
 - [`Count`](../Properties/Count.md) repeatedly consumes `Next` and then restarts the search.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `System.SysUtils.FindNext`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FindNext)
-- [Free Pascal: `FindNext`](https://www.freepascal.org/docs-html/rtl/sysutils/findnext.html)
 - [Microsoft Learn: `FindNextFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findnextfilew)
 
 <small>Created 2026-07-15</small>

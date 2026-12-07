@@ -19,6 +19,7 @@ Function ModifiedJulianDateToDateTime(const AValue: Double): TDateTime
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -49,45 +50,28 @@ The corresponding proleptic-Gregorian `TDateTime`, rounded to Velox's millisecon
 
 **Errors**
 
-An unencodable or non-finite input raises `EConvertError` through the Julian-date Velox. Velox does not catch or translate it.
+An unencodable or non-finite input raises `EConvertError` through the Julian-date Velox.
 
 **Usage notes**
 
 Do not pass an ordinary Julian date without first accounting for the 2,400,000.5 offset and its noon boundary.
 
 ### Additional Technical Info
-`ModifiedJulianDateToDateTime` converts a Modified Julian date number to Delphi's encoded `TDateTime` representation. An integer Modified Julian date changes at midnight rather than at the noon boundary used by an ordinary Julian date.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`ModifiedJulianDateToDateTime` converts a Modified Julian date number to encoded `TDateTime` representation. An integer Modified Julian date changes at midnight rather than at the noon boundary used by an ordinary Julian date.
 
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.ModifiedJulianDateToDateTime`. It adds the fixed offset 2,400,000.5 and delegates to `JulianDateToDateTime`. That terminal derives a Gregorian date, shifts the Julian noon boundary to midnight, converts the fraction to milliseconds and raises when the date cannot be encoded.
+It adds the fixed offset 2,400,000.5 and delegates to `JulianDateToDateTime`. That terminal derives a Gregorian date, shifts the Julian noon boundary to midnight, converts the fraction to milliseconds and raises when the date cannot be encoded.
 
 **Edge cases and quirks**
 
 - Fractional input is reduced to millisecond resolution; finer precision is rounded by the Julian conversion chain.
-- The supported result is limited by Delphi's encodable year range, 1 through 9999. A mathematically valid Julian number outside that range still fails.
+- The supported result is limited by encodable year range, 1 through 9999. A mathematically valid Julian number outside that range still fails.
 - Large `Double` values lose fractional precision before conversion.
-- The Free Pascal reference is not behaviourally interchangeable: its published documentation states that its corresponding routine is not implemented and raises. Current Velox uses the installed Delphi implementation, which is implemented.
 - The returned `TDateTime` is untagged; callers must carry the intended astronomical or UTC convention separately.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time floating-point and calendar arithmetic with no external I/O or shared mutable state.
 
 **Related entries**
 
 - [`JulianDateToDateTime`](JulianDateToDateTime.md) accepts the full Julian date number with a noon integer boundary.
 - `DateTimeToModifiedJulianDate` performs the inverse conversion.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.ModifiedJulianDateToDateTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.ModifiedJulianDateToDateTime)
-- [Free Pascal `ModifiedJulianDateToDateTime`](https://www.freepascal.org/docs-html/rtl/dateutils/modifiedjuliandatetodatetime.html)
 
 <small>Created 2026-07-15</small>

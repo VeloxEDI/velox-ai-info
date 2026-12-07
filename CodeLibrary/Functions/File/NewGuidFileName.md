@@ -18,11 +18,13 @@ Function NewGuidFileName : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
   Value := NewGuidFileName;
   // Shape: 6F9619FF-8B86-D011-B42D-00C04FC964FF
+  // Uses an illustrative GUID shape.
 end;
 ```
 
@@ -43,22 +45,17 @@ Normally a 36-character string containing 32 uppercase hexadecimal digits and fo
 
 **Errors**
 
-No routine success/failure value is exposed. Conversion/allocation or unexpected runtime failures can propagate; Velox `HResult` is not checked by Velox.
+No routine success/failure value is exposed.
 
 **Usage notes**
 
 Append an extension/path explicitly and create the actual file atomically when exclusive ownership matters. Do not use the value as a security token.
 
 ### Additional Technical Info
+
 `NewGuidFileName` requests a new GUID and returns its conventional uppercase hyphenated text without the surrounding braces. Despite the name, it creates no file and returns no directory or extension.
 
-The example uses an illustrative GUID shape. It is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-`vxFiles.NewGuidFileName` calls `vxCommon.NewGuidString`, which calls `NewGuid`, then installed Delphi `GUIDToString`. It removes the first and last characters with `Copy`, converting the normal `{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}` result to brace-free form. Installed Delphi formatting uses uppercase hexadecimal.
-
-`vxCommon.NewGuid` calls `CreateGUID(Result)` but ignores the returned `HResult`, so this public function has no explicit GUID-generation failure result or check.
+It removes the first and last characters with `Copy`, converting the normal `{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}` result to brace-free form.
 
 **Edge cases and quirks**
 
@@ -71,20 +68,10 @@ The example uses an illustrative GUID shape. It is source-reviewed and was not e
 
 No file-system change. A GUID request is made to the operating system.
 
-**Performance and concurrency**
-
-Constant-size GUID generation and a fixed 36-character result. Safe for ordinary concurrent calls, but no returned path is reserved.
-
 **Related entries**
 
 - [`AppendIdFilename`](AppendIdFilename.md) inserts the same brace-free GUID style before an extension.
 - [`MakeUniqueFilename`](MakeUniqueFilename.md) returns a GUID-suffixed candidate only when the preferred file exists.
 - [`TempFileName`](TempFileName.md) actually creates an empty temporary file and returns its path.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.CreateGUID`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.CreateGUID)
-- [Embarcadero `System.SysUtils.GUIDToString`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.GUIDToString)
-- [Free Pascal `CreateGUID`](https://www.freepascal.org/docs-html/rtl/sysutils/createguid.html) and [Free Pascal `GUIDToString`](https://www.freepascal.org/docs-html/rtl/sysutils/guidtostring.html) - compatible API context; installed Delphi source defines Velox's exact formatting.
 
 <small>Created 2026-07-15</small>

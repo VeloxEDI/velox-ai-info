@@ -1,6 +1,6 @@
 ---
 title: "MoreThanValue"
-description: "Tests whether one Extended value orders above another after Delphi's default-tolerance comparison."
+description: "MoreThanValue tests whether one Extended value orders above another after Velox's default-tolerance comparison."
 sidebar_position: 23
 classification: public
 status: review-required
@@ -19,10 +19,13 @@ Function MoreThanValue( const A, B : Extended): Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // MoreThanValue tests whether one Extended value orders above another after Velox's default-tolerance comparison.
   Value := MoreThanValue(10.25, 10.0);
+  // Returns True.
 end;
 ```
 
@@ -54,15 +57,10 @@ Finite, infinite and `NaN` operands have no expected exception path. A caller va
 Use this function when approximate numeric ordering is intentional. Use a finite-value check plus a direct comparison when IEEE exceptional values or exact ordering must be handled explicitly.
 
 ### Additional Technical Info
-`MoreThanValue` returns the greater-than branch of Delphi's tolerance-aware `Extended` comparison. It is not the same as the raw Pascal `A > B` operator near the calculated tolerance boundary.
 
-The example returns `True`. It is source-reviewed and is not executed by the documentation workflow.
+`MoreThanValue` returns the greater-than branch of tolerance-aware `Extended` comparison. It is not the same as the raw Pascal `A > B` operator near the calculated tolerance boundary.
 
-**Implementation**
-
-`vxCommonNumber.MoreThanValue` calls the `Extended` overload of `System.Math.CompareValue(A, B)` and tests whether the result is Delphi's `GreaterThanValue` relationship (named `MoreThan` by the wrapper's imported constants).
-
-`CompareValue` first calls `SameValue`. With the default `Epsilon = 0`, current Delphi source calculates:
+`CompareValue` first calls `SameValue`.
 
 ```text
 Epsilon = max(min(abs(A), abs(B)) * ExtendedResolution,
@@ -75,17 +73,9 @@ It returns equal when the absolute difference is within that inclusive boundary,
 
 - The default tolerance and therefore a boundary result can differ between Win32 and Win64.
 - `NaN` is not same and `<` is false. Current `CompareValue` therefore selects its greater branch for `NaN` in either operand, so this wrapper returns `True`. Validate finiteness before comparing untrusted numeric data.
-- Equal same-signed infinities subtract to `NaN`, are not same and also reach the greater branch; `MoreThanValue(+Infinity, +Infinity)` is `True` in the current implementation.
+- Equal same-signed infinities subtract to `NaN`, are not same and also reach the greater branch; `MoreThanValue(+Infinity, +Infinity)` is `True` in Velox.
 - Opposite infinities with default epsilon can calculate an infinite tolerance and compare as same, so neither direction is reliably a mathematical greater-than test.
 - Near-zero values can compare as same because the tolerance never falls below `ExtendedResolution`.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-The operation is constant-time, allocates no managed data and uses no shared mutable state.
 
 **Related entries**
 
@@ -93,10 +83,5 @@ The operation is constant-time, allocates no managed data and uses no shared mut
 - [`CompareValue`](CompareValue.md) exposes the three relationship results.
 - [`LessThanValue`](LessThanValue.md) tests the opposite default-tolerance relationship.
 - [`SameValue`](SameValue.md) tests the equal branch directly.
-
-**External references**
-
-- [Embarcadero `System.Math.CompareValue`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Math.CompareValue)
-- [Free Pascal `CompareValue`](https://www.freepascal.org/docs-html/rtl/math/comparevalue.html) - compatibility context; current Delphi `Extended` source and constants define Velox's exact exceptional-value results.
 
 <small>Created 2026-07-15</small>

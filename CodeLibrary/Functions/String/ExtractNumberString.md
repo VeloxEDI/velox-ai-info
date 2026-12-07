@@ -19,10 +19,15 @@ Function ExtractNumberString(const S: string): String
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := ExtractNumberString('NZD -1,234.50'); // '-1234.50'
+  // Use the text from the incoming record.
+  InputText := 'NZD -1,234.50';
+  Value := ExtractNumberString(InputText); // '-1234.50'
 end;
 ```
 
@@ -38,9 +43,10 @@ end;
 | Result | `String` | Retained characters in source order, or `''`. No numeric conversion is performed. |
 
 ### Additional Technical Info
+
 `ExtractNumberString` scans `S` and constructs a number-like string from selected ASCII characters. It retains every digit, the first dot, and one plus or minus sign only if no character has yet been retained. Everything else is discarded.
 
-It does **not** guarantee that the result is syntactically valid or that it represents the intended number. The example is fictional and source-reviewed only.
+It does **not** guarantee that the result is syntactically valid or that it represents the intended number.
 
 **Retention rules**
 

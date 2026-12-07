@@ -15,9 +15,15 @@ ftExtended = 45
 ### Example
 
 ```Delphi
-function IsExtendedFloat(Field: TField): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Field: TField;
 begin
-  Result := Field.DataType = ftExtended;
+  // Check the field type before reading this field from the current record.
+  if not DATA1.Active then Exit;
+  Field := DATA1.FindField('Payload');
+  if Field = nil then Exit;
+  Value := Field.DataType = ftExtended;
 end;
 ```
 
@@ -26,10 +32,9 @@ end;
 `ftExtended` identifies an Extended floating field whose effective precision and storage depend on platform, field class and provider.
 
 ### Additional Technical Info
-`ftExtended` is declaration ordinal 45 of [`TFieldType`](../../Types/Enumerations/TFieldType.md). It identifies the Extended floating family, but Delphi's effective Extended precision differs by target platform and a database/provider may map it through another representation.
+
+`ftExtended` is declaration ordinal 45 of [`TFieldType`](../../Types/Enumerations/TFieldType.md). It identifies the Extended floating family, but effective Extended precision differs by target platform and a database/provider may map it through another representation.
 
 It is binary floating point: many decimal fractions are approximate, NaN/Infinity/provider support varies, and exact equality/money/decimal identifiers are unsafe uses. Preserve the source schema and actual field class rather than assuming the enum guarantees wider-than-Double storage.
-
-The example only inspects metadata and was source-reviewed; no floating calculation/dataset/database/runtime/image test ran.
 
 <small>Created 2026-07-15</small>

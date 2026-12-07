@@ -18,6 +18,7 @@ Procedure BreakString(S: string; const aSep: string; var Head, Tail: string)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -44,9 +45,8 @@ end;
 The procedure returns no value and overwrites both output variables on every call.
 
 ### Additional Technical Info
-`BreakString` splits `S` at the first exact occurrence of `aSep`. The separator itself is discarded. Text before it is written to `Head`, and text after the complete separator is written to `Tail`.
 
-The example is fictional and source-reviewed only.
+`BreakString` splits `S` at the first exact occurrence of `aSep`. The separator itself is discarded. Text before it is written to `Head`, and text after the complete separator is written to `Tail`.
 
 **Exact results**
 
@@ -58,7 +58,7 @@ The example is fictional and source-reviewed only.
 | `'ABC'`, separator `'='` | `'ABC'` | `''` |
 | `'ABC'`, empty separator | `'ABC'` | `''` |
 
-The implementation uses Delphi `Pos`, `Copy` and `Length`. Matching is literal, case-sensitive and not aware of quoting, escaping, regular expressions or token boundaries. Only the first match is used; subsequent separators stay in `Tail`.
+Matching is literal, case-sensitive and not aware of quoting, escaping, regular expressions or token boundaries. Only the first match is used; subsequent separators stay in `Tail`.
 
 Use [`BreakStringTail`](BreakStringTail.md) when a missing separator should leave the original text in `Tail` instead. Use [`BreakStringLast`](BreakStringLast.md) only for a single-character delimiter when the last occurrence is required.
 

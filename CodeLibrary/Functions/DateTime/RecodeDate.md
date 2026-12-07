@@ -19,6 +19,7 @@ Function RecodeDate(const AValue: TDateTime; const AYear, AMonth, ADay: Word): T
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -55,20 +56,17 @@ A newly encoded `TDateTime` containing the resolved date and the original encode
 
 **Errors**
 
-An invalid resolved date or time raises `EConvertError`. The message uses process-wide `FormatSettings`, so punctuation is locale-dependent. Velox does not catch or translate the exception.
+An invalid resolved date or time raises `EConvertError`. The message uses process-wide `FormatSettings`, so punctuation is locale-dependent.
 
 **Usage notes**
 
 Validate or catch the conversion when replacement fields come from external data. Use `IncMonth` when the business rule is a calendar offset rather than explicit field replacement.
 
 ### Additional Technical Info
+
 `RecodeDate` replaces the year, month and day fields of an encoded value and preserves its hour, minute, second and millisecond fields. Each supplied date field can also use DateUtils' numeric leave-as-is sentinel.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.RecodeDate`. It delegates to `RecodeDateTime`, supplying the three arguments for date fields and the internal `RecodeLeaveFieldAsIs` value for all four time fields. The shared terminal decodes the base, replaces non-sentinel fields, calls `TryEncodeDateTime`, and raises `InvalidDateTimeError` when the resolved combination cannot be encoded.
+It delegates to `RecodeDateTime`, supplying the three arguments for date fields and the internal `RecodeLeaveFieldAsIs` value for all four time fields. The shared terminal decodes the base, replaces non-sentinel fields, calls `TryEncodeDateTime`, and raises `InvalidDateTimeError` when the resolved combination cannot be encoded.
 
 **Edge cases and quirks**
 
@@ -82,19 +80,10 @@ The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.RecodeDate`
 
 None on success. The failure path reads global locale separators when formatting its exception message.
 
-**Performance and concurrency**
-
-Constant-time decoding, field replacement and encoding. Successful calls use no shared mutable state; concurrent changes to global `FormatSettings` can affect failure-message text.
-
 **Related entries**
 
 - [`RecodeDateTime`](RecodeDateTime.md) exposes all seven replacement fields.
 - [`RecodeDay`](RecodeDay.md) changes only the day-of-month field.
 - [`IncMonth`](IncMonth.md) performs calendar movement with month-end clamping.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.RecodeDate`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.RecodeDate)
-- [Free Pascal `RecodeDate`](https://www.freepascal.org/docs-html/rtl/dateutils/recodedate.html)
 
 <small>Created 2026-07-15</small>

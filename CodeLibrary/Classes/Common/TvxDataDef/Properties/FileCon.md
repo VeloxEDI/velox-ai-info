@@ -17,9 +17,16 @@ property FileCon: TvxFileCon read;
 ### Example
 
 ```Delphi
-function RequireFileConnection(const Data: TvxFileDef): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxFileDef;
 begin
-  Result := False;
+  // This helper returns False after logging failure. The calling event must check the result and Exit before doing further work; an Exit inside the helper does not exit its caller. Follow mandatory script failure handling.
+  // Read the data definition's owned file-connection object, which exists before and independently of a successful configured-module load.
+  // Use this in a Map with a file source Definition.
+  Data := Source;
+  if Data = nil then Exit;
+  Value := False;
   if Data = nil then
   begin
     LogError('No data definition is available.');
@@ -30,11 +37,9 @@ begin
     LogError('No file-connection object is available.');
     Exit;
   end;
-  Result := True;
+  Value := True;
 end;
 ```
-
-This helper returns `False` after logging failure. The calling event must check the result and `Exit` before doing further work; an `Exit` inside the helper does not exit its caller. Follow [mandatory script failure handling](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md).
 
 ### Usage
 
@@ -45,15 +50,14 @@ This helper returns `False` after logging failure. The calling event must check 
 - File operations through the returned object have their documented filesystem and logging effects.
 
 ### Additional Technical Info
-`FileCon` exposes the `TvxFileCon` object owned by a data definition. It is most relevant to file definitions; database-only definitions can still own the base object.
 
-#### Source-backed behaviour
+`FileCon` exposes the `TvxFileCon` object owned by a data definition. It is most relevant to file definitions; database-only definitions can still own the base object.
 
 `TvxDataDef.Create` constructs `FFileCon := TvxFileCon.Create(Self)`, and this property returns that field directly. The object therefore normally exists even when no file-connection GUID is configured and before `SetFileConnection` has loaded a module into it.
 
-Native `SetFileConnection` rejects an empty configured GUID, otherwise loads that module into the existing object and records success separately in `FileConLoaded`. That state property is not registered on this script surface. Consequently, non-nil does not prove that `ModuleLoaded` is true or that paths and behaviours came from the intended saved File Connection.
+Native `SetFileConnection` rejects an empty configured GUID, otherwise loads that module into the existing object and records success separately in `FileConLoaded`.
 
-Reset keeps the object but resets its runtime state. The data definition owns its lifetime; retaining it after the owner is freed is unsafe.
+The data definition owns its lifetime; retaining it after the owner is freed is unsafe.
 
 #### Related entries
 

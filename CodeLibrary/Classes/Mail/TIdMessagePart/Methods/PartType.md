@@ -15,8 +15,16 @@ function PartType: TIdMessagePartType;
 ### Example
 
 ```Delphi
-procedure ClassifyPart(const Part: TIdMessagePart; var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Part: TIdMessagePart;
 begin
+  // PartType returns the runtime part family's two-value classification used by message-part counting rather than deriving a MIME media type.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  Part := Email.MessageParts.Items[0];
+  if Part = nil then Exit;
   if Part.PartType = mptText then
     Value := 'text'
   else
@@ -29,7 +37,8 @@ end;
 `PartType` returns the runtime part family's two-value classification used by message-part counting rather than deriving a MIME media type.
 
 ### Additional Technical Info
-`PartType` is a virtual class function exposed to PascalScript as a callable method. Dispatch uses the runtime class.
+
+`PartType` is a virtual class function exposed to Velox Scripting as a callable method. Dispatch uses the runtime class.
 
 | Result | Current runtime classes |
 |---|---|
@@ -40,11 +49,9 @@ The result is structural, not inferred from [`ContentType`](../Properties/Conten
 
 `TIdMessageParts.CountParts` uses this exact two-value result to populate its cached text/attachment counts. Changing MIME metadata does not change the classification; only the concrete runtime class does.
 
-The base class implementation returns `mptAttachment`, but exact `TIdMessagePart` construction raises, so scripts normally observe only concrete descendants. The method performs no mutation, allocation or I/O and is constant-time. The borrowed part must remain alive; concurrent collection destruction is unsafe.
+The base class implementation returns `mptAttachment`, but exact `TIdMessagePart` construction raises, so scripts normally observe only concrete descendants. The borrowed part must remain alive; concurrent collection destruction is unsafe.
 
-The source-reviewed example handles the complete current enumeration and was not runtime-tested.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessagePart.PartType`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - base classification and counting consumer.
 - [Indy upstream: `TIdText.PartType`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdText.pas) - text override.

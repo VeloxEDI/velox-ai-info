@@ -15,8 +15,13 @@ fatNone = 0
 ### Example
 
 ```Delphi
-procedure ConfigureAnonymous(Client: TvxHTTP);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
 begin
+  // Disables Velox's local authentication handler for the receiving client while leaving transport security and application-level credentials separate.
+  Client := Http;
+  if Client = nil then Exit;
   Client.AuthType := fatNone;
   Client.ClearAuthentication;
 end;
@@ -27,6 +32,7 @@ end;
 `fatNone` disables Velox's local authentication handler for the receiving client while leaving transport security and application-level credentials separate.
 
 ### Additional Technical Info
+
 `fatNone` is ordinal 0 of [`TvxAuthType`](../../Types/Enumerations/TvxAuthType.md) and is the default for new HTTP/transport objects. For [`TvxHTTP`](../../Classes/HTTP/TvxHTTP.md), configuration removes authorization callbacks, frees the current request Authentication object and clears the request Username/Password fields.
 
 It means “do not use this Velox authentication mechanism,” not “the complete request contains no credentials.” Caller-supplied headers, cookies, client certificates, URL query values and request-body/form fields remain separate. In particular, outbound multipart HTTP code can add configured username/password as form fields in its `fatNone` branch; those are application data rather than an Authorization scheme.
@@ -40,7 +46,7 @@ It means “do not use this Velox authentication mechanism,” not “the comple
 - Provider-table placeholders for `fatNone` contain Login/Plain classes, but HTTP explicitly selects no authentication and common transports have their own branching. Read the selected surface's documentation rather than treating the provider table as universal behavior.
 - If a custom Authorization header is deliberately supplied, document that separately so reviewers do not infer anonymous access from `fatNone`.
 
-The constant is safe to read/compare and has no effect until assigned/consumed. The example performs no request and was source-reviewed; no anonymous endpoint, credential, network or image-function test was executed.
+The constant is safe to read/compare and has no effect until assigned/consumed.
 
 **Related Code Library entries**
 

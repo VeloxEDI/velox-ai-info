@@ -15,9 +15,17 @@ function Locate(const KeyFields, KeyValues: string): Boolean;
 ### Example
 
 ```Delphi
-function LocateCustomer(const View: TdaSQLQueryDataView; const Code: string): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaSQLQueryDataView;
+  Code: string;
 begin
-  Result := View.Locate('CustomerCode', Code);
+  // Locate searches the materialized client dataset case-insensitively for one string key and moves the cursor to the first matching record.
+  // Run in a Map event where Dataview is a database-backed view.
+  View := Dataview;
+  if View = nil then Exit;
+  Code := 'ORD';
+  Value := View.Locate('CustomerCode', Code);
 end;
 ```
 
@@ -30,17 +38,11 @@ end;
 - Case-insensitive does not mean trimmed, normalised or partial.
 
 ### Additional Technical Info
+
 `Locate` searches the current client result, not the source database.
 
-#### Source-backed behaviour
+The hidden base returns false. A match returns true and positions the cursor on the matching record; failure returns false. The client dataset may use an index or scan depending on its current indexes and fields.
 
-The hidden base returns false. Both descendants call `FQuery.Locate(KeyFields, KeyValues, [loCaseInsensitive])`. A match returns true and positions the cursor on the matching record; failure returns false. Partial-key matching is not requested. The client dataset may use an index or scan depending on its current indexes and fields.
-
-The script declaration fixes `KeyValues` to `string`. Delphi composite Locate normally needs a Variant array paired with semicolon-separated fields, which this surface cannot express naturally. Treat it as a single-key lookup. It can resolve pending edit state through cursor movement, and it respects the current client data/filter/range rather than fetching absent rows.
-
-#### Official terminal references
-
-- [Embarcadero: TDataSet.Locate](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Locate)
-- [Free Pascal: TDataSet.Locate](https://www.freepascal.org/docs-html/current/fcl/db/tdataset.locate.html)
+It can resolve pending edit state through cursor movement, and it respects the current client data/filter/range rather than fetching absent rows.
 
 <small>Created 2026-07-15</small>

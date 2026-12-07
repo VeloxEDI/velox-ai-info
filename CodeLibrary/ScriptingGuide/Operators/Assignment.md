@@ -38,6 +38,7 @@ var
   Quantity: Integer;
   Description: string;
 begin
+  // Store the result in Value with the assignment operator.
   Quantity := 3;
   Description := 'validated';
   Value := Description;
@@ -72,11 +73,7 @@ Each right side is evaluated before its result is stored. The final assignment u
 
 ## Errors
 
-The compiler reports an expected assignment, variable expected or type mismatch when the target/syntax is invalid. Runtime conversion, read-only/setter, range, Null and host exceptions propagate through the current script exception mechanism. A failed setter may have completed some of its own side effects; consult its page rather than assuming atomicity.
-
-## Performance and concurrency
-
-Scalar local assignment is inexpensive. Managed-value copies, Variant conversion, indexed access and imported setters can allocate or call host code. Assignment provides no transaction or lock; concurrent safety belongs to the target object/API.
+The compiler reports an expected assignment, variable expected or type mismatch when the target/syntax is invalid. A failed setter may have completed some of its own side effects; consult its page rather than assuming atomicity.
 
 ## Related reference
 
@@ -84,8 +81,3 @@ Scalar local assignment is inexpensive. Managed-value copies, Variant conversion
 - `Arithmetic (Math)` — calculate the right-hand value before storage.
 - `String` — concatenation and text comparison rules.
 - `ScriptEvent` — its `Value` parameter is writable because it is registered as `var Variant`.
-
-## External references
-
-- [Free Pascal: Assignments](https://www.freepascal.org/docs-html/current/ref/refsu52.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

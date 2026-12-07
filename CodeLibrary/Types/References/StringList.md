@@ -15,8 +15,11 @@ StringList = TStringList
 ### Example
 
 ```Delphi
-procedure BuildNames(var Names: StringList);
+procedure ScriptEvent(var Value: variant);
+var
+  Names: StringList;
 begin
+  // Aliases TStringList without constructing, cloning, sorting, synchronising, or changing ownership of the mutable collection.
   Names := TStringList.Create;
   try
     Names.Add('Alpha');
@@ -46,25 +49,13 @@ Ownership follows the producer:
 
 The alias adds no nil check. Calling a member through nil fails. Setting the local owner variable to nil after `Free` does not clear other references to the released object.
 
-#### Ordering, text and concurrency boundaries
-
-The target class retains its exact sorting and duplicate rules. Default comparison is locale-aware and case-insensitive; `Sort` and `Sorted=True` are not equivalent state, and manual movement can break a list that still claims to be sorted. Read the target class and member pages before relying on binary `Find`, duplicate policy or stable ordering.
-
-String storage is Unicode, but `Text`, `DelimitedText`, file and stream operations each have their own delimiter, quoting, newline and encoding behavior. The alias does not select any of them. Converting to a [`TStringArray`](../Arrays/TStringArray.md) copies strings but not associated objects and does not keep the result synchronized.
-
-Lists, callbacks and locale-sensitive comparison state are mutable and not thread-safe. Bound entry count and total text size when values come from untrusted input; many operations allocate proportional to the entire collection.
-
 ### Additional Technical Info
+
 `StringList` is installed during every Velox script compilation with `AddTypeCopyN('StringList', 'TStringList')`. It is compile-time-equivalent to [`TStringList`](../../Classes/Lists/TStringList.md), not a constructor, immutable sequence, array conversion or collection copy.
 
 **Related Code Library entries**
 
 - [TStringList](../../Classes/Lists/TStringList.md) - complete public class, sorting, events and ownership behavior.
 - [TStringArray](../Arrays/TStringArray.md) - independent dynamic array of copied String values.
-
-**External references**
-
-- [Embarcadero TStringList](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStringList) - authoritative Delphi class reference.
-- [Free Pascal TStringList](https://www.freepascal.org/docs-html/rtl/classes/tstringlist.html) - compatible overview; Velox executes the traced Delphi implementation.
 
 <small>Created 2026-07-15</small>

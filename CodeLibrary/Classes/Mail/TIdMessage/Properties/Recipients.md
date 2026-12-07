@@ -15,11 +15,12 @@ property Recipients: TIdEmailAddressList read write;
 ### Example
 
 ```Delphi
-procedure AddPrimaryRecipient;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
   Recipient: TIdEmailAddressItem;
 begin
+  // Recipients holds primary To addresses used in generated headers and combined with Cc/Bcc by Velox's default SMTP envelope path.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -33,6 +34,7 @@ end;
 `Recipients` holds primary To addresses used in generated headers and combined with Cc/Bcc by Velox's default SMTP envelope path.
 
 ### Additional Technical Info
+
 `Recipients` is the live [`TIdEMailAddressList`](../../TIdEMailAddressList.md) owned by the message for primary `To` destinations. The collection and its items are borrowed and mutable; do not free or retain them beyond the owning message/action.
 
 Assignment calls `Recipients.Assign(value)` and copies into the existing collection. Direct collection operations mutate it in place. Nil assignment is not guarded. Address parsing accepts malformed/ambiguous input and is not a deliverability check.
@@ -43,9 +45,9 @@ Indy's default SMTP `Send(message)` copies Recipients, [`CCList`](CCList.md) and
 
 An empty list can still coexist with raw To headers or an explicitly supplied SMTP envelope. Conversely, a populated list is ignored by [`NoEncode`](NoEncode.md) for header generation, although a sender may still use it for the envelope. Keep typed properties, raw headers and the transport call aligned.
 
-Apply allow/deny policy, count/length bounds and strict address validation before network use. The example uses `.invalid` and was not executed or sent.
+Apply allow/deny policy, count/length bounds and strict address validation before network use.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - recipient ownership and To projection.
 - [Indy upstream: `IdSMTPBase.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdSMTPBase.pas) - default envelope aggregation and RCPT processing.

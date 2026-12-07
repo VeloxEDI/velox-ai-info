@@ -13,6 +13,7 @@ property FileDir: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -39,13 +40,14 @@ Setting FileDir itself performs no filesystem I/O, but its cascade mutates up to
 - FileCon mutation is unsynchronised; do not change the path family concurrently with processing.
 
 ### Additional Technical Info
+
 `FileDir` is FileCon's primary stored directory template. It supplies the base for file discovery, generated output paths, inbound copy destinations, monitoring and comparisons with finalisation directories.
 
 A new FileCon defaults to `<DefaultDir>\`. Read access returns that raw template. [`ProcessFileDir`](../Methods/ProcessFileDir.md) replaces the default-directory token and resolves the current action/system tags.
 
 **Setter sequence**
 
-Every assignment ends by applying Delphi `IncludeTrailingPathDelimiter` to FileDir, then replacing TempDir with the resulting `FileDir + 'TEMP\'`. Neither step validates or creates a directory.
+Every assignment ends by applying `IncludeTrailingPathDelimiter` to FileDir, then replacing TempDir with the resulting `FileDir + 'TEMP\'`. Neither step validates or creates a directory.
 
 The other cascade runs only when all of these are true:
 
@@ -94,10 +96,5 @@ Adding/saving a FileCon also copies ProcessFileDir into the `MAINFILEPATH` opera
 - [`FilePath`](FilePath.md) — destructive discovery/current-file state.
 - [`FileName`](FileName.md) and [`FileSavePath`](FileSavePath.md) — output-path construction.
 - [`FilePattern`](FilePattern.md) — discovery and monitoring pattern.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.IncludeTrailingPathDelimiter`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IncludeTrailingPathDelimiter) — Delphi normalisation used for FileDir and derived paths.
-- [Free Pascal `IncludeTrailingPathDelimiter`](https://www.freepascal.org/docs-html/rtl/sysutils/includetrailingpathdelimiter.html) — compatible path-delimiter and empty-input behaviour.
 
 <small>Created 2026-07-15</small>

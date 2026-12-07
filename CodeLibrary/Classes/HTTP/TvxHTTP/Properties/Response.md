@@ -13,9 +13,11 @@ property Response: TVxHTTPResponse read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Read the stable client-owned response facade whose body is cleared per attempt while Velox metadata can remain stale.
   Http.Get('https://api.example.invalid/v1/status');
   if Http.Response.Success then
     Value := Http.Response.ContentAsUTF8
@@ -30,6 +32,7 @@ end;
 Returns the stable client-owned response facade whose body is cleared per attempt while Velox metadata can remain stale.
 
 ### Additional Technical Info
+
 `Response` returns the [`TVxHTTPResponse`](../../TvxHTTPResponse.md) facade created with the HTTP client. The property is read-only because scripts cannot replace that reference; it is not an immutable snapshot. The same object is returned for the client's lifetime, and its body-oriented members can mutate the locally captured response content.
 
 The `TVxHTTP` client owns and frees this object. Do not call `Free` on it and do not retain it after the owning HTTP helper/client has gone out of scope. Under normal construction the property is not `nil`.
@@ -42,7 +45,7 @@ Velox suppresses Indy's normal exception for HTTP error status codes and asks it
 
 The response body is fully buffered in memory. Decode it using the explicit `ContentAs...` property that matches the response's declared media type and charset; do not assume `ContentAsString` consults HTTP headers. Response content and headers are untrusted remote input and can be large or sensitive.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 section 15: Status codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
 - [RFC 9110 section 6: Message abstraction](https://www.rfc-editor.org/rfc/rfc9110#section-6)

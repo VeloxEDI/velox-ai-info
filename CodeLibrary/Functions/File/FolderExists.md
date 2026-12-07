@@ -18,9 +18,11 @@ Function FolderExists( const aFolder : string) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // FolderExists alias for DirectoryExists that reports whether a path resolves to an existing directory.
   Value := FolderExists('C:\Fictional\Inbound');
 end;
 ```
@@ -47,46 +49,26 @@ Its observable behaviour is the same as the one-argument [`DirectoryExists`](Dir
 - The result is a non-atomic snapshot and provides no guarantee for a later operation.
 - Scripts cannot request the RTL `FollowLink=False` option.
 
-**Errors**
-
-Normal query failures return `False`; conversion and unexpected runtime failures can propagate.
-
 **Usage notes**
 
 Prefer `DirectoryExists` in new scripts so the name matches Velox API. Retain `FolderExists` where it makes an existing configuration clearer or preserves compatibility.
 
 ### Additional Technical Info
-`FolderExists` is a Velox naming alias for [`DirectoryExists`](DirectoryExists.md). It returns whether `aFolder` resolves to an existing directory using Delphi's default link-following behaviour.
 
-The example uses a fictional path. It is source-reviewed and was not executed by the documentation workflow.
+`FolderExists` is a Velox naming alias for [`DirectoryExists`](DirectoryExists.md). It returns whether `aFolder` resolves to an existing directory using default link-following behaviour.
 
 **Returns**
 
-Exactly the result of `System.SysUtils.DirectoryExists(aFolder)` with default `FollowLink=True`.
-
-**Implementation**
-
-`uPSI_SysUtilsImport` registers the script name against `SysUtilsImport.FolderExists`. That wrapper contains only `Result := SysUtils.DirectoryExists(aFolder)`. It does not call a distinct Delphi `FolderExists` routine and adds no logging, normalisation, retries or policy checks.
+That wrapper contains only `Result := SysUtils.DirectoryExists(aFolder)`. It does not call a distinct `FolderExists` routine and adds no logging, normalisation, retries or policy checks.
 
 **Side effects**
 
 No persistent change. The terminal Windows routine can briefly open a reparse target.
 
-**Performance and concurrency**
-
-The same storage and concurrency considerations as `DirectoryExists` apply, including remote-path latency and time-of-check/time-of-use races.
-
 **Related entries**
 
-- [`DirectoryExists`](DirectoryExists.md) is the canonical equivalent and contains the full terminal behaviour.
+- [`DirectoryExists`](DirectoryExists.md) is the canonical equivalent and contains the same file check.
 - [`ForceFolders`](ForceFolders.md) is the naming alias for recursive directory creation.
 - [`CheckFolder`](CheckFolder.md) is a separate Velox-owned function.
-
-**External references**
-
-There is no separate Delphi or Free Pascal `FolderExists` terminal in this path. The alias terminates in:
-
-- [Embarcadero `System.SysUtils.DirectoryExists`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.DirectoryExists)
-- [Free Pascal `DirectoryExists`](https://www.freepascal.org/docs-html/rtl/sysutils/directoryexists.html) - compatibility context only; Velox uses installed Delphi source.
 
 <small>Created 2026-07-15</small>

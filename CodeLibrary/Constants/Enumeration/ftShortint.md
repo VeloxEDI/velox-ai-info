@@ -15,9 +15,15 @@ ftShortint = 43
 ### Example
 
 ```Delphi
-function IsSignedInt8(Field: TField): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Field: TField;
 begin
-  Result := Field.DataType = ftShortint;
+  // Check the field type before reading this field from the current record.
+  if not DATA1.Active then Exit;
+  Field := DATA1.FindField('Payload');
+  if Field = nil then Exit;
+  Value := Field.DataType = ftShortint;
 end;
 ```
 
@@ -26,10 +32,9 @@ end;
 `ftShortint` identifies a signed 8-bit integer field with range -128 through 127.
 
 ### Additional Technical Info
+
 `ftShortint` is declaration ordinal 43 of [`TFieldType`](../../Types/Enumerations/TFieldType.md). It identifies signed 8-bit values -128..127. It differs from unsigned [`ftByte`](ftByte.md).
 
-Check range before assignment and preserve Null separately. Database/provider support may expose a wider physical type while the Delphi field enforces this logical domain; do not depend on wraparound.
-
-The example only inspects metadata and was source-reviewed; no conversion/dataset/database/runtime/image test ran.
+Check range before assignment and preserve Null separately. Database/provider support may expose a wider physical type while the field enforces this logical domain; do not depend on wraparound.
 
 <small>Created 2026-07-15</small>

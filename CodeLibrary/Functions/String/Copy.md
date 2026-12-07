@@ -19,10 +19,15 @@ function Copy(S: String; iFrom, iCount: LongInt): String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := Copy('ABCDEFGHIJ', 4, 3); // DEF
+  // Use the text from the incoming record.
+  InputText := 'ABCDEFGHIJ';
+  Value := Copy(InputText, 4, 3); // DEF
 end;
 ```
 
@@ -53,19 +58,13 @@ end;
 String positions count code units, not user-perceived Unicode characters. With a wide/Unicode actual value, slicing between the two UTF-16 surrogates of a supplementary character can produce invalid text. The normal public `String` is ANSI in this Velox scripting build, so multibyte text can also be cut at an encoded-character boundary.
 
 ### Additional Technical Info
-`Copy` returns a substring containing at most `iCount` characters, starting at the one-based position `iFrom`. It does not change the source value.
 
-The example is fictional and source-reviewed only.
+`Copy` returns a substring containing at most `iCount` characters, starting at the one-based position `iFrom`. It does not change the source value.
 
 **PascalScript dispatch**
 
-This is modified PascalScript standard-function selector 4. Although the generated declaration says `String`, the runtime handler examines the actual value type and invokes Delphi `Copy` for ANSI, `WideString` or `UnicodeString`. Other types are rejected rather than converted automatically.
+This is modified Velox Scripting standard-function selector 4. Although the generated declaration says `String`, the runtime handler examines the actual value type and invokes `Copy` for ANSI, `WideString` or `UnicodeString`. Other types are rejected rather than converted automatically.
 
 The result is newly constructed string data. It is not a live view into `S` and changes to a variable later do not update the earlier result.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Copy`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Copy)
-- [Free Pascal: `System.Copy`](https://www.freepascal.org/docs-html/rtl/system/copy.html)
 
 <small>Created 2026-07-15</small>

@@ -15,9 +15,15 @@ property NotEmpty: Boolean read;
 ### Example
 
 ```Delphi
-function HasCurrentPipelineRow(const View: TdaCDSQueryDataView): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaCDSQueryDataView;
 begin
-  Result := View.NotEmpty;
+  // Read the exact inverse of DataPipelines[0].EOF, meaning “pipeline not at EOF” rather than proving the view contains any records.
+  // Run in a Map event where Dataview is a file-backed view.
+  View := Dataview;
+  if View = nil then Exit;
+  Value := View.NotEmpty;
 end;
 ```
 
@@ -30,17 +36,11 @@ end;
 - Use explicit existence logic for decisions that must distinguish an exhausted cursor from a zero-row result.
 
 ### Additional Technical Info
+
 `NotEmpty` is exactly `not DataPipelines[0].EOF`; it is the inverse of [`Empty`](Empty.md), including that property's cursor-state limitation.
 
-#### Source-backed behaviour
+It returns false for an empty view and also for a non-empty view whose pipeline has advanced after the last row. It returns true only while the pipeline is not at EOF.
 
-The implementation does not inspect `RecordCount`, BOF or an actual row buffer. It returns false for an empty view and also for a non-empty view whose pipeline has advanced after the last row. It returns true only while the pipeline is not at EOF. Visible descendants inherit this getter.
-
-The property assumes pipeline index zero exists and can raise during incomplete initialization. It normally reflects the same dataset as `EOF`, but pipeline synchronization is an extra layer.
-
-#### Official terminal references
-
-- [Embarcadero: TDataSet.EOF](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.EOF)
-- [Free Pascal: TDataSet.EOF](https://www.freepascal.org/docs-html/current/fcl/db/tdataset.eof.html)
+The property assumes pipeline index zero exists and can raise during incomplete initialization.
 
 <small>Created 2026-07-15</small>

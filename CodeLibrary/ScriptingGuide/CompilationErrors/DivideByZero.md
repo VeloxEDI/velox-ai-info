@@ -44,19 +44,13 @@ end;
 Value := Numerator div Divisor;
 ```
 
-## How Velox detects it
-
-The modified PascalScript compiler pre-calculates eligible constant expressions. Its `PreCalc` path catches Delphi `EDivByZero` and `EZeroDivide` exceptions and emits `ecDivideByZero`. Velox then displays the compiler message as an Error and compilation fails.
-
-This does not prove that every possible divisor has been checked. If a value comes from a variable, function, property, dataset or Variant, its zero value is normally known only while the script runs and can raise a runtime arithmetic exception.
-
 ## Integer and real division quirk
 
-The Velox compiler supports explicit integer `div`. It also compiles `/` as integer division when both operands are integer types; a real operand is required for real division. Therefore `5 / 2` can produce integer `2`, while `5.0 / 2` produces a real result. This differs from assumptions carried over from some Pascal/Delphi environments and should be considered when correcting the expression.
+The Velox compiler supports explicit integer `div`. It also compiles `/` as integer division when both operands are integer types; a real operand is required for real division. Therefore `5 / 2` can produce integer `2`, while `5.0 / 2` produces a real result. This differs from assumptions carried over from some Pascal/Velox environments and should be considered when correcting the expression.
 
 Both integer and real constant calculations can reach the compile-time zero-divisor handling.
 
-## Correction procedure
+## How to fix it
 
 1. Inspect the full divisor expression, including constants hidden in parentheses.
 2. Correct constant arithmetic rather than merely changing the operator.
@@ -77,8 +71,3 @@ Both integer and real constant calculations can reach the compile-time zero-divi
 - `Arithmetic (Math)` — operator types, integer division and constant folding.
 - `try..except` — handling runtime exceptions, not compile-time diagnostics.
 - `Calculation always evaluates to` — another result discovered during compilation.
-
-## External references
-
-- [Free Pascal: Arithmetic operators](https://www.freepascal.org/docs-html/current/ref/refsu44.html)
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Expressions_%28Delphi%29)

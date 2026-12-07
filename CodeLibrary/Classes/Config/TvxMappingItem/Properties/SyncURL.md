@@ -13,10 +13,12 @@ property SyncURL: string read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var CountryMap: TvxMappingItem;
 begin
+  // SyncURL returns cached mapping synchronisation metadata without performing or scheduling any network operation.
   CountryMap := Mappings['CountryCode'];
   Value := CountryMap.SyncURL;
 end;
@@ -27,6 +29,7 @@ end;
 `SyncURL` returns cached mapping synchronisation metadata without performing or scheduling any network operation.
 
 ### Additional Technical Info
+
 `SyncURL` exposes the mapping definition's cached `[Mapping].[SyncURL]` metadata.
 
 On first definition load, [`TvxMappingList`](../../TvxMappingList.md) selects SyncURL from the system database. After a successful [`CreateMap`](../Methods/CreateMap.md), the property receives that call's `aSyncURL` argument. A missing row, database NULL or failed initial query normally leaves an empty string.

@@ -26,7 +26,7 @@ The Functions, Comments, Includes, Statements, Operators and Compilation errors 
 
 ## Important behaviour
 
-The language is the subset implemented by Velox's current PascalScript compiler plus the types and routines explicitly registered by Velox. A construct being valid in a current Delphi compiler does not prove that it is valid in a Velox script. Likewise, two product contexts can register different module variables even though they use the same scripting language.
+The language is the subset implemented by Velox's current Velox Scripting compiler plus the types and routines explicitly registered by Velox. Likewise, two product contexts can register different module variables even though they use the same scripting language.
 
 Scripts are compiled before their event delegate is used. Compilation verifies recognised event procedure signatures, resolves includes, imports the permitted runtime surface and binds context objects. Runtime errors and compiler diagnostics are reported through Velox logging; the precise handling depends on the host event and is documented on the relevant page.
 
@@ -39,6 +39,7 @@ procedure ScriptEvent(var Value: Variant);
 var
   Reply: TMemoryStream;
 begin
+  // Set Value to the result that the calling event should receive.
   Reply := AI_ClassifySample.Request('Return the number of items in this list: A, B.');
   if Reply = nil then
   begin
@@ -74,5 +75,5 @@ Use synthetic input in Test and check the result independently. A configured bac
 
 - **Functions** — callable operations available to scripts.
 - **Variables** — objects and values bound for the current execution context.
-- **Classes** — methods and properties on script-visible objects.
+- **Classes** — methods and properties on objects.
 - **Types** and **Constants** — declarations used by calls, fields and expressions.

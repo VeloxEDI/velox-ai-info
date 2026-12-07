@@ -19,6 +19,7 @@ Function EncodeLineFeeds(aInputString: string; aReplace: string): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -44,13 +45,7 @@ Velox is one case-sensitive Velox `StringReplace` call with `rfReplaceAll`. Repl
 Use [`EncodeLineBreaks`](EncodeLineBreaks.md) when both CRLF and lone LF must be converted. Use this narrower helper only when preserving lone LF is intentional. If the result will later be passed to [`DecodeLineFeeds`](DecodeLineFeeds.md), ensure that `aReplace` cannot occur as ordinary input data; the decoder has no escape or provenance information.
 
 ### Additional Technical Info
+
 `EncodeLineFeeds` replaces every Windows CRLF pair (`#13#10`) with `aReplace`. Contrary to the broad function name, it does **not** replace a lone line-feed character and does not replace a lone carriage return.
-
-The example is fictional and source-reviewed only.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.StringReplace)
-- [Free Pascal: `SysUtils.StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html)
 
 <small>Created 2026-07-15</small>

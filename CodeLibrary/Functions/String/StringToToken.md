@@ -18,6 +18,7 @@ Function StringToToken( S : string; aSeparators : TvxSeparators) : TStringList
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -50,13 +51,8 @@ The returned list is newly allocated even when `S` is empty. Ownership transfers
 - The input is passed by value and not mutated.
 
 ### Additional Technical Info
+
 `StringToToken` creates a new `TStringList`, scans `S` for any member of `aSeparators`, and adds each non-empty token. Empty fields are discarded.
-
-The example is fictional and source-reviewed only.
-
-**Performance and concurrency**
-
-The function scans once, but builds each token one character at a time and appends through `TStringList.Add`. The caller-owned list is not automatically thread-safe; do not share it across threads without external coordination.
 
 **Related entries**
 

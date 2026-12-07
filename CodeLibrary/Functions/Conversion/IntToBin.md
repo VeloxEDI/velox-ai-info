@@ -19,6 +19,7 @@ function IntToBin(v: LongInt; d: Integer): string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -43,20 +44,17 @@ A string of exactly `d` ASCII `0`/`1` characters on valid input. Positive values
 
 **Errors**
 
-Too-short widths can raise a range-check exception. Invalid/very large lengths and normal string allocation failures propagate. The function does not return a required-width indicator.
+Too-short widths can raise a range-check exception. The function does not return a required-width indicator.
 
 **Usage notes**
 
 For non-negative `v`, calculate or enforce an adequate width before calling. Use [`IntToBin2`](IntToBin2.md) when a whole-byte, fixed signed 32-bit representation is needed. Do not use `IntToBin` for negative values.
 
 ### Additional Technical Info
+
 `IntToBin` creates a string of exactly `d` zero characters, then writes the low-to-high bits of a **positive** `LongInt` from the rightmost position towards the left. The width must be large enough for every set and intervening bit.
 
-The example is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-The Velox-owned function calls Delphi `StringOfChar('0', d)`. While `v > 0`, it tests the low bit, writes `1` at result index `d` when set, decrements `d`, and shifts `v` right by one. The same local `d` variable is used as the write index; no bounds or width validation is performed before the loop.
+While `v > 0`, it tests the low bit, writes `1` at result index `d` when set, decrements `d`, and shifts `v` right by one. The same local `d` variable is used as the write index; no bounds or width validation is performed before the loop.
 
 **Edge cases and quirks**
 
@@ -69,14 +67,5 @@ The Velox-owned function calls Delphi `StringOfChar('0', d)`. While `v > 0`, it 
 **Side effects**
 
 None outside local/result string allocation.
-
-**Performance and concurrency**
-
-Initialisation is proportional to `d`; the bit loop runs at most 31 times for positive `LongInt` input. State is local to the call.
-
-**External references**
-
-- [Embarcadero `System.StringOfChar`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.StringOfChar) - the exact Delphi string-initialisation helper called by Velox.
-- [Free Pascal `StringOfChar`](https://www.freepascal.org/docs-html/rtl/system/stringofchar.html) - compatible repeated-character reference; the indexing and bit loop are Velox-owned.
 
 <small>Created 2026-07-15</small>

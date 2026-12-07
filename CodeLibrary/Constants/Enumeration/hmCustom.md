@@ -15,8 +15,15 @@ hmCustom = 9
 ### Example
 
 ```Delphi
-procedure SendReviewedCustomMethod(Client: TvxHTTP; const URL: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
+  URL: String;
 begin
+  // HmCustom dispatches a separate caller-supplied HTTP method string through Velox's generic request path.
+  Client := Http;
+  if Client = nil then Exit;
+  URL := 'https://example.invalid/status';
   Client.CustomRequest('PROPFIND', URL);
 end;
 ```
@@ -26,6 +33,7 @@ end;
 `hmCustom` dispatches a separate caller-supplied HTTP method string through Velox's generic request path.
 
 ### Additional Technical Info
+
 `hmCustom` is ordinal 9 of [`TvxHTTPMethod`](../../Types/Enumerations/TvxHTTPMethod.md). Calling [`TvxHTTP.CustomRequest`](../../Classes/HTTP/TvxHTTP/Methods/CustomRequest.md) stores this enum value but sends the separate `aCustomMethod` string through Indy's generic `DoRequest`; the literal display label `CUSTOM` is not sent automatically.
 
 The normal Velox proxy, intercept, SSL, authentication and header setup runs before dispatch. If the staged `TvxHTTP.Content` stream has a nonzero size, it is supplied as the request body; otherwise Indy receives no content stream. Response content is captured and rewound. In all cases, Velox clears staged request content and disconnects in `finally`, including when the request raises.
@@ -36,14 +44,14 @@ Velox does not validate or normalize the supplied method string. Use a constant 
 
 `hmCustom` is not implemented by the current inbound API handler. Stored REST action metadata with this value is rendered as GET in generated OpenAPI and does not create custom-method routing. The API request wrapper also has no explicit Custom result branch.
 
-The example uses a fixed WebDAV method for illustration and was source-reviewed; it was not sent. No HTTP, WebDAV, API, network, runtime or image test ran.
+No HTTP, WebDAV, API, network, runtime or image test ran.
 
 **Related Code Library entries**
 
 - [`hmAny`](hmAny.md) - non-dispatching sentinel.
 - [`TvxHTTP.CustomRequest`](../../Classes/HTTP/TvxHTTP/Methods/CustomRequest.md) - the method that sets this value and custom text.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 method extensibility](https://www.rfc-editor.org/rfc/rfc9110#section-9.1).
 

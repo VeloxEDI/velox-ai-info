@@ -15,9 +15,16 @@ xeElement = 0
 ### Example
 
 ```Delphi
-function IsOrdinaryElement(Node: TXMLNode): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
-  Result := (Node <> nil) and (Node.ElementType = xeElement);
+  // XeElement identifies an ordinary Velox XML element, the only node kind created by the Velox XML node factory methods.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
+  Value := (Node <> nil) and (Node.ElementType = xeElement);
 end;
 ```
 
@@ -26,6 +33,7 @@ end;
 `xeElement` identifies an ordinary Velox XML element, the only node kind created by the Velox XML node factory methods.
 
 ### Additional Technical Info
+
 `xeElement` identifies an ordinary XML element. It is the default and most commonly visible NativeXML node kind, and the only kind created by Velox's [`NodeNew`](../../Classes/XML/TNativeXML/Methods/NodeNew.md) and [`NodeNewText`](../../Classes/XML/TNativeXML/Methods/NodeNewText.md) factories. Other node kinds normally enter the model through parsing.
 
 [`ElementCount`](../../Classes/XML/TXMLNode/Properties/ElementCount.md) and [`Elements`](../../Classes/XML/TXMLNode/Properties/Elements.md) include immediate children of this kind only. Raw sibling traversal and searches can also return attributes, comments, text, CDATA, processing instructions and DTD nodes, so test `ElementType` where element-only semantics matter.
@@ -39,7 +47,7 @@ end;
 
 Nodes returned by parsing, searching or factory calls are document-owned references. Do not keep them across document clear, reload or destruction.
 
-**External references**
+**Further reading**
 
 - [W3C XML element start-tags](https://www.w3.org/TR/xml/#sec-starttags)
 - [W3C XML element end-tags](https://www.w3.org/TR/xml/#ETag)

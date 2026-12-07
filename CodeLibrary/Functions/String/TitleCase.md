@@ -18,10 +18,15 @@ Function TitleCase( const aString : String) : String
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := TitleCase('AN INTRODUCTION TO EDI'); // An Introduction to Edi
+  // Use the text from the incoming record.
+  InputText := 'AN INTRODUCTION TO EDI';
+  Value := TitleCase(InputText); // An Introduction to Edi
 end;
 ```
 
@@ -40,9 +45,10 @@ end;
 Use `ProperCase` when a mapping needs domain-specific acronyms or different exception words.
 
 ### Additional Technical Info
+
 `TitleCase` calls [`ProperCase`](ProperCase.md) with fixed Velox rule lists. It is intended for simple English-oriented labels and titles, not linguistically complete title casing.
 
-The example is fictional and source-reviewed only. `EDI` becomes `Edi` because it is not in the function's fixed all-uppercase list.
+`EDI` becomes `Edi` because it is not in the function's fixed all-uppercase list.
 
 **Fixed rule lists**
 
@@ -53,10 +59,6 @@ The example is fictional and source-reviewed only. `EDI` becomes `Edi` because i
 | Force all upper case | `a.m.`, `p.m.`, `b.c.`, `a.d.` |
 
 The first and last token are always capitalised unless the token is in the all-uppercase list. A lower-case exception is also overridden when its preceding original token exactly matches one of the three standalone punctuation tokens.
-
-**Performance and concurrency**
-
-The implementation allocates token and rule arrays for each call, then performs linear comparisons against the small fixed lists. It uses no mutable shared state, although locale-sensitive casing can depend on the process environment.
 
 **Related entries**
 

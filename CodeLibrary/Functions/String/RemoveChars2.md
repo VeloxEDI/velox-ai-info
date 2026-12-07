@@ -18,10 +18,15 @@ Function RemoveChars2( const S : string; const aCharsToRemove : TvxChars) : stri
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := RemoveChars2('AB-12 34', ['-', ' ']); // AB1234
+  // Use the text from the incoming record.
+  InputText := 'AB-12 34';
+  Value := RemoveChars2(InputText, ['-', ' ']); // AB1234
 end;
 ```
 
@@ -54,12 +59,7 @@ Any text after an embedded NUL is omitted from the result. Reject or normalise s
 Use [`RemoveChars`](RemoveChars.md) when the removal values are naturally supplied as a string and embedded NUL data must not silently hide the suffix. Use `RemoveChars2` for a small, trusted character set and ordinary text known not to contain NUL.
 
 ### Additional Technical Info
+
 `RemoveChars2` returns the source characters that are not members of `aCharsToRemove`. It performs a single membership scan through a NUL-terminated `PChar` view of the string.
-
-The example is fictional and source-reviewed only.
-
-**Performance and concurrency**
-
-Membership testing is constant-time, but repeated result concatenation can reallocate/copy as the result grows. The function reads no shared state.
 
 <small>Created 2026-07-15</small>

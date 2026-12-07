@@ -24,6 +24,7 @@ Function CompressImageFileToStream(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -69,13 +70,12 @@ Codec, invalid quality, permission, read, memory and destination-write errors ar
 For a reusable memory stream, set `Position := 0` and `Size := 0` before the call. Validate extension and quality first. Do not interpret `out` as allocation or ownership transfer.
 
 ### Additional Technical Info
-`CompressImageFileToStream` loads a JPEG or PNG chosen by source filename extension, re-encodes the same format, and writes it to a stream supplied and owned by the caller. It does not resize, allocate the destination stream, reset its position or truncate old contents.
 
-The example is fictional and source-reviewed only. No image function or codec was executed.
+`CompressImageFileToStream` loads a JPEG or PNG chosen by source filename extension, re-encodes the same format, and writes it to a stream supplied and owned by the caller. It does not resize, allocate the destination stream, reset its position or truncate old contents.
 
 **The `out` contract is defective**
 
-Although the public declaration says `out`, the native body immediately reads `Assigned(aNewImageStream)` and later calls methods on that existing object. It never creates or assigns a stream. Modified PascalScript passes the existing variable by address, so scripts must construct it before calling, exactly as the example shows.
+Although the public declaration says `out`, the native body immediately reads `Assigned(aNewImageStream)` and later calls methods on that existing object. It never creates or assigns a stream. Modified Velox Scripting passes the existing variable by address, so scripts must construct it before calling, exactly as the example shows.
 
 Treat the parameter operationally as `var`:
 
@@ -85,15 +85,6 @@ Treat the parameter operationally as `var`:
 - caller remains responsible for freeing it, including after `False` or an exception.
 
 Do not pass an uninitialized/nil variable expecting this function to return a new stream; it returns `False`.
-
-**Implementation trace**
-
-1. Return false if the source file does not exist or the destination reference is nil.
-2. Select `TJPEGImage` from `.jpg`/`.jpeg` or `TPngImage` from `.png`.
-3. Load the complete source file.
-4. Set JPEG quality and force `Compress`, or assign the PNG `MapTo10` compression level.
-5. Call `lImage.SaveToStream(aNewImageStream)` at the destination's current position.
-6. Return true and free only the temporary graphic.
 
 **Stream position, size and ownership**
 
@@ -125,22 +116,11 @@ For an existing source whose suffix is not JPEG/PNG, the native local graphic po
 
 Reads/decodes a source file and mutates the destination stream from its current position. It does not modify the source file or close either caller resource.
 
-**Performance, limits and concurrency**
-
-The entire decoded image and encoded result are processed in memory. There are no source-size/dimension limits. A caller-provided stream may block or fail on write. VCL codec thread safety is not established by this wrapper; avoid unsynchronized concurrent use in a shared hosting context.
-
 **Related entries**
 
 - [`CompressImageFileToFile`](CompressImageFileToFile.md) writes destructively to a path.
 - [`CompressImageStreamToStream`](CompressImageStreamToStream.md) takes image bytes from a seekable stream.
 - [`ResizeImageFileToStream`](ResizeImageFileToStream.md) proportionally resizes before same-format stream output.
 - [`SaveStreamToFile`](../File/SaveStreamToFile.md) can persist a completed caller-owned stream under its separate contract.
-
-**External references**
-
-- [Embarcadero `Vcl.Imaging.jpeg.TJPEGImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.jpeg.TJPEGImage)
-- [Embarcadero `Vcl.Imaging.pngimage.TPngImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.pngimage.TPngImage)
-- [Embarcadero `TStream.Position`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Position)
-- [Free Pascal `TStream`](https://www.freepascal.org/docs-html/rtl/classes/tstream.html) - compatible stream position/size/ownership context; Velox uses installed Delphi/VCL.
 
 <small>Created 2026-07-15</small>

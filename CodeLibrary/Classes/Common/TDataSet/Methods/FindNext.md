@@ -15,9 +15,17 @@ function FindNext: Boolean;
 ### Example
 
 ```Delphi
-procedure FindAnother(const Data: TvxClientDataSet; var Found: Boolean);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
+  Found: Boolean;
 begin
+  // FindNext continues a dataset filter search forward from the prior find/current cursor and moves to the next match.
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
   Found := Data.FindNext;
+  Value := Found;
 end;
 ```
 
@@ -30,21 +38,13 @@ end;
 - Filter text is local expression syntax, not SQL.
 
 ### Additional Technical Info
+
 `FindNext` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). It relies on state established by the concrete descendant's find implementation.
 
-#### Source-backed behaviour
-
 Base `TDataSet` returns false because `FindRecord` is a stub. `TCustomClientDataSet` reuses or synchronizes its find cursor, moves one record forward under the configured filter and, on success, resynchronizes the active cursor and sets `Found=True`.
-
-Calling without a prior successful/restarted find still uses the current cursor/filter state; exact starting position is descendant-defined. Browse-mode checks can post/cancel pending edits.
 
 #### Related members
 
 [`FindPrior`](FindPrior.md) moves backward; [`FindFirst`](FindFirst.md) restarts the sequence.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.FindNext](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.FindNext)
-- [Free Pascal: TDataSet.FindNext](https://www.freepascal.org/docs-html/fcl/db/tdataset.findnext.html)
 
 <small>Created 2026-07-15</small>

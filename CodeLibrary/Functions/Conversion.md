@@ -16,7 +16,7 @@ keywords:
 
 ### Description
 
-The Conversion group contains functions that change a value's representation or construct an object from encoded input. These operations do not all perform validation. Some are strict Delphi conversions that raise on invalid text, while others are Velox-owned loops that ignore unexpected characters, discard incomplete input or rely on a particular array shape.
+The Conversion group contains functions that change a value's representation or construct an object from encoded input. These operations do not all perform validation. Some are strict conversions that raise on invalid text, while others are Velox-owned loops that ignore unexpected characters, discard incomplete input or rely on a particular array shape.
 
 **Choosing a conversion**
 
@@ -38,9 +38,9 @@ Binary data should remain in `TBytes` or a stream until it reaches an explicitly
 
 **Locale and platform rules**
 
-Integer and hexadecimal conversions in this group are locale-independent. `FloatToStr` is deliberately different: its Velox wrapper creates format settings for the Windows system-default locale on each call, and Delphi selects a general format with 15 significant digits. Its decimal separator and fixed-versus-scientific notation therefore require consideration when producing machine-readable output.
+Integer and hexadecimal conversions in this group are locale-independent. `FloatToStr` is deliberately different: its Velox wrapper creates format settings for the Windows system-default locale on each call, and Velox selects a general format with 15 significant digits. Its decimal separator and fixed-versus-scientific notation therefore require consideration when producing machine-readable output.
 
-`Extended` precision depends on the deployed Delphi target. Avoid treating formatted floating-point text as an exact persistence format unless the accepted precision and locale are explicitly controlled by the flow.
+`Extended` precision depends on Windows target. Avoid treating formatted floating-point text as an exact persistence format unless the accepted precision and locale are explicitly controlled by the flow.
 
 **Validation and errors**
 
@@ -50,7 +50,7 @@ Size, range, allocation and Variant-conversion failures are synchronous. No func
 
 **Ownership and side effects**
 
-Most functions return managed strings or arrays owned by the script runtime. The stream functions require special care:
+Most functions return managed strings or arrays owned by Velox. The stream functions require special care:
 
 - `BytesToStream` modifies an existing `TMemoryStream` and leaves it positioned at the end of the new data.
 - `HexToBin` creates a `TMemoryStream`; the caller owns and must free a successfully returned stream.
@@ -62,6 +62,5 @@ The functions do not intentionally access Velox datasets, configuration or exter
 - [`Testing values`](../ScriptingGuide/TestingValues.md) explains `Variant`, `Null` and `Empty` handling.
 - [`Data types`](../Types/DataTypes.md) describes the script types used by these declarations.
 - [`Encryption, hashing and encoding`](EncryptionHashEncode.md) contains Base64 and other transport encodings.
-
 
 <small>Created 2026-07-15</small>

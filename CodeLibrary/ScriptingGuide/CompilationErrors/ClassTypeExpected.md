@@ -38,7 +38,7 @@ Value := Count;
 
 ## Contexts that emit the error
 
-The modified PascalScript compiler uses this diagnostic in several distinct paths:
+The modified Velox Scripting compiler uses this diagnostic in several distinct paths:
 
 - An imported or external-class member/static operation requires an external class type (`btExtClass`).
 - A script-class type value or static call requires a script class type (`btClass`).
@@ -59,7 +59,7 @@ The wording is therefore slightly broader than its name suggests: the `with` par
 - Applying `with` to an integer, string, Boolean, array or unresolved Variant.
 - Treating a record type or record value as a class type for a static operation.
 - Calling an instance member through a class name, or a static member through an unrelated value.
-- Assuming every Delphi class is exposed to Velox scripts. Only registered Code Library types and members are available.
+- Assuming every class is exposed to Velox scripts. Only registered Code Library types and members are available.
 - A preceding type error causing an expression to resolve differently from intended.
 
 ## Location and follow-on messages
@@ -71,7 +71,3 @@ Velox displays the parser position at which the required type check fails. That 
 - `with` — supported record/class owners and member-resolution risks.
 - `Classes` — types and members registered for Velox scripts.
 - `Type mismatch` — assigning or passing a value of an incompatible type.
-
-## External references
-
-- [Embarcadero DocWiki: Classes and Objects (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Classes_and_Objects_%28Delphi%29)

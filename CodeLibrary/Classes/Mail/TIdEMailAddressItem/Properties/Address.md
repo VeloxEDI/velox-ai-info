@@ -15,8 +15,16 @@ property Address: string read write;
 ### Example
 
 ```Delphi
-procedure SetMailbox(const Item: TIdEMailAddressItem);
+procedure ScriptEvent(var Value: variant);
+var
+  Item: TIdEMailAddressItem;
 begin
+  // Address gets or replaces the item's raw mailbox string without parsing, validation, normalization or display-name changes.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.Recipients.Count = 0 then Exit;
+  Item := Email.Recipients.Items[0];
+  if Item = nil then Exit;
   Item.Address := 'alerts@example.invalid';
 end;
 ```
@@ -26,6 +34,7 @@ end;
 `Address` gets or replaces the item's raw mailbox string without parsing, validation, normalization or display-name changes.
 
 ### Additional Technical Info
+
 `Address` is the raw mailbox field of [`TIdEMailAddressItem`](../../TIdEMailAddressItem.md). Its getter and setter access the stored String directly.
 
 The setter does not trim whitespace, remove angle brackets, split a display name, unquote a local part, lowercase a domain or check for an at-sign. Empty strings, multiple at-signs, comments, control characters and otherwise malformed values are accepted. No DNS, mailbox or deliverability check occurs.
@@ -42,15 +51,13 @@ The raw value is used by recipient processing and message-header encoding. Accep
 
 #### Malformed and international content
 
-The implementation operates on Delphi Unicode Strings but its formatter's atom character set is ASCII-oriented. Internationalized local parts and domains require an end-to-end SMTPUTF8/IDNA policy outside this property. Do not assume automatic Punycode conversion or Unicode normalization.
+The implementation operates on Velox Unicode Strings but its formatter's atom character set is ASCII-oriented. Internationalized local parts and domains require an end-to-end SMTPUTF8/IDNA policy outside this property. Do not assume automatic Punycode conversion or Unicode normalization.
 
 Multiple-at values expose a specific inconsistency: derived reads split at the last at-sign, while the `User` and `Domain` setters replace around the first. Normalize to a single at-sign before using component setters.
 
-The property operation itself is O(n) for managed-string assignment and performs no I/O. The containing item is mutable and normally collection-owned; concurrent reads/writes and retained references after list clearing are unsafe.
+The containing item is mutable and normally collection-owned; concurrent reads/writes and retained references after list clearing are unsafe.
 
-The source-reviewed example sets a deliberately non-deliverable `.invalid` address and was not sent.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdEMailAddressItem`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - raw `FAddress` storage and derived helpers.
 - [RFC 5322 section 3.4.1: Addr-Spec Specification](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4.1) - normative local-part and domain structure not enforced by this setter.

@@ -15,10 +15,13 @@ property MsgId: string read write;
 ### Example
 
 ```Delphi
-procedure SetMessageIdentity(const UniqueId: String);
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
+  UniqueId: String;
 begin
+  // MsgId stores the message's caller-supplied Message-ID with outer-bracket repair but no uniqueness generation or syntax validation.
+  UniqueId := 'Ready';
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +35,7 @@ end;
 `MsgId` stores the message's caller-supplied Message-ID with outer-bracket repair but no uniqueness generation or syntax validation.
 
 ### Additional Technical Info
+
 `MsgId` is the typed value used for the generated `Message-ID` header. It identifies this Internet message; it is unrelated to the IMAP mailbox [`UID`](UID.md).
 
 Velox/Indy does not generate a Message-ID. The implementation contains disabled placeholder code, so an empty MsgId remains empty and normal [`GenerateHeader`](../Methods/GenerateHeader.md) removes the generated header. RFC 5322 says every message should have a Message-ID, so the composing application or downstream mail infrastructure should provide a globally unique value.
@@ -55,9 +59,9 @@ Generate a single stable `id-left@id-right` using a trusted uniqueness scheme. D
 
 Normal generation writes MsgId before appending `ExtraHeaders`. Because ExtraHeaders allows duplicates, a later raw `Message-ID` entry can coexist with the typed value. Avoid adding the same structured header through both paths. [`NoEncode`](NoEncode.md) ignores MsgId and writes only raw headers.
 
-The example is source-reviewed only; it assumes `UniqueId` is already unique and safe. No message was generated.
+No message was generated.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - Message-ID parsing, generation and disabled auto-generation block.
 - [Indy upstream: `EnsureMsgIDBrackets`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdGlobalProtocols.pas) - exact normalization boundary.

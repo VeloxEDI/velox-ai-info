@@ -19,6 +19,7 @@ Function GetDayth(aDay: Integer): String
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -49,13 +50,8 @@ All values of the declared `Integer` type are handled. Normal result-string allo
 Do not use this helper when grammatically correct general ordinals are required. Its limited behaviour is retained for compatibility with existing maps.
 
 ### Additional Technical Info
+
 `GetDayth` converts an integer to decimal text and appends a small Velox-defined suffix. It is suitable only for the literal values 1, 2 and 3 plus values for which `th` is acceptable; it is not a complete English ordinal formatter.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The common Velox helper uses a `case` statement containing exactly three branches. Each branch calls Delphi `IntToStr(aDay)` and appends `st`, `nd` or `rd`; the `else` branch appends `th`.
 
 **Edge cases and quirks**
 
@@ -64,18 +60,5 @@ The common Velox helper uses a `case` statement containing exactly three branche
 - Negative values and zero are accepted and are not meaningful calendar validation results.
 - The identifier's “Day” wording does not restrict the input to `1..31`.
 - Formatting is invariant decimal text; it does not insert locale-specific grouping.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time integer conversion and a small string allocation, with no shared state.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.IntToStr`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IntToStr)
-- [Free Pascal `IntToStr`](https://www.freepascal.org/docs-html/rtl/sysutils/inttostr.html)
 
 <small>Created 2026-07-15</small>

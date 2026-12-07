@@ -15,8 +15,15 @@ TIdMessageParts = class(TOwnedCollection)
 ### Example
 
 ```Delphi
-procedure RefreshPartCounts(const Parts: TIdMessageParts);
+procedure ScriptEvent(var Value: variant);
+var
+  Parts: TIdMessageParts;
 begin
+  // Owns concrete text and attachment parts while exposing a disabled base Add method, cached counts and a registry-backed attachment encoder selection.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  Parts := Email.MessageParts;
+  if Parts = nil then Exit;
   Parts.CountParts;
 end;
 ```
@@ -26,6 +33,7 @@ end;
 `TIdMessageParts` owns text and attachment parts while exposing a disabled base Add method, cached counts and a registry-backed attachment encoder selection.
 
 ### Additional Technical Info
+
 `TIdMessageParts` is the homogeneous collection owned by `TIdMessage`. It owns concrete [`TIdText`](TIdText.md) and [`TIdAttachment`](TIdAttachment.md) descendants and exposes [`Add`](TIdMessageParts/Methods/Add.md), [`CountParts`](TIdMessageParts/Methods/CountParts.md), cached [`AttachmentCount`](TIdMessageParts/Properties/AttachmentCount.md)/[`TextPartCount`](TIdMessageParts/Properties/TextPartCount.md), [`AttachmentEncoding`](TIdMessageParts/Properties/AttachmentEncoding.md), and indexed [`Items`](TIdMessageParts/Properties/Items.md).
 
 The list and returned parts are normally message-owned/borrowed. Clearing or destroying it frees every part, including received attachment temporary-file cleanup. Do not free list-owned items independently.
@@ -36,14 +44,10 @@ Counts are cached, not maintained. `CountParts` must be called after additions, 
 
 `Items[index] := source` calls `Assign` on the existing destination object. It does not replace/reparent the object; destination runtime type controls copied content and can reject an incompatible source.
 
-AttachmentEncoding defaults to `MIME` through a global encoder lookup. Unknown/unregistered names raise before stored state changes. Collection mutations and assignments are non-transactional and not thread-safe; counts can be stale/partial after failures.
+AttachmentEncoding defaults to `MIME` through a global encoder lookup. Unknown/unregistered names raise before stored state changes.
 
-The source-reviewed example explicitly refreshes cached counts and was not runtime-tested.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessageParts.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - complete collection implementation.
-- [Embarcadero DocWiki: `System.Classes.TOwnedCollection`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TOwnedCollection) - Delphi ownership context.
-- [Free Pascal: `TOwnedCollection`](https://www.freepascal.org/docs-html/rtl/classes/townedcollection.html) - compatibility context; Velox uses current Delphi/Indy.
 
 <small>Created 2026-07-15</small>

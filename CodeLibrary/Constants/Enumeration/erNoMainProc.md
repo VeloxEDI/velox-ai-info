@@ -1,6 +1,6 @@
 ---
 title: erNoMainProc
-description: "Indicates that loaded PascalScript bytecode does not provide a valid executable main procedure."
+description: "erNoMainProc indicates that loaded Velox scripting bytecode does not provide a valid executable main procedure."
 sidebar_position: 31
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erNoMainProc = 7
 ### Example
 
 ```Delphi
-function IsMissingMainProcedure(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erNoMainProc;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erNoMainProc;
 end;
 ```
 
@@ -30,7 +31,8 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns the historical text `no Main Proc`.
 
 ### Additional Technical Info
-`erNoMainProc` is member ordinal 7 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 31 is alphabetical navigation metadata and is not its enumeration value.
+
+`erNoMainProc` is member ordinal 7 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 31 is alphabetical navigation metadata and is not its enumeration value.
 
 `erNoMainProc` is used at the compiled-script entry boundary. `LoadData` emits it when the header's main-procedure number is outside the loaded procedure table (unless the special `InvalidVal` value is used). `RunScript` emits it when the selected main-procedure record is external rather than an executable internal script procedure.
 This is not the same as failing to look up a named exported procedure. [`erOutOfProcRange`](erOutOfProcRange.md) covers invalid procedure-number calls, while [`erCannotImport`](erCannotImport.md) covers unresolved external declarations.
@@ -52,9 +54,5 @@ This is not the same as failing to look up a named exported procedure. [`erOutOf
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

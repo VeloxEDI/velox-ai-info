@@ -18,9 +18,11 @@ Setup: TvxSetup
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Setup provides the currently loaded General Setup values that Velox exposes to scripts.
   Value := Setup.VeloxWebUrl;
 end;
 ```
@@ -38,6 +40,7 @@ Changing a property changes the shared value immediately but does **not** save G
 Additional available members are documented under [`TvxSetup`](../../Classes/Modules/TvxSetup.md). Some can query, save, log or change configuration; use only the member needed for the documented flow.
 
 ### Additional Technical Info
+
 `Setup` is the current process-global `TvxSetup` General Setup module.
 
 Velox always declares the variable, then binds it to `gSetup` only when that global is assigned. Normal successful compilation already assumes `gSetup` is available because constant registration unconditionally locks it; the conditional runtime binding mainly protects abnormal lifecycle/reference contexts. The instance is host-owned; never replace or free it.
@@ -57,6 +60,6 @@ Velox always declares the variable, then binds it to `gSetup` only when that glo
 | `EnableLogUserReporting` | read/write | live reporting flag |
 | `DefaultFilePath` | read/write | shared default path; non-empty assignments gain a trailing delimiter |
 
-Do not access `VeloxWebInstallPath` from PascalScript until both the compile-time type and missing runtime registration are corrected in the product.
+Do not access `VeloxWebInstallPath` from Velox Scripting until both the compile-time type and missing runtime registration are corrected in the product.
 
 <small>Created 2026-07-19</small>

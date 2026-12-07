@@ -18,6 +18,7 @@ Procedure Base64DecodeFile( const aBase64String, aFileName : string)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -47,20 +48,15 @@ end;
 
 **Errors**
 
-Invalid paths, missing directories, access denial, sharing violations, storage failures and memory-allocation errors propagate to the script. Malformed Base64 does not reliably raise because the decoder is permissive.
+Malformed Base64 does not reliably raise because the decoder is permissive.
 
 **Usage notes**
 
 Use a controlled destination and apply independent size and integrity checks before accepting externally supplied content. When partial output is unacceptable, write to a controlled temporary name and perform an application-level verified replacement.
 
 ### Additional Technical Info
+
 `Base64DecodeFile` decodes a standard Base64 string and saves the resulting bytes to the supplied file path. It is a procedure: success is indicated by normal completion, while failures raise an exception.
-
-The example uses a fictional local path, is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-Velox calls Delphi's shared `TNetEncoding.Base64.DecodeStringToBytes`, constructs a `TBytesStream` over the complete decoded result, then calls `SaveToFile`. The stream is released in a `finally` block.
 
 **Edge cases and quirks**
 
@@ -74,18 +70,11 @@ Velox calls Delphi's shared `TNetEncoding.Base64.DecodeStringToBytes`, construct
 
 Creates, replaces and writes a file using the identity and permissions of the executing Velox process.
 
-**Performance and concurrency**
-
-The complete decoded content is first held in memory and then represented by a byte stream before being written. This is not a streaming decoder and may require substantial memory for large inputs. Concurrent calls targeting the same file can race, truncate one another or fail with sharing errors.
+This is not a streaming decoder and may require substantial memory for large inputs.
 
 **Related entries**
 
 - [`Base64DecodeBytes`](Base64DecodeBytes.md) returns the decoded bytes without file I/O.
 - [`Base64EncodeFile`](Base64EncodeFile.md) reads a complete file and returns Base64 text.
-
-**External references**
-
-- [Embarcadero DocWiki: `TNetEncoding.DecodeStringToBytes`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.NetEncoding.TNetEncoding.DecodeStringToBytes) - the Delphi decoding method used before the file write.
-- [Free Pascal: `DecodeStringBase64`](https://www.freepascal.org/docs-html/fcl/base64/decodestringbase64.html) - related Free Pascal decoding reference; Velox uses Delphi and its acceptance rules.
 
 <small>Created 2026-07-15</small>

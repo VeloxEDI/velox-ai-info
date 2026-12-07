@@ -18,6 +18,7 @@ Invoice_Invoiced_String = 'Invoiced'
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -39,15 +40,14 @@ end;
 | Database representation | `Invoice_Status.Description` for row `1` |
 
 ### Additional Technical Info
-`Invoice_Invoiced_String` is the canonical script-visible text `Invoiced` paired with invoice lifecycle-status value [`Invoice_Invoiced`](./Invoice_Invoiced.md) = 1. Use it when a script needs the Velox name for this lifecycle state or an input to invoice-status conversion.
+
+`Invoice_Invoiced_String` is the canonical text `Invoiced` paired with invoice lifecycle-status value [`Invoice_Invoiced`](./Invoice_Invoiced.md) = 1. Use it when a script needs the Velox name for this lifecycle state or an input to invoice-status conversion.
 
 The string names a lifecycle state. It does not change an invoice, validate a record or send an event.
 
-**Implementation**
+[`GetInvoiceStatusCode`](../../Functions/Velox/GetInvoiceStatusCode.md) returns this exact casing for numeric value `1`.
 
-Velox declares and registers the exact `String` literal `Invoiced`. [`GetInvoiceStatusNum`](../../Functions/Velox/GetInvoiceStatusNum.md) compares input with this literal by Delphi `SameText`, making the conversion case-insensitive for this ASCII token. [`GetInvoiceStatusCode`](../../Functions/Velox/GetInvoiceStatusCode.md) returns this exact casing for numeric value `1`.
-
-The fresh-build `Invoice_Status` table stores `Invoiced` in its `Description` column. The table does not have a separate `Code` column.
+The fresh-build `Invoice_Status` table stores `Invoiced` in its `Description` column.
 
 **Behaviour**
 
@@ -62,21 +62,13 @@ Unlike the numeric `Invoice_Invoiced` name, `Invoice_Invoiced_String` is not reg
 - `Invoice_Hdr.StatusNum` stores the numeric lifecycle key. The separate `Invoice_Hdr.Status` column uses the general issue/presentation status domain and does not store this text.
 - The same word may appear as presentation text elsewhere; use this constant only for the invoice lifecycle-status family.
 
-**Side effects**
-
-Reading or comparing `Invoice_Invoiced_String` has no I/O or state-changing side effect. Conversion uses a fixed in-process mapping and does not query `Invoice_Status`.
-
 **Errors**
 
-Reading the constant does not raise an error. The converter returns `Null` for unknown or whitespace-padded text rather than raising an invoice-specific exception.
-
-**Performance and concurrency**
-
-This is an immutable compiled string. Normal access and the fixed three-value converter are constant-time for practical purposes and carry no shared mutable Velox state.
+The converter returns `Null` for unknown or whitespace-padded text rather than raising an invoice-specific exception.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. Use the exact constant when constructing canonical output even though the reverse converter accepts different letter casing.
+Use the exact constant when constructing canonical output even though the reverse converter accepts different letter casing.
 
 **Related entries**
 

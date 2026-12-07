@@ -17,6 +17,7 @@ Type_Consignee = 4
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -41,15 +42,12 @@ end;
 | Issue helper result | `1017` |
 
 ### Additional Technical Info
-`Type_Consignee` is the preferred script-visible `LongInt` identifier for the **Consignee** party role. Its fixed value is `4`, paired with [`Type_Consignee_String`](./Type_Consignee_String.md).
+
+`Type_Consignee` is the preferred `LongInt` identifier for the **Consignee** party role. Its fixed value is `4`, paired with [`Type_Consignee_String`](./Type_Consignee_String.md).
 
 It identifies a party-role domain value. It does not find or create a party, add a `Party_Consignee` reference row, validate a relationship or grant access to party data.
 
-**Implementation**
-
-Velox declares and registers fixed value `4`. [`GetPartyTypeCode`](../../Functions/Velox/GetPartyTypeCode.md) maps it to `Consignee`; [`GetPartyTypeNum`](../../Functions/Velox/GetPartyTypeNum.md) performs the reverse mapping. The preferred numeric name is in the tag map, so `<!Type_Consignee!>` expands to `4`.
-
-Fresh-build VxData seeds `Party_Type` row `4` as `Consignee`, and `Party.TypeNum` references that domain. The role-specific reference table is `Party_Consignee`.
+Velox declares and registers fixed value `4`.
 
 [`GetReferenceTableForPartyType`](../../Functions/Velox/GetReferenceTableForPartyType.md) returns fixed text `Party_Consignee`. [`GetIssueForPartyType`](../../Functions/Velox/GetIssueForPartyType.md) returns integer `1017`. Their case statements use the numerically identical deprecated `Party_Consignee` label, so this preferred value selects the same branch.
 
@@ -63,7 +61,7 @@ The reference-table helper returns a name only and does not open a table or data
 
 - `Type_Consignee` and deprecated `Party_Consignee` are numerically indistinguishable after evaluation. Use the preferred `Type_*` name in new or revised scripts.
 - Current helpers retain deprecated `Party_*` labels internally. This does not make the preferred identifier unsupported; the equal integer selects the branch.
-- Party-role values overlap many unrelated numeric families; PascalScript does not retain the role domain.
+- Party-role values overlap many unrelated numeric families; Velox Scripting does not retain the role domain.
 - Text conversion accepts case differences but not leading/trailing whitespace.
 - Both preferred and deprecated numeric names are tag entries; this tag expands to `4`, not `Consignee`.
 - `GetIssueForPartyType` returns an integer, whereas exposed `Ixxxx` issue-code constants are strings. Check the receiving API before substituting representations.
@@ -75,15 +73,11 @@ Reading `Type_Consignee`, comparing it, expanding its tag or using the converter
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`; helpers use their documented fallbacks. Persisting a role not present in `Party_Type` can fail a foreign key.
-
-**Performance and concurrency**
-
-This is immutable compiled metadata. Access and fixed-case conversion/helper lookup are constant-time for practical purposes and carry no shared mutable party state.
+Converter misses return `Null`; helpers use their documented fallbacks. Persisting a role not present in `Party_Type` can fail a foreign key.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. A returned table name is metadata, not SQL authorisation or proof that a matching row exists.
+A returned table name is metadata, not SQL authorisation or proof that a matching row exists.
 
 **Related entries**
 

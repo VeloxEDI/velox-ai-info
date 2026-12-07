@@ -13,11 +13,13 @@ property Value: Boolean read write
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Flag: TBooleanField;
 begin
+  // Reads or writes the current record's Boolean value while collapsing a null read to False.
   Flag := TBooleanField(DATA_Self.FieldByName('Enabled'));
   if Flag.IsNull then
     Value := Null
@@ -52,33 +54,21 @@ Inactive dataset, invalid current record, read-only/calculated field, wrong edit
 Use `Value` for Boolean logic and `DisplayValues` only for presentation/string interchange. Explicitly decide how null should map before assigning the result to a non-nullable Boolean variable or destination field.
 
 ### Additional Technical Info
-`Value` reads or writes the typed Boolean value on the owning dataset's current record. A read returns False for both stored False and null, so check `IsNull` first when the distinction matters.
 
-The example preserves nullable Boolean semantics for a fictional field. It is source-reviewed and was not executed by the documentation workflow.
+`Value` reads or writes the typed Boolean value on the owning dataset's current record. A read returns False for both stored False and null, so check `IsNull` first when the distinction matters.
 
 The property is equivalent to this class's inherited `AsBoolean` path. `DisplayValues` does not affect it.
 
-**Implementation**
-
 The Velox runtime helpers directly call native `TBooleanField.Value`. On read, `GetAsBoolean` asks `GetData` for the current field buffer and explicitly returns False when no non-null value is available.
 
-On write, `SetAsBoolean` normalises False to zero and True to one in a two-byte `WordBool` buffer, then calls the dataset field's `SetData`. The write is a typed Boolean operation; it does not parse text or consult locale/display phrases.
+On write, `SetAsBoolean` normalises False to zero and True to one in a two-byte `WordBool` buffer, then calls the dataset field's `SetData`.
 
 **Side effects**
 
 Assignment marks the current field/record modified through the owning dataset's normal event path. It does not change `DisplayValues` or any other record.
 
-**Performance and concurrency**
-
-The value is fixed-size and access is normally constant time. The dataset cursor and record buffer are shared mutable state without an atomic IsNull-plus-Value API; coordinate access when a dataset can be reused or navigated by nested code.
-
 **Related entries**
 
 - [`DisplayValues`](DisplayValues.md) controls only the field's string/display conversion.
-
-**External references**
-
-- [Embarcadero DocWiki: `Data.DB.TBooleanField.Value`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TBooleanField.Value) - the typed Delphi property registered by Velox.
-- [Free Pascal: `TBooleanField.Value`](https://www.freepascal.org/docs-html/fcl/db/tbooleanfield.value.html) - compatible typed property context; current behaviour follows Delphi source.
 
 <small>Created 2026-07-15</small>

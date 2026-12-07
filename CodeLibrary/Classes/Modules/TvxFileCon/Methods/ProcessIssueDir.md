@@ -13,9 +13,11 @@ function ProcessIssueDir: String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ProcessIssueDir returns the configured issue directory after default-directory and action/system tag expansion.
   if FileCon <> nil then
     Value := FileCon.ProcessIssueDir
   else
@@ -36,17 +38,12 @@ end;
 - The property setter normally stores a trailing delimiter; expansion does not guarantee it remains present.
 
 ### Additional Technical Info
+
 `ProcessIssueDir` resolves the FileCon's stored [`IssueDir`](../Properties/IssueDir.md) template for the current execution context.
 
-**Implementation and use**
-
-The method copies the stored issue-directory string, replaces `<DEFAULTDIR>` case-insensitively with the setup default file path captured at module initialisation, then expands action-local and general system/global/setup/date/secret/constant tags. It does not process definition data-field tags.
+The method copies the stored issue-directory string, replaces `<DEFAULTDIR>` case-insensitively with the setup default file path captured at module initialisation, then expands action-local and general system/global/setup/date/secret/constant tags.
 
 Native audit routing selects this directory when the log status type is issue. The method itself neither decides issue status nor creates, checks or moves anything.
-
-**Performance and concurrency**
-
-The call performs no filesystem I/O. General/secret lookup cost and mutable unsynchronised context still apply.
 
 **Related entries**
 

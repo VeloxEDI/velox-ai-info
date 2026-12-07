@@ -15,16 +15,20 @@ function FindFirst: TXMLNode;
 ### Example
 
 ```Delphi
-procedure VisitAllNodes(Xml: TNativeXML);
+procedure ScriptEvent(var Value: variant);
 var
   Node: TXMLNode;
+  SampleXml: TNativeXML;
 begin
-  if Xml = nil then Exit;
+  // Read the first top-level node in document order, which can be a declaration or other prolog node rather than the root element.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  if SampleXml = nil then Exit;
 
-  Node := Xml.FindFirst;
+  Node := SampleXml.FindFirst;
   while Node <> nil do
   begin
-    Node := Xml.FindNext(Node);
+    Node := SampleXml.FindNext(Node);
   end;
 end;
 ```
@@ -34,6 +38,7 @@ end;
 `FindFirst` returns the first top-level node in document order, which can be a declaration or other prolog node rather than the root element.
 
 ### Additional Technical Info
+
 `FindFirst` returns item zero from the document's owned root-node list, or nil when that list is empty. It is the starting point for [`FindNext`](FindNext.md) depth-first traversal.
 
 "First" means first node in serialized document order, not first element. A document created by [`New`](New.md) normally returns its XML declaration first. Loaded content can begin with a declaration, comment, stylesheet or doctype. A default document made by Create returns its unnamed root because that is its only top-level node.
@@ -44,9 +49,7 @@ The returned node is borrowed and owned by the document tree. Clear, New, any Lo
 
 FindFirst performs no parsing or allocation and does not filter node types. An internal uninitialized root-list reference would return nil, although a successfully constructed document always allocates the list.
 
-The example is source-reviewed only; no traversal was executed.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream traversal implementation lineage.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - document information items and document order context.

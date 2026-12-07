@@ -18,9 +18,11 @@ property IgnoreCancel: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Controls whether the action manager clears per-step cancellation and continues to later steps.
   Value := Action.IgnoreCancel;
 end;
 ```
@@ -36,15 +38,12 @@ True can allow later steps to run after a step cancels the flow. It does not ign
 A custom script can set the property during its step. The manager reads it after that step returns, so the new value can affect handling of cancellation produced by the current step.
 
 ### Additional Technical Info
+
 `IgnoreCancel` is a read/write Boolean policy used by the action-step loop after each executed step.
 
 The new-action default is `False`; loaded flow configuration can supply another value.
 
-**Implementation**
-
-The manager checks the worker’s stop request before applying the per-step policy. For a business cancellation it can clear the log flag and allow the next active step to run. If no executed step completed without cancellation, it restores the flag at the end. See [`StopExecution`](../../../../Functions/ProgramControl/StopExecution.md) for a script-requested stop and its scope.
-
-The property is a direct field with no validation, automatic reset per execution or save operation.
+The manager checks the worker’s stop request before applying the per-step policy. For a business cancellation it can clear the log flag and allow the next active step to run. If no executed step completed without cancellation, it restores the flag at the end.
 
 **Edge cases and quirks**
 
@@ -56,10 +55,6 @@ The property is a direct field with no validation, automatic reset per execution
 **Side effects**
 
 Writing changes how the manager mutates its shared log cancellation state after steps. It does not cancel or resume work immediately at the assignment statement.
-
-**Performance and concurrency**
-
-Access is constant-time. The field and log state are unsynchronised script-facing execution state; do not use them as cross-thread coordination.
 
 **Related entries**
 

@@ -13,9 +13,11 @@ property CurrentFileName: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // CurrentFileName gets or sets the raw full path that FileCon operations currently treat as the active file.
   if FileCon <> nil then
     Value := FileCon.CurrentFileName
   else
@@ -28,6 +30,7 @@ end;
 `CurrentFileName` gets or sets the raw full path that FileCon operations currently treat as the active file.
 
 ### Additional Technical Info
+
 `CurrentFileName` is FileCon's mutable active-file path. Native engines, discovery, save generation, routing and transports use it to identify the file currently being handled.
 
 Reset sets it to empty. The scripting helper directly reads/writes the backing field with no validation, tag processing, path normalisation, existence/lock/access check or log event.
@@ -46,9 +49,7 @@ A nonempty value is not evidence that the path exists, is the path actually prod
 
 Writing the property can redirect later copy/move/transport/audit/error operations to any path accessible to the Velox service identity. Treat it as effectful control state, use trusted roots and never feed it untrusted transaction text.
 
-**Performance and concurrency**
-
-Raw access is constant-time; consumers can perform blocking filesystem/network work. The field is unsynchronised and must not be shared across concurrent file operations.
+The field is unsynchronised and must not be shared across concurrent file operations.
 
 **Related entries**
 

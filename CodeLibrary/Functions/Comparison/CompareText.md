@@ -1,6 +1,6 @@
 ---
 title: "CompareText"
-description: "Compares two strings without case sensitivity using Delphi's ordinal text rules."
+description: "CompareText compares two strings without case sensitivity using Velox's ordinal text rules."
 sidebar_position: 3
 classification: public
 status: review-required
@@ -19,9 +19,11 @@ Function CompareText( const S1, S2 : string) : Integer
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Compare two codes without regard to case. Equal text returns zero.
   Value := CompareText('NZ', 'nz') = 0;
 end;
 ```
@@ -60,13 +62,10 @@ The function has no normal data-dependent exception path. Standard memory/runtim
 Use this function for stable technical identifiers where ASCII-insensitive ordinal ordering is intended. If a partner specification requires a culture, Unicode normalisation or a particular collation, normalise and compare under that explicit contract instead.
 
 ### Additional Technical Info
-`CompareText` compares two strings without distinguishing ASCII letter case and returns their ordering. Velox registers the two-string `System.SysUtils.CompareText` overload directly; it does not call a Velox wrapper or a locale-parameter overload.
 
-The example is source-reviewed and is not executed by the documentation workflow.
+`CompareText` compares two strings without distinguishing ASCII letter case and returns their ordering.
 
-**Implementation**
-
-The PascalScript import is bound directly to Delphi's `System.SysUtils.CompareText(const S1, S2: string)` implementation. Current Delphi source compares corresponding UTF-16 code units ordinally and folds only ASCII `a` through `z` to their uppercase values during the comparison. If the common prefix compares equal, length determines the result.
+If the common prefix compares equal, length determines the result.
 
 **Edge cases and quirks**
 
@@ -80,19 +79,10 @@ The PascalScript import is bound directly to Delphi's `System.SysUtils.CompareTe
 
 None. Input strings are not modified.
 
-**Performance and concurrency**
-
-Time is proportional to the common compared prefix, up to the length of the shorter string. The operation does not allocate transformed copies and uses no shared mutable state.
-
 **Related entries**
 
-- [`ContainsText`](ContainsText.md) searches using a different Delphi text path.
+- [`ContainsText`](ContainsText.md) searches using a different text path.
 - [`EndsText`](EndsText.md) tests a case-insensitive suffix and treats an empty suffix as a match.
 - [`Comparison`](../Comparison.md) summarises the group's different text rules.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.CompareText`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.CompareText)
-- [Free Pascal `CompareText`](https://www.freepascal.org/docs-html/rtl/sysutils/comparetext.html) — compatibility reference; current Delphi source defines Velox's exact behaviour.
 
 <small>Created 2026-07-15</small>

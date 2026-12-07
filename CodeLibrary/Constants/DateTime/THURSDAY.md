@@ -15,9 +15,13 @@ THURSDAY = 4
 ### Example
 
 ```Delphi
-function IsThursday(const Value: TDateTime): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  SampleValue: TDateTime;
 begin
-  Result := DayOfTheWeek(Value) = THURSDAY;
+  // Represents Thursday as 4 in Velox's Monday-first weekday numbering.
+  SampleValue := EncodeDate(2026, 7, 20);
+  Value := DayOfTheWeek(SampleValue) = THURSDAY;
 end;
 ```
 
@@ -26,15 +30,11 @@ end;
 Represents Thursday as 4 in Velox's Monday-first weekday numbering.
 
 ### Additional Technical Info
+
 The Velox date-tools importer registers `THURSDAY` as a signed `LongInt`. It is value 4 in the fixed Monday-first sequence used by [`DayOfTheWeek`](../../Functions/DateTime/DayOfTheWeek.md).
 
 SysUtils [`DayOfWeek`](../../Functions/DateTime/DayOfWeek.md) returns `5` for Thursday. Use a conversion or the matching constants when a partner/configuration uses Sunday-first numbering.
 
-ISO week-numbering years use the week containing Thursday to determine week-year membership, but this constant alone does not calculate a week number or week-year. Use the documented Decode/WeekOf functions. The example is source-reviewed only; no date was evaluated.
-
-**External references**
-
-- [Embarcadero DayOfTheWeek](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.DayOfTheWeek) - Monday-first numbering.
-- [Free Pascal DayOfTheWeek](https://www.freepascal.org/docs-html/rtl/dateutils/dayoftheweek.html) - compatible numbering.
+ISO week-numbering years use the week containing Thursday to determine week-year membership, but this constant alone does not calculate a week number or week-year. Use the documented Decode/WeekOf functions.
 
 <small>Created 2026-07-15</small>

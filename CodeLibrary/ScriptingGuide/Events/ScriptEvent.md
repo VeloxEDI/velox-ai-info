@@ -34,7 +34,7 @@ Do not assume that an empty string, numeric zero, Boolean `False`, `Null` and an
 
 ## How it works
 
-The general compile path copies the script into the configured PascalScript engine. Velox registers the current source/destination context, compiles includes and imports, then verifies `ScriptEvent` using an in/out Variant parameter check. If compilation succeeds, Velox retrieves the `SCRIPTEVENT` method and invokes it through the owning script item. After retrieval, the scripter's compiled flag is reset so it can later compile another script in that reusable instance.
+The general compile path copies the script into the configured Velox Scripting engine. Velox registers the current source/destination context, compiles includes and imports, then verifies `ScriptEvent` using an in/out Variant parameter check. If compilation succeeds, Velox retrieves the `SCRIPTEVENT` method and invokes it through the owning script item. After retrieval, the script's compiled flag is reset so it can later compile another script in that reusable instance.
 
 The surrounding host controls initial `Value`, invocation timing, error handling and what it does with the returned value. This page therefore defines the shared procedure contract; a host-specific page remains authoritative for business meaning.
 
@@ -43,14 +43,13 @@ The surrounding host controls initial `Value`, invocation timing, error handling
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Assign the result to Value before the event returns.
   if VarIsNull(Value) or VarIsEmpty(Value) or VarIsClear(Value) then
     Value := ''
   else
     Value := Trim(VarToStr(Value));
 end;
 ```
-
-This source-reviewed example normalises an uncertain input to trimmed text without attempting to convert `Null` or unassigned data first.
 
 ## Common mistakes
 
@@ -61,18 +60,12 @@ This source-reviewed example normalises an uncertain input to trimmed text witho
 
 ## Edge cases and quirks
 
-- PascalScript reports a custom “Procedure header for 'ScriptEvent' does not match.” error when the recognised name has the wrong signature.
+- Velox Scripting reports a custom “Procedure header for 'ScriptEvent' does not match.” error when the recognised name has the wrong signature.
 - `var` passes the caller's storage, so an early `Exit` preserves changes already made by the script.
 - An unhandled exception prevents normal return to the host. Velox's surrounding script item decides whether to log, fail or continue.
-- The Delphi and Free Pascal pages below explain `var` semantics, but Velox's signature verifier is the authority for this event.
 
 ## Related reference
 
 - **Testing values** — safe Variant state checks.
 - **Functions** — parameter modes in registered declarations.
 - **Compilation errors** — procedure header and type mismatch messages.
-
-## External references
-
-- [Free Pascal: Variable parameters](https://www.freepascal.org/docs-html/ref/refsu65.html)
-- [Embarcadero DocWiki: Parameters (Delphi)](https://docwiki.embarcadero.com/RADStudio/Athens/en/Parameters_%28Delphi%29)

@@ -1,6 +1,6 @@
 ---
 title: "FormatFloat"
-description: "Formats an Extended value with a Delphi numeric mask and a fresh Windows system-locale snapshot."
+description: "FormatFloat formats an Extended value with a Velox numeric mask and a fresh Windows system-locale snapshot."
 sidebar_position: 3
 classification: public
 status: review-required
@@ -12,7 +12,7 @@ keywords:
   - float
   - numeric-mask
   - locale
-  - delphi
+  - object-pascal
 ---
 
 ```Delphi
@@ -20,6 +20,7 @@ Function FormatFloat(const Format: string; Value: Extended): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -54,22 +55,15 @@ The formatted number. Decimal/group separators and some fallback output depend o
 
 **Errors**
 
-A mask longer than 224 characters raises Velox's format-too-long conversion error. Other invalid mask/runtime conditions and allocation failures propagate; Velox does not return a default string.
+A mask longer than 224 characters raises Velox's format-too-long conversion error.
 
 **Usage notes**
 
 Use quoted literals for fixed labels and test the exact mask/locale combination expected in deployment. For protocol numbers that require `.` and no grouping, do not assume this system-locale function is invariant.
 
 ### Additional Technical Info
-`FormatFloat` formats one `Extended` value with Delphi's numeric-mask language. This is not the `%` placeholder language used by [`Format`](Format.md). In Velox it is a thin alias wrapper over [`vxFormatFloat`](vxFormatFloat.md) and uses a fresh Windows system-default locale snapshot.
 
-The example is fictional and source-reviewed. Its punctuation is intentionally described as locale-dependent, and it was not executed by the documentation workflow.
-
-**Implementation**
-
-The runtime registration points to `vxFormats.FormatFloat`, which immediately calls `vxFormatFloat`. That wrapper creates `TFormatSettings.Create(LOCALE_SYSTEM_DEFAULT)` and invokes the explicit-settings overload of `System.SysUtils.FormatFloat`.
-
-Installed Delphi source rejects masks longer than 224 characters (`256 - 32`) before calling `FloatToTextFmt`. Velox does not add validation or catch terminal exceptions.
+`FormatFloat` formats one `Extended` value with numeric-mask language. This is not the `%` placeholder language used by [`Format`](Format.md).
 
 **Mask characters**
 
@@ -100,19 +94,12 @@ The number is rounded to the count of digit placeholders to the right of the dec
 
 Reads Windows locale data and allocates a string. It does not modify `Value` or global format settings.
 
-**Performance and concurrency**
-
-Each call captures locale settings, parses the mask and formats one value. Local settings avoid races on global `FormatSettings`; output can still differ across hosts or after a system-locale change.
+Local settings avoid races on global `FormatSettings`; output can still differ across hosts or after a system-locale change.
 
 **Related entries**
 
 - [`vxFormatFloat`](vxFormatFloat.md) is the implementation used by this alias wrapper.
 - [`vxFormatCurr`](vxFormatCurr.md) applies the same mask family to fixed-point `Currency` input.
 - [`Format`](Format.md) supports `%f`, `%g` and `%n` inside a general placeholder string.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.FormatFloat`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FormatFloat)
-- [Free Pascal `FormatFloat`](https://www.freepascal.org/docs-html/rtl/sysutils/formatfloat.html) - compatible concepts; installed Delphi governs Velox limits and edge behavior.
 
 <small>Created 2026-07-15</small>

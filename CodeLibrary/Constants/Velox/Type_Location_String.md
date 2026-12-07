@@ -17,6 +17,7 @@ Type_Location_String = 'Location'
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -41,15 +42,12 @@ end;
 | Issue helper result | `1018` |
 
 ### Additional Technical Info
-`Type_Location_String` is the canonical script-visible `String` for the **Location** party role. Its exact value is `Location`, paired with [`Type_Location`](./Type_Location.md) value `5`.
+
+`Type_Location_String` is the canonical `String` for the **Location** party role. Its exact value is `Location`, paired with [`Type_Location`](./Type_Location.md) value `5`.
 
 It identifies a party-role domain value. It does not find or create a party, add a `Party_Location` reference row, validate a relationship or grant access to party data. The Location role also participates in location-specific product quantity and operational relationships; this identifier does not decide which relationship a workflow requires.
 
-**Implementation**
-
-Velox declares and registers exact text `Location`. [`GetPartyTypeNum`](../../Functions/Velox/GetPartyTypeNum.md) compares it with Delphi `SameText` and returns `5`; [`GetPartyTypeCode`](../../Functions/Velox/GetPartyTypeCode.md) performs the reverse mapping. The String name is not in the tag map.
-
-Fresh-build VxData seeds `Party_Type` row `5` as `Location`, and `Party.TypeNum` references that domain. The role-specific reference table is `Party_Location`.
+[`GetPartyTypeNum`](../../Functions/Velox/GetPartyTypeNum.md) compares it with `SameText` and returns `5`; [`GetPartyTypeCode`](../../Functions/Velox/GetPartyTypeCode.md) performs the reverse mapping.
 
 [`GetReferenceTableForPartyType`](../../Functions/Velox/GetReferenceTableForPartyType.md) returns fixed text `Party_Location`. [`GetIssueForPartyType`](../../Functions/Velox/GetIssueForPartyType.md) returns integer `1018`. Their case statements use the numerically identical deprecated `Party_Location` label, so this preferred value selects the same branch.
 
@@ -63,7 +61,7 @@ The reference-table helper returns a name only and does not open a table or data
 
 - `Type_Location` and deprecated `Party_Location` are numerically indistinguishable after evaluation. Use the preferred `Type_*` name in new or revised scripts.
 - Current helpers retain deprecated `Party_*` labels internally. This does not make the preferred identifier unsupported; the equal integer selects the branch.
-- Party-role values overlap many unrelated numeric families; PascalScript does not retain the role domain.
+- Party-role values overlap many unrelated numeric families; Velox Scripting does not retain the role domain.
 - Text conversion accepts case differences but not leading/trailing whitespace.
 - The String identifier is not a tag-map entry.
 - `GetIssueForPartyType` returns an integer, whereas exposed `Ixxxx` issue-code constants are strings. Check the receiving API before substituting representations.
@@ -75,15 +73,11 @@ Reading `Type_Location_String`, comparing it or using the converters/helpers has
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`; helpers use their documented fallbacks. Persisting a role not present in `Party_Type` can fail a foreign key.
-
-**Performance and concurrency**
-
-This is immutable compiled metadata. Access and fixed-case conversion/helper lookup are constant-time for practical purposes and carry no shared mutable party state.
+Converter misses return `Null`; helpers use their documented fallbacks. Persisting a role not present in `Party_Type` can fail a foreign key.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. A returned table name is metadata, not SQL authorisation or proof that a matching row exists.
+A returned table name is metadata, not SQL authorisation or proof that a matching row exists.
 
 **Related entries**
 

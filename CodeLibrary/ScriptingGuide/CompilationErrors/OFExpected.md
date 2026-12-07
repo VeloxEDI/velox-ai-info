@@ -38,7 +38,7 @@ end;
 
 ## Compiler contexts
 
-The current modified PascalScript compiler emits the same diagnostic in four syntax families:
+The current modified Velox Scripting compiler emits the same diagnostic in four syntax families:
 
 - `case Expression of` before the first case label;
 - `set of ElementType`;
@@ -47,7 +47,7 @@ The current modified PascalScript compiler emits the same diagnostic in four syn
 
 The token following `array`, `set` or the `case` selector is not interchangeable across these forms. For example, a static array must close its `]` before `of`.
 
-## Correction procedure
+## How to fix it
 
 1. Identify whether the parser is in a `case`, `set`, array or parameter declaration.
 2. Complete the expression, range or closing bracket immediately before `of`.
@@ -66,8 +66,3 @@ The token following `array`, `set` or the `case` selector is not interchangeable
 - `case` - selector types, labels and `else` behaviour.
 - `Closing square bracket (']') expected` - an unfinished array range.
 - `Unknown type` - `of` is present but the element type is unavailable.
-
-## External references
-
-- [Free Pascal: The Case statement](https://www.freepascal.org/docs-html/ref/refsu56.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

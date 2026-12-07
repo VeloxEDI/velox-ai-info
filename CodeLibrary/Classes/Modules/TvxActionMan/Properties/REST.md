@@ -18,9 +18,11 @@ property REST: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // REST indicates that the current action manager is operating in Velox API request context.
   Value := Action.REST;
 end;
 ```
@@ -36,15 +38,10 @@ Read the flag to distinguish intended API execution behaviour. It does not creat
 Normal scripts should not change it. Setting true in a non-API execution can disable reprocessing and invoke final response handling without valid response context. Setting false during a real API execution can suppress response/log population while the outer REST manager still treats the call as HTTP work.
 
 ### Additional Technical Info
+
 `REST` is the action manager's read/write API-execution context flag.
 
 A new action defaults to false. The API action thread sets it true before running an HTTP-triggered flow.
-
-**Implementation**
-
-The property is a direct Boolean field. It is deliberately not cleared by the action's ordinary `Reset`, because the external caller controls API context around loading/execution.
-
-True suppresses the flow's reprocess-until-error mode. At the end of a top-level execution, true also causes log-to-API-response processing through the current [`Response`](Response.md).
 
 **Edge cases and quirks**
 
@@ -56,10 +53,6 @@ True suppresses the flow's reprocess-until-error mode. At the end of a top-level
 **Side effects**
 
 Assignment changes execution mode used by later flow logic. It does not immediately perform network I/O or save configuration.
-
-**Performance and concurrency**
-
-Access is constant-time. The flag belongs to one borrowed manager's execution context and is not a process-wide or cross-thread API-state indicator.
 
 **Related entries**
 

@@ -15,11 +15,22 @@ jsNumber = 1
 ### Example
 
 ```Delphi
-function ReadJSONDouble(Value: TJSONValue; var Number: Double): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  SampleValue: TJSONValue;
+  Number: Double;
 begin
-  Result := (Value.ValueType = jsNumber) and Value.NotNull;
-  if Result then
-    Number := Value.AsDouble;
+  // JsNumber identifies a JSON numeric value, with important exponent and Windows-locale limitations in Velox.
+  SampleValue := TJSONString.Create;
+  try
+    SampleValue.AsString := 'Ready';
+    Number := 2;
+    Value := (SampleValue.ValueType = jsNumber) and SampleValue.NotNull;
+    if Value then
+      Number := SampleValue.AsDouble;
+  finally
+    SampleValue.Free;
+  end;
 end;
 ```
 
@@ -34,7 +45,8 @@ Velox treats a numeric token as floating point only when it contains `.`. A stan
 Treat external or cross-locale numbers as untrusted. Use a standards-compliant JSON path when interoperable numeric syntax is required.
 
 ### Additional Technical Info
-`jsNumber` is ordinal 1 of [`TJSONValueType`](../../Types/Enumerations/TJSONValueType.md). Both `TJSONInteger` (signed Int64 storage) and `TJSONDouble` (Delphi Double storage) receive this kind, so `ValueType` alone does not reveal integer versus floating representation.
+
+`jsNumber` is ordinal 1 of [`TJSONValueType`](../../Types/Enumerations/TJSONValueType.md). Both `TJSONInteger` (signed Int64 storage) and `TJSONDouble` (Velox Double storage) receive this kind, so `ValueType` alone does not reveal integer versus floating representation.
 
 #### Conversion boundaries
 
@@ -42,15 +54,13 @@ Treat external or cross-locale numbers as untrusted. Use a standards-compliant J
 
 A newly constructed numeric object is non-null zero. `Clear` marks it null without erasing stored data; clearing the null flag later can reveal the previous number. Null numeric accessors return zero, which is indistinguishable without checking `IsNull`.
 
-The example is source-reviewed only; no JSON parsing, locale, precision, overflow, runtime or image test ran.
-
 **Related Code Library entries**
 
 - [`jsString`](jsString.md) - textual values accepted by several numeric accessors.
 - [`jsNull`](jsNull.md) - null/default conversion boundary.
 - [`TJSONValue.AsDouble`](../../Classes/JSON/TJSONValue/Properties/AsDouble.md) - floating conversion accessor.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6).
 

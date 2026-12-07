@@ -15,11 +15,25 @@ TIdAttachment = class(TIdMessagePart)
 ### Example
 
 ```Delphi
-procedure CopyAttachment(const Attachment: TIdAttachment;
-  const Target: TStream);
+procedure ScriptEvent(var Value: variant);
+var
+  Attachment: TIdAttachment;
+  Target: TStream;
 begin
-  // Attachment and Target are supplied and owned by the caller.
-  Attachment.SaveToStream(Target);
+  // TIdAttachment defines the abstract mail-part transfer contract used by attachments to load and save complete file or stream content.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  if not (Email.MessageParts.Items[0] is TIdAttachment) then Exit;
+  Attachment := TIdAttachment(Email.MessageParts.Items[0]);
+  if Attachment = nil then Exit;
+  Target := TMemoryStream.Create;
+  try
+    // Attachment and Target are supplied and owned by the caller.
+    Attachment.SaveToStream(Target);
+  finally
+    Target.Free;
+  end;
 end;
 ```
 
@@ -28,9 +42,10 @@ end;
 `TIdAttachment` defines the abstract mail-part transfer contract used by attachments to load and save complete file or stream content.
 
 ### Additional Technical Info
+
 `TIdAttachment` is Indy's abstract attachment message-part class. Velox exposes four virtual operations: [`LoadFromFile`](TIdAttachment/Methods/LoadFromFile.md), [`LoadFromStream`](TIdAttachment/Methods/LoadFromStream.md), [`SaveToFile`](TIdAttachment/Methods/SaveToFile.md) and [`SaveToStream`](TIdAttachment/Methods/SaveToStream.md). Concrete descendants decide where attachment bytes are stored by implementing four native storage hooks that are not exposed to scripts.
 
-Do not create a bare `TIdAttachment` for direct use. Although its hidden ancestor can make a constructor visible to PascalScript, the storage hooks are abstract. Calling any transfer method on a base instance reaches an abstract method error. Work with an attachment supplied by a message or another Velox API; the normal visible implementation is [`TIdAttachmentFile`](TIdAttachmentFile.md).
+Do not create a bare `TIdAttachment` for direct use. Although its hidden ancestor can make a constructor visible to Velox Scripting, the storage hooks are abstract. Calling any transfer method on a base instance reaches an abstract method error. Work with an attachment supplied by a message or another Velox API; the normal visible implementation is [`TIdAttachmentFile`](TIdAttachmentFile.md).
 
 #### Ownership and inherited metadata
 
@@ -40,7 +55,7 @@ Inherited message-part properties hold MIME metadata such as the display `FileNa
 
 #### Complete-content transfer contract
 
-Both stream methods ultimately call Delphi `TStream.CopyFrom` with `Count=0`. In the current Delphi runtime that means:
+Both stream methods ultimately call `TStream.CopyFrom` with `Count=0`. In the current runtime that means:
 
 - set the source stream's position to zero;
 - use the source's complete `Size` as the count; and
@@ -56,16 +71,12 @@ All four methods are virtual. Behavior therefore depends on the runtime class. `
 
 Velox also uses a hidden stream-backed descendant for `TvxEmail.AttachStream`. It borrows the supplied `TMemoryStream`, restores that backing stream's prior position after saving, and does not free it. The caller must keep the stream alive and unchanged until the message has finished using it. That descendant implements no writable temporary storage: its prepare hook returns nil, so `LoadFromFile` or `LoadFromStream` on such an item fails rather than replacing its content.
 
-Transfers are not transactional. A read, write, allocation, seek, sharing, permission, antivirus or disk-space exception propagates. A file or destination stream can be created or partly overwritten before failure, and a failed load can leave partial concrete storage. The caller must decide whether to discard the affected attachment or destination.
+Transfers are not transactional. A file or destination stream can be created or partly overwritten before failure, and a failed load can leave partial concrete storage. The caller must decide whether to discard the affected attachment or destination.
 
-Paths are interpreted by the Velox process and use its identity, working environment and filesystem permissions. Never pass an untrusted path without an application-level allow-list and destination policy. The objects, their collections, backing streams and message callbacks are mutable and not thread-safe; do not transfer or alter one attachment concurrently.
+Paths are interpreted by the Velox process and use its identity, working environment and filesystem permissions. Never pass an untrusted path without an application-level allow-list and destination policy.
 
-The source-reviewed example copies an existing attachment into a caller-owned target stream. It was not executed by the documentation workflow.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdAttachment.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachment.pas) - upstream abstract storage and transfer design; Velox executes its bundled and modified source.
-- [Embarcadero DocWiki: `System.Classes.TStream.CopyFrom`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStream.CopyFrom) - Delphi complete-stream behavior for a zero count.
-- [Free Pascal: `TStream.CopyFrom`](https://www.freepascal.org/docs-html/rtl/classes/tstream.copyfrom.html) - compatible stream-copy reference; the traced Delphi runtime is authoritative for Velox.
 
 <small>Created 2026-07-15</small>

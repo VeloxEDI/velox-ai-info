@@ -18,9 +18,11 @@ Function ZLibCompressFile( const aFileName : string) : TBytes
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ZLibCompressFile reads a file and returns its contents as zlib-compressed bytes.
   Value := Base64EncodeBytes(ZLibCompressFile('C:\Example\input.dat'));
 end;
 ```
@@ -45,20 +47,17 @@ The returned payload has zlib framing and carries no source filename, timestamps
 
 **Errors**
 
-File-open, access, read, allocation, stream-write and `EZCompressionError` exceptions propagate. No partial result or Boolean error indication is returned.
+No partial result or Boolean error indication is returned.
 
 **Usage notes**
 
 Use an allow-listed stable input path. If a physical compressed artefact is needed, store the returned bytes separately and use a temporary-file/atomic-move policy appropriate to the flow.
 
 ### Additional Technical Info
-`ZLibCompressFile` opens a source file, streams it through Delphi's zlib compressor at the default level and returns the complete compressed stream as `TBytes`. It does not write a compressed file or modify the source.
 
-The example path is fictional. The example is source-reviewed and is not executed by the documentation workflow.
+`ZLibCompressFile` opens a source file, streams it through zlib compressor at the default level and returns the complete compressed stream as `TBytes`. It does not write a compressed file or modify the source.
 
-**Implementation**
-
-The direct registration calls `vxCompression.ZLibCompressFile`. It opens `TFileStream` with `fmOpenRead or fmShareDenyNone`, creates an empty `TBytesStream`, and passes both to `System.ZLib.ZCompressStream(..., zcDefault)`. The installed RTL reads and writes through 32 KiB buffers, finalises deflate, and returns. Velox then allocates an exact-size result and copies only `lStream.Size` bytes rather than the capacity of the byte stream.
+It opens `TFileStream` with `fmOpenRead or fmShareDenyNone`, creates an empty `TBytesStream`, and passes both to `System.ZLib.ZCompressStream(..., zcDefault)`.
 
 **Edge cases and quirks**
 
@@ -73,19 +72,10 @@ The direct registration calls `vxCompression.ZLibCompressFile`. It opens `TFileS
 
 Opens and reads the file and allocates output memory. It performs no destination write.
 
-**Performance and concurrency**
-
-The file is processed in 32 KiB chunks, while the complete compressed output is retained and copied. Compression is synchronous. Product compression state is local, but concurrent source writers are an external race.
-
 **Related entries**
 
 - [`ZLibCompress`](ZLibCompress.md) accepts bytes already in memory.
 - [`ZLibDecompressFile`](ZLibDecompressFile.md) reads a zlib-wrapped file and returns expanded bytes.
 - [`GZipCompressFile`](GZipCompressFile.md) emits gzip rather than zlib framing.
-
-**External references**
-
-- [Embarcadero `System.ZLib.ZCompressStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.ZLib.ZCompressStream)
-- [Free Pascal `TCompressionStream.Create`](https://www.freepascal.org/docs-html/fcl/zstream/tcompressionstream.create.html) - compatible streaming/finalisation context; Velox uses Delphi's `ZCompressStream` routine.
 
 <small>Created 2026-07-15</small>

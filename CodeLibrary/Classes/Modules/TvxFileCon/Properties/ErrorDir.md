@@ -13,9 +13,11 @@ property ErrorDir: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ErrorDir stores the raw error-routing directory template, including delimiter normalisation and simple FileDir-relative relocation.
   if FileCon <> nil then
     Value := FileCon.ErrorDir
   else
@@ -43,15 +45,16 @@ Unlike AuditDir, IssueDir and DuplicateDir, no date-suffixed ErrorDir forms are 
 Directory checking also attempts to create the processed directory. Add/save copies it into the `ERRORFILEPATH` operational database column, truncated to 255 characters. Neither action validates or changes the raw property.
 
 ### Additional Technical Info
+
 `ErrorDir` stores the raw destination template for a file that must be moved through FileCon's error finaliser. Reading it returns configuration text, not the processed or verified directory.
 
 A new FileCon defaults to `<DefaultDir>\ERROR\`. The native published property and script helper read/write the same backing string.
 
 **Setter behaviour**
 
-The setter applies Delphi `IncludeTrailingPathDelimiter` and nothing else. It does not resolve `<DefaultDir>`/tags, canonicalise the path, create the directory, test service-account access, move a file or persist a script assignment.
+The setter applies `IncludeTrailingPathDelimiter` and nothing else. It does not resolve `<DefaultDir>`/tags, canonicalise the path, create the directory, test service-account access, move a file or persist a script assignment.
 
-An empty assignment is not a safe clear: the Delphi-compatible routine returns a platform delimiter for empty input.
+An empty assignment is not a safe clear: the routine returns a platform delimiter for empty input.
 
 **Errors, security and quirks**
 
@@ -67,10 +70,5 @@ An empty assignment is not a safe clear: the Delphi-compatible routine returns a
 - [`DoMoveToError`](DoMoveToError.md) — one-shot error-move latch.
 - [`FileDir`](FileDir.md) — controls simple standard-path relocation.
 - [`CurrentFileName`](CurrentFileName.md) — source path used by finalisation.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.IncludeTrailingPathDelimiter`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IncludeTrailingPathDelimiter) — exact Delphi path helper used by the setter.
-- [Free Pascal `IncludeTrailingPathDelimiter`](https://www.freepascal.org/docs-html/rtl/sysutils/includetrailingpathdelimiter.html) — compatibility reference, including empty input.
 
 <small>Created 2026-07-15</small>

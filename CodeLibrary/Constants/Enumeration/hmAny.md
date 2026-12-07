@@ -15,9 +15,13 @@ hmAny = 0
 ### Example
 
 ```Delphi
-function HasSpecificMethod(Method: TvxHTTPMethod): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Method: TvxHTTPMethod;
 begin
-  Result := Method <> hmAny;
+  // HmAny labels an unspecified HTTP method, but does not currently implement outbound dispatch or inbound any-method matching in Velox.
+  Method := hmAny;
+  Value := Method <> hmAny;
 end;
 ```
 
@@ -26,6 +30,7 @@ end;
 `hmAny` labels an unspecified HTTP method, but does not currently implement outbound dispatch or inbound any-method matching in Velox.
 
 ### Additional Technical Info
+
 `hmAny` is ordinal 0 of [`TvxHTTPMethod`](../../Types/Enumerations/TvxHTTPMethod.md), with display text `ANY`. It is a Velox sentinel, not an HTTP wire method.
 
 #### Outbound client behavior
@@ -38,15 +43,13 @@ The name does not currently mean “match any method” in the Velox API Service
 
 The request wrapper can return `hmAny` if WebBroker supplies `mtAny`, but that is classification of the host request value, not action matching. OpenAPI generation maps `hmAny` to a GET operation, while the admin endpoint list displays `ANY`. Treat that mismatch as documentation/configuration metadata, not proof of runtime method coverage.
 
-The example only checks the sentinel and was source-reviewed; no HTTP, API, network, runtime or image test ran.
-
 **Related Code Library entries**
 
 - [`hmGet`](hmGet.md) and [`hmPost`](hmPost.md) - the two methods executed by the current inbound API handler.
 - [`hmCustom`](hmCustom.md) - outbound caller-supplied method dispatch.
 - [`TvxAPIRequest.HTTPMethod`](../../Classes/HTTP/TvxAPIRequest/Properties/HTTPMethod.md) - inbound request classification.
 
-**External references**
+**Further reading**
 
 - [RFC 9110 HTTP method overview](https://www.rfc-editor.org/rfc/rfc9110#section-9.1).
 

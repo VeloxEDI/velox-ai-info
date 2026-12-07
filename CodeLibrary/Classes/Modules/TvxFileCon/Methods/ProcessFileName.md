@@ -19,9 +19,11 @@ function ProcessFileName(const aFileName: String): String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ProcessFileName expands FileCon counters, current definition data and action/system tags in a filename and optionally sanitises it.
   if FileCon <> nil then
     Value := FileCon.ProcessFileName('order-<FILENO>-<YYYY><MM><DD>.xml')
   else
@@ -57,11 +59,8 @@ Because slash/backslash/colon are replaced under the default safe-name policy, d
 - The method does not change `aFileName`, `FileName` or `CurrentFileName`, but it can advance the `<FILENO>` sequence and resolve local-variable tags.
 
 ### Additional Technical Info
+
 `ProcessFileName` expands the filename-specific and general Velox tags in `aFileName`, then applies the connection's native safe-filename policy.
-
-**Security and concurrency**
-
-Do not incorporate untrusted separators/traversal text or secrets and assume sanitisation makes the result authorised; directory selection and service permissions are separate. Counter, record and local context are unsynchronised, so do not call concurrently on one FileCon.
 
 **Related entries**
 

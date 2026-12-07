@@ -18,9 +18,11 @@ procedure StopFlow;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Aliases StopAction, cancelling all views in the current map and marking the enclosing flow log cancelled.
   if Value = 'STOP' then
   begin
     LogInfo('Flow cancellation requested');

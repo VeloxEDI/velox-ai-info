@@ -18,10 +18,15 @@ Function StringOfString( const aText : string; aCount : longint) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := StringOfString('ab', 3); // ababab
+  // Use the text from the incoming record.
+  InputText := 'ab';
+  Value := StringOfString(InputText, 3); // ababab
 end;
 ```
 
@@ -46,21 +51,16 @@ end;
 - Copying is by UTF-16 code units and preserves embedded NUL. Later pointer-based consumers may stop at that NUL even though the repeated result has a larger Velox length.
 
 ### Additional Technical Info
-`StringOfString` concatenates `aCount` copies of `aText` without a separator. It calculates the complete target length once, allocates the result and copies the source block into each successive position.
 
-The example is fictional and source-reviewed only.
+`StringOfString` concatenates `aCount` copies of `aText` without a separator. It calculates the complete target length once, allocates the result and copies the source block into each successive position.
 
 **How it works**
 
 Velox computes `C := Length(aText)`, calls `SetLength(Result, C * aCount)`, obtains a pointer to the result and repeats a `Move` of `C * SizeOf(Char)` bytes while `aCount > 0`.
 
-**Performance and concurrency**
-
-For valid sizes, allocation occurs once and each output code unit is copied once. The result necessarily consumes `Length(aText) * aCount` code units. The function reads no shared state.
-
 **Related entries**
 
-- [`DupeString`](DupeString.md) - Delphi StrUtils repeated-string implementation with similar purpose.
+- [`DupeString`](DupeString.md) - Velox StrUtils repeated-string implementation with similar purpose.
 - [`StringOfChar`](StringOfChar.md) - specialised single-character fill.
 
 <small>Created 2026-07-15</small>

@@ -15,11 +15,12 @@ property CCList: TIdEmailAddressList read write;
 ### Example
 
 ```Delphi
-procedure AddCarbonCopy;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
   Recipient: TIdEmailAddressItem;
 begin
+  // CCList holds carbon-copy addresses projected into the Cc header and included in the default SMTP recipient envelope.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -33,6 +34,7 @@ end;
 `CCList` holds carbon-copy addresses projected into the Cc header and included in the default SMTP recipient envelope.
 
 ### Additional Technical Info
+
 `CCList` returns the live message-owned [`TIdEMailAddressList`](../../TIdEMailAddressList.md) used for carbon-copy recipients. Items and the list are borrowed; clearing the list/message or ending the owning action invalidates retained item references.
 
 The writable property is copy-based. Assignment calls `CCList.Assign(value)` rather than replacing the list, while direct collection operations mutate it in place. Nil assignment is not guarded. Address `Text` parsing is permissive and does not prove deliverability or RFC validity.
@@ -43,9 +45,7 @@ Indy's default SMTP `Send(message)` copies Recipients, CCList and BccList into a
 
 No deduplication occurs across To/Cc/Bcc. Apply policy checks, count/length limits and address validation before sending, especially for externally derived headers. [`NoEncode`](NoEncode.md) writes raw Headers and ignores this typed property unless the raw `Cc` field was separately updated.
 
-The example uses a fictional `.invalid` address and was not executed or sent.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - Cc ownership and header projection.
 - [Indy upstream: `IdSMTPBase.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdSMTPBase.pas) - default envelope aggregation.

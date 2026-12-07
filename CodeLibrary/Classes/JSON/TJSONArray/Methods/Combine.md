@@ -13,6 +13,7 @@ procedure Combine(const aSource: TJSONArray);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -38,6 +39,7 @@ end;
 `Combine` appends deep clones of every source item without transferring or clearing either array.
 
 ### Additional Technical Info
+
 `Combine` iterates over the source items in order, calls `Clone` on each and appends the clones directly to the receiver's owning list. Existing receiver items remain first. The source and its child objects remain unchanged and independently owned.
 
 Combining an array with itself is supported by the loop mechanics: the final source index is fixed when the loop begins, so one clone of each original item is appended rather than an endless loop. Large/nested sources are fully duplicated in memory. Passing `nil` fails when the method reads its count.
@@ -46,9 +48,8 @@ The implementation bypasses the normal protected `Add` method and therefore does
 
 The receiver owns all appended clones. References obtained from the source do not point at the clones; obtain new references through receiver [`Items`](../Properties/Items.md) if needed.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 section 5: Arrays](https://www.rfc-editor.org/rfc/rfc8259#section-5)
-- [Embarcadero `TObjectList`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Contnrs.TObjectList)
 
 <small>Created 2026-07-20</small>

@@ -23,7 +23,7 @@ These functions do not all have the same failure contract. Choose the exact entr
 - Use a typed FID helper such as [`GetMapFID`](Velox/GetMapFID.md), [`GetTransportFID`](Velox/GetTransportFID.md) or [`GetVariableFID`](Velox/GetVariableFID.md) to resolve a configured module's `MODULENAME`. Prefer these fixed-table wrappers to generic [`GetFID`](Velox/GetFID.md).
 - Use the reciprocal `...Code` and `...Num` functions to convert between a specific Velox numeric domain and its canonical text. For example, [`GetOrderStatusCode`](Velox/GetOrderStatusCode.md) and [`GetOrderStatusNum`](Velox/GetOrderStatusNum.md) operate only on order status.
 - Use the `GetOrderType...For...` helpers when converting customer/supplier direction from an ASN or invoice type into an order type. These are cross-family business transforms, not generic code/number converters.
-- Use [`GetNameForModuleType`](Velox/GetNameForModuleType.md) or [`TransportForType`](Velox/TransportForType.md) for labels derived from internal Delphi class names. These helpers are case-sensitive.
+- Use [`GetNameForModuleType`](Velox/GetNameForModuleType.md) or [`TransportForType`](Velox/TransportForType.md) for labels derived from internal class names. These helpers are case-sensitive.
 - Use [`GetSourceCode`](Velox/GetSourceCode.md) or [`GetSourceNum`](Velox/GetSourceNum.md) to validate/convert the four recognized source values before using [`IsSourceInternal`](Velox/IsSourceInternal.md) or [`IsSourcePartner`](Velox/IsSourcePartner.md).
 
 ## FID resolution is a live database operation
@@ -38,9 +38,9 @@ Resolving an FID does not prove that the module is enabled, authorized, correctl
 
 ## Fixed code and number mappings
 
-Most code-input functions use Delphi `SameText`: ASCII letter case is ignored, but the whole string must match and no trimming occurs. Empty, whitespace-altered and unknown text normally return `Null`. Numeric text is not parsed.
+Most code-input functions use `SameText`: ASCII letter case is ignored, but the whole string must match and no trimming occurs. Empty, whitespace-altered and unknown text normally return `Null`. Numeric text is not parsed.
 
-Most number-input functions use an explicit Variant Null comparison followed by a fixed `case`. A supported integer returns its canonical code and an unknown comparable value returns `Null`. Do not rely on Variant coercion from strings, floating-point values or booleans. The explicit Null path also depends on Delphi's process-global `NullEqualityRule`; individual pages link the applicable RTL references.
+Most number-input functions use an explicit Variant Null comparison followed by a fixed `case`. A supported integer returns its canonical code and an unknown comparable value returns `Null`. Do not rely on Variant coercion from strings, floating-point values or booleans.
 
 The mapping is compiled into product source. Database labels or customer configuration cannot add aliases. Test `VarIsNull` before assigning a conversion result to a non-nullable destination.
 
@@ -56,17 +56,14 @@ The ASN/invoice-to-order helpers deliberately transform direction:
 
 This transform does not create, validate or alter a document.
 
-## Important implementation boundaries
-
-- Event type `0` is valid (`ReceiveCompany`). Do not use zero as a generic missing-value sentinel; see [`GetEventTypeCode`](Velox/GetEventTypeCode.md).
-- Party type `Company` is `100`, outside the `1`–`8` sequence. [`GetReferenceTableForPartyType`](Velox/GetReferenceTableForPartyType.md) returns prefixed `Party_...` text and uses literal `Unknown`, not `Null`, for unsupported numbers.
-- UOM Quantity and Unit are the same observable value: both internal numbers are `1` and both internal strings are `Unit`. Literal `Quantity` is not accepted; see [`GetUomTypeNum`](Velox/GetUomTypeNum.md).
+Do not use zero as a generic missing-value sentinel; see [`GetEventTypeCode`](Velox/GetEventTypeCode.md).
+[`GetReferenceTableForPartyType`](Velox/GetReferenceTableForPartyType.md) returns prefixed `Party_...` text and uses literal `Unknown`, not `Null`, for unsupported numbers.
+- UOM Quantity and Unit are the same observable value: both internal numbers are `1` and both internal strings are `Unit`.
 - [`GetIssueForPartyType`](Velox/GetIssueForPartyType.md) returns an integer issue number, while separately exposed `Ixxxx` issue constants are strings containing digits.
-- `GetNameForModuleType` returns an unrecognized class name unchanged. `TransportForType` instead returns `ERROR: ` followed by the unchanged input. Neither function loads or validates a module.
-- `IsSourceInternal` is true only for App source `1`. `IsSourcePartner` is its exact negation, so every other integer—including invalid and future values—is classified as partner/external. Source metadata is not authentication.
+- `GetNameForModuleType` returns an unrecognized class name unchanged. `TransportForType` instead returns `ERROR: ` followed by the unchanged input.
 
 ## Safe scripting practice
 
 Treat mapping output as typed metadata, not authorization. Validate external inputs against the exact conversion function, handle `Null`/`EmptyGuid` explicitly, and apply the execution context's normal access, logging and sensitive-data controls. When a result is used to select later configuration or SQL behavior, restrict it to the documented fixed outputs rather than concatenating arbitrary fallback text.
 
-Use the child pages for complete tables, exact declarations, examples, exceptions, source traces and direct Delphi/Free Pascal references. The navigation below is generated from the current Code Library inventory.
+The navigation below is generated from the current Code Library inventory.

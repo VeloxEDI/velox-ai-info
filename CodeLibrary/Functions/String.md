@@ -14,9 +14,9 @@ keywords:
   - encoding
 ---
 
-The String group contains Velox helpers, modified PascalScript standard operations and selected Delphi RTL functions. Use it for text construction and mutation, substring searches, character filtering, case conversion, token lists, regular expressions, SQL-literal compatibility and URL-style encoding.
+Use it for text construction and mutation, substring searches, character filtering, case conversion, token lists, regular expressions, SQL-literal compatibility and URL-style encoding.
 
-The implementation family matters. A familiar Delphi name can use modified runtime dispatch, while a Velox name can contain compatibility behavior or a known defect. Each child page traces the callable to its real terminal source.
+The implementation family matters. A familiar Velox name can use modified runtime dispatch, while a Velox name can contain compatibility behavior or a known defect. Each child page traces the callable to its real terminal source.
 
 ## Choosing an entry
 
@@ -28,7 +28,7 @@ The implementation family matters. A familiar Delphi name can use modified runti
 
 ## String representation and positions
 
-String indexes are generally one-based, while array/list indexes can be zero-based and no-match sentinels vary by entry. Positions and lengths count Delphi/PascalScript string elements, not user-perceived Unicode grapheme clusters. A slice or reversal can split surrogate pairs and combining sequences.
+String indexes are generally one-based, while array/list indexes can be zero-based and no-match sentinels vary by entry. Positions and lengths count Velox string elements, not user-perceived Unicode grapheme clusters. A slice or reversal can split surrogate pairs and combining sequences.
 
 Case conversion is also implementation-specific. Normal `UpperCase`/`LowerCase` are ASCII-only on the ordinary current String path, WideString branches can use Windows locale behavior, and `Ansi...` helpers cross code-page and locale boundaries. Do not use simple casing as a language-neutral identity or security canonicalization rule.
 
@@ -38,8 +38,4 @@ Some helpers are length-aware and preserve embedded `#0`; others scan through `P
 
 Text helpers do not make content safe for its destination. [`SafeSQL`](String/SafeSQL.md) and [`SQLString`](String/SQLString.md) build lossy quoted literal fragments and are not substitutes for database parameters. URL encoding is not URL validation, and regex-shaped HTTP extraction is not authorization against SSRF or untrusted destinations.
 
-## Ownership, allocation and known naming defects
-
-`StringToToken...` returns native `TStringList` objects that the caller must free; array-output procedures replace caller storage. Repetition, replacement, regex and concatenation can allocate output much larger than input, so bound untrusted counts and patterns.
-
-Several names are deliberately called out on their pages: `LeftPad` appends, `RightPad` prepends, `StringIndex` reverses its case flag, `IdentifierEncode` appends rather than prepends its intended prefix in one path, `Join` can add a leading delimiter after skipped blanks, and `RegExReplace` discards its computed result. Do not code from the name alone.
+`StringToToken...` returns native `TStringList` objects that the caller must free; array-output procedures replace caller storage.

@@ -20,6 +20,7 @@ Function EndOfAWeek(const AYear, AWeekOfYear: Word;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -48,38 +49,20 @@ The final millisecond of the chosen ISO weekday. Near New Year, the result's cal
 Invalid ISO year/week/day fields raise `EConvertError` through `EncodeDateWeek`.
 
 ### Additional Technical Info
+
 `EndOfAWeek` encodes one weekday in an ISO week and sets its time to `23:59:59.999`. Despite its name, the result is the end of the **selected day**; it is the end of the ISO week only when `ADayOfWeek` is Sunday (`7`).
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.EndOfAWeek`. It calls `EncodeDateWeek(AYear, AWeekOfYear, ADayOfWeek)` and then `EndOfTheDay` on the result.
 
 **Edge cases and quirks**
 
-- The upstream Delphi declaration defaults `ADayOfWeek` to Sunday, which makes a two-argument Delphi call mean the week end. The generated Velox script declaration exposes no default and requires the third argument.
+- The upstream Velox declaration defaults `ADayOfWeek` to Sunday, which makes a two-argument Velox call mean the week end. The generated Velox script declaration exposes no default and requires the third argument.
 - Passing Monday (`1`) returns Monday's final millisecond, not Sunday. Use `7` when the boundary must be the end of the ISO week.
 - `AYear` is the ISO week year and can differ from the calendar year of the returned date.
 - Week 53 is accepted only for ISO years that contain it.
 - The result is timezone-neutral and millisecond-resolution.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant bounded calendar arithmetic with no shared state.
-
 **Related entries**
 
 - [`EndOfTheWeek`](EndOfTheWeek.md) always returns the Sunday ending the week that contains an existing value.
 - [`EncodeDateWeek`](EncodeDateWeek.md) returns the selected day's midnight.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.EndOfAWeek`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.EndOfAWeek)
-- [Free Pascal `EndOfAWeek`](https://www.freepascal.org/docs-html/rtl/dateutils/endofaweek.html)
 
 <small>Created 2026-07-15</small>

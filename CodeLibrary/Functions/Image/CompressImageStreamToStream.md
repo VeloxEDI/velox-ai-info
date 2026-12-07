@@ -24,12 +24,14 @@ Function CompressImageStreamToStream(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Source, Destination: TMemoryStream;
   Succeeded: Boolean;
 begin
+  // CompressImageStreamToStream detects and re-encodes JPEG or PNG from one caller-owned stream into another without resizing.
   Source := TMemoryStream.Create;
   Destination := TMemoryStream.Create;
   try
@@ -71,24 +73,14 @@ Seek, read, write, codec, quality and memory errors are raised to the script. Th
 Use distinct streams, explicitly control both positions/sizes, validate the source type and enforce resource limits. Treat a `False` or exception as leaving both positions and destination content requiring caller cleanup.
 
 ### Additional Technical Info
-`CompressImageStreamToStream` detects JPEG/PNG at the source's current position, decodes and re-encodes that same format, then writes to an already existing destination stream. It neither resizes nor creates, clears, truncates or frees either stream.
 
-The example is fictional and source-reviewed only. No image function, codec or test bed was executed.
+`CompressImageStreamToStream` detects JPEG/PNG at the source's current position, decodes and re-encodes that same format, then writes to an already existing destination stream. It neither resizes nor creates, clears, truncates or frees either stream.
 
 **`out` is operationally `var`**
 
-The function reads `Assigned(aNewImageStream)` and calls `SaveToStream` on it but never assigns a stream reference. Modified PascalScript passes the existing variable address. Construct the destination before the call and free it afterward. No ownership transfer occurs.
+The function reads `Assigned(aNewImageStream)` and calls `SaveToStream` on it but never assigns a stream reference. Modified Velox Scripting passes the existing variable address. Construct the destination before the call and free it afterward. No ownership transfer occurs.
 
 The destination must support the writes performed by the VCL encoder. If the caller wants a standalone image at byte zero, set `Position := 0` and `Size := 0` before calling.
-
-**Implementation trace**
-
-1. Reject nil/zero-size source and nil destination.
-2. Probe JPEG, then PNG, restoring source position after each signature check.
-3. Create the detected graphic and load from the source's current position.
-4. Set JPEG quality and force compression, or set mapped PNG compression level.
-5. Save the same format to the destination's current position.
-6. Return true and free only the temporary graphic.
 
 **Source stream contract**
 
@@ -123,21 +115,10 @@ The local graphic pointer is uninitialized when neither JPEG nor PNG probe succe
 
 Advances/reads the source and mutates the destination. Both streams remain open and caller-owned. Codec allocation can be large relative to compressed input.
 
-**Performance, limits and concurrency**
-
-Full in-memory decode/re-encode with no compressed-size, remaining-length, pixel-count or dimension bound. Validate untrusted data upstream. The wrapper provides no synchronization for concurrent VCL codec use or shared streams.
-
 **Related entries**
 
 - [`CompressImageStreamToFile`](CompressImageStreamToFile.md) writes the detected format destructively to a path.
 - [`CompressImageFileToStream`](CompressImageFileToStream.md) chooses source format from extension.
 - [`ResizeImageStreamToStream`](ResizeImageStreamToStream.md) resizes while preserving detected format.
-
-**External references**
-
-- [Embarcadero `Vcl.Imaging.jpeg.TJPEGImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.jpeg.TJPEGImage)
-- [Embarcadero `Vcl.Imaging.pngimage.TPngImage`](https://docwiki.embarcadero.com/Libraries/Athens/en/Vcl.Imaging.pngimage.TPngImage)
-- [Embarcadero `TStream.Position`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Position)
-- [Free Pascal `TStream`](https://www.freepascal.org/docs-html/rtl/classes/tstream.html) - compatible stream ownership/position context; current codec behavior is installed VCL.
 
 <small>Created 2026-07-15</small>

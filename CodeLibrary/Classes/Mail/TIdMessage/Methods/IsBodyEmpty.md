@@ -15,9 +15,14 @@ function IsBodyEmpty: Boolean;
 ### Example
 
 ```Delphi
-procedure CheckPreamble(const Message: TIdMessage;
-  var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // IsBodyEmpty reports whether the message-level Body.Text contains only CR, LF, tab or ordinary space, ignoring all MIME part bodies.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Value := Message.IsBodyEmpty;
 end;
 ```
@@ -27,6 +32,7 @@ end;
 `IsBodyEmpty` reports whether the message-level Body.Text contains only CR, LF, tab or ordinary space, ignoring all MIME part bodies.
 
 ### Additional Technical Info
+
 `IsBodyEmpty` scans the combined [`Body`](../Properties/Body.md)`.Text` and returns true only when every character is one of:
 
 - carriage return (`#13`);
@@ -40,12 +46,10 @@ The method examines only the message-level Body, which is commonly the plain bod
 
 The implementation repeatedly evaluates `Body.Text` in the loop bound and indexed expression. Since a `TStrings.Text` getter can rebuild the joined text, practical cost can exceed a simple O(character count) scan and may approach quadratic copying for large multi-line bodies. Avoid calling it repeatedly on large content.
 
-The read has no intended mutation, but the borrowed message/body must remain stable and concurrent modification is unsupported. The source-reviewed example was not runtime-tested.
+The read has no intended mutation, but the borrowed message/body must remain stable and concurrent modification is unsupported.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage.IsBodyEmpty`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - exact four-character whitespace test.
-- [Embarcadero DocWiki: `System.Classes.TStrings.Text`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.Text) - combined text property used by the scan.
-- [Free Pascal: `TStrings.Text`](https://www.freepascal.org/docs-html/rtl/classes/tstrings.text.html) - compatible combined-text context; Velox uses Delphi.
 
 <small>Created 2026-07-15</small>

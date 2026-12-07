@@ -19,10 +19,12 @@ function IntToBin2(d: LongInt): string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
   Value := IntToBin2(513);  // '0000001000000001'
+  // Returns two byte groups because 513 requires nine significant bits.
 end;
 ```
 
@@ -57,13 +59,10 @@ Only normal string allocation/runtime failures are expected for a valid `LongInt
 Use this function for display or byte-grouped bit inspection. For an external binary protocol, define signedness and byte order separately and use actual byte operations rather than treating this display string as serialised data.
 
 ### Additional Technical Info
+
 `IntToBin2` creates a 32-character binary representation of a signed `LongInt`, then removes only complete eight-character groups that precede the first `1`. A non-zero positive value therefore returns 8, 16, 24 or 32 bits. Negative values return all 32 two's-complement bits.
 
-The example returns two byte groups because 513 requires nine significant bits. It is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-The Velox-owned function performs exactly 32 iterations. Each iteration prepends `1` if the current value is odd, otherwise `0`, then shifts the signed `LongInt` right by one. It finds the first `1` in the completed string and deletes a multiple of eight leading characters calculated from that position.
+Each iteration prepends `1` if the current value is odd, otherwise `0`, then shifts the signed `LongInt` right by one. It finds the first `1` in the completed string and deletes a multiple of eight leading characters calculated from that position.
 
 The zero case is a quirk of this trim calculation: no `1` is found, so the computed delete count is zero and all 32 zeroes remain.
 
@@ -74,14 +73,6 @@ The zero case is a quirk of this trim calculation: no `1` is found, so the compu
 - Zero returns 32 bits instead of the otherwise plausible `00000000`.
 - Negative values retain 32 bits and represent the signed `LongInt` bit pattern. [`BinToInt`](BinToInt.md) reconstructs a valid 32-character result as the same signed bit pattern, but its permissive handling of non-`1` characters means external text still requires syntax validation.
 - The returned character groups express bit order from most significant on the left to least significant on the right; they do not define byte order for serialising a multi-byte integer.
-
-**Side effects**
-
-None outside result-string allocation.
-
-**Performance and concurrency**
-
-Always performs 32 small prepend operations and a short delete. Work and output are bounded, and no shared mutable state is used.
 
 **Related entries**
 

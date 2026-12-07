@@ -20,6 +20,7 @@ Function IfNull(const aValue1, aValue2: Variant): Variant
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -50,20 +51,17 @@ The selected Variant, normally retaining its type, including string, numeric, da
 
 **Errors**
 
-Null comparison under `ncrError`, custom Variant comparison/copy errors, argument evaluation failures and allocation errors propagate. The fallback is not an error handler.
+The fallback is not an error handler.
 
 **Usage notes**
 
 Use `IfNull` when a database-style Null alone means absent and retaining the selected type matters. Use [`IfEmpty`](IfEmpty.md) when exact empty text conversion should also select the fallback, or [`CoalesceEmpty`](CoalesceEmpty.md) when whitespace-only strings should count as empty.
 
 ### Additional Technical Info
+
 `IfNull` returns `aValue2` only when `aValue1` compares equal to Variant Null; otherwise it returns `aValue1`. The selected Variant is copied without deliberate conversion, so its type is preserved.
 
-It does not treat Empty/unassigned, empty text, whitespace, zero or `False` as Null. The example is fictional, deterministic and source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-The compile/runtime import points directly to `vxCommon.IfNull`:
+It does not treat Empty/unassigned, empty text, whitespace, zero or `False` as Null.
 
 ```Delphi
 if aValue1 = Null then
@@ -71,8 +69,6 @@ if aValue1 = Null then
 else
   Result := aValue1;
 ```
-
-No `VarIsNull`, text conversion, trimming, cloning of referenced objects or exception handling is performed.
 
 **Selection matrix with default `ncrLoose` equality**
 
@@ -88,35 +84,25 @@ No `VarIsNull`, text conversion, trimming, cloning of referenced objects or exce
 
 **Global Null-equality dependency**
 
-Installed Delphi initializes process-global `System.Variants.NullEqualityRule` to `ncrLoose`, where Null equals only Null. The implementation depends on that setting:
+The implementation depends on that setting:
 
 - `ncrStrict`: every equality involving Null is false, so a Null first value is returned rather than replaced.
 - `ncrError`: equality involving Null raises `EVariantInvalidNullOpError`.
 
-Velox source does not assign this variable. A direct `VarIsNull` implementation would be independent of the rule, but this function does not use one. Callers normally see the documented default unless native code in the process changes it.
+Velox source does not assign this variable. A direct [`VarIsNull`](../Variant/VarIsNull.md) implementation would be independent of the rule, but this function does not use one. Callers normally see the documented default unless native code in the process changes it.
 
 **Type and reference semantics**
 
-The selected Variant is assigned to the result using normal Variant copy semantics. Scalar/string contents are value/reference-counted as defined by Delphi. Interface/object/array-like Variant contents are not deep-cloned; selecting them does not create an independent business object.
+The selected Variant is assigned to the result using normal Variant copy semantics. Scalar/string contents are value/reference-counted as defined in Velox. Interface/object/array-like Variant contents are not deep-cloned; selecting them does not create an independent business object.
 
 **Side effects**
 
 The function body only compares and copies. Both inputs are eager, and custom Variant equality/copy logic can execute code outside the helper.
-
-**Performance and concurrency**
-
-Constant-time comparison and Variant copy for ordinary scalar values. Reference counting may occur. Behavior shares the process-global Null comparison rule and can change if native code mutates it concurrently.
 
 **Related entries**
 
 - [`IfEmpty`](IfEmpty.md) converts the first Variant to text for its exact-empty test.
 - [`Coalesce`](Coalesce.md) uses the same Null equality idea but always returns text.
 - [`CoalesceFloat`](CoalesceFloat.md) and [`CoalesceInteger`](CoalesceInteger.md) force numeric conversion.
-
-**External references**
-
-- [Embarcadero `System.Variants.NullEqualityRule`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.NullEqualityRule) - authoritative for the installed default/alternate comparison behavior.
-- [Embarcadero `System.Variants.VarIsNull`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.VarIsNull) - documents the direct type test not used here.
-- [Free Pascal `VarIsNull`](https://www.freepascal.org/docs-html/rtl/variants/varisnull.html) - portability reference; the Velox function uses Delphi equality rather than this test.
 
 <small>Created 2026-07-15</small>

@@ -18,9 +18,11 @@ Function AppDataPath : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Read the process-cached machine-wide Velox application-data root selected during startup.
   Value := AppDataPath;
 end;
 ```
@@ -35,12 +37,10 @@ At startup Velox reads `AppDataFolder.cfg` beside the executable. A rooted path 
 
 The result is cached for the life of the process. Returning it does not verify write access. An isolated Test process can redirect individual resource directories while retaining this instance root for configuration and certificates.
 
-**Official references**
+**Further reading**
 
 - [Microsoft: SHGetFolderPath](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpatha)
 - [Microsoft: CSIDL_COMMON_APPDATA](https://learn.microsoft.com/en-us/windows/win32/shell/csidl)
-- [Embarcadero: IncludeTrailingPathDelimiter](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IncludeTrailingPathDelimiter)
-- [Free Pascal: IncludeTrailingPathDelimiter](https://www.freepascal.org/docs-html/rtl/sysutils/includetrailingpathdelimiter.html) (compatibility reference)
 
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

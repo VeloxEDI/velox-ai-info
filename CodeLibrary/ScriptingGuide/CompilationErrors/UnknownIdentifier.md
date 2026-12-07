@@ -35,6 +35,7 @@ procedure ScriptEvent(var Value: Variant);
 var
   CustomerCode: string;
 begin
+  // Check the placement of the statement and its declarations when diagnosing Unknown identifier.
   CustomerCode := 'CUST-001';
   Value := CustomerCode;
 end;
@@ -55,7 +56,7 @@ The diagnostic is shared by several lookup paths:
 
 The main identifier resolver checks the current routine and global compiler tables, then registered types, routines and constants as appropriate. Member lookup continues against the resolved record, class, external class or interface type. A name that exists elsewhere is not enough: it must be visible in the current script scope and exposed through the scripting registration used by this compilation.
 
-## Correction procedure
+## How to fix it
 
 1. Read the name from the full parameterised message. If the message contains an empty name, inspect the highlighted token and the first earlier diagnostic.
 2. Check spelling and word boundaries. Identifiers are case-insensitive, so changing only letter case is not normally a correction.
@@ -73,7 +74,7 @@ The main identifier resolver checks the current routine and global compiler tabl
 - A record field or class member can be unknown even when the base object is valid. Check the base type rather than declaring a new global with the same member name.
 - Missing embedded helpers for string or `Variant` indexing are reported as `Unknown identifier 'StrGet'` or `'StrSet'`. Those helper names are compiler-host registrations, not names the script should declare. Preserve the full message and escalate a repeatable occurrence.
 - Some compiler paths supply an empty parameter, producing `Unknown identifier ''`. Treat this as limited diagnostic detail, not as proof that the source contains a blank name.
-- A Delphi or Free Pascal RTL name is not automatically available. The Velox Code Library and current scripting imports define the public script surface.
+The Velox Code Library and current scripting imports define the public script surface.
 
 ## Related reference
 
@@ -81,9 +82,3 @@ The main identifier resolver checks the current routine and global compiler tabl
 - `Unknown type` - a required type name cannot be resolved.
 - `Unknown Property` - host setup nominated a default property that was never registered.
 - `Syntax error` - the token sequence does not fit the supported grammar.
-
-## External references
-
-- [Free Pascal: Identifiers](https://www.freepascal.org/docs-html/ref/refse4.html)
-- [Free Pascal: Scope](https://www.freepascal.org/docs-html/ref/refse116.html)
-- [Embarcadero DocWiki: E2003 Undeclared identifier](https://docwiki.embarcadero.com/RADStudio/Athens/en/E2003_Undeclared_identifier_%27%25s%27_%28Delphi%29)

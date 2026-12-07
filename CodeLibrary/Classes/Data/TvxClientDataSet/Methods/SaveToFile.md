@@ -13,6 +13,7 @@ procedure SaveToFile(const FileName: string; Format: TDataPacketFormat)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -46,13 +47,14 @@ The script can overwrite any file writable by the Velox process account. Use a g
 Time and output size are linear in the serialised packet; serialisation also creates a complete in-memory packet before writing. Do not mutate the dataset concurrently, and do not let another operation consume the destination until the file stream has closed successfully.
 
 ### Additional Technical Info
+
 `SaveToFile` serialises the client dataset as a MIDAS packet in binary, XML or UTF-8 XML form. It creates a new file or truncates an existing file, then delegates packet generation to `SaveToStream`.
 
-The example writes a fictional path and was source-reviewed without being run. It is intentionally side-effectful: never use an existing or untrusted path unless replacement is intended.
+It is intentionally side-effectful: never use an existing or untrusted path unless replacement is intended.
 
 **Signature**
 
-The native Delphi method provides defaults, but the Velox script registration does not. Scripts must pass both arguments.
+The native method provides defaults, but the Velox script registration does not. Scripts must pass both arguments.
 
 **Format selection**
 
@@ -64,18 +66,11 @@ The native Delphi method provides defaults, but the Velox script registration do
 
 The `.xml` override applies only when the passed format is `dfBinary`. It does not change explicit `dfXMLUTF8`. For every other extension, including no extension, the requested format is used. Filename extensions are therefore hints on save and are not reliable format validation.
 
-**Implementation and active-state gate**
-
-The inherited method proceeds only when the dataset is active or has a live, non-nested internal DSBase. In the normal inactive state DSBase is nil, so the call silently does nothing: it returns no status and creates no file. An inactive saved packet that `SaveToStream` could write is not enough to pass this file-method gate.
+The inherited method proceeds only when the dataset is active or has a live, non-nested internal DSBase. In the normal inactive state DSBase is nil, so the call silently does nothing: it returns no status and creates no file.
 
 When the gate passes, the method:
 
-1. Resolves the mandatory script filename.
 2. creates or truncates it immediately through `TFileStream.Create(FileName, fmCreate)`;
-3. applies the `.xml`/`dfBinary` override; and
-4. calls `SaveToStream`, then always frees the private stream.
-
-There is no temporary file, atomic rename or rollback.
 
 **Dataset and provider effects**
 
@@ -88,12 +83,5 @@ The saved packet includes client-dataset schema and row representation rather th
 - [`SaveToStream`](SaveToStream.md) is the delegated packet writer and explains browse-state and current-position behaviour.
 - [`LoadFromFile`](LoadFromFile.md) loads a compatible packet and replaces the dataset.
 - [`TDataPacketFormat`](../../../../Types/Enumerations/TDataPacketFormat.md) defines the three script enum values.
-
-**External references**
-
-- [Embarcadero DocWiki: `TCustomClientDataSet.SaveToFile`](https://docwiki.embarcadero.com/Libraries/Athens/en/Datasnap.DBClient.TCustomClientDataSet.SaveToFile) - the inherited file writer registered by Velox.
-- [Embarcadero DocWiki: `TDataPacketFormat`](https://docwiki.embarcadero.com/Libraries/Athens/en/Datasnap.DBClient.TDataPacketFormat) - authoritative meanings of the packet representations.
-- [Embarcadero DocWiki: `TFileStream.Create`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TFileStream.Create) - establishes `fmCreate` replacement behaviour.
-- [Free Pascal: `TFileStream.Create`](https://www.freepascal.org/docs-html/rtl/classes/tfilestream.create.html) - compatible file-create reference; it does not define the Delphi MIDAS packet format.
 
 <small>Created 2026-07-15</small>

@@ -13,6 +13,7 @@ property Query: TvxClientDataSet read write
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -47,19 +48,16 @@ Dataset operations can raise for inactive state, missing fields, invalid cursor/
 Treat direct assignment as an advanced operation, not a routine data-loading API. Use `LinkDataView` when a Velox helper requires a view for an existing dataset. Never retain `Query` beyond the dataset or view that provides it.
 
 ### Additional Technical Info
-`Query` returns the live client dataset used by this SQL view, its DataSource and report pipeline. Normal scripts should treat the returned object as borrowed: use it within the current event/flow, do not free it and do not assign the property directly.
 
-The example performs a read-only observation without retaining the reference. It is source-reviewed and was not executed by the documentation workflow.
+`Query` returns the live client dataset used by this SQL view, its DataSource and report pipeline. Normal scripts should treat the returned object as borrowed: use it within the current event/flow, do not free it and do not assign the property directly.
 
 The compiler-visible type is `TvxClientDataSet`. Native storage and runtime helpers use the more specialised `TdaChildSQLClientDataSet`, creating a wider script contract than the implementation actually expects.
 
-**Implementation**
+The constructor creates `TdaChildSQLClientDataSet(Self)`, applies the owner definition's string-trimming setting and connects the owned DataSource. View navigation, field access, link indexes, activation/reset and record/key operations use the FQuery pointer.
 
-The constructor creates `TdaChildSQLClientDataSet(Self)`, applies the owner definition's string-trimming setting and connects the owned DataSource. In the normal state, the view explicitly frees that dataset at destruction. View navigation, field access, link indexes, activation/reset and record/key operations use the FQuery pointer.
+On the first *different* value it frees the normal owned Query and permanently sets `FQueryAssigned`. It then stores the supplied pointer and reconnects `FDataSource.DataSet`. Subsequent different values replace only that borrowed pointer. When `FQueryAssigned` is True, the view destructor does not free the current Query.
 
-The setter supports Velox's internal `LinkDataView(aDataSet)` adapter. On the first *different* value it frees the normal owned Query and permanently sets `FQueryAssigned`. It then stores the supplied pointer and reconnects `FDataSource.DataSet`. Subsequent different values replace only that borrowed pointer. When `FQueryAssigned` is True, the view destructor does not free the current Query.
-
-`LinkDataView` creates/reuses a temporary SQL-view wrapper, casts the supplied `TvxClientDataSet` to the child SQL class and assigns this property. Scripts should call that helper rather than reproduce the setter protocol.
+`LinkDataView` creates/reuses a temporary SQL-view wrapper, casts the supplied `TvxClientDataSet` to the child SQL class and assigns this property.
 
 **Edge cases and quirks**
 
@@ -73,13 +71,5 @@ The setter supports Velox's internal `LinkDataView(aDataSet)` adapter. On the fi
 **Side effects**
 
 Reading has no immediate side effect. First different assignment frees an object and changes ownership mode; every different assignment changes the shared dataset behind the DataSource/pipeline.
-
-**Performance and concurrency**
-
-The getter and pointer switch are constant-time, but first replacement destroys the existing dataset and its buffers. Dataset operations scale with records, fields, indexes and BLOBs. There is no synchronisation across Query, view, DataSource and pipeline.
-
-**External references**
-
-- [Embarcadero DocWiki: `Datasnap.DBClient.TClientDataSet`](https://docwiki.embarcadero.com/Libraries/Florence/en/Datasnap.DBClient.TClientDataSet) - inherited client-dataset behaviour; the replacement/ownership protocol is specific to Velox.
 
 <small>Created 2026-07-15</small>

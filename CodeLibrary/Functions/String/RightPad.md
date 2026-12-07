@@ -18,10 +18,15 @@ Function RightPad( S : string; Ch : Char; Len : Integer) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := RightPad('42', '0', 5); // 00042
+  // Use the text from the incoming record.
+  InputText := '42';
+  Value := RightPad(InputText, '0', 5); // 00042
 end;
 ```
 
@@ -48,17 +53,7 @@ end;
 - This is raw text padding. With a signed number such as `-42`, zero padding produces `00-42`, not `-0042`.
 
 ### Additional Technical Info
+
 `RightPad` currently pads on the **left**. When `S` is shorter than `Len`, it returns `StringOfChar(Ch, Len - Length(S)) + S`. The public name is therefore directionally reversed.
-
-The example is fictional and source-reviewed only.
-
-**Performance and concurrency**
-
-The helper allocates the padding and concatenated result. It reads no shared state.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.StringOfChar`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.StringOfChar)
-- [Free Pascal: `System.StringOfChar`](https://www.freepascal.org/docs-html/rtl/system/stringofchar.html)
 
 <small>Created 2026-07-15</small>

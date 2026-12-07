@@ -18,6 +18,7 @@ function Frac(X: Extended): Extended;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -48,13 +49,10 @@ The signed fractional component in the interval `(-1, 1)` for ordinary finite in
 It is not a modulo-one operation that always returns a positive value.
 
 ### Additional Technical Info
-`Frac` returns the fractional part of an `Extended` value using Delphi's definition `X - Int(X)`. Because [`Int`](../Math/Int.md) rounds toward zero, a negative input has a negative fractional result.
 
-This is a one-line Velox wrapper over `System.Frac`. The example is fictional and source-reviewed only.
+`Frac` returns the fractional part of an `Extended` value using definition `X - Int(X)`. Because [`Int`](../Math/Int.md) rounds toward zero, a negative input has a negative fractional result.
 
-**Implementation**
-
-`uPSI_vxCommonNumber` registers `vxCommonNumber.Frac` directly. That wrapper returns `System.Frac(X)` without validation or transformation. The installed Delphi RTL defines this in terms of `X - Int(X)` and uses target-specific floating-point code.
+This is a one-line Velox wrapper over `System.Frac`.
 
 **Edge cases and quirks**
 
@@ -64,18 +62,9 @@ This is a one-line Velox wrapper over `System.Frac`. The example is fictional an
 - Infinity and NaN do not have an ordinary fractional component and can propagate NaN or signal according to the active floating-point exception mask.
 - `Extended` aliases `Double` on the default Win64 target and has wider x87 precision on Win32.
 
-**Errors and side effects**
-
-The function is pure. Velox does not catch or normalize floating-point exceptions.
-
 **Related entries**
 
 - [`Int`](../Math/Int.md) returns the complementary integer-valued floating part.
 - [`Trunc`](Trunc.md) returns a narrowed integer rather than a fractional value.
-
-**External references**
-
-- [Free Pascal: `System.Frac`](https://www.freepascal.org/docs-html/rtl/system/frac.html)
-- [Embarcadero DocWiki: `System.Frac`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Frac)
 
 <small>Created 2026-07-15</small>

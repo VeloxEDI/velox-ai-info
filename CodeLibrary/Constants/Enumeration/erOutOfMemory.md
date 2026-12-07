@@ -1,6 +1,6 @@
 ---
 title: erOutOfMemory
-description: "Retains the PascalScript out-of-memory category, although current runtime source has no dedicated EOutOfMemory mapping."
+description: "Retains the Velox Scripting out-of-memory category, although current runtime source has no dedicated EOutOfMemory mapping."
 sidebar_position: 35
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erOutOfMemory = 19
 ### Example
 
 ```Delphi
-function IsOutOfMemoryCategory(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erOutOfMemory;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erOutOfMemory;
 end;
 ```
 
@@ -30,10 +31,11 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Out Of Memory`.
 
 ### Additional Technical Info
-`erOutOfMemory` is member ordinal 19 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 35 is alphabetical navigation metadata and is not its enumeration value.
+
+`erOutOfMemory` is member ordinal 19 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 35 is alphabetical navigation metadata and is not its enumeration value.
 
 `erOutOfMemory` is ordinal 19 in the runtime taxonomy and formats the intended VM out-of-memory condition. Current source contains no explicit `CMD_Err(erOutOfMemory)` producer and no `EOutOfMemory`-specific exception branch.
-An allocation failure inside one of the runtime's guarded Delphi `Exception` blocks can therefore be classified as [`erException`](erException.md) with the native message/object. An allocation failure outside those guards may propagate directly to the host. Explicitly raising this member does not create memory pressure or a native `EOutOfMemory` object.
+An allocation failure inside one of the runtime's guarded `Exception` blocks can therefore be classified as [`erException`](erException.md) with the native message/object. An allocation failure outside those guards may propagate directly to the host. Explicitly raising this member does not create memory pressure or a native `EOutOfMemory` object.
 
 #### Behavior, recovery and quirks
 
@@ -52,11 +54,5 @@ An allocation failure inside one of the runtime's guarded Delphi `Exception` blo
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
-- [Embarcadero `EOutOfMemory`](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.EOutOfMemory) - Delphi allocation-failure class; current PascalScript source does not map it specifically.
-- [Free Pascal `EOutOfMemory`](https://www.freepascal.org/docs-html/rtl/sysutils/eoutofmemory.html) - compatible class context only.
 
 <small>Created 2026-07-15</small>

@@ -35,20 +35,17 @@ All calls are synchronous. The group adds no timeout, cancellation, retry, circu
 
 ## Edge cases and quirks
 
-- COM registration is architecture-sensitive. A 32-bit Velox process normally sees 32-bit registration and a 64-bit process sees 64-bit registration; a ProgID or CLSID that works in one process may be absent or backed by a different server in another.
+- COM registration is architecture-sensitive.
 - Interactive applications are commonly unsuitable for unattended services. A service and a signed-in desktop user can have different identities, sessions, profiles, desktops and Running Object Tables.
 - COM interfaces have apartment affinity. Do not move an interface between threads without COM marshalling, and do not assume that a server is thread-safe merely because a Velox worker uses a multithreaded apartment.
 - Current source comments say the classic native invocation bridge must be disabled for Win64 and historically affects `CreateOleObject`, while current project definitions enable it in both Win32 and Win64 configurations. This is an unresolved source/configuration conflict, not proof of failure or compatibility. Validate Automation in the same deployed Velox component, platform, account and COM server used in production.
-- Free Pascal documentation is included as a Pascal and COM compatibility reference. It does not define the behaviour of Velox's Delphi runtime, and Free Pascal's own Automation limitations do not imply the same limitation in Velox.
 
 ## Related groups
 
 - [`Functions`](../Functions.md) explains how exposed functions are registered and why the documented overload matters.
 - [`Scripting Guide - Functions`](../ScriptingGuide/Functions.md) covers parameter modes, return values and runtime failures in Velox scripts.
 
-## External references
+## Further reading
 
-- [Embarcadero `System.Win.ComObj`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Win.ComObj)
-- [Free Pascal: Interfaces and COM](https://www.freepascal.org/docs-html/ref/refse49.html)
 - [Microsoft: The Component Object Model](https://learn.microsoft.com/en-us/windows/win32/com/the-component-object-model)
 - [Microsoft: `CoInitializeEx`](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coinitializeex)

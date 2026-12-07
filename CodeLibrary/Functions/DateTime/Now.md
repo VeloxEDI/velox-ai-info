@@ -19,6 +19,7 @@ function Now: TDateTime;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -50,13 +51,8 @@ The current Windows snapshot contains valid field ranges under normal operation.
 Capture `Now` once and reuse it when several calculations must share an identical reference instant. Use `NowUTC` when the script contract explicitly requires current UTC calendar fields.
 
 ### Additional Technical Info
-`Now` reads the executing Windows host's current local calendar date and wall-clock time and returns the fields as a Delphi `TDateTime`. The value is environment-dependent and carries no timezone identifier or UTC flag.
 
-The example is source-reviewed and intentionally environment-dependent. It was not executed by the documentation workflow.
-
-**Implementation**
-
-Velox's modified PascalScript date import registers Delphi `System.SysUtils.Now` directly. On the installed Windows Delphi 37.0 runtime, `Now` calls `GetLocalTime` once, then combines that single `SYSTEMTIME` snapshot through `EncodeDate` and `EncodeTime`.
+`Now` reads the executing Windows host's current local calendar date and wall-clock time and returns the fields as a `TDateTime`. The value is environment-dependent and carries no timezone identifier or UTC flag.
 
 **Edge cases and quirks**
 
@@ -69,18 +65,9 @@ Velox's modified PascalScript date import registers Delphi `System.SysUtils.Now`
 
 Reads the Windows local system clock. It does not change the clock or other process state.
 
-**Performance and concurrency**
-
-Constant-time operating-system clock access and date/time encoding. The call is safe to make concurrently, but concurrent callers can observe different instants or a host clock adjustment.
-
 **Related entries**
 
 - [`NowUTC`](NowUTC.md) reads current UTC fields instead of host-local fields.
 - [`IsToday`](IsToday.md) compares against the host's current local date.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.Now`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.Now)
-- [Free Pascal `Now`](https://www.freepascal.org/docs-html/rtl/sysutils/now.html)
 
 <small>Created 2026-07-15</small>

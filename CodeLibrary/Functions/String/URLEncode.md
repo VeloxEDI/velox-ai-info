@@ -1,6 +1,6 @@
 ---
 title: "URLEncode"
-description: "Encodes Unicode text as Delphi form-style URL data using UTF-8 percent escapes and plus signs for spaces."
+description: "URLEncode encodes Unicode text as Velox form-style URL data using UTF-8 percent escapes and plus signs for spaces."
 sidebar_position: 71
 classification: public
 status: review-required
@@ -18,10 +18,15 @@ Function URLEncode( const S : String) : String
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := URLEncode('Customer & Supplier'); // Customer+%26+Supplier
+  // Use the text from the incoming record.
+  InputText := 'Customer & Supplier';
+  Value := URLEncode(InputText); // Customer+%26+Supplier
 end;
 ```
 
@@ -54,23 +59,13 @@ An embedded `#0` terminates processing and silently drops the suffix. Validate i
 Do not encode the same value twice: a percent from the first result is encoded again (`%26` becomes `%2526`). [`URLDecode`](URLDecode.md) is the matching decoding convention.
 
 ### Additional Technical Info
-`URLEncode` delegates to Delphi `TNetEncoding.URL.Encode`. It converts Unicode text to UTF-8 and percent-encodes bytes outside the installed encoder's legacy safe-character set. Ordinary spaces are encoded as `+`.
 
-The example is fictional and source-reviewed only.
-
-**Performance and concurrency**
-
-Encoding is linear in the number of input code units plus generated UTF-8 bytes and allocates a new result. It uses no mutable shared state.
+`URLEncode` delegates to `TNetEncoding.URL.Encode`. It converts Unicode text to UTF-8 and percent-encodes bytes outside the installed encoder's legacy safe-character set. Ordinary spaces are encoded as `+`.
 
 **Related entries**
 
 - [`URLDecode`](URLDecode.md) - matching form-style decoder.
 - [`URLEncode2`](URLEncode2.md) - ASCII-oriented RFC-3986-like safe set, but not Unicode-safe.
 - [`URLEncode3`](URLEncode3.md) - non-standard Velox legacy safe set, also not Unicode-safe.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.NetEncoding.TURLEncoding`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.NetEncoding.TURLEncoding)
-- [Embarcadero DocWiki: `TNetEncoding.Encode`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.NetEncoding.TNetEncoding.Encode)
 
 <small>Created 2026-07-15</small>

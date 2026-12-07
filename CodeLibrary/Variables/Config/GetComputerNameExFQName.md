@@ -18,9 +18,11 @@ Function GetComputerNameExFQName : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // GetComputerNameExFQName returns the fully qualified DNS name of the local Windows computer or an empty string on failure.
   Value := GetComputerNameExFQName;
 end;
 ```
@@ -30,6 +32,7 @@ end;
 `GetComputerNameExFQName` returns the fully qualified DNS name of the local Windows computer or an empty string on failure.
 
 ### Additional Technical Info
+
 `GetComputerNameExFQName` returns Windows' `ComputerNameDnsFullyQualified` value, normally in `host.domain` form. `FQName` is the exact public Velox identifier spelling even though the common abbreviation is FQDN.
 
 Each call allocates a fixed buffer and invokes `GetComputerNameEx`. Success returns the reported characters; failure returns `''` silently. The function does not cache, perform DNS resolution, verify that the name is reachable, or distinguish an unjoined machine from an OS/API error.

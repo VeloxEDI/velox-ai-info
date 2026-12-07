@@ -19,6 +19,7 @@ Invoice_Type_SupplierInvoice = 3
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -43,15 +44,14 @@ end;
 | Database domain | `Invoice_Type.Num` and `Invoice_Hdr.TypeNum` |
 
 ### Additional Technical Info
+
 `Invoice_Type_SupplierInvoice` is a deprecated compatibility alias for the supplier invoice invoice type. Its fixed `LongInt` value is `3`, identical to [`Type_SupplierInvoice`](./Type_SupplierInvoice.md). Existing scripts can continue to read it, but new or revised scripts should use the `Type_*` identifier family.
 
 The alias identifies an invoice type; it does not create, classify, validate or persist an invoice.
 
-**Implementation**
+Current native source places `Invoice_Type_SupplierInvoice` in an explicitly deprecated block and assigns it value `3`. The preferred `Type_SupplierInvoice` constant is independently registered with the same value.
 
-Current native source places `Invoice_Type_SupplierInvoice` in an explicitly deprecated block and assigns it value `3`. The PascalScript importer still registers the alias as a `LongInt` for backwards compatibility. The preferred `Type_SupplierInvoice` constant is independently registered with the same value.
-
-A fresh VxData database seeds `Invoice_Type` row `3` with code `SupplierInvoice`. `Invoice_Hdr.TypeNum` has a foreign key to that numeric domain. Current `GetInvoiceTypeNum` and `GetInvoiceTypeCode` implementations use the preferred `Type_*` constants and their String partners, not the deprecated `Invoice_Type_*` names.
+Current `GetInvoiceTypeNum` and `GetInvoiceTypeCode` implementations use the preferred `Type_*` constants and their String partners, not the deprecated `Invoice_Type_*` names.
 
 **Behaviour**
 
@@ -62,8 +62,8 @@ The Velox constant tag map exposes `Type_SupplierInvoice`, not `Invoice_Type_Sup
 **Edge cases and quirks**
 
 - There is no `Invoice_Type_SupplierInvoice_String` compatibility constant. Use `Type_SupplierInvoice_String` for the canonical code.
-- Numeric invoice-type values are not type-safe in PascalScript and overlap values in other type/status families. Use the identifier belonging to `Invoice_Hdr.TypeNum` or another explicitly documented invoice-type field.
-- The generated index does not currently carry a deprecation flag for this page even though native source marks the alias deprecated. The source-backed deprecation guidance therefore appears in the Markdown body.
+- Numeric invoice-type values are not type-safe in Velox Scripting and overlap values in other type/status families. Use the identifier belonging to `Invoice_Hdr.TypeNum` or another explicitly documented invoice-type field.
+The source-backed deprecation guidance therefore appears in the Markdown body.
 - No removal version is declared in current source. Do not infer either permanent support or a specific removal date.
 
 **Side effects**
@@ -72,15 +72,11 @@ Reading or comparing `Invoice_Type_SupplierInvoice` has no I/O or state-changing
 
 **Errors**
 
-Reading the alias does not raise an error. Using the integer in the wrong numeric domain can select incorrect logic; persisting an invalid type outside the seeded `Invoice_Type` keys can fail the relevant database constraint.
-
-**Performance and concurrency**
-
-This is an immutable compiled value. Access is constant-time, allocates no persistent resource and carries no shared mutable state.
+Using the integer in the wrong numeric domain can select incorrect logic; persisting an invalid type outside the seeded `Invoice_Type` keys can fail the relevant database constraint.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. Migrate the identifier spelling to `Type_SupplierInvoice` when editing an existing script; the numeric result remains `3`.
+Migrate the identifier spelling to `Type_SupplierInvoice` when editing an existing script; the numeric result remains `3`.
 
 **Related entries**
 

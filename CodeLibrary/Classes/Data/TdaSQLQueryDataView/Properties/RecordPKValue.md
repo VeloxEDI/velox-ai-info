@@ -13,6 +13,7 @@ property RecordPKValue: Boolean read write
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -42,17 +43,12 @@ Property access itself does not raise. Capture and later SQL update failures fol
 Prefer `FlagAsProcessed` in new scripts because it matches the current product terminology. See [FlagAsProcessed](./FlagAsProcessed.md) for the complete timing and lifecycle contract.
 
 ### Additional Technical Info
-`RecordPKValue` is the legacy name for the same one-shot primary-key capture latch exposed as `FlagAsProcessed`. Set False before the relevant cursor advance to omit the current row from exactly the next key-capture event.
 
-The example demonstrates the exact alias relationship. It is source-reviewed and was not executed by the documentation workflow.
+`RecordPKValue` is the legacy name for the same one-shot primary-key capture latch exposed as `FlagAsProcessed`. Set False before the relevant cursor advance to omit the current row from exactly the next key-capture event.
 
 The default is True. Both public properties directly read/write `FRecordPKValue`; there is no separate state or conversion.
 
-**Implementation**
-
-The view's direct `Next` method and report-pipeline `OnNext` handler call the same key-recording routine. With True, it appends current values for all tracked primary/foreign-key descriptors. With False, it records nothing, sets the shared field back to True and returns.
-
-Those captured strings may later form WHERE clauses for processed-record updates. This property does not call the update routine and does not enable `FlagIdFields`.
+With False, it records nothing, sets the shared field back to True and returns.
 
 **Edge cases and quirks**
 
@@ -64,9 +60,5 @@ Those captured strings may later form WHERE clauses for processed-record updates
 **Side effects**
 
 Assignment changes only the shared in-memory latch. The next event can append key values or skip and restore it. Database writes remain part of end-of-flow processing.
-
-**Performance and concurrency**
-
-Property access is constant-time; allowed capture scales with tracked key fields. The shared latch is unsynchronised and belongs to one flow cursor.
 
 <small>Created 2026-07-15</small>

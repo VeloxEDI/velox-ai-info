@@ -15,8 +15,16 @@ property IsEncoded: Boolean read;
 ### Example
 
 ```Delphi
-procedure ReadFlag(const Part: TIdMessagePart; var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Part: TIdMessagePart;
 begin
+  // Exposes a read-only part flag that is initialized false and never assigned true anywhere in the current product source.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  Part := Email.MessageParts.Items[0];
+  if Part = nil then Exit;
   Value := Part.IsEncoded;
 end;
 ```
@@ -26,17 +34,16 @@ end;
 `IsEncoded` is a read-only part flag that always returns `False` in the current Velox version. Do not use it to decide whether message content is encoded; inspect the part's content-transfer encoding and actual content instead.
 
 ### Additional Technical Info
+
 `IsEncoded` returns the protected `FIsEncoded` field. The base constructor sets it false.
 
 A complete search of the current Velox and bundled Indy source finds no later assignment to this message-part field, including descendant/coder code. It therefore remains false for current native parts. This differs from similarly named message-level state and from historical design comments.
 
 Do not use this property to decide whether Body/attachment bytes are decoded, whether ContentTransfer is accurate or whether encoding is required. Inspect the actual content/header pipeline and use the relevant encoder contract.
 
-Native `Assign` does not copy the field. Reading is constant-time and side-effect free, but the borrowed part must remain alive.
+Native `Assign` does not copy the field.
 
-The source-reviewed example exposes the value only and was not runtime-tested.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessagePart`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - declaration and sole initialization in the traced source.
 

@@ -1,6 +1,6 @@
 ---
 title: "MinuteSpan"
-description: "Returns the absolute fractional-minute span from Delphi's raw numeric `TDateTime` difference."
+description: "MinuteSpan returns the absolute fractional-minute span from Velox's raw numeric TDateTime difference."
 sidebar_position: 100
 classification: public
 status: review-required
@@ -19,6 +19,7 @@ Function MinuteSpan(const ANow, AThen: TDateTime): Double
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -64,34 +65,14 @@ The non-negative absolute raw day difference multiplied by 1,440 minutes per day
 Prefer `MinutesBetween` for chronological complete-minute calculations and whenever pre-epoch dates may occur.
 
 ### Additional Technical Info
-`MinuteSpan` returns the absolute raw numeric difference between two `TDateTime` values scaled to minutes. The `Double` result can retain fractional minutes, but the raw subtraction is not chronologically correct for timed values before Delphi's epoch.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`MinuteSpan` returns the absolute raw numeric difference between two `TDateTime` values scaled to minutes. The `Double` result can retain fractional minutes, but the raw subtraction is not chronologically correct for timed values before epoch.
 
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MinuteSpan`. Its shared helper compares and subtracts the raw floating-point values; the result is then multiplied by the fixed number of minutes per day. No timestamp conversion is performed.
-
-**Side effects**
-
-None.
-
-**Errors**
-
-There is no explicit validation. Non-finite raw values can propagate non-useful floating-point output.
-
-**Performance and concurrency**
-
-Constant-time floating-point arithmetic with no external I/O or shared mutable state.
+Its shared helper compares and subtracts the raw floating-point values; the result is then multiplied by the fixed number of minutes per day.
 
 **Related entries**
 
 - [`MinutesBetween`](MinutesBetween.md) uses timestamp-normalised integer arithmetic.
 - [`MilliSecondSpan`](MilliSecondSpan.md) applies the same raw-span model at millisecond scale.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MinuteSpan`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MinuteSpan)
-- [Free Pascal `MinuteSpan`](https://www.freepascal.org/docs-html/rtl/dateutils/minutespan.html)
 
 <small>Created 2026-07-15</small>

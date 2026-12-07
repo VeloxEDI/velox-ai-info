@@ -15,13 +15,17 @@ property Root: TXMLNode read;
 ### Example
 
 ```Delphi
-procedure SetRootName(Xml: TNativeXML);
+procedure ScriptEvent(var Value: variant);
 var
   RootNode: TXMLNode;
+  SampleXml: TNativeXML;
 begin
-  if Xml = nil then Exit;
+  // Root returns a borrowed reference to the first top-level element, or nil when the document has no element node.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  if SampleXml = nil then Exit;
 
-  RootNode := Xml.Root;
+  RootNode := SampleXml.Root;
   if RootNode <> nil then
     RootNode.Name := 'Envelope';
 end;
@@ -32,6 +36,7 @@ end;
 `Root` returns a borrowed reference to the first top-level element, or nil when the document has no element node.
 
 ### Additional Technical Info
+
 `Root` searches the document's top-level owned list and returns the first node whose native element type is `xeElement`. The native object is a `TsdElement`; Velox exposes it through the common [`TXMLNode`](../../TXMLNode.md) surface.
 
 The reference is borrowed. Do not Free it. [`Clear`](../Methods/Clear.md), [`New`](../Methods/New.md), any Load method or freeing the document destroys/replaces owned nodes and invalidates the reference.
@@ -44,9 +49,7 @@ Root.Parent is nil because it is a top-level element. Its children/attributes/te
 
 Store Root only for a short operation scope. Re-read it after any method that can rebuild the document, and never share it across concurrent mutation.
 
-The example is source-reviewed only; no root was accessed.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream first-element lookup lineage.
 - [W3C XML document element](https://www.w3.org/TR/xml/#sec-documents) - root/document-element requirement.

@@ -1,6 +1,6 @@
 ---
 title: "Inc"
-description: "Increments a supported integer variable by exactly one through PascalScript's synthetic var parameter."
+description: "Increments a supported integer variable by exactly one through Velox scripting's synthetic var parameter."
 sidebar_position: 7
 classification: public
 status: review-required
@@ -22,6 +22,7 @@ procedure Inc(var X);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -53,31 +54,18 @@ Supported runtime storage types are `Byte`, `ShortInt`, `Word`, `SmallInt`, `Car
 - `btEnum`, `Char` and `Variant` are absent from the runtime switch. Do not infer Velox's wider ordinal support from the name.
 
 ### Additional Technical Info
-`Inc` adds exactly one to a mutable PascalScript integer variable. The generated declaration is incomplete: the compiler adds a required untyped `var X` parameter after creating the displayed declaration.
 
-This is a PascalScript runtime helper, not Delphi's full intrinsic contract. It has no second increment-amount argument and does not support pointers, characters, enumerations or Variants through this registered path. The example is fictional and source-reviewed only.
+`Inc` adds exactly one to a mutable Velox Scripting integer variable. The generated declaration is incomplete: the compiler adds a required untyped `var X` parameter after creating the displayed declaration.
 
-**Implementation**
+This is a Velox Scripting runtime helper, not full intrinsic contract. It has no second increment-amount argument and does not support pointers, characters, enumerations or Variants through this registered path.
 
-1. The compiler adds the synthetic in/out parameter.
-2. Runtime `Inc_` resolves that parameter by reference.
-3. It switches on the exact integer base type, adds one and writes through a type-specific stack setter.
-4. Any unhandled base type returns failure, which PascalScript reports as a call/type error.
-
-This external helper is separate from the `cm_inc` bytecode which the compiler emits internally for a `for` loop counter.
-
-**Concurrency and side effects**
-
-`X` is mutated in place without a lock or interlocked instruction. It is unsuitable as a concurrency-safe shared counter. Check the boundary explicitly when wraparound is not intended.
+The compiler adds the synthetic in/out parameter.
+It switches on the exact integer base type, adds one and writes through a type-specific stack setter.
+Any unhandled base type returns failure, which Velox Scripting reports as a call/type error.
 
 **Related entries**
 
 - [`Dec`](Dec.md) subtracts one using the corresponding runtime helper.
 - [`GetAndInc`](GetAndInc.md) returns a Variant's previous Integer value and then mutates it, also without atomicity.
-
-**External references**
-
-- [Free Pascal: `System.Inc`](https://www.freepascal.org/docs-html/rtl/system/inc.html)
-- [Embarcadero DocWiki: `System.Inc`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Inc)
 
 <small>Created 2026-07-15</small>

@@ -1,6 +1,6 @@
 ---
 title: "Math Error"
-description: "Why Velox constant folding caught a Delphi floating-point EMathError other than its zero-divisor cases."
+description: "Why Velox constant folding caught a floating-point EMathError other than its zero-divisor cases."
 sidebar_position: 25
 classification: public
 status: approved
@@ -13,7 +13,7 @@ keywords:
   - constant-folding
 ---
 
-On this page, `Math Error` means the compiler raised a Delphi `EMathError` while pre-calculating a constant expression. The compiler handles integer and floating-point zero division first as `Divide by Zero`; this message is the remaining floating-point mathematical-exception path.
+On this page, `Math Error` means the compiler raised a `EMathError` while pre-calculating a constant expression. The compiler handles integer and floating-point zero division first as `Divide by Zero`; this message is the remaining floating-point mathematical-exception path.
 
 ## Safe correction pattern
 
@@ -31,17 +31,7 @@ end;
 
 Choose limits from the actual business domain rather than treating this sample value as a universal validation boundary.
 
-## How Velox detects it
-
-The modified PascalScript compiler's `PreCalc` path asks its calculation helper to evaluate eligible constant operands. Its exception order is significant:
-
-1. Delphi `EDivByZero` and `EZeroDivide` become `Divide by Zero`.
-2. Other Delphi `EMathError` descendants become `Math Error`.
-3. Other unexpected exceptions become `Internal error (<message>)`.
-
-The compiler passes the caught exception message into `ecMathError`, but the public formatter ignores that parameter and returns only `Math Error`. The displayed text therefore does not reveal whether the underlying condition was overflow, underflow or another floating-point fault.
-
-## Correction procedure
+## How to fix it
 
 1. Inspect constant arithmetic near the reported position, including constants hidden by aliases and parentheses.
 2. Check multiplication, division and conversion ranges for the numeric type being produced.
@@ -52,7 +42,7 @@ The compiler passes the caught exception message into `ecMathError`, but the pub
 ## Edge cases and quirks
 
 - This diagnostic concerns compile-time evaluation. Equivalent arithmetic involving a runtime variable follows the runtime exception path instead.
-- `EMathError` is a Delphi exception family. Free Pascal has a similarly named compatibility class, but its floating-point modes and exception behaviour are not proof of Velox behaviour.
+- `EMathError` is a exception family.
 - Real-number range differs by platform and representation. A literal or result accepted in one build can overflow in another.
 - The lost exception detail makes the smallest constant subexpression the best diagnostic target.
 - Constant folding does not perform business-domain checks such as permitted currency ranges; it only encounters host arithmetic behaviour.
@@ -62,8 +52,3 @@ The compiler passes the caught exception message into `ecMathError`, but the pub
 - `Divide by Zero` - the two zero-divisor exception paths handled before `EMathError`.
 - `Internal error` - unexpected non-mathematical exceptions during constant folding.
 - `Arithmetic (Math)` - Velox numeric operators and result-type quirks.
-
-## External references
-
-- [Free Pascal: EMathError](https://www.freepascal.org/docs-html/rtl/sysutils/ematherror.html)
-- [Embarcadero DocWiki: System.SysUtils.EMathError](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.EMathError)

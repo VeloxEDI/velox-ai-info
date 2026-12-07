@@ -15,12 +15,20 @@ property RecordCount: Integer read;
 ### Example
 
 ```Delphi
-procedure ReadCount(const Data: TvxClientDataSet; var Count: Integer);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
+  Count: Integer;
 begin
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
+  Count := 2;
   if Data.Active then
     Count := Data.RecordCount
   else
     Count := 0;
+  Value := Count;
 end;
 ```
 
@@ -33,21 +41,13 @@ end;
 - Count is not a business aggregate from the database and can become stale after mutations.
 
 ### Additional Technical Info
+
 `RecordCount` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). The base class cannot provide a universal count.
 
-#### Source-backed behaviour
-
 Modified base `TDataSet.GetRecordCount` returns `-1`. `TCustomClientDataSet` requires Active and obtains the count from its DS cursor; provider details not yet fetched can affect availability/completeness. Generic descendants may fetch lazily, and calling Last can force remaining rows.
-
-`TvxClientDataSet` configures `FetchOnDemand=False` and `PacketRecords=-1`, so its successful normal Open typically materializes the complete result and RecordCount reflects those client rows. Local filters can alter visible cursor behaviour; count semantics remain descendant/filter dependent.
 
 #### Related members
 
 [`IsEmpty`](../Methods/IsEmpty.md) checks current-buffer emptiness. [`FieldCount`](FieldCount.md) counts columns, not rows.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.RecordCount](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.RecordCount)
-- [Free Pascal: TDataSet.RecordCount](https://www.freepascal.org/docs-html/fcl/db/tdataset.recordcount.html)
 
 <small>Created 2026-07-15</small>

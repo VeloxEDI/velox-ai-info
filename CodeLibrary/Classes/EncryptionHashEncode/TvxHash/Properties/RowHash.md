@@ -13,11 +13,13 @@ property RowHash: string read
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Snapshot: string;
 begin
+  // RowHash returns the mutable digest last stored by HasChanged, initially empty and potentially stale after an empty-data call.
   if Hash.HasChanged('', 'new nonempty content') then
   begin
     Snapshot := Hash.RowHash;
@@ -31,6 +33,7 @@ end;
 `RowHash` returns the mutable digest last stored by HasChanged, initially empty and potentially stale after an empty-data call.
 
 ### Additional Technical Info
+
 `RowHash` is the read-only script view of the `TvxHash` instance's mutable `FRowHash` string.
 
 It is initialized to `''` by [`Create`](../Methods/Create.md). Only [`HasChanged`](../Methods/HasChanged.md) assigns it. [`HashString`](../Methods/HashString.md) returns a digest but does not update this property.
@@ -43,11 +46,11 @@ An empty-data `HasChanged` does not run LockBox hashing. On a new object, `RowHa
 
 **Shared-object race**
 
-The global `Hash` variable is one action-owned object shared by that action's scripters. Another call to `HasChanged` can replace `RowHash` between operations, and the class has no lock. Copy the property immediately after the associated call and never use it as durable global storage. A script-created instance avoids host sharing but is still not thread-safe.
+The global `Hash` variable is one action-owned object shared by that action's scripters. Another call to `HasChanged` can replace `RowHash` between operations, and the class has no lock. Copy the property immediately after the associated call and never use it as durable global storage.
 
 The property returns a string copy and has no direct write/post/I/O side effect. Do not treat a nonempty value as authenticated; SHA-384 is unkeyed.
 
-**External references**
+**Further reading**
 
 - [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) defines the underlying 384-bit digest. RowHash lifetime and empty behavior are Velox/LockBox-specific.
 

@@ -18,9 +18,11 @@ Mappings: TvxMappingList
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Use the shared lazy cache and database-backed access point for named Velox value mappings.
   Value := Mappings['CountryCode'].GetOutValue('NZ');
 end;
 ```
@@ -45,6 +47,7 @@ Map-code matching in the process cache uses `AnsiCompareText` and is case-insens
 These methods have live database side effects and shared cache consequences. Never free `Mappings` or returned items, retain an item across invalidation, or call global clearing from ordinary record processing. Do not use returned error text as mapped business data; validate `MapNum`/expected outputs. Cache the item reference inside a controlled execution when repeatedly translating, but remember each value conversion still runs SQL.
 
 ### Additional Technical Info
+
 `Mappings` is the host-owned global `TvxMappingList`. Its default `Map` property makes `Mappings['Code']` return a cached `TvxMappingItem` for a named mapping.
 
 **Related class references**

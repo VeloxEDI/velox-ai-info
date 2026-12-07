@@ -13,9 +13,11 @@ property Domain: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Supplies the Windows domain assigned to the HTTP client's SSPI/NTLM authentication object.
   Http.ClearAuthentication;
   Http.AuthType := fatWindows;
   Http.Domain := 'EXAMPLE';
@@ -30,6 +32,7 @@ end;
 Supplies the Windows domain assigned to the HTTP client's SSPI/NTLM authentication object.
 
 ### Additional Technical Info
+
 `Domain` defaults to an empty string. Velox copies it only when [`AuthType`](AuthType.md) is `fatWindows` and the selected authentication object is Indy's `TIdSSPINTLMAuthentication`. Basic, bearer and all OAuth modes ignore it.
 
 The value is the Windows/NTLM domain portion associated with [`Username`](Username.md) and [`Password`](Password.md). Velox performs no trimming, normalization or local validation. An empty value leaves account interpretation to SSPI and the server; it does not explicitly request or document use of the Velox service account.
@@ -38,7 +41,7 @@ Writing the property does not update an already-created SSPI authentication obje
 
 Use an approved intranet endpoint, control redirects across trust boundaries, and grant the Windows account only the access the service needs. Keep credentials out of communication logs.
 
-**External references**
+**Further reading**
 
 - [Microsoft Negotiate authentication overview](https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-overview)
 

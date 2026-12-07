@@ -15,8 +15,14 @@ property BOF: Boolean read;
 ### Example
 
 ```Delphi
-procedure MoveBeforeCurrent(const Data: TvxClientDataSet);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
 begin
+  // BOF indicates that backward navigation is at the beginning boundary of the current dataset view.
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
   if not Data.BOF then
     Data.Prior;
 end;
@@ -31,9 +37,8 @@ end;
 - Cursor-changing callbacks can invalidate a previously read value.
 
 ### Additional Technical Info
-`BOF` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). It is a cursor flag, not a record-number or empty-dataset property by itself.
 
-#### Source-backed behaviour
+`BOF` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). It is a cursor flag, not a record-number or empty-dataset property by itself.
 
 The base maintains `FBOF` through buffer activation/clear and relative navigation. [`First`](../Methods/First.md) explicitly sets BOF true after positioning; a failed backward move also sets it true. Clearing/inactivating buffers sets both BOF and EOF true.
 
@@ -42,10 +47,5 @@ The flag describes the current filtered/indexed view and can change after filter
 #### Related members
 
 [`EOF`](EOF.md) is the forward boundary. [`First`](../Methods/First.md), [`Prior`](../Methods/Prior.md) and [`MoveBy`](../Methods/MoveBy.md) update it.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.BOF](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.BOF)
-- [Free Pascal: TDataSet.BOF](https://www.freepascal.org/docs-html/fcl/db/tdataset.bof.html)
 
 <small>Created 2026-07-15</small>

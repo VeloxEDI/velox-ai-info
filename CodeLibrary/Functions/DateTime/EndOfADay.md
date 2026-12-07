@@ -19,6 +19,7 @@ Function EndOfADay(const AYear, AMonth, ADay: Word): TDateTime
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -42,18 +43,11 @@ end;
 
 The requested date at `23:59:59.999`.
 
-**Errors**
-
-Invalid date fields raise `EConvertError`; the exception propagates into the script.
-
 ### Additional Technical Info
+
 `EndOfADay` constructs the last millisecond of a calendar date supplied as year, month and day fields. It is useful for display-oriented inclusive day boundaries; for filtering higher-precision timestamps, an exclusive next-day boundary is often safer.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to the three-field overload of Delphi 37.0 `System.DateUtils.EndOfADay`. It calls `EncodeDate(AYear, AMonth, ADay)` and passes that midnight value to `EndOfTheDay`, which recodes the time fields to 23, 59, 59 and 999.
+It calls `EncodeDate(AYear, AMonth, ADay)` and passes that midnight value to `EndOfTheDay`, which recodes the time fields to 23, 59, 59 and 999.
 
 **Edge cases and quirks**
 
@@ -62,22 +56,9 @@ The DateUtils import binds directly to the three-field overload of Delphi 37.0 `
 - The result is timezone-neutral. A daylight-saving day is still represented by a wall-clock end value, not an elapsed 24-hour calculation.
 - Invalid fields are not normalised into another date.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time calendar encoding with no shared state.
-
 **Related entries**
 
 - [`EndOfTheDay`](EndOfTheDay.md) uses the date contained in an existing value.
 - [`EncodeDate`](EncodeDate.md) returns the corresponding start-of-day midnight.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.EndOfADay`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.EndOfADay)
-- [Free Pascal `EndOfADay`](https://www.freepascal.org/docs-html/rtl/dateutils/endofaday.html)
 
 <small>Created 2026-07-15</small>

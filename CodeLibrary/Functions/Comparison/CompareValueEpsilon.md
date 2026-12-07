@@ -19,10 +19,13 @@ Function CompareValueEpsilon( const A, B : Extended; Epsilon : Extended): Intege
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // CompareValueEpsilon returns the ordering of two Extended values using an explicit comparison tolerance.
   Value := CompareValueEpsilon(1.0, 1.0005, 0.001);
+  // Returns 0 because the difference is within 0.001.
 end;
 ```
 
@@ -53,17 +56,16 @@ The comparison does not scale a positive explicit epsilon with the operand magni
 The function does not reject negative, infinite or `NaN` tolerances. Validate configuration values before calling it. Conversion of script values to `Extended` can raise before entry when the inputs are not numeric.
 
 ### Additional Technical Info
-`CompareValueEpsilon` returns `-1`, `0` or `1` after comparing two `Extended` values with the supplied absolute tolerance. The example returns `0` because the difference is within `0.001`. It is source-reviewed and is not executed by the documentation workflow.
 
-**Implementation**
+`CompareValueEpsilon` returns `-1`, `0` or `1` after comparing two `Extended` values with the supplied absolute tolerance.
 
-The Velox wrapper calls `System.Math.CompareValue(A, B, Epsilon)` using the Delphi `Extended` overload. Delphi tests `SameValue(A, B, Epsilon)` first, then returns less than when `A < B`, otherwise greater than.
+Velox tests `SameValue(A, B, Epsilon)` first, then returns less than when `A < B`, otherwise greater than.
 
-Despite the explicit parameter, `Epsilon = 0` is a sentinel. Delphi replaces it with the calculated default based on the smaller operand magnitude and `ExtendedResolution`; it does not request exact equality.
+Velox replaces it with the calculated default based on the smaller operand magnitude and `ExtendedResolution`; it does not request exact equality.
 
 **Edge cases and quirks**
 
-- `Epsilon = 0` uses Delphi's platform-dependent default tolerance. It cannot be used to request exact, bit-for-bit equality.
+It cannot be used to request exact, bit-for-bit equality.
 - A negative epsilon makes the inclusive difference test false even when two finite values are exactly equal. Equal values then return `1` because `A < B` is false. Treat negative epsilon as invalid input.
 - Positive infinity as epsilon causes all finite differences, and some infinite differences, to classify as equal. It is not a sensible business tolerance.
 - A `NaN` epsilon disables the same-value branch because no difference is less than or equal to `NaN`; ordinary finite operands then order only through `<`.
@@ -71,27 +73,13 @@ Despite the explicit parameter, `Epsilon = 0` is a sentinel. Delphi replaces it 
 - Same-signed infinities normally produce `NaN` from subtraction and return `1` unless unusual epsilon behaviour changes the first test.
 - The explicit finite epsilon reduces architecture dependence, but the operands are still evaluated in the platform's `Extended` representation before comparison.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-The calculation is constant-time, allocation-free and re-entrant.
-
 **Remarks**
 
 An epsilon should express a real domain allowance, not merely hide floating-point uncertainty. For asymmetric thresholds or relative percentage tolerances, calculate that rule explicitly instead of treating this absolute band as equivalent.
 
 **Related entries**
 
-- [`CompareValue`](CompareValue.md) uses Delphi's calculated default tolerance.
 - [`IsZeroEpsilon`](IsZeroEpsilon.md) applies an explicit tolerance around zero.
 - [`LessThanValueEpsilon`](LessThanValueEpsilon.md) reduces this result to a Boolean less-than test.
-
-**External references**
-
-- [Embarcadero `System.Math.CompareValue`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Math.CompareValue)
-- [Free Pascal `CompareValue`](https://www.freepascal.org/docs-html/rtl/math/comparevalue.html) — compatible context only; Delphi's shipped implementation is authoritative for Velox.
 
 <small>Created 2026-07-15</small>

@@ -1,6 +1,6 @@
 ---
 title: erOutOfStackRange
-description: "Indicates that PascalScript bytecode addressed a stack-relative slot outside the current VM stack."
+description: "erOutOfStackRange indicates that Velox scripting bytecode addressed a stack-relative slot outside the current VM stack."
 sidebar_position: 39
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erOutOfStackRange = 11
 ### Example
 
 ```Delphi
-function IsInvalidVmStackSlot(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erOutOfStackRange;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erOutOfStackRange;
 end;
 ```
 
@@ -30,7 +31,8 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Out Of Stack Range`. The invalid slot, frame base and current count are not saved in the parameter.
 
 ### Additional Technical Info
-`erOutOfStackRange` is member ordinal 11 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 39 is alphabetical navigation metadata and is not its enumeration value.
+
+`erOutOfStackRange` is member ordinal 11 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 39 is alphabetical navigation metadata and is not its enumeration value.
 
 `erOutOfStackRange` is emitted when a stack-relative variable operand resolves beyond `FStack.Count` and by execution paths that require more stack entries than are currently present. It identifies invalid VM frame/operand addressing.
 This is not an operating-system thread stack overflow and is unrelated to recursion depth by name alone. It generally indicates corrupt/incompatible bytecode or an interpreter/compiler contract failure.
@@ -52,9 +54,5 @@ This is not an operating-system thread stack overflow and is unrelated to recurs
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

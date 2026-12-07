@@ -18,6 +18,7 @@ Function SqidDecode( const aToken : string) : Int64
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
@@ -51,22 +52,17 @@ The single decoded value as `Int64`. Tokens created by [`SqidEncode`](SqidEncode
 
 **Errors**
 
-`ESqidsException`, range-check, overflow, allocation and script conversion errors propagate. The function does not return `-1`, `0` or an empty value to report invalid input.
+The function does not return `-1`, `0` or an empty value to report invalid input.
 
 **Usage notes**
 
 Treat a decoded number as untrusted input until the surrounding business object, tenant, permissions and lifecycle have been validated. Persist which alphabet/configuration produced durable tokens; a different function will not decode them correctly.
 
 ### Additional Technical Info
+
 `SqidDecode` reverses one token produced with Velox's uppercase-and-digit Sqids configuration and returns its original non-negative numeric value as `Int64`. Sqids make compact, random-looking identifiers; they are deliberately reversible and do not protect sensitive values.
 
-The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-Velox creates a shipped `TSqids` instance with the ordered 36-character alphabet `ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789`, minimum length zero and the shipped default blocklist. It calls `DecodeSingle(aToken)`, which runs the Sqids decoder and requires exactly one decoded number. The library produces `UInt64`; the wrapper converts it to `Int64`. The per-call object is freed in a `finally` block.
-
-The decoder reverses the alphabet shuffling and separator structure encoded in the token. The blocklist participates in encoding but is not a token-validation list during decoding.
+Velox creates a shipped `TSqids` instance with the ordered 36-character alphabet `ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789`, minimum length zero and the shipped default blocklist. It calls `DecodeSingle(aToken)`, which runs the Sqids decoder and requires exactly one decoded number.
 
 **Edge cases and quirks**
 
@@ -80,17 +76,13 @@ The decoder reverses the alphabet shuffling and separator structure encoded in t
 
 None beyond temporary arrays and a per-call Sqids object.
 
-**Performance and concurrency**
-
-Work is primarily linear in token length, with per-call alphabet/blocklist setup and temporary arrays. Bound untrusted token lengths before decoding. Each call owns its Sqids instance, so independent calls share no mutable instance state.
-
 **Related entries**
 
 - [`SqidEncode`](SqidEncode.md) creates tokens for this exact uppercase-and-digit configuration.
 - [`SqidDecodeLower`](SqidDecodeLower.md) uses a distinct lowercase-and-digit alphabet.
 - [`SqidDecodeCustom`](SqidDecodeCustom.md) accepts a caller-supplied ordered alphabet.
 
-**External references**
+**Further reading**
 
 - [Sqids FAQ](https://sqids.org/faq) - official format guidance covering reversibility, non-negative numbers, alphabet/minimum-length limits and canonical validation.
 

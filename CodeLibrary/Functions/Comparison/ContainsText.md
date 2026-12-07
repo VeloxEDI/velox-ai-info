@@ -1,6 +1,6 @@
 ---
 title: "ContainsText"
-description: "Reports whether text contains a substring using Delphi's case-insensitive text comparison."
+description: "ContainsText reports whether text contains a substring using Velox's case-insensitive text comparison."
 sidebar_position: 6
 classification: public
 status: review-required
@@ -19,10 +19,13 @@ Function ContainsText( const AText, ASubText : string) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ContainsText reports whether text contains a substring using Velox's case-insensitive text comparison.
   Value := ContainsText('Velox integration', 'INTEGRATION');
+  // Returns True.
 end;
 ```
 
@@ -56,15 +59,10 @@ There is no normal content-dependent exception. Large allocations can fail under
 Use this routine for human-facing case-insensitive containment when the deployed Velox/Windows case rules are acceptable. For technical identifiers or protocol fields, define the required normalisation and comparison explicitly.
 
 ### Additional Technical Info
-`ContainsText` reports whether `ASubText` occurs anywhere within `AText` using Delphi's case-insensitive `System.StrUtils` routine. Velox binds directly to the RTL implementation.
 
-The example returns `True`. It is source-reviewed and is not executed by the documentation workflow.
+`ContainsText` reports whether `ASubText` occurs anywhere within `AText` using case-insensitive `System.StrUtils` routine.
 
-**Implementation**
-
-The PascalScript import points directly to `System.StrUtils.ContainsText`, which calls `AnsiContainsText`. Current Delphi source uppercases both strings with `AnsiUpperCase`, searches with `AnsiPos`, and tests whether the returned position is greater than zero.
-
-This implementation can allocate uppercase copies of both inputs. Its case mapping can use Windows/user-locale behaviour; the subsequent substring search is ordinal over the transformed strings.
+Its case mapping can use Windows/user-locale behaviour; the subsequent substring search is ordinal over the transformed strings.
 
 **Edge cases and quirks**
 
@@ -79,19 +77,10 @@ This implementation can allocate uppercase copies of both inputs. Its case mappi
 
 None. The supplied strings are not modified; temporary transformed strings are local to the call.
 
-**Performance and concurrency**
-
-Uppercasing is proportional to both input lengths and creates temporary strings. Substring-search cost depends on the transformed lengths and match position. The function has no private shared state, but case mapping can depend on process/user locale state.
-
 **Related entries**
 
 - [`CompareText`](CompareText.md) performs ordinal case-insensitive ordering.
 - [`EndsText`](EndsText.md) tests a suffix and has different empty-input behaviour.
 - [`Comparison`](../Comparison.md) compares the group's text semantics.
-
-**External references**
-
-- [Embarcadero `System.StrUtils.ContainsText`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.StrUtils.ContainsText)
-- [Free Pascal `ContainsText`](https://www.freepascal.org/docs-html/rtl/strutils/containstext.html) — compatible routine reference; Delphi's current implementation defines Velox's exact case path.
 
 <small>Created 2026-07-15</small>

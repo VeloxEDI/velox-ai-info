@@ -1,6 +1,6 @@
 ---
 title: erInvalidHeader
-description: "Indicates that compiled PascalScript data has a missing, invalid or unsupported runtime header."
+description: "erInvalidHeader indicates that compiled Velox scripting data has a missing, invalid or unsupported runtime header."
 sidebar_position: 25
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erInvalidHeader = 4
 ### Example
 
 ```Delphi
-function IsCompiledScriptHeaderFailure(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erInvalidHeader;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erInvalidHeader;
 end;
 ```
 
@@ -30,10 +31,11 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Invalid Header`. The producer supplies no reason code, observed build number or expected range.
 
 ### Additional Technical Info
-`erInvalidHeader` is member ordinal 4 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 25 is alphabetical navigation metadata and is not its enumeration value.
 
-`erInvalidHeader` is emitted before the executor loads compiled types, procedures and variables. The current loader uses it for three distinct checks: the input is shorter than `TPSHeader`, the header magic does not equal `PSValidHeader`, or the stored PascalScript build number lies outside `PSLowBuildSupport..PSCurrentBuildNo`.
-The category therefore covers both damaged/non-PascalScript data and bytecode produced by an unsupported compiler/runtime generation. Loading stops before execution; the caller must provide compatible compiled script data or recompile from source.
+`erInvalidHeader` is member ordinal 4 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 25 is alphabetical navigation metadata and is not its enumeration value.
+
+`erInvalidHeader` is emitted before the executor loads compiled types, procedures and variables. The current loader uses it for three distinct checks: the input is shorter than `TPSHeader`, the header magic does not equal `PSValidHeader`, or the stored Velox Scripting build number lies outside `PSLowBuildSupport..PSCurrentBuildNo`.
+The category therefore covers both damaged/non-Velox Scripting data and bytecode produced by an unsupported compiler/runtime generation. Loading stops before execution; the caller must provide compatible compiled script data or recompile from source.
 
 #### Behavior, recovery and quirks
 
@@ -52,9 +54,5 @@ The category therefore covers both damaged/non-PascalScript data and bytecode pr
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

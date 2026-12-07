@@ -15,9 +15,15 @@ function CheckFields(aFieldNames: string): string;
 ### Example
 
 ```Delphi
-function AddressChangeInput(const View: TdaSQLQueryDataView): string;
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaSQLQueryDataView;
 begin
-  Result := View.CheckFields('Address1,Address2,PostCode');
+  // Concatenates selected physical field values from a comma-tokenized name list as a change hint, retaining the collision and null-loss limits of CheckAll.
+  // Run in a Map event where Dataview is a database-backed view.
+  View := Dataview;
+  if View = nil then Exit;
+  Value := View.CheckFields('Address1,Address2,PostCode');
 end;
 ```
 
@@ -30,17 +36,11 @@ end;
 - Validate the list at configuration time with [`FieldExists`](FieldExists.md).
 
 ### Additional Technical Info
-`CheckFields` is the selected-field counterpart to [`CheckAll`](CheckAll.md). Its result is suitable only as an input to tolerant change detection, not as a canonical composite key.
 
-#### Source-backed behaviour
+`CheckFields` is the selected-field counterpart to [`CheckAll`](CheckAll.md). Its result is suitable only as an input to tolerant change detection, not as a canonical composite key.
 
 The method reuses the view's cached `TvxStringAppend`, resets it, tokenizes `aFieldNames` with Velox `StringToToken` using comma as the separator, then appends `FieldByName(token).AsString` in supplied token order. The temporary `TStringList` is freed in `finally`, and the partially built data is assigned to the local result even if field lookup/conversion raises; the exception still propagates so the caller does not receive that partial value normally.
 
-No separator, length, name, type or null marker is inserted between values. Composite collisions and null/empty collapse remain. This method uses physical dataset names through `FieldByName`, not the DataPipeline aliases accepted by the default [`Fields`](../Properties/Fields.md) property. The cached builder makes concurrent calls on one view unsafe.
-
-#### Official terminal references
-
-- [Embarcadero: TField.AsString](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TField.AsString)
-- [Free Pascal: TField.AsString](https://www.freepascal.org/docs-html/current/fcl/db/tfield.asstring.html)
+Composite collisions and null/empty collapse remain. This method uses physical dataset names through `FieldByName`, not the DataPipeline aliases accepted by the default [`Fields`](../Properties/Fields.md) property.
 
 <small>Created 2026-07-15</small>

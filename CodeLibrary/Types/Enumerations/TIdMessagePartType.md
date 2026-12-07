@@ -15,10 +15,21 @@ TIdMessagePartType = (mptText, mptAttachment)
 ### Example
 
 ```Delphi
-procedure CountPart(Part: TIdMessagePart; var TextCount: Integer);
+procedure ScriptEvent(var Value: variant);
+var
+  Part: TIdMessagePart;
+  TextCount: Integer;
 begin
+  // TIdMessagePartType classifies a Velox message part as text or attachment from its runtime part class.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  Part := Email.MessageParts.Items[0];
+  if Part = nil then Exit;
+  TextCount := 0;
   if Part.PartType = mptText then
     TextCount := TextCount + 1;
+  Value := TextCount;
 end;
 ```
 
@@ -43,6 +54,7 @@ end;
 - Automatic download still requires a matching, nonempty filename. `mptAttachment` alone does not guarantee a saved file, while `mptText` parts are not auto-downloaded.
 
 ### Additional Technical Info
+
 `TIdMessagePartType` is returned by the virtual class function `TIdMessagePart.PartType`. It is a runtime-class classification used by `TIdMessageParts.CountParts`; it is not inferred from `Content-Type`, a filename or `Content-Disposition`.
 
 The base `TIdMessagePart` returns `mptAttachment`. `TIdText` overrides it with `mptText`, and `TIdAttachment` explicitly returns `mptAttachment`.
@@ -53,10 +65,8 @@ The base `TIdMessagePart` returns `mptAttachment`. `TIdText` overrides it with `
 - [TIdMessageParts.CountParts](../../Classes/Mail/TIdMessageParts/Methods/CountParts.md) - derived text/attachment/related counts.
 - [TIdMessagePart.ContentType](../../Classes/Mail/TIdMessagePart/Properties/ContentType.md) - separate MIME media-type metadata.
 
-**External references**
+**Further reading**
 
 - [RFC 2045 MIME](https://www.rfc-editor.org/rfc/rfc2045) - MIME content and transfer structure.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

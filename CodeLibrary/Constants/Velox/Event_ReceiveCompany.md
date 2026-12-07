@@ -15,9 +15,10 @@ Event_ReceiveCompany = 0
 ### Example
 
 ```Delphi
-procedure SetEventType(var EventType: LongInt);
+procedure ScriptEvent(var Value: variant);
 begin
-  EventType := Event_ReceiveCompany;
+  // Use the event number in a numeric field.
+  Value := Event_ReceiveCompany;
 end;
 ```
 
@@ -26,6 +27,7 @@ end;
 `Event_ReceiveCompany` identifies Velox event type 0 for the company-side receive routing intent.
 
 ### Additional Technical Info
+
 `Event_ReceiveCompany` is the sparse Velox event identifier `0` for the company-side receive routing intent. Its paired canonical script token is [`Event_ReceiveCompany_String`](Event_ReceiveCompany_String.md), `ReceiveCompany`.
 
 This valid value is zero. Never use truthiness or `EventType = 0` as a missing-value test; use Null-aware handling.
@@ -36,6 +38,6 @@ The constant is a routing/category value, not an operation. Assigning it to a va
 
 The numeric ranges group product intents but are not arithmetic. Only the 21 documented event values are valid; do not derive another event by adding an offset. Validate externally supplied values and retain the applicable company/partner/POD context.
 
-Reading the constant is side-effect free. The example is source-reviewed only; no event was created or processed.
+Reading the constant is side-effect free.
 
 <small>Created 2026-07-15</small>

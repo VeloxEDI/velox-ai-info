@@ -1,6 +1,6 @@
 ---
 title: erOutOfGlobalVarsRange
-description: "Indicates that bytecode addressed a global-variable slot outside the loaded PascalScript global table."
+description: "erOutOfGlobalVarsRange indicates that bytecode addressed a global-variable slot outside the loaded Velox scripting global table."
 sidebar_position: 34
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ erOutOfGlobalVarsRange = 8
 ### Example
 
 ```Delphi
-function IsInvalidGlobalSlot(const ErrorType: TIFException): Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ErrorType = erOutOfGlobalVarsRange;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = erOutOfGlobalVarsRange;
 end;
 ```
 
@@ -30,7 +31,8 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `Out of Global Vars range`. Automatic producers do not include the invalid index or current count.
 
 ### Additional Technical Info
-`erOutOfGlobalVarsRange` is member ordinal 8 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 34 is alphabetical navigation metadata and is not its enumeration value.
+
+`erOutOfGlobalVarsRange` is member ordinal 8 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 34 is alphabetical navigation metadata and is not its enumeration value.
 
 `erOutOfGlobalVarsRange` is emitted by variable-decoding paths when an encoded global-variable index is greater than or equal to the executor's loaded global count. It is a VM address-table failure, not an indication that a valid variable contains an empty, Null or out-of-business-range value.
 The failure generally indicates corrupt/incompatible bytecode or a compiler/runtime contract problem. Normal Pascal source refers to variables by name and the compiler emits the numeric slot.
@@ -52,9 +54,5 @@ The failure generally indicates corrupt/incompatible bytecode or a compiler/runt
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

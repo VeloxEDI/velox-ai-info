@@ -27,7 +27,7 @@ The semicolon separates statements; it is not part of the `begin` or `end` keywo
 
 ## How it works
 
-Velox compiles scripts with its modified PascalScript compiler. `TPSPascalCompiler.ProcessSub` enters a nested block when it reads `begin`, compiles each contained statement in source order, and leaves the block at the matching `end`. The block itself does not create an independently callable routine or transaction.
+Velox compiles scripts with its modified Velox Scripting compiler. `TPSPascalCompiler.ProcessSub` enters a nested block when it reads `begin`, compiles each contained statement in source order, and leaves the block at the matching `end`. The block itself does not create an independently callable routine or transaction.
 
 Velox enables `icAllowNoBegin` and `icAllowNoEnd` for the outer script. Consequently, a complete script supplied to an event can omit an otherwise conventional outer program `begin..end` wrapper. This option does not remove the need for `begin..end` when several statements must occupy a grammar position that accepts only one statement.
 
@@ -38,6 +38,7 @@ Blocks may be nested. Local variable declarations still belong at the start of t
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Keep both statements inside the same conditional block.
   Value := 'started';
   begin
     Value := Value + ' and completed';
@@ -61,17 +62,8 @@ The nested block is legal but unnecessary here; it demonstrates that its stateme
 - The main script can omit its outer `begin` or final `end` because of Velox compiler options. Examples retain a conventional procedure block because event signatures still need a clear executable body.
 - `begin..end` does not introduce block-local variable scope in the way braces do in some other languages.
 
-## Performance and concurrency
-
-The block adds no material runtime work beyond its contained statements. It provides no locking or concurrency boundary; any shared objects exposed by Velox retain their own lifetime and thread-safety rules.
-
 ## Related reference
 
 - `if` and `if..else` — use a compound block when a branch must execute several statements.
 - `for loop`, `while loop` and `repeat loop` — blocks define a multi-statement loop body.
 - `try..except` and `try..finally` — these statements use block-like regions but also install runtime exception handling.
-
-## External references
-
-- [Free Pascal: Compound statements](https://www.freepascal.org/docs-html/current/ref/refsu55.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

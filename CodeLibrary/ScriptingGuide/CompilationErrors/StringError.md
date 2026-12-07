@@ -36,13 +36,7 @@ Represent an apostrophe by doubling it:
 Value := 'Cameron''s mapping';
 ```
 
-## How Velox detects it
-
-The modified PascalScript lexer scans from the opening `'` until it finds an unpaired closing `'`. Two adjacent apostrophes inside the token are treated as one embedded apostrophe and scanning continues. If the scan instead reaches `#13`, `#10` or the terminating null character, it returns a string token and raises parser error kind `iStringError`; the compiler converts that to `ecStringError`.
-
-Because the malformed text is still tokenised as a string for recovery, later diagnostics can be secondary consequences of the missing delimiter.
-
-## Correction procedure
+## How to fix it
 
 1. Start at the reported line and find the unmatched opening apostrophe.
 2. Add its closing apostrophe before the physical line ending.
@@ -62,9 +56,3 @@ Because the malformed text is still tokenised as a string for recovery, later di
 - `Syntax error` - adjacent complete quoted-string tokens without an operator.
 - `Char error` - malformed `#` numeric character-code syntax.
 - `String Expected` - a grammar position requires a string token but receives another valid token.
-
-## External references
-
-- [Free Pascal: Character strings](https://www.freepascal.org/docs-html/ref/refse8.html)
-- [Embarcadero DocWiki: E2052 Unterminated string (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/E2052_Unterminated_string_%28Delphi%29)
-- [Embarcadero DocWiki: Fundamental Syntactic Elements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Fundamental_Syntactic_Elements_%28Delphi%29)

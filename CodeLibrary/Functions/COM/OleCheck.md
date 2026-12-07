@@ -20,9 +20,11 @@ procedure OleCheck(Result: HResult);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Follow mandatory script failure handling: a caught failure is not a successful Boolean/message result; log it as an error and stop.
   try
     OleCheck(-1); // A negative HRESULT represents failure.
   except
@@ -31,8 +33,6 @@ begin
   end;
 end;
 ```
-
-Follow [mandatory script failure handling](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md): a caught failure is not a successful Boolean/message result; log it as an error and stop.
 
 ### Usage
 
@@ -61,13 +61,12 @@ A failed `HRESULT` raises `EOleSysError`. The exception carries the numeric erro
 Use this procedure immediately after the operation that produced the `HRESULT` so a failure cannot be confused with a later call. If a function already raises on failure, applying `OleCheck` again is unnecessary.
 
 ### Additional Technical Info
+
 `OleCheck` tests a Windows `HRESULT` and raises an OLE system exception when the value represents failure. It is useful when a directly exposed or custom COM call returns a result code rather than raising automatically.
 
-The example reports the caught failure with LogError and Exit. This updated example was not compiled or executed in Velox. It uses a synthetic failure value and performs no COM activation or external I/O.
+This updated example was not compiled or executed in Velox. It uses a synthetic failure value and performs no COM activation or external I/O.
 
-**Implementation**
-
-Velox registers the PascalScript declaration directly to Delphi's `System.Win.ComObj.OleCheck`. The Delphi routine applies the Windows `Succeeded(Result)` test. When that test is false, it calls `OleError`, which raises `EOleSysError` with the original result code.
+When that test is false, it calls `OleError`, which raises `EOleSysError` with the original result code.
 
 **Edge cases and quirks**
 
@@ -80,19 +79,13 @@ Velox registers the PascalScript declaration directly to Delphi's `System.Win.Co
 
 For success there is no side effect. For failure the procedure constructs and raises an exception, transferring control to the nearest matching exception handler. It does not log, retry or alter the original external operation.
 
-**Performance and concurrency**
-
-The success path is a constant-time signed result check and uses no shared state. Exception creation on failure is more expensive but remains local to the calling thread. The procedure itself is re-entrant and does not make an external COM call.
-
 **Related entries**
 
 - [`COM`](../COM.md) describes the surrounding COM execution model.
 - [`GetActiveOleObject`](GetActiveOleObject.md) uses this result check for lookup and `IDispatch` negotiation.
 
-**External references**
+**Further reading**
 
-- [Embarcadero `System.Win.ComObj.OleCheck`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Win.ComObj.OleCheck)
-- [Free Pascal `HRESULT`](https://www.freepascal.org/docs-html/rtl/system/hresult.html)
 - [Microsoft: `SUCCEEDED` macro](https://learn.microsoft.com/en-us/windows/win32/api/winerror/nf-winerror-succeeded)
 
 <small>Created 2026-07-15</small>

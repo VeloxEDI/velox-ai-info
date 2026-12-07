@@ -15,9 +15,17 @@ dwHighDateTime: LongWord
 ### Example
 
 ```Delphi
-function SameFileTime(const A, B: TFileTime): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  A: TFileTime;
+  B: TFileTime;
 begin
-  Result := (A.dwHighDateTime = B.dwHighDateTime) and
+  // DwHighDateTime stores bits 32 through 63 and the major ordering component of a script TFileTime value.
+  A.dwHighDateTime := 0;
+  A.dwLowDateTime := 1;
+  B.dwHighDateTime := 0;
+  B.dwLowDateTime := 2;
+  Value := (A.dwHighDateTime = B.dwHighDateTime) and
             (A.dwLowDateTime = B.dwLowDateTime);
 end;
 ```
@@ -35,6 +43,7 @@ end;
 - A high field of zero does not make the low field a standalone date/time, and an all-ones high field can have API-specific meaning only when that API documents it.
 
 ### Additional Technical Info
+
 `dwHighDateTime` is the high-order unsigned 32-bit field of [`TFileTime`](../TFileTime.md). Its range is 0..4,294,967,295, matching the current public [`Cardinal`](../../DataTypes/Cardinal.md)/LongWord representation.
 
 One increment of this field represents `2^32` FILETIME ticks, or 429.4967296 seconds, plus whatever low-order value is held in `dwLowDateTime`. It carries the most significant part of the combined unsigned 64-bit value.
@@ -44,10 +53,9 @@ One increment of this field represents `2^32` FILETIME ticks, or 429.4967296 sec
 - [dwLowDateTime](dwLowDateTime.md) - low-order half and rollover behavior.
 - [Records](../../Records.md) - record value and interchange rules.
 
-**External references**
+**Further reading**
 
 - [Microsoft FILETIME](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime) - authoritative high/low field definition.
 - [Microsoft file times](https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times) - filesystem timestamp behavior and precision.
-- [Free Pascal record types](https://www.freepascal.org/docs-html/current/ref/refsu15.html) - compatible record-field semantics.
 
 <small>Created 2026-07-15</small>

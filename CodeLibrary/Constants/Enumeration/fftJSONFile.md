@@ -15,8 +15,14 @@ fftJSONFile = 4
 ### Example
 
 ```Delphi
-procedure ConfigureJSON(FileDef: TvxFileDef);
+procedure ScriptEvent(var Value: variant);
+var
+  FileDef: TvxFileDef;
 begin
+  // FftJSONFile selects the Velox JSON file-definition engine, JSON data-module type and application/json media default.
+  // Use this in a Map with a file source Definition.
+  FileDef := Source;
+  if FileDef = nil then Exit;
   FileDef.FileType := fftJSONFile;
 end;
 ```
@@ -26,6 +32,7 @@ end;
 `fftJSONFile` selects the Velox JSON file-definition engine, JSON data-module type and application/json media default.
 
 ### Additional Technical Info
+
 `fftJSONFile` is ordinal 4 of [`TvxFileType`](../../Types/Enumerations/TvxFileType.md). It selects `TvxJSONFileEngine`, module class `TvxFileDefJSON`, data type `fdtJSONFile`, and MIME default `application/json`.
 
 The constant chooses the engine family; it does not define the JSON document shape. Root object/array expectations, repeated records, nested paths, missing/null properties, number/date interpretation and output property names belong to the File Definition/data-view/schema mapping.
@@ -39,9 +46,7 @@ The constant chooses the engine family; it does not define the JSON document sha
 - File extension is independent of FileType. Validate payload and size before processing untrusted data.
 - Read/Write event logging can occur before all parsing/serialization finishes; determine outcome from Flow/module status.
 
-The example only selects configuration and was source-reviewed; no JSON parse/write, schema, file, runtime or image-function test was executed.
-
-**External references**
+**Further reading**
 
 - [RFC 8259: JSON Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259) - syntax, encoding and interoperability constraints.
 

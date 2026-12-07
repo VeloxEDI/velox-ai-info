@@ -18,10 +18,15 @@ Function URLEncode3( const S : String) : String
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := URLEncode3('filter=(A,B)&active=true');
+  // Use the text from the incoming record.
+  InputText := 'filter=(A,B)&active=true';
+  Value := URLEncode3(InputText);
   // filter=(A,B)%26active=true
 end;
 ```
@@ -45,18 +50,17 @@ This is not a standard encoder for a complete URL or a universally safe query va
 Like [`URLEncode2`](URLEncode2.md), this function does not convert text to UTF-8. It casts each UTF-16 string element to one byte. General Unicode input can consequently be truncated or raise a range-check error, and surrogate pairs are not encoded correctly. Prefer [`URLEncode`](URLEncode.md) for Unicode values.
 
 ### Additional Technical Info
+
 `URLEncode3` retains ASCII letters, digits and a Velox-specific punctuation set. Every other input element is converted to `%` followed by a two-digit uppercase hexadecimal byte value.
 
-The example is fictional and source-reviewed only. The raw equals signs, comma and parentheses are a deliberate consequence of this function's safe set; the ampersand is encoded.
+The raw equals signs, comma and parentheses are a deliberate consequence of this function's safe set; the ampersand is encoded.
 
-**Performance and concurrency**
-
-The result is assembled using repeated string concatenation, which can cause quadratic-style copying for large encoded values. The input is not modified and no shared state is used.
+The result is assembled using repeated string concatenation, which can cause quadratic-style copying for large encoded values.
 
 **Related entries**
 
-- [`URLEncode`](URLEncode.md) - Delphi UTF-8 form-style encoder.
+- [`URLEncode`](URLEncode.md) - Velox UTF-8 form-style encoder.
 - [`URLEncode2`](URLEncode2.md) - byte-oriented variant with the narrower RFC-3986-like ASCII safe set.
-- [`URLDecode`](URLDecode.md) - Delphi UTF-8 form-style decoder; it is not guaranteed to reverse arbitrary non-ASCII output from this function.
+- [`URLDecode`](URLDecode.md) - Velox UTF-8 form-style decoder; it is not guaranteed to reverse arbitrary non-ASCII output from this function.
 
 <small>Created 2026-07-15</small>

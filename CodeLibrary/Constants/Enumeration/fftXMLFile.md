@@ -15,8 +15,14 @@ fftXMLFile = 1
 ### Example
 
 ```Delphi
-procedure ConfigureXML(FileDef: TvxFileDef);
+procedure ScriptEvent(var Value: variant);
+var
+  FileDef: TvxFileDef;
 begin
+  // FftXMLFile selects the Velox XML file-definition engine, XML data-module type and application/xml media default.
+  // Use this in a Map with a file source Definition.
+  FileDef := Source;
+  if FileDef = nil then Exit;
   FileDef.FileType := fftXMLFile;
 end;
 ```
@@ -26,6 +32,7 @@ end;
 `fftXMLFile` selects the Velox XML file-definition engine, XML data-module type and application/xml media default.
 
 ### Additional Technical Info
+
 `fftXMLFile` is ordinal 1 of [`TvxFileType`](../../Types/Enumerations/TvxFileType.md). It selects `TvxXMLFileEngine`, module class `TvxFileDefXML`, data type `fdtXMLFile`, and MIME default `application/xml`.
 
 Velox XML File Definitions can load XSD/schema information and map root/child content through configured data views. The enum itself specifies none of the document contract: root element, namespaces, schema version, element/attribute mapping, repetition, ordering, whitespace, nil handling and character encoding remain explicit design decisions.
@@ -39,9 +46,7 @@ Velox XML File Definitions can load XSD/schema information and map root/child co
 - `application/xml` does not add a charset parameter in the current method. XML declaration/BOM/transport rules and the configured file encoding determine decoding.
 - Request streams may currently be saved to a file before loading in the XML engine; engine selection does not promise streaming or bounded-memory behavior.
 
-The example only selects configuration and was source-reviewed; no XML/XSD parse, entity, file, request-stream, runtime or image-function test was executed.
-
-**External references**
+**Further reading**
 
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - document syntax and processor requirements.
 - [RFC 7303: XML Media Types](https://www.rfc-editor.org/rfc/rfc7303) - `application/xml` and encoding rules.

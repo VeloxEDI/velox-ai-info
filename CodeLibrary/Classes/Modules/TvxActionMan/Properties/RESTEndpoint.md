@@ -18,9 +18,11 @@ property RESTEndpoint: String read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Read the configured route path used to register this Velox API flow.
   Value := Action.RESTEndpoint;
 end;
 ```
@@ -43,19 +45,12 @@ Velox API flows can handle configured GET and POST requests; the supported reque
 - Scripts cannot repair an endpoint by assigning this read-only property.
 
 ### Additional Technical Info
+
 `RESTEndpoint` is the read-only scripting view of the action's configured API route path.
 
 The value is a path such as `/api/<flow-identifier>`, not a complete URL. It does not include scheme, host, port or authentication policy.
 
-**Implementation**
-
-A new unsaved action starts with an empty endpoint. Before the action is first added/saved, Velox supplies `/api/` followed by its brace-free FID when no endpoint was configured. The native configuration setter adds a leading slash to any non-empty value that lacks one. That setter is not exposed to scripts.
-
-The REST manager uses the exact stored path as its endpoint dictionary key and to synchronise loaded API flow registrations. API documentation generation also uses the value as the operation path/identifier context.
-
-**Performance and concurrency**
-
-Access is constant-time string retrieval. Treat the result as a loaded configuration snapshot for the current manager.
+A new unsaved action starts with an empty endpoint. Before the action is first added/saved, Velox supplies `/api/` followed by its brace-free FID when no endpoint was configured. The native configuration setter adds a leading slash to any non-empty value that lacks one.
 
 **Related entries**
 

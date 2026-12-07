@@ -19,9 +19,11 @@ function ProcessGrandMasterRecord: boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ProcessGrandMasterRecord cancels the current linked view and requests reprocessing of the root-most available master record.
   if DATA_Self.FieldByName('RestartHierarchy').AsBoolean then
   begin
     ProcessGrandMasterRecord;
@@ -36,9 +38,10 @@ end;
 `ProcessGrandMasterRecord` cancels the current linked view and requests reprocessing of the root-most available master record.
 
 ### Additional Technical Info
+
 `ProcessGrandMasterRecord` cancels the current view-map pass, clears reprocess requests along its master chain and requests another pass of the root-most master view. It is intended for nested master/detail mappings where a deep child must make the complete hierarchy start again from its top parent.
 
-“Grand master” does not mean exactly two levels above the current view. The implementation follows `MasterViewMap` repeatedly until it finds the last available ancestor, whether that is the immediate parent, a grandparent or a more distant root. The example is fictional and source-reviewed only.
+“Grand master” does not mean exactly two levels above the current view. The implementation follows `MasterViewMap` repeatedly until it finds the last available ancestor, whether that is the immediate parent, a grandparent or a more distant root.
 
 **Availability and return value**
 
@@ -46,16 +49,10 @@ The function is dynamically registered only when the current script `MapItem` is
 
 It always returns `True`. This does not confirm that any master existed or was reprocessed; the value is fixed before the hierarchy is inspected.
 
-**Implementation sequence**
-
-1. Set the current view's `Cancelled` flag to `True`.
-2. Set the current view's `Reprocess` flag to `False`.
-3. Start with the immediate `MasterViewMap`.
-4. If a master exists, clear its `Reprocess` flag.
-5. Walk upward while another master exists, clearing each ancestor's `Reprocess` flag.
-6. Set `Reprocess=True` only on the root-most ancestor reached.
-
-Clearing intermediate flags is deliberate: it prevents several levels independently requesting reprocessing and helps the mapping loops coordinate one restart at the top.
+Set the current view's `Cancelled` flag to `True`.
+Set the current view's `Reprocess` flag to `False`.
+If a master exists, clear its `Reprocess` flag.
+Set `Reprocess=True` only on the root-most ancestor reached.
 
 **Hierarchy cases**
 

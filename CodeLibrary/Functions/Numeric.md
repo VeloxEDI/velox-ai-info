@@ -14,7 +14,7 @@ keywords:
   - bounds
 ---
 
-The Numeric group covers several distinct implementation families: compiler-injected integer operations, array/type bounds, Velox-specific parsing and mapping helpers, extrema, rounding algorithms and Delphi's process-global pseudo-random generator. Similar numeric return types do not make these entries interchangeable.
+The Numeric group covers several distinct implementation families: compiler-injected integer operations, array/type bounds, Velox-specific parsing and mapping helpers, extrema, rounding algorithms and process-global pseudo-random generator. Similar numeric return types do not make these entries interchangeable.
 
 ## Choosing an entry
 
@@ -32,10 +32,6 @@ Binary floating-point cannot represent every decimal fraction. Define required d
 
 ## Pseudo-random global state
 
-[`Random`](Numeric/Random.md), [`RandomInt`](Numeric/RandomInt.md), [`Randomize`](Numeric/Randomize.md) and [`RandomizeSeed`](Numeric/RandomizeSeed.md) use shared Delphi generator state. Concurrent calls can interleave and sequences are predictable. `RandomizeSeed` establishes a repeatable signed 32-bit seed only when no other process-wide random call intervenes. `RandomInt` uses a biased rounded mapping rather than a uniform integer selection.
+[`Random`](Numeric/Random.md), [`RandomInt`](Numeric/RandomInt.md), [`Randomize`](Numeric/Randomize.md) and [`RandomizeSeed`](Numeric/RandomizeSeed.md) use shared Velox generator state. Concurrent calls can interleave and sequences are predictable. `RandomizeSeed` establishes a repeatable signed 32-bit seed only when no other process-wide random call intervenes. `RandomInt` uses a biased rounded mapping rather than a uniform integer selection.
 
 Never use these entries for tokens, passwords, GUID replacements, nonces, security sampling or adversarial fairness.
-
-## Mutation and concurrency
-
-Compiler-injected `var` operations require writable compatible storage. Mutation of a global or otherwise shared value is not atomic. Keep counters execution-local or coordinate them through a database/service mechanism designed for concurrency.

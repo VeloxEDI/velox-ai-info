@@ -1,6 +1,6 @@
 ---
 title: Encryption, hashing and encoding
-description: Script-visible helper classes for Velox-compatible string encryption and stateful SHA-384 change detection.
+description: "Script-visible helper classes for Velox-compatible string encryption and stateful SHA-384 change detection."
 sidebar_position: 4
 classification: public
 status: approved
@@ -32,8 +32,8 @@ The hash class uses unkeyed SHA-384 over UTF-8 for nonempty strings. A digest ca
 - Encryption input uses the executing Windows host's ANSI code page and can replace unsupported Unicode characters.
 - SHA-384 input uses UTF-8 and normally returns 96 uppercase hexadecimal characters.
 - The object APIs have special empty-input behavior; read the exact method page before using empty as a real business value.
-- Helper objects are mutable and not thread-safe. Do not call one instance concurrently.
-- Ciphertext and hashes can still be sensitive identifiers. Avoid unnecessary logging and use constant-time authenticated comparisons when a security protocol requires them.
+Do not call one instance concurrently.
+- Ciphertext and hashes can still be sensitive identifiers.
 
 ## External standards
 

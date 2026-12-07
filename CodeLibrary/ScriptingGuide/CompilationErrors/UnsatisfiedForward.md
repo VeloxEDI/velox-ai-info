@@ -23,6 +23,7 @@ procedure PrepareValue(var Value: Variant); forward;
 
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Check the placement of the statement and its declarations when diagnosing Unsatisfied Forward.
   PrepareValue(Value);
 end;
 ```
@@ -39,17 +40,12 @@ end;
 
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Check the placement of the statement and its declarations when diagnosing Unsatisfied Forward.
   PrepareValue(Value);
 end;
 ```
 
-## How Velox detects it
-
-The compiler records an internal routine as forwarded when it accepts the declaration. A later implementation with the same routine name and compatible signature resolves that record. After source parsing and unresolved-label processing, Velox scans its internal procedure list. For the first routine whose `Forwarded` flag remains set, it emits `ecUnsatisfiedForward` using the routine name and the original declaration position, then stops the compilation cleanup path.
-
-The check occurs before export verification and before unused-global hints/output generation.
-
-## Correction procedure
+## How to fix it
 
 1. Find the named forward declaration at the reported declaration position.
 2. Confirm that an implementation body exists later in the same compiled script or included source.
@@ -62,7 +58,7 @@ The check occurs before export verification and before unused-global hints/outpu
 
 - A same-named implementation with an incompatible signature can produce `Forward Parameter Mismatch` instead of satisfying the declaration.
 - Parameter names do not determine signature identity, but parameter modes and type identity do.
-- The message includes the routine name without quotes in the current PascalScript formatter.
+- The message includes the routine name without quotes in the current Velox Scripting formatter.
 - Only internal script routines participate in this final `Forwarded` scan. Host-registered external routines follow their registration/binding path.
 - The error position is reset to the original forward declaration, even though the failure is only known at the end of parsing.
 - The scan stops at the first unresolved routine, so correcting one can reveal another.
@@ -73,10 +69,3 @@ The check occurs before export verification and before unused-global hints/outpu
 - `Forward Parameter Mismatch` - an implementation was found but its signature differs.
 - `Procedure header for 'XXX' does not match.` - a Velox reserved event has the wrong host-required signature.
 - `Function never used` - a defined but currently un-emitted unused-routine hint.
-
-## External references
-
-- [Free Pascal: Forward declared functions](https://www.freepascal.org/docs-html/ref/refse97.html)
-- [Embarcadero DocWiki: E2065 Unsatisfied forward or external declaration](https://docwiki.embarcadero.com/RADStudio/Sydney/en/E2065_Unsatisfied_forward_or_external_declaration_%27%25s%27_%28Delphi%29)
-
-The Embarcadero diagnostic also covers unit/interface, method and external declarations. Velox's documented path here is the embedded compiler's unresolved internal script-routine scan.

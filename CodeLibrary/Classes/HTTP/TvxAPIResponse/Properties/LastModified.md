@@ -13,6 +13,7 @@ property LastModified: TDateTime read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -30,6 +31,7 @@ end;
 `LastModified` gets or sets a UTC representation-modification time, emitting Last-Modified only for an effective positive Velox value.
 
 ### Additional Technical Info
+
 `LastModified` supplies metadata for when the selected representation was last changed. The valid response constructor initialises it to `-1`.
 
 The script value is treated as UTC by this bridge. Set converts UTC to server-local time for Indy; get converts the stored local value to UTC. `-1` is preserved and reliably omits the field. Indy emits only a stored local value greater than zero; because other values are converted first, zero can become positive east of UTC and emit an ancient 1899 date.
@@ -40,9 +42,8 @@ HTTP dates have one-second granularity, while `TDateTime` can hold fractions bel
 
 Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.LastModified`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.LastModified)
 - [RFC 9110 section 8.8.2: Last-Modified](https://www.rfc-editor.org/rfc/rfc9110#section-8.8.2)
 - [RFC 9110 section 13.1.3: If-Modified-Since](https://www.rfc-editor.org/rfc/rfc9110#section-13.1.3)
 

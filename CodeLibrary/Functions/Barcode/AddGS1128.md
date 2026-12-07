@@ -18,6 +18,7 @@ Function AddGS1128( const aApplicationIdentifier, aValue : string) : string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -42,7 +43,7 @@ The exact concatenation `aApplicationIdentifier + aValue`. If both arguments are
 
 **Behaviour**
 
-Round brackets commonly used to display GS1 application identifiers in human-readable text are not added to encoded element strings. The example therefore produces `17270630`, not `(17)270630`.
+Round brackets commonly used to display GS1 application identifiers in human-readable text are not added to encoded element strings.
 
 The caller must decide whether a following element needs an FNC1 separator. This function never inserts one. Fixed-length and variable-length application identifiers have different separator requirements, so blindly concatenating several results can produce ambiguous or invalid data.
 
@@ -55,29 +56,18 @@ The caller must decide whether a following element needs an FNC1 separator. This
 
 **Errors**
 
-Velox does not deliberately raise, catch, log or translate an error. A memory-allocation failure from the Velox runtime can propagate.
+Velox does not deliberately raise, catch, log or translate an error.
 
 ### Additional Technical Info
+
 `AddGS1128` joins an application-identifier string and its data value exactly as supplied. It is a low-level string helper, not a GS1 element-string validator or encoder.
-
-**Implementation**
-
-Velox registers the function directly in the common scripting import. Its terminal implementation performs one Delphi string concatenation and has no conditional branch, validation or error handling.
-
-**Side effects**
-
-The function allocates and returns string data only. It does not modify either input or any report object.
-
-**Performance and concurrency**
-
-Time and result storage are linear in the combined string length. The function uses no shared state and is re-entrant; normal managed-string allocation still applies.
 
 **Related entries**
 
 - `StartGS1128A`, `StartGS1128B` and `StartGS1128C` prepend ReportBuilder's manual start and FNC1 controls.
 - [`CheckSum`](CheckSum.md) calculates a check digit when the application-identifier data structure requires one.
 
-**External references**
+**Further reading**
 
 - [GS1 Application Identifiers](https://ref.gs1.org/ai/?lang=en)
 - [GS1 General Specifications, release 26.0](https://ref.gs1.org/standards/genspecs/26.0.0/)

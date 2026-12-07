@@ -18,10 +18,15 @@ Function AddQuotes(const aValue: string; aChar: Char): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := AddQuotes('O''Brien', ''''); // 'O''Brien' enclosed in apostrophes
+  // Use the text from the incoming record.
+  InputText := 'O''Brien';
+  Value := AddQuotes(InputText, ''''); // 'O''Brien' enclosed in apostrophes
 end;
 ```
 
@@ -47,28 +52,20 @@ aChar + ReplaceEvery(aValue, aChar, aChar + aChar) + aChar
 An empty value therefore returns two copies of `aChar`.
 
 ### Additional Technical Info
+
 `AddQuotes` encloses a string in the supplied character. Before adding the outer pair, it doubles every occurrence of that character so quote-delimited text can represent an embedded quote. If the value already begins **and** ends with the character, the function returns it unchanged.
 
-The example is fictional and source-reviewed only.
+The Velox helper first tests `aValue[1]` and `aValue[Length(aValue)]`, with an explicit empty-string guard. Only when **both** ends equal `aChar` does it bypass all processing.
 
-**Implementation and exact edge behaviour**
+Case-insensitive matching has no practical effect when the old pattern is a single punctuation quote, but can matter if a letter is supplied as `aChar`.
 
-The Velox helper first tests `aValue[1]` and `aValue[Length(aValue)]`, with an explicit empty-string guard. Only when **both** ends equal `aChar` does it bypass all processing. It does not inspect whether the inner text is correctly escaped.
+For example, an input that has only a leading apostrophe has that existing apostrophe doubled before a new leading and trailing apostrophe are added. Validate or strip one-sided delimiters before calling the function.
 
-Otherwise it calls Delphi `StringReplace` with `rfReplaceAll` and `rfIgnoreCase`, then adds the outer characters. Case-insensitive matching has no practical effect when the old pattern is a single punctuation quote, but can matter if a letter is supplied as `aChar`.
-
-Partially quoted input is not normalised. For example, an input that has only a leading apostrophe has that existing apostrophe doubled before a new leading and trailing apostrophe are added. Validate or strip one-sided delimiters before calling the function.
-
-This is a mechanical quoting helper, not a general SQL, CSV, JSON or Pascal string encoder. It does not apply the complete escaping rules of those formats. Use the format-specific serializer or parameter binding at a trust boundary.
+Use the format-specific serializer or parameter binding at a trust boundary.
 
 **Related entries**
 
 - [`StripQuotes`](StripQuotes.md) removes one recognised outer quote pair.
 - [`SafeSQL`](SafeSQL.md) performs Velox's separate SQL-text escaping operation; database parameters remain preferable.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.StringReplace)
-- [Free Pascal: `SysUtils.StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html)
 
 <small>Created 2026-07-15</small>

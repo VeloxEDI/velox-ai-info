@@ -15,10 +15,13 @@ property Subject: string read write;
 ### Example
 
 ```Delphi
-procedure SetBusinessSubject(const DocumentNumber: String);
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
+  DocumentNumber: String;
 begin
+  // Stores decoded subject text for normal MIME-aware header generation while remaining separate from raw Headers in no-encode mode.
+  DocumentNumber := 'ORD-1001';
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -31,6 +34,7 @@ end;
 Stores decoded subject text for normal MIME-aware header generation while remaining separate from raw Headers in no-encode mode.
 
 ### Additional Technical Info
+
 `Subject` is the typed human-readable topic used for the normal generated `Subject` header. It is metadata, not body content, a routing guarantee or a trustworthy document identifier.
 
 The property is a direct String field. Assignment does not immediately alter `Headers` or `LastGeneratedHeaders`. [`GenerateHeader`](../Methods/GenerateHeader.md) later passes Subject through Indy's MIME header encoder using the message's selected header encoding and charset. Non-ASCII text can become one or more RFC 2047 encoded-words, while ordinary safe ASCII can remain readable.
@@ -47,9 +51,7 @@ The setter has no explicit length or control-character validation. Validate exte
 
 Indy does not automatically add or remove `Re:`. Reply composition owns that policy, and repeated prefixes can reduce threading/display quality even though actual threading should use [`InReplyTo`](InReplyTo.md) and [`References`](References.md).
 
-The example is source-reviewed only; no message was generated.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - Subject clearing, encoding, decoding and generation order.
 - [RFC 5322 section 3.6.5](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.5) - informational fields and reply-subject guidance.

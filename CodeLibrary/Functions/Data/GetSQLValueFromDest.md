@@ -14,9 +14,11 @@ function GetSQLValueFromDest(const aSQL: string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // GetSQLValueFromDest runs a query on a selected destination connection and returns the first field value or Null.
   Value := GetSQLValueFromDest(
     'select count(*) from ExampleTarget where Status = ''Pending''', 0);
 end;
@@ -43,30 +45,25 @@ No parameter binding is provided. Use trusted input and a bounded scalar query; 
 
 **Usage notes**
 
-Use `VarIsNull` and logs when handling the result, but remember that `Null` remains deliberately ambiguous. If absence and failure must differ, retrieve a dataset and validate its state explicitly.
+Use [`VarIsNull`](../Variant/VarIsNull.md) and logs when handling the result, but remember that `Null` remains deliberately ambiguous. If absence and failure must differ, retrieve a dataset and validate its state explicitly.
 
 ### Additional Technical Info
+
 `GetSQLValueFromDest` opens query SQL on a selected destination connection and returns `Fields[0].Value` from its current first record. It is a first-cell convenience function, not a scalar-value validator.
 
-The table is fictional. The example is source-reviewed and was not executed.
+The table is fictional.
 
-**Implementation**
+The function initializes `Result := Null`, creates a temporary query from `FDest.DBCons[aDBIndex].DBCon.SQLDATA`, disables parameters, appends/logs SQL, sets `Active := True`, reads `Fields[0].Value`, then closes the query.
 
-The function initializes `Result := Null`, creates a temporary query from `FDest.DBCons[aDBIndex].DBCon.SQLDATA`, disables parameters, appends/logs SQL, sets `Active := True`, reads `Fields[0].Value`, then closes the query. The query is freed in `finally`. It does not explicitly start or complete a transaction.
-
-The implementation does not call `First`, check `IsEmpty`, validate field count, enforce one row or detect additional rows. Normal dataset opening positions a non-empty cursor at its first record. For an empty cursor, Delphi field getters normally return `Null` because no field data is available; a result with no first field raises. Query shape remains the caller's responsibility.
+The implementation does not call `First`, check `IsEmpty`, validate field count, enforce one row or detect additional rows. Normal dataset opening positions a non-empty cursor at its first record. For an empty cursor, Velox field getters normally return `Null` because no field data is available; a result with no first field raises.
 
 **Errors and side effects**
 
-Exceptions after the query object exists are logged and suppressed to the initialised `Null`. The connection-index expression and `NewQuery` are evaluated as the `with` target before either `try` is entered, so an invalid index, missing object or creation failure propagates into the script and no temporary query exists to free. SQL text is logged only after successful creation and assignment.
+Exceptions after the query object exists are logged and suppressed to the initialised `Null`. SQL text is logged only after successful creation and assignment.
 
 **Related entries**
 
 - [`GetSQLValueFromSource`](GetSQLValueFromSource.md) performs the same operation on a source connection.
 - [`GetDataSetFromDest`](GetDataSetFromDest.md) exposes the full result cursor.
-
-**External references**
-
-- [Embarcadero `Data.DB.TDataSet.Active`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Active) - query opening uses dataset activation rather than non-query `ExecSQL`.
 
 <small>Created 2026-07-15</small>

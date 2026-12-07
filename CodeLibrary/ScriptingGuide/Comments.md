@@ -12,7 +12,7 @@ keywords:
   - pascal
 ---
 
-Comments document a script and are discarded by the PascalScript compiler. Velox's current parser recognises all three familiar Object Pascal forms.
+Comments document a script and are discarded by the Velox Scripting compiler. Velox's current parser recognises all three familiar Object Pascal forms.
 
 ## Syntax
 
@@ -28,7 +28,7 @@ Use comments to explain intent, source assumptions, sentinel meanings and why a 
 
 ## How it works
 
-The PascalScript lexer scans `//` to the next line ending, `{` to the next `}`, and `(*` to the next `*)`. Unless a caller explicitly asks the parser to return comments, it skips the resulting comment tokens before grammar processing. Line counters still advance through multi-line comments so diagnostics retain useful positions.
+The Velox Scripting lexer scans `//` to the next line ending, `{` to the next `}`, and `(*` to the next `*)`. Unless a caller explicitly asks the parser to return comments, it skips the resulting comment tokens before grammar processing. Line counters still advance through multi-line comments so diagnostics retain useful positions.
 
 Velox enables the preprocessor before compilation. Consequently, brace text that begins with a supported directive such as `{$I ...}` or `{$INCLUDE ...}` is processed as an include, not discarded as an ordinary explanatory comment.
 
@@ -43,29 +43,22 @@ begin
 end;
 ```
 
-The example is source-reviewed and explains the reason for the guard rather than restating the next line.
-
 ## Common mistakes
 
 - Forgetting the closing `}` or `*)`; the lexer emits a comment error and stops at end-of-file.
-- Expecting nested block comments. The Velox parser stops at the first matching closing delimiter and does not implement Free Pascal's nested-comment behaviour.
+- Expecting nested block comments.
 - Commenting out a region that already contains the same block delimiter; use line comments or remove the code cleanly.
 - Treating `{$I Name}` as harmless text; it requests an include.
-- Putting sensitive data in comments. Comments remain in source, logs, repositories and documentation even though they are not executed.
+- Putting sensitive data in comments.
 
 ## Edge cases and quirks
 
 - `//` inside a quoted string is text, not a comment, because the string token is scanned first.
 - A brace comment and `(* ... *)` can span lines; a `//` comment cannot.
-- Free Pascal can support nested comments in some modes, whereas Velox's current PascalScript lexer does not. The external references describe broader language behaviour and must not override the Velox rule.
+The external references describe broader language behaviour and must not override the Velox rule.
 - XML documentation comment conventions are not used to generate Velox Code Library metadata.
 
 ## Related reference
 
 - **Includes** — preprocessor directives that use brace syntax.
 - **Compilation errors** — unterminated comment diagnostics.
-
-## External references
-
-- [Free Pascal: Comments](https://www.freepascal.org/docs-html/ref/refse2.html)
-- [Embarcadero DocWiki: Delphi Comments](https://docwiki.embarcadero.com/RADStudio/Athens/en/Delphi_Comments)

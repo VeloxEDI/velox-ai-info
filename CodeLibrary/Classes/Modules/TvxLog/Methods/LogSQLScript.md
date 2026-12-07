@@ -13,9 +13,11 @@ procedure LogSQLScript(const aSQLStatement: String);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // LogSQLScript appends raw text to the diagnostic SQL trace when SQL logging is enabled, without executing or validating it.
   if Action <> nil then
     if Action.Log <> nil then
       Action.Log.LogSQLScript('select CODE from REFERENCE where ID = :ID');
@@ -27,11 +29,10 @@ end;
 
 `LogSQLScript` appends raw text to the diagnostic SQL trace when SQL logging is enabled, without executing or validating it.
 
-**Security, size and concurrency**
-
-The text is not redacted. Do not log credentials, tokens, customer/personal data or SQL with embedded sensitive literal values. Empty and multi-line strings are accepted. Repeated/large statements grow memory and persisted log size, and the list is not synchronised for concurrent writers.
+Repeated/large statements grow memory and persisted log size, and the list is not synchronised for concurrent writers.
 
 ### Additional Technical Info
+
 `LogSQLScript` appends a string to the current Log's diagnostic SQL script list.
 
 If the host-controlled LogSQL flag is true, the exact supplied string is added to the list. If logging is disabled, the call is a silent no-op.

@@ -1,6 +1,6 @@
 ---
 title: "Exceptions"
-description: "Functions for raising, re-raising, inspecting and formatting the active PascalScript runtime exception."
+description: "Functions for raising, re-raising, inspecting and formatting the active Velox Scripting runtime exception."
 sidebar_position: 12
 classification: public
 status: review-required
@@ -15,7 +15,7 @@ keywords:
   - pascalscript
 ---
 
-The Exceptions group exposes the modified PascalScript runtime's current exception record. It supports deliberate exception creation, re-raising the saved exception from a handler, and reading low-level type, parameter, procedure and position values while an exception handler is active.
+The Exceptions group exposes the modified Velox Scripting runtime's current exception record. It supports deliberate exception creation, re-raising the saved exception from a handler, and reading low-level type, parameter, procedure and position values while an exception handler is active.
 
 ## Required generated-script pattern
 
@@ -30,13 +30,13 @@ Always report script failure with `LogError` and stop using `Exit`, propagating 
 
 ## Handler context
 
-The inspection functions describe runtime exception state, not an independent historical error service. Their meaningful values depend on an active PascalScript exception-handler frame. `ExceptionProc` is an internal procedure index, and `ExceptionPos` is a low-level runtime position value that can be a sentinel rather than a user-facing source line or column. Do not persist either as a stable cross-build identifier.
+The inspection functions describe runtime exception state, not an independent historical error service. Their meaningful values depend on an active Velox Scripting exception-handler frame. `ExceptionProc` is an internal procedure index, and `ExceptionPos` is a low-level runtime position value that can be a sentinel rather than a user-facing source line or column. Do not persist either as a stable cross-build identifier.
 
 `RaiseLastException` also depends on saved handler state. Read its page before calling it outside a handler or after nested exception processing has changed which frame is current.
 
 ## Control flow and logging
 
-Raising or re-raising transfers control through PascalScript exception handling. It does not automatically:
+Raising or re-raising transfers control through Velox Scripting exception handling. It does not automatically:
 
 - add a Velox flow-log item;
 - choose a business issue/status;

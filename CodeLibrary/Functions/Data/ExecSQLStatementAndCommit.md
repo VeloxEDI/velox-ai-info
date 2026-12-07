@@ -14,9 +14,11 @@ function ExecSQLStatementAndCommit(const aSQL: string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Executes SQL on a selected destination and requests immediate commit or Test rollback when transactions are enabled.
   Value := ExecSQLStatementAndCommit(
     'insert into ExampleAudit (EventText) values (''DEMO ONLY'')', 1);
 end;
@@ -45,13 +47,12 @@ end;
 - Immediate completion changes the map's transaction boundary and can weaken atomicity with later map work.
 
 ### Additional Technical Info
+
 `ExecSQLStatementAndCommit` runs non-query SQL on a destination chosen by zero-based index and requests immediate transaction completion: rollback in Velox Test mode, commit otherwise. The DB Connection wrapper skips those transaction calls when transactions are disabled.
 
-The table and index are fictional. The example is source-reviewed and was not executed.
+The table and index are fictional.
 
-**Implementation**
-
-The method indexes `DestDBCons`, creates a query from that `TvxDBCon`, disables `ParamCheck`, asks the DB Connection module to start/reuse its Velox transaction, appends and logs the SQL, and calls `ExecSQL(True)`. It sets `Result := True`, then calls `vxRollbackTran` if `Test` is set or `vxCommitTran` otherwise. A successfully created query is freed in `finally`.
+The method indexes `DestDBCons`, creates a query from that `TvxDBCon`, disables `ParamCheck`, asks the DB Connection module to start/reuse its Velox transaction, appends and logs the SQL, and calls `ExecSQL(True)`. It sets `Result := True`, then calls `vxRollbackTran` if `Test` is set or `vxCommitTran` otherwise.
 
 **Critical transaction semantics**
 
@@ -61,17 +62,11 @@ If the selected DB Connection has `DisableTransactions` enabled, all three DB Co
 
 Index lookup and `NewQuery` evaluation precede the `try` blocks and can propagate. If start, SQL execution, commit or rollback raises after query creation, the catch block logs the exception but does not explicitly roll back. `False` cannot be interpreted as “nothing persisted” or “connection reset,” and a completion failure can retain the already assigned `True`.
 
-**Performance and concurrency**
-
-SQL, commit and rollback are synchronous and can wait on locks or storage. The indexed connection belongs to the current map and must not be retained or used concurrently.
+The indexed connection belongs to the current map and must not be retained or used concurrently.
 
 **Related entries**
 
 - [`ExecSQLDestCommit`](ExecSQLDestCommit.md) fixes `aDBIndex` at `0`.
 - [`ExecSQLStatementDest`](ExecSQLStatementDest.md) leaves transaction completion to the flow.
-
-**External references**
-
-- [Embarcadero `Data.SqlExpr.TSQLQuery.ExecSQL`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.SqlExpr.TSQLQuery.ExecSQL) - underlying statement execution; indexed connection selection and transaction completion are Velox-owned.
 
 <small>Created 2026-07-15</small>

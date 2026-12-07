@@ -15,9 +15,15 @@ property DBConCount: Integer read;
 ### Example
 
 ```Delphi
-function HasDatabaseConnections(const Data: TvxDBDef): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxDBDef;
 begin
-  Result := Data.DBConCount > 0;
+  // DBConCount returns the number of database-link objects currently attached to a data definition.
+  // Use this in a Map with a database source Definition.
+  Data := Source;
+  if Data = nil then Exit;
+  Value := Data.DBConCount > 0;
 end;
 ```
 
@@ -26,15 +32,14 @@ end;
 `DBConCount` returns the number of database-link objects currently attached to a data definition.
 
 ### Additional Technical Info
-`DBConCount` is the current item count of the data definition's owned `TvxDBLink` list.
 
-#### Source-backed behaviour
+`DBConCount` is the current item count of the data definition's owned `TvxDBLink` list.
 
 The getter returns `FDBCons.Count` when the list exists and zero otherwise. Normal `TvxDataDef` construction creates the list, so the nil branch mainly protects lifecycle edges.
 
-The count describes link objects, not successfully loaded, connected, enabled or transactional databases. Accessing a link's [`DBCon`](DBCon.md) may still perform a lazy load and return nil. Valid indexes for [`DBCons`](DBCons.md) are zero through `DBConCount - 1` at the moment of access.
+Accessing a link's [`DBCon`](DBCon.md) may still perform a lazy load and return nil. Valid indexes for [`DBCons`](DBCons.md) are zero through `DBConCount - 1` at the moment of access.
 
-The list belongs to the data definition and can be rebuilt when modules are loaded or transferred. Do not cache the count across unrelated lifecycle operations.
+The list belongs to the data definition and can be rebuilt when modules are loaded or transferred.
 
 #### Related entries
 

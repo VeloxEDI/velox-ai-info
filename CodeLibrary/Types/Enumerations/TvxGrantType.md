@@ -15,8 +15,13 @@ TvxGrantType = (gtAuto, gtAuthCode, gtClientCredentials, gtPassword)
 ### Example
 
 ```Delphi
-procedure ConfigureServiceOAuth(Client: TvxHTTP);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
 begin
+  // Selects automatic, authorization-code, client-credentials or resource-owner-password OAuth token acquisition.
+  Client := Http;
+  if Client = nil then Exit;
   Client.GrantType := gtClientCredentials;
 end;
 ```
@@ -44,6 +49,7 @@ end;
 - `gtPassword` must not be used under current OAuth security guidance. Its presence is legacy compatibility metadata, not a recommendation.
 
 ### Additional Technical Info
+
 `TvxGrantType` controls which token-acquisition branch `TvxOAuth2Authenticator` uses after any usable refresh token has been tried. It applies only to OAuth-capable authentication types.
 
 `gtAuto` is resolved from the selected provider's `SASLProviders` entry during configuration. Microsoft, Google and NetSuite currently default to client credentials; a custom OAuth provider's configured default remains `gtAuto`.
@@ -55,11 +61,9 @@ end;
 - [TvxHTTP.ClientId](../../Classes/HTTP/TvxHTTP/Properties/ClientId.md) - client identity input.
 - [TvxHTTP.Secret](../../Classes/HTTP/TvxHTTP/Properties/Secret.md) - client secret input.
 
-**External references**
+**Further reading**
 
 - [RFC 6749 grant types](https://www.rfc-editor.org/rfc/rfc6749#section-1.3) - OAuth 2.0 grant model.
 - [RFC 9700 OAuth security BCP](https://www.rfc-editor.org/rfc/rfc9700) - current security guidance, including password-grant prohibition.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

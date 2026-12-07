@@ -19,9 +19,11 @@ procedure LogSQLComment(const aSQLComment: String)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // LogSQLComment appends text prefixed with two hyphens to the current SQL trace when SQL logging is enabled; it does not execute SQL.
   LogSQLComment('Beginning the optional customer-reference lookup');
 end;
 ```
@@ -43,18 +45,10 @@ No trim, escaping, masking or redaction is performed. Comments can disclose the 
 There is no function-level length or count limit. Excessive comments increase in-memory trace size, log serialization cost and storage. Normal allocation errors can propagate.
 
 ### Additional Technical Info
+
 `LogSQLComment` appends one string to the current flow's SQL trace when SQL logging is enabled. Velox prepends the exact characters `-- ` to the supplied text. It neither validates nor executes SQL.
 
-Use it to annotate nearby SQL trace entries. The example is fictional and source-reviewed only.
-
-**Implementation trace**
-
-1. `TvxScripter.LogSQLComment` calls `Log.LogSQLComment(aSQLComment)`.
-2. The native method tests `FLogSQL`.
-3. If true, it adds `'-- ' + aSQLComment` to `FSQLScript`.
-4. If false, it adds nothing and returns without a status result.
-
-The call does not create a `TvxLogItem` and does not affect the flow's overall status.
+Use it to annotate nearby SQL trace entries.
 
 **Multiline quirk**
 

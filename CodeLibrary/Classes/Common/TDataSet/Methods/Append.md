@@ -17,11 +17,17 @@ procedure Append;
 ### Example
 
 ```Delphi
-function AddRecord(const Data: TvxClientDataSet): Boolean;
+procedure ScriptEvent(var Value: variant);
 var
   EditStarted: Boolean;
+  Data: TvxClientDataSet;
 begin
-  Result := False;
+  // This helper returns False after logging failure. The calling event must check the result and Exit before doing further work; an Exit inside the helper does not exit its caller. Follow mandatory script failure handling. Cancellation is explicit best-effort cleanup of this example's edit; it does not reverse a posted or committed external change.
+  // Starts a new pending record at the logical end of a modifiable dataset and leaves it in insert state.
+  Data := DATA1;
+  // Prepare a working dataset with Code as a field.
+  if not Data.Active then Exit;
+  Value := False;
   EditStarted := False;
   try
     Data.Append;
@@ -40,11 +46,9 @@ begin
     end;
     Exit;
   end;
-  Result := True;
+  Value := True;
 end;
 ```
-
-This helper returns `False` after logging failure. The calling event must check the result and `Exit` before doing further work; an `Exit` inside the helper does not exit its caller. Follow [mandatory script failure handling](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md). Cancellation is explicit best-effort cleanup of this example's edit; it does not reverse a posted or committed external change.
 
 ### Usage
 
@@ -55,8 +59,6 @@ Call `Append` on an active, editable dataset when you want to add a new record a
 ### Additional Technical Info
 
 `Append` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). It creates an editable record buffer; it does not save that record by itself.
-
-#### Source-backed behaviour
 
 The compiled modified `Data.DB` path first runs the common insert checks: any current edit is resolved through browse mode, modify permission and parent/detail state are checked, and before-insert/before-scroll events run. It then clears cursor buffers, initializes a record flagged at EOF, obtains preceding records, invokes descendant `InternalInsert`, enters `dsInsert`, invokes the new-record callback and emits insert/scroll notifications.
 
@@ -72,10 +74,5 @@ Defaults and calculated-field callbacks can run before script assignments. The p
 #### Related members
 
 [`Insert`](Insert.md) starts a row near the current position. [`AppendRecord`](AppendRecord.md) supplies values and completes the add in one call.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.Append](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Append)
-- [Free Pascal: TDataSet.Append](https://www.freepascal.org/docs-html/fcl/db/tdataset.append.html)
 
 <small>Created 2026-07-15</small>

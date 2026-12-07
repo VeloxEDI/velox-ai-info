@@ -18,6 +18,7 @@ Function GetReferenceTableForPartyType(const aPartyType : integer) : string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -52,13 +53,12 @@ end;
 | any other integer | unsupported/custom | `Unknown` |
 
 ### Additional Technical Info
+
 `GetReferenceTableForPartyType` maps a numeric Velox party type to the fixed prefixed identifier used for that party's reference-table family. It returns text for every integer; an unrecognized value becomes the literal `Unknown`.
 
 The function only selects an identifier. It does not query a reference table, resolve a party, test whether a record exists or validate access to any database object.
 
-**Implementation**
-
-The scripting import binds directly to `vxVeloxEDI.GetReferenceTableForPartyType`. Its fixed integer `case` returns one string literal per public party constant; the `else` branch returns `Unknown`.
+Its fixed integer `case` returns one string literal per public party constant; the `else` branch returns `Unknown`.
 
 **Behaviour and edge cases**
 
@@ -68,10 +68,6 @@ The scripting import binds directly to `vxVeloxEDI.GetReferenceTableForPartyType
 - These results differ from [`GetPartyTypeCode`](GetPartyTypeCode.md): that function returns `Customer`, `Supplier` and so on, without the `Party_` prefix, and returns `Null` for an unknown value.
 - A non-`Unknown` result says only that the number is in this compiled mapping. It does not prove that a configured table/record exists or that the caller can use it in the current execution context.
 - If a result is later used to select SQL or configuration behavior, compare it against the known fixed outputs and reject `Unknown`; do not concatenate arbitrary replacement text into SQL.
-
-**Side effects, errors and performance**
-
-The function is pure, constant-time and performs no I/O. Every integer has a defined return value and there is no ordinary domain-specific error path.
 
 **Related entries**
 

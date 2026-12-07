@@ -15,8 +15,13 @@ property Active: Boolean read write;
 ### Example
 
 ```Delphi
-procedure DisableLiveModule(const Module: TvxDBCon);
+procedure ScriptEvent(var Value: variant);
+var
+  Module: TvxDBCon;
 begin
+  // Active gets or sets the live module enabled flag that is loaded from and saved to configuration but is not persisted by assignment alone.
+  Module := DBCon;
+  if Module = nil then Exit;
   Module.Active := False;
   { This changes the object only; it does not call the native save workflow. }
 end;
@@ -31,15 +36,12 @@ end;
 - On a data definition, do not infer whether datasets or connections are open from this property.
 
 ### Additional Technical Info
+
 `Active` is the module's configuration-level enabled flag. Assignment directly changes the current object field.
 
-#### Source-backed behaviour
+New modules default to true. `LoadModule` replaces the value from the module table's `ACTIVE` column; native add/save paths write it back.
 
-New modules default to true. `LoadModule` replaces the value from the module table's `ACTIVE` column; native add/save paths write it back. The script setter only assigns `FActive`: it performs no validation, database update, start/stop, cache notification or dependency traversal.
-
-This inherited script property remains the base module enabled flag on data-definition descendants. `TvxDataDef` also declares a separate native read-only property named `Active` for whether its data source is open; that descendant property is not registered here and should not be confused with this value.
-
-Changing the live field can influence later code that reads the same object, and a later native save may persist it. Other loaded instances/caches and service processes are not automatically updated.
+`TvxDataDef` also declares a separate native read-only property named `Active` for whether its data source is open; that descendant property is not registered here and should not be confused with this value.
 
 #### Related entries
 

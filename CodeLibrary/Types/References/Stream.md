@@ -15,8 +15,11 @@ Stream = TMemoryStream
 ### Example
 
 ```Delphi
-procedure BuildBuffer(var Buffer: Stream);
+procedure ScriptEvent(var Value: variant);
+var
+  Buffer: Stream;
 begin
+  // Aliases TMemoryStream without allocating or copying its mutable byte buffer, cursor, size, or ownership.
   Buffer := TMemoryStream.Create;
   try
     Buffer.Size := 0;
@@ -51,19 +54,15 @@ The visible stream properties adapt Velox Int64 Position/Size to script `LongInt
 
 The stream stores bytes, not text. Raw String-based `Read`/`Write` calls do not select an encoding or resize a destination string for the caller. Use the documented conversion helper when the bytes represent text, Base64 or another encoded format.
 
-Mutations are not transactional or thread-safe. An exception can leave Position, Size or content partially changed. Do not share an instance across concurrent Velox work.
+Mutations are not transactional or thread-safe. An exception can leave Position, Size or content partially changed.
 
 ### Additional Technical Info
+
 `Stream` is installed during every Velox script compilation with `AddTypeCopyN('Stream', 'TMemoryStream')`. It is compile-time-equivalent to [`TMemoryStream`](../../Classes/Stream/TMemoryStream.md). The alias does not mean the abstract `TStream` ancestor, wrap an external stream, allocate a buffer or copy bytes.
 
 **Related Code Library entries**
 
 - [TMemoryStream](../../Classes/Stream/TMemoryStream.md) - complete construction, cursor, allocation and method guidance.
 - [Stream classes](../../Classes/Stream.md) - comparison of the exposed stream implementations.
-
-**External references**
-
-- [Embarcadero TMemoryStream](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TMemoryStream) - Delphi heap-backed stream.
-- [Free Pascal TMemoryStream](https://www.freepascal.org/docs-html/rtl/classes/tmemorystream.html) - compatible class and lifetime model.
 
 <small>Created 2026-07-15</small>

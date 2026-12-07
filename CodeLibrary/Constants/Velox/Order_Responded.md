@@ -18,6 +18,7 @@ Order_Responded = 2
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -42,15 +43,10 @@ end;
 | Database domain | `Order_Status.Num` |
 
 ### Additional Technical Info
-`Order_Responded` is the script-visible `LongInt` identifier for the **Responded** order lifecycle state. Its fixed value is `2`. Use it with order `StatusNum` fields, the order-status conversion functions and order status-event configuration.
+
+`Order_Responded` is the `LongInt` identifier for the **Responded** order lifecycle state. Its fixed value is `2`. Use it with order `StatusNum` fields, the order-status conversion functions and order status-event configuration.
 
 Reading the constant identifies a state; it does not transition an order, persist a value or dispatch an event.
-
-**Implementation**
-
-Velox declares the native constant as `2` and registers the same `LongInt` value with PascalScript. `GetOrderStatusCode` maps it to `Responded`; `GetOrderStatusNum` performs the reverse mapping. The numeric name is also registered in the Velox constant tag map, so `<!Order_Responded!>` expands to `2`.
-
-A fresh VxData database seeds `Order_Status` row `2` with description `Responded`. The domain is referenced by `Order_Hdr.StatusNum`, `Order_Consignee.StatusNum`, `Order_Event.StatusNum` and `Order_Event_Type.StatusNum`.
 
 **Behaviour**
 
@@ -61,7 +57,7 @@ Use `Order_Responded` only with a field or API that explicitly uses the order li
 **Edge cases and quirks**
 
 - Do not confuse lifecycle `StatusNum` with a general `Status` column. General status uses the separate issue/presentation scale, not values 1-7 from `Order_Status`.
-- Numeric values are not type-safe in PascalScript and overlap other type/status families. Use the identifier belonging to the documented field domain.
+- Numeric values are not type-safe in Velox Scripting and overlap other type/status families. Use the identifier belonging to the documented field domain.
 - `Order_Status` stores the text in `Description`; it has no separate `Code` column.
 - The number-to-text converter returns `Null` for `Null` or an unsupported number rather than selecting a default state.
 
@@ -71,15 +67,11 @@ Reading `Order_Responded`, expanding its numeric tag or comparing it has no I/O 
 
 **Errors**
 
-Reading the constant does not raise an error. A value from the wrong numeric domain can select incorrect logic, and persistence outside valid `Order_Status` keys can fail a relevant foreign-key constraint.
-
-**Performance and concurrency**
-
-This is an immutable compiled value. Access and comparison are constant-time, allocate no persistent resource and carry no shared mutable state.
+A value from the wrong numeric domain can select incorrect logic, and persistence outside valid `Order_Status` keys can fail a relevant foreign-key constraint.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. It exercises only the fixed numeric-to-code converter.
+It exercises only the fixed numeric-to-code converter.
 
 **Related entries**
 

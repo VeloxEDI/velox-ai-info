@@ -40,7 +40,7 @@ Value := Helper.Member;    // Correct when Member is exposed
 
 ## Where the diagnostic is used
 
-The modified PascalScript compiler emits `ecIdentifierExpected` from many parsing paths, including:
+The modified Velox Scripting compiler emits `ecIdentifierExpected` from many parsing paths, including:
 
 - variable, constant, type, routine and parameter declarations;
 - program/unit and label declarations;
@@ -54,7 +54,7 @@ The message therefore describes the expected token category, not one particular 
 
 The current Velox lexer accepts an ASCII letter (`A`-`Z` or `a`-`z`) or underscore as the first character, followed by ASCII letters, digits or underscores. Reserved keywords such as `begin`, `end`, `if` and `var` are tokens in their own right and cannot stand in an ordinary identifier position. Velox script lookup is case-insensitive.
 
-Modern Delphi also permits Unicode identifier characters and an `&` escape for some keyword-like identifiers. Those extensions are not implemented by the current PascalScript tokeniser; use the narrower Velox form above.
+Modern Velox also permits Unicode identifier characters and an `&` escape for some keyword-like identifiers. Those extensions are not implemented by the current Velox Scripting tokeniser; use the narrower Velox form above.
 
 This diagnostic occurs before name resolution. A syntactically valid name that is not declared produces `Unknown identifier` instead.
 
@@ -62,7 +62,7 @@ This diagnostic occurs before name resolution. A syntactically valid name that i
 
 Velox records the token found where a name was required. The true cause may be an omitted name immediately before that token, or a missing delimiter earlier that moved the parser into a declaration/member context. For example, the displayed colon in `var : Integer` is not itself invalid; it arrives before the required variable name.
 
-## Correction procedure
+## How to fix it
 
 1. Identify which construct owns the reported position.
 2. Add or correct the required name without using a reserved keyword.
@@ -83,7 +83,3 @@ Velox records the token found where a name was required. The true cause may be a
 - `Unknown identifier` — a valid name that cannot be resolved.
 - `Duplicate identifier` — a name already declared in the relevant scope.
 - `Colon (':') expected` — the separator after declaration names.
-
-## External references
-
-- [Embarcadero DocWiki: Fundamental Syntactic Elements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Fundamental_Syntactic_Elements_%28Delphi%29)

@@ -19,6 +19,7 @@ Function RecodeDateTime(const AValue: TDateTime; const AYear, AMonth, ADay, AHou
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -67,17 +68,14 @@ Invalid input or a resolved field combination outside the encoder's ranges raise
 Use the narrower `Recode...` helpers when only one field changes; they share this exact Velox and error behaviour with fewer arguments.
 
 ### Additional Technical Info
+
 `RecodeDateTime` decodes a base value, replaces each supplied date/time field, and encodes the resolved combination as a new `TDateTime`. Passing `65535` for any `Word` field preserves that field from the base value.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.RecodeDateTime`. It calls `TryRecodeDateTime`, which decodes all seven base fields, replaces each field not equal to `High(Word)`, and passes the result to `TryEncodeDateTime`. That encoder validates the date and time separately, combines them with the correct sign for pre-epoch dates, and returns false on any invalid combination. `RecodeDateTime` then calls `InvalidDateTimeError`, which raises `EConvertError` with locale-formatted fields.
+It calls `TryRecodeDateTime`, which decodes all seven base fields, replaces each field not equal to `High(Word)`, and passes the result to `TryEncodeDateTime`. That encoder validates the date and time separately, combines them with the correct sign for pre-epoch dates, and returns false on any invalid combination.
 
 **Edge cases and quirks**
 
-- The named Delphi constant `RecodeLeaveFieldAsIs` is not exposed in the Code Library. Scripts must use its numeric `Word` value `65535` when preservation is intentional.
+- The named constant `RecodeLeaveFieldAsIs` is not exposed in the Code Library. Scripts must use its numeric `Word` value `65535` when preservation is intentional.
 - Exact `24:00:00.000` is rejected because the terminal uses `TryEncodeTime`, whose hour range is 0-23. This differs from the exposed `IsValidTime`, which accepts exact 24:00 as a boundary value.
 - Invalid dates are rejected, not normalised. `2026, 2, 30` does not roll into March.
 - Replacing the month while preserving the day can create an invalid combination, such as moving day 31 to a 30-day month.
@@ -88,19 +86,10 @@ The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.RecodeDateT
 
 None on success. The failure path reads process-wide `FormatSettings` to format the exception.
 
-**Performance and concurrency**
-
-Constant-time decode/replace/encode work with no I/O. Concurrent mutation of global `FormatSettings` can affect exception text, not successful results.
-
 **Related entries**
 
 - [`RecodeDate`](RecodeDate.md) replaces the date fields and preserves time.
 - [`RecodeHour`](RecodeHour.md) and [`RecodeMilliSecond`](RecodeMilliSecond.md) replace one time field.
 - [`InvalidDateTimeError`](InvalidDateTimeError.md) documents the shared locale-formatted failure constructor.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.RecodeDateTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.RecodeDateTime)
-- [Free Pascal `RecodeDateTime`](https://www.freepascal.org/docs-html/rtl/dateutils/recodedatetime.html)
 
 <small>Created 2026-07-15</small>

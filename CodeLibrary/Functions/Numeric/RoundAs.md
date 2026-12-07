@@ -18,6 +18,7 @@ function RoundAs(const aRountType: string; aValue: Extended; aDP: Integer): Exte
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -42,9 +43,10 @@ end;
 Validate configuration tokens against the three exact names before calling. For a fixed design-time policy, calling the selected helper directly is clearer and avoids silent fallback.
 
 ### Additional Technical Info
+
 `RoundAs` selects one of the three Velox rounding helpers by an ASCII token. Comparison is case-insensitive through `UpperCase`, but no trim is performed. Any unrecognized token silently returns `aValue` unchanged.
 
-The public parameter name contains the source typo `aRountType`; scripts must follow the positional/type contract and documentation should preserve that spelling. The example is fictional and source-reviewed only.
+The public parameter name contains the source typo `aRountType`; scripts must follow the positional/type contract and documentation should preserve that spelling.
 
 **Returns and dispatch table**
 
@@ -55,13 +57,8 @@ The public parameter name contains the source typo `aRountType`; scripts must fo
 | `ROUND2` | [`Round2(aValue, aDP)`](Round2.md) |
 | anything else | `aValue` unchanged |
 
-**Implementation details and quirks**
-
-- `UpperCase` makes ordinary ASCII letter case irrelevant: `'round2br'` is recognized.
-- No whitespace is removed. `' ROUND2BR'`, `'ROUND2BR '` and an empty string all take the silent unchanged fallback.
-- No warning, Boolean success result or log item indicates that the selector was unknown. A spelling/configuration error can therefore look like successful rounding.
+`' ROUND2BR'`, `'ROUND2BR '` and an empty string all take the silent unchanged fallback.
 - The function evaluates all three arguments before dispatch, as with any normal Pascal function call.
-- Every behavior/error of the selected helper is inherited: `Round2`'s six-tenths threshold, `Round2BR`'s Double/current-mode conversion, and `Round2Up`'s locale/text/negative-place hazards.
 - An unknown selector avoids all helper arithmetic and returns the original bits/value, including NaN/infinity.
 
 **Side effects**
@@ -70,11 +67,6 @@ The function and its three targets have no intended external side effect. Except
 
 **Related entries**
 
-- [`Round`](Round.md) is the PascalScript whole-number operation and is not selectable here.
-
-**External references**
-
-- [Free Pascal: `SysUtils.UpperCase`](https://www.freepascal.org/docs-html/rtl/sysutils/uppercase.html)
-- [Embarcadero DocWiki: `System.SysUtils.UpperCase`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.UpperCase)
+- [`Round`](Round.md) is the Velox Scripting whole-number operation and is not selectable here.
 
 <small>Created 2026-07-15</small>

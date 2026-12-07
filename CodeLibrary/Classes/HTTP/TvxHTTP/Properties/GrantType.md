@@ -13,9 +13,11 @@ property GrantType: TvxGrantType read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Selects the OAuth grant branch used to acquire a bearer token and exposes important provider defaults and implementation limitations.
   Http.AuthType := fatCustomOAuth;
   Http.GrantType := gtClientCredentials;
   Http.ClientId := 'velox-integration-client';
@@ -33,6 +35,7 @@ Set `GrantType` to choose how `TvxHTTP` acquires an OAuth bearer token. Use `gtC
 Treat `gtPassword` as legacy provider compatibility only. Do not use `gtAuthCode` for a normal interactive authorization-code flow because current Velox does not complete the browser, callback and code-exchange sequence. Use a fresh HTTP object after changing OAuth settings so an earlier token is not reused.
 
 ### Additional Technical Info
+
 `GrantType` selects how an OAuth `AuthType` obtains an access token. A new HTTP client uses `gtAuto`. The script-facing [`TvxGrantType`](../../../../Types/Enumerations/TvxGrantType.md) has four values:
 
 | Value | Current behavior |
@@ -46,7 +49,7 @@ For ordinary client credentials, Velox requires nonblank [`ClientId`](ClientId.m
 
 The password branch similarly concatenates raw values and sends parameter names `Username` and `Password` with uppercase first letters, whereas RFC 6749 defines lowercase `username` and `password`. Its exception handler also replaces the provider's detailed parse or response error with a generic authentication error. Treat this legacy grant as compatibility-only and test it against a non-production provider before use.
 
-The authorization-code branch is materially incomplete. Embarcadero's constructed URI already contains `response_type` and every nonempty client ID, redirect URI, scope and state value; Velox then adds all five parameters again to the REST request, so nonempty values can be duplicated. It performs a direct `TRESTClient` GET and expects a 200 JSON body containing tokens. It does not drive a user agent, receive [`CallbackURL`](CallbackURL.md), validate [`State`](State.md), capture an authorization code or call the implemented code-to-token exchange. A standards-compliant provider will normally return a login/consent page or redirect instead.
+The authorization-code branch is materially incomplete. It performs a direct `TRESTClient` GET and expects a 200 JSON body containing tokens. It does not drive a user agent, receive [`CallbackURL`](CallbackURL.md), validate [`State`](State.md), capture an authorization code or call the implemented code-to-token exchange. A standards-compliant provider will normally return a login/consent page or redirect instead.
 
 The authenticator persists across requests. Every configuration clears `RefreshToken` but retains `AccessToken` and `AccessTokenExpiry`. Consequently, a still-valid token can survive changed OAuth settings, while a received refresh token is cleared before the next authorization attempt and is not used for renewal through this `TvxHTTP` path. When the token expires, Velox repeats the selected original grant. If a token response supplies a future `expires_in` but no access token, later attempts skip acquisition until that expiry and continue failing with a blank token. Conversely, a missing/invalid `expires_in` becomes zero and makes the original grant run again on the next request. Use a fresh HTTP object after changing configuration or entering either inconsistent state.
 
@@ -54,7 +57,7 @@ OAuth acquisition exceptions are logged and re-raised inside `DoOAuthAuthorisati
 
 Check TLS trust for the token endpoint as well as for the protected resource. The client-credentials and password grants create a separate HTTP client for token acquisition.
 
-**External references**
+**Further reading**
 
 - [RFC 6749 section 4.1: Authorization code grant](https://www.rfc-editor.org/rfc/rfc6749#section-4.1)
 - [RFC 6749 section 4.3: Resource-owner password credentials grant](https://www.rfc-editor.org/rfc/rfc6749#section-4.3)

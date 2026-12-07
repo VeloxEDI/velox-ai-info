@@ -1,6 +1,6 @@
 ---
 title: "StringReplaceFirst"
-description: "Replaces the first non-overlapping occurrence of a pattern using case-insensitive Delphi string comparison."
+description: "StringReplaceFirst replaces the first non-overlapping occurrence of a pattern using case-insensitive Velox string comparison."
 sidebar_position: 60
 classification: public
 status: review-required
@@ -18,10 +18,15 @@ Function StringReplaceFirst( const S, OldPattern, NewPattern : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := StringReplaceFirst('North NORTH north', 'north', 'South');
+  // Use the text from the incoming record.
+  InputText := 'North NORTH north';
+  Value := StringReplaceFirst(InputText, 'north', 'South');
   // South NORTH north
 end;
 ```
@@ -41,21 +46,11 @@ end;
 - Embedded NUL remains part of the length-counted source.
 
 ### Additional Technical Info
-`StringReplaceFirst` replaces only the earliest case-insensitive occurrence of `OldPattern` in `S`. It returns a new string and leaves the input unchanged.
 
-The example is fictional and source-reviewed only.
+`StringReplaceFirst` replaces only the earliest case-insensitive occurrence of `OldPattern` in `S`. It returns a new string and leaves the input unchanged.
 
 **How it works**
 
-The wrapper calls Delphi `StringReplace(S, OldPattern, NewPattern, [rfIgnoreCase])`. Because `rfReplaceAll` is absent, scanning stops after the first match.
-
-**Performance and concurrency**
-
-At most one match is replaced, although the search still scans up to that match. Output allocation depends on the replacement length. The function mutates no Velox state.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StringReplace)
-- [Free Pascal: `StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html) - compatibility context.
+Because `rfReplaceAll` is absent, scanning stops after the first match.
 
 <small>Created 2026-07-15</small>

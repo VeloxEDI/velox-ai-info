@@ -1,6 +1,6 @@
 ---
 title: "MilliSecondsBetween"
-description: "Returns the absolute complete-millisecond distance between two values after Delphi timestamp normalisation."
+description: "MilliSecondsBetween returns the absolute complete-millisecond distance between two values after Velox timestamp normalisation."
 sidebar_position: 91
 classification: public
 status: review-required
@@ -19,6 +19,7 @@ Function MilliSecondsBetween(const ANow, AThen: TDateTime): Int64
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -64,34 +65,18 @@ The non-negative absolute distance in complete milliseconds as an `Int64`. Equal
 Use `MilliSecondsBetween` for whole-millisecond chronology, especially when pre-epoch dates are possible. Use `MilliSecondSpan` only when its raw floating-point span semantics are specifically acceptable.
 
 ### Additional Technical Info
-`MilliSecondsBetween` returns the absolute chronological distance between two encoded date/time values as a whole number of milliseconds. Both inputs are normalised through Delphi's timestamp representation before subtraction, which is important for dates before the `TDateTime` epoch.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`MilliSecondsBetween` returns the absolute chronological distance between two encoded date/time values as a whole number of milliseconds. Both inputs are normalised through timestamp representation before subtraction, which is important for dates before the `TDateTime` epoch.
 
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MilliSecondsBetween`. Each input passes through `DateTimeToTimeStamp`; the timestamp date and time fields are combined into a chronological `Int64` millisecond value, subtracted, and wrapped in `Abs`.
-
-**Side effects**
-
-None.
+Each input passes through `DateTimeToTimeStamp`; the timestamp date and time fields are combined into a chronological `Int64` millisecond value, subtracted, and wrapped in `Abs`.
 
 **Errors**
 
-Invalid or non-finite encoded input can raise during timestamp conversion. Velox does not catch or translate the exception.
-
-**Performance and concurrency**
-
-Constant-time timestamp conversion and 64-bit arithmetic with no external I/O or shared mutable state.
+Invalid or non-finite encoded input can raise during timestamp conversion.
 
 **Related entries**
 
 - [`MilliSecondSpan`](MilliSecondSpan.md) returns a fractional result but uses raw `TDateTime` subtraction.
 - [`MinutesBetween`](MinutesBetween.md) truncates the same timestamp-normalised distance to complete minutes.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MilliSecondsBetween`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MilliSecondsBetween)
-- [Free Pascal `MilliSecondsBetween`](https://www.freepascal.org/docs-html/rtl/dateutils/millisecondsbetween.html)
 
 <small>Created 2026-07-15</small>

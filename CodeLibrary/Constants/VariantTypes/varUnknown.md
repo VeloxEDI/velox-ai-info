@@ -15,9 +15,13 @@ varUnknown = 13
 ### Example
 
 ```Delphi
-function IsUnknownInterface(const Value: Variant): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  SampleValue: Variant;
 begin
-  Result := (VarType(Value) and varTypeMask) = varUnknown;
+  // VarUnknown identifies a reference-counted IUnknown or IInterface Variant without guaranteeing late-bound Automation dispatch.
+  SampleValue := Value;
+  Value := (VarType(SampleValue) and varTypeMask) = varUnknown;
 end;
 ```
 
@@ -26,7 +30,8 @@ end;
 `varUnknown` identifies a reference-counted IUnknown or IInterface Variant without guaranteeing late-bound Automation dispatch.
 
 ### Additional Technical Info
-`varUnknown` is the base [`TVarType`](../../Types/DataTypes/TVarType.md) code `$000D` for an `IUnknown`/Delphi `IInterface` pointer. The Variant normally owns a reference-counted interface but does not promise `IDispatch` late binding.
+
+`varUnknown` is the base [`TVarType`](../../Types/DataTypes/TVarType.md) code `$000D` for an `IUnknown`/`IInterface` pointer. The Variant normally owns a reference-counted interface but does not promise `IDispatch` late binding.
 
 Use [`varDispatch`](varDispatch.md) for an Automation-dispatch representation. An `IUnknown` may support `IDispatch` or another requested interface through `QueryInterface`, but that capability must be checked; the type tag alone cannot establish it.
 
@@ -38,13 +43,5 @@ Use [`varDispatch`](varDispatch.md) for an Automation-dispatch representation. A
 - Interface calls can execute native/external code with arbitrary I/O, latency, re-entrancy and exceptions. Respect COM apartment/thread rules and never assume thread safety from the tag.
 
 [`VarType`](../../Functions/Variant/VarType.md) reads only the type field and does not call the interface. Converting to a dispatch or concrete interface may query the object and fail.
-
-The example is source-reviewed only; no interface reference was acquired or released.
-
-**External references**
-
-- [Embarcadero `IUnknown`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.IUnknown)
-- [Embarcadero Variant type-code table](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variant.Type)
-- [Free Pascal `varUnknown`](https://www.freepascal.org/docs-html/rtl/system/varunknown.html)
 
 <small>Created 2026-07-15</small>

@@ -15,8 +15,17 @@ hmPatch = 4
 ### Example
 
 ```Delphi
-procedure ApplyPatch(Client: TvxHTTP; const URL, PatchJSON: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
+  URL: String;
+  PatchJSON: String;
 begin
+  // HmPatch selects an outbound HTTP PATCH request using the staged Velox content stream for a partial modification document.
+  Client := Http;
+  if Client = nil then Exit;
+  URL := 'https://example.invalid/status';
+  PatchJSON := '{"status":"ready"}';
   Client.Header['Content-Type'] := 'application/merge-patch+json';
   Client.ContentAsUTF8 := PatchJSON;
   Client.Patch(URL);
@@ -28,6 +37,7 @@ end;
 `hmPatch` selects an outbound HTTP PATCH request using the staged Velox content stream for a partial modification document.
 
 ### Additional Technical Info
+
 `hmPatch` is ordinal 4 of [`TvxHTTPMethod`](../../Types/Enumerations/TvxHTTPMethod.md). [`TvxHTTP.Patch`](../../Classes/HTTP/TvxHTTP/Methods/Patch.md) selects it and passes the staged `Content` stream to Indy's PATCH method when its size is nonzero; an empty stream becomes no request content.
 
 Clear `Client.Content` before replacing a payload more than once prior to sending. The `ContentAs*` setters overwrite from position zero but do not truncate an existing longer stream; `LoadFromStream` copies at the current destination position without clearing. Stale trailing or appended bytes otherwise become part of the final request because Indy transmits the whole stream size.
@@ -38,15 +48,13 @@ PATCH is neither safe nor inherently idempotent. A specific patch format/operati
 
 After any attempt, Velox clears staged request content and disconnects. It returns HTTP error status/content in `Response`; inspect both. Generated OpenAPI maps this enum to PATCH, but the current inbound Velox API runtime has no PATCH execution branch and does not enforce stored `RESTMethod`.
 
-The example is source-reviewed only; no PATCH, API, concurrency, network, runtime or image test ran.
-
 **Related Code Library entries**
 
 - [`hmPut`](hmPut.md) - complete create/replace semantics.
 - [`hmPost`](hmPost.md) - general resource-specific processing.
 - [`TvxHTTP.Patch`](../../Classes/HTTP/TvxHTTP/Methods/Patch.md) - outbound call.
 
-**External references**
+**Further reading**
 
 - [RFC 5789 PATCH](https://www.rfc-editor.org/rfc/rfc5789#section-2).
 

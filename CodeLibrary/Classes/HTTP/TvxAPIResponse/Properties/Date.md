@@ -13,6 +13,7 @@ property Date: TDateTime read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -30,6 +31,7 @@ end;
 Gets or sets the response origination time as a timezone-free UTC TDateTime, with nonpositive values replaced by current time when sent.
 
 ### Additional Technical Info
+
 `Date` represents the HTTP response origination time. The valid native response constructor initialises it to `-1`.
 
 This Indy bridge differs from generic WebBroker documentation: the script-facing `TDateTime` is treated as UTC. A setter converts the supplied UTC value to the server's local time for Indy; a getter converts Indy's local value back to UTC. The `TDateTime` itself contains no timezone marker, so callers must maintain that convention explicitly. The special value `-1` passes through without conversion.
@@ -40,10 +42,8 @@ Positive explicit dates are accepted without checking whether they are sensible,
 
 The property does not set caching, expiry or [`LastModified`](LastModified.md), and assignment performs no I/O. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.Date`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.Date)
-- [Embarcadero DocWiki: `System.TDateTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.TDateTime)
 - [RFC 9110 section 6.6.1: Date](https://www.rfc-editor.org/rfc/rfc9110#section-6.6.1)
 
 <small>Created 2026-07-15</small>

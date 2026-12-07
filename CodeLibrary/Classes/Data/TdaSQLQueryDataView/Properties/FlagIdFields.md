@@ -13,11 +13,13 @@ property FlagIdFields: Boolean read write
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Enabled: Boolean;
 begin
+  // Enables this SQL view's participation in the successful end-of-flow update that marks captured source rows as processed.
   Enabled := Dataview.FlagIdFields;
   Value := Enabled;
   if not Enabled then
@@ -45,17 +47,14 @@ Missing key fields, SQL construction/execution failures and database errors are 
 Prefer configuring this option in the Velox query designer. If a script changes it, do so before relevant cursor movement and understand the database definition's global update policy.
 
 ### Additional Technical Info
-`FlagIdFields` enables the per-view portion of Velox's “Flag As Processed” feature. When enabled and the surrounding database definition also permits updates, Velox can use captured primary/foreign-key values to update the configured Custom ID field after a successful flow.
 
-The example inspects configuration without changing it. It is source-reviewed and was not executed by the documentation workflow.
+`FlagIdFields` enables the per-view portion of Velox's “Flag As Processed” feature. When enabled and the surrounding database definition also permits updates, Velox can use captured primary/foreign-key values to update the configured Custom ID field after a successful flow.
 
 The constructor default is False. The property is also persisted with the data-view configuration and appears in the query designer as “Flag 'As Processed' on this table”.
 
-**Implementation**
-
 The database definition calls each SQL view's update routine only when its own update controls are enabled. The view immediately exits when `FlagIdFields` is False. When True it requires at least one tracked key descriptor, builds one or more WHERE clauses from values captured during cursor movement, and updates the database definition's configured Custom ID field to its processed value.
 
-The update normally runs only after successful processing. Generated SQL is logged, including a corresponding unflag statement for retry support, and transactions are divided according to the connection's maximum-update setting.
+The update normally runs only after successful processing.
 
 **Edge cases and quirks**
 
@@ -69,8 +68,6 @@ The update normally runs only after successful processing. Generated SQL is logg
 
 Assignment changes in-memory configuration. When all outer conditions are met, later end-of-flow processing can execute and log database UPDATE statements.
 
-**Performance and concurrency**
-
-Reading/writing is constant-time. Later update cost scales with captured keys, configured batch size and database latency. Configuration and capture state are not synchronised across flows.
+Later update cost scales with captured keys, configured batch size and database latency.
 
 <small>Created 2026-07-15</small>

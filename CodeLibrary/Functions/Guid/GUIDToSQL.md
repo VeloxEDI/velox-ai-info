@@ -19,6 +19,7 @@ Function GUIDToSQL(const aGuid: TGuid): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -49,19 +50,12 @@ A 40-character string: apostrophe + 38-character `{XXXXXXXX-XXXX-XXXX-XXXX-XXXXX
 Prefer a typed GUID/uniqueidentifier parameter where the database API supports one. Use this helper only for legacy SQL text that explicitly expects the brace-wrapped quoted form.
 
 ### Additional Technical Info
-`GUIDToSQL` formats a binary GUID in Delphi's uppercase brace-wrapped form and surrounds it with ASCII single quotes. The returned value is an SQL literal fragment, not a typed parameter or executed expression.
 
-The example is fictional, deterministic, source-reviewed and was not sent to a database.
-
-**Implementation**
-
-The registered Velox helper evaluates:
+`GUIDToSQL` formats a binary GUID in uppercase brace-wrapped form and surrounds it with ASCII single quotes. The returned value is an SQL literal fragment, not a typed parameter or executed expression.
 
 ```Delphi
 '''' + GUIDToString(aGuid) + ''''
 ```
-
-Installed Delphi `GUIDToString` emits only braces, hyphens and uppercase hexadecimal. The wrapper therefore needs no user-text apostrophe escaping for this typed input, but it also performs no SQL dialect or type negotiation.
 
 **Edge cases and quirks**
 
@@ -76,21 +70,10 @@ Installed Delphi `GUIDToString` emits only braces, hyphens and uppercase hexadec
 
 Only string allocation. Any later SQL parse/conversion failure belongs to the consumer/database call.
 
-**Performance and concurrency**
-
-Constant-size formatting and concatenation, with no shared state.
-
 **Related entries**
 
 - [`GUIDToStringNoBraces`](GUIDToStringNoBraces.md) returns text without SQL quotes or braces.
 - [`EmptyGuid`](EmptyGuid.md) explains the non-null zero value.
 - [`SafeStringToGuid`](SafeStringToGuid.md) parses external text before formatting.
-
-**External references**
-
-The SQL wrapper is Velox-specific; these pages document its GUID text terminal:
-
-- [Embarcadero `System.SysUtils.GUIDToString`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.GUIDToString)
-- [Free Pascal `GUIDToString`](https://www.freepascal.org/docs-html/rtl/sysutils/guidtostring.html)
 
 <small>Created 2026-07-15</small>

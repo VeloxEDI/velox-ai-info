@@ -13,12 +13,14 @@ procedure SaveToStream(Stream: TStream);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Blob: TBlobField;
   Output: TMemoryStream;
 begin
+  // SaveToStream copies the current record's complete BLOB at a caller-owned destination stream's current position.
   Blob := TBlobField(DATA_Self.FieldByName('Payload'));
   Output := TMemoryStream.Create;
   try
@@ -27,6 +29,7 @@ begin
   finally
     Output.Free;
   end;
+  // Writes into a new empty memory stream and guarantees cleanup.
 end;
 ```
 
@@ -52,15 +55,12 @@ end;
 Inactive datasets, invalid records, deferred fetches, allocation, nil objects, seeking, reading and destination writes can raise errors. The destination stream remains the caller's responsibility and can contain partial output after an error.
 
 ### Additional Technical Info
+
 `SaveToStream` copies the current record's complete BLOB into an existing caller-owned stream. The BLOB source is rewound automatically; the destination is neither rewound nor truncated.
 
-The example writes into a new empty memory stream and guarantees cleanup. It is source-reviewed and was not executed by the documentation workflow.
+`TBlobField.SaveToStream` creates a BLOB stream from the owning dataset in `bmRead` mode and calls `Stream.CopyFrom(BlobStream, 0)`.
 
-**Implementation**
-
-Delphi `TBlobField.SaveToStream` creates a BLOB stream from the owning dataset in `bmRead` mode and calls `Stream.CopyFrom(BlobStream, 0)`. It frees only the internal BLOB stream.
-
-Installed Delphi `TStream.CopyFrom` treats Count zero as a whole-source request: it sets the BLOB source Position to zero, reads its Size and transfers exact buffered chunks. It writes to the destination's existing Position and advances that position by the copied byte count.
+`TStream.CopyFrom` treats Count zero as a whole-source request: it sets the BLOB source Position to zero, reads its Size and transfers exact buffered chunks.
 
 **Edge cases and quirks**
 
@@ -73,9 +73,7 @@ Installed Delphi `TStream.CopyFrom` treats Count zero as a whole-source request:
 
 Writes and advances the caller's destination stream. It may make the owning dataset fetch deferred BLOB data, but it does not post, modify or free the dataset/field.
 
-**Performance and concurrency**
-
-Time is linear in BLOB size. CopyFrom uses a bounded buffer, while the dataset implementation may separately load the entire BLOB. Do not navigate the dataset or write the destination from another execution context during the copy.
+CopyFrom uses a bounded buffer, while the dataset implementation may separately load the entire BLOB.
 
 **Remarks**
 
@@ -85,11 +83,5 @@ For deterministic replacement of a reused memory stream, set `Stream.Size := 0` 
 
 - [`SaveToFile`](SaveToFile.md) creates/truncates a file before delegating to this method.
 - [`LoadFromStream`](LoadFromStream.md) replaces the current BLOB from a whole source stream.
-
-**External references**
-
-- [Embarcadero DocWiki: `Data.DB.TBlobField.SaveToStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TBlobField.SaveToStream) - the Delphi method registered by Velox.
-- [Embarcadero DocWiki: `System.Classes.TStream.CopyFrom`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.CopyFrom) - establishes source rewind, destination position and exact-copy behaviour.
-- [Free Pascal: `TBlobField.SaveToStream`](https://www.freepascal.org/docs-html/fcl/db/tblobfield.savetostream.html) and [`TStream.CopyFrom`](https://www.freepascal.org/docs-html/rtl/classes/tstream.copyfrom.html) - compatible stream-copy context.
 
 <small>Created 2026-07-15</small>

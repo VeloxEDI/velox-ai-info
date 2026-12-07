@@ -1,6 +1,6 @@
 ---
 title: FindComponent
-description: Finds an immediately owned component by non-empty case-insensitive Delphi component name.
+description: "FindComponent finds an immediately owned component by non-empty case-insensitive Velox component name."
 sidebar_position: 3
 classification: public
 status: review-required
@@ -15,10 +15,21 @@ function FindComponent(AName: string): TComponent;
 ### Example
 
 ```Delphi
-function OwnedComponent(const Container: TComponent;
-  const ComponentName: string): TComponent;
+procedure ScriptEvent(var Value: variant);
+var
+  Container: TComponent;
+  ComponentName: string;
+  FoundItem: TComponent;
 begin
-  Result := Container.FindComponent(ComponentName);
+  // FindComponent finds an immediately owned component by non-empty case-insensitive Velox component name.
+  Container := TComponent.Create(nil);
+  try
+    ComponentName := 'Ready';
+    FoundItem := Container.FindComponent(ComponentName);
+    Value := FoundItem <> nil;
+  finally
+    Container.Free;
+  end;
 end;
 ```
 
@@ -42,35 +53,19 @@ end;
 A nil receiver fails. A miss returns nil, so callers must test before dereferencing. Allocation while building the cache can raise.
 
 ### Additional Technical Info
-`FindComponent` is a script-visible method declared on hidden ancestor `TComponent`. Visible descendant classes inherit it even though `Classes/Common` is intentionally omitted from the Velox and Docusaurus Code Library menus.
+
+`FindComponent` is a method declared on hidden ancestor `TComponent`. Visible descendant classes inherit it even though `Classes/Common` is intentionally omitted from the Velox and Docusaurus Code Library menus.
 
 `FindComponent` searches only the receiver's immediate owned-component list. It does not recurse through grandchildren, search Velox modules or interpret a dotted path.
-
-**Implementation trace**
-
-Studio 37.0 returns nil for an empty name or missing list. On first non-empty lookup it builds and sorts a cached list with Delphi `CompareText`, then uses binary search; owner insertion/removal/rename code maintains that cache.
 
 **Side effects and ownership**
 
 Logically read-only, but the first lookup can allocate/build the sorted-name cache. No ownership transfer occurs.
-
-**Performance and concurrency**
-
-First lookup after cache invalidation is O(n log n); subsequent lookup is O(log n). Component lists and cache maintenance are not a general concurrent-access contract.
-
-**Remarks**
-
-This entry describes the installed Delphi Studio 37.0 terminal reached by the Velox-modified PascalScript registration. Free Pascal is linked for compatible Object Pascal context; where implementations differ, the traced Delphi behaviour above is authoritative. The example is source-reviewed and non-destructive except where the named operation is inherently destructive.
 
 **Related entries**
 
 - [`Name`](../Properties/Name.md) defines the validated lookup key.
 - [`Components`](../Properties/Components.md) provides positional immediate-child access.
 - [`ComponentCount`](../Properties/ComponentCount.md) reports the search population.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Classes.TComponent.FindComponent`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TComponent.FindComponent)
-- [Free Pascal: `TComponent.FindComponent`](https://www.freepascal.org/docs-html/rtl/classes/tcomponent.findcomponent.html)
 
 <small>Created 2026-07-15</small>

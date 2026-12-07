@@ -19,6 +19,7 @@ function VarType(const V: Variant): TVarType;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -43,15 +44,10 @@ end;
 | Result | `TVarType` | Raw `Word` type code, including base type and any array/by-reference flags. |
 
 ### Additional Technical Info
+
 `VarType` returns the raw `TVarData.VType` code stored in `V`. The result contains a base Variant type and can also contain the `varArray` and `varByRef` flag bits.
 
-The example is fictional and source-reviewed only.
-
-**Implementation**
-
-The modified PascalScript runtime registers Delphi `System.Variants.VarType` directly. The installed Delphi implementation returns `TVarData(V).VType` without dereferencing or masking it.
-
-This raw behaviour is important. The missing-value predicates resolve underlying Variant indirection before comparing with `varEmpty` or `varNull`; `VarType` instead reports the top-level representation that the caller supplied.
+The missing-value predicates resolve underlying Variant indirection before comparing with `varEmpty` or `varNull`; `VarType` instead reports the top-level representation that the caller supplied.
 
 **Interpreting the result**
 
@@ -71,19 +67,12 @@ An exact equality check such as `VarType(V) = varInteger` is appropriate only wh
 - Type inspection says nothing about semantic validity. An empty string, zero, false, nil interface and invalid business date can each have a normal non-Empty type code.
 - Type codes are implementation identifiers, not stable text-format values. Do not persist them as a cross-language schema without an explicit contract.
 
-**Side effects, errors, performance and concurrency**
-
-The routine reads one type field. It allocates nothing, performs no I/O or conversion, does not invoke custom handlers and has no normal exception path. It is constant-time. The same Variant must not be mutated concurrently while its representation is being inspected.
+The same Variant must not be mutated concurrently while its representation is being inspected.
 
 **Related entries**
 
 - [`VarAsType`](VarAsType.md) creates a Variant with a requested base type.
 - [`VarIsEmpty`](VarIsEmpty.md), [`VarIsNull`](VarIsNull.md) and [`VarIsClear`](VarIsClear.md) express common semantic tests without manual masks.
 - [`VarArrayCreate`](VarArrayCreate.md) returns a code containing the selected element type plus `varArray`.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Variants.VarType`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.VarType)
-- [Free Pascal: `Variants.VarType`](https://www.freepascal.org/docs-html/rtl/variants/vartype.html) - compatibility context for the raw type-code result.
 
 <small>Created 2026-07-15</small>

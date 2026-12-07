@@ -13,6 +13,7 @@ property Content: TMemoryStream read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -30,6 +31,7 @@ end;
 `Content` returns the response-owned live memory stream containing the fully buffered Velox HTTP body.
 
 ### Additional Technical Info
+
 `Content` returns the live `TMemoryStream` owned by the [`TvxHTTPResponse`](../../TvxHTTPResponse.md) facade. The property reference is read-only, but the returned stream is mutable. Do not free it. Changing its bytes, size or position immediately affects every `ContentAs...` view and can change what later workflow steps observe.
 
 After proxy, intercept and local SSL object initialisation, Velox clears this stream immediately before request authentication and header application. A failure during those earlier initialisers can leave the preceding body intact; a later setup failure sees an empty stream. Indy then buffers the response body into it. On a normally completed request Velox rewinds the stream to position zero. A text getter subsequently reads the complete `Size` and leaves `Position` at the end; a text setter rewrites from offset zero and returns the position to zero.
@@ -42,10 +44,8 @@ Once the initialisers complete, only this stream is cleared. If later setup fail
 
 Ordinary Velox construction installs no response decompressor. A `Content-Encoding: gzip` or `deflate` response therefore normally leaves encoded bytes in this stream. Host-injected Indy clients can behave differently if they supply a ready compressor; consult [`ContentEncoding`](ContentEncoding.md).
 
-**External references**
+**Further reading**
 
-- [Embarcadero `TMemoryStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TMemoryStream) and [`TStream.Position`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Position)
-- [Free Pascal `TMemoryStream`](https://www.freepascal.org/docs-html/rtl/classes/tmemorystream.html) and [`TStream.Position`](https://www.freepascal.org/docs-html/rtl/classes/tstream.position.html) - compatible stream context; Velox executes Delphi and Indy implementations.
 - [RFC 9110 section 6.4: Content](https://www.rfc-editor.org/rfc/rfc9110#section-6.4)
 
 <small>Created 2026-07-20</small>

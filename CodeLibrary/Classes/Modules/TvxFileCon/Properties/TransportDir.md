@@ -13,9 +13,11 @@ property TransportDir: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // TransportDir stores the raw await-transport directory template, which a qualifying FileDir change replaces even when it was custom.
   if FileCon <> nil then
     Value := FileCon.TransportDir
   else
@@ -37,13 +39,14 @@ end;
 - Property writes are unsynchronised with finalisation.
 
 ### Additional Technical Info
+
 `TransportDir` stores the raw staging-directory template for a file that must await a configured transport. It is not a remote destination or proof that transport occurred.
 
 The new-configuration default is `<DefaultDir>\TRANSPORT\`. Reading returns the unprocessed value; [`ProcessTransportDir`](../Methods/ProcessTransportDir.md) resolves the default-directory and action/system tags.
 
 **Setter and FileDir interaction**
 
-The direct setter applies Delphi `IncludeTrailingPathDelimiter`. It does not expand/validate the path, create a folder, move/queue/send a file or persist the runtime assignment. Empty input is normalised to a platform delimiter.
+The direct setter applies `IncludeTrailingPathDelimiter`. It does not expand/validate the path, create a folder, move/queue/send a file or persist the runtime assignment. Empty input is normalised to a platform delimiter.
 
 When [`FileDir`](FileDir.md) changes outside component reading/loading and its old raw value is not exactly the supplied value, FileDir unconditionally replaces TransportDir with the new base plus `TRANSPORT\`. Unlike the other status directories, no “is this still a standard path?” preservation test occurs. Therefore:
 
@@ -74,10 +77,5 @@ This staging move is separate from [`RecordFileForTransport`](../Methods/RecordF
 - [`FileDir`](FileDir.md) — normally re-derives this property.
 - [`DoMoveToTransport`](DoMoveToTransport.md) — one-shot staging latch.
 - [`TransportFiles`](TransportFiles.md) — separate mutable recorded-file list.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.IncludeTrailingPathDelimiter`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.IncludeTrailingPathDelimiter) — Delphi path helper used by the setter.
-- [Free Pascal `IncludeTrailingPathDelimiter`](https://www.freepascal.org/docs-html/rtl/sysutils/includetrailingpathdelimiter.html) — compatible delimiter behaviour and empty-input edge case.
 
 <small>Created 2026-07-15</small>

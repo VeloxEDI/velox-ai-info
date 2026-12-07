@@ -18,9 +18,11 @@ property Data: TvxDefManager read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Use an exact alias of SourceManager for the action-owned data-definition manager.
   if Action.Data <> nil then
     Value := Action.Data.SourceCount
   else
@@ -46,23 +48,16 @@ Mutations performed through script-available manager and definition members affe
 - Assigning nil can break later execution paths that dereference `SourceManager` without a nil guard.
 
 ### Additional Technical Info
+
 `Data` is a read/write scripting alias for [`SourceManager`](SourceManager.md), the live definition manager owned by this action.
 
 `Action.Data` and `Action.SourceManager` return the exact same object reference.
 
-**Implementation**
-
 Both scripting names use the same runtime getter and setter for the native `SourceManager` property. A new action creates the manager as an owned component; loading can replace it through the manager's child/component lifecycle, and the action destructor frees the current assigned manager.
-
-The generated setter is direct field assignment. It does not free the previous manager, reparent the supplied object, clone definitions or record ownership.
 
 **Side effects**
 
 Reading the reference has no I/O. Operations on the returned manager can reset sources, alter definition state or lead to database/file/API effects. Assigning the reference changes core ownership/execution structure and is unsafe for normal scripts.
-
-**Performance and concurrency**
-
-Reference access is constant-time. The manager and definitions are mutable, action-scoped objects and are not a cross-thread data service.
 
 **Related entries**
 

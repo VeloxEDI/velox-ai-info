@@ -1,6 +1,6 @@
 ---
 title: "StrToInt"
-description: "Parses a signed LongInt through PascalScript, returning -1 when the text is invalid."
+description: "StrToInt parses a signed LongInt through Velox scripting, returning -1 when the text is invalid."
 sidebar_position: 34
 classification: public
 status: review-required
@@ -19,10 +19,15 @@ function StrToInt(S: string): LongInt;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := StrToInt('2048');  // 2048
+  // Use the text from the incoming record.
+  InputText := '2048';
+  Value := StrToInt(InputText);  // 2048
 end;
 ```
 
@@ -49,15 +54,10 @@ Conversion errors are swallowed and represented as `-1`. Other failures, such as
 Prefer [`StrToIntDef`](StrToIntDef.md) with a domain-impossible fallback when validation is required. Even then, the fallback can collide with valid data if chosen from the accepted range. Use [`StrToInt64`](StrToInt64.md) when 64-bit range and exception-based failure are required.
 
 ### Additional Technical Info
-`StrToInt` parses a signed 32-bit `LongInt` with Pascal's intrinsic `Val` conversion. The Velox PascalScript runtime has a material compatibility quirk: malformed or out-of-range input returns `-1` instead of raising the `EConvertError` documented for Delphi and Free Pascal `SysUtils.StrToInt`.
 
-The example is source-reviewed and is not executed by the documentation workflow.
+`StrToInt` parses a signed 32-bit `LongInt` with Pascal's intrinsic `Val` conversion.
 
-**Implementation**
-
-PascalScript installs `StrToInt` as a standard compiler function. Runtime dispatch case 1 passes the script's ANSI string to the modified PascalScript `uPSUtils.StrToInt`, which converts it to a Delphi string and calls intrinsic `System.Val` with a `LongInt` destination. A zero error position returns the parsed value; any non-zero error position is discarded and replaced by `-1`.
-
-This path does not call Delphi `System.SysUtils.StrToInt` despite sharing its public name.
+A zero error position returns the parsed value; any non-zero error position is discarded and replaced by `-1`.
 
 **Edge cases and quirks**
 
@@ -65,26 +65,12 @@ This path does not call Delphi `System.SysUtils.StrToInt` despite sharing its pu
 - Overflow and underflow are treated like syntax errors and also return `-1`.
 - Parsing is whole-value: a valid numeric prefix followed by an invalid character does not return the prefix.
 - Integer parsing is locale-independent. Decimal points, grouping characters and currency symbols are errors.
-- The Delphi `Val` terminal documents decimal plus `$` and `0x` hexadecimal forms. Free Pascal `Val` additionally documents binary and octal prefixes; those are dialect features and are not evidence that the current Delphi terminal accepts them.
+- The `Val` terminal documents decimal plus `$` and `0x` hexadecimal forms.
 - Hexadecimal input is converted into the 32-bit destination's representation. Use explicit range-aware logic when a text protocol defines unsigned values.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Linear in the short input string with no locale lookup, I/O or shared mutable state.
 
 **Related entries**
 
 - [`StrToIntDef`](StrToIntDef.md) lets the caller choose the failure value.
-- [`StrToInt64`](StrToInt64.md) uses Delphi's 64-bit exception-raising routine rather than this modified 32-bit terminal.
 - [`StrToUInt64`](StrToUInt64.md) parses the unsigned 64-bit range.
-
-**External references**
-
-- [Free Pascal `System.Val`](https://www.freepascal.org/daily/doc/rtl/system/val.html) - compatibility reference for the intrinsic conversion model; its extra radix forms are not the Delphi contract.
-- [Embarcadero `System.Val`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Val) - the Delphi intrinsic reached by the modified PascalScript terminal.
 
 <small>Created 2026-07-15</small>

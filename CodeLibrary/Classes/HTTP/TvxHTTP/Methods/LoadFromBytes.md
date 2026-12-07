@@ -1,6 +1,6 @@
 ---
 title: LoadFromBytes
-description: Replaces the pending HTTP request body with the complete supplied byte array, leaving the reusable internal stream positioned after the written bytes.
+description: "LoadFromBytes replaces the pending HTTP request body with the complete supplied byte array."
 sidebar_position: 7
 classification: public
 status: review-required
@@ -13,10 +13,12 @@ procedure LoadFromBytes(const aBytes: TBytes);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var Body: TBytes;
 begin
+  // Replaces the pending HTTP request body with the complete supplied byte array, leaving the reusable internal stream positioned after the written bytes.
   Body := Base64DecodeBytes('eyJzdGF0dXMiOiJvayJ9');
   Http.LoadFromBytes(Body);
   Http.Header['Content-Type'] := 'application/json';
@@ -41,11 +43,5 @@ The bytes are copied; the caller retains the array and can change or release it 
 The method does not set `Content-Type`, `Content-Encoding`, length semantics or any schema metadata. Set the appropriate [`Header`](../Properties/Header.md) fields separately. It also performs no compression, encryption or text encoding beyond whatever produced the input bytes.
 
 The complete array is duplicated in memory. A write/allocation exception occurs after the old content has been cleared and can leave partial new content. The client is mutable and unsynchronised.
-
-**External references**
-
-- [Embarcadero DocWiki: `TBytes`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.TBytes)
-- [Embarcadero DocWiki: `TStream.Write`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Write)
-- [Free Pascal: `TStream.Write`](https://www.freepascal.org/docs-html/rtl/classes/tstream.write.html)
 
 <small>Created 2026-07-15</small>

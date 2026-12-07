@@ -18,9 +18,11 @@ property ActionCount: Integer read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ActionCount returns the current number of configured action steps in this flow manager.
   Value := Action.ActionCount;
 end;
 ```
@@ -40,17 +42,12 @@ An action with zero steps is allowed as configuration, but normal execution mark
 Reading the count on a valid manager performs no range access. Errors arise from an invalid/stale manager reference, not from an ordinary zero value.
 
 ### Additional Technical Info
+
 `ActionCount` is the read-only number of action items currently held in the manager's ordered child collection.
 
 Valid indexes for [`Actions`](Actions.md) are `0` through `ActionCount - 1`. When the count is zero, there is no valid index.
 
-**Implementation**
-
-The runtime getter returns the manager's current child count directly. Definition-manager and transport objects are handled separately by the native manager and are not normally included in this action-step collection.
-
-**Performance and concurrency**
-
-Access is constant-time. There is no script-visible collection lock spanning a count-then-index sequence, so do not share a manager across threads or treat that sequence as atomic.
+The runtime getter returns the manager's current child count directly.
 
 **Related entries**
 

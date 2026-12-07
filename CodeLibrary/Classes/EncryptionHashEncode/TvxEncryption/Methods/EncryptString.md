@@ -13,11 +13,13 @@ function EncryptString(aPlaintext: string): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Encryption: TvxEncryption;
 begin
+  // Converts plaintext through the host ANSI code page and returns randomized unauthenticated Velox/LockBox AES-CBC ciphertext as Base64.
   Encryption := TvxEncryption.Create;
   try
     Value := Encryption.EncryptString('ABC-123');
@@ -42,6 +44,7 @@ end;
 Because of the IV seed, equal nonempty plaintext normally produces different ciphertext. Do not compare ciphertext strings to test plaintext equality.
 
 ### Additional Technical Info
+
 `EncryptString` returns ciphertext compatible with Velox's fixed-key LockBox3 decrypt function.
 
 **Encoding loss**
@@ -56,11 +59,10 @@ The class method obtains a zero-length byte array and passes `PlaintextBytes[0]`
 
 The output provides confidentiality only. It has no authentication tag/MAC, and malformed or modified ciphertext is not securely authenticated. Fixed product-wide key material is recoverable from the product and supplies no tenant isolation or rotation.
 
-The instance has mutable codec state and no method-level lock. Do not share it concurrently. Conversion, allocation, algorithm or crypto failures raise; because reset/burn is not protected by a product `finally`, free an instance after failure. Work is synchronous with memory proportional to encoded input plus ciphertext/Base64 expansion.
+The instance has mutable codec state and no method-level lock. Conversion, allocation, algorithm or crypto failures raise; because reset/burn is not protected by a product `finally`, free an instance after failure. Work is synchronous with memory proportional to encoded input plus ciphertext/Base64 expansion.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TEncoding.ANSI`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TEncoding.ANSI) documents the host-dependent plaintext conversion.
 - [NIST SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final) defines CBC as a confidentiality mode; the LockBox frame and missing authentication are implementation properties.
 
 <small>Created 2026-07-15</small>

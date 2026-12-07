@@ -14,7 +14,7 @@ keywords:
   - result
 ---
 
-`Variable '<name>' never used` is a compiler Hint emitted when the modified PascalScript compiler finishes a routine or source and a tracked variable has not been marked as used. It does not prevent bytecode output by itself.
+`Variable '<name>' never used` is a compiler Hint emitted when the modified Velox Scripting compiler finishes a routine or source and a tracked variable has not been marked as used. It does not prevent bytecode output by itself.
 
 ## Example
 
@@ -34,19 +34,11 @@ procedure ScriptEvent(var Value: Variant);
 var
   PreparedCode: string;
 begin
+  // Check the placement of the statement and its declarations when diagnosing Variable never used.
   PreparedCode := 'READY';
   Value := PreparedCode;
 end;
 ```
-
-## How Velox detects it
-
-The compiler has two active scans:
-
-- after compiling each internal procedure/function body, it scans that routine's tracked variables; and
-- after the complete source has been parsed and forward routines/exports are resolved, it scans registered global script variables before generating output.
-
-When an identifier resolves to one of those variables, its internal `Used` flag is set. A function result has a separate flag and is reported using the parameter name `Result` when the function body never resolves that result variable.
 
 ## Interpretation
 
@@ -70,7 +62,7 @@ For a function with a declared return type, the compiler emits `Variable 'Result
 - Velox deliberately omits Hint messages whose module name differs from the main compiled file when it formats normal output or exception text. An unused variable in included source may therefore be recorded internally but not shown in the main output.
 - The name is formatted from the compiler's normalised identifier and can appear in uppercase.
 
-## Correction procedure
+## How to fix it
 
 1. Search the complete compiled source, including includes, for the declared variable.
 2. Check for a misspelling or a similarly named variable that is used instead.
@@ -84,10 +76,3 @@ For a function with a declared return type, the compiler emits `Variable 'Result
 - `Function never used` - a defined hint that the current compiler does not emit.
 - `Unknown identifier` - a misspelled intended reference cannot be resolved.
 - `Unsatisfied Forward` - a routine is declared but never implemented.
-
-## External references
-
-- [Free Pascal: Symbol handling](https://www.freepascal.org/docs-html/3.0.2/user/userse64.html)
-- [Embarcadero DocWiki: H2164 Variable is declared but never used](https://docwiki.embarcadero.com/RADStudio/Florence/en/H2164_Variable_%27%25s%27_is_declared_but_never_used_in_%27%25s%27_%28Delphi%29)
-
-Free Pascal and Delphi perform their own symbol/data-flow analyses and distinguish more unused or assigned-but-unread cases. Those upstream diagnostics are comparison material; the simpler flag-based Velox behaviour above comes from the shipped embedded compiler.

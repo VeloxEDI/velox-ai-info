@@ -13,6 +13,7 @@ function CopyFile(const aDestPath: String; aDestName: String): Boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -39,11 +40,10 @@ end;
 - Unique-name selection is a check-then-copy sequence and can race another writer.
 - The copy is an external side effect and is not rolled back with database/action failure.
 
-**Security and performance**
-
-Paths run in Velox service/process identity. Validate trusted roots and prohibit transaction-controlled traversal/names. Large/network copies can block the script thread beyond the pre-copy lock wait and can overwrite when uniqueness is disabled.
+Large/network copies can block the script thread beyond the pre-copy lock wait and can overwrite when uniqueness is disabled.
 
 ### Additional Technical Info
+
 `CopyFile` copies [`CurrentFileName`](../Properties/CurrentFileName.md) to `aDestPath` without changing the source file.
 
 **Destination-name precedence**
@@ -54,11 +54,9 @@ Paths run in Velox service/process identity. Validate trusted roots and prohibit
 
 The selected name is appended to `aDestPath` after adding a trailing path delimiter. Explicit `aDestName` is not tag-processed, basename-restricted or sanitised. The method creates `aDestPath` when missing, but does not separately create subdirectories embedded in the name.
 
-**Copy terminal and result**
+With the default non-unique-name option, an existing destination gains a GUID suffix; otherwise Windows `CopyFileEx` is called with flags that allow replacement of an existing ordinary destination.
 
-Velox waits up to 30 seconds for exclusive-enough access to the source, independently of the FileCon discovery `WaitFor` setting. With the default non-script-visible unique-name option, an existing destination gains a GUID suffix; otherwise Windows `CopyFileEx` is called with flags that allow replacement of an existing ordinary destination.
-
-The method catches copy errors, marks/logs failure and returns the shared `Log.Status`. It does not raise those filesystem exceptions to the script.
+The method catches copy errors, marks/logs failure and returns the shared `Log.Status`.
 
 **Related entries**
 
@@ -66,7 +64,7 @@ The method catches copy errors, marks/logs failure and returns the shared `Log.S
 - [`MoveFile`](MoveFile.md) — moves the current file and mutates routing state.
 - [`NewFileName`](../Properties/NewFileName.md) — pending one-use fallback name.
 
-**External references**
+**Further reading**
 
 - [Microsoft Learn: `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw)
 

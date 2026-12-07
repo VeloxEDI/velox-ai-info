@@ -15,8 +15,14 @@ procedure ClearBody;
 ### Example
 
 ```Delphi
-procedure RemoveMessageContent(const Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // Destroys every owned MIME message part and then clears the separate preamble/body string list without changing header properties.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.ClearBody;
 end;
 ```
@@ -26,6 +32,7 @@ end;
 `ClearBody` destroys every owned MIME message part and then clears the separate preamble/body string list without changing header properties.
 
 ### Additional Technical Info
+
 `ClearBody` first calls [`MessageParts`](../Properties/MessageParts.md)`.Clear`, then calls [`Body`](../Properties/Body.md)`.Clear`. MessageParts owns its items, so all text parts and attachments are destroyed. Any borrowed part/body assumptions must be discarded; received temporary attachment cleanup can also occur during destruction.
 
 The Body list is the message-level plain body or MIME preamble, not the collection of `TIdText` bodies. Clearing one without the other would not remove all message content, which is why this method clears both.
@@ -34,12 +41,10 @@ Header and configuration state is not changed. ContentType, ContentTransferEncod
 
 The message-parts cached AttachmentCount/TextPartCount fields are not maintained by `TCollection.Clear`; they can remain stale even though `Count=0`. Call `MessageParts.CountParts` before reading those properties, or rely on [`GenerateHeader`](GenerateHeader.md), which recounts first.
 
-The two clears are non-transactional: a destruction exception can prevent Body from being cleared. Cost is proportional to part cleanup plus body size, and concurrent access is unsupported. The source-reviewed example was not runtime-tested.
+The two clears are non-transactional: a destruction exception can prevent Body from being cleared. Cost is proportional to part cleanup plus body size, and concurrent access is unsupported.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage.ClearBody`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - exact two-step implementation.
-- [Embarcadero DocWiki: `System.Classes.TCollection.Clear`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TCollection.Clear) - owned item destruction.
-- [Free Pascal: `TStrings.Clear`](https://www.freepascal.org/docs-html/rtl/classes/tstrings.clear.html) - compatible list clearing context; Velox uses Delphi.
 
 <small>Created 2026-07-15</small>

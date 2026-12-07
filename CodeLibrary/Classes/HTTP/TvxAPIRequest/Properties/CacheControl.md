@@ -13,9 +13,11 @@ property CacheControl: string read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // CacheControl returns the first unparsed Cache-Control request-header value without applying any caching policy.
   if Request <> nil then
     Value := Request.CacheControl
   else
@@ -28,6 +30,7 @@ end;
 `CacheControl` returns the first unparsed Cache-Control request-header value without applying any caching policy.
 
 ### Additional Technical Info
+
 `CacheControl` looks up `Cache-Control` in Indy's raw request headers and returns the first selected field value as text. Header-name matching is case-insensitive and folded continuation lines are unfolded, but Velox does not parse directives or combine duplicate physical fields.
 
 The property is observational. It does not enable, disable or configure caching in Velox, the API response, a proxy or the client. Request directives are input to a standards-compliant cache; they are not commands that an application must blindly obey, and they do not override endpoint security or data-freshness requirements.
@@ -36,9 +39,8 @@ If a flow genuinely varies behavior by request cache directives, parse comma-sep
 
 The value is untrusted live request data. Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil` and do not use this property as an authentication, replay-prevention or freshness guarantee.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebRequest.CacheControl`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebRequest.CacheControl)
 - [RFC 9111 section 5.2: Cache-Control](https://www.rfc-editor.org/rfc/rfc9111#section-5.2)
 
 <small>Created 2026-07-15</small>

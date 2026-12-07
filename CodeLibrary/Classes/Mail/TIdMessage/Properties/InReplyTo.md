@@ -15,10 +15,13 @@ property InReplyTo: String read write;
 ### Example
 
 ```Delphi
-procedure LinkReplyToParent(const ParentMessageId: String);
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
+  ParentMessageId: String;
 begin
+  // InReplyTo stores explicitly supplied parent message identifiers with minimal outer-bracket repair for reply-thread header generation.
+  ParentMessageId := '<order@example.invalid>';
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +35,7 @@ end;
 `InReplyTo` stores explicitly supplied parent message identifiers with minimal outer-bracket repair for reply-thread header generation.
 
 ### Additional Technical Info
+
 `InReplyTo` supplies the generated `In-Reply-To` header used to identify the parent message or messages of a reply. Velox does not infer it from [`MsgId`](MsgId.md), [`References`](References.md), addresses, Subject or the message being replied to. Reply construction code must set it deliberately.
 
 #### Exact normalization
@@ -58,9 +62,7 @@ Msg.References := '';
 
 [`NoEncode`](NoEncode.md) bypasses header generation, so property changes do not affect raw output in that mode. The property is not an ownership relationship and changing it does not update the parent message or References.
 
-The example is source-reviewed only; no message was generated.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - getter, setter, parser and generator behavior.
 - [Indy upstream: `EnsureMsgIDBrackets`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdGlobalProtocols.pas) - minimal outer-bracket implementation.

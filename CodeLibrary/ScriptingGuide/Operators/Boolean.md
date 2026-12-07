@@ -48,6 +48,7 @@ var
   Count: Integer;
   IsAccepted: Boolean;
 begin
+  // Set the ready flag only when validation succeeds.
   Count := 4;
   IsAccepted := (Count > 0) and (Count <= 10);
   Value := IsAccepted;
@@ -82,23 +83,13 @@ Bit masks should use constants and variables of a deliberate compatible integer 
 ## Edge cases and quirks
 
 - Constant Boolean combinations can produce compiler warnings that an operand is not needed or that a result is constant.
-- The host fixes short-circuit mode when it creates the script compiler. Script-level Delphi directives should not be used to assume a different mode.
+- The host fixes short-circuit mode when it creates the script compiler.
 - Integer `and` shares precedence with multiplication/division; `or` and `xor` share precedence with addition/subtraction.
 - Variant operations use runtime Variant conversion/operation rules and may evaluate both operands or raise a type/Null error. Convert to an explicit Boolean before relying on a guard.
 - Boolean aliases `LongBool`, `WordBool` and `ByteBool` are recognised by the compiler's `IsBoolean` check in addition to its default Boolean type.
-
-## Errors, performance and concurrency
-
-Unsupported operand combinations produce a compile-time type mismatch where statically known; Variant incompatibilities can fail at runtime. Logical/bitwise operations are constant-time, but evaluated operand functions can be expensive or stateful. The operators add no concurrency protection.
 
 ## Related reference
 
 - `Unary` — Boolean and bitwise `not`.
 - `Relational (Comparison)` — creates Boolean values from comparisons.
 - `if`, `while loop` and `repeat loop` — consume Boolean conditions.
-
-## External references
-
-- [Free Pascal: Boolean operators](https://www.freepascal.org/docs-html/current/ref/refsu46.html)
-- [Free Pascal: Logical operators](https://www.freepascal.org/docs-html/current/ref/refsu45.html)
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Expressions_%28Delphi%29)

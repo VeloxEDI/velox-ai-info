@@ -24,13 +24,13 @@ Types define the values that scripts can declare, pass to registered routines an
 
 ## Important behaviour
 
-A type name is available only when the compiler registration for the current script context includes it. Assignment compatibility follows the embedded PascalScript compiler and can be narrower than current Delphi. Variant conversions occur at runtime and can raise conversion, range or null-operation errors.
+A type name is available only when the compiler registration for the current script context includes it. Variant conversions occur at runtime and can raise conversion, range or null-operation errors.
 
 Record fields are value members; object properties belong under Classes. Arrays and strings can have different indexing or ownership rules depending on the registered type. Aliases share an underlying representation but can still be useful because declarations require the registered public name.
 
 ## Edge cases and quirks
 
-Do not assume a Delphi type's complete API or memory layout is exposed. The Code Library documents the registered scripting representation, its members and relevant conversion boundaries. Platform size, Unicode/ANSI behaviour, date precision and numeric overflow are stated on the applicable child page.
+Do not assume a type's complete API or memory layout is exposed. The Code Library documents the registered scripting representation, its members and relevant conversion boundaries. Platform size, Unicode/ANSI behaviour, date precision and numeric overflow are stated on the applicable child page.
 
 ## Related groups
 

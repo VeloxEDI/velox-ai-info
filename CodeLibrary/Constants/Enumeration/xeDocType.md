@@ -1,6 +1,6 @@
 ---
 title: xeDocType
-description: Identifies a NativeXML document-type declaration and its raw, nonvalidating model of external identifiers and internal-subset declarations.
+description: "xeDocType identifies a Velox XML document-type declaration and its raw, nonvalidating model of external identifiers and internal-subset declarations."
 sidebar_position: 196
 classification: public
 status: review-required
@@ -15,9 +15,16 @@ xeDocType = 8
 ### Example
 
 ```Delphi
-function IsDocumentType(Node: TXMLNode): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
-  Result := (Node <> nil) and (Node.ElementType = xeDocType);
+  // Identifies a NativeXML document-type declaration and its raw, nonvalidating model of external identifiers and internal-subset declarations.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
+  Value := (Node <> nil) and (Node.ElementType = xeDocType);
 end;
 ```
 
@@ -26,6 +33,7 @@ end;
 `xeDocType` identifies a Velox XML document-type declaration and its raw, nonvalidating model of external identifiers and internal-subset declarations.
 
 ### Additional Technical Info
+
 `xeDocType` identifies NativeXML's concrete `<!DOCTYPE ...>` node. It is normally a top-level raw node before the document element, so [`Root`](../../Classes/XML/TNativeXML/Properties/Root.md) does not return it. Raw traversal or document-level searching can expose it.
 
 The node records the declared document name, an optional `SYSTEM` or `PUBLIC` external identifier, its quoted system/public literals, and declarations in an internal subset. Internal-subset children can include [`xeDtdElement`](xeDtdElement.md), [`xeDtdAttList`](xeDtdAttList.md), [`xeDtdEntity`](xeDtdEntity.md), [`xeDtdNotation`](xeDtdNotation.md), comments, instructions and character data.
@@ -37,7 +45,7 @@ The node records the declared document name, an optional `SYSTEM` or `PUBLIC` ex
 - The script wrapper exposes no DTD-specific factory or strongly typed DOCTYPE properties. Generic `Name` and `Value` setters do not make arbitrary edits valid XML.
 - This is a borrowed node owned by the document. Do not retain it after clear, reload or destruction.
 
-**External references**
+**Further reading**
 
 - [W3C XML document-type declaration](https://www.w3.org/TR/xml/#NT-doctypedecl)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)

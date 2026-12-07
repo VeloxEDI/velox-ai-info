@@ -18,10 +18,15 @@ Function IdentifierEncode(const Value: string): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := IdentifierEncode('Customer Name'); // Customer_Name
+  // Use the text from the incoming record.
+  InputText := 'Customer Name';
+  Value := IdentifierEncode(InputText); // Customer_Name
 end;
 ```
 
@@ -30,9 +35,10 @@ end;
 `IdentifierEncode` replaces non-ASCII identifier characters with underscores but currently appends the intended vx_ prefix when the first character is invalid.
 
 ### Additional Technical Info
+
 `IdentifierEncode` mechanically maps text toward Velox's narrow ASCII identifier character set. ASCII letters, digits and underscore are retained with their original case; every other character is replaced by underscore.
 
-It does not reliably return a valid identifier because of a current implementation defect for inputs whose first character is not an ASCII letter. Always validate the result with [`IsValidVxIdent`](IsValidVxIdent.md). The example is fictional and source-reviewed only.
+It does not reliably return a valid identifier because of a current implementation defect for inputs whose first character is not an ASCII letter. Always validate the result with [`IsValidVxIdent`](IsValidVxIdent.md).
 
 **Character mapping**
 

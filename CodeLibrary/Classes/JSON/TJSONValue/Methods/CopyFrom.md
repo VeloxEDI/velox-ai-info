@@ -13,6 +13,7 @@ procedure CopyFrom(const aSource: TJSONValue);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -37,11 +38,12 @@ end;
 `CopyFrom` replaces a JSON value from an exact-compatible source without value type validation or transactional rollback.
 
 ### Additional Technical Info
+
 | Parameter | Meaning |
 |---|---|
 | `aSource` | Existing non-nil JSON value with the same concrete runtime class as the receiver. It remains owned by its current owner. |
 
-`CopyFrom` is virtual and is an exact-class copy operation, not a conversion. The base implementation copies only the private stored null flag and exact case-preserving `Name`; it deliberately does not replace immutable [`ValueType`](../Properties/ValueType.md). Scalar overrides then use unchecked Delphi casts to copy their native payload. Object and array overrides erase the receiver and deep-clone source children.
+`CopyFrom` is virtual and is an exact-class copy operation, not a conversion. The base implementation copies only the private stored null flag and exact case-preserving `Name`; it deliberately does not replace immutable [`ValueType`](../Properties/ValueType.md). Scalar overrides then use unchecked Velox casts to copy their native payload. Object and array overrides erase the receiver and deep-clone source children.
 
 There is no runtime compatibility check. Passing nil is invalid. Passing a different descendant can read unrelated object memory as Boolean, number, managed String or owning-list state. Outcomes range from wrong data through managed-value corruption and access violations. Comparing `ValueType` is insufficient because both integer and Double nodes report `jsNumber`; ensure the concrete creation path/class is the same. Prefer [`Clone`](Clone.md) when a new exact-compatible destination is wanted.
 

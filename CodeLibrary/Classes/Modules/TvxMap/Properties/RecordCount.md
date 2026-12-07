@@ -13,9 +13,11 @@ property RecordCount: Integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // RecordCount gets or sets the map's mutable total of view insertions retained after engine cancellation bookkeeping.
   if Map <> nil then
     Value := Map.RecordCount
   else
@@ -28,6 +30,7 @@ end;
 `RecordCount` gets or sets the map's mutable total of view insertions retained after engine cancellation bookkeeping.
 
 ### Additional Technical Info
+
 `RecordCount` is the map-level total maintained while Velox inserts records into all mapped destination views. It is reset to zero for a normal execution, incremented on each view insert and decremented when the engine cancels that pending record through its matching cancellation path.
 
 Both accessors operate directly on the backing Integer. A write does not insert, cancel, save or recount data, and it is not persisted as map configuration.

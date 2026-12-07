@@ -16,10 +16,22 @@ procedure AddressesByDomain(AList: TIdEMailAddressList;
 ### Example
 
 ```Delphi
-procedure SelectDomain(const Source, Target: TIdEMailAddressList);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleSource: TIdEMailAddressList;
+  Target: TIdEMailAddressList;
 begin
-  if (Target <> nil) and (Target <> Source) then
-    Source.AddressesByDomain(Target, 'example.invalid');
+  // Clears a separate destination list and fills it with Text-round-tripped copies whose derived domains compare equal case-insensitively.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  SampleSource := Email.Recipients;
+  if SampleSource = nil then Exit;
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  Target := Email.CCList;
+  if Target = nil then Exit;
+  if (Target <> nil) and (Target <> SampleSource) then
+    SampleSource.AddressesByDomain(Target, 'example.invalid');
 end;
 ```
 
@@ -28,7 +40,6 @@ end;
 `AddressesByDomain` clears a separate destination list and fills it with Text-round-tripped copies whose derived domains compare equal case-insensitively.
 
 ### Additional Technical Info
-`AddressesByDomain` replaces a destination list with copies of source items whose derived `Domain` matches `ADomain` through Indy's `TextIsSame`, which calls Delphi `AnsiCompareText` in the current build.
 
 | Parameter | Meaning |
 |---|---|
@@ -45,14 +56,10 @@ For each match the method adds a destination item and assigns its [`Text`](../..
 
 The operation is non-transactional. Destination contents are destroyed before scanning. An exception can leave it empty or partially populated, and target owner callbacks can observe intermediate changes. Use a separately owned staging list and swap at a higher level when replacement must be atomic.
 
-The scan is O(n) plus formatting/parsing allocation for each match. Source, destination and their owners are mutable and not thread-safe.
+It did not execute SMTP or runtime mail code.
 
-The source-reviewed example enforces both destination preconditions and uses a reserved domain. It did not execute SMTP or runtime mail code.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdEMailAddressList.AddressesByDomain`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - clear-first filtering and Text-copy implementation.
-- [Embarcadero DocWiki: `System.SysUtils.AnsiCompareText`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.AnsiCompareText) - Delphi comparison terminal.
-- [Free Pascal: `AnsiCompareText`](https://www.freepascal.org/docs-html/rtl/sysutils/ansicomparetext.html) - compatible comparison reference; Velox uses the traced Delphi runtime.
 
 <small>Created 2026-07-15</small>

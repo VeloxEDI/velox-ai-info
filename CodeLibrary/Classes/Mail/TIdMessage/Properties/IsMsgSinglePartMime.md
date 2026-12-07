@@ -15,10 +15,11 @@ property IsMsgSinglePartMime: Boolean read write;
 ### Example
 
 ```Delphi
-procedure InspectGeneratedLayout(var Value: Variant);
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Exposes derived single-entity processing state that generation and receive logic overwrite, including encoded plain-text bodies despite the property name.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 `IsMsgSinglePartMime` exposes derived single-entity processing state that generation and receive logic overwrite, including encoded plain-text bodies despite the property name.
 
 ### Additional Technical Info
+
 `IsMsgSinglePartMime` is internal layout/decoder state exposed as a writable Boolean. Treat it as derived and observational rather than configuration.
 
 [`GenerateHeader`](../Methods/GenerateHeader.md) overwrites it with `True` only when [`Encoding`](Encoding.md) is `meMIME`, [`MessageParts`](MessageParts.md) has exactly one item, and [`Body`](Body.md) is empty under Indy's whitespace-only test. Normal send/save calls GenerateHeader immediately before body output, so a script's earlier manual assignment is discarded.
@@ -42,9 +44,9 @@ Receive logic overloads the flag more broadly. It sets it true for the decoder b
 
 [`ClearHeader`](../Methods/ClearHeader.md) resets the flag false. [`NoDecode`](NoDecode.md) avoids the decoder branch, and [`NoEncode`](NoEncode.md) bypasses generation/body layout and does not use it. Direct writes can only influence native paths that consume state without first recalculating it; those paths are not exposed as a safe script contract.
 
-Calling GenerateHeader solely to inspect the value also mutates many other message fields, including Encoding, boundaries, headers and some part/address state. The example is illustrative and source-reviewed; it was not executed.
+Calling GenerateHeader solely to inspect the value also mutates many other message fields, including Encoding, boundaries, headers and some part/address state.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - generation formula and reset.
 - [Indy upstream: `IdMessageClient.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - send framing and overloaded receive assignment.

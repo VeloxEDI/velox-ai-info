@@ -13,10 +13,12 @@ TvxVariableList = class(TvxThreadList)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var WorkVar: TvxVariable;
 begin
+  // Owns a thread-protected lazy cache of named variables used by Globals, Locals, Settings and AzureSecrets.
   WorkVar := Locals['BatchReference'];
   WorkVar.AsString := 'EXAMPLE';
   Value := WorkVar.AsString;
@@ -36,7 +38,8 @@ Do not retain a variable or its dataset across these operations, and never clear
 Code matching is case-insensitive. Repeated access does not refresh the source value; remove the variable first when a reload is required.
 
 ### Additional Technical Info
-`TvxVariableList` owns a lazy case-insensitive cache of [`TvxVariable`](TvxVariable.md) objects. It is the script-visible class used by Globals, Locals, Settings and inherited by AzureSecrets; each host determines the list's scope and initial-value source.
+
+`TvxVariableList` owns a lazy case-insensitive cache of [`TvxVariable`](TvxVariable.md) objects. It is the class used by Globals, Locals, Settings and inherited by AzureSecrets; each host determines the list's scope and initial-value source.
 
 Scripts do not construct or free these lists. Globals and Settings are process singletons, AzureSecrets is process-global, and Locals belongs to the current action context.
 

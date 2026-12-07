@@ -18,6 +18,7 @@ Function RemoveReadOnly( const FileName : string) : Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -49,18 +50,17 @@ end;
 
 **Errors**
 
-Ordinary query and attribute-setting errors are not raised or exposed. Unexpected runtime failures can propagate.
+Ordinary query and attribute-setting errors are not raised or exposed.
 
 **Usage notes**
 
 Use a literal verified path. If preserving hidden/archive/system or other flags matters, this helper is unsuitable; use an operation that reads the current bit set and clears only read-only with checked error handling.
 
 ### Additional Technical Info
+
 `RemoveReadOnly` returns `True` immediately when [`FileIsReadOnly`](FileIsReadOnly.md) returns false. If that query finds a read-only entry, Velox calls Windows `SetFileAttributesW(FileName, FILE_ATTRIBUTE_NORMAL)`, ignores the API return value, and reports whether a second query no longer sees read-only.
 
-The example is fictional, source-reviewed and was not executed by the documentation workflow. A real call changes file-system attributes.
-
-**Implementation**
+A real call changes file-system attributes.
 
 The function does not read and preserve the existing attribute bit set. `FILE_ATTRIBUTE_NORMAL` is value `$80` and is valid only by itself, so a successful call replaces supported attributes with “normal” rather than clearing only `FILE_ATTRIBUTE_READONLY`.
 
@@ -76,22 +76,15 @@ The function does not read and preserve the existing attribute bit set. `FILE_AT
 
 Can replace the target's supported Windows attribute set with `FILE_ATTRIBUTE_NORMAL`.
 
-**Performance and concurrency**
-
-One search when no read-only match is seen; otherwise two searches plus an attribute update. Remote storage can block, and concurrent attribute/path changes can invalidate the conclusion.
-
 **Related entries**
 
 - [`FileIsReadOnly`](FileIsReadOnly.md) defines the wildcard and false-on-query-error behavior inherited here.
 - [`vxDeleteFile`](vxDeleteFile.md) requires read-only to be removed before Windows can delete a read-only file.
 - [`FileLocked`](FileLocked.md) tests one access/share mode, not attributes.
 
-**External references**
+**Further reading**
 
 - [Microsoft `SetFileAttributesW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileattributesw) - exact operating-system terminal.
 - [Microsoft file attribute constants](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants) - defines `FILE_ATTRIBUTE_NORMAL` and its standalone requirement.
-- [Free Pascal `FileSetAttr`](https://www.freepascal.org/docs-html/rtl/sysutils/filesetattr.html) - compatible attribute-setting context only; Velox calls Win32 directly and discards its result.
-
-No applicable same-symbol Embarcadero core routine is called by this Velox wrapper.
 
 <small>Created 2026-07-15</small>

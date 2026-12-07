@@ -15,12 +15,17 @@ procedure New;
 ### Example
 
 ```Delphi
-procedure StartNewDocument(Xml: TNativeXML);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleXml: TNativeXML;
 begin
-  if Xml = nil then Exit;
+  // New permanently enables a default UTF-8 declaration flag and destructively rebuilds the document while preserving output encoding state.
+  SampleXml := XML;
+  if SampleXml = nil then Exit;
+  if SampleXml = nil then Exit;
 
-  Xml.New;
-  Xml.Root.Name := 'Envelope';
+  SampleXml.New;
+  SampleXml.Root.Name := 'Envelope';
 end;
 ```
 
@@ -29,6 +34,7 @@ end;
 `New` permanently enables a default UTF-8 declaration flag and destructively rebuilds the document while preserving output encoding state.
 
 ### Additional Technical Info
+
 `New` sets the document's persistent `HasDeclaration` flag to true and calls [`Clear`](Clear.md). It destroys all current nodes, clears the symbol table, and recreates a default XML declaration plus the configured root (an unnamed element for the exposed constructor).
 
 The flag change is persistent. Later Clear calls continue recreating the declaration. The scripting surface does not expose the native overload that chooses declaration/doctype flags, so there is no corresponding script method to turn the declaration flag off again on the same object.
@@ -43,9 +49,7 @@ For unrelated output after a parsed document, create a fresh TNativeXML instead 
 
 New is destructive and nontransactional. Allocation failure while recreating nodes can leave incomplete state. [`IsEmpty`](IsEmpty.md) returns true after a normal call until the unnamed root is populated.
 
-The example is source-reviewed only; no document was reset.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream New/Clear implementation lineage.
 - [W3C XML encoding declaration](https://www.w3.org/TR/xml/#NT-EncodingDecl) - required agreement between declaration and entity encoding.

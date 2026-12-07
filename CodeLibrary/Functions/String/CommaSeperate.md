@@ -18,6 +18,7 @@ Procedure CommaSeperate(var Result: string; const aValue: string)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -44,9 +45,10 @@ end;
 There is no return value.
 
 ### Additional Technical Info
+
 `CommaSeperate` appends `aValue` to the mutable `Result` string. If `Result` is empty, it becomes `aValue`. Otherwise the procedure replaces it with its previous value, followed by the literal characters comma-space (`, `), followed by `aValue`.
 
-The public function name is misspelled as `Seperate`; scripts must retain that exact spelling. The example is fictional and source-reviewed only.
+The public function name is misspelled as `Seperate`; scripts must retain that exact spelling.
 
 **Blank-value behaviour**
 

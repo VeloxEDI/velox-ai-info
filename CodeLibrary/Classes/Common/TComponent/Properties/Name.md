@@ -15,10 +15,21 @@ property Name: string read write;
 ### Example
 
 ```Delphi
-function FindNamedChild(const Container: TComponent;
-  const ChildName: string): TComponent;
+procedure ScriptEvent(var Value: variant);
+var
+  Container: TComponent;
+  ChildName: string;
+  FoundItem: TComponent;
 begin
-  Result := Container.FindComponent(ChildName);
+  // Name reads or assigns a validated component identifier that must be unique within its immediate owner.
+  Container := TComponent.Create(nil);
+  try
+    ChildName := 'Ready';
+    FoundItem := Container.FindComponent(ChildName);
+    Value := FoundItem <> nil;
+  finally
+    Container.Free;
+  end;
 end;
 ```
 
@@ -42,34 +53,18 @@ Read/write `string`. Empty is allowed. Non-empty values must be valid Velox iden
 Invalid identifiers and duplicate sibling names raise `EComponentError`. A nil receiver fails. Owner/designer validation can raise additional errors.
 
 ### Additional Technical Info
-`Name` is a script-visible property declared on hidden ancestor `TComponent`. Visible descendant classes inherit it even though `Classes/Common` is intentionally omitted from the Velox and Docusaurus Code Library menus.
 
-`Name` is the component's Delphi identifier-style name used by owner lookup and native streaming/reference mechanisms. It is not a display label, file name or globally unique Velox module name.
+`Name` is a property declared on hidden ancestor `TComponent`. Visible descendant classes inherit it even though `Classes/Common` is intentionally omitted from the Velox and Docusaurus Code Library menus.
 
-**Implementation trace**
-
-Studio 37.0 accepts empty text or validates non-empty text with `IsValidIdent`. It asks the owner to enforce case-insensitive sibling uniqueness, updates native references, changes the stored name and maintains any owner's sorted lookup cache.
+`Name` is the component's Object Pascal identifier-style name used by owner lookup and native streaming/reference mechanisms. It is not a display label, file name or globally unique Velox module name.
 
 **Side effects and ownership**
 
 Writing can mutate owner lookup caches and native references. It does not rename a Velox file/module unless the concrete descendant explicitly maps those concepts.
 
-**Performance and concurrency**
-
-Read is O(1); rename can update/search owner structures. Not safe for concurrent lookup/mutation.
-
-**Remarks**
-
-This entry describes the installed Delphi Studio 37.0 terminal reached by the Velox-modified PascalScript registration. Free Pascal is linked for compatible Object Pascal context; where implementations differ, the traced Delphi behaviour above is authoritative. The example is source-reviewed and non-destructive except where the named operation is inherently destructive.
-
 **Related entries**
 
 - [`FindComponent`](../Methods/FindComponent.md) performs the immediate case-insensitive lookup.
 - [`Owner`](Owner.md) defines uniqueness scope.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.Classes.TComponent.Name`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TComponent.Name)
-- [Free Pascal: `TComponent.Name`](https://www.freepascal.org/docs-html/rtl/classes/tcomponent.name.html)
 
 <small>Created 2026-07-15</small>

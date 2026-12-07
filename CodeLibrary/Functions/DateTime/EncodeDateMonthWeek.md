@@ -20,6 +20,7 @@ Function EncodeDateMonthWeek(const AYear, AMonth, AWeekOfMonth,
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -47,16 +48,13 @@ The selected weekday at midnight. The returned calendar month may differ from `A
 
 **Errors**
 
-An invalid year, month, week number or weekday raises `EConvertError`. The exception propagates into the script.
+An invalid year, month, week number or weekday raises `EConvertError`.
 
 ### Additional Technical Info
+
 `EncodeDateMonthWeek` converts ISO-style month-week fields into a date. A month week starts on Monday, and week 1 is the first week containing at least four days of the named month. Consequently, the result can fall in an adjacent calendar month.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.EncodeDateMonthWeek`. Validation checks only the broad year/month/week/weekday ranges. The implementation encodes the first of `AMonth`, finds its Monday-based weekday, calculates an offset from `(AWeekOfMonth - 1) * 7 + ADayOfWeek - 1`, then shifts that offset according to the ISO four-day ownership rule.
+The implementation encodes the first of `AMonth`, finds its Monday-based weekday, calculates an offset from `(AWeekOfMonth - 1) * 7 + ADayOfWeek - 1`, then shifts that offset according to the ISO four-day ownership rule.
 
 **Edge cases and quirks**
 
@@ -65,24 +63,10 @@ The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.EncodeDateM
 - Broad validation permits every combination of week `1..5` and weekday `1..7`. The calculated date is not required to remain inside `AMonth`; that is part of this function's design.
 - The script exposes all four parameters and no defaults.
 - The result has millisecond value zero and carries no timezone.
-- Free Pascal offers a compatible routine, but dialect-specific validation and edge calculation should not be assumed identical beyond the documented contract.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant bounded calendar arithmetic with no allocation or shared state.
 
 **Related entries**
 
 - [`DecodeDateMonthWeek`](DecodeDateMonthWeek.md) returns the ISO month-week fields for a date.
 - [`EncodeDayOfWeekInMonth`](EncodeDayOfWeekInMonth.md) selects the nth literal weekday occurrence inside a month.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.EncodeDateMonthWeek`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.EncodeDateMonthWeek)
-- [Free Pascal `EncodeDateMonthWeek`](https://www.freepascal.org/docs-html/rtl/dateutils/encodedatemonthweek.html)
 
 <small>Created 2026-07-15</small>

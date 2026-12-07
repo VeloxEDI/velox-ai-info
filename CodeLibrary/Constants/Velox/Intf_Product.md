@@ -18,9 +18,11 @@ Intf_Product = 22
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Identifies the Product reference interface by its fixed Interface.Num value 22 for scripts, database references and Velox numeric tags.
   if DATA_Interface['Num'].AsInteger = Intf_Product then
     Value := Intf_Product_String;
 end;
@@ -42,15 +44,12 @@ end;
 | Fresh-build default | `Active = 0`; `IsConfigured = 0` |
 
 ### Additional Technical Info
-`Intf_Product` is the script-visible `LongInt` identifier for the Product reference interface. Its fixed value is `22`, the current `Interface.Num` primary key paired with code `Product`.
+
+`Intf_Product` is the `LongInt` identifier for the Product reference interface. Its fixed value is `22`, the current `Interface.Num` primary key paired with code `Product`.
 
 Use it where Velox explicitly expects an interface number or `InterfaceNum`. It identifies a reference-data category; it does not execute a module or load that category's records.
 
-#### Implementation
-
-`vxVeloxEDI.pas` declares this value, `uPSI_vxVeloxEDI.pas` registers it as a PascalScript `LongInt`, and the fresh-build database seeds the same key/code pair.
-
-`InitVeloxConstMap` also inserts `Intf_Product` into the case-insensitive numeric tag dictionary. Configuration processed by `ProcessVeloxTags` can therefore replace `<!Intf_Product!>` with the unquoted decimal text `22`.
+Configuration processed by `ProcessVeloxTags` can therefore replace `<!Intf_Product!>` with the unquoted decimal text `22`.
 
 #### Behaviour
 
@@ -76,10 +75,6 @@ Reading or comparing the constant has no side effects. A downstream lookup or da
 
 The constant cannot fail. Consumers can fail when the deployed interface row is missing, inaccessible, inactive or not accepted for that operation. An unknown numeric tag name raises an invalid-tag exception.
 
-#### Performance and concurrency
-
-Constant access and tag lookup are constant-time and thread-safe. Database configuration and category data remain mutable shared state and may require an explicit query/transaction for a consistent decision.
-
 #### Remarks
 
 Prefer `Intf_Product` over the literal `22`. The name preserves the reference-category meaning and avoids confusing this key with unrelated identifiers that reuse the same number.
@@ -89,9 +84,5 @@ Prefer `Intf_Product` over the literal `22`. The name preserves the reference-ca
 - [`Intf_Product_String`](./Intf_Product_String.md) — exact String code for this interface.
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — expands the supported numeric tag name.
-
-#### External references
-
-No Delphi or Free Pascal equivalent applies. This identifier and its database meaning are Velox-owned.
 
 <small>Created 2026-07-15</small>

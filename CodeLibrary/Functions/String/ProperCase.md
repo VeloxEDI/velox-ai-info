@@ -18,6 +18,7 @@ Function ProperCase( const aString : String; const aAllLower : TStringArray; con
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -63,35 +64,25 @@ The transformed words separated by single spaces. Empty or whitespace-only input
 - It allocates a new result and does not mutate the input or arrays.
 
 ### Additional Technical Info
-`ProperCase` lowercases each space-delimited token, optionally keeps selected words lower case, converts selected tokens entirely to upper case, and otherwise uppercases the first ASCII letter it can find. It then joins the tokens with one ordinary space.
 
-The example is fictional and source-reviewed only.
+`ProperCase` lowercases each space-delimited token, optionally keeps selected words lower case, converts selected tokens entirely to upper case, and otherwise uppercases the first ASCII letter it can find. It then joins the tokens with one ordinary space.
 
 **Rule precedence**
 
 For each token, Velox performs these operations:
 
-1. apply Delphi `AnsiLowerCase` using the current locale;
+1. apply `AnsiLowerCase` using the current locale;
 2. if the lowercased token exactly equals an `aAllUpper` entry, uppercase the complete token and stop;
 3. if the token is not forced and equals an `aAllLower` entry, keep it lower case and stop; and
 4. scan from left to right and uppercase the first character in the ASCII range `a` through `z`.
 
 The first and last token are always forced. A middle token is forced only when the preceding **original** token exactly equals an `aLowerOverrides` entry.
 
-**Performance and concurrency**
-
-Each token is compared linearly with both applicable rule arrays. Large rule sets and many tokens produce proportional repeated comparisons. Locale-aware casing reads the process/host locale but does not mutate shared state.
+Large rule sets and many tokens produce proportional repeated comparisons.
 
 **Related entries**
 
 - [`SplitString`](SplitString.md) - the exact tokeniser used internally.
 - [`TitleCase`](TitleCase.md) - calls `ProperCase` with Velox's fixed English-oriented rule arrays.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.AnsiLowerCase`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.AnsiLowerCase)
-- [Embarcadero DocWiki: `System.SysUtils.AnsiUpperCase`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.AnsiUpperCase)
-- [Free Pascal: `AnsiLowerCase`](https://www.freepascal.org/docs-html/rtl/sysutils/ansilowercase.html) - compatibility context; Velox runs the Delphi RTL.
-- [Free Pascal: `AnsiUpperCase`](https://www.freepascal.org/docs-html/rtl/sysutils/ansiuppercase.html) - compatibility context; Velox runs the Delphi RTL.
 
 <small>Created 2026-07-15</small>

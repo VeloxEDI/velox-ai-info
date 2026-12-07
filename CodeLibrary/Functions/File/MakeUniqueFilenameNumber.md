@@ -19,6 +19,7 @@ Function MakeUniqueFilenameNumber( const aFilename : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -57,11 +58,10 @@ File-existence checks can be affected by access restrictions and files being cre
 Use when human-readable sequential alternatives are preferred and collision races are handled by the later file-creation operation. Use GUID suffixes when avoiding long sequential scans matters.
 
 ### Additional Technical Info
+
 `MakeUniqueFilenameNumber` returns `aFilename` unchanged when it does not currently identify a file. When it exists, the function tests numeric suffixes beginning at 2 and returns the first candidate for which [`FileExists`](FileExists.md) is false.
 
-The example uses a fictional path and was not executed by the documentation workflow. The returned path is not created or reserved.
-
-**Implementation**
+The returned path is not created or reserved.
 
 After an initial `FileExists`, the Velox implementation splits the path/name/final extension. It removes the extension from the base, sets an `Integer` counter to 2, builds `lPath + lFilename + IntToStr(i) + lExt`, increments the counter, and repeats while the candidate exists.
 
@@ -79,19 +79,10 @@ After an initial `FileExists`, the Velox implementation splits the path/name/fin
 
 No persistent change. It performs one or more file-system existence queries.
 
-**Performance and concurrency**
-
-Cost is linear in the number of occupied candidates, with one file-system query per candidate. There is no locking or atomic create, so it is unsafe as a concurrency allocator.
-
 **Related entries**
 
 - [`MakeUniqueFilename`](MakeUniqueFilename.md) uses a GUID suffix after one occupied preferred name.
 - [`AppendIdFilename`](AppendIdFilename.md) always inserts a GUID without checking storage.
 - [`FileExists`](FileExists.md) defines the query semantics and race boundary.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.FileExists`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FileExists)
-- [Free Pascal `FileExists`](https://www.freepascal.org/docs-html/rtl/sysutils/fileexists.html) - compatible query context; the starting value and concatenation sequence are Velox-owned.
 
 <small>Created 2026-07-15</small>

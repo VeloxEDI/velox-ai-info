@@ -19,12 +19,14 @@ function SendEmailCC(const aTo, aCC, aBCC, aFrom, aFromName, aSubject, aMessageH
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Attachments: array of string;
   Sent: Boolean;
 begin
+  // Builds and sends an HTML email through Velox's configured email service with To, CC, BCC, sender and optional attachment inputs.
   SetLength(Attachments, 1);
   Attachments[0] := 'C:\VeloxExamples\sample.txt';
 
@@ -71,21 +73,16 @@ end;
 `False` is returned when email sending is inactive, when non-relay mode has no SMTP host, or when the resulting sender address is empty. Other failures commonly raise instead of returning `False`.
 
 ### Additional Technical Info
+
 `SendEmailCC` constructs one HTML email with explicit To, CC, BCC and sender inputs, optionally adds files, and sends it synchronously through the email path selected in Velox General Setup. It is the terminal scripting wrapper used by `SendEmail` and `SendEmailTo`.
 
-The addresses and path in the example are fictional. Do not run the example until recipients, `OverrideEmail`, SMTP/relay settings and attachment paths have been reviewed in a controlled environment: a configured override can replace even a reserved example recipient with a real address. The example is source-reviewed and was not executed by the documentation workflow.
+The addresses and path in the example are fictional. Do not run the example until recipients, `OverrideEmail`, SMTP/relay settings and attachment paths have been reviewed in a controlled environment: a configured override can replace even a reserved example recipient with a real address.
 
-**Implementation**
+The wrapper creates a new `TvxEmail` owned by the current scripter, then:
 
-The script registration binds this identifier to `TvxScripter.SendEmailCC`. The wrapper creates a new `TvxEmail` owned by the current scripter, then:
-
-1. snapshots current General Setup email, authentication, certificate and routing settings under the setup lock;
 2. applies `aFrom` and `aFromName` field-by-field, retaining a configured value for each blank argument;
-3. passes To, CC and BCC list text to the message's Indy address-list objects;
 4. assigns the subject and, when non-empty, creates an HTML MIME part from `aMessageHTML`;
 5. loops over the attachment array and calls `TvxEmail.AttachFile` for every non-empty element;
-6. calls `TvxEmail.Send`; and
-7. frees the complete email/message/SMTP object graph in a `finally` block.
 
 `TvxEmail.Send` first checks `SMTPActive`. If To is empty, it attempts to add `AdminEmail`. If `OverrideEmail` is non-empty, it clears To, CC and BCC and replaces them with the override list. It validates the non-relay host and sender, supplies the configured default body when no explicit body was set, and then either connects/sends/disconnects a `TIdSMTP` client or invokes `TIdSMTPRelay` for direct relay delivery.
 
@@ -102,7 +99,7 @@ The script registration binds this identifier to `TvxScripter.SendEmailCC`. The 
 
 - Recipient strings are not passed through `IsEmailValid`. Their accepted list syntax and any parse exception come from the shipped Indy address-list implementation.
 - If both `aTo` and the configured `AdminEmail` are empty, the wrapper does not stop after the fallback attempt. The downstream send can raise because no usable recipient exists.
-- `AttachFile` first checks `FileExists`, catches every attachment-construction exception and returns `nil`; `SendEmailCC` ignores that result. A missing, inaccessible, raced or otherwise rejected file can therefore be omitted while the overall function still returns `True`.
+- `AttachFile` first checks [`FileExists`](../File/FileExists.md), catches every attachment-construction exception and returns `nil`; `SendEmailCC` ignores that result. A missing, inaccessible, raced or otherwise rejected file can therefore be omitted while the overall function still returns `True`.
 - A non-empty attachment can disappear or change between the initial existence check and MIME encoding. The helper does not provide a stable file snapshot or attachment manifest.
 - An empty explicit HTML string does not mark the body as set. If the configured default body is also empty, the wrapper still proceeds with an empty/default Indy message body.
 - General Setup’s peer-verification settings configure the email TLS handler. Its callback accepts successful library preverification and logs a rejected chain with its depth and error.
@@ -119,15 +116,10 @@ Reads General Setup, certificate/key files and nominated attachment files under 
 
 - Inactive sending, missing non-relay SMTP host and empty sender are logged and return `False`.
 - Attachment-file failures are swallowed and are not reflected in the Boolean result.
-- Address parsing, setup/object construction, DNS, certificate/key loading, authentication, OAuth/SMTP, network, MIME encoding and allocation exceptions are not caught by the scripting wrapper and propagate to the script. The helper performs no retry.
-- The OAuth token callback logs token acquisition failures and can leave authentication without a usable access token; a later connection/authentication failure can then propagate.
+The helper performs no retry.
 - Direct relay can raise a generated error when its retained failure flag is set after the send call.
 
-**Performance and concurrency**
-
-The call is synchronous and can block on file access, DNS, OAuth, connection, authentication and server response. It creates independent email, message and SMTP/relay objects for each invocation and snapshots setup values under a lock, so it does not share an Indy message object between calls.
-
-All attachments and the encoded message contribute to memory and network cost. The attached connection intercept also assembles sent/received protocol text in memory for the lifetime of the object, which can duplicate large encoded message content. There is no size limit, timeout or retry policy exposed by this scripting declaration. Concurrent calls can independently send duplicate messages and can observe different setup snapshots or changing attachment files.
+The attached connection intercept also assembles sent/received protocol text in memory for the lifetime of the object, which can duplicate large encoded message content. There is no size limit, timeout or retry policy exposed by this scripting declaration.
 
 **Remarks**
 

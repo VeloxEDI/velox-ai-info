@@ -15,12 +15,15 @@ TvxChars = set of Char
 ### Example
 
 ```Delphi
-function IsAsciiDigits(const Value: String): Boolean;
+procedure ScriptEvent(var Value: variant);
 var
   Digits: TvxChars;
+  SampleValue: String;
 begin
+  // TvxChars defines an 8-bit character membership set for Velox removal and validation string helpers.
+  SampleValue := 'Ready';
   Digits := ['0'..'9'];
-  Result := StringContainsOnly(Value, Digits);
+  Value := StringContainsOnly(SampleValue, Digits);
 end;
 ```
 
@@ -44,16 +47,12 @@ Do not assume a visually similar Unicode character matches an ASCII member. Norm
 If embedded NUL or non-ASCII input is possible, reject it before using these helpers or use a function with an explicit Unicode/string-length contract.
 
 ### Additional Technical Info
-`TvxChars` is registered by the Velox common-string importer for [`RemoveChars2`](../../Functions/String/RemoveChars2.md) and [`StringContainsOnly`](../../Functions/String/StringContainsOnly.md). It is a fixed membership set over the public PascalScript [`Char`](../DataTypes/Char.md) domain.
+
+`TvxChars` is registered by the Velox common-string importer for [`RemoveChars2`](../../Functions/String/RemoveChars2.md) and [`StringContainsOnly`](../../Functions/String/StringContainsOnly.md). It is a fixed membership set over the public Velox Scripting [`Char`](../DataTypes/Char.md) domain.
 
 **Related Code Library entries**
 
 - [Char](../DataTypes/Char.md) - the current 8-bit script character boundary.
 - [Sets](../Sets.md) - constructors, ranges and membership operations.
-
-**External references**
-
-- [Embarcadero structured types](https://docwiki.embarcadero.com/RADStudio/Athens/en/Structured_Types_%28Delphi%29) - Delphi set construction and membership.
-- [Free Pascal set types](https://www.freepascal.org/docs-html/ref/refsu16.html) - compatible 0..255 ordinal-domain limit.
 
 <small>Created 2026-07-15</small>

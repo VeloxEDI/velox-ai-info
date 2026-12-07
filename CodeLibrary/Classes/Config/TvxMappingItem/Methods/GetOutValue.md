@@ -13,10 +13,12 @@ function GetOutValue(const aInValue: string): string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var CountryMap: TvxMappingItem;
 begin
+  // GetOutValue performs a live forward lookup from a mapping's unique input key to its stored output text.
   CountryMap := Mappings['CountryCode'];
   if CountryMap.MapNum > 0 then
     Value := CountryMap.GetOutValue('NZ')
@@ -41,13 +43,12 @@ end;
 - On a caught query error: no distinct error value; the managed string result is left at its empty/default value and a warning is logged.
 
 ### Additional Technical Info
+
 `GetOutValue` performs the normal forward translation for one mapping input.
 
-**Implementation**
+Velox creates a new query on the system connection and selects OutValue by the cached MapNum and supplied input. The query is opened, the first field is read if present, then the query is closed/freed.
 
-Velox creates a new query on the system connection and selects OutValue by the cached MapNum and supplied input. The table primary key `(MappingNum, InValue)` permits at most one matching input row, so a valid database state has one result. The query is opened, the first field is read if present, then the query is closed/freed.
-
-Every call is live synchronous database I/O. The returned value is not retained in the `TvxMappingItem` cache.
+The returned value is not retained in the `TvxMappingItem` cache.
 
 **Edge cases and quirks**
 

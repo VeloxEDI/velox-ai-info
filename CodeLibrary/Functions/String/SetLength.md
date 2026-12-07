@@ -1,6 +1,6 @@
 ---
 title: "SetLength"
-description: "Resizes a mutable PascalScript ANSI string through hidden compiler-injected arguments."
+description: "Call SetLength(S, NewLength) to resize a writable AnsiString."
 sidebar_position: 52
 classification: public
 status: review-required
@@ -18,6 +18,7 @@ procedure SetLength;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -33,7 +34,7 @@ end;
 
 Call `SetLength(S, NewLength)` to resize a writable `AnsiString`. Shrinking removes the suffix, while zero or a negative length clears the string.
 
-This entry does not accept the normal Unicode `String` type or dynamic arrays in current Velox. Declare `AnsiString` explicitly when it is required, and use [`SetArrayLength`](../Arrays/SetArrayLength.md) for arrays.
+This entry does not accept the normal Unicode `String` type or dynamic arrays in Velox. Declare `AnsiString` explicitly when it is required, and use [`SetArrayLength`](../Arrays/SetArrayLength.md) for arrays.
 
 **Effective script syntax**
 
@@ -57,11 +58,8 @@ procedure SetLength(var S; NewLength: Integer);
 - Managed-string copy-on-write semantics prevent an ordinary shared string reference from being unintentionally resized as the same storage.
 
 ### Additional Technical Info
-`SetLength` changes the length of a mutable script `AnsiString`. The generated Code Library declaration is incomplete: the modified PascalScript compiler creates the required parameters programmatically. In the current Delphi build, an ordinary script `String` is `UnicodeString` and fails this entry's runtime type check.
 
-The example is fictional and source-reviewed only.
-
-**Generated declaration**
+`SetLength` changes the length of a mutable script `AnsiString`. The generated Code Library declaration is incomplete: the modified Velox Scripting compiler creates the required parameters programmatically. In the current Velox build, an ordinary script `String` is `UnicodeString` and fails this entry's runtime type check.
 
 **Important limitations**
 
@@ -69,15 +67,6 @@ The example is fictional and source-reviewed only.
 - The wrapper does not dispatch `WideString` or `UnicodeString` actual types as the modified `Length` function does. This includes the normal `String` type in the current build. Declare `AnsiString` explicitly when this intrinsic is required, and account for code-page conversion.
 - `S` must be a writable variable, not a literal, constant or expression.
 - Very large lengths can raise integer-overflow or memory-allocation exceptions.
-- A string extended with NUL/unspecified tail data can behave differently in pointer-based helpers even though Delphi `Length` reports the full allocation.
-
-**Performance and concurrency**
-
-Shrinking or extending a uniquely owned allocation may reallocate it; shared strings require a new allocation and prefix copy. The procedure mutates only the caller's variable and uses no Velox global state.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SetLength`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SetLength)
-- [Free Pascal: `System.SetLength`](https://www.freepascal.org/docs-html/rtl/system/setlength.html) - broader language compatibility reference; the Velox runtime deliberately exposes a narrower string-only dispatch here.
+- A string extended with NUL/unspecified tail data can behave differently in pointer-based helpers even though `Length` reports the full allocation.
 
 <small>Created 2026-07-15</small>

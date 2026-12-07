@@ -13,7 +13,7 @@ keywords:
   - execution-context
 ---
 
-Module classes represent configured Velox objects such as the current action, flow, map, data definition, connection, setup and logging context. Use this group when a variable or another class returns a Velox module instance and you need the exact script-visible members of that object.
+Module classes represent configured Velox objects such as the current action, flow, map, data definition, connection, setup and logging context. Use this group when a variable or another class returns a Velox module instance and you need the exact members of that object.
 
 ## Common tasks
 
@@ -26,7 +26,7 @@ Module classes represent configured Velox objects such as the current action, fl
 
 These are live mutable objects, not detached descriptions of Velox configuration. A read can reflect current execution state, and a write or method call can affect the current action, later steps, logging, I/O or persisted data according to the individual member contract.
 
-Velox normally constructs, loads and owns module instances. A script-visible class name does not prove that its constructor is registered. Unless a class page explicitly documents caller ownership, obtain the object from the current context or another documented property, do not call `Free`, and do not retain it beyond the owning execution.
+Velox normally constructs, loads and owns module instances. A class name does not prove that its constructor is registered. Unless a class page explicitly documents caller ownership, obtain the object from the current context or another documented property, do not call `Free`, and do not retain it beyond the owning execution.
 
 ## Availability and lifetime
 

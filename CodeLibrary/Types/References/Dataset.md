@@ -15,10 +15,15 @@ Dataset = TvxClientDataSet
 ### Example
 
 ```Delphi
-procedure ReadCustomer(const Source: Dataset; var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleSource: Dataset;
 begin
-  if Source.Find('CustomerCode', 'ABC') then
-    Value := Source['CustomerName'].AsString
+  SampleSource := DATA1;
+  // Prepare a working dataset with CustomerName as a field.
+  if not SampleSource.Active then Exit;
+  if SampleSource.Find('CustomerCode', 'ABC') then
+    Value := SampleSource['CustomerName'].AsString
   else
     Value := Null;
 end;
@@ -43,7 +48,8 @@ The object is an in-memory client-dataset instance. Assignment does not duplicat
 One instance is mutable and unsynchronised. Keep it within its owning action/thread, snapshot scalar values before calls that can navigate, and prefer business keys over transient record positions.
 
 ### Additional Technical Info
-`Dataset` is installed during every Velox script compilation with `AddTypeCopyN('Dataset', 'TvxClientDataSet')`. The modified PascalScript compiler resolves the target and creates a type link to it. This is compile-time identity: it is not a wrapper, subclass, dataset factory, packet conversion or copy operation.
+
+`Dataset` is installed during every Velox script compilation with `AddTypeCopyN('Dataset', 'TvxClientDataSet')`. The modified Velox Scripting compiler resolves the target and creates a type link to it. This is compile-time identity: it is not a wrapper, subclass, dataset factory, packet conversion or copy operation.
 
 The alias exposes exactly the [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) object reference accepted by the compiled function or property. All visible Velox-specific members, inherited dataset members, and their implementation quirks are unchanged.
 
@@ -51,10 +57,5 @@ The alias exposes exactly the [`TvxClientDataSet`](../../Classes/Data/TvxClientD
 
 - [TvxClientDataSet](../../Classes/Data/TvxClientDataSet.md) - complete public class behavior and ownership rules.
 - [Datasets guide](../../ScriptingGuide/Datasets.md) - dataset use within Velox scripts and flows.
-
-**External references**
-
-- [Embarcadero TClientDataSet](https://docwiki.embarcadero.com/Libraries/Florence/en/Datasnap.DBClient.TClientDataSet) - underlying Delphi client-dataset model.
-- [Free Pascal TDataSet](https://www.freepascal.org/docs-html/fcl/db/tdataset.html) - compatible generic dataset concepts; Velox executes its custom Delphi client-dataset descendant.
 
 <small>Created 2026-07-15</small>

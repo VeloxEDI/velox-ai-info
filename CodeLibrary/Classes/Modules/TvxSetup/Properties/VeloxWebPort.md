@@ -13,9 +13,11 @@ property VeloxWebPort: Integer read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // VeloxWebPort gets or sets the unvalidated port inserted into the computed Velox web administrator URL.
   if Setup <> nil then
     Value := Setup.VeloxWebPort
   else
@@ -28,6 +30,7 @@ end;
 `VeloxWebPort` gets or sets the unvalidated port inserted into the computed Velox web administrator URL.
 
 ### Additional Technical Info
+
 `VeloxWebPort` is the Integer port included in the Velox web-platform URL. New setup defaults it to `443`.
 
 The getter/setter lock Setup and directly use/store the value. [`VeloxWebUrl`](VeloxWebUrl.md) always renders it after a colon, including port 443.

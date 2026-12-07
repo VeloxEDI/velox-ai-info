@@ -13,11 +13,13 @@ procedure SaveToStream(Stream: TStream; Format: TDataPacketFormat)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Packet: TMemoryStream;
 begin
+  // SaveToStream serialises a complete Velox client-dataset packet at a caller-owned destination stream's current position.
   Packet := TMemoryStream.Create;
   try
     Packet.Size := 0;
@@ -27,6 +29,7 @@ begin
   finally
     Packet.Free;
   end;
+  // Uses a new memory stream and explicitly establishes replacement state.
 end;
 ```
 
@@ -54,21 +57,16 @@ A nil or non-writable destination, pending-edit validation, provider fetch, allo
 Velox uses `TStream.Write`, not `WriteBuffer`, and ignores the returned byte count. A stream dataset can therefore return a short write without an exception and the method will treat it as success, leaving a truncated packet. Check the resulting Position/Size or use a destination stream with exact-write failure semantics when integrity matters.
 
 ### Additional Technical Info
-`SaveToStream` serialises the client dataset as one complete MIDAS packet and writes it to an existing caller-owned stream at that stream's current position. It does not rewind, truncate, free or restore the destination.
 
-The example uses a new memory stream and explicitly establishes replacement state. It was source-reviewed without being run.
+`SaveToStream` serialises the client dataset as one complete MIDAS packet and writes it to an existing caller-owned stream at that stream's current position. It does not rewind, truncate, free or restore the destination.
 
 **Signature**
 
 The native format default is not present in the Velox script declaration; both arguments are mandatory.
 
-**Implementation**
+If the dataset is active, packet generation first calls `CheckBrowseMode`. If a provider is connected, is not at EOF, FetchOnDemand is enabled and PacketRecords is nonzero, the terminal fetches the remaining provider data before serialisation.
 
-The inherited method calls `WriteDataPacket(Stream, False, Format)`. With `WriteSize` false, the stream receives raw packet bytes with no leading length field.
-
-If the dataset is active, packet generation first calls `CheckBrowseMode`. If a provider is connected, is not at EOF, FetchOnDemand is enabled and PacketRecords is nonzero, the terminal fetches the remaining provider data before serialisation. Normal Velox `TvxClientDataSet` construction disables FetchOnDemand and normal activation detaches its SQL provider, so the usual result is the complete current in-memory snapshot.
-
-The internal DSBase serialises the packet in the requested representation into a safe array. The method then calls `Stream.Write` once for the packet size and, on an ordinary active success, clears the temporary saved packet.
+The method then calls `Stream.Write` once for the packet size and, on an ordinary active success, clears the temporary saved packet.
 
 **Destination-position and reuse behaviour**
 
@@ -84,23 +82,10 @@ For deterministic replacement, set both `Size := 0` and `Position := 0` before c
 
 `dfBinary` is the compact binary packet. `dfXML` is the MIDAS XML representation with escaped extended characters. `dfXMLUTF8` is the UTF-8 XML representation. These are client-dataset transport packets, not general-purpose CSV/JSON/XML exports.
 
-Free Pascal's TMemDataset has its own stream format and does not establish compatibility with these packets. The applicable Free Pascal references below cover only the shared `TStream.Write` contract.
-
-**Performance and concurrency**
-
-Time is linear in packet size. Peak memory includes the whole temporary serialised packet plus the active dataset; XML is generally larger and more CPU-intensive than binary. The method is unsynchronised, so do not mutate the dataset or destination concurrently.
-
 **Related entries**
 
 - [`SaveToFile`](SaveToFile.md) creates/truncates a file and delegates here.
 - [`LoadFromStream`](LoadFromStream.md) replaces a dataset from packet bytes at a source's current position.
 - [`TDataPacketFormat`](../../../../Types/Enumerations/TDataPacketFormat.md) defines the three script enum values.
-
-**External references**
-
-- [Embarcadero DocWiki: `TCustomClientDataSet.SaveToStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/Datasnap.DBClient.TCustomClientDataSet.SaveToStream) - the inherited packet writer registered by Velox.
-- [Embarcadero DocWiki: `TDataPacketFormat`](https://docwiki.embarcadero.com/Libraries/Athens/en/Datasnap.DBClient.TDataPacketFormat) - authoritative packet-format meanings.
-- [Embarcadero DocWiki: `TStream.Write`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Write) - establishes current-position and returned-byte-count behaviour.
-- [Free Pascal: `TStream.Write`](https://www.freepascal.org/docs-html/rtl/classes/tstream.write.html) - compatible stream write semantics, not packet-format compatibility.
 
 <small>Created 2026-07-15</small>

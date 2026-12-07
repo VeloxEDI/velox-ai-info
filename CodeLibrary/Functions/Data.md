@@ -52,10 +52,4 @@ The Boolean execution functions report whether their immediate implementation re
 
 Destination DB Connection modules can also have transactions disabled. In that configuration their Velox start, commit and rollback wrappers are no-ops. Test mode therefore cannot be assumed to roll back SQL executed through an immediate-completion helper when transactions are disabled.
 
-**Linked views and concurrency**
-
-`LinkDataView`, `GetLinkedData` and `GetDataViewforDataSet` all reuse one scripter-owned view and rebind it on later calls. `LinkedData` is different: it returns the active map context's current linked view. These are live, mutable objects, not snapshots, and must not be freed by scripts.
-
-Database connections, datasets and cached views belong to an executing Velox context. Do not share or retain them across concurrent executions or beyond the event that supplied them.
-
-<small>Created 2026-07-15</small>
+These are live, mutable objects, not snapshots, and must not be freed by scripts.

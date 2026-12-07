@@ -13,9 +13,11 @@ function ProcessXSDSchema: String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ProcessXSDSchema returns the configured XSD path after replacing only its default-directory token with Velox's application Schema folder.
   if Source <> nil then
     Value := Source.ProcessXSDSchema
   else
@@ -52,13 +54,10 @@ Consequently, a nonblank return value is not evidence that the schema exists, is
 - Configuration/schema-cache access is mutable and should not be raced across threads.
 
 ### Additional Technical Info
+
 `ProcessXSDSchema` resolves the File Definition's configured XML Schema Definition (XSD) path.
 
-**Implementation**
-
-The method copies the stored XSD string. When `<DEFAULTDIR>` is present (case-insensitive Velox tag matching), it replaces the token with the application's shared Schema path.
-
-No action-local, data-field or general/system tags are processed. The method does not validate XSD syntax, check that the result is a file, load/cache the schema, canonicalise a relative path or update FileType.
+When `<DEFAULTDIR>` is present (case-insensitive Velox tag matching), it replaces the token with the application's shared Schema path.
 
 **Related entries**
 

@@ -19,6 +19,7 @@ procedure RandomizeSeed(aSeed: Integer);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -42,9 +43,8 @@ end;
 Use this procedure only when a process-global deterministic sequence is acceptable. It is not an isolated per-Flow generator, so concurrent Flows or other scripts can consume or replace the state.
 
 ### Additional Technical Info
-`RandomizeSeed` directly assigns the supplied `Integer` to Delphi's global `RandSeed`. It no longer calls `System.Randomize`, so the supplied value remains the generator state until another random call advances it or another call reseeds it. The example is fictional and source-reviewed only.
 
-**Implementation**
+`RandomizeSeed` directly assigns the supplied `Integer` to global `RandSeed`. It no longer calls `System.Randomize`, so the supplied value remains the generator state until another random call advances it or another call reseeds it.
 
 ```Delphi
 System.RandSeed := aSeed;
@@ -64,11 +64,5 @@ System.RandSeed := aSeed;
 - [`Randomize`](Randomize.md) replaces the state using current timing.
 - [`Random`](Random.md) consumes the resulting global state.
 - [`RandomInt`](RandomInt.md) consumes the same state and adds distribution bias.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.RandSeed`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.RandSeed)
-- [Embarcadero DocWiki: `System.Randomize`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Randomize)
-- [Free Pascal: `System.Randomize`](https://www.freepascal.org/docs-html/rtl/system/randomize.html)
 
 <small>Created 2026-07-15</small>

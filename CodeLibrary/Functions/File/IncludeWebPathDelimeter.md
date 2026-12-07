@@ -19,6 +19,7 @@ Function IncludeWebPathDelimeter( const S : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -62,35 +63,16 @@ end;
 Use [`EnsureWebPathDelimiter`](EnsureWebPathDelimiter.md) when backslashes within the path must be converted. Parse complete URLs rather than passing queries/fragments through this whole-string helper.
 
 ### Additional Technical Info
+
 `IncludeWebPathDelimeter` ensures `/` at the end of a non-empty string, then prepends `/` unless the result already begins `/` or begins case-insensitive `'http'`.
 
-The public identifier is historically misspelled **Delimeter** and must be used exactly in scripts. The example is source-reviewed and was not executed by the documentation workflow.
+The public identifier is historically misspelled **Delimeter** and must be used exactly in scripts.
 
-**Implementation**
-
-The function first appends `/` if `S[Length(S)] <> '/'`. It then calls Delphi `TStringHelper.StartsWith` to test `/` case-sensitively and `'http'` case-insensitively; when neither matches, it prefixes `/`.
-
-**Side effects**
-
-None.
-
-**Errors**
-
-No normal content-dependent exception; conversion/allocation failures can propagate.
-
-**Performance and concurrency**
-
-Linear in result-copy length, with no mutable shared state.
+The function first appends `/` if `S[Length(S)] <> '/'`.
 
 **Related entries**
 
 - [`EnsureWebPathDelimiter`](EnsureWebPathDelimiter.md) converts internal backslashes before using these boundary rules.
 - [`IncludeCorrectPathDelimeter`](IncludeCorrectPathDelimeter.md) selects web or Windows trailing style but does not add a leading delimiter.
-
-**External references**
-
-- [Embarcadero `TStringHelper.StartsWith`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TStringHelper.StartsWith) - exact core prefix testing beneath the Velox-owned boundary rules.
-
-No applicable same-symbol Free Pascal function exists for this Velox-specific, historically misspelled helper.
 
 <small>Created 2026-07-15</small>

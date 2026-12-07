@@ -19,10 +19,15 @@ function UpperCase(S: String): String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := UpperCase('Velox EDI'); // VELOX EDI
+  // Use the text from the incoming record.
+  InputText := 'Velox EDI';
+  Value := UpperCase(InputText); // VELOX EDI
 end;
 ```
 
@@ -38,17 +43,15 @@ Returns an uppercase copy with ASCII-only mapping for normal String and UnicodeS
 | Result | `String` | Uppercase copy. Empty input returns empty. |
 
 ### Additional Technical Info
-`UpperCase` returns an uppercased copy and leaves the input unchanged. For the normal PascalScript `String` type in this build, it changes only ASCII `a` through `z` to `A` through `Z`; all other characters are retained unchanged.
 
-The example is fictional and source-reviewed only.
+`UpperCase` returns an uppercased copy and leaves the input unchanged. For the normal Velox Scripting `String` type in this build, it changes only ASCII `a` through `z` to `A` through `Z`; all other characters are retained unchanged.
 
 **Actual-type dispatch**
 
-This is modified PascalScript standard-function selector 10:
+This is modified Velox Scripting standard-function selector 10:
 
-- ANSI `String` uses PascalScript `FastUpperCase`, an explicit ASCII ordinal loop.
-- `UnicodeString` calls the installed Delphi `UpperCase`, which also maps only seven-bit ASCII `a`-`z` in this source version.
-- `WideString` calls Delphi `WideUpperCase`; on Windows this uses the current user locale, so international behavior can differ from the other two branches.
+- ANSI `String` uses Velox Scripting `FastUpperCase`, an explicit ASCII ordinal loop.
+- `UnicodeString` calls the `UpperCase`, which also maps only seven-bit ASCII `a`-`z` in this source version.
 
 The ordinary public `String` path is therefore deterministic for ASCII identifiers and does not uppercase accented or non-Latin letters. Do not assume full Unicode case folding. If locale-aware conversion is required for an ANSI script value, review [`AnsiUpperCase`](AnsiUpperCase.md), including its service-account locale and code-page limitations.
 
@@ -58,10 +61,5 @@ Case conversion alone is not safe canonicalisation for security identifiers or l
 
 - [`LowerCase`](LowerCase.md) - corresponding lowercasing behavior and the same actual-type distinction.
 - [`AnsiUpperCase`](AnsiUpperCase.md) - locale-aware ANSI conversion.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.UpperCase`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.UpperCase)
-- [Free Pascal: `SysUtils.UpperCase`](https://www.freepascal.org/docs-html/rtl/sysutils/uppercase.html)
 
 <small>Created 2026-07-15</small>

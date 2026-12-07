@@ -19,6 +19,7 @@ Function CoalesceString(const s1, s2: string): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -49,20 +50,17 @@ Both argument expressions are evaluated before selection. A function used to con
 
 **Errors**
 
-The body performs only a string comparison and assignment. Errors can still arise while arguments are evaluated or converted, or from allocation failures. Velox does not catch them.
+The body performs only a string comparison and assignment. Errors can still arise while arguments are evaluated or converted, or from allocation failures.
 
 **Usage notes**
 
 Use [`CoalesceEmpty`](CoalesceEmpty.md) when whitespace-only strings should select the fallback. Use [`IfNull`](IfNull.md) or an explicit Variant predicate when the input can genuinely be Null and its type must be retained.
 
 ### Additional Technical Info
+
 `CoalesceString` returns `s2` only when `s1 = ''` exactly; otherwise it returns `s1` unchanged. It does not trim whitespace, handle Variant Null or validate the content.
 
-The implementation is behaviorally identical to [`IfBlank`](IfBlank.md). The example is fictional, deterministic and source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-The `uPSI_vxCommonString` import registers a direct pointer to `vxCommonString.CoalesceString`. Its entire selection is:
+The implementation is behaviorally identical to [`IfBlank`](IfBlank.md).
 
 ```Delphi
 if s1 = '' then
@@ -71,13 +69,11 @@ else
   Result := s1;
 ```
 
-No Variant conversion, locale operation, allocation beyond normal string reference/result handling, or exception wrapper is added.
-
 **Edge cases**
 
 - `' '`, tabs, line breaks and other whitespace are nonempty and therefore returned unchanged.
 - `'0'`, `'False'` and punctuation are ordinary nonempty strings.
-- A typed `string` parameter cannot carry Variant Null. Passing a Variant requires PascalScript/Delphi to convert it before the function starts; Null or unsupported values can fail during that argument conversion.
+- A typed `string` parameter cannot carry Variant Null.
 - An empty `s2` is valid, so the result alone cannot reveal which branch was selected.
 - The function does not distinguish an intentionally empty first value from missing business data.
 - `s2` is eager rather than lazy; it cannot safely guard a failing expression.
@@ -85,10 +81,6 @@ No Variant conversion, locale operation, allocation beyond normal string referen
 **Side effects**
 
 None in the function. Argument expressions may have their own side effects before the call.
-
-**Performance and concurrency**
-
-Constant-time empty-string check and reference-counted string assignment. No shared mutable state and no locale dependence.
 
 **Related entries**
 

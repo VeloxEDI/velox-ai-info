@@ -17,6 +17,7 @@ Type_Company_String = 'Company'
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -41,15 +42,12 @@ end;
 | Issue helper result | `1020` |
 
 ### Additional Technical Info
-`Type_Company_String` is the canonical script-visible `String` for the **Company** party role. Its exact value is `Company`, paired with [`Type_Company`](./Type_Company.md) value `100`.
+
+`Type_Company_String` is the canonical `String` for the **Company** party role. Its exact value is `Company`, paired with [`Type_Company`](./Type_Company.md) value `100`.
 
 It identifies a party-role domain value. It does not find or create a party, add a `Party_Company` reference row, validate a relationship or grant access to party data.
 
-**Implementation**
-
-Velox declares and registers exact text `Company`. [`GetPartyTypeNum`](../../Functions/Velox/GetPartyTypeNum.md) compares it with Delphi `SameText` and returns `100`; [`GetPartyTypeCode`](../../Functions/Velox/GetPartyTypeCode.md) performs the reverse mapping. The String name is not in the tag map.
-
-Fresh-build VxData seeds `Party_Type` row `100` as `Company`, and `Party.TypeNum` references that domain. The role-specific reference table is `Party_Company`.
+[`GetPartyTypeNum`](../../Functions/Velox/GetPartyTypeNum.md) compares it with `SameText` and returns `100`; [`GetPartyTypeCode`](../../Functions/Velox/GetPartyTypeCode.md) performs the reverse mapping.
 
 [`GetReferenceTableForPartyType`](../../Functions/Velox/GetReferenceTableForPartyType.md) returns fixed text `Party_Company`. [`GetIssueForPartyType`](../../Functions/Velox/GetIssueForPartyType.md) returns integer `1020`. Their case statements use the numerically identical deprecated `Party_Company` label, so this preferred value selects the same branch.
 
@@ -75,15 +73,11 @@ Reading `Type_Company_String`, comparing it or using the converters/helpers has 
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`; helpers use their documented fallbacks. Persisting a role not present in `Party_Type` can fail a foreign key.
-
-**Performance and concurrency**
-
-This is immutable compiled metadata. Access and fixed-case conversion/helper lookup are constant-time for practical purposes and carry no shared mutable party state.
+Converter misses return `Null`; helpers use their documented fallbacks. Persisting a role not present in `Party_Type` can fail a foreign key.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. A returned table name is metadata, not SQL authorisation or proof that a matching row exists.
+A returned table name is metadata, not SQL authorisation or proof that a matching row exists.
 
 **Related entries**
 

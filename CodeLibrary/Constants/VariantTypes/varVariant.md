@@ -15,8 +15,9 @@ varVariant = 12
 ### Example
 
 ```Delphi
-procedure CreateMixedArray(var Value: Variant);
+procedure ScriptEvent(var Value: variant);
 begin
+  // VarVariant identifies nested Variant storage, chiefly arrays of Variant values and references to other Variant values.
   Value := VarArrayCreate(3, varVariant);
 end;
 ```
@@ -26,9 +27,10 @@ end;
 `varVariant` identifies nested Variant storage, chiefly arrays of Variant values and references to other Variant values.
 
 ### Additional Technical Info
+
 `varVariant` is the base [`TVarType`](../../Types/DataTypes/TVarType.md) code `$000C` for storage whose element/referent is itself another Variant. Its most useful script role is as the element type for a mixed-type array: [`VarArrayCreate`](../../Functions/Variant/VarArrayCreate.md) returns `varArray or varVariant`, and each element can then hold its own independent type.
 
-Delphi also uses `varByRef or varVariant` as an indirection wrapper around another Variant. [`VarType`](../../Functions/Variant/VarType.md) returns that raw wrapper code, while several `FindVarData`-based predicates follow the pointer and classify the referent. This explains why raw and semantic type tests can differ.
+[`VarType`](../../Functions/Variant/VarType.md) returns that raw wrapper code, while several `FindVarData`-based predicates follow the pointer and classify the referent. This explains why raw and semantic type tests can differ.
 
 **Use and boundaries**
 
@@ -38,13 +40,5 @@ Delphi also uses `varByRef or varVariant` as an indirection wrapper around anoth
 - A by-reference wrapper borrows the referent and must not outlive its owner.
 
 Pass `varVariant` as a base element type, never combined manually with `varArray`/`varByRef` in `VarArrayCreate`. Use [`varTypeMask`](varTypeMask.md) and separate flag tests when inspecting.
-
-The example is source-reviewed only; no Variant array was allocated.
-
-**External references**
-
-- [Embarcadero `VarArrayCreate`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.VarArrayCreate)
-- [Embarcadero `VarType`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.VarType)
-- [Free Pascal `varVariant`](https://www.freepascal.org/docs-html/rtl/system/varvariant.html)
 
 <small>Created 2026-07-15</small>

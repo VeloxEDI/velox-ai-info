@@ -13,9 +13,11 @@ property StatusType: TvxLogStatusType read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Gets or requests an ordinal-only escalation of the overall log status, with separate header/row mirror and Boolean Status side effects.
   if Action <> nil then
     if Action.Log <> nil then
       Value := Action.Log.StatusType
@@ -31,6 +33,7 @@ end;
 `StatusType` gets or requests an ordinal-only escalation of the overall log status, with separate header/row mirror and Boolean Status side effects.
 
 ### Additional Technical Info
+
 `StatusType` is the Log's overall `TvxLogStatusType`.
 
 The getter returns the current field. The setter does not simply assign: it updates the type only when the new enum ordinal is greater than the current ordinal.
@@ -39,9 +42,9 @@ The getter returns the current field. The setter does not simply assign: it upda
 
 1. If `Value > current StatusType`, store Value and mirror it to HeaderStatusType and RowStatusType.
 2. Independently of whether step 1 changed the type:
-   - `flsError` makes the separate Boolean Status false;
-   - `flsOK` makes Boolean Status true;
-   - other values do not change Boolean Status.
+- `flsError` makes the separate Boolean Status false;
+- `flsOK` makes Boolean Status true;
+- other values do not change Boolean Status.
 
 No message/log item is created by property assignment.
 

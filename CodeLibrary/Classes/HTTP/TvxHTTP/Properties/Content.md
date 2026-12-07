@@ -13,6 +13,7 @@ property Content: TMemoryStream read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -37,6 +38,7 @@ end;
 `Content` exposes the client-owned request-body memory stream and copies assigned streams into that retained one-shot buffer.
 
 ### Additional Technical Info
+
 `Content` is the retained request-body buffer owned by the [`TVxHTTP`](../../TvxHTTP.md) client. A newly created client contains an empty `TMemoryStream`. Reading the property returns that same live stream; assigning another stream copies bytes into it rather than replacing the object or transferring ownership.
 
 Assigning `Content` clears any prepared multipart form, then clears the internal raw stream. A zero-sized source leaves it empty. Otherwise Velox rewinds the source and copies its full size. The caller retains ownership of the source stream. Calling `Http.Content.Clear` directly clears only the raw stream. Use `Http.Multipart.Clear` to discard prepared form fields.
@@ -51,10 +53,8 @@ No content type or character set is inferred from the bytes. Set [`Header`](Head
 
 For text bodies, the `ContentAs...` properties use the same stream. Their setters do not truncate an older longer payload, whereas this stream setter does clear before copying. For unambiguous replacement semantics, assign a distinct prepared stream, call `Content.Clear` before a text setter, or load a fresh byte array through [`LoadFromBytes`](../Methods/LoadFromBytes.md).
 
-**External references**
+**Further reading**
 
-- [Embarcadero `TMemoryStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TMemoryStream) and [`TStream.CopyFrom`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.CopyFrom)
-- [Free Pascal `TMemoryStream`](https://www.freepascal.org/docs-html/rtl/classes/tmemorystream.html) and [`TStream.CopyFrom`](https://www.freepascal.org/docs-html/rtl/classes/tstream.copyfrom.html) - compatible stream context; Velox executes Delphi and Indy implementations.
 - [RFC 9110 section 6: Message abstraction](https://www.rfc-editor.org/rfc/rfc9110#section-6)
 
 <small>Created 2026-07-15</small>

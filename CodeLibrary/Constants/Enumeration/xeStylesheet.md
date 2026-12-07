@@ -15,9 +15,16 @@ xeStylesheet = 7
 ### Example
 
 ```Delphi
-function IsStylesheetInstruction(Node: TXMLNode): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
-  Result := (Node <> nil) and (Node.ElementType = xeStylesheet);
+  // Identifies an xml-stylesheet processing instruction that NativeXML stores as declaration-like attributes without applying a stylesheet.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
+  Value := (Node <> nil) and (Node.ElementType = xeStylesheet);
 end;
 ```
 
@@ -26,6 +33,7 @@ end;
 `xeStylesheet` identifies an xml-stylesheet processing instruction that Velox XML stores as declaration-like attributes without applying a stylesheet.
 
 ### Additional Technical Info
+
 `xeStylesheet` identifies an `<?xml-stylesheet ...?>` processing instruction. NativeXML gives this target a specialised declaration-like node rather than the general [`xeInstruction`](xeInstruction.md) representation.
 
 The node has the fixed name `xml-stylesheet` and parses pseudo-attributes such as `type` and `href` into its attribute list. It preserves and serializes the instruction; it does not fetch, trust, execute or apply the referenced stylesheet. An `href` is input data and must not by itself authorize network or file access.
@@ -34,7 +42,7 @@ The node is excluded from element-only accessors but can appear in raw document 
 
 As with other parsed nodes, the reference is document-owned and becomes invalid after clear, reload or destruction.
 
-**External references**
+**Further reading**
 
 - [W3C Associating Style Sheets with XML documents](https://www.w3.org/TR/xml-stylesheet/)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)

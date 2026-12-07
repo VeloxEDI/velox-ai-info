@@ -18,9 +18,11 @@ Function GetComputerNameExDomain : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // GetComputerNameExDomain returns the DNS domain name assigned to the local Windows computer or an empty string on failure.
   Value := GetComputerNameExDomain;
 end;
 ```
@@ -30,6 +32,7 @@ end;
 `GetComputerNameExDomain` returns the DNS domain name assigned to the local Windows computer or an empty string on failure.
 
 ### Additional Technical Info
+
 `GetComputerNameExDomain` returns the Windows `ComputerNameDnsDomain` value for the local computer.
 
 The product allocates a fixed 1,024-character API buffer and calls `GetComputerNameEx` on every invocation. On success it returns the number of characters reported by Windows; on any failure it silently returns `''` without preserving or exposing the OS error. There is no retry if a larger buffer were required.

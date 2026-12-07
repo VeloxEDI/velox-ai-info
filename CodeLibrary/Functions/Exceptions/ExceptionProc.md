@@ -1,6 +1,6 @@
 ---
 title: "ExceptionProc"
-description: "Returns the PascalScript procedure index associated with the active exception handler frame."
+description: "ExceptionProc returns the Velox scripting procedure index associated with the active exception handler frame."
 sidebar_position: 3
 classification: public
 status: review-required
@@ -20,6 +20,7 @@ function ExceptionProc: Cardinal;
 ```
 
 ### Example
+
 **Exception API reference only — not a recommended generated-script failure pattern.** These APIs remain documented accurately. Generated Velox scripts must use [LogError with explicit stop/propagation](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md).
 
 ```Delphi velox-role="api-reference" reason="Demonstrates exception API semantics; not a generated-script recommendation"
@@ -53,24 +54,18 @@ A 32-bit `Cardinal` containing a Velox scripting procedure-table index, or the e
 
 **Errors**
 
-No exception is raised merely because the index is invalid or not useful. Runtime stack/allocation failures can propagate through the VM.
+No exception is raised merely because the index is invalid or not useful.
 
 **Usage notes**
 
 Use Velox compilation/runtime logs for a translated procedure name and source location. Combine [`ExceptionType`](ExceptionType.md) with [`ExceptionToString`](ExceptionToString.md) for durable human-readable diagnostics.
 
 ### Additional Technical Info
-`ExceptionProc` returns a low-level index into the current PascalScript executor's compiled procedure table. When called in an active handler it identifies the procedure that owns the top handler frame; it does not reliably identify a nested procedure or imported function in which the error originated.
 
-The example is source-reviewed and was not executed by the documentation workflow.
+`ExceptionProc` returns a low-level index into the current Velox Scripting executor's compiled procedure table. When called in an active handler it identifies the procedure that owns the top handler frame; it does not reliably identify a nested procedure or imported function in which the error originated.
 
-**Implementation**
-
-The compiler registers `ExceptionProc` as a built-in and the runtime dispatches it to `TPSExec.LastExProc`:
-
-1. With an active exception frame, the getter finds the frame's `CurrProc` pointer in the executor's `FProcs` table and returns that index.
-2. Without a frame, it returns the executor-level `ExProc` saved when `CMD_Err3` routed the most recent VM error.
-3. The runtime writes the 32-bit result to the script stack for the declared `Cardinal` result.
+With an active exception frame, the getter finds the frame's `CurrProc` pointer in the executor's `FProcs` table and returns that index.
+Without a frame, it returns the executor-level `ExProc` saved when `CMD_Err3` routed the most recent VM error.
 
 Exception transfer rewinds the VM to the selected handler frame's procedure before the handler runs. Consequently, the active-frame branch intentionally describes the handler owner, even when the original error was recorded while a called script procedure or imported operation was executing.
 
@@ -85,9 +80,7 @@ Exception transfer rewinds the VM to the selected handler frame's procedure befo
 
 None. The function performs a lookup in the current executor's procedure table.
 
-**Performance and concurrency**
-
-For an active frame, the implementation searches the procedure table for the frame's procedure pointer; cost is linear in the number of compiled procedures. The table is normally small enough for diagnostics, but avoid using this function as routine application logic. The result is local to one executor and provides no thread-safety guarantee.
+The table is normally small enough for diagnostics, but avoid using this function as routine application logic.
 
 **Related entries**
 

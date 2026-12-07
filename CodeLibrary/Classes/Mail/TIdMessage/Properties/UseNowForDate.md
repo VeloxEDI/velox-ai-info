@@ -15,10 +15,11 @@ property UseNowForDate: Boolean read write;
 ### Example
 
 ```Delphi
-procedure FreezeMessageDate;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Exposes whether Date is the zero sentinel and controls whether generation reads the current clock repeatedly or captures it once.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,13 +33,14 @@ end;
 Read `UseNowForDate` to see whether the message date comes from the clock each time the header is generated. Set it to `False` to capture the current time once. To supply a specific timestamp, assign `Date` directly.
 
 ### Additional Technical Info
+
 `UseNowForDate` controls whether normal message generation uses a stored [`Date`](Date.md) or reads the current local clock. It is not backed by its own Boolean field. Its getter is exactly equivalent to:
 
 ```Delphi
 Result := Msg.Date = 0;
 ```
 
-The installed Indy class publishes this property, so PascalScript can resolve it through the class’s published-property information. The setter changes `Date` only when the requested Boolean differs from the current state.
+The installed Indy class publishes this property, so Velox Scripting can resolve it through the class’s published-property information. The setter changes `Date` only when the requested Boolean differs from the current state.
 
 | Assignment | Effect |
 |---|---|
@@ -64,13 +66,9 @@ This distinction matters for deterministic retries, message signing, idempotent 
 
 The current-time read uses the Velox process's local environment. Clock accuracy, time-zone configuration and daylight-saving behavior are host concerns. See Date for the current-offset formatting quirk.
 
-The example is source-reviewed only; no clock-dependent message generation was executed.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - derived getter, transition setter and per-generation clock behavior.
-- [Embarcadero: `Now`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.Now) - Delphi current local date-time routine.
-- [Free Pascal: `Now`](https://www.freepascal.org/docs-html/rtl/sysutils/now.html) - compatible core routine documentation.
 - [RFC 5322 section 3.6.1](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.1) - origination date semantics.
 
 <small>Created 2026-07-15</small>

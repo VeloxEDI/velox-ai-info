@@ -15,14 +15,23 @@ TJSONValueType = (jsString, jsNumber, jsBoolean, jsArray, jsObject, jsNull)
 ### Example
 
 ```Delphi
-procedure ReadJSONValue(Item: TJSONValue; var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Item: TJSONValue;
 begin
-  if Item.ValueType = jsNull then
-    Value := Null
-  else if Item.ValueType = jsString then
-    Value := Item.AsString
-  else
-    Value := Item.AsInfo;
+  // TJSONValueType reports the JSON value class as string, number, Boolean, array, object or null.
+  Item := TJSONString.Create;
+  try
+    Item.AsString := 'Ready';
+    if Item.ValueType = jsNull then
+      Value := Null
+    else if Item.ValueType = jsString then
+      Value := Item.AsString
+    else
+      Value := Item.AsInfo;
+  finally
+    Item.Free;
+  end;
 end;
 ```
 
@@ -59,6 +68,7 @@ end;
 - Scalar `Clear` marks null without erasing stored data; arrays/objects always report non-null.
 
 ### Additional Technical Info
+
 `TJSONValueType` is assigned by the base `TJSONValue` constructor from the concrete runtime class. It identifies JSON syntax kind, allowing scripts to select a compatible accessor before conversion.
 
 The constructor recognizes array, string, Boolean, null, number and object subclasses. An unknown direct subclass raises `EJSONError` rather than receiving a fallback enum value.
@@ -70,10 +80,8 @@ The constructor recognizes array, string, Boolean, null, number and object subcl
 - [TJSONValue.AsArray](../../Classes/JSON/TJSONValue/Properties/AsArray.md) - checked array cast.
 - [TJSONValue.AsObject](../../Classes/JSON/TJSONValue/Properties/AsObject.md) - checked object cast.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 JSON values](https://www.rfc-editor.org/rfc/rfc8259#section-3) - standard JSON value kinds.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

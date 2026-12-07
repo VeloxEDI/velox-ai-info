@@ -18,9 +18,11 @@ DATA_Category: TvxClientDataSet
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Create the working fields before adding the sample record.
   CreateData(DATA_Category, ['Code,string,100', 'Description,string,255']);
   if not DATA_Category.Active then
   begin
@@ -52,20 +54,16 @@ The active query or field definitions determine which columns are available. Use
 - `Post` updates the client dataset; it is not proof of an external database write or transaction commit. SQL/file effects belong to the function used to populate or persist it.
 - After `CreateData`, check `Active` before appending a row. A definition error is logged and the previous contents may already be gone.
 - Action cleanup closes every friendly dataset. Velox owns the object; never free it or depend on records surviving another action execution.
-- The mutable dataset and cursor are not thread-safe. Do not hand the reference to asynchronous work or let nested code reposition it without an explicit contract.
 
 **Alias and naming cautions**
 
 The friendly suffix communicates intended use only. It does not validate record type, authenticate a party/application, enforce foreign keys or protect the dataset from being reused for unrelated data.
 
 ### Additional Technical Info
+
 `DATA_Category` is a special-purpose category/grouping dataset and the primary name for the `DATA_Basket` alias. It is a live `TvxClientDataSet` reference; the friendly name does not load data, choose a connection, execute SQL or impose a field layout.
 
-**Runtime binding and identity**
-
-Velox constructs the object with the action and binds `DATA_Category` to `TvxActionMan.FData49`. Its diagnostic dataset name is `DATA_Category`.
-
-The dataset begins inactive and without fields. `CreateData`, the Data query helpers and load methods can each replace its current schema/records. All scripts using this action see the same live cursor, filters, indexes and edits until the dataset is closed or repopulated.
+`CreateData`, the Data query helpers and load methods can each replace its current schema/records.
 
 **Related entries**
 
@@ -74,11 +72,5 @@ The dataset begins inactive and without fields. `CreateData`, the Data query hel
 - [`GetData`](../../Functions/Data/GetData.md) and [`GetDataFromDB`](../../Functions/Data/GetDataFromDB.md) explicitly populate a dataset.
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Basket`](DATA_Basket.md) is the exact alias.
-
-**External references**
-
-- [Embarcadero DocWiki: `TClientDataSet`](https://docwiki.embarcadero.com/Libraries/Athens/en/Datasnap.DBClient.TClientDataSet) documents the inherited Delphi in-memory dataset.
-- [Embarcadero DocWiki: `TDataSet`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TDataSet) documents the inherited cursor/edit model.
-- [Free Pascal: `TDataSet`](https://www.freepascal.org/docs-html/fcl/db/tdataset.html) provides compatibility context; Velox uses Delphi and its own descendant.
 
 <small>Created 2026-07-15</small>

@@ -1,6 +1,6 @@
 ---
 title: xeDtdElement
-description: Identifies NativeXML's lightweight representation of an ELEMENT declaration inside a document-type internal subset.
+description: "xeDtdElement identifies Velox XML's lightweight representation of an ELEMENT declaration inside a document-type internal subset."
 sidebar_position: 198
 classification: public
 status: review-required
@@ -15,9 +15,16 @@ xeDtdElement = 9
 ### Example
 
 ```Delphi
-function IsElementDeclaration(Node: TXMLNode): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
-  Result := (Node <> nil) and (Node.ElementType = xeDtdElement);
+  // XeDtdElement identifies Velox XML's lightweight representation of an ELEMENT declaration inside a document-type internal subset.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
+  Value := (Node <> nil) and (Node.ElementType = xeDtdElement);
 end;
 ```
 
@@ -26,6 +33,7 @@ end;
 `xeDtdElement` identifies Velox XML's lightweight representation of an ELEMENT declaration inside a document-type internal subset.
 
 ### Additional Technical Info
+
 `xeDtdElement` identifies a parsed `<!ELEMENT ...>` declaration inside a [`xeDocType`](xeDocType.md) internal subset. It describes a DTD content model; it is not an ordinary document [`xeElement`](xeElement.md).
 
 NativeXML parses the declared element name and retains the remaining content-model text largely as raw character data through the closing `>`. It does not expose or validate a complete grammar tree for sequences, choices, occurrence indicators or mixed content. Seeing this node therefore confirms only that the parser classified the declaration, not that the DTD or document is valid.
@@ -34,7 +42,7 @@ Element-only accessors exclude DTD declarations; raw traversal can expose them. 
 
 This is a document-owned borrowed node. Its reference is invalid after document clear, reload or destruction.
 
-**External references**
+**Further reading**
 
 - [W3C XML element declarations](https://www.w3.org/TR/xml/#elemdecls)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)

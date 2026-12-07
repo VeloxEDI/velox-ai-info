@@ -38,13 +38,7 @@ Result := Copy(Value, 1, 3;   // Incorrect
 Result := Copy(Value, 1, 3);  // Correct
 ```
 
-## How Velox detects it
-
-The modified PascalScript compiler emits `ecCloseRoundExpected` from multiple parser routines after an opening parenthesis has established a grouped expression, call, type conversion, parameter list or related construct. Velox formats the diagnostic using the current parser position.
-
-That position is normally where `)` was required, not necessarily where the mistake began. A comma, semicolon, `then`, `do`, `]` or end of line can be highlighted because it is the first token that proves the parenthesised construct cannot continue.
-
-## Correction procedure
+## How to fix it
 
 1. Start at the reported token and scan left to the nearest unmatched `(`.
 2. Check nested calls and expressions one level at a time rather than merely adding `)` at the end of the line.
@@ -65,7 +59,3 @@ That position is normally where `)` was required, not necessarily where the mist
 - `Opening parenthesis expected` — constructs that require `(`.
 - `Comma (',') expected` — separating call arguments and list items.
 - `Syntax error` — punctuation that does not fit any current construct.
-
-## External references
-
-- [Embarcadero DocWiki: Expressions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Expressions_%28Delphi%29)

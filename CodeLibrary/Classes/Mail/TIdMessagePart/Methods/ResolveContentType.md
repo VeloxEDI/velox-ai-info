@@ -15,8 +15,16 @@ function ResolveContentType(AContentType: string): string;
 ### Example
 
 ```Delphi
-procedure EffectiveType(const Part: TIdMessagePart; var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Part: TIdMessagePart;
 begin
+  // Read nonempty input unchanged or supplies context-sensitive MIME defaults for empty input, including multipart/digest children.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  Part := Email.MessageParts.Items[0];
+  if Part = nil then Exit;
   Value := Part.ResolveContentType(Part.ContentType);
 end;
 ```
@@ -26,6 +34,7 @@ end;
 `ResolveContentType` returns nonempty input unchanged or supplies context-sensitive MIME defaults for empty input, including multipart/digest children.
 
 ### Additional Technical Info
+
 `ResolveContentType` supplies Indy's default media type only when `AContentType` is empty.
 
 | Condition | Result |
@@ -43,9 +52,7 @@ There is no ParentPart bounds check here. A stale index can raise an indexed col
 
 The method does not write [`ContentType`](../Properties/ContentType.md), repair headers or validate the returned token. Complexity is constant except header lookup. Collection/owner mutation during the call is unsupported.
 
-The source-reviewed example passes the stored header and accepts that an already nonempty parameterized value remains parameterized. It was not executed.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessagePart.ResolveContentType`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - exact context/default branches.
 - [RFC 2045 section 5.2](https://www.rfc-editor.org/rfc/rfc2045.html#section-5.2) - default `text/plain` MIME content type.

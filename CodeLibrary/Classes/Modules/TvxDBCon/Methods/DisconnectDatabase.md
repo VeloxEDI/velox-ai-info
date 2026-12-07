@@ -13,9 +13,11 @@ function DisconnectDatabase: Boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // DisconnectDatabase rolls back any active transaction and disconnects the current SQL connection.
   if DBCon = nil then
     Value := False
   else
@@ -37,20 +39,14 @@ The retained SQL connection object can be reconfigured/reconnected on later use.
 
 - Any active transaction is rolled back, never committed.
 - The rollback occurs even when the DB connection module's `DisableTransactions` configuration is true because disconnect calls the lower connection function directly.
-- Driver/network/disconnect/rollback exceptions are not caught here and can prevent a true result.
 - Open datasets/commands using the connection can fail or become inactive according to their documented behaviour.
 - This is not a pool-release method and does not make configuration changes durable.
 
 ### Additional Technical Info
+
 `DisconnectDatabase` closes the SQL connection currently referenced by this DB connection module.
 
-**Implementation**
-
-If an SQLDATA object is assigned, the method calls its `Disconnect`. That connection first calls its rollback wrapper, then sets Connected false. `TvxDBCon` sets its cached connected flag false and returns true. It does not nil/release SQLDATA here.
-
-**Performance and concurrency**
-
-Can block on rollback and network/driver disconnect. Do not disconnect a connection while another part of the same execution is using it.
+If an SQLDATA object is assigned, the method calls its `Disconnect`. That connection first calls its rollback wrapper, then sets Connected false. `TvxDBCon` sets its cached connected flag false and returns true.
 
 **Related entries**
 

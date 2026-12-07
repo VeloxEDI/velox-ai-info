@@ -18,9 +18,11 @@ SaveData: Boolean
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // SaveData controls whether the map performs its normal final destination save.
   SaveData := False;
   Value := SaveData;
 end;
@@ -35,13 +37,12 @@ Set it to `False` to skip the final destination write for this mapping. The stan
 It cannot undo explicit SQL, file, HTTP or other effects already performed, and it is not a transaction rollback. Access outside a map context is unsupported.
 
 ### Additional Technical Info
+
 `SaveData` is a live mutable scripting flag/reference. Assignment writes directly through the bound pointer; it does not create an isolated local value.
 
 | Property | Detail |
 |---|---|
-| Runtime binding | Current `TvxMap.FSaveData` |
 | Reset/default | `TvxMap.Reset` assigns `True` before mapping. |
-| Thread safety | Direct mutable state; not for asynchronous/concurrent mutation |
 
 **Executable effect**
 
@@ -62,9 +63,5 @@ Check the destination after the Flow completes. For a database target, a success
 **Related entry**
 
 - [`Flags`](../Flags.md) compares bindings, defaults and proven consumers for the complete group.
-
-**External references**
-
-- This entry is a Velox pointer binding rather than a wrapped Delphi/FPC core function; current product source and the consuming workflow are the behavioural contract.
 
 <small>Created 2026-07-15</small>

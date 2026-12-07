@@ -1,6 +1,6 @@
 ---
 title: "InvoiceLineIssue"
-description: "Intended to queue a line-level invoice issue, but its current PascalScript registration targets the incompatible InvoiceIssue method."
+description: "Do not call InvoiceLineIssue in Velox scripts."
 sidebar_position: 3
 classification: public
 status: review-required
@@ -22,6 +22,7 @@ procedure InvoiceLineIssue(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -32,18 +33,15 @@ end;
 
 ### Usage
 
-Do not call `InvoiceLineIssue` in current Velox scripts. Its four-argument scripting entry is connected to an incompatible three-argument operation and can corrupt arguments or destabilise execution.
+Do not call `InvoiceLineIssue` in Velox scripts. Its four-argument scripting entry is connected to an incompatible three-argument operation and can corrupt arguments or destabilise execution.
 
 Use [`InvoiceIssue`](InvoiceIssue.md) only when a header-level issue is semantically correct. There is currently no supported scripting substitute for recording the intended invoice-line relationship; request the product correction when line-level issue persistence is required.
 
 ### Additional Technical Info
+
 `InvoiceLineIssue` is intended to queue an issue against a specific `Invoice_Line` and defer its persistence until successful flow finalization. **The current scripting registration is defective and the function must not be called.**
 
 The compiler exposes the four-argument declaration below, but the runtime registration supplies the address of `TvxScripter.InvoiceIssue`, a different native method with only three arguments. The correct `TvxScripter.InvoiceLineIssue` implementation exists in source but is not the pointer registered under this name.
-
-**Declaration (currently unsafe at runtime)**
-
-**Parameters intended by the implementation**
 
 | Name | Type | Intended meaning |
 |---|---|---|
@@ -52,12 +50,6 @@ The compiler exposes the four-argument declaration below, but the runtime regist
 | `aIssueNum` | `integer` | `Issue.Num` whose current `Status` supplies the invoice header status level. |
 | `aDescription` | `string` | Detail intended for `Invoice_Issue.Description`. |
 
-These meanings describe the unreachable intended body; they are not a claim that the current script call is safe.
-
-**Registration defect**
-
-Current `TvxScripter.RegisterMethods` performs the equivalent of:
-
 ```Delphi
 AddMethod(
   Self,
@@ -65,9 +57,7 @@ AddMethod(
   'procedure InvoiceLineIssue(aInvoiceNum, aInvoiceLineNum, aIssueNum: integer; aDescription: string);');
 ```
 
-PascalScript compiles a call frame for four explicit arguments and dispatches it to a native method compiled for three. This is an ABI/signature mismatch. The extra and shifted native arguments can be interpreted incorrectly and managed-string lifetime handling can be unsafe. Exact symptoms depend on target architecture and calling machinery; do not rely on a repeatable exception or partial result.
-
-The source declaration, `_Index.json` declaration and generated help page agree with one another. The defect is specifically the runtime method pointer, so documentation or declaration changes cannot repair it.
+The defect is specifically the runtime method pointer, so documentation or declaration changes cannot repair it.
 
 **Required current practice**
 
@@ -90,7 +80,7 @@ That intended path inherits three further quirks: the header status is replaced 
 
 **Errors and side effects**
 
-Because the current public call is ABI-incompatible, its behavior is undefined at the Velox/PascalScript boundary. It may pass corrupt arguments, raise, queue incorrect data or destabilize script execution. A `try..except` block does not make intentional use safe because incorrect managed-argument handling can occur before or outside the intended body.
+Because the current public call is ABI-incompatible, its behavior is undefined at the Velox boundary. It may pass corrupt arguments, raise, queue incorrect data or destabilize script execution. A `try..except` block does not make intentional use safe because incorrect managed-argument handling can occur before or outside the intended body.
 
 The documentation example deliberately does not execute the entry. No runtime or database test was performed.
 

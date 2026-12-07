@@ -18,9 +18,11 @@ property DoUpdateIDFields: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Gets or sets the transient one-shot latch that permits this definition's processed-record update during flow finalisation.
   if Source <> nil then
     Value := Source.DoUpdateIDFields
   else
@@ -39,6 +41,7 @@ For database source processing, map/report execution clears the latch before rea
 The update method requires both `UpdateIDFields` and `DoUpdateIDFields`. When both are true, it clears `DoUpdateIDFields` before iterating flagged SQL dataviews. Consequently the latch is one-shot even if SQL generation/execution later fails.
 
 ### Additional Technical Info
+
 `DoUpdateIDFields` is the runtime permission latch used in addition to persisted [`UpdateIDFields`](UpdateIDFields.md) configuration before Velox updates processed-record flag fields.
 
 The native reset path sets it to `False`. It is not a published/persisted database-definition option.
@@ -61,10 +64,6 @@ Because forcing/suppressing processed-state updates changes replay and duplicate
 - A failed update leaves the latch false; retry normally requires a fresh processing cycle or explicitly governed reset.
 - The main definition transactions are committed before the flagging loop. A failure can leave processed business changes committed but source rows unflagged, and the false log status prevents later source definitions from being flagged in that finalisation pass.
 - This is live mutable execution state, not success evidence. It says nothing about whether SQL ran, committed or affected rows.
-
-**Performance and concurrency**
-
-Access is constant-time. The later consumer can perform database I/O. Do not race scripts, mapping logic and finalisation over the same definition instance.
 
 **Related entries**
 

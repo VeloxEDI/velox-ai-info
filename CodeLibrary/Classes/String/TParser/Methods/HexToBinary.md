@@ -15,25 +15,34 @@ procedure HexToBinary(Stream: TStream);
 ### Example
 
 ```Delphi
-procedure DecodeBraceBody(const Text: String; Output: TStream);
+procedure ScriptEvent(var Value: variant);
 var
   Source: TStringStream;
   Parser: TParser;
+  SampleText: String;
+  SampleOutput: TStream;
 begin
-  if Output = nil then Exit;
-
-  Source := TStringStream.Create(Text); // Example: '{ 41 42 43 }'
+  // Inspect the current token in the sample text.
+  SampleText := 'Order';
+  SampleOutput := TMemoryStream.Create;
   try
-    Parser := TParser.Create(Source);
+    if SampleOutput = nil then Exit;
+
+    Source := TStringStream.Create(SampleText); // Example: '{ 41 42 43 }'
     try
-      Parser.CheckToken('{');
-      Parser.HexToBinary(Output);
-      Parser.CheckToken('}');
+      Parser := TParser.Create(Source);
+      try
+        Parser.CheckToken('{');
+        Parser.HexToBinary(SampleOutput);
+        Parser.CheckToken('}');
+      finally
+        Parser.Free;
+      end;
     finally
-      Parser.Free;
+      Source.Free;
     end;
   finally
-    Source.Free;
+    SampleOutput.Free;
   end;
 end;
 ```
@@ -43,6 +52,7 @@ end;
 `HexToBinary` decodes whitespace-separated hexadecimal pairs through the next closing brace and writes bytes at a borrowed stream's current cursor.
 
 ### Additional Technical Info
+
 `HexToBinary` decodes the hexadecimal body that follows the parser's current token and writes decoded bytes to `Stream`. Its intended component-text form is `{ 00 FF ... }`: call it while the current token is the opening brace.
 
 The method starts at the parser's internal source cursor, skips bytes treated as whitespace, and processes complete hexadecimal pairs in chunks of at most 256 output bytes. Uppercase and lowercase `A` through `F` are accepted. Whitespace may occur between chunks, but not inside a two-digit byte pair.
@@ -60,12 +70,5 @@ Each decoded chunk is passed to native `TStream.Write`, and the returned byte co
 An invalid hex character or an incomplete final pair makes the chunk decoder return zero at that point and raises a parser error. There is no declared byte count and no destination-size limit: a very large well-formed brace body can grow a memory/file destination until a resource or I/O failure occurs. Apply an input-size boundary before parsing untrusted data.
 
 The method works on raw encoded source bytes and recognizes only ASCII hexadecimal characters. It does not accept prefixes such as `$`, `0x`, separators such as commas, or an absent closing brace.
-
-The example is source-reviewed only; no data was decoded or written.
-
-**External references**
-
-- [Embarcadero: `TParser.HexToBinary`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TParser.HexToBinary) - native component-text hex decoder.
-- [Free Pascal: `TParser.HexToBinary`](https://www.freepascal.org/docs-html/rtl/classes/tparser.hextobinary.html) - compatible brace-body decoder.
 
 <small>Created 2026-07-15</small>

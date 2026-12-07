@@ -17,6 +17,7 @@ Function WithinPastSeconds( const ANow, AThen : TDateTime; const ASeconds : Int6
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -56,30 +57,14 @@ Sub-second distance is discarded after each input has been rounded to encoded mi
 - Negative limits return `False`, including for identical endpoints.
 - No timezone or daylight-saving adjustment is made.
 
-**Errors**
-
-Velox adds no validation or exception handler. RTL conversion/arithmetic failures from invalid values propagate.
-
 ### Additional Technical Info
+
 Reports whether two encoded date/time values are no more than `ASeconds` complete seconds apart. It tests absolute distance and does not establish temporal direction.
-
-**Implementation**
-
-Velox binds directly to `System.DateUtils.WithinPastSeconds`. The installed terminal calls `SecondsBetween`, which converts both values to millisecond timestamps, takes their absolute difference and performs integer division by 1,000.
-
-**Performance and concurrency**
-
-The function is constant-time, allocation-free and independent of host clock and Velox shared state.
 
 **Related entries**
 
 - [`SecondsBetween`](SecondsBetween.md) — returns the complete-second distance used here.
 - [`WithinPastMilliSeconds`](WithinPastMilliSeconds.md) — compares at encoded millisecond resolution.
 - [`WithinPastMinutes`](WithinPastMinutes.md) — floors the distance to complete minutes.
-
-**External references**
-
-- [Free Pascal: `WithinPastSeconds`](https://www.freepascal.org/docs-html/rtl/dateutils/withinpastseconds.html)
-- [Embarcadero DocWiki: `System.DateUtils.WithinPastSeconds`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.WithinPastSeconds)
 
 <small>Created 2026-07-15</small>

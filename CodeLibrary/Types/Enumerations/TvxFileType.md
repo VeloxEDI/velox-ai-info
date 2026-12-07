@@ -15,8 +15,14 @@ TvxFileType = (fftFlatFile, fftXMLFile, fftEDIFile, fftExcelFile, fftJSONFile, f
 ### Example
 
 ```Delphi
-procedure ConfigureJSON(FileDef: TvxFileDef);
+procedure ScriptEvent(var Value: variant);
+var
+  FileDef: TvxFileDef;
 begin
+  // Selects the Velox file-definition engine for flat text, XML, EDI, Excel or JSON and retains one normalized legacy Excel member.
+  // Use this in a Map with a file source Definition.
+  FileDef := Source;
+  if FileDef = nil then Exit;
   FileDef.FileType := fftJSONFile;
 end;
 ```
@@ -45,15 +51,14 @@ end;
 - Persist names rather than ordinals because this is a product configuration enum and new engine families can be inserted.
 
 ### Additional Technical Info
+
 `TvxFileType` chooses the concrete parsing/writing engine and module type for a Velox file definition. It also maps the file definition to a higher-level data-module type.
 
 `fftExcel` is a retained legacy member labelled `OLD`. The `TvxFileDef.FileType` setter immediately normalizes it to `fftExcelFile`, so reading the property back does not preserve the legacy member.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 JSON](https://www.rfc-editor.org/rfc/rfc8259) - JSON interchange format.
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - XML document format.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

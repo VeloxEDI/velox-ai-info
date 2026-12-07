@@ -19,9 +19,11 @@ TvxDBDef = class(TvxDataDef)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // TvxDBDef represents a database-backed Velox data definition and its processed-record flagging controls.
   if Source <> nil then
     Value := Source.UpdateIDFields
   else
@@ -33,14 +35,15 @@ end;
 
 `TvxDBDef` represents a database-backed Velox data definition and its processed-record flagging controls.
 
+Velox owns the database Definition. Do not free it in the script.
+
 ### Additional Technical Info
-`TvxDBDef` is the script-visible Velox module for a database-backed data definition. It describes database dataviews and connections inherited from the data-definition layer and declares the controls used to flag successfully processed source records.
 
-**Implementation**
+`TvxDBDef` is the Velox module for a database-backed data definition. It describes database dataviews and connections inherited from the data-definition layer and declares the controls used to flag successfully processed source records.
 
-The scripting import registers `TvxDBDef` as a descendant of the data-definition class and adds one method plus four properties. It does not register a constructor, an update method or the native open/save/design methods. Scripts receive a Velox-owned instance through a database-definition [`Source`](../../Variables/Modules/Source.md) or [`Dest`](../../Variables/Modules/Dest.md) context.
+The scripting import registers `TvxDBDef` as a descendant of the data-definition class and adds one method plus four properties.
 
-The class owns ReportBuilder SQL dataview metadata. During a normal flow, Velox opens the definition, reads source records and collects configured primary-key values. After successful non-test processing and transaction finalisation, the action manager asks eligible source definitions to update their configured flag field.
+After successful non-test processing and transaction finalisation, the action manager asks eligible source definitions to update their configured flag field.
 
 **Processed-record flagging model**
 
@@ -66,18 +69,10 @@ The action manager commits or rolls back the definition's main database work **b
 - Update errors are logged and feed the final flow status, but the main database commit has already occurred and prior database/external/file effects are not thereby undone. This creates an important replay/duplicate-processing risk when rows remain unflagged.
 - Old definitions migrated from the former ID-management setting have a compatibility guard that can make later `UpdateIDFields` assignments silently ineffective for that loaded instance.
 
-**Ownership, performance and concurrency**
-
-Velox owns the definition, dataviews and database links. Do not free or retain the object beyond its execution context. Property reads are cheap, but enabling flagging can trigger definition/database validation, and the eventual update can issue multiple database statements and hold transaction resources. The object and its latch are mutable execution state and are not safe for unsynchronised cross-thread use.
-
 **Related entries**
 
 - [`CustomIDValueProcessed`](TvxDBDef/Methods/CustomIDValueProcessed.md) — returns the configured value expression after data/system tag expansion.
 - [`Source`](../../Variables/Modules/Source.md) and [`Dest`](../../Variables/Modules/Dest.md) — context-dependent definition references.
 - [`TvxDBCon`](TvxDBCon.md) — live database connection and transaction controls.
-
-**External references**
-
-- [Embarcadero DocWiki: `TCustomSQLDataSet.ExecSQL`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.SqlExpr.TCustomSQLDataSet.ExecSQL) — DBX terminal used to execute each generated flag statement; its Boolean argument controls direct execution, not transaction commit.
 
 <small>Created 2026-07-15</small>

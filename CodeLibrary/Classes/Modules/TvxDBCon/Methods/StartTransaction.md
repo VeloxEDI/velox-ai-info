@@ -15,12 +15,15 @@ procedure StartTransaction;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   Con: TvxDBCon;
   Committed: Boolean;
 begin
+  // Precondition: configuration/caller review has established ownership of this transaction boundary. StartTransaction alone does not prove ownership. The explicit finally cleanup runs on a local Exit as well as an unexpected failure; LogError itself triggers neither rollback nor the except handler.
+  // StartTransaction starts one transaction on the current pooled SQL connection when transactions are enabled and none is active.
   Con := DBCon;
   if Con = nil then
   begin
@@ -55,8 +58,6 @@ begin
 end;
 ```
 
-Precondition: configuration/caller review has established ownership of this transaction boundary. StartTransaction alone does not prove ownership. The explicit finally cleanup runs on a local Exit as well as an unexpected failure; LogError itself triggers neither rollback nor the except handler.
-
 ### Usage
 
 `StartTransaction` starts one transaction on the current pooled SQL connection when transactions are enabled and none is active.
@@ -78,24 +79,15 @@ The procedure has no Boolean result. It can therefore return normally because it
 Can acquire a pooled connection, contact the database, allocate a DBX transaction and begin database locking/isolation scope.
 
 ### Additional Technical Info
+
 `StartTransaction` asks the current SQL connection to begin a DBX transaction.
 
-**Implementation**
-
-Runtime registration maps this scripting name to native `vxStartTransaction`. When module configuration has transactions disabled, it returns immediately. Otherwise it evaluates the lazy SQLDATA property and calls the connection wrapper, which begins a Delphi DBX transaction only when `InTransaction` is false and stores the returned transaction object. A SQL log comment is added only when a new transaction actually starts.
-
-**Performance and concurrency**
-
-May block on pool and database/network operations. Use one well-defined owner per connection transaction; never coordinate concurrent scripts through this call.
+When module configuration has transactions disabled, it returns immediately. Otherwise it evaluates the lazy SQLDATA property and calls the connection wrapper, which begins a Velox DBX transaction only when `InTransaction` is false and stores the returned transaction object. A SQL log comment is added only when a new transaction actually starts.
 
 **Related entries**
 
 - [`CommitTran`](CommitTran.md) and [`RollbackTran`](RollbackTran.md) — end the current transaction.
 - [`DisconnectDatabase`](DisconnectDatabase.md) — rolls back before disconnecting.
 - [`TvxDBCon`](../../TvxDBCon.md) — connection and ownership model.
-
-**External references**
-
-- [Embarcadero DocWiki: `TSQLConnection.BeginTransaction`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.SqlExpr.TSQLConnection.BeginTransaction)
 
 <small>Created 2026-07-15</small>

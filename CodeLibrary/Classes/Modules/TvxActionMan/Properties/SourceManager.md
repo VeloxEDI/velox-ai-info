@@ -18,9 +18,11 @@ property SourceManager: TvxDefManager read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Use the action-owned manager for configured source and destination definitions.
   if Action.SourceManager <> nil then
     Value := Action.SourceManager.SourceCount
   else
@@ -39,15 +41,12 @@ Treat the reference as read-only. The manager supplies definition count/index ac
 Replacing or niling it can leak the old object, cause the action to free a foreign object later and break execution paths that dereference the manager without nil checks. Assignment does not persist configuration or safely transfer a definition set.
 
 ### Additional Technical Info
+
 `SourceManager` is the live `TvxDefManager` that owns/organises the definitions used by this action. [`Data`](Data.md) is an exact scripting alias for the same reference.
 
 Normal loaded actions are expected to have a manager, but nil/partial state is possible in design, corrupted or manually altered contexts.
 
-**Implementation**
-
-The action creates a manager as an owned component for new configuration. Loading/component transfer can replace that managed child. The action destructor frees whichever manager is currently assigned.
-
-Scripting runtime registration exposes a direct read/write helper for the native property and reuses it for `Data`. The setter performs only field assignment: it does not free the old manager, clone/reparent the new object or validate ownership.
+The action creates a manager as an owned component for new configuration. Loading/component transfer can replace that managed child.
 
 **Edge cases and quirks**
 
@@ -59,10 +58,6 @@ Scripting runtime registration exposes a direct read/write helper for the native
 **Side effects**
 
 Reference reads are cheap. Manager/definition operations can perform or prepare database, file and API work. Reference assignment changes core action ownership/execution structure and should not be used by normal scripts.
-
-**Performance and concurrency**
-
-Property access is constant-time; child enumeration and operations depend on count/work performed. The entire graph is action-scoped mutable state, not a shared thread-safe registry.
 
 **Remarks**
 

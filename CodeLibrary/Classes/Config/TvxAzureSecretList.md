@@ -13,6 +13,7 @@ TvxAzureSecretList = class(TvxVariableList)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var SecretVar: TvxVariable;
@@ -30,14 +31,9 @@ end;
 
 `TvxAzureSecretList` implements AzureSecrets as a shared across the Velox process Key Vault lookup on first access whose indexer caches plaintext or Null results.
 
-**Security and performance**
-
-Use only governed literal vault/secret identifiers. Unencoded dynamic text can alter the request path/host construction. Grant the configured identity only required `secrets/get` permission, treat `Null` as retrieval failure rather than an empty secret, and never put secret values in logs, errors, SQL, filenames or documentation.
-
-Keep first access outside high-volume loops where practical. Cached lookup is linear in cached entry count; a miss is remote, blocking and potentially slow.
-
 ### Additional Technical Info
-`TvxAzureSecretList` is the class behind the process-global [`AzureSecrets`](../../Variables/Config/AzureSecrets.md) variable. It inherits its script-visible default indexer and cache-management methods from [`TvxVariableList`](TvxVariableList.md); it declares no additional members.
+
+`TvxAzureSecretList` is the class behind the process-global [`AzureSecrets`](../../Variables/Config/AzureSecrets.md) variable. It inherits its default indexer and cache-management methods from [`TvxVariableList`](TvxVariableList.md); it declares no additional members.
 
 Scripts do not construct or free it. The host creates one global list and binds it into every scripter.
 

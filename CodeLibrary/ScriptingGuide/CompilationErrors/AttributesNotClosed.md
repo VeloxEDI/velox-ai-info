@@ -1,6 +1,6 @@
 ---
 title: "Attributes not closed"
-description: "Cause and correction of an unterminated PascalScript attribute list."
+description: "Cause and correction of an unterminated Velox Scripting attribute list."
 sidebar_position: 2
 classification: public
 status: approved
@@ -12,7 +12,7 @@ keywords:
   - attributes
 ---
 
-This compiler error means an attribute list began with `[` but did not finish with the expected `]`. It belongs to the underlying PascalScript attribute grammar, not to the square-bracket syntax used for array indexes or set values.
+This compiler error means an attribute list began with `[` but did not finish with the expected `]`. It belongs to the underlying Velox Scripting attribute grammar, not to the square-bracket syntax used for array indexes or set values.
 
 ## Expected form
 
@@ -46,13 +46,13 @@ end;
 
 ## Current Velox availability
 
-The current Velox product source does not register any PascalScript attribute types. The compiler's `ReadAttributes` implementation and the `Attributes not closed` message remain present, but ordinary Velox scripts should encounter an unknown or unexpected identifier before this final unclosed-list check can be useful.
+The current Velox product source does not register any Velox Scripting attribute types. The compiler's `ReadAttributes` implementation and the `Attributes not closed` message remain present, but ordinary Velox scripts should encounter an unknown or unexpected identifier before this final unclosed-list check can be useful.
 
 This makes the diagnostic effectively unreachable through the current standard Velox scripting surface. It may become relevant if a future Velox version registers attribute types, or if a custom host built from the same compiler adds them.
 
 ## How the compiler detects it
 
-The modified PascalScript compiler uses `[` and `]` as its configured attribute delimiters. `ReadAttributes` reads each known attribute, requires `(` and `)` around its argument list, and finally checks for `]`. Failure of that final check emits `ecUnClosedAttributes`.
+The modified Velox Scripting compiler uses `[` and `]` as its configured attribute delimiters. `ReadAttributes` reads each known attribute, requires `(` and `)` around its argument list, and finally checks for `]`. Failure of that final check emits `ecUnClosedAttributes`.
 
 Velox formats compiler messages with module, row and column details. Because the error is raised only when the final delimiter check fails, the displayed position can be the following declaration token rather than the opening bracket.
 
@@ -68,7 +68,3 @@ Velox formats compiler messages with module, row and column details. Because the
 - `Closing square bracket (']') expected` — array, set and indexed-expression brackets.
 - `Identifier expected` — malformed attribute and declaration names.
 - `Internal error` — evidence to retain for compiler conditions that cannot be explained by supported syntax.
-
-## External references
-
-No Free Pascal or Embarcadero language page is linked because this diagnostic concerns the embedded compiler's host-registered attribute mechanism, which is not exposed by the current Velox product.

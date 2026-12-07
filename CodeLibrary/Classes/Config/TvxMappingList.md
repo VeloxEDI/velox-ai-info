@@ -13,10 +13,12 @@ TvxMappingList = class(TvxThreadList)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var CountryMap: TvxMappingItem;
 begin
+  // Owns the process-global cache of named mapping items and lazily loads their definition metadata from the system database.
   CountryMap := Mappings['CountryCode'];
   Value := CountryMap.MapNum > 0;
 end;
@@ -33,6 +35,7 @@ Returned mapping items are borrowed references owned by this list. [`RemoveMap`]
 The lock protects only the list while searching or mutating it. It is released before caller code uses the returned item, so another script can invalidate and free that object concurrently. Do not retain item references across coordinated invalidation, and never clear this shared cache from ordinary per-record processing.
 
 ### Additional Technical Info
+
 `TvxMappingList` is the class behind the process-global [`Mappings`](../../Variables/Config/Mappings.md) variable. It owns a lazy cache of [`TvxMappingItem`](TvxMappingItem.md) objects keyed by mapping Code.
 
 Velox constructs one list during mapping-unit initialization, binds the same object into each scripter and frees it at process/unit finalization. Scripts do not construct, free or replace it.

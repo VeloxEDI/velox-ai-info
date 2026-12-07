@@ -22,12 +22,20 @@ loPartialKey = 1
 ### Example
 
 ```Delphi
-procedure FindCustomerPrefix(DataSet: TDataSet; var Found: Boolean);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleDataSet: TDataSet;
+  Found: Boolean;
 begin
-  Found := DataSet.Locate(
+  // LoPartialKey requests a prefix match for the final supported text key in a dataset Locate operation.
+  SampleDataSet := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not SampleDataSet.Active then Exit;
+  Found := SampleDataSet.Locate(
     'CustomerCode',
     'ABC',
     [loCaseInsensitive, loPartialKey]);
+  Value := Found;
 end;
 ```
 
@@ -36,23 +44,16 @@ end;
 `loPartialKey` requests a prefix match for the final supported text key in a dataset Locate operation.
 
 ### Additional Technical Info
+
 `loPartialKey` is a [`TLocateOption`](../../Types/Enumerations/TLocateOption.md) member that requests a partial match rather than a complete final text key. In the current Velox client-dataset path this is a starts-with/prefix search. Pass it inside a [`TLocateOptions`](../../Types/Sets/TLocateOptions.md) set, not as ordinal `1`.
 
-The example searches for the first `CustomerCode` beginning with `ABC`, ignoring case. The actual match depends on the active data and expression-engine collation. It is source-reviewed and is not executed by the documentation workflow.
+The actual match depends on the active data and expression-engine collation.
 
-**Velox registration and dispatch**
+The Velox Scripting dataset import declares the enum, its set and virtual `TDataSet.Locate`. Velox's modified base method returns `False` when it is not overridden; `TvxClientDataSet` inherits the compiled `TCustomClientDataSet` implementation described below.
 
-The PascalScript dataset import declares the enum, its set and virtual `TDataSet.Locate`. A concrete dataset decides how the option is implemented. Velox's modified base method returns `False` when it is not overridden; `TvxClientDataSet` inherits the compiled `TCustomClientDataSet` implementation described below.
+When `loPartialKey` is present, the implementation appends `*` to the converted value for the final key field only, then lets the client expression engine locate the first filter match from BOF. The wildcard is added only when that final field has one of these Velox field types:
 
-**Current client-dataset implementation**
-
-When `loPartialKey` is present, the implementation appends `*` to the converted value for the final key field only, then lets the client expression engine locate the first filter match from BOF. The wildcard is added only when that final field has one of these Delphi field types:
-
-- `ftString` or `ftFixedChar`;
-- `ftWideString` or `ftFixedWideChar`; or
-- `ftGUID`.
-
-Earlier fields in a multi-field locate remain complete matches. A numeric, date/time or Boolean final key gets no appended wildcard, so this option provides no documented prefix behavior for it.
+Earlier fields in a multi-field locate remain complete matches.
 
 **Multiple keys and dynamic values**
 
@@ -68,29 +69,18 @@ Null generates `IS NULL` and is not a text prefix. Too few Variant-array element
 - Fixed-width data can include padding, and case/collation behavior remains provider/expression-engine specific.
 - Combining the option with [`loCaseInsensitive`](loCaseInsensitive.md) requests a case-insensitive prefix, but does not define accent or Unicode-normalization behavior.
 
-**Dataset state, events and concurrency**
-
-Locate checks browse mode, starts the search at BOF and calls `BeforeScroll` even when nothing matches. On success it moves the current record and calls `AfterScroll`. It can finish pending edit state and must not be treated as a pure or thread-safe search over a shared dataset.
+It can finish pending edit state and must not be treated as a pure or thread-safe search over a shared dataset.
 
 **Errors**
 
 The constant itself does not raise. Locate can fail or raise for dataset state, missing fields, Variant-array shape, unsupported field types, conversions, expression parsing/provider behavior or scroll-event code.
 
-**Performance**
-
-The current client-dataset implementation evaluates a generated filter from BOF. A short or empty prefix can match many records, and repeated locates can be costly on large in-memory datasets.
+A short or empty prefix can match many records, and repeated locates can be costly on large in-memory datasets.
 
 **Related entries**
 
 - [`loCaseInsensitive`](loCaseInsensitive.md) changes supported text comparisons to ignore case.
 - [`TLocateOption`](../../Types/Enumerations/TLocateOption.md) defines both members.
 - [`TLocateOptions`](../../Types/Sets/TLocateOptions.md) shows the supported set combinations.
-
-**External references**
-
-- [Embarcadero `TLocateOption`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TLocateOption)
-- [Embarcadero `TDataSet.Locate`](https://docwiki.embarcadero.com/Libraries/Athens/en/Data.DB.TDataSet.Locate)
-- [Free Pascal `TLocateOption`](https://www.freepascal.org/docs-html/fcl/db/tlocateoption.html)
-- [Free Pascal `TDataSet.Locate`](https://www.freepascal.org/docs-html/fcl/db/tdataset.locate.html) - compatibility reference; Velox's modified Delphi/client-dataset source is authoritative.
 
 <small>Created 2026-07-15</small>

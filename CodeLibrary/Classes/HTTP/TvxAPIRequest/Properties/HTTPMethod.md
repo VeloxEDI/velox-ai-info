@@ -13,9 +13,11 @@ property HTTPMethod: TvxHTTPMethod read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // HTTPMethod maps the effective Velox command to a Velox enum, collapsing OPTIONS, TRACE and custom methods to hmAny.
   if (Request <> nil) and (Request.HTTPMethod = hmPost) then
     Value := 'POST'
   else
@@ -28,6 +30,7 @@ end;
 `HTTPMethod` maps the effective Velox command to a Velox enum, collapsing OPTIONS, TRACE and custom methods to hmAny.
 
 ### Additional Technical Info
+
 `HTTPMethod` maps WebBroker's `MethodType`, which was calculated from the effective [`Method`](Method.md) during native request construction:
 
 | Effective text | Result |
@@ -46,9 +49,8 @@ For POST, Indy can replace the command from method-override headers before WebBr
 
 The property is read-only and has no dispatch side effect. Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `Web.HTTPApp.TMethodType`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TMethodType)
 - [RFC 9110 section 9.1: Methods](https://www.rfc-editor.org/rfc/rfc9110#section-9.1)
 
 <small>Created 2026-07-15</small>

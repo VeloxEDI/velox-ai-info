@@ -14,9 +14,11 @@ procedure GetConfig(const aDataSet: TvxClientDataSet;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // GetConfig opens SQL into a client dataset using the Velox configuration database connection.
   GetConfig(DATA1,
     'select SettingName, SettingValue from ExampleConfiguration where Enabled = 1');
   if Action.ActionStatus and DATA1.Active then
@@ -46,11 +48,10 @@ No status value. On success, `aDataSet.Active` is `True` and exposes the query c
 With `ParamCheck := False`, concatenated input is not parameterised. Avoid untrusted values and secrets in SQL. Opening is synchronous and unbounded queries can consume time and memory. Do not rebind the same context-owned dataset concurrently.
 
 ### Additional Technical Info
+
 `GetConfig` closes and rebinds a supplied client dataset, then opens SQL on Velox's configuration database connection (`gSystemConnection.SQLC`). It is intended for configuration-side reads, not for Velox Data or map source/destination connections.
 
-The dataset/table names are fictional. The example is source-reviewed and was not executed. Configuration data can be sensitive; query only data the script is authorised to use.
-
-**Implementation**
+The dataset/table names are fictional. Configuration data can be sensitive; query only data the script is authorised to use.
 
 The method sets `Active := False`, `SQLDataSet.ParamCheck := False`, clears `FieldDefs`, assigns `SQLConnection := gSystemConnection.SQLC`, assigns `CommandText`, logs the SQL and sets `Active := True`.
 
@@ -67,10 +68,5 @@ Every exception is caught and logged as an error reading data with `GetConfig`, 
 - [`GetData`](GetData.md) targets the Velox Data database.
 - [`GetDataFromDB`](GetDataFromDB.md) selects a DB Connection module by FID.
 - [Datasets](../../ScriptingGuide/Datasets.md) covers cursor and mutation rules.
-
-**External references**
-
-- [Embarcadero `Data.DB.TDataSet.Active`](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Active) - setting `Active` opens or closes the dataset.
-- [Free Pascal `TDataSet.Active`](https://www.freepascal.org/docs-html/fcl/db/tdataset.active.html) - compatible high-level cursor state; Velox uses Delphi and product-specific connections.
 
 <small>Created 2026-07-15</small>

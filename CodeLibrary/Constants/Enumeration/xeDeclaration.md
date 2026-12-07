@@ -15,9 +15,16 @@ xeDeclaration = 6
 ### Example
 
 ```Delphi
-function IsXMLDeclaration(Node: TXMLNode): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
-  Result := (Node <> nil) and (Node.ElementType = xeDeclaration);
+  // XeDeclaration identifies Velox XML's root-level XML declaration container for version, encoding and declaration attributes.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
+  Value := (Node <> nil) and (Node.ElementType = xeDeclaration);
 end;
 ```
 
@@ -26,6 +33,7 @@ end;
 `xeDeclaration` identifies Velox XML's root-level XML declaration container for version, encoding and declaration attributes.
 
 ### Additional Technical Info
+
 `xeDeclaration` identifies the specialised `<?xml ...?>` declaration node. NativeXML models it as a root-level container whose attributes include values such as `version` and `encoding`; its fixed node name is `xml`.
 
 `TNativeXML.Root` returns the first ordinary [`xeElement`](xeElement.md), not the declaration. Use raw `FindFirst`/`FindNext` traversal when declaration nodes matter, and check the enum before using the broad Name/Value properties.
@@ -40,7 +48,7 @@ The broad script wrapper exposes Name and Value setters even though native virtu
 
 Borrowed declaration and attribute references are document-owned and invalid after clear, reload or free.
 
-**External references**
+**Further reading**
 
 - [W3C XML declaration and prolog](https://www.w3.org/TR/xml/#sec-prolog-dtd)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)

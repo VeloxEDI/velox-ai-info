@@ -15,8 +15,15 @@ property EMailAddresses: string read write;
 ### Example
 
 ```Delphi
-procedure ReplaceRecipients(const Recipients: TIdEMailAddressList);
+procedure ScriptEvent(var Value: variant);
+var
+  Recipients: TIdEMailAddressList;
 begin
+  // Serializes formatted items with comma-space or destructively clears and permissively parses an address-list string with comments and groups.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  Recipients := Email.Recipients;
+  if Recipients = nil then Exit;
   Recipients.EMailAddresses :=
     'North <north@example.invalid>, South <south@example.invalid>';
 end;
@@ -27,6 +34,7 @@ end;
 `EMailAddresses` serializes formatted items with comma-space or destructively clears and permissively parses an address-list string with comments and groups.
 
 ### Additional Technical Info
+
 `EMailAddresses` is the combined textual view of a [`TIdEMailAddressList`](../../TIdEMailAddressList.md). Reading formats; writing replaces the collection through a permissive parser.
 
 #### Reading
@@ -47,15 +55,15 @@ Colon handling is syntactic rather than semantic: an unquoted colon outside a co
 
 #### Failure and round-trip limits
 
-Replacement is non-transactional. Allocation, item parsing, collection notification or malformed-edge failures propagate after the old collection has been destroyed and after zero or more new entries were added. Parse into a separately owned/staged representation before mutating a production message when all-or-nothing behavior is required.
+Replacement is non-transactional. Parse into a separately owned/staged representation before mutating a production message when all-or-nothing behavior is required.
 
 Reading then writing may change raw fields because each item is formatted and reparsed. Writing then reading normally normalizes whitespace, removes comments/group labels and applies Indy's quoting decisions. Do not use this property when exact header preservation is required.
 
-Parsing/formatting is at least O(n) in input length, with repeated managed-string operations and per-item allocations. Limit external header length and recipient count. The list is mutable and not thread-safe.
+Limit external header length and recipient count.
 
-The source-reviewed example uses reserved `.invalid` domains and replaces the list deliberately. It was not sent or runtime-tested.
+It was not sent or runtime-tested.
 
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdEMailAddressList.SetEMailAddresses`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - complete clear-first list parser and getter.
 - [RFC 5322 section 3.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4) - normative address-list and group syntax.

@@ -1,6 +1,6 @@
 ---
 title: "Dec"
-description: "Decrements a supported integer variable by exactly one through PascalScript's synthetic var parameter."
+description: "Decrements a supported integer variable by exactly one through Velox scripting's synthetic var parameter."
 sidebar_position: 2
 classification: public
 status: review-required
@@ -22,6 +22,7 @@ procedure Dec(var X);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -54,26 +55,12 @@ Supported runtime storage types are `Byte`, `ShortInt`, `Word`, `SmallInt`, `Car
 - A `Variant` is not handled. Use [`GetAndInc`](GetAndInc.md) only for its specific increment-and-return Variant use case; there is no matching decrement helper.
 
 ### Additional Technical Info
-`Dec` subtracts exactly one from a mutable PascalScript integer variable. The generated declaration is incomplete: the compiler adds a required untyped `var X` parameter after creating the displayed declaration.
 
-This is a PascalScript runtime helper, not Delphi's full intrinsic contract. It has no second decrement-amount argument and does not support pointers, characters, enumerations or Variants through this registered path. The example is fictional and source-reviewed only.
+`Dec` subtracts exactly one from a mutable Velox Scripting integer variable. The generated declaration is incomplete: the compiler adds a required untyped `var X` parameter after creating the displayed declaration.
 
-**Implementation**
+This is a Velox Scripting runtime helper, not full intrinsic contract. It has no second decrement-amount argument and does not support pointers, characters, enumerations or Variants through this registered path.
 
-1. The compiler adds the synthetic in/out parameter to the nominally parameterless declaration.
-2. Runtime `Dec_` resolves the parameter by reference with `NewTPSVariantIFC(..., True)`.
-3. It switches on the exact PascalScript base type, subtracts one and writes through a type-specific stack setter.
-4. An unsupported base type returns failure, which the script runtime reports as a call/type error.
-
-This external helper is separate from the `cm_dec` bytecode used internally to advance a `for..downto` loop counter.
-
-**Side effects and concurrency**
-
-`X` is mutated in place. The operation has no lock or atomic interlocked semantics. Do not use it as a synchronization primitive for Globals shared by concurrent executions. Check the boundary explicitly if wraparound is not intended.
-
-**External references**
-
-- [Free Pascal: `System.Dec`](https://www.freepascal.org/docs-html/rtl/system/dec.html)
-- [Embarcadero DocWiki: `System.Dec`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Dec)
+The compiler adds the synthetic in/out parameter to the nominally parameterless declaration.
+An unsupported base type returns failure, which Velox reports as a call/type error.
 
 <small>Created 2026-07-15</small>

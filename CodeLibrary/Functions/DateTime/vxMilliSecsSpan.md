@@ -20,6 +20,7 @@ Function vxMilliSecsSpan(const ANow, AThen: TDateTime): Int64
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -54,16 +55,11 @@ end;
 
 **Errors**
 
-No Velox exception handling surrounds decoding. Invalid or non-finite `TDateTime` input can fail in the RTL.
+No Velox exception handling surrounds decoding.
 
 ### Additional Technical Info
+
 `vxMilliSecsSpan` subtracts the first input's millisecond-of-day index from the second input's index. It is signed and deliberately ignores the calendar date portion of both values.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The Velox date-tools import binds to `vxDateTools.vxMilliSecsSpan`. It calls `System.SysUtils.DecodeTime` for each input, calculates `hour*3,600,000 + minute*60,000 + second*1,000 + millisecond`, and subtracts the two `Int64` totals.
 
 **Edge cases and quirks**
 
@@ -73,25 +69,10 @@ The Velox date-tools import binds to `vxDateTools.vxMilliSecsSpan`. It calls `Sy
 - `DecodeTime` normalises valid pre-epoch representations before extracting fields, but the date is then discarded.
 - Inputs with different timezone conventions are compared only as displayed clock fields.
 
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time decoding and integer arithmetic with no allocation or shared state.
-
 **Related entries**
 
 - [`MilliSecondsBetween`](MilliSecondsBetween.md) returns an absolute chronological interval including dates.
 - [`MilliSecondSpan`](MilliSecondSpan.md) returns a fractional absolute raw span.
 - [`MilliSecondOfTheDay`](MilliSecondOfTheDay.md) returns one unsigned millisecond-of-day index.
-
-**External references**
-
-The Velox algorithm is custom; these pages document the terminal time decoder used by it:
-
-- [Embarcadero `System.SysUtils.DecodeTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.DecodeTime)
-- [Free Pascal `DecodeTime`](https://www.freepascal.org/docs-html/rtl/sysutils/decodetime.html)
 
 <small>Created 2026-07-15</small>

@@ -15,9 +15,15 @@ function CheckAll: string;
 ### Example
 
 ```Delphi
-function CurrentChangeInput(const View: TdaCDSQueryDataView): string;
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaCDSQueryDataView;
 begin
-  Result := View.CheckAll;
+  // Concatenates every pipeline field's AsString value in field order as a fast change hint, without names, lengths, separators or null markers.
+  // Run in a Map event where Dataview is a file-backed view.
+  View := Dataview;
+  if View = nil then Exit;
+  Value := View.CheckAll;
 end;
 ```
 
@@ -30,17 +36,11 @@ end;
 - Ensure the view has a pipeline and active fields; missing pipeline/index/conversion errors propagate.
 
 ### Additional Technical Info
+
 `CheckAll` builds the string used as input by some `Hash.HasChanged` workflows. It is not itself a cryptographic hash or an unambiguous record serialization.
 
-#### Source-backed behaviour
+The base implementation lazily creates one `TvxStringAppend` with initial capacity 400, resets its position, reads `DataPipelines[0].FieldCount`, and appends `FieldByIndex(i).AsString` for every field in collection order. It returns the builder's current data.
 
-The base implementation lazily creates one `TvxStringAppend` with initial capacity 400, resets its position, reads `DataPipelines[0].FieldCount`, and appends `FieldByIndex(i).AsString` for every field in collection order. It returns the builder's current data. Concrete descendants inherit this implementation while overriding `FieldByIndex` to read their client dataset.
-
-There is no field name, delimiter, length, type or null marker. Values `('AB','C')` and `('A','BC')` therefore produce the same text; null and empty string commonly both contribute nothing. Numeric/date string conversion can be locale- or descendant-dependent. Field reordering changes the result. The cached builder is mutable view state and is not synchronized for concurrent calls.
-
-#### Official terminal references
-
-- [Embarcadero: TField.AsString](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TField.AsString)
-- [Free Pascal: TField.AsString](https://www.freepascal.org/docs-html/current/fcl/db/tfield.asstring.html)
+Values `('AB','C')` and `('A','BC')` therefore produce the same text; null and empty string commonly both contribute nothing. Field reordering changes the result.
 
 <small>Created 2026-07-15</small>

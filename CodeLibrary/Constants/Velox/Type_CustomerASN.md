@@ -15,9 +15,13 @@ Type_CustomerASN = 1
 ### Example
 
 ```Delphi
-function IsCustomerASN(const ASNType: Variant): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  ASNType: Variant;
 begin
-  Result := (not VarIsNull(ASNType)) and (ASNType = Type_CustomerASN);
+  // Type_CustomerASN identifies canonical Velox ASN type 1 for an ASN in the customer-direction vocabulary.
+  ASNType := Value;
+  Value := (not VarIsNull(ASNType)) and (ASNType = Type_CustomerASN);
 end;
 ```
 
@@ -26,6 +30,7 @@ end;
 `Type_CustomerASN` identifies canonical Velox ASN type 1 for an ASN in the customer-direction vocabulary.
 
 ### Additional Technical Info
+
 `Type_CustomerASN` is the canonical Velox ASN type number `1`, paired with [`Type_CustomerASN_String`](Type_CustomerASN_String.md), `CustomerASN`.
 
 Use the constant instead of its deprecated alias [`ASN_Type_CustomerASN`](ASN_Type_CustomerASN.md). Both values are identical, but the canonical naming matches the other Velox `Type_*` vocabularies and is the supported choice for new configuration.
@@ -35,7 +40,5 @@ Use the constant instead of its deprecated alias [`ASN_Type_CustomerASN`](ASN_Ty
 “Customer” is a Velox directional/business classification, not evidence of a particular EDI standard message, trading-party role, document validity or transport direction by itself. Use the surrounding flow and data contract to establish those facts.
 
 Value 1 is not globally unique. Do not substitute order, invoice, party, POD or other type constants solely because their numbers match.
-
-Reading the constant has no side effects. The example is source-reviewed only.
 
 <small>Created 2026-07-15</small>

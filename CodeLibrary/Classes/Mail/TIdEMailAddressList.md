@@ -15,10 +15,16 @@ TIdEMailAddressList = class(TOwnedCollection)
 ### Example
 
 ```Delphi
-procedure AddRecipients(const Recipients: TIdEMailAddressList);
+procedure ScriptEvent(var Value: variant);
 var
   Item: TIdEMailAddressItem;
+  Recipients: TIdEMailAddressList;
 begin
+  // Owns an ordered set of mail-address items and exposes permissive list parsing, formatting, copying, domain filtering and content-swapping sorting.
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  Recipients := Email.Recipients;
+  if Recipients = nil then Exit;
   Item := Recipients.Add;
   Item.Text := 'North Queue <north@example.invalid>';
 
@@ -32,6 +38,7 @@ end;
 `TIdEMailAddressList` owns an ordered set of mail-address items and exposes permissive list parsing, formatting, copying, domain filtering and content-swapping sorting.
 
 ### Additional Technical Info
+
 `TIdEMailAddressList` owns an ordered collection of [`TIdEMailAddressItem`](TIdEMailAddressItem.md) entries. It is used by message recipient properties and other Indy mail components.
 
 Velox exposes [`Add`](TIdEMailAddressList/Methods/Add.md), [`AddItems`](TIdEMailAddressList/Methods/AddItems.md), [`AddressesByDomain`](TIdEMailAddressList/Methods/AddressesByDomain.md), [`FillTStrings`](TIdEMailAddressList/Methods/FillTStrings.md), [`GetDomains`](TIdEMailAddressList/Methods/GetDomains.md), [`SortByDomain`](TIdEMailAddressList/Methods/SortByDomain.md), default indexed [`Items`](TIdEMailAddressList/Properties/Items.md) and combined [`EMailAddresses`](TIdEMailAddressList/Properties/EMailAddresses.md).
@@ -60,15 +67,9 @@ Because clearing happens before parsing, assignment is destructive even for malf
 
 The item field/setter implementation does not call inherited `Changed`. Direct item edits, indexed content assignment and the content-swapping sort can therefore occur without the collection owner receiving a normal item-change notification.
 
-#### Failure, scale and concurrency
+Validate/copy into a separately owned staging structure when replacement must be atomic.
 
-All mutations are synchronous and non-transactional. Parser, allocation, target-list callback and collection exceptions can leave cleared or partially populated output. Validate/copy into a separately owned staging structure when replacement must be atomic.
-
-Most scans are O(n); formatting/concatenation can copy growing Strings, and `SortByDomain` is O(n²). Apply practical recipient count and header-length limits. Lists, items, target strings and owner messages are mutable and not thread-safe.
-
-The source-reviewed example appends two fictional `.invalid` recipients and does not send mail.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdEMailAddress.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - complete list implementation used by Velox.
 - [RFC 5322 section 3.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4) - normative address-list and group syntax; this implementation is permissive rather than validating.

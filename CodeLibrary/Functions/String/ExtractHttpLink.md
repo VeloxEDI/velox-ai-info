@@ -20,10 +20,15 @@ function ExtractHttpLink(const aText: string): string;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := ExtractHttpLink('Track at https://example.test/orders?id=42 today');
+  // Use the text from the incoming record.
+  InputText := 'Track at https://example.test/orders?id=42 today';
+  Value := ExtractHttpLink(InputText);
   // https://example.test/orders?id=42
 end;
 ```
@@ -40,19 +45,16 @@ end;
 | Result | `string` | First qualifying matched text in source order, preserving its original case, or `''`. |
 
 ### Additional Technical Info
+
 `ExtractHttpLink` scans arbitrary text with a built-in regular expression and returns the first captured candidate that begins with `http`, case-insensitively. It returns an empty string if no candidate passes both stages.
 
-This is a heuristic extractor, not a URI parser or security validator. The example is fictional and source-reviewed only; the reserved `.test` domain is used intentionally.
-
-**Current implementation**
-
-Velox calls Delphi `TRegEx.Matches` with `roIgnoreCase` and this fixed pattern:
+This is a heuristic extractor, not a URI parser or security validator.
 
 ```regex
 (?:(?:https?|ftp):\/\/)?[\w/\-?=%.]+\.[\w/\-&?=%.]+
 ```
 
-The pattern permits an optional HTTP, HTTPS or FTP scheme and also permits bare dotted candidates. Velox then iterates all matches and accepts only the first whose **captured value** starts with `'http'`. Therefore FTP and bare candidates are discarded, even though the regex recognises them.
+Velox then iterates all matches and accepts only the first whose **captured value** starts with `'http'`.
 
 **Known limitations**
 
@@ -64,9 +66,5 @@ The pattern permits an optional HTTP, HTTPS or FTP scheme and also permits bare 
 - A malformed but regex-shaped `http...` candidate can be returned.
 
 Treat the result as untrusted input. Parse and validate it for the intended use before making a request, especially where server-side request forgery, local-network access or credentials are relevant.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.RegularExpressions.TRegEx.Matches`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.RegularExpressions.TRegEx.Matches)
 
 <small>Created 2026-07-15</small>

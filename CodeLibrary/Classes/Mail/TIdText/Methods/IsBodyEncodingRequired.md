@@ -1,6 +1,6 @@
 ---
 title: IsBodyEncodingRequired
-description: Reports whether any stored Delphi UTF-16 code unit exceeds ASCII 127, without checking other MIME transfer constraints.
+description: "IsBodyEncodingRequired reports whether any stored Velox UTF-16 code unit exceeds ASCII 127, without checking other MIME transfer constraints."
 sidebar_position: 1
 classification: public
 status: review-required
@@ -15,8 +15,16 @@ function IsBodyEncodingRequired: Boolean;
 ### Example
 
 ```Delphi
-procedure CheckText(const Part: TIdText; var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Part: TIdText;
 begin
+  // Run in an event with an email message.
+  if Email = nil then Exit;
+  if Email.MessageParts.Count = 0 then Exit;
+  if not (Email.MessageParts.Items[0] is TIdText) then Exit;
+  Part := TIdText(Email.MessageParts.Items[0]);
+  if Part = nil then Exit;
   Value := Part.IsBodyEncodingRequired;
 end;
 ```
@@ -26,7 +34,8 @@ end;
 `IsBodyEncodingRequired` reports whether any stored Velox UTF-16 code unit exceeds ASCII 127, without checking other MIME transfer constraints.
 
 ### Additional Technical Info
-`IsBodyEncodingRequired` scans every String in [`Body`](../Properties/Body.md), then every 1-based Delphi `Char`. It returns true at the first code unit greater than `#127`; otherwise false.
+
+`IsBodyEncodingRequired` scans every String in [`Body`](../Properties/Body.md), then every 1-based `Char`. It returns true at the first code unit greater than `#127`; otherwise false.
 
 Empty/ASCII-only bodies return false. Any non-ASCII BMP character returns true, and either surrogate code unit of a supplementary character also returns true. Line-break characters between TStrings entries are not explicitly scanned.
 
@@ -36,9 +45,7 @@ Use it as a narrow non-ASCII signal only. The actual MIME/SMTP encoder must deci
 
 Worst-case time is O(total UTF-16 code units), extra memory is one copied line String at a time (`S := FBody[i]`). Concurrent body mutation is unsupported.
 
-The source-reviewed example reads only and was not runtime-tested.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdText.IsBodyEncodingRequired`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdText.pas) - exact nested scan.
 - [RFC 2045 section 6](https://www.rfc-editor.org/rfc/rfc2045.html#section-6) - complete transfer-encoding context beyond this Boolean.

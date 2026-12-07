@@ -39,21 +39,14 @@ IncrementValue(Counter);
 Value := Counter;
 ```
 
-## How Velox detects it
-
-The compiler resolves a call to its registered or script-declared result type. During bytecode generation, `_ProcessFunction` receives a destination register when the surrounding expression needs a value. If the call's `ResultType` is `nil` while that destination exists, it emits `ecNoResult` and stops compiling the expression.
-
-A function used as a statement is the opposite case: the call has a result but no surrounding destination requires it. The current compiler permits the call and discards the returned value.
-
 ## Common causes
 
 - Assigning a procedure call to a variable.
 - Comparing a procedure call with a value.
 - Passing a procedure call as another routine's argument.
 - Confusing a `var` output parameter with a function result.
-- Selecting a similarly named procedure instead of the function overload expected from Delphi.
 
-## Correction procedure
+## How to fix it
 
 1. Check the exact Code Library declaration and determine whether it is a `procedure` or `function`.
 2. For a procedure, call it as a standalone statement.
@@ -72,8 +65,3 @@ A function used as a statement is the opposite case: the call has a result but n
 - `Invalid number of parameters` - the selected callable has a different argument count.
 - `Variable Expected` - an output argument is not assignable storage.
 - `Functions` - interpreting registered procedure and function declarations.
-
-## External references
-
-- [Free Pascal: Function calls](https://www.freepascal.org/docs-html/ref/refse82.html)
-- [Embarcadero DocWiki: Procedures and Functions (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Procedures_and_Functions_%28Delphi%29)

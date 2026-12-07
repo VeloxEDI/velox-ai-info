@@ -19,6 +19,7 @@ Function MinutesBetween(const ANow, AThen: TDateTime): Int64
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -64,34 +65,18 @@ The non-negative count of complete minutes as an `Int64`. Equal values and inter
 Use `MinuteSpan` when a fractional-minute result is required and its raw pre-epoch limitation is acceptable.
 
 ### Additional Technical Info
-`MinutesBetween` returns the absolute number of complete 60,000-millisecond periods between two encoded date/time values. The inputs are normalised through Delphi timestamps before subtraction, and any partial minute is discarded.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`MinutesBetween` returns the absolute number of complete 60,000-millisecond periods between two encoded date/time values. The inputs are normalised through timestamps before subtraction, and any partial minute is discarded.
 
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MinutesBetween`. Each input is converted to a chronological `Int64` millisecond value through `DateTimeToTimeStamp`; the absolute difference is then divided by 60,000 using integer division.
-
-**Side effects**
-
-None.
+Each input is converted to a chronological `Int64` millisecond value through `DateTimeToTimeStamp`; the absolute difference is then divided by 60,000 using integer division.
 
 **Errors**
 
-Invalid or non-finite input can raise during timestamp conversion. Velox does not catch or translate the exception.
-
-**Performance and concurrency**
-
-Constant-time timestamp conversion and 64-bit integer arithmetic with no shared mutable state.
+Invalid or non-finite input can raise during timestamp conversion.
 
 **Related entries**
 
 - [`MinuteSpan`](MinuteSpan.md) returns a fractional raw span.
 - [`MilliSecondsBetween`](MilliSecondsBetween.md) returns the underlying whole-millisecond distance.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MinutesBetween`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MinutesBetween)
-- [Free Pascal `MinutesBetween`](https://www.freepascal.org/docs-html/rtl/dateutils/minutesbetween.html)
 
 <small>Created 2026-07-15</small>

@@ -15,8 +15,14 @@ TIdMessageFlags = (mfAnswered, mfFlagged, mfDeleted, mfDraft, mfSeen, mfRecent)
 ### Example
 
 ```Delphi
-procedure MarkForRemoval(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // TIdMessageFlags names the six IMAP-style state flags stored in a TIdMessage flag set.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Flags := Message.Flags + [mfSeen, mfDeleted];
 end;
 ```
@@ -48,6 +54,7 @@ end;
 - Flags can change concurrently on the server. A local `TIdMessage` snapshot is not an atomic mailbox transaction.
 
 ### Additional Technical Info
+
 `TIdMessageFlags` is the element type of `TIdMessageFlagsSet`. A message normally carries zero or more members in its `Flags` set, so test membership with `in` and add/remove members with set operations.
 
 The meanings follow IMAP system flags. They describe mailbox state, not MIME content, delivery success or Velox log severity.
@@ -57,10 +64,8 @@ The meanings follow IMAP system flags. They describe mailbox state, not MIME con
 - [TIdMessage.Flags](../../Classes/Mail/TIdMessage/Properties/Flags.md) - set storage, retrieval and serialization limits.
 - [TIdMessage.UID](../../Classes/Mail/TIdMessage/Properties/UID.md) - related mailbox identifier state.
 
-**External references**
+**Further reading**
 
 - [RFC 9051 message flags](https://www.rfc-editor.org/rfc/rfc9051.html#name-flags-message-attribute) - current IMAP flag semantics.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

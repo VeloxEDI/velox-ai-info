@@ -20,6 +20,7 @@ Function TryEncodeDateDay(const AYear, ADayOfYear: Word;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -59,31 +60,19 @@ end;
 Normal year/ordinal validation failures return `False`. No Velox function translates unexpected runtime faults.
 
 ### Additional Technical Info
+
 `TryEncodeDateDay` converts a Gregorian year and one-based ordinal day into a date at midnight. Invalid year/ordinal combinations return `False` rather than raising the corresponding DateUtils conversion error.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.TryEncodeDateDay`. It calls `IsValidDateDay`; when valid it constructs 1 January with `StartOfAYear` and adds `ADayOfYear - 1` whole days.
+It calls `IsValidDateDay`; when valid it constructs 1 January with `StartOfAYear` and adds `ADayOfYear - 1` whole days.
 
 **Side effects**
 
 Writes `AValue` on success only. No other state changes.
-
-**Performance and concurrency**
-
-Constant bounded calendar validation and arithmetic with no shared state.
 
 **Related entries**
 
 - [`EncodeDateDay`](EncodeDateDay.md) raises instead of returning a success flag.
 - [`DecodeDateDay`](DecodeDateDay.md) performs the inverse decomposition.
 - [`DayOfTheYear`](DayOfTheYear.md) extracts the one-based ordinal.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.TryEncodeDateDay`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.TryEncodeDateDay)
-- [Free Pascal `TryEncodeDateDay`](https://www.freepascal.org/docs-html/rtl/dateutils/tryencodedateday.html)
 
 <small>Created 2026-07-15</small>

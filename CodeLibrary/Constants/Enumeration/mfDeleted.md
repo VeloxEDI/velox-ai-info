@@ -15,8 +15,14 @@ mfDeleted = 2
 ### Example
 
 ```Delphi
-procedure MarkDeletedLocally(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // MfDeleted represents the IMAP Deleted flag that marks a message for later mailbox expunge rather than deleting it immediately.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Flags := Message.Flags + [mfDeleted];
 end;
 ```
@@ -26,9 +32,8 @@ end;
 `mfDeleted` represents the IMAP Deleted flag that marks a message for later mailbox expunge rather than deleting it immediately.
 
 ### Additional Technical Info
-`mfDeleted` maps to IMAP `\Deleted`. It marks a mailbox message for removal by a later `EXPUNGE`; adding it to [`TIdMessage.Flags`](../../Classes/Mail/TIdMessage/Properties/Flags.md) does not itself delete local or remote data.
 
-The example changes only the local snapshot. It is source-reviewed and is not executed by the documentation workflow.
+`mfDeleted` maps to IMAP `\Deleted`. It marks a mailbox message for removal by a later `EXPUNGE`; adding it to [`TIdMessage.Flags`](../../Classes/Mail/TIdMessage/Properties/Flags.md) does not itself delete local or remote data.
 
 **Velox receive behavior**
 
@@ -53,7 +58,7 @@ Local membership operations are simple. Remote marking/copy/expunge can fail for
 - [`TIdMessageFlagsSet`](../../Types/Sets/TIdMessageFlagsSet.md) explains set replacement.
 - [`TIdMessage.Flags`](../../Classes/Mail/TIdMessage/Properties/Flags.md) is the local snapshot property.
 
-**External references**
+**Further reading**
 
 - [RFC 3501 Deleted and expunge semantics](https://www.rfc-editor.org/rfc/rfc3501.html#section-2.3.2)
 - [RFC 9051 EXPUNGE](https://www.rfc-editor.org/rfc/rfc9051.html#name-expunge-command)

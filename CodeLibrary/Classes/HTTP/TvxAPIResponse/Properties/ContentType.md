@@ -13,9 +13,11 @@ property ContentType: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ContentType gets or sets the response media type while Velox extracts and retains its charset separately for text encoding.
   if Response <> nil then
   begin
     Response.ContentType := 'application/json; charset=utf-8';
@@ -30,6 +32,7 @@ end;
 `ContentType` gets or sets the response media type while Velox extracts and retains its charset separately for text encoding.
 
 ### Additional Technical Info
+
 `ContentType` supplies the media type and optional parameters for the response. The bridge passes the value to Indy and also caches the original assigned string. A subsequent script read therefore normally returns the original spelling/parameters, while Indy has separately removed the `charset` parameter into its `CharSet` field for encoding and wire-header reconstruction.
 
 Important state behavior follows from that split:
@@ -45,9 +48,8 @@ If body text/stream exists and the underlying media type is still empty, current
 
 The property does not convert a stream, validate that content matches the declared type, perform content negotiation or apply [`ContentEncoding`](ContentEncoding.md). Treat user-supplied type text as untrusted; do not allow control characters or arbitrary response-header injection. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.ContentType`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.ContentType)
 - [RFC 9110 section 8.3: Content-Type](https://www.rfc-editor.org/rfc/rfc9110#section-8.3)
 - [RFC 6838: Media Type Specifications and Registration Procedures](https://www.rfc-editor.org/rfc/rfc6838)
 

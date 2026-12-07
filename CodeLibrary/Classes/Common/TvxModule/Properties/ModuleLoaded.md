@@ -1,6 +1,6 @@
 ---
 title: ModuleLoaded
-description: Gets or directly overwrites the internal flag that native Velox sets after successful load/add/save operations and widely uses as a readiness guard.
+description: "ModuleLoaded gets or changes the value Velox uses to indicate that a module completed a load, add or save operation."
 sidebar_position: 9
 classification: public
 status: review-required
@@ -17,9 +17,15 @@ property ModuleLoaded: Boolean read write;
 ### Example
 
 ```Delphi
-function RequireLoadedModule(const Data: TvxDBCon): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxDBCon;
 begin
-  Result := False;
+  // This helper returns False after logging failure. The calling event must check the result and Exit before doing further work; an Exit inside the helper does not exit its caller. Follow mandatory script failure handling.
+  // Gets or directly overwrites the internal flag that native Velox sets after successful load/add/save operations and widely uses as a readiness guard.
+  Data := DBCon;
+  if Data = nil then Exit;
+  Value := False;
   if Data = nil then
   begin
     LogError('No module is available.');
@@ -30,11 +36,9 @@ begin
     LogError('The module has not completed its native load.');
     Exit;
   end;
-  Result := True;
+  Value := True;
 end;
 ```
-
-This helper returns `False` after logging failure. The calling event must check the result and `Exit` before doing further work; an `Exit` inside the helper does not exit its caller. Follow [mandatory script failure handling](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md).
 
 ### Usage
 
@@ -44,15 +48,12 @@ This helper returns `False` after logging failure. The calling event must check 
 - Do not use true as sole proof that every referenced child connection/module is loaded; validate the dependency as well.
 
 ### Additional Technical Info
-`ModuleLoaded` is Velox's internal success/readiness flag. Although useful to read, the scripting surface also exposes a direct writer.
 
-#### Source-backed behaviour
+`ModuleLoaded` is Velox's internal success/readiness flag. Although useful to read, the scripting surface also exposes a direct writer.
 
 `New` and the start of `LoadModule` set the field false. Successful native load, add and save paths set it true after their database/template work completes. Numerous product call sites use it to decide whether to proceed, retry loading or release an object.
 
-The script setter changes only `FModuleLoaded`. Setting true does not load configuration, allocate connections, validate children or make the object safe. Setting false does not unload, close, reset or free anything. It can therefore defeat or trigger native guards while the real object state remains unchanged.
-
-The field is not protected by the module identity lock and is shared by every reference to the same live object.
+The script setter changes only `FModuleLoaded`.
 
 #### Related entries
 

@@ -37,13 +37,12 @@ end;
 | Tag-map entry | No |
 
 ### Additional Technical Info
+
 `Type_CustomerInvoice_String` is the canonical text for the **CustomerInvoice** member of the Velox invoice-type vocabulary. Its fixed `String` value is `'CustomerInvoice'`, paired with [`Type_CustomerInvoice`](./Type_CustomerInvoice.md).
 
 It selects a domain value; it does not create, load, validate, send, receive, post or change the status of a transaction.
 
-**Implementation**
-
-Velox declares and registers exact text `CustomerInvoice`. [`GetInvoiceTypeNum`](../../Functions/Velox/GetInvoiceTypeNum.md) compares it with Delphi `SameText` and returns `1`; [`GetInvoiceTypeCode`](../../Functions/Velox/GetInvoiceTypeCode.md) performs the reverse mapping. The String identifier is not in the Velox tag map.
+[`GetInvoiceTypeNum`](../../Functions/Velox/GetInvoiceTypeNum.md) compares it with `SameText` and returns `1`; [`GetInvoiceTypeCode`](../../Functions/Velox/GetInvoiceTypeCode.md) performs the reverse mapping.
 
 For this exact token, `GetOrderTypeNumForInvoiceType` returns `Type_SalesOrder` and `GetOrderTypeForInvoiceType` returns `SalesOrder`. Invoice and credit tokens in the same direction intentionally converge on the same order type; the bridge does not preserve whether the source document was an invoice or a credit.
 
@@ -63,7 +62,7 @@ The paired numeric value has meaning only inside its invoice-type domain. Identi
 
 - `CustomerInvoice` identifies the Velox customer-direction invoice type. It does not determine debit/credit sign, positive/negative totals, tax treatment or ledger posting.
 - The invoice-to-order bridge is directional: customer invoice and credit tokens both collapse to the same sales order type.
-- Numeric PascalScript constants do not retain a domain type after evaluation; validate the target field/table contract before assignment.
+- Numeric Velox Scripting constants do not retain a domain type after evaluation; validate the target field/table contract before assignment.
 - The preferred name is numerically indistinguishable from its deprecated alias after evaluation.
 - A nullable header `TypeNum` may contain `Null` even though the seed vocabulary defines this value.
 - The constant does not enforce event configuration, party relationships, lifecycle transitions or business-document validity.
@@ -74,15 +73,11 @@ Reading or comparing `Type_CustomerInvoice_String` has no database, file, networ
 
 **Errors**
 
-Reading the constant does not raise an error. Converter misses return `Null`; inputs outside the documented String/number contract can still encounter normal PascalScript Variant conversion behaviour. Persisting a value absent from the target type table can fail a database foreign key.
-
-**Performance and concurrency**
-
-This is immutable compiled metadata. Constant access, fixed converters and fixed bridge lookups are constant-time for practical purposes and do not carry mutable transaction state.
+Converter misses return `Null`; inputs outside the documented String/number contract can still encounter normal Velox Scripting Variant conversion behaviour. Persisting a value absent from the target type table can fail a database foreign key.
 
 **Remarks**
 
-Customer/supplier and sales/purchase naming expresses Velox's transaction vocabulary, not a universal accounting or EDI interpretation. Confirm the mapping contract, parties, signs and downstream process independently. The example is source-reviewed and non-destructive.
+Customer/supplier and sales/purchase naming expresses Velox's transaction vocabulary, not a universal accounting or EDI interpretation. Confirm the mapping contract, parties, signs and downstream process independently.
 
 **Related entries**
 

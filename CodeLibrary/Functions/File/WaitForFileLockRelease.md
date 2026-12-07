@@ -19,6 +19,7 @@ Function WaitForFileLockRelease( aFileName : string; aWaitFor : Integer) : Boole
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -51,20 +52,19 @@ end;
 
 **Errors**
 
-Ordinary open failures are folded into waiting/`False`; no last-error detail is exposed. Unexpected runtime failures can propagate.
+Ordinary open failures are folded into waiting/`False`; no last-error detail is exposed.
 
 **Usage notes**
 
 Use a bounded value and handle `False`. Then perform the real open/write with normal error handling. Do not use this helper as a lock acquisition or proof of exclusive ownership.
 
 ### Additional Technical Info
+
 `WaitForFileLockRelease` repeatedly calls [`FileLocked`](FileLocked.md) and sleeps the executing thread for one second after each locked result, up to `aWaitFor` times. It then performs one final probe and returns whether that probe is openable.
 
-The example is source-reviewed and was not executed by the documentation workflow. A real call can block its script thread.
+A real call can block its script thread.
 
-**Implementation**
-
-Velox sets a counter to zero. While `counter < aWaitFor` and `FileLocked(aFileName)` is true, it increments the counter and calls Win32 `Sleep(1000)`. After leaving the loop it evaluates `not FileLocked(aFileName)` again.
+Velox sets a counter to zero. After leaving the loop it evaluates `not FileLocked(aFileName)` again.
 
 **Edge cases and quirks**
 
@@ -78,20 +78,14 @@ Velox sets a counter to zero. While `counter < aWaitFor` and `FileLocked(aFileNa
 
 Temporarily opens/closes the file on successful probes and blocks the executing thread during sleeps. File content is not changed.
 
-**Performance and concurrency**
-
-Up to `aWaitFor + 1` synchronous open probes and `aWaitFor` one-second sleeps for positive values. This can tie up a worker/script thread and amplify remote-storage latency.
-
 **Related entries**
 
 - [`FileLocked`](FileLocked.md) defines the exact ambiguous probe.
 - [`FileExists`](FileExists.md) can distinguish some missing-file cases but is still a snapshot.
 - [`FileIsReadOnly`](FileIsReadOnly.md) checks the attribute independently.
 
-**External references**
+**Further reading**
 
-- [Embarcadero `System.SysUtils.FileOpen`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FileOpen)
 - [Microsoft `CreateFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) and [Microsoft `Sleep`](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-sleep) - exact Windows open and wait terminals.
-- [Free Pascal `FileOpen`](https://www.freepascal.org/docs-html/rtl/sysutils/fileopen.html) - compatible open API context; polling and sentinel rules are Velox-owned.
 
 <small>Created 2026-07-15</small>

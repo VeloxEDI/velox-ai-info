@@ -18,6 +18,7 @@ Local7: Variant
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -50,20 +51,12 @@ The value type follows assignments and can change. `Unassigned`, `Null`, empty t
 - Conversions and operations can raise errors when the current value has an incompatible type.
 
 ### Additional Technical Info
+
 `Local7` is a general-purpose `Variant` field on the specific `TvxScripter` that executes this script. It is independent from named `Locals`, all other numbered slots and the fields of every other scripter.
-
-**Runtime binding and identity**
-
-The script engine registers a pointer Variant bound directly to `TvxScripter.FLocal7`. Reads and assignments operate on that field. It is not stored on `TvxActionMan`, so another event/script scripter in the same action does not automatically see it.
 
 **Related entries**
 
 - [`Locals`](../Locals.md) explains scope and the reuse hazard.
 - [`Locals`](Locals.md) is the distinct action-owned named variable list.
-
-**External references**
-
-- [Embarcadero: Variant Types (Delphi)](https://docwiki.embarcadero.com/RADStudio/Athens/en/Variant_Types_%28Delphi%29) documents Delphi Variant states and conversions.
-- [Free Pascal Reference Guide: Variant types](https://www.freepascal.org/docs-html/current/ref/ref.html) provides compatibility context; Velox uses Delphi.
 
 <small>Created 2026-07-15</small>

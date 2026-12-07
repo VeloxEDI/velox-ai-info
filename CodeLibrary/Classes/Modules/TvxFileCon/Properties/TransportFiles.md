@@ -13,9 +13,11 @@ property TransportFiles: TStringList read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // TransportFiles returns the mutable FileCon-owned list of output paths and borrowed log-file references awaiting transport-event creation.
   if FileCon <> nil then
     Value := FileCon.TransportFiles.Count
   else
@@ -40,6 +42,7 @@ end;
 Paths can disclose business data and control later transport under the service identity. Unbounded/duplicate accumulation increases memory and delivery work. The list is unsynchronised; inspect/mutate only within the owning action lifecycle, with read-only inspection preferred.
 
 ### Additional Technical Info
+
 `TransportFiles` exposes the FileCon-owned `TStringList` used to stage written file paths for outbound transport-event creation.
 
 The reference is read-only, but the returned list is mutable. It is created with duplicate acceptance, unsorted/case-insensitive comparison and non-owning object semantics; FileCon frees the list itself.

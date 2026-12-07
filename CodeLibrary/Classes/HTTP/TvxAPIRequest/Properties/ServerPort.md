@@ -13,9 +13,11 @@ property ServerPort: Integer read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ServerPort parses text after the first colon in Host or falls back to the local socket port, returning -1 for malformed suffixes and IPv6.
   if Request <> nil then
     Value := Request.ServerPort
   else
@@ -28,6 +30,7 @@ end;
 `ServerPort` parses text after the first colon in Host or falls back to the local socket port, returning -1 for malformed suffixes and IPv6.
 
 ### Additional Technical Info
+
 The Indy bridge starts with `FRequestInfo.Host`, removes everything through the first colon and examines the remainder. If no remainder exists (no colon or an empty suffix), it uses the active connection socket binding's local port. Otherwise it converts the entire suffix through `StrToInt64Def(..., -1)` and Velox exposes the result as script `Integer`.
 
 Examples:
@@ -44,9 +47,8 @@ The value before the colon comes from caller-controlled authority text. The pars
 
 Normal TCP ports fit the exposed Integer, but `-1` is an error sentinel and must not be treated as a port. [`Host`](Host.md) has the matching first-colon IPv6 defect. Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebRequest.ServerPort`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebRequest.ServerPort)
 - [RFC 3986 section 3.2.3: Port](https://www.rfc-editor.org/rfc/rfc3986#section-3.2.3)
 - [RFC 9110 section 7.2: Host and :authority](https://www.rfc-editor.org/rfc/rfc9110#section-7.2)
 

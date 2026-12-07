@@ -15,9 +15,13 @@ ASN_Delivered_String = Delivered
 ### Example
 
 ```Delphi
-procedure SetDeliveredASNCode(var StatusCode: String);
+procedure ScriptEvent(var Value: variant);
+var
+  StatusCode: String;
 begin
+  // ASN_Delivered_String provides the exact canonical Delivered token paired with Velox ASN status number 1.
   StatusCode := ASN_Delivered_String;
+  Value := StatusCode;
 end;
 ```
 
@@ -26,7 +30,8 @@ end;
 `ASN_Delivered_String` provides the exact canonical Delivered token paired with Velox ASN status number 1.
 
 ### Additional Technical Info
-`ASN_Delivered_String` is the string literal `'Delivered'`, paired with numeric [`ASN_Delivered`](ASN_Delivered.md) (`1`). The generated declaration omits display quotes, but the compiled value is a Delphi `String`.
+
+`ASN_Delivered_String` is the string literal `'Delivered'`, paired with numeric [`ASN_Delivered`](ASN_Delivered.md) (`1`). The generated declaration omits display quotes, but the compiled value is a `String`.
 
 Use it as the canonical ASN status token in Velox configuration and mappings. It is not proof that a shipment or order was delivered, and assigning it to a variable does not update product state.
 
@@ -34,6 +39,6 @@ Use it as the canonical ASN status token in Velox configuration and mappings. It
 
 The same token appears in other status domains. Always retain the ASN field/family context and use that family's converter instead of global text matching.
 
-Reading the constant is side-effect free. The example is source-reviewed only.
+Reading the constant is side-effect free.
 
 <small>Created 2026-07-15</small>

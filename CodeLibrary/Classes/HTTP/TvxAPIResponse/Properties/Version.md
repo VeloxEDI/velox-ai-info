@@ -13,9 +13,11 @@ property Version: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Read the inbound request version.
   if Response <> nil then
     Value := Response.Version
   else
@@ -28,6 +30,7 @@ end;
 Returns the inbound request version; writes are silently ignored, leak an exception object, and never change the hard-coded HTTP/1.1 response line.
 
 ### Additional Technical Info
+
 Despite its writable declaration and generic WebBroker name, this property does not control the Velox response protocol.
 
 The getter returns `FRequestInfo.Version`, the protocol-version text from the inbound request information. It is effectively another view of [`Request.ProtocolVersion`](../../TvxAPIRequest/Properties/ProtocolVersion.md), subject to the same live request lifetime. It does not report a separately negotiated response version.
@@ -38,9 +41,8 @@ Indy's server writer always emits a status line beginning `HTTP/1.1`, independen
 
 This property does not negotiate HTTP/2/HTTP/3, change connection behavior or validate version syntax. Use it only as read-only diagnostic request metadata and do not base security policy on it. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.Version`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.Version)
 - [RFC 9112 section 2.3: HTTP Version](https://www.rfc-editor.org/rfc/rfc9112#section-2.3)
 - [RFC 9112 section 4: Status Line](https://www.rfc-editor.org/rfc/rfc9112#section-4)
 

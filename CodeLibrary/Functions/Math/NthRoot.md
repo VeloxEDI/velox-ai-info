@@ -18,6 +18,7 @@ function NthRoot(const aN: Integer; const aValue: Extended): Extended;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -48,16 +49,10 @@ A positive `Extended` approximation of `aValue` raised to `1 / aN` when `aValue 
 | `NthRoot(1, X)` | approximately `X`, potentially with avoidable rounding |
 
 ### Additional Technical Info
+
 `NthRoot` calculates an nth root for a positive `Extended` value. A positive `aN` requests a root; a negative `aN` requests the reciprocal of that root.
 
-The implementation is logarithmic rather than a dedicated root algorithm. It evaluates `Power(10, Log10(aValue) / aN)`, which creates important domain and precision constraints. The example is fictional and source-reviewed only.
-
-**Implementation**
-
-1. `uPSI_vxCommonNumber` declares the function in the Math group and registers the native `vxCommonNumber.NthRoot` address directly.
-2. `NthRoot` calls Delphi `System.Math.Log10(aValue)`.
-3. It divides that logarithm by the integer `aN` using floating-point division.
-4. It calls Delphi `System.Math.Power(10, quotient)` and returns the result unchanged.
+The implementation is logarithmic rather than a dedicated root algorithm. It evaluates `Power(10, Log10(aValue) / aN)`, which creates important domain and precision constraints.
 
 There is no explicit argument validation and no alternative path for zero or negative radicands.
 
@@ -79,19 +74,12 @@ There is no explicit argument validation and no alternative path for zero or neg
 
 **Errors and side effects**
 
-The function is pure and allocates no Velox objects. Floating-point domain, division, overflow and underflow conditions are not caught. Depending on the active Delphi floating-point exception mask, a condition can raise into the script or produce an infinity/NaN/zero special result. Scripts should validate the domain rather than depend on a particular mask.
+Floating-point domain, division, overflow and underflow conditions are not caught. Depending on the active floating-point exception mask, a condition can raise into the script or produce an infinity/NaN/zero special result. Scripts should validate the domain rather than depend on a particular mask.
 
 **Related entries**
 
 - [`Sqrt`](Sqrt.md) is the preferred direct square-root operation.
 - [`Power`](Power.md) accepts only an integer exponent and therefore cannot directly express `1 / aN`.
 - [`Abs`](Abs.md) can support an explicitly sign-managed odd-root calculation.
-
-**External references**
-
-- [Free Pascal: `Math.Log10`](https://www.freepascal.org/docs-html/rtl/math/log10.html)
-- [Free Pascal: `Math.Power`](https://www.freepascal.org/docs-html/rtl/math/power.html)
-- [Embarcadero DocWiki: `System.Math.Log10`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Math.Log10)
-- [Embarcadero DocWiki: `System.Math.Power`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Math.Power)
 
 <small>Created 2026-07-15</small>

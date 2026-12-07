@@ -13,9 +13,11 @@ TvxAPIResponse = class(TObject)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Send an acknowledgement as the JSON response body.
   if Response <> nil then
   begin
     Response.ContentType := 'application/json; charset=utf-8';
@@ -32,9 +34,10 @@ end;
 `TvxAPIResponse` exposes the current Velox-provided API response through 21 writable properties and two WebBroker response methods.
 
 ### Additional Technical Info
+
 `TvxAPIResponse` is Velox's script-facing wrapper over the live Indy `TIdHTTPAppResponse`/WebBroker `TWebResponse` used to answer the current inbound API call.
 
-The declaration above is manufactured PascalScript inheritance, not the complete native Delphi ancestry. Velox attaches the script class directly to `TObject` and manually registers selected native response members so the WebBroker/Indy ancestor tree is not exposed.
+Velox attaches the script class directly to `TObject` and manually registers selected native response members so the WebBroker/Indy ancestor tree is not exposed.
 
 **Acquisition, ownership and lifetime**
 
@@ -95,10 +98,8 @@ Stream assignment can transfer ownership and free a previously assigned stream. 
 - [`TvxAPIRequest`](TvxAPIRequest.md) exposes the paired inbound request.
 - [`TvxHTTPResponse`](TvxHTTPResponse.md) is an outbound-client result with different ownership and behavior.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `Web.HTTPApp.TWebResponse`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse)
-- [Embarcadero DocWiki: `TWebResponse.SetCookieField`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.SetCookieField)
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 - [RFC 6265: HTTP State Management Mechanism](https://www.rfc-editor.org/rfc/rfc6265)
 

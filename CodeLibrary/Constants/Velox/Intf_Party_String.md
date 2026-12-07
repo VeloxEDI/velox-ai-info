@@ -18,9 +18,11 @@ Intf_Party_String = 'Party'
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Intf_Party_String provides the exact Party Interface.Code token paired with reference-interface key 21.
   if DATA_Interface['Code'].AsString = Intf_Party_String then
     Value := Intf_Party;
 end;
@@ -42,15 +44,10 @@ end;
 | Fresh-build default | `Active = 0`; `IsConfigured = 0` |
 
 ### Additional Technical Info
-`Intf_Party_String` is the script-visible `String` code for the Party reference interface. Its exact value is `Party`, paired with numeric key [`Intf_Party`](./Intf_Party.md) = 21.
+
+`Intf_Party_String` is the `String` code for the Party reference interface. Its exact value is `Party`, paired with numeric key [`Intf_Party`](./Intf_Party.md) = 21.
 
 Use the constant for trusted interface-code comparisons and lookups. It identifies a category name only; it neither loads reference data nor verifies that the category is active or populated.
-
-#### Implementation
-
-The native declaration, PascalScript registration and fresh-build `Interface.Code` value all use the exact token `Party`. The String constant is maintained separately from its numeric partner.
-
-String names are not inserted into `gVeloxConstMap`. `<!Intf_Party_String!>` is invalid configuration syntax; only [`Intf_Party`](./Intf_Party.md) has a numeric tag entry.
 
 #### Behaviour
 
@@ -64,7 +61,7 @@ String names are not inserted into `gVeloxConstMap`. `<!Intf_Party_String!>` is 
 - The row is not a module and is seeded inactive/unconfigured. A matching code does not prove that the category is enabled or that any Party reference record exists.
 - Script String equality and database collation are separate. Do not use altered case, added whitespace or a localized display label as a substitute for the constant.
 - `GetInterfaceForCode` in the Scriptlet performs a database query but interpolates its argument into SQL rather than binding a parameter. Pass this fixed/trusted constant, not external unvalidated text.
-- The native `GetInterfaceNum` and `GetInterfaceCode` implementations and registrations are commented out; there is no current general script-visible converter.
+- The native `GetInterfaceNum` and `GetInterfaceCode` implementations and registrations are commented out; there is no current general converter.
 - Database `Description` and `CustomDescription` can be presentation fields. They are not replacements for the stable `Code` token.
 
 #### Side effects
@@ -75,10 +72,6 @@ Reading or comparing the constant has no side effects. A separate database looku
 
 The constant cannot fail. A lookup can report not found when the deployed row is absent or changed. Passing untrusted text to the interpolating Scriptlet helper can produce malformed SQL; use a constant or parameterized application logic.
 
-#### Performance and concurrency
-
-Constant access is constant-time and thread-safe. Any database lookup adds query cost and observes database collation and concurrent row state.
-
 #### Remarks
 
 Prefer `Intf_Party_String` over the literal `Party` to make the interface-category dependency explicit and keep it paired with key 21.
@@ -88,9 +81,5 @@ Prefer `Intf_Party_String` over the literal `Party` to make the interface-catego
 - [`Intf_Party`](./Intf_Party.md) — numeric key and supported `<!Intf_Party!>` tag.
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — numeric tag processing; this String name is not a tag.
-
-#### External references
-
-No Delphi or Free Pascal equivalent applies. This code token and its database meaning are Velox-owned.
 
 <small>Created 2026-07-15</small>

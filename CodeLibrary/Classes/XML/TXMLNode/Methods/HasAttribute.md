@@ -15,10 +15,16 @@ function HasAttribute(const AName: UTF8String): Boolean;
 ### Example
 
 ```Delphi
-procedure CheckIdentifier(Node: TXMLNode);
+procedure ScriptEvent(var Value: variant);
 var
   HasId: Boolean;
+  Node: TXMLNode;
 begin
+  // HasAttribute reports whether the node has an immediate attribute whose UTF-8 name exactly matches the supplied case-sensitive name.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
   HasId := (Node <> nil) and Node.HasAttribute('id');
 end;
 ```
@@ -28,7 +34,8 @@ end;
 `HasAttribute` reports whether the node has an immediate attribute whose UTF-8 name exactly matches the supplied case-sensitive name.
 
 ### Additional Technical Info
-`HasAttribute` scans the receiver's immediate attribute view and returns true when an attribute Name equals `AName` using the Delphi `=` operator.
+
+`HasAttribute` scans the receiver's immediate attribute view and returns true when an attribute Name equals `AName` using the `=` operator.
 
 The comparison is case-sensitive and byte-sensitive. `id` and `ID` are different, which follows XML's case-sensitive naming rule. This differs from [`FindNode`](FindNode.md) and [`NodeByName`](NodeByName.md), which use NativeXML's case-insensitive comparison. Preserve the exact source spelling.
 
@@ -38,9 +45,7 @@ The scripting surface exposes this existence check but not the native attribute 
 
 The operation is linear in the immediate attribute count, allocates no caller-owned object and does not change the tree. The node must still be live.
 
-The example is source-reviewed only; no attribute list was scanned.
-
-**External references**
+**Further reading**
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - attribute filtering and exact-name comparison implementation.
 - [W3C XML attributes](https://www.w3.org/TR/xml/#sec-starttags) - attribute syntax and name rules.

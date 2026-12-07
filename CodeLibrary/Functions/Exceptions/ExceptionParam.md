@@ -1,6 +1,6 @@
 ---
 title: "ExceptionParam"
-description: "Returns the parameter text attached to the current PascalScript runtime exception."
+description: "ExceptionParam returns the parameter text attached to the current Velox scripting runtime exception."
 sidebar_position: 1
 classification: public
 status: review-required
@@ -20,6 +20,7 @@ function ExceptionParam: string;
 ```
 
 ### Example
+
 **Exception API reference only — not a recommended generated-script failure pattern.** These APIs remain documented accurately. Generated Velox scripts must use [LogError with explicit stop/propagation](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md).
 
 ```Delphi velox-role="api-reference" reason="Demonstrates exception API semantics; not a generated-script recommendation"
@@ -50,41 +51,32 @@ The saved exception parameter as a script `string`. For `erCustomError`, this is
 
 **Errors**
 
-There is no separate missing-value exception. String conversion or allocation failures can propagate through the script runtime.
+There is no separate missing-value exception.
 
 **Usage notes**
 
 Prefer `ExceptionToString(ExceptionType, ExceptionParam)` when logging a general VM failure because many exception types use a fixed description in addition to, or instead of, the parameter. Keep `ExceptionParam` for logic that deliberately understands the corresponding type.
 
 ### Additional Technical Info
-`ExceptionParam` returns the text parameter saved with the current PascalScript virtual-machine exception. Use it inside a `try..except` handler when the parameter itself is useful; use [`ExceptionToString`](ExceptionToString.md) when you need the runtime's type-aware display text.
 
-The example is source-reviewed and was not executed by the documentation workflow.
+`ExceptionParam` returns the text parameter saved with the current Velox Scripting virtual-machine exception. Use it inside a `try..except` handler when the parameter itself is useful; use [`ExceptionToString`](ExceptionToString.md) when you need the runtime's type-aware display text.
 
-**Implementation**
+When an exception-handler frame is active, it returns the `ExceptionParam` field from the top frame.
+When no frame is active, it returns the executor-level `ExParam` field.
+The dispatch writes the value through ANSI-string stack path before returning it as the declared script `string`.
 
-The PascalScript compiler registers `ExceptionParam` as a built-in exception function. Runtime dispatch reads `TPSExec.LastExParam`:
-
-1. When an exception-handler frame is active, it returns the `ExceptionParam` field from the top frame.
-2. When no frame is active, it returns the executor-level `ExParam` field.
-3. The dispatch writes the value through PascalScript's ANSI-string stack path before returning it as the declared script `string`.
-
-When control transfers into an `except` block, the VM copies the current exception parameter into that handler frame and clears the executor's active error code. The handler copy therefore remains available while the block runs.
+When control transfers into an `except` block, the VM copies the current exception parameter into that handler frame and clears the executor's active error code.
 
 **Edge cases and quirks**
 
 - Empty text is a valid result. It can mean that the exception type has no parameter, that the producer supplied an empty parameter, or that no exception is saved; it is not a success indicator on its own.
-- The current Delphi build declares script `string` as Unicode, but these exception built-ins use PascalScript's `AnsiString` runtime path. Characters that the active ANSI code page cannot represent may be changed during the conversion.
+- The current Velox build declares script `string` as Unicode, but these exception built-ins use `AnsiString` runtime path. Characters that the active ANSI code page cannot represent may be changed during the conversion.
 - Runtime and host errors can place data from the failed operation in the parameter. Do not expose it to an external party without applying the Flow's information-disclosure policy.
-- The parameter is not guaranteed to equal a native Delphi exception message. The VM maps and stores several error categories of its own.
+- The parameter is not guaranteed to equal a native exception message. The VM maps and stores several error categories of its own.
 
 **Side effects**
 
 None. The function reads the current executor or handler frame.
-
-**Performance and concurrency**
-
-The lookup is constant-time and copies one managed string. The state belongs to the currently executing PascalScript executor; the function does not synchronise shared objects or make concurrent use of an executor safe.
 
 **Related entries**
 

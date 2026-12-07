@@ -15,9 +15,20 @@ function IndexOf(const S: string): Integer;
 ### Example
 
 ```Delphi
-procedure FindStatus(const Items: TStringList; var FoundAt: Integer);
+procedure ScriptEvent(var Value: variant);
+var
+  Items: TStringList;
+  FoundAt: Integer;
 begin
-  FoundAt := Items.IndexOf('Complete');
+  // Look up an entry before using its index.
+  Items := TStringList.Create;
+  try
+    Items.Add('Ready');
+    FoundAt := Items.IndexOf('Complete');
+    Value := FoundAt;
+  finally
+    Items.Free;
+  end;
 end;
 ```
 
@@ -30,21 +41,15 @@ end;
 - Locale and case settings can make results environment-sensitive.
 
 ### Additional Technical Info
-`IndexOf` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). Matching can therefore differ from the exact comparison used by [`Equals`](Equals.md).
 
-#### Source-backed behaviour
+`IndexOf` is declared by hidden ancestor `TStrings` and is normally used through a concrete visible descendant such as [`TStringList`](../../../Lists/TStringList.md). Matching can therefore differ from the exact comparison used by [`Equals`](Equals.md).
 
 The base implementation scans from index zero and calls virtual `CompareStrings` until it returns zero. A `TStringList` override uses a linear scan when unsorted and binary `Find` when sorted.
 
-For `TStringList`, `CaseSensitive` and `UseLocale` influence comparison. The current script constructor defaults to case-insensitive, locale-aware comparison. A sorted list returns a matching position according to the binary-search path; when accepted duplicates exist, callers must not assume which equal entry is returned.
+A sorted list returns a matching position according to the binary-search path; when accepted duplicates exist, callers must not assume which equal entry is returned.
 
 #### Related members
 
 [`IndexOfName`](IndexOfName.md) searches name/value keys and [`IndexOfObject`](IndexOfObject.md) uses object identity. [`Equals`](Equals.md) always performs ordered case-sensitive text equality.
-
-#### Official RTL references
-
-- [Embarcadero: TStrings.IndexOf](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Classes.TStrings.IndexOf)
-- [Free Pascal: TStrings.IndexOf](https://www.freepascal.org/docs-html/rtl/classes/tstrings.indexof.html)
 
 <small>Created 2026-07-15</small>

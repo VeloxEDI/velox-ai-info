@@ -18,11 +18,13 @@ property Attachments: TStringList read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   ReportStep: TvxActionReport;
 begin
+  // Attachments provides the action-owned list of supplementary file paths attached to emailed report output.
   Value := 0;
   if Action.ActionCount > 0 then
     if Action.Actions[0] is TvxActionReport then
@@ -54,11 +56,10 @@ Normal `TStringList` index and object-lifetime errors apply while editing. File 
 Do not call `Free` on the returned list or assign another list object. Avoid attaching secrets, temporary files with weak access controls or user-controlled paths without an allow-list/root validation.
 
 ### Additional Technical Info
+
 `Attachments` is the live `TStringList` of extra files that a `TvxActionReport` attempts to attach when it produces email output.
 
 Treat the reference as read-only and mutate its contents with `Add`, `Delete` or `Clear`. Each string is a file path; Velox tag expansion occurs later when email execution consumes it.
-
-**Implementation**
 
 The report action constructor creates one empty `TStringList` and its destructor frees the list currently stored in the field. The runtime getter returns that exact object. The generated setter directly replaces the field reference; it does not copy strings or free the previous list.
 
@@ -75,10 +76,6 @@ During email handling, Velox iterates from zero to `Count - 1`, processes tags i
 **Side effects**
 
 List mutation changes later email composition for the shared loaded action. Replacing the list reference is unsafe: it leaks the constructor-created list and causes the report action eventually to free the replacement, which may be owned elsewhere and lead to double-free/use-after-free behaviour.
-
-**Performance and concurrency**
-
-List edits are in-memory; email execution later reads every referenced file. `TStringList` and the report action are not thread-safe. Do not mutate the list while the same report action is composing email.
 
 **Related entries**
 

@@ -13,6 +13,7 @@ property ContentString: string read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -29,6 +30,7 @@ end;
 `ContentString` copies the complete request stream and decodes it as UTF-8 in normal Velox request handling, without decompressing it.
 
 ### Additional Technical Info
+
 `ContentString` recreates WebBroker's string-content operation for Velox's stream-shadowing request class. It calls `ReadTotalContent`, retrieves [`RawContent`](RawContent.md), then calls `Web.HTTPApp.EncodingGetString(ContentType, Bytes)`.
 
 For the active Indy bridge, [`ContentType`](ContentType.md) has already had its `charset` parameter removed into Indy's separate `CharSet` field. Velox does not pass that separate field to `EncodingGetString`. Consequently the decoder normally sees no `CHARSET` token and falls back to WebBroker's default encoding, UTF-8. A request such as `text/plain; charset=ISO-8859-1` is therefore exposed as `ContentType = 'text/plain'` and its body is still decoded as UTF-8. This is a material compatibility quirk; non-UTF-8 text can be corrupted/replaced.
@@ -39,10 +41,8 @@ No `Content-Encoding` decompression, JSON/XML validation, BOM-specific policy, s
 
 Reading preserves the stream position but not an immutable snapshot: another consumer can mutate the shared stream between checks and reads. The property can raise on range checks, allocation failure, invalid object state or encoding/stream errors. Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `Web.HTTPApp.EncodingGetString`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.EncodingGetString)
-- [Embarcadero DocWiki: `TWebRequest.Content`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebRequest.Content)
 - [RFC 9110 section 8.3.2: Charset](https://www.rfc-editor.org/rfc/rfc9110#section-8.3.2)
 
 <small>Created 2026-07-15</small>

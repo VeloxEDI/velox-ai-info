@@ -10,7 +10,7 @@ keywords: [velox, scripting, constants, vxdata, issue, event, status, lifecycle,
 
 ## Available families
 
-The 554 entries in this group are compiled script constants for Velox/VxData domains. Each child page traces the declaration, PascalScript registration, tag-map behavior where present, current schema/seed meaning and known consumers.
+The 554 entries in this group are compiled script constants for Velox/VxData domains.
 
 | Family | Entries | Purpose and key boundary |
 |---|---:|---|
@@ -49,7 +49,7 @@ The ranges are intentionally sparse. Never construct a code by arithmetic and as
 
 ## Numeric and String pairs
 
-Many families expose both `Name` and `Name_String`. They are related definitions, not automatically interchangeable representations. A database field or API may require the numeric key, the code text or a foreign key resolved elsewhere. PascalScript erases domain type information from plain integers and strings, so same-valued constants from different families can pass superficial checks.
+Many families expose both `Name` and `Name_String`. They are related definitions, not automatically interchangeable representations. A database field or API may require the numeric key, the code text or a foreign key resolved elsewhere. Velox Scripting erases domain type information from plain integers and strings, so same-valued constants from different families can pass superficial checks.
 
 Use the detailed page to identify:
 
@@ -72,7 +72,5 @@ Reading one of these constants is side-effect free and does not access VxData. T
 - validate external mappings at the system boundary rather than exporting internal numbers without a contract.
 
 For configuration design, use named constants in scripts, the exact receiving module/field documentation and the corresponding child page. When changing governed database vocabulary, update source, seed/migration data and dependent configurations together; a local database edit alone does not change compiled script constants.
-
-No live VxData query, event, issue, flow, file or image function was executed while documenting this group.
 
 <small>Created 2026-07-15</small>

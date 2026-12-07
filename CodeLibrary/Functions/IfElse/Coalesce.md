@@ -20,6 +20,7 @@ Function Coalesce(const v1, v2: variant): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -62,19 +63,11 @@ If Velox code changes it:
 Use [`CoalesceEmpty`](CoalesceEmpty.md) when Null, Empty and blank text should all select a fallback. Use [`IfNull`](IfNull.md) when the selected Variant type must be preserved. Validate or explicitly format typed values when stable machine-readable text is required.
 
 ### Additional Technical Info
+
 `Coalesce` selects `v2` only when `v1` compares equal to the Variant value `Null`, then converts the selected value to `string`. It is not a general "first present value" function: an Empty Variant, an empty string, whitespace and numeric zero do not select the fallback.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The PascalScript import points directly to `vxCommonString.Coalesce`:
-
-1. Evaluate `v1 = Null` using Delphi Variant equality.
-2. If true, evaluate `v2 = Null`; return `''` when that is true, otherwise assign `v2` to the string result.
-3. If the first comparison is false, assign `v1` to the string result.
-
-No trimming, `VarIsNull`, `VarIsEmpty`, validation or exception handling is added.
+If true, evaluate `v2 = Null`; return `''` when that is true, otherwise assign `v2` to the string result.
+If the first comparison is false, assign `v1` to the string result.
 
 **Selection matrix under the installed defaults**
 
@@ -89,7 +82,7 @@ No trimming, `VarIsNull`, `VarIsEmpty`, validation or exception handling is adde
 
 **Conversion behavior**
 
-String conversion follows the installed Delphi Variant runtime. Numbers, dates and Boolean values can produce locale- or RTL-dependent text. Variant arrays, interfaces, custom values or values without a valid string cast can raise instead of returning a fallback. `Coalesce` does not call `VarToStr`, so its guarded Null case matters: an unguarded Null-to-string cast is not equivalent to `VarToStr(Null)`.
+String conversion follows the installed Velox Variant runtime. Variant arrays, interfaces, custom values or values without a valid string cast can raise instead of returning a fallback. `Coalesce` does not call [`VarToStr`](../Variant/VarToStr.md), so its guarded Null case matters: an unguarded Null-to-string cast is not equivalent to `VarToStr(Null)`.
 
 **Side effects**
 
@@ -97,11 +90,7 @@ The function itself only compares and converts values. Side effects may occur wh
 
 **Errors**
 
-Variant comparison and implicit string-conversion errors propagate. Velox does not catch them. In particular, the name does not promise that every Variant can safely become text.
-
-**Performance and concurrency**
-
-Constant-time selection plus the cost of converting and allocating the selected text. Calls share Delphi's process-global Variant comparison/conversion settings; concurrent native changes to those settings can alter behavior.
+In particular, the name does not promise that every Variant can safely become text.
 
 **Related entries**
 
@@ -109,11 +98,5 @@ Constant-time selection plus the cost of converting and allocating the selected 
 - [`CoalesceString`](CoalesceString.md) selects by exact empty string with no Variant conversion.
 - [`IfNull`](IfNull.md) returns the selected Variant rather than text.
 - [`IfEmpty`](IfEmpty.md) selects by the first value's exact `VarToStr` result.
-
-**External references**
-
-- [Embarcadero `System.Variants.NullEqualityRule`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.NullEqualityRule) - documents the installed default and alternate equality rules.
-- [Embarcadero `System.Variants.VarIsNull`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Variants.VarIsNull) - documents the type test that this implementation does not use.
-- [Free Pascal `VarIsNull`](https://www.freepascal.org/docs-html/rtl/variants/varisnull.html) - portability reference; installed Delphi and Velox source remain authoritative.
 
 <small>Created 2026-07-15</small>

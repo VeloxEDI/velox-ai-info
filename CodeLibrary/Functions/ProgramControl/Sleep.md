@@ -20,6 +20,7 @@ procedure Sleep(milliseconds: Cardinal);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -43,9 +44,10 @@ Suspends the current Velox worker thread for a Cardinal number of milliseconds t
 Do not use `Sleep` as a substitute for action scheduling, transport retry policy, an external service timeout or a durable polling mechanism. Prefer configured scheduling/retry facilities so a worker is not occupied while no useful work is being performed. If a short delay is unavoidable, keep it bounded, document why it is required and account for maximum concurrent flow executions.
 
 ### Additional Technical Info
-`Sleep` suspends the thread executing the current Velox script for the requested number of milliseconds. The PascalScript import points directly to Delphi's Windows `Sleep`, which is an external Kernel32 routine; Velox adds no scheduler, cancellation check, logging or asynchronous continuation.
 
-Use it sparingly. A sleeping worker cannot process another record or flow during the delay. The example is fictional and source-reviewed only; no delay is run during documentation validation.
+`Sleep` suspends the thread executing the current Velox script for the requested number of milliseconds.
+
+Use it sparingly. A sleeping worker cannot process another record or flow during the delay.
 
 **Timing behaviour**
 
@@ -67,10 +69,8 @@ The routine changes no Velox data and returns no status. The Windows API reports
 
 Sleeping does not create a transaction timeout boundary or release resources held by the flow. Database transactions, locks, pooled connections and in-memory objects remain owned by the blocked execution context.
 
-**External references**
+**Further reading**
 
 - [Microsoft Learn: `Sleep`](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-sleep)
-- [Free Pascal: `SysUtils.Sleep`](https://www.freepascal.org/docs-html/rtl/sysutils/sleep.html)
-- [Embarcadero DocWiki: `System.SysUtils.Sleep`](https://docwiki.embarcadero.com/Libraries/Athens/en/API%3ASystem.SysUtils.Sleep)
 
 <small>Created 2026-07-15</small>

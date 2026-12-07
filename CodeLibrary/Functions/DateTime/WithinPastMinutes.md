@@ -17,6 +17,7 @@ Function WithinPastMinutes( const ANow, AThen : TDateTime; const AMinutes : Int6
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -58,28 +59,16 @@ Fractional minutes are discarded. A value 2 minutes 59.999 seconds from the othe
 
 **Errors**
 
-Velox catches no exceptions. Invalid or non-representable encoded values can propagate RTL conversion/arithmetic failures.
+Velox catches no exceptions.
 
 ### Additional Technical Info
+
 Reports whether two encoded date/time values are no more than `AMinutes` complete minutes apart. It takes an absolute duration and does not require `ANow` to be the current or later value.
-
-**Implementation**
-
-Velox binds directly to `System.DateUtils.WithinPastMinutes`. The installed routine delegates to `MinutesBetween`, which converts both endpoints to `Int64` millisecond timestamps, takes the absolute difference and divides by 60,000 with integer division.
-
-**Performance and concurrency**
-
-The routine is constant-time, allocation-free and independent of shared Velox state.
 
 **Related entries**
 
 - [`MinutesBetween`](MinutesBetween.md) — returns the complete-minute value used by the predicate.
 - [`WithinPastSeconds`](WithinPastSeconds.md) — applies the comparison in complete seconds.
 - [`WithinPastHours`](WithinPastHours.md) — applies the comparison in complete hours.
-
-**External references**
-
-- [Free Pascal: `WithinPastMinutes`](https://www.freepascal.org/docs-html/rtl/dateutils/withinpastminutes.html)
-- [Embarcadero DocWiki: `System.DateUtils.WithinPastMinutes`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.WithinPastMinutes)
 
 <small>Created 2026-07-15</small>

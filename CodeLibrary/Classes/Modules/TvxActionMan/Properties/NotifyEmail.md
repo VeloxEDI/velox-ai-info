@@ -18,9 +18,11 @@ property NotifyEmail: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // NotifyEmail returns or configures the resolved non-error notification-recipient text for the current flow.
   Value := Action.NotifyEmail;
 end;
 ```
@@ -43,17 +45,12 @@ Actual delivery depends on configured send-status categories and later mail/log 
 - An empty string is not by itself a complete notification-disable policy.
 
 ### Additional Technical Info
-`NotifyEmail` returns recipient text used for OK, warning, issue, duplicate and cancelled log-status categories. It resolves either global setup or action-specific text according to the flow's non-script-visible `UseDefaultEmail` setting.
+
+`NotifyEmail` returns recipient text used for OK, warning, issue, duplicate and cancelled log-status categories. It resolves either global setup or action-specific text according to the flow's non-`UseDefaultEmail` setting.
 
 At runtime the getter processes Velox tags with current action locals. During component loading/saving it exposes the raw action field.
 
-**Implementation**
-
-When default email is enabled, the getter processes the global setup NotifyEmail and the setter clears the action-specific field regardless of the supplied value. When default email is disabled, it processes/stores the action-specific field. Error/unset status uses [`AdminEmail`](AdminEmail.md) instead.
-
-**Performance and concurrency**
-
-Reading performs string/tag processing only; it does not deliver mail. The action and locals are mutable and not intended for concurrent property mutation.
+When default email is enabled, the getter processes the global setup NotifyEmail and the setter clears the action-specific field regardless of the supplied value. When default email is disabled, it processes/stores the action-specific field.
 
 **Related entries**
 

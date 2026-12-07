@@ -13,9 +13,11 @@ function ProcessTempDir: String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // ProcessTempDir returns the configured temporary working directory after default-directory and action/system tag expansion.
   if FileCon <> nil then
     Value := FileCon.ProcessTempDir
   else
@@ -36,17 +38,12 @@ end;
 - A trailing delimiter is normally stored but is not reasserted after tag expansion.
 
 ### Additional Technical Info
+
 `ProcessTempDir` resolves the FileCon's stored [`TempDir`](../Properties/TempDir.md) working-directory template.
 
-**Implementation and use**
-
-The method copies the stored temporary-directory string, replaces `<DEFAULTDIR>` case-insensitively with the setup default file path captured at module initialisation, then processes action-local and general system/global/setup/date/secret/constant tags. It does not process definition data-field tags.
+The method copies the stored temporary-directory string, replaces `<DEFAULTDIR>` case-insensitively with the setup default file path captured at module initialisation, then processes action-local and general system/global/setup/date/secret/constant tags.
 
 Native directory checking includes this result, but the method itself does not create/check the folder, create a temporary file, guarantee cleanup or isolate concurrent executions. The FileDir setter normally resets TempDir to `<new FileDir>\TEMP\` even if TempDir previously held a custom value; that setter behaviour occurs before this processor.
-
-**Performance and concurrency**
-
-This is string processing only. Separate executions can resolve to the same directory; callers need collision-safe filenames and lifecycle controls in the actual I/O workflow.
 
 **Related entries**
 

@@ -21,11 +21,13 @@ Function TryRecodeDateTime(const AValue: TDateTime; const AYear, AMonth,
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   InputValue, ResultValue: TDateTime;
 begin
+  // TryRecodeDateTime tries to replace selected date/time fields while retaining each field marked with the recode sentinel.
   InputValue := EncodeDateTime(2026, 7, 18, 9, 30, 15, 250);
   if TryRecodeDateTime(InputValue, 65535, 12, 31, 23, 59, 59, 999,
     ResultValue) then
@@ -60,13 +62,10 @@ The Boolean result of encoding the resolved fields.
 Expected invalid resolved fields return `False`. Unexpected decoding or numeric faults are not translated.
 
 ### Additional Technical Info
+
 `TryRecodeDateTime` decodes a base value, substitutes each supplied field and attempts to encode the resolved combination. Passing `65535` (`High(Word)`) preserves the corresponding base field. Invalid combinations return `False` instead of invoking DateUtils' recode error constructor.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.TryRecodeDateTime`. It calls `DecodeDateTime`, replaces each local field not equal to `RecodeLeaveFieldAsIs`, then delegates to `TryEncodeDateTime`, including its sign-aware pre-epoch composition and output behaviour.
+It calls `DecodeDateTime`, replaces each local field not equal to `RecodeLeaveFieldAsIs`, then delegates to `TryEncodeDateTime`, including its sign-aware pre-epoch composition and output behaviour.
 
 **Edge cases and quirks**
 
@@ -81,19 +80,10 @@ The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.TryRecodeDa
 
 May write a complete or partial value to `AResult`; no external state changes.
 
-**Performance and concurrency**
-
-Constant-time decode, substitution and encode work with no I/O or shared state.
-
 **Related entries**
 
 - [`RecodeDateTime`](RecodeDateTime.md) raises when this routine returns `False`.
 - [`RecodeDate`](RecodeDate.md) changes only date fields and raises on failure.
 - [`TryEncodeDateTime`](TryEncodeDateTime.md) supplies the final encoding semantics.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.TryRecodeDateTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.TryRecodeDateTime)
-- [Free Pascal `TryRecodeDateTime`](https://www.freepascal.org/docs-html/rtl/dateutils/tryrecodedatetime.html)
 
 <small>Created 2026-07-15</small>

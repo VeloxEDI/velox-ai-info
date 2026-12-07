@@ -19,6 +19,7 @@ Party_Shipper = 7
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -43,17 +44,16 @@ end;
 | Issue helper result | `1034` |
 
 ### Additional Technical Info
+
 `Party_Shipper` is a deprecated compatibility alias for the Shipper party role. Its fixed `LongInt` value is `7`, identical to [`Type_Shipper`](./Type_Shipper.md). Prefer the `Type_*` identifier in new or revised scripts, while retaining this alias only where legacy compatibility or a helper's documented party-role input requires it.
 
 Reading the alias identifies a role. It does not look up a party, create a role-table record, change `Party.TypeNum` or validate a transaction.
 
-**Implementation**
-
-Current native source places `Party_Shipper` in an explicitly deprecated block and registers it with PascalScript as `7`. It also keeps this exact deprecated name in the numeric tag map, so `<!Party_Shipper!>` expands to `7`; preferred `Type_Shipper` is registered separately with the same value.
+It also keeps this exact deprecated name in the numeric tag map, so `<!Party_Shipper!>` expands to `7`; preferred `Type_Shipper` is registered separately with the same value.
 
 `GetReferenceTableForPartyType` cases on `Party_Shipper` and returns `Party_Shipper`. `GetIssueForPartyType` cases on it and returns integer `1034`. The text/number converters instead use preferred `Type_Shipper` and `Type_Shipper_String`.
 
-A fresh VxData database seeds `Party_Type` value `7` as `Shipper`, and `Party.TypeNum` references that table. The role-specific reference table is `Party_Shipper`.
+A fresh VxData database seeds `Party_Type` value `7` as `Shipper`, and `Party.TypeNum` references that table.
 
 **Behaviour**
 
@@ -63,8 +63,7 @@ The alias and preferred identifier are numerically indistinguishable after evalu
 
 - There is no `Party_Shipper_String` alias. Use `Type_Shipper_String` for canonical text and the preferred converters.
 - Despite deprecation, current product helpers and the tag map still refer to `Party_*` names. Deprecation therefore means "prefer the replacement for authoring", not "currently unavailable".
-- The generated index lacks a deprecation flag even though native source marks the family deprecated.
-- Party-role numbers overlap many other numeric families. PascalScript does not retain the domain after evaluation.
+- Party-role numbers overlap many other numeric families. Velox Scripting does not retain the domain after evaluation.
 - `GetIssueForPartyType` returns an integer such as `1034`, whereas the exposed `Ixxxx` issue-code constants are strings. Do not substitute one representation without checking the receiving API.
 
 **Side effects**
@@ -73,15 +72,11 @@ Reading `Party_Shipper`, comparing it or expanding its tag has no I/O or state-c
 
 **Errors**
 
-Reading the alias does not raise an error. An unsupported party-role number makes `GetReferenceTableForPartyType` return `Unknown` and makes `GetIssueForPartyType` return its generic fallback `1029`; this page's value uses the recognised branch.
-
-**Performance and concurrency**
-
-This is an immutable compiled value. Access, tag lookup and the fixed helper cases are constant-time for practical purposes and carry no shared mutable role state.
+An unsupported party-role number makes `GetReferenceTableForPartyType` return `Unknown` and makes `GetIssueForPartyType` return its generic fallback `1029`; this page's value uses the recognised branch.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. Treat the returned table name as reference metadata; it does not authorise arbitrary SQL or prove that a matching row exists.
+Treat the returned table name as reference metadata; it does not authorise arbitrary SQL or prove that a matching row exists.
 
 **Related entries**
 

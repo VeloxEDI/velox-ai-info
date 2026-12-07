@@ -13,6 +13,7 @@ function MoveFiles(const aSourcePath, aSearchMask, aDestinationPath: string): Bo
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -59,17 +60,16 @@ For cross-volume files, Windows can return success after copying even when it ca
 Treat the result as completion of the function loop, not business-delivery acknowledgement. Reconcile expected inputs, destination outputs and residual source files. Use unique/idempotent names and call `Close` in `finally` so exception paths do not retain the cursor handle.
 
 ### Additional Technical Info
+
 `MoveFiles` synchronously moves the non-directory entries matching one Windows wildcard mask from one folder to another.
 
-**Implementation**
-
-After directory validation/creation, Velox searches with `faAnyFile`. It skips `.`/`..` and entries whose attributes contain `faDirectory`. Every other current name is passed to `MoveFileExW` with:
+After directory validation/creation, Velox searches with `faAnyFile`. It skips `.`/`..` and entries whose attributes contain `faDirectory`.
 
 ```Delphi
 MOVEFILE_COPY_ALLOWED or MOVEFILE_REPLACE_EXISTING
 ```
 
-The first false result is converted immediately into an `EvxOSError` with the Windows last-error code. Otherwise the cursor advances. On normal completion, Velox explicitly calls `Close` and returns true.
+The first false result is converted immediately into an `EvxOSError` with the Windows last-error code. On normal completion, Velox explicitly calls `Close` and returns true.
 
 There is no implementation-level `try..finally`: an exception exits before that normal close, which is why the example still closes in caller `finally`.
 
@@ -95,9 +95,7 @@ This is not a transaction. If item three fails, items one and two remain moved. 
 
 The destination directory can be created, existing destination files can be replaced, and zero or more source files can be renamed/deleted. Search state is replaced. No Velox database rollback reverses these filesystem changes.
 
-**Performance and concurrency**
-
-Same-volume moves are commonly fast metadata changes; cross-volume moves block while all bytes are copied and deletion is attempted. There is no timeout, progress, cancellation, retry, checksum or synchronization. Files can be opened/changed by other processes between enumeration and move.
+There is no timeout, progress, cancellation, retry, checksum or synchronization.
 
 **Related entries**
 
@@ -105,14 +103,8 @@ Same-volume moves are commonly fast metadata changes; cross-volume moves block w
 - [`CopyFiles`](CopyFiles.md) preserves sources but fails to close on its normal path.
 - [`Search`](Search.md) documents the enumeration/error semantics inherited by this method.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `System.SysUtils.DirectoryExists`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.DirectoryExists)
-- [Embarcadero DocWiki: `System.SysUtils.ForceDirectories`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.ForceDirectories)
-- [Embarcadero DocWiki: `System.SysUtils.FindFirst`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FindFirst)
-- [Free Pascal: `DirectoryExists`](https://www.freepascal.org/docs-html/rtl/sysutils/directoryexists.html)
-- [Free Pascal: `ForceDirectories`](https://www.freepascal.org/docs-html/rtl/sysutils/forcedirectories.html)
-- [Free Pascal: `FindFirst`](https://www.freepascal.org/docs-html/rtl/sysutils/findfirst.html)
 - [Microsoft Learn: `MoveFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw)
 - [Microsoft Learn: `FindNextFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findnextfilew)
 

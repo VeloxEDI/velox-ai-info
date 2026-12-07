@@ -31,6 +31,7 @@ Use the exact event contract:
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // Check the placement of the statement and its declarations when diagnosing Procedure header for 'XXX' does not match..
   Value := 'complete';
 end;
 ```
@@ -52,20 +53,20 @@ Parameter identifiers can differ from `Value` or `LinkedData`; their names are n
 
 ## How Velox verifies it
 
-After PascalScript has compiled an internal procedure, Velox's event verifier compares:
+After Velox Scripting has compiled an internal procedure, Velox's event verifier compares:
 
 - the presence or absence of a function result;
 - the exact number of parameters;
 - each parameter's compiler mode (`var` is the in/out mode); and
-- each parameter's PascalScript base type.
+- each parameter's Velox Scripting base type.
 
 The verifier emits an `ecCustomError` containing the specific reserved event name. Other user-defined procedure names are not subject to these event checks.
 
 ## LinkedData verifier quirk
 
-The current `LinkedDataEvent` check compares only the PascalScript base type `class`, not the exact registered class identity. A different class-typed `var` parameter can therefore pass this compiler check but still be incompatible with the delegate and host value Velox actually uses. Declare the documented `TdaQueryDataView` parameter; do not rely on the broader verifier.
+The current `LinkedDataEvent` check compares only the Velox Scripting base type `class`, not the exact registered class identity. A different class-typed `var` parameter can therefore pass this compiler check but still be incompatible with the delegate and host value Velox actually uses. Declare the documented `TdaQueryDataView` parameter; do not rely on the broader verifier.
 
-## Correction procedure
+## How to fix it
 
 1. Read the complete message to identify the reserved event name.
 2. Compare procedure versus function, parameter count, `var` mode and type with the table above.
@@ -79,8 +80,3 @@ The current `LinkedDataEvent` check compares only the PascalScript base type `cl
 - `LinkedData` - required linked-data class and ownership contract.
 - `OnStartMap` and `OnEndMap` - no-parameter sequence events.
 - `Forward Parameter Mismatch` - a script implementation differs from its own forward declaration.
-
-## External references
-
-- [Free Pascal: Parameter lists](https://www.freepascal.org/docs-html/ref/refse95.html)
-- [Embarcadero DocWiki: Parameters (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Parameters_%28Delphi%29)

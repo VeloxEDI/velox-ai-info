@@ -15,8 +15,17 @@ fatBasic = 1
 ### Example
 
 ```Delphi
-procedure ConfigureBasic(Client: TvxHTTP; const UserName, Password: String);
+procedure ScriptEvent(var Value: variant);
+var
+  Client: TvxHTTP;
+  UserName: String;
+  Password: String;
 begin
+  // Selects username-and-password authentication, including HTTP Basic and the basic login paths exposed by supported Velox transports.
+  Client := Http;
+  if Client = nil then Exit;
+  UserName := 'Ready';
+  Password := '';
   Client.AuthType := fatBasic;
   Client.Username := UserName;
   Client.Password := Password;
@@ -28,6 +37,7 @@ end;
 `fatBasic` selects username-and-password authentication, including HTTP Basic and the basic login paths exposed by supported Velox transports.
 
 ### Additional Technical Info
+
 `fatBasic` is ordinal 1 of [`TvxAuthType`](../../Types/Enumerations/TvxAuthType.md). It selects a username/password authentication path; it does not encrypt the credentials and does not enable TLS.
 
 For [`TvxHTTP`](../../Classes/HTTP/TvxHTTP.md), Velox selects Indy's `TIdBasicAuthentication`, copies `Username` and `Password` into the authentication object, and either waits for a challenge or pre-creates authentication according to `InProcessAuth`. HTTP Basic encodes the credential pair with Base64, which is reversible. Use it only through an authenticated TLS connection and never log the password or resulting Authorization header.
@@ -48,14 +58,12 @@ The constant is a read-only value. Assignment changes the receiving object's aut
 - Clear or destroy the client after a credential context changes. [`ClearAuthentication`](../../Classes/HTTP/TvxHTTP/Methods/ClearAuthentication.md) releases the current HTTP authentication object but does not erase every caller-held String copy.
 - Do not persist ordinal 1 as an external protocol. Persist the name and validate it against the current product version.
 
-The example only configures an object and was source-reviewed; no credential, server, network or image-function test was executed.
-
 **Related Code Library entries**
 
 - [`TvxHTTP.AuthType`](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md) - receiving HTTP property and authentication timing.
 - [`fatNone`](fatNone.md), [`fatBearer`](fatBearer.md) and [`fatWindows`](fatWindows.md) - anonymous, token and integrated alternatives.
 
-**External references**
+**Further reading**
 
 - [RFC 7617: The Basic HTTP Authentication Scheme](https://www.rfc-editor.org/rfc/rfc7617) - wire format and security considerations.
 

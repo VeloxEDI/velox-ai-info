@@ -19,9 +19,11 @@ Function Tomorrow: TDateTime
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Tomorrow returns the Windows host's next local calendar date at midnight.
   Value := Tomorrow;
 end;
 ```
@@ -52,31 +54,17 @@ The host's next local date at `00:00:00.000` as an untagged `TDateTime`.
 No normal application error is expected. Operating-system clock availability and invalid host state are not handled by a Velox function.
 
 ### Additional Technical Info
+
 `Tomorrow` returns the calendar date immediately after the Windows host's current local date. The result is midnight at the start of that next day, not the current time plus 24 elapsed hours.
-
-The example is environment-dependent and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils scripting import binds directly to Delphi 37.0 `System.DateUtils.Tomorrow`. The terminal calls `System.SysUtils.Date` to take one local Windows date snapshot and adds one whole encoded day.
 
 **Side effects**
 
 Reads the host's local system date. It does not change the clock or persistent state.
-
-**Performance and concurrency**
-
-Constant-time with one host-clock read. It is re-entrant, but results can differ across a midnight or concurrent host clock/timezone change.
 
 **Related entries**
 
 - [`Today`](Today.md) returns the current host-local date.
 - [`Yesterday`](Yesterday.md) returns the preceding host-local date.
 - [`Now`](Now.md) includes the current local time.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.Tomorrow`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.Tomorrow)
-- [Free Pascal `Tomorrow`](https://www.freepascal.org/docs-html/rtl/dateutils/tomorrow.html)
 
 <small>Created 2026-07-15</small>

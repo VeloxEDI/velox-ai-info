@@ -13,6 +13,7 @@ property FreeContentStream: Boolean read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -30,6 +31,7 @@ end;
 `FreeContentStream` controls WebBroker ownership of the current response stream during replacement and destruction, independently of Velox's non-owning bridge reference.
 
 ### Additional Technical Info
+
 `FreeContentStream` controls the inherited WebBroker response's ownership of [`Content`](Content.md). A valid response starts with this property true, and Velox assigns a new response memory stream before the API action executes.
 
 When true:
@@ -45,11 +47,5 @@ The Indy `TIdHTTPResponseInfo` has a separate property with the same name. The b
 Leave the default true for normal script-created/Velox-created response streams. Use false only when another well-defined host component owns the exact stream for longer than the entire send and has a reliable later cleanup path. Scripts cannot safely retain the response after the API event, so borrowed-stream designs require particular care. Do not toggle the flag to work around double-free symptoms without tracing every owner.
 
 The property does not clone, rewind or send the stream. Changes are unsynchronised. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
-
-**External references**
-
-- [Embarcadero DocWiki: `TWebResponse.FreeContentStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.FreeContentStream)
-- [Embarcadero DocWiki: `TWebResponse.ContentStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.ContentStream)
-- [Embarcadero DocWiki: `System.Classes.TStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream)
 
 <small>Created 2026-07-15</small>

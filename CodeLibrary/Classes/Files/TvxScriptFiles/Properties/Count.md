@@ -13,9 +13,11 @@ property Count: Integer read
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Counts the current and remaining search entries by exhausting the cursor, then reruns the stored search and leaves it at its new first result.
   Files.Search('C:\VeloxExamples\Inbound', '*.csv', 0);
   try
     Value := Files.Count;
@@ -47,14 +49,13 @@ The filesystem is not snapshotted. If entries change during counting or before t
 
 **Errors**
 
-OS enumeration failures are hidden. Ordinary allocation/range/object-lifetime failures can propagate. There is no status telling the caller whether the count was complete.
+OS enumeration failures are hidden. There is no status telling the caller whether the count was complete.
 
 ### Additional Technical Info
+
 `Count` is a read-only `Integer` property that counts entries from the current search position through the end, then starts the stored search again.
 
-**Implementation**
-
-The getter initializes the result to zero, repeatedly increments it and calls `Next` while `Exists` is true, then calls `Search` with the stored path, mask and attribute integer. That restart closes the exhausted handle and runs a fresh `FindFirst`.
+The getter initializes the result to zero, repeatedly increments it and calls `Next` while `Exists` is true, then calls `Search` with the stored path, mask and attribute integer.
 
 **Edge cases and quirks**
 
@@ -68,21 +69,10 @@ The getter initializes the result to zero, repeatedly increments it and calls `N
 
 The current enumeration is exhausted and replaced by a fresh search. No files are changed.
 
-**Performance and concurrency**
-
-The getter is `O(n)` in the number of remaining entries and performs an additional `FindFirst`. Do not place it repeatedly in a loop. Concurrent filesystem changes and calls on the same helper make both count and final cursor nondeterministic.
-
 **Related entries**
 
 - [`GetFilenames`](../Methods/GetFilenames.md) consumes the remainder without restarting.
 - [`Search`](../Methods/Search.md) establishes the values used by the automatic restart.
 - [`Exists`](Exists.md) exposes the new first-result state after the getter returns.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.FindFirst`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FindFirst)
-- [Embarcadero DocWiki: `System.SysUtils.FindNext`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.FindNext)
-- [Free Pascal: `FindFirst`](https://www.freepascal.org/docs-html/rtl/sysutils/findfirst.html)
-- [Free Pascal: `FindNext`](https://www.freepascal.org/docs-html/rtl/sysutils/findnext.html)
 
 <small>Created 2026-07-15</small>

@@ -20,6 +20,7 @@ Function IfThen(AValue: Boolean; const ATrue: string; AFalse: string): string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -51,20 +52,17 @@ Exactly `ATrue` or `AFalse`; the selected string is not trimmed, formatted or co
 
 **Errors**
 
-Argument evaluation, Boolean/string conversion and allocation errors propagate. The unselected expression can raise and prevent the call.
+The unselected expression can raise and prevent the call.
 
 **Usage notes**
 
 Prefer an `if ... then ... else` statement for control flow and `IfThen` for concise selection between safe, already computed strings. Always pass `AFalse` in Velox scripts.
 
 ### Additional Technical Info
-`IfThen` returns `ATrue` when `AValue` is true and `AFalse` otherwise. Velox exposes the string overload from installed Delphi `System.StrUtils`; it is a function call, not the Pascal `if` statement.
 
-Both string arguments are evaluated before the function chooses one. The example is fictional, deterministic and source-reviewed and was not executed by the documentation workflow.
+`IfThen` returns `ATrue` when `AValue` is true and `AFalse` otherwise. Velox exposes the string overload from `System.StrUtils`; it is a function call, not the Pascal `if` statement.
 
-**Implementation**
-
-`uPSI_StrUtils` registers the compile declaration and runtime pointer to `System.StrUtils.IfThen`. Installed Studio 37.0 source performs one Boolean branch and one string assignment:
+Both string arguments are evaluated before the function chooses one.
 
 ```Delphi
 if AValue then
@@ -88,7 +86,7 @@ Use a real `if ... then ... else` statement when a branch is costly, changes sta
 
 **Condition and type behavior**
 
-- `AValue` is statically Boolean. Numeric/text values must satisfy PascalScript's argument conversion before the function starts; `IfThen` itself does not interpret truthy/falsy business values.
+- `AValue` is statically Boolean. Numeric/text values must satisfy argument conversion before the function starts; `IfThen` itself does not interpret truthy/falsy business values.
 - Both possible results are statically strings. Variant Null, records and objects are not accepted as branch values without a prior conversion.
 - Empty strings, whitespace and identical branch strings are all valid.
 - The function reports no branch indicator besides the returned value.
@@ -98,19 +96,10 @@ Use a real `if ... then ... else` statement when a branch is costly, changes sta
 
 None in the installed function. Side effects in `AValue`, `ATrue` or `AFalse` expressions happen before entry, including effects in the branch not selected.
 
-**Performance and concurrency**
-
-One Boolean branch and normal reference-counted string assignment after argument evaluation. No shared mutable state, locale dependency or locking.
-
 **Related entries**
 
 - [`IfBlank`](IfBlank.md) selects a fallback using exact empty-string state.
 - [`IfNull`](IfNull.md) selects between Variants using Null equality.
 - [`CoalesceString`](CoalesceString.md) selects between strings using exact empty first text.
-
-**External references**
-
-- [Embarcadero `System.StrUtils.IfThen`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.StrUtils.IfThen) - documents the installed terminal and native default argument.
-- [Free Pascal `StrUtils.IfThen`](https://www.freepascal.org/docs-html/rtl/strutils/ifthen.html) - documents a compatible string overload; Velox uses installed Delphi.
 
 <small>Created 2026-07-15</small>

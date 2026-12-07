@@ -19,6 +19,7 @@ Function MinuteOfTheHour(const AValue: TDateTime): Word
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -60,34 +61,14 @@ A `Word` in the inclusive range 0 through 59.
 Use this alias where the `...OfTheHour` naming makes a family of field expressions easier to read.
 
 ### Additional Technical Info
+
 `MinuteOfTheHour` returns the encoded minute-within-hour field from 0 through 59. It is an exact implementation alias of `MinuteOf`.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.MinuteOfTheHour`. That routine returns `MinuteOf(AValue)` without further calculation; `MinuteOf` obtains the field through `DecodeTime`.
-
-**Side effects**
-
-None.
-
-**Errors**
-
-Velox does not catch or translate decode exceptions.
-
-**Performance and concurrency**
-
-Constant-time delegation and decoding with no external I/O or shared mutable state.
+That routine returns `MinuteOf(AValue)` without further calculation; `MinuteOf` obtains the field through `DecodeTime`.
 
 **Related entries**
 
 - [`MinuteOf`](MinuteOf.md) is the exact implementation target.
 - [`MinuteOfTheDay`](MinuteOfTheDay.md) includes the hour position within the day.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.MinuteOfTheHour`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.MinuteOfTheHour)
-- [Free Pascal `MinuteOfTheHour`](https://www.freepascal.org/docs-html/rtl/dateutils/minuteofthehour.html)
 
 <small>Created 2026-07-15</small>

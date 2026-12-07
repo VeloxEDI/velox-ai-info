@@ -15,12 +15,19 @@ TLocateOptions = set of TLocateOption
 ### Example
 
 ```Delphi
-function FindCustomer(DataSet: TDataSet; const Prefix: String): Boolean;
+procedure ScriptEvent(var Value: variant);
 var
   Options: TLocateOptions;
+  SampleDataSet: TDataSet;
+  Prefix: String;
 begin
+  // TLocateOptions combines the case-insensitive and partial-key behaviours requested from a dataset Locate operation.
+  SampleDataSet := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not SampleDataSet.Active then Exit;
+  Prefix := 'ORD';
   Options := [loCaseInsensitive, loPartialKey];
-  Result := DataSet.Locate('CustomerCode', Prefix, Options);
+  Value := SampleDataSet.Locate('CustomerCode', Prefix, Options);
 end;
 ```
 
@@ -46,6 +53,7 @@ Treat Locate as a state-changing search, not a pure predicate. Do not use it con
 `TvxClientDataSet.Find` always uses `[loCaseInsensitive]`. Other dataset types can apply different partial-match and case rules, so verify their documented behaviour before relying on the same result.
 
 ### Additional Technical Info
+
 `TLocateOptions` is the set passed to a dataset's `Locate` method. It can contain [`loCaseInsensitive`](../../Constants/Enumeration/loCaseInsensitive.md) and/or [`loPartialKey`](../../Constants/Enumeration/loPartialKey.md); pass `[]` for exact, case-sensitive matching.
 
 | Value | Requested behavior |
@@ -59,11 +67,5 @@ Treat Locate as a state-changing search, not a pure predicate. Do not use it con
 
 - [TLocateOption](../Enumerations/TLocateOption.md) - member-level implementation details.
 - [Sets](../Sets.md) - set constructors and membership rules.
-
-**External references**
-
-- [Embarcadero TLocateOptions](https://docwiki.embarcadero.com/Libraries/Sydney/en/Data.DB.TLocateOptions) - Delphi option-set contract.
-- [Free Pascal TLocateOption](https://www.freepascal.org/docs-html/fcl/db/tlocateoption.html) - compatible option meanings.
-- [Free Pascal TDataSet.Locate](https://www.freepascal.org/docs-html/fcl/db/tdataset.locate.html) - compatible key and cursor contract.
 
 <small>Created 2026-07-15</small>

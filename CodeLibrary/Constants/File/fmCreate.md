@@ -15,47 +15,33 @@ fmCreate = 65535
 ### Example
 
 ```Delphi
-procedure ReplaceFile(const FileName: String; Source: TStream);
+procedure ScriptEvent(var Value: variant);
 var
-  Dest: TFileStream;
+  OutputFile: TFileStream;
+  Contents: TStringStream;
 begin
-  Dest := TFileStream.Create(FileName, fmCreate);
+  // Choose an output file whose contents can be replaced.
+  Contents := TStringStream.Create('Order accepted');
   try
-    Dest.CopyFrom(Source, 0, 65536);
+    OutputFile := TFileStream.Create('C:\Example\Outbound\status.txt', fmCreate);
+    try
+      OutputFile.CopyFrom(Contents, 0, 65536);
+      Value := OutputFile.Size;
+    finally
+      OutputFile.Free;
+    end;
   finally
-    Dest.Free;
+    Contents.Free;
   end;
 end;
 ```
 
 ### Usage
 
-`fmCreate` creates or immediately truncates a file through TFileStream, using Velox's legacy all-bits-set value and forced exclusive sharing.
-
-**Effects and risk**
-
-- This is not a probe for writability: an existing target can be destroyed merely by successful construction.
-- Later serialization, source reads, disk-full errors or write failures can leave an empty or partial file. The operation is not transactional or atomic publication.
-- Parent directories are not created. Invalid paths, permissions and incompatible existing handles raise from the constructor.
-- The returned stream owns the file handle and must be freed in `finally`; sharing restrictions last for that handle's lifetime.
+Use `fmCreate` with `TFileStream.Create` when you want a new file or intend to replace an existing file. Opening an existing file in this mode immediately clears its contents. The destination folder must exist. Use [ForceDirectories](../../Functions/File/ForceDirectories.md) when the script should create it.
 
 ### Additional Technical Info
-`fmCreate` tells [`TFileStream.Create`](../../Classes/Stream/TFileStream/Methods/Create.md) to create a missing file or truncate an existing file and return a read/write handle positioned at byte 0. Truncation happens inside the constructor, before any later script statement can succeed or fail.
 
-**Velox/Delphi compatibility quirk**
-
-Velox's Pascal Script import deliberately exposes the legacy value `$FFFF` (`65535`). Current Delphi declares `fmCreate = $FF00`. The compiled `TFileStream` recognises the all-bits-set legacy value, sees lower byte `$FF`, and remaps the share mode to [`fmShareExclusive`](fmShareExclusive.md) before calling `FileCreate`.
-
-Because every bit in `$FFFF` is already set, OR-ing `fmCreate` with an access or share constant cannot change the result. In Velox scripts, `fmCreate or fmShareDenyNone` is still `$FFFF` and still creates/truncates with exclusive sharing. Use `fmCreate` by itself so this is obvious.
-
-**Related entries**
-
-- [`fmOpenWrite`](fmOpenWrite.md) opens an existing file for in-place writing without constructor-time truncation.
-- [`fmOpenReadWrite`](fmOpenReadWrite.md) opens an existing file for both reads and writes.
-
-**External references**
-
-- [Embarcadero `TFileStream.Create`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TFileStream.Create)
-- [Free Pascal `TFileStream.Create`](https://www.freepascal.org/docs-html/rtl/classes/tfilestream.create.html)
+The stream has exclusive access until you free it. Use a `try..finally` block to release it. Use [fmOpenWrite](fmOpenWrite.md) to open an existing file for writing while preserving its contents, or [fmOpenReadWrite](fmOpenReadWrite.md) for both reading and writing.
 
 <small>Created 2026-07-15</small>

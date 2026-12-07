@@ -11,7 +11,7 @@ keywords:
   - conversion
   - boolean
   - validation
-  - delphi
+  - object-pascal
 ---
 
 ```Delphi
@@ -19,11 +19,13 @@ function TryStrToBool(const S: string; out Value: Boolean): Boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Parsed: Boolean;
 begin
+  // TryStrToBool attempts to convert numeric or Boolean text and reports whether the output value is valid.
   if TryStrToBool(VarToStr(Value), Parsed) then
     Value := Parsed
   else
@@ -59,40 +61,28 @@ Unrecognised text returns `False` rather than raising. Unexpected allocation or 
 Velox uses short-circuit Boolean evaluation, so `if TryStrToBool(S, B) and B then ...` does not read `B` after a failed conversion. A nested `if` or separate statements can make the success-before-value rule clearer.
 
 ### Additional Technical Info
+
 `TryStrToBool` attempts the same numeric-first and named-Boolean conversion as [`StrToBool`](StrToBool.md), but returns a success flag instead of raising for unrecognised text. Read the `Value` output only when the function returns `True`.
 
-The example is source-reviewed and is not executed by the documentation workflow.
-
-**Implementation**
-
-The Velox SysUtils scripting adapter calls Delphi `System.SysUtils.TryStrToBool`. The terminal first calls the global-format overload of `TryStrToFloat`. Successful numeric conversion assigns `Value := Number <> 0`. If numeric conversion fails, it lazily verifies the process-wide `TrueBoolStrs`/`FalseBoolStrs` arrays and compares `S` against their values without regard to case.
+The terminal first calls the global-format overload of `TryStrToFloat`. Successful numeric conversion assigns `Value := Number <> 0`. If numeric conversion fails, it lazily verifies the process-wide `TrueBoolStrs`/`FalseBoolStrs` arrays and compares `S` against their values without regard to case.
 
 **Edge cases and quirks**
 
-- Numeric parsing happens before name matching and uses shared Delphi `FormatSettings`, not Velox's system-locale [`StrToFloat`](StrToFloat.md) wrapper.
+- Numeric parsing happens before name matching and uses shared `FormatSettings`, not Velox's system-locale [`StrToFloat`](StrToFloat.md) wrapper.
 - The installed floating terminal recognises `NAN`, `INF`, `+INF` and `-INF`. These are successful numeric conversions and currently yield output `True` through the non-zero comparison.
 - Named matching ignores case but does not trim the input. Added whitespace can turn a named Boolean into a failed conversion.
 - If both configured arrays contain the same spelling, the true-array check wins because it is performed first.
-- On complete failure the implementation does not assign a meaningful `Value`. Free Pascal explicitly documents the output as undetermined in this case; the same safe-use rule applies to the Delphi/Velox path.
+- On complete failure the implementation does not assign a meaningful `Value`.
 - Empty Boolean-name arrays can be initialised lazily with the default `True` and `False` strings.
 
 **Side effects**
 
 The first non-numeric call can initialise the process-wide Boolean string arrays. No Velox data is changed except through the caller's deliberate use of the `out` value.
 
-**Performance and concurrency**
-
-Linear in input and configured-name lengths. The routine reads global format settings and can initialise shared name arrays, so concurrent host mutation of those globals can affect conversion.
-
 **Related entries**
 
 - [`StrToBool`](StrToBool.md) returns the parsed value and raises on failure.
 - [`StrToBoolDef`](StrToBoolDef.md) replaces failure with a supplied Boolean.
 - [`StrToFloat`](StrToFloat.md) documents Velox's separate system-locale floating conversion.
-
-**External references**
-
-- [Free Pascal `TryStrToBool`](https://www.freepascal.org/daily/doc/rtl/sysutils/trystrtobool.html) - confirms the success/output contract and undefined output after failure for the compatible routine.
-- [Embarcadero `System.SysUtils.TryStrToBool`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.TryStrToBool) - the Delphi terminal selected by Velox.
 
 <small>Created 2026-07-15</small>

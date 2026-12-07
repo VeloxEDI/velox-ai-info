@@ -16,10 +16,22 @@ keywords: [velox, scripting, constants, stream, seek, cursor, offset]
 | [`soFromCurrent`](Stream/soFromCurrent.md) | 1 | Signed byte displacement from the stream's current cursor. |
 | [`soFromEnd`](Stream/soFromEnd.md) | 2 | Signed byte displacement from `Size`; negative offsets address data before the end. |
 
-Velox registers these legacy names as `LongInt` constants and exposes `TStream.Seek(Offset: Int64; Origin: Word): Int64`. The compiled Delphi stream maps Word ordinals 0, 1 and 2 to the modern `TSeekOrigin` members `soBeginning`, `soCurrent` and `soEnd`. The typed modern enum/names are not themselves part of the generated script surface. A constant selects the reference point only; it does not move a stream until passed to `Seek`.
+Velox registers these legacy names as `LongInt` constants and exposes `TStream.Seek(Offset: Int64; Origin: Word): Int64`. The compiled Velox stream maps Word ordinals 0, 1 and 2 to the modern `TSeekOrigin` members `soBeginning`, `soCurrent` and `soEnd`. The typed modern enum/names are not themselves part of the generated script surface. A constant selects the reference point only; it does not move a stream until passed to `Seek`.
 
 ```Delphi
-Stream.Seek(0, soFromBeginning);
+procedure ScriptEvent(var Value: variant);
+var
+  Input: TStringStream;
+begin
+  // Rewind the text stream before reading from the beginning.
+  Input := TStringStream.Create('Order');
+  try
+    Input.Seek(0, soFromBeginning);
+    Value := Input.Position;  // 0
+  finally
+    Input.Free;
+  end;
+end;
 ```
 
 ## Cursor and bounds
@@ -30,13 +42,4 @@ Offsets are signed `Int64`. `soFromCurrent` and `soFromEnd` are the normal choic
 
 The return value is the new absolute position. Check or retain it when exact positioning matters. The imported Int64 overload deliberately avoids the older `Seek(LongInt, Word)` overload's 2 GB signed offset/result limit, but the origin argument remains the legacy numeric Word contract.
 
-Reading these constants has no side effect. No file, memory, network or compression stream was executed while documenting this group.
-
-**External references**
-
-- [Embarcadero `TSeekOrigin`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TSeekOrigin)
-- [Embarcadero `TStream.Seek`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.Seek)
-- [Free Pascal `TSeekOrigin`](https://www.freepascal.org/docs-html/rtl/classes/tseekorigin.html)
-- [Free Pascal `TStream.Seek`](https://www.freepascal.org/docs-html/rtl/classes/tstream.seek.html)
-
-<small>Created 2026-07-15</small>
+Reading these constants has no side effect.

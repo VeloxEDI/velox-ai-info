@@ -19,6 +19,7 @@ Function RecodeMinute( const AValue : TDateTime; const AMinute : Word) : TDateTi
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -53,44 +54,31 @@ A newly encoded `TDateTime` with the requested minute and all other fields taken
 
 **Errors**
 
-If the replacement cannot form a valid complete date/time, the shared DateUtils path raises `EConvertError`. Velox does not catch or translate that exception. Message text is locale-dependent and should not be parsed.
+If the replacement cannot form a valid complete date/time, the shared DateUtils path raises `EConvertError`. Message text is locale-dependent and should not be parsed.
 
 **Usage notes**
 
 Use `IncMinute` for elapsed minute arithmetic. Use `RecodeTime` when several clock fields must be replaced in one validated operation.
 
 ### Additional Technical Info
+
 `RecodeMinute` replaces the minute-within-hour field of an encoded date/time. The calendar date, hour, second and millisecond fields are preserved.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils script import binds directly to Delphi 37.0 `System.DateUtils.RecodeMinute`. That wrapper calls `RecodeDateTime`, passing `AMinute` and the internal `RecodeLeaveFieldAsIs` value for all other fields. The shared implementation decodes `AValue`, replaces fields whose supplied value is not 65535, then tries to encode the complete result.
+The shared implementation decodes `AValue`, replaces fields whose supplied value is not 65535, then tries to encode the complete result.
 
 **Edge cases and quirks**
 
 - Velox does not expose `RecodeLeaveFieldAsIs` as a named constant in this entry. Passing the equivalent `Word` value 65535 makes the call a no-op for the minute field.
 - Values from 60 through 65534 are invalid. They are not carried into the next hour.
 - The entire base value is decoded and re-encoded, so invalid or non-finite input can fail before a result is returned.
-- Free Pascal documents the same ordinary replacement range. Its implementation is compatibility context; the installed Delphi implementation is authoritative for Velox.
 
 **Side effects**
 
 None. The input is passed by value.
 
-**Performance and concurrency**
-
-Constant-time field decoding and encoding with no I/O. The calculation itself has no mutable state; only exception message formatting can consult process-global format settings.
-
 **Related entries**
 
 - [`RecodeTime`](RecodeTime.md) replaces several time fields together.
 - [`RecodeDateTime`](RecodeDateTime.md) exposes all replaceable fields.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.RecodeMinute`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.RecodeMinute)
-- [Free Pascal `RecodeMinute`](https://www.freepascal.org/docs-html/rtl/dateutils/recodeminute.html)
 
 <small>Created 2026-07-15</small>

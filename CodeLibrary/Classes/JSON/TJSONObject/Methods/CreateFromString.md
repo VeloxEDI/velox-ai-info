@@ -13,11 +13,13 @@ constructor CreateFromString(const aString: String);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Payload: TJSONObject;
 begin
+  // Constructs a caller-owned object by parsing the supplied text directly, without the fragment wrapping used by LoadFromString.
   Payload := TJSONObject.CreateFromString(
     '{"reference":"DEMO-1001","quantity":2}');
   try
@@ -33,7 +35,8 @@ end;
 `CreateFromString` constructs a caller-owned object by parsing the supplied text directly, without the fragment wrapping used by LoadFromString.
 
 ### Additional Technical Info
-`CreateFromString` is the PascalScript name for a wrapper around native `TJSONObject.Create(aString)`. It creates an exact `TJSONObject`, allocates its owning value list and passes the supplied text to inherited `AsString` parsing. The returned object is caller-owned and must be freed.
+
+`CreateFromString` is the Velox Scripting name for a wrapper around native `TJSONObject.Create(aString)`. It creates an exact `TJSONObject`, allocates its owning value list and passes the supplied text to inherited `AsString` parsing. The returned object is caller-owned and must be freed.
 
 Input is parsed directly; it is not wrapped as a member fragment. Leading JSON whitespace and a leading BOM are skipped by the reader. A non-object value or malformed object raises and constructor cleanup releases the partially created instance.
 
@@ -43,9 +46,8 @@ Object syntax requires quoted field names, a colon after each name and a comma o
 
 This constructor differs from [`LoadFromString`](LoadFromString.md), which wraps a nonempty input whose first character is not `{` and can therefore accept a field fragment.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 section 4: Objects](https://www.rfc-editor.org/rfc/rfc8259#section-4)
-- [Embarcadero constructors](https://docwiki.embarcadero.com/RADStudio/Florence/en/Methods_(Delphi)#Constructors)
 
 <small>Created 2026-07-20</small>

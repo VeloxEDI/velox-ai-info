@@ -13,6 +13,7 @@ type TvxFileDef = class(TvxDataDef);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -28,11 +29,8 @@ end;
 
 `TvxFileDef` represents a Velox-provided flat, XML, EDI, Excel or JSON data definition used as a flow Source or Dest.
 
-**Errors, security and performance**
-
-Schema/template paths are trusted configuration. Relative traversal, inaccessible mapped drives, unexpected schemas/templates and secrets in paths/password-protected workbooks can produce I/O, parsing or disclosure risk. Process methods are cheap except for possible base-directory creation; actual XML/Excel work is blocking and can be significantly more expensive.
-
 ### Additional Technical Info
+
 `TvxFileDef` is Velox's data-definition module for flat text, XML, EDI, Excel and JSON files. The scripter registers `Source` and/or `Dest` as this class when the configured flow endpoint is file-backed.
 
 **Declaration and acquisition**
@@ -69,7 +67,6 @@ These methods do not perform general action/data tag expansion. If the default t
 - [`FileNo`](TvxFileDef/Properties/FileNo.md) increments on every read and is independent of FileCon's filename counter.
 - Writing FileType changes future format/engine selection but does not rebuild an already active DataModule, schema cache or file engine.
 - File loads/saves, XSD parsing and Excel template opening use the active Log, FileCon and service/process filesystem identity.
-- Source/Dest objects and their datasets are mutable execution state, not thread-safe shared configuration.
 
 **Related entries**
 

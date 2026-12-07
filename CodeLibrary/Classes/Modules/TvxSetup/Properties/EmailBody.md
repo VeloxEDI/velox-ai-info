@@ -13,9 +13,11 @@ property EmailBody: TStringList read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // EmailBody exposes the setup-owned live string list copied into the default body of newly created email helpers.
   if Setup <> nil then
     if Setup.EmailBody <> nil then
       Value := Setup.EmailBody.Text
@@ -39,6 +41,7 @@ The stored text is not automatically tag-processed, HTML-sanitised or classified
 An edit changes in-memory global state but does not itself save setup or send email.
 
 ### Additional Technical Info
+
 `EmailBody` is the `TvxSetup`-owned `TStringList` containing the process-wide default email body.
 
 Setup creates and owns one list and frees it with the setup object. The property setter locks Setup and calls `Assign`, copying the supplied strings into the owned list; it does not replace list ownership. Passing nil is not guarded and can raise when Assign tries to read it.
@@ -48,10 +51,5 @@ Setup creates and owns one list and frees it with the setup object. The property
 The getter locks only long enough to return the list reference, then releases the lock. Calls such as `Setup.EmailBody.Add`, `Clear` or `Text := ...` mutate the shared list after that lock has ended. Those changes bypass the property's locked setter and are not safe against concurrent readers/writers.
 
 Do not free the returned list or retain it after Setup is reloaded/destroyed. For governed changes, construct/prepare a complete list and use a controlled setup update rather than incrementally mutating the global list during parallel processing.
-
-**Delphi/Free Pascal references**
-
-- [Embarcadero `System.Classes.TStrings.Assign`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStrings.Assign) — copy operation used by the setter.
-- [Free Pascal `TStrings.Assign`](https://www.freepascal.org/docs-html/rtl/classes/tstrings.assign.html) — compatible list-assignment semantics.
 
 <small>Created 2026-07-15</small>

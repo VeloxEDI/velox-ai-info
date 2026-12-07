@@ -18,11 +18,13 @@ function ExecuteFlow(const aFID: TGuid; const aSubAction: Boolean): Boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   ChildFID: TGuid;
 begin
+  // ExecuteFlow synchronously executes another Velox flow identified by its TGuid and returns its result.
   ChildFID := GetActionFID('Child Flow');
   if IsEmptyGuid(ChildFID) then
     Value := False
@@ -50,6 +52,7 @@ The child is a complete flow execution. It can run scripts, query or update data
 - A child can change shared named locals even if its result is false.
 
 ### Additional Technical Info
+
 `ExecuteFlow` loads another flow by identifier, runs it synchronously and returns that flow's Boolean execution result.
 
 | Parameter | Meaning |
@@ -58,10 +61,6 @@ The child is a complete flow execution. It can run scripts, query or update data
 | `aSubAction` | When true, makes the child share the parent/log relationship and folds a false child result into the caller's total status. |
 
 The result is false when the target cannot be obtained, is not loaded, returns failure or raises an exception handled by this method.
-
-**Implementation**
-
-The outer executing Flow owns a private pool of children in the selected configuration environment. The child is reset for each checkout, borrows the caller’s locals, inherits its Test flag and runs synchronously. Sub Action calls also share the parent log context.
 
 Cleanup releases borrowed locals and the temporary parent/log association even when child execution fails. Only a successful child with no nested child failure returns to the private pool. The outer Flow retains its pool across successful reuse and drains it when destroyed.
 
@@ -72,10 +71,6 @@ Cleanup releases borrowed locals and the temporary parent/log association even w
 - `aSubAction = True` shares parent/log context and evaluates the caller's total status as its previous value AND the child result.
 - `aSubAction = False` does not attach the parent and does not fold the result into total status automatically; the script still receives the result and must decide what to do with it.
 - The caller's test flag propagates. Request, response and other execution context are not explicitly copied by this method.
-
-**Performance and concurrency**
-
-Cost is the full child-flow workload plus pool/load/log overhead. The call blocks the current script and can be long-running. Do not use it as a fire-and-forget queue, parallel launcher or transaction boundary. Pooling isolates normal executions, but caller-owned locals intentionally cross the parent/child boundary.
 
 **Related entries**
 

@@ -12,7 +12,7 @@ keywords:
   - currency
   - floating-point
   - locale
-  - delphi
+  - object-pascal
 ---
 
 ```Delphi
@@ -20,11 +20,16 @@ function vxCurrStrToFloat(const S: string): Extended;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
+  // Use the text from the incoming record.
+  InputText := 'NZD 1,234.50';
   // On a host whose system decimal separator is a dot:
-  Value := vxCurrStrToFloat('NZD 1,234.50');  // 1234.5
+  Value := vxCurrStrToFloat(InputText);  // 1234.5
 end;
 ```
 
@@ -48,22 +53,19 @@ Filtering is character-based and does not preserve token boundaries. Currency co
 
 **Errors**
 
-After filtering, an empty, malformed or out-of-range token raises Velox `EConvertError`. The exception propagates to the script. A lone retained sign or decimal character is the special case that returns zero instead.
+After filtering, an empty, malformed or out-of-range token raises Velox `EConvertError`. A lone retained sign or decimal character is the special case that returns zero instead.
 
 **Usage notes**
 
 Use this helper only when discarding currency decoration is intentional and the accepted source forms are controlled. For strict interchange data, normalise the agreed decimal and grouping syntax explicitly and use [`vxTryStrToFloat`](vxTryStrToFloat.md) or a raising conversion on the resulting token.
 
 ### Additional Technical Info
+
 `vxCurrStrToFloat` removes most non-numeric characters from currency-like text, then parses the remaining characters as an `Extended` value using the Windows system locale. It is a permissive cleaning helper, not a locale-aware currency-format parser.
 
-The example is explicitly for a dot-decimal host. It is fictional, source-reviewed and not executed by the documentation workflow.
+For every call, the function creates `TFormatSettings` with `LOCALE_SYSTEM_DEFAULT`, builds a character set containing `0`-`9`, both signs, a literal dot and that settings record's `DecimalSeparator`, and copies matching characters into a temporary string in their original order.
 
-**Implementation**
-
-The scripting import binds the public name directly to `vxFormats.vxCurrStrToFloat`. For every call, the function creates `TFormatSettings` with `LOCALE_SYSTEM_DEFAULT`, builds a character set containing `0`-`9`, both signs, a literal dot and that settings record's `DecimalSeparator`, and copies matching characters into a temporary string in their original order.
-
-If the temporary string consists of exactly one sign or decimal character, the function returns zero. Every other temporary string, including an empty string, is passed to `System.SysUtils.StrToFloat(Filtered, AFormatSettings)`. The Delphi terminal requires a complete ordinary decimal/scientific token apart from surrounding ASCII spaces, although this Velox filter has already removed all spaces and all exponent letters.
+If the temporary string consists of exactly one sign or decimal character, the function returns zero. the terminal requires a complete ordinary decimal/scientific token apart from surrounding ASCII spaces, although this Velox filter has already removed all spaces and all exponent letters.
 
 **Edge cases and quirks**
 
@@ -78,21 +80,12 @@ If the temporary string consists of exactly one sign or decimal character, the f
 
 **Side effects**
 
-The call allocates a filtered string and a local format-settings record but changes no application data. When the `vxFormats` unit itself is initialised, it sets the initialising thread locale to `LOCALE_SYSTEM_DEFAULT` and refreshes Delphi's global format settings; that unit-level action is not repeated by this function.
-
-**Performance and concurrency**
-
-Filtering and parsing are linear in the input length and allocate a temporary string sized initially to the source. A fresh explicit settings record avoids Delphi's mutable global `FormatSettings`; later calls can still reflect a host system-locale change.
+The call allocates a filtered string and a local format-settings record but changes no application data. When the `vxFormats` unit itself is initialised, it sets the initialising thread locale to `LOCALE_SYSTEM_DEFAULT` and refreshes global format settings; that unit-level action is not repeated by this function.
 
 **Related entries**
 
 - [`vxStrToFloat`](vxStrToFloat.md) parses without discarding characters.
 - [`vxTryStrToFloat`](vxTryStrToFloat.md) reports conversion failure without raising.
 - [`vxStrToCurr`](vxStrToCurr.md) returns fixed-point `Currency` but does not accept currency symbols or grouping separators.
-
-**External references**
-
-- [Embarcadero `System.SysUtils.StrToFloat`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StrToFloat) - documents the exact Delphi terminal used after Velox filtering.
-- [Free Pascal `StrToFloat`](https://www.freepascal.org/daily/doc/rtl/sysutils/strtofloat.html) - compatible decimal/scientific reference; it does not define Velox's character filter or Delphi runtime behaviour.
 
 <small>Created 2026-07-15</small>

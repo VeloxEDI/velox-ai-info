@@ -13,9 +13,11 @@ property ContentAsANSI: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // ContentAsANSI reads or writes the request body through the Velox host's Windows ANSI code page without BOM handling or truncation.
   Http.Content.Clear;
   Http.ContentAsANSI := 'DEMO-1001';
   Http.Header['Content-Type'] := 'text/plain';
@@ -29,7 +31,8 @@ end;
 `ContentAsANSI` reads or writes the request body through the Velox host's Windows ANSI code page without BOM handling or truncation.
 
 ### Additional Technical Info
-`ContentAsANSI` is a text view over the shared [`Content`](Content.md) request stream. It uses Delphi `TEncoding.ANSI`, whose process-wide instance captures the Windows active ANSI code page. The same script can therefore produce or interpret different bytes on hosts configured with different system code pages.
+
+`ContentAsANSI` is a text view over the shared [`Content`](Content.md) request stream. The same script can therefore produce or interpret different bytes on hosts configured with different system code pages.
 
 Writing rewinds the stream, encodes the string and writes from offset zero. It emits no byte-order mark or code-page identifier. Critically, the helper never reduces `Content.Size`: shorter text leaves the old trailing bytes in the outgoing body, and assigning `''` writes nothing and leaves all previous bytes intact. Clear the body first, as shown, whenever the property is meant to replace it.
 
@@ -42,10 +45,5 @@ The body remains one-shot after an HTTP terminal, but pre-terminal setup failure
 **Related entries**
 
 - [`StringToStreamANSI`](../../../../Functions/Conversion/StringToStreamANSI.md) and [`StreamToStringANSI`](../../../../Functions/Conversion/StreamToStringANSI.md) expose the same encoding behavior for caller-owned streams.
-
-**External references**
-
-- [Embarcadero `TEncoding.ANSI`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TEncoding.ANSI), [`TEncoding.GetBytes`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TEncoding.GetBytes) and [`TEncoding.GetString`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.TEncoding.GetString)
-- [Free Pascal `TEncoding.ANSI`](https://www.freepascal.org/docs-html/rtl/sysutils/tencoding.ansi.html) - compatible code-page context; current behavior follows the installed Delphi RTL.
 
 <small>Created 2026-07-15</small>

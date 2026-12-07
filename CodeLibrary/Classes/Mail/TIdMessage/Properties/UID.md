@@ -15,10 +15,11 @@ property UID: String read write;
 ### Example
 
 ```Delphi
-procedure LogMailboxIdentity;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // UID stores the IMAP server's mailbox-scoped unique identifier as an unvalidated String separate from Message-ID and serialized content.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -32,6 +33,7 @@ end;
 `UID` stores the IMAP server's mailbox-scoped unique identifier as an unvalidated String separate from Message-ID and serialized content.
 
 ### Additional Technical Info
+
 `UID` stores an IMAP unique identifier associated with a message in a selected mailbox. It is not the Internet message [`MsgId`](MsgId.md): the same message copied to another mailbox can have a different UID, while Message-ID normally remains part of the message content.
 
 The property is a direct String field. Its setter performs no numeric, range, mailbox or UIDVALIDITY check. Empty means no UID is currently recorded. New and cleared messages have an empty value because [`ClearHeader`](../Methods/ClearHeader.md) resets it.
@@ -50,9 +52,7 @@ A UID is meaningful only with the account/server, mailbox and the mailbox's UIDV
 
 Treat incoming UID text as untrusted protocol data when logging or building commands. Prefer the IMAP component's UID-aware methods instead of concatenating command strings. Concurrency still applies: another actor may delete or move the message after retrieval.
 
-The example is source-reviewed only; no IMAP operation was executed.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `TIdMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - UID storage and clearing.
 - [Indy upstream: `TIdIMAP4`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdIMAP4.pas) - UID parsing and assignment during retrieval.

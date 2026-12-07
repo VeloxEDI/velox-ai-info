@@ -15,8 +15,14 @@ procedure First;
 ### Example
 
 ```Delphi
-procedure RewindView(const View: TdaCDSQueryDataView);
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaCDSQueryDataView;
 begin
+  // Positions the client dataset on its first visible record after resolving any pending edit through normal browse-mode rules.
+  // Run in a Map event where Dataview is a file-backed view.
+  View := Dataview;
+  if View = nil then Exit;
   View.First;
 end;
 ```
@@ -30,17 +36,11 @@ Positions the client dataset on its first visible record after resolving any pen
 - Do not use `First` as a refresh; refresh/query lifecycle is separate.
 
 ### Additional Technical Info
+
 `First` delegates cursor positioning to the concrete DataView's `TvxClientDataSet`.
 
-#### Source-backed behaviour
+Both visible descendants call `FQuery.First`. The terminal dataset method calls `CheckBrowseMode`, which can post a modified pending edit or cancel an unmodified one, sends scroll events, resets to the beginning and fetches the first visible record. Filters and master/detail ranges determine which record is first.
 
-The hidden base is a no-op. Both visible descendants call `FQuery.First`. The terminal dataset method calls `CheckBrowseMode`, which can post a modified pending edit or cancel an unmodified one, sends scroll events, resets to the beginning and fetches the first visible record. Filters and master/detail ranges determine which record is first.
-
-On an empty view it leaves BOF and EOF true. It does not rerun the source SQL by itself. Event and provider errors propagate, and event handlers can add further effects.
-
-#### Official terminal references
-
-- [Embarcadero: TDataSet.First](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.First)
-- [Free Pascal: TDataSet.First](https://www.freepascal.org/docs-html/current/fcl/db/tdataset.first.html)
+On an empty view it leaves BOF and EOF true. Event and provider errors propagate, and event handlers can add further effects.
 
 <small>Created 2026-07-15</small>

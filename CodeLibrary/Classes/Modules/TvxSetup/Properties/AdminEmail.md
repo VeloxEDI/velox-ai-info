@@ -13,9 +13,11 @@ property AdminEmail: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // AdminEmail gets or sets the global administrative/error recipient default used by actions and newly created email helpers.
   if Setup <> nil then
     Value := Setup.AdminEmail
   else
@@ -36,6 +38,7 @@ The raw value can contain tags for an action's later tag-processing context. Out
 Assignments mutate shared across the Velox process in-memory setup and can affect unrelated executions. They do not call SaveModule and do not prove delivery. Prefer read-only use in mapping scripts and make durable recipient changes through governed General Setup administration.
 
 ### Additional Technical Info
+
 `AdminEmail` is the global default recipient for administrative/error email. It defaults to an empty string and is stored as raw text.
 
 The getter and setter lock [`TvxSetup`](../../TvxSetup.md) for one field operation. They do not parse, validate, resolve DNS, send mail or save General Setup.

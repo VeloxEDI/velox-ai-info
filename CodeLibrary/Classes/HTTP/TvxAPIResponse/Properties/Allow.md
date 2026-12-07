@@ -13,6 +13,7 @@ property Allow: string read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -30,6 +31,7 @@ end;
 Reads or writes a transient Allow value that the Velox bridge clears unless it is also stored as a custom header.
 
 ### Additional Technical Info
+
 `Allow` maps to `FResponseInfo.CustomHeaders.Values['Allow']` in the native Indy response. The setter and getter therefore appear to work during the action: assigning a value and immediately reading it returns that value.
 
 However, Velox uses `TIdHTTPAppResponse.SendResponse`. Immediately before automatic sending, `MoveCookiesAndCustomHeaders` clears `FResponseInfo.CustomHeaders` and repopulates it exclusively from WebBroker's separate [`CustomHeaders`](CustomHeaders.md) list. A value written only through this property is consequently discarded and is normally absent from the wire response.
@@ -44,9 +46,8 @@ Use a comma-separated list of method tokens actually supported by the target res
 
 An empty value removes the current transient Indy entry. Reads reflect current mutable pre-send state only. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `Web.HTTPApp.TWebResponse.Allow`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.Allow)
 - [RFC 9110 section 10.2.1: Allow](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.1)
 - [RFC 9110 section 15.5.6: 405 Method Not Allowed](https://www.rfc-editor.org/rfc/rfc9110#section-15.5.6)
 

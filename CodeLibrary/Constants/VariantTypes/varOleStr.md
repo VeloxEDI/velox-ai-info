@@ -15,9 +15,13 @@ varOleStr = 8
 ### Example
 
 ```Delphi
-function IsAutomationString(const Value: Variant): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  SampleValue: Variant;
 begin
-  Result := (VarType(Value) and varTypeMask) = varOleStr;
+  // VarOleStr identifies a BSTR-backed Unicode Variant string used for OLE Automation and fixed-type Variant string arrays.
+  SampleValue := Value;
+  Value := (VarType(SampleValue) and varTypeMask) = varOleStr;
 end;
 ```
 
@@ -26,9 +30,10 @@ end;
 `varOleStr` identifies a BSTR-backed Unicode Variant string used for OLE Automation and fixed-type Variant string arrays.
 
 ### Additional Technical Info
-`varOleStr` is the base [`TVarType`](../../Types/DataTypes/TVarType.md) code `$0008` for an OLE `BSTR`/Delphi `WideString`. It is a length-prefixed Unicode string allocated and released with Automation-compatible ownership rules.
 
-Use this element type for Automation-compatible Variant string arrays; Delphi's `VarArrayCreate` rejects Pascal-managed [`varString`](varString.md) and [`varUString`](varUString.md) element types. Converting between them can allocate and copy data.
+`varOleStr` is the base [`TVarType`](../../Types/DataTypes/TVarType.md) code `$0008` for an OLE `BSTR`/`WideString`. It is a length-prefixed Unicode string allocated and released with Automation-compatible ownership rules.
+
+Use this element type for Automation-compatible Variant string arrays; `VarArrayCreate` rejects Pascal-managed [`varString`](varString.md) and [`varUString`](varUString.md) element types. Converting between them can allocate and copy data.
 
 **String boundaries**
 
@@ -38,13 +43,5 @@ Use this element type for Automation-compatible Variant string arrays; Delphi's 
 - A by-reference BSTR borrows external storage and has a stricter lifetime than an owned value.
 
 [`VarAsType`](../../Functions/Variant/VarAsType.md) with `varOleStr` formats/converts the source and can invoke locale-sensitive rules or raise. [`VarType`](../../Functions/Variant/VarType.md) only inspects the tag; mask away flags when classifying.
-
-The example is source-reviewed only; no BSTR was allocated or converted.
-
-**External references**
-
-- [Embarcadero `WideString`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.WideString)
-- [Embarcadero `VarArrayCreate`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.VarArrayCreate)
-- [Free Pascal `varOleStr`](https://www.freepascal.org/docs-html/rtl/system/varolestr.html)
 
 <small>Created 2026-07-15</small>

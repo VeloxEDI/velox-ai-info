@@ -13,9 +13,11 @@ property Content: TStream read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Gets or replaces the response content stream, with ownership controlled by FreeContentStream and nonempty text taking wire priority.
   if (Response <> nil) and (Response.Content <> nil) then
     Value := Response.Content.Size
   else
@@ -28,9 +30,10 @@ end;
 Gets or replaces the response content stream, with ownership controlled by FreeContentStream and nonempty text taking wire priority.
 
 ### Additional Technical Info
+
 `Content` is Velox's script name for native `TWebResponse.ContentStream`; it is not WebBroker's string `Content` property. Use [`ContentString`](ContentString.md) for response text.
 
-In a normal Velox REST action, the host assigns a new `TMemoryStream` before execution. Reading `Content` returns that actual mutable host-coordinated stream. Reads and writes share its bytes, size and position with native response producers such as file/report output. It is not a snapshot and is not thread-safe.
+In a normal Velox REST action, the host assigns a new `TMemoryStream` before execution. Reading `Content` returns that actual mutable host-coordinated stream. Reads and writes share its bytes, size and position with native response producers such as file/report output.
 
 Assigning a different stream invokes WebBroker ownership logic:
 
@@ -45,10 +48,8 @@ This bridge has a material precedence difference from generic WebBroker document
 
 Stream assignment can raise while freeing the old object, reading `Size`, converting a custom stream or allocating native state. A custom stream must support the `Size` and `Position` operations used during length calculation/sending. Do not assign the same stream to multiple owning responses. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.ContentStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.ContentStream)
-- [Embarcadero DocWiki: `System.Classes.TStream`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream)
 - [RFC 9110 section 6.4: Content](https://www.rfc-editor.org/rfc/rfc9110#section-6.4)
 
 <small>Created 2026-07-15</small>

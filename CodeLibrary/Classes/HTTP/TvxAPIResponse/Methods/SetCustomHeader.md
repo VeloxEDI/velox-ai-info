@@ -13,9 +13,11 @@ procedure SetCustomHeader(const Name, Value: string);
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // SetCustomHeader adds, replaces or removes one persistent custom response field in the WebBroker header list used at send time.
   if Response <> nil then
   begin
     Response.SetCustomHeader('X-Request-Reference', 'example-123');
@@ -29,6 +31,7 @@ end;
 `SetCustomHeader` adds, replaces or removes one persistent custom response field in the WebBroker header list used at send time.
 
 ### Additional Technical Info
+
 `SetCustomHeader` calls the inherited WebBroker method on the current [`TvxAPIResponse`](../../TvxAPIResponse.md). It performs this exact list operation:
 
 ```Delphi
@@ -45,10 +48,8 @@ Repeated calls with the same name replace rather than create a general multi-val
 
 The response and list are host-owned and mutable. The call can raise for a nil/invalid response, allocation failure or list error. It performs no network I/O by itself and does not prove that an intermediary/client will retain the field.
 
-**External references**
+**Further reading**
 
-- [Embarcadero DocWiki: `TWebResponse.SetCustomHeader`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.SetCustomHeader)
-- [Embarcadero DocWiki: `TWebResponse.CustomHeaders`](https://docwiki.embarcadero.com/Libraries/Athens/en/Web.HTTPApp.TWebResponse.CustomHeaders)
 - [RFC 9110 section 5: Fields](https://www.rfc-editor.org/rfc/rfc9110#section-5)
 - [RFC 9112 section 6: Message Body and Transfer Codings](https://www.rfc-editor.org/rfc/rfc9112#section-6)
 

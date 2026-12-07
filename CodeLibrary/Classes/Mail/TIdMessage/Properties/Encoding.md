@@ -15,10 +15,11 @@ property Encoding: TIdMessageEncoding read write;
 ### Example
 
 ```Delphi
-procedure SelectMimeLayout;
+procedure ScriptEvent(var Value: variant);
 var
   Msg: TIdMessage;
 begin
+  // Selects the message layout as automatic, MIME or legacy plain-text-with-attachments and also overwrites the attachment encoder preference.
   Msg := Email;
   if Msg = nil then Exit;
 
@@ -31,6 +32,7 @@ end;
 `Encoding` selects the message layout as automatic, MIME or legacy plain-text-with-attachments and also overwrites the attachment encoder preference.
 
 ### Additional Technical Info
+
 `Encoding` selects message **layout**, not character encoding and not `Content-Transfer-Encoding`. Its [`TIdMessageEncoding`](../../../../Types/Enumerations/TIdMessageEncoding.md) values are:
 
 - `meDefault` - defer the layout decision until header generation;
@@ -45,9 +47,7 @@ Assignment first stores the enum and then overwrites [`AttachmentEncoding`](Atta
 
 With [`NoEncode`](NoEncode.md), normal layout processing is bypassed and this property has no output effect. Use MIME for ordinary structured messages; legacy plain-text attachment layout is compatibility behavior rather than a modern interoperability default.
 
-The example changes state only and was source-reviewed, not executed or sent.
-
-**External references**
+**Further reading**
 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - enum, setter side effects, default resolution and parsing heuristic.
 - [Indy upstream: `TIdMessageClient.SendBody`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - MIME versus plain-text layout branches.

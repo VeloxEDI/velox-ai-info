@@ -13,6 +13,7 @@ procedure FreeAllMaps;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -38,12 +39,9 @@ end;
 Use [`RemoveMap`](RemoveMap.md) when only one Code needs definition metadata refreshed. Avoid either invalidation method in record, linked-data or field events where other concurrent flows may be active.
 
 ### Additional Technical Info
+
 `FreeAllMaps` synchronously destroys all `TvxMappingItem` objects owned by this process-global list and empties the cache.
 
-**Implementation**
-
 Velox locks the underlying list, iterates from index zero to the previous count, frees each object, replaces its slot with nil, clears the list and then unlocks it. The procedure returns no count or status and has no per-item exception handling.
-
-The next [`Map`](../Properties/Map.md) access is a cache miss and reloads the requested definition from the system database. Mapping-data values were never cached and are unaffected.
 
 <small>Created 2026-07-15</small>

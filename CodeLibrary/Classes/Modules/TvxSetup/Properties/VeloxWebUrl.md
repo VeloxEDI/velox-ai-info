@@ -13,9 +13,11 @@ property VeloxWebUrl: String read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // VeloxWebUrl returns the lock-consistent fixed-HTTPS web administrator URL with an explicit port and trailing slash.
   if Setup <> nil then
     Value := Setup.VeloxWebUrl
   else
@@ -28,6 +30,7 @@ end;
 `VeloxWebUrl` returns the lock-consistent fixed-HTTPS web administrator URL with an explicit port and trailing slash.
 
 ### Additional Technical Info
+
 `VeloxWebUrl` is a read-only computed String.
 
 While holding Setup's lock, the getter formats the current [`VeloxWebDomain`](VeloxWebDomain.md) and [`VeloxWebPort`](VeloxWebPort.md) exactly as:

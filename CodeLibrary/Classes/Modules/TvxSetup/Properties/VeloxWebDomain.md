@@ -13,9 +13,11 @@ property VeloxWebDomain: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // VeloxWebDomain gets or sets the raw Velox web host used by the fixed-HTTPS administrator URL.
   if Setup <> nil then
     Value := Setup.VeloxWebDomain
   else
@@ -28,6 +30,7 @@ end;
 `VeloxWebDomain` gets or sets the raw Velox web host used by the fixed-HTTPS administrator URL.
 
 ### Additional Technical Info
+
 `VeloxWebDomain` is the raw host portion of the Velox web-platform address. New setup state defaults it to the computer's fully qualified name.
 
 The locked setter stores text unchanged. [`VeloxWebUrl`](VeloxWebUrl.md) combines it with fixed HTTPS and [`VeloxWebPort`](VeloxWebPort.md). Designer navigation opens that computed URL only when the domain is nonblank.

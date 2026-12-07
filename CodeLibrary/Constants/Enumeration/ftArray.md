@@ -15,9 +15,15 @@ ftArray = 27
 ### Example
 
 ```Delphi
-function IsDatabaseArray(Field: TField): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Field: TField;
 begin
-  Result := Field.DataType = ftArray;
+  // Check the field type before reading this field from the current record.
+  if not DATA1.Active then Exit;
+  Field := DATA1.FindField('Payload');
+  if Field = nil then Exit;
+  Value := Field.DataType = ftArray;
 end;
 ```
 
@@ -26,17 +32,11 @@ end;
 `ftArray` identifies a provider-defined database array represented by a structured object field and repeated child metadata.
 
 ### Additional Technical Info
-`ftArray` is ordinal 27 of [`TFieldType`](../../Types/Enumerations/TFieldType.md). Delphi maps it to `TArrayField`, a structured `TObjectField`; its default `Size` is 10 but live metadata defines the actual array shape/capacity.
 
-It is not a PascalScript dynamic array and does not imply zero-based indexing, contiguous memory or a particular Variant representation. Element type, bounds, dimensions, Null elements, update behavior and ordering are provider contracts. Use the field's child metadata and preserve the declared order/bounds when mapping.
+`ftArray` is ordinal 27 of [`TFieldType`](../../Types/Enumerations/TFieldType.md). Velox maps it to `TArrayField`, a structured `TObjectField`; its default `Size` is 10 but live metadata defines the actual array shape/capacity.
+
+It is not a Velox Scripting dynamic array and does not imply zero-based indexing, contiguous memory or a particular Variant representation. Element type, bounds, dimensions, Null elements, update behavior and ordering are provider contracts. Use the field's child metadata and preserve the declared order/bounds when mapping.
 
 Do not infer a JSON array or flatten nested values without an explicit schema. Large arrays can create many child fields and values, so avoid repeated full traversal when a single pass suffices.
-
-The example only inspects metadata and was source-reviewed; no array, dataset, database, runtime or image test ran.
-
-**External references**
-
-- [Embarcadero `TFieldType`](https://docwiki.embarcadero.com/Libraries/en/Data.DB.TFieldType) and [`TArrayField`](https://docwiki.embarcadero.com/Libraries/en/Data.DB.TArrayField).
-- [Free Pascal `TFieldType`](https://www.freepascal.org/docs-html/fcl/db/tfieldtype.html) compatibility reference; database-array parity is not implied.
 
 <small>Created 2026-07-15</small>

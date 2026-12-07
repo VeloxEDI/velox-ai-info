@@ -23,12 +23,14 @@ function vxStringtoDateTimeValid(
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
   Parsed: TDateTime;
   IsValid: Boolean;
 begin
+  // VxStringtoDateTimeValid parses a Velox date/time mask and reports through aSuccess whether the returned value is valid.
   Parsed := vxStringtoDateTimeValid(
     'YYYY-MM-DD HH:NN:SS',
     '2026-07-16 14:30:00',
@@ -63,28 +65,19 @@ Time-only input is combined with the current local date. Velox rejects hour `24`
 
 **Errors**
 
-Normal component and range failures return `(0.0, False)` without raising. The routine does not catch allocation, locale-initialisation or other unexpected runtime exceptions; if one propagates, callers must not assume the output pair was completed.
+Normal component and range failures return `(0.0, False)` without raising.
 
 **Usage notes**
 
 Test `aSuccess` before using the return. If format conformance matters, separately validate separators, full input consumption and the permitted year/date range; `aSuccess=True` alone proves only that the fields retained by this permissive scanner formed an encodable date/time.
 
 ### Additional Technical Info
+
 `vxStringtoDateTimeValid` runs Velox's custom mask-driven date/time parser and returns its final range-validation state separately in `aSuccess`. This makes a valid `TDateTime` value of zero distinguishable from ordinary parser failure, but it does not make the parser strict about separators, suffixes or every token.
 
-The fictional example is source-reviewed and not executed by the documentation workflow.
-
-**Implementation**
-
-The date-tools import binds directly to `vxDateTools.vxStringtoDateTimeValid`. Its parser body duplicates `vxStringtoDateTime` rather than calling it. Source comparison shows the same initial fields, system-locale settings, mask scanner, destructive input consumption, AM/PM conversion, time-only current-date rule, `TryEncodeDateTime` terminal and ineffective offset call.
-
-The only material validation additions are:
-
 1. assign `aSuccess := True` before any parsing;
-2. after scanning, set the return to `0.0` and `aSuccess := False` when hour/minute/second/millisecond is `-1` or Delphi `TryEncodeDateTime` returns `False`; and
+2. after scanning, set the return to `0.0` and `aSuccess := False` when hour/minute/second/millisecond is `-1` or `TryEncodeDateTime` returns `False`; and
 3. leave `aSuccess=True` for every result accepted by that final encoder, even if input text or mask content was ignored.
-
-The supported token processing is the same as [`vxStringtoDateTime`](vxStringtoDateTime.md): `D`/`DD`, unchecked `DDD`, prefix-matched `DDDD`, `M`/`MM`/`MMM`/`MMMM`, `YY`/`YYYY`, `H`/`HH`, `NN`, `SS`, `ZZ`/`ZZZ`, permissive `AP`/`AM`/`PM`/`AMP`/`AMPM`, no-op `+`, and ineffective `O`/`OO`.
 
 **Edge cases and quirks**
 
@@ -103,21 +96,9 @@ The supported token processing is the same as [`vxStringtoDateTime`](vxStringtoD
 
 The caller's `aSuccess` variable is always mutated. No persistent Velox state is changed. Current date and system locale are observable inputs to some masks.
 
-**Performance and concurrency**
-
-Cost and allocation behaviour match `vxStringtoDateTime`: repeated string deletion/copying and small locale-name scans. Parser state is local, but system locale and current date remain external time-varying inputs.
-
 **Related entries**
 
 - [`vxStringtoDateTime`](vxStringtoDateTime.md) has the same parser but no success output.
 - [`StringtoDateTime`](StringtoDateTime.md) is the unprefixed alias of that no-success variant.
-- [`vxTryStrToDate`](vxTryStrToDate.md) uses Delphi's strict locale-date parser rather than this custom mask scanner.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.TryEncodeDateTime`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.DateUtils.TryEncodeDateTime) - describes the final Delphi field encoder; installed source supplies the exact hour rule used by Velox.
-- [Free Pascal `TryEncodeDateTime`](https://www.freepascal.org/docs-html/rtl/dateutils/tryencodedatetime.html) - compatible range-encoding reference, not evidence for Velox mask acceptance.
-- [Embarcadero `System.DateUtils.IncHour`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.DateUtils.IncHour) - documents the returned adjusted value that the Velox offset branch currently discards.
-- [Free Pascal `IncHour`](https://www.freepascal.org/docs-html/rtl/dateutils/inchour.html) - compatibility reference for functional date shifting.
 
 <small>Created 2026-07-15</small>

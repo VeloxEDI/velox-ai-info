@@ -13,9 +13,11 @@ property AuthType: TvxAuthType read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
+  // Selects the authentication scheme that the Velox HTTP client applies to requests, including Basic, bearer, OAuth and Windows SSPI modes.
   Http.ClearAuthentication;
   Http.AuthType := fatBasic;
   Http.Username := 'integration-user';
@@ -30,6 +32,7 @@ end;
 `AuthType` selects the authentication scheme that the Velox HTTP client applies to requests, including Basic, bearer, OAuth and Windows SSPI modes.
 
 ### Additional Technical Info
+
 `AuthType` selects the authentication class and credential flow used before or during a request. A new `TvxHTTP` starts with `fatNone`. The script-facing [`TvxAuthType`](../../../../Types/Enumerations/TvxAuthType.md) has exactly these values:
 
 | Value | Current HTTP behavior |
@@ -43,7 +46,7 @@ end;
 | `fatCustomOAuth` | Uses the supplied OAuth endpoints and options, then sends the resulting access token as a bearer token. |
 | `fatWindows` | Uses Indy's Windows SSPI/NTLM authentication class with username, password and optional [`Domain`](Domain.md). |
 
-The native product enum also contains `fatNTLM`, but Pascal Script does not register that value. Do not use it in scripts. Server `WWW-Authenticate` alternatives do not choose the scheme while Velox local authentication is enabled: Velox explicitly selects the class from `AuthType`.
+The native product enum also contains `fatNTLM`, but Velox Scripting does not register that value. Do not use it in scripts. Server `WWW-Authenticate` alternatives do not choose the scheme while Velox local authentication is enabled: Velox explicitly selects the class from `AuthType`.
 
 With the default [`InProcessAuth`](InProcessAuth.md) value of `False`, Velox attempts to prepare authentication before the first resource request. With `True`, the endpoint must first return 401 before the handler supplies credentials or obtains an OAuth token. OAuth acquisition uses [`GrantType`](GrantType.md), client/tenant/endpoint fields and the shared authenticator described on those property pages.
 
@@ -57,7 +60,7 @@ When a host injects an HTTP transport and disables local authentication, `Config
 
 Use an authenticated TLS connection when transmitting passwords or bearer tokens. Confirm the destination and trust settings for the deployed resource and token endpoints.
 
-**External references**
+**Further reading**
 
 - [RFC 7617: The Basic HTTP Authentication Scheme](https://www.rfc-editor.org/rfc/rfc7617)
 - [RFC 6750 section 2.1: Bearer authentication request header](https://www.rfc-editor.org/rfc/rfc6750#section-2.1)

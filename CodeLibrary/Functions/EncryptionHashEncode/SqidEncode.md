@@ -18,6 +18,7 @@ Function SqidEncode( const aValue : Int64; aMinLength : integer) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -51,20 +52,17 @@ A non-empty token containing only uppercase `A-Z` and digits `0-9`, with length 
 
 **Errors**
 
-Range-check and conversion failures, `ESqidsException` from regeneration, allocation failures and script/runtime errors propagate. There is no fallback token.
+There is no fallback token.
 
 **Usage notes**
 
 Use for compact public-facing identifiers only after applying normal object-level authorisation. Persist the configuration/version if tokens are durable. Do not assume random-looking text is secret or unguessable.
 
 ### Additional Technical Info
+
 `SqidEncode` converts one non-negative `Int64` to a short, reversible identifier using Velox's fixed uppercase-and-digit Sqids alphabet. `aMinLength` can make small values less visibly short, but it is a lower bound rather than an exact or maximum length.
 
-The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-Velox converts the signed value to the shipped Sqids `UInt64` input and the minimum length to the constructor's `Byte`. It creates `TSqids` with the ordered alphabet `ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789`, the requested minimum and the shipped default blocklist, then calls `EncodeSingle`. The library deterministically shuffles alphabets, encodes the number, adds separator/padding characters when required and regenerates a token when the default blocklist matches. The object is freed in `finally`.
+Velox converts the signed value to the shipped Sqids `UInt64` input and the minimum length to the constructor's `Byte`. It creates `TSqids` with the ordered alphabet `ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789`, the requested minimum and the shipped default blocklist, then calls `EncodeSingle`. The library deterministically shuffles alphabets, encodes the number, adds separator/padding characters when required and regenerates a token when the default blocklist matches.
 
 **Edge cases and quirks**
 
@@ -75,21 +73,13 @@ Velox converts the signed value to the shipped Sqids `UInt64` input and the mini
 - If every allowed regeneration attempt is blocked, the library raises instead of returning a token.
 - Sqids are reversible and not cryptographic. They do not hide sequence size, establish authenticity or authorise access.
 
-**Side effects**
-
-None beyond per-call object and temporary-array allocation.
-
-**Performance and concurrency**
-
-Encoding work is small for ordinary values but includes alphabet/blocklist setup on every call and can repeat when blocklist matches occur. Requested padding increases output and temporary work. Each call owns its Sqids object and shares no mutable instance state.
-
 **Related entries**
 
 - [`SqidDecode`](SqidDecode.md) decodes this exact uppercase-and-digit configuration.
 - [`SqidEncodeLower`](SqidEncodeLower.md) emits lowercase-and-digit tokens.
 - [`SqidEncodeCustom`](SqidEncodeCustom.md) accepts an explicitly ordered alphabet.
 
-**External references**
+**Further reading**
 
 - [Sqids FAQ](https://sqids.org/faq) - official guidance on intended uses, reversibility, non-negative values, padding and blocklists.
 

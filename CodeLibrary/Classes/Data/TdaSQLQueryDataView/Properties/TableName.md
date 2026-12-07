@@ -13,6 +13,7 @@ property TableName: string read
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -41,15 +42,12 @@ Missing/destroyed SQL metadata or an empty select-table list can raise. Dialect/
 Read after SQL design is complete and avoid changing the view's selected tables afterward. Use this convenience metadata only for its documented first-table meaning.
 
 ### Additional Technical Info
-`TableName` returns `DataName` for the first table in the view's configured SQL select-table list. DataName is the database-formatted form used by Velox (for example, a reserved identifier may already be delimited). It is not the complete SELECT source and does not describe joins.
 
-The example relies on the view's governed SQL configuration. It is source-reviewed and was not executed by the documentation workflow.
+`TableName` returns `DataName` for the first table in the view's configured SQL select-table list. DataName is the database-formatted form used by Velox (for example, a reserved identifier may already be delimited). It is not the complete SELECT source and does not describe joins.
 
 The result is lazily cached in the view. It is also the fallback UPDATE target used by processed-record flagging when `FlagTableName` is empty or whitespace.
 
-**Implementation**
-
-If its private cache is empty, the getter reads `SQL.SelectTables[0].DataName` and stores it. It performs no count check, activation, re-encoding or later invalidation.
+If its private cache is empty, the getter reads `SQL.SelectTables[0].DataName` and stores it.
 
 **Edge cases and quirks**
 
@@ -61,9 +59,5 @@ If its private cache is empty, the getter reads `SQL.SelectTables[0].DataName` a
 **Side effects**
 
 The first non-empty read populates a cache. It does not open Query, navigate records or execute SQL. Later processed-flag operations can use the cached text as their target.
-
-**Performance and concurrency**
-
-Access is constant-time. The cache and underlying SQL definition are unsynchronised; read only within the configured view lifecycle.
 
 <small>Created 2026-07-15</small>

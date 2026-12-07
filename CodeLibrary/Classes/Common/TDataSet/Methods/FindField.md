@@ -15,15 +15,23 @@ function FindField(const FieldName: string): TField;
 ### Example
 
 ```Delphi
-procedure ReadOptional(const Data: TvxClientDataSet; var Value: string);
+procedure ScriptEvent(var Value: variant);
 var
   Field: TField;
+  Data: TvxClientDataSet;
+  SampleValue: string;
 begin
+  // FindField returns the matching field reference or nil when the named field is not present.
+  Data := DATA1;
+  // Prepare a working dataset with OptionalCode as a field.
+  if not Data.Active then Exit;
+  SampleValue := 'Ready';
   Field := Data.FindField('OptionalCode');
   if Field = nil then
-    Value := ''
+    SampleValue := ''
   else
-    Value := Field.AsString;
+    SampleValue := Field.AsString;
+  Value := SampleValue;
 end;
 ```
 
@@ -36,21 +44,15 @@ end;
 - Do not cache across dataset close/reopen paths that recreate dynamic fields.
 
 ### Additional Technical Info
+
 `FindField` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). It is the non-raising field lookup.
 
-#### Source-backed behaviour
-
-The method searches primary `FFields`, then object-view fields when enabled, then aggregate fields. The primary collection uses lowercased dictionary keys, giving case-insensitive matching. No field definition is created and no data is fetched solely because the name is missing.
+The method searches primary `FFields`, then object-view fields when enabled, then aggregate fields.
 
 A non-nil result is a live `TField` component whose Value represents the dataset's current record and state.
 
 #### Related members
 
 [`GetFieldNames`](GetFieldNames.md) can populate a list of available names. [`FieldCount`](../Properties/FieldCount.md) counts current field components.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.FindField](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.FindField)
-- [Free Pascal: TDataSet.FindField](https://www.freepascal.org/docs-html/fcl/db/tdataset.findfield.html)
 
 <small>Created 2026-07-15</small>

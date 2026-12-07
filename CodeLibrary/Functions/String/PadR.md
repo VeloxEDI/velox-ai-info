@@ -19,6 +19,7 @@ function PadR(S: String; I: LongInt): String;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -47,13 +48,7 @@ Do not confuse this standard helper with the later [`RightPad`](RightPad.md) Vel
 Validate and bound an externally supplied target to avoid unnecessary large allocations.
 
 ### Additional Technical Info
+
 `PadR` right-pads a string with ordinary ASCII spaces until its length is at least `I`. Existing text remains at the left. The function does not trim or truncate.
-
-The example is fictional and source-reviewed only.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.StringOfChar`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.StringOfChar)
-- [Free Pascal: `System.StringOfChar`](https://www.freepascal.org/docs-html/rtl/system/stringofchar.html)
 
 <small>Created 2026-07-15</small>

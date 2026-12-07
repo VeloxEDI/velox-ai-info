@@ -18,10 +18,15 @@ Function SQLString( const S : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := SQLString('Batch ''A''');
+  // Use the text from the incoming record.
+  InputText := 'Batch ''A''';
+  Value := SQLString(InputText);
   // returns a quoted SQL literal whose two source apostrophes are doubled
 end;
 ```
@@ -39,9 +44,8 @@ end;
 - Sensitive input remains visible in the returned text and can be disclosed by logging.
 
 ### Additional Technical Info
-`SQLString` returns `S` between apostrophes after deleting all NUL characters and replacing each remaining apostrophe with two apostrophes. Its current native implementation is identical to [`SafeSQL`](SafeSQL.md).
 
-The example is fictional and source-reviewed only.
+`SQLString` returns `S` between apostrophes after deleting all NUL characters and replacing each remaining apostrophe with two apostrophes. Its current native implementation is identical to [`SafeSQL`](SafeSQL.md).
 
 **Transformation contract**
 
@@ -51,14 +55,5 @@ The example is fictional and source-reviewed only.
 | Ordinary text | Same text surrounded by apostrophes. |
 | Apostrophe | Doubled inside the outer apostrophes. |
 | NUL | Removed entirely. |
-
-**Performance and concurrency**
-
-Two replace-all passes and outer concatenation allocate intermediate strings. There is no shared state.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StringReplace)
-- [Free Pascal: `StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html) - string-operation compatibility only; SQL quoting rules are database-specific.
 
 <small>Created 2026-07-15</small>

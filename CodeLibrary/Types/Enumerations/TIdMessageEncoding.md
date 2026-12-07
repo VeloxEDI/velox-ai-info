@@ -15,8 +15,14 @@ TIdMessageEncoding = (meDefault, meMIME, mePlainText)
 ### Example
 
 ```Delphi
-procedure ConfigureMessageLayout(Message: TIdMessage);
+procedure ScriptEvent(var Value: variant);
+var
+  Message: TIdMessage;
 begin
+  // TIdMessageEncoding controls whole-message plain-text or MIME layout and Velox's automatic choice for a mail message.
+  // Read the message supplied to this event.
+  Message := Email;
+  if Message = nil then Exit;
   Message.Encoding := meMIME;
 end;
 ```
@@ -44,6 +50,7 @@ end;
 - Use `CharSet`, `ContentTransferEncoding` and part `ContentTransfer` for representation details; do not overload this enum with those decisions.
 
 ### Additional Technical Info
+
 `TIdMessageEncoding` selects the message-level layout used by `TIdMessage`. Despite the name, it is not a character set and is not the per-body or per-part `Content-Transfer-Encoding`.
 
 `meDefault` is stateful automatic selection during header generation: no message parts changes the message to `mePlainText`; any message part changes it to `meMIME`. The property no longer remains `meDefault` after that decision.
@@ -54,10 +61,8 @@ end;
 - [TIdMessage.ContentTransferEncoding](../../Classes/Mail/TIdMessage/Properties/ContentTransferEncoding.md) - whole-body transfer encoding.
 - [TIdMessagePart.ContentTransfer](../../Classes/Mail/TIdMessagePart/Properties/ContentTransfer.md) - per-part transfer encoding.
 
-**External references**
+**Further reading**
 
 - [RFC 2045 MIME format](https://www.rfc-editor.org/rfc/rfc2045) - MIME message and content-transfer framework.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal and enumeration semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration and ordinal concepts.
 
 <small>Created 2026-07-15</small>

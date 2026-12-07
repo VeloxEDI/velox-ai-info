@@ -15,10 +15,18 @@ function FindFirst: Boolean;
 ### Example
 
 ```Delphi
-procedure FindFirstMatch(const Data: TvxClientDataSet; var Found: Boolean);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
+  Found: Boolean;
 begin
+  // FindFirst restarts the dataset's forward find operation and moves to the first record accepted by its active filter search.
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
   Data.Filter := 'Status = ''Ready''';
   Found := Data.FindFirst;
+  Value := Found;
 end;
 ```
 
@@ -31,21 +39,15 @@ end;
 - The call can auto-post/cancel a pending edit through browse mode.
 
 ### Additional Technical Info
-`FindFirst` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). This legacy find family is virtual and is meaningful only when the concrete descendant implements `FindRecord`.
 
-#### Source-backed behaviour
+`FindFirst` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). This legacy find family is virtual and is meaningful only when the concrete descendant implements `FindRecord`.
 
 Modified base `TDataSet.FindRecord` is a false-return stub. `TCustomClientDataSet` overrides it: it resolves pending browse mode, synchronizes/fetches cursor data, starts from BOF, uses current filter expression/callback through a dedicated cursor when `Filtered=False` or the active filtered cursor when true, and resynchronizes the main cursor when a record is found.
 
-Success returns true and moves to the match. On failure, cursor/boundary effects differ depending on whether a separate find cursor or the active filtered cursor was used; do not assume position preservation.
+Success returns true and moves to the match.
 
 #### Related members
 
 [`FindNext`](FindNext.md) continues forward, while [`FindLast`](FindLast.md) restarts backward. [`Filtered`](../Properties/Filtered.md) controls whether the filter also restricts the live dataset view.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.FindFirst](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.FindFirst)
-- [Free Pascal: TDataSet.FindFirst](https://www.freepascal.org/docs-html/fcl/db/tdataset.findfirst.html)
 
 <small>Created 2026-07-15</small>

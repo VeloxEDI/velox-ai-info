@@ -18,11 +18,13 @@ Function SqidEncodeCustom( const aValue : Int64; const aEncodeChars : string; aM
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
   Alphabet: String;
 begin
+  // SqidEncodeCustom encodes a non-negative Int64 as a Sqid using a caller-supplied alphabet and minimum length.
   Alphabet := 'abcdefghijkmnopqrstuvwxyz23456789';
   Value := SqidEncodeCustom(1001, Alphabet, 8);
 end;
@@ -54,16 +56,13 @@ A non-empty token whose characters come from the effective alphabet and whose le
 
 **Errors**
 
-Invalid alphabet, exhausted blocklist regeneration and format conditions raise `ESqidsException`. Range-check, overflow, allocation and script conversion failures propagate. No fallback token is returned.
+Invalid alphabet, exhausted blocklist regeneration and format conditions raise `ESqidsException`. No fallback token is returned.
 
 ### Additional Technical Info
+
 `SqidEncodeCustom` converts one non-negative `Int64` to a reversible Sqids token using a caller-owned ordered alphabet and minimum output length. A custom alphabet controls the available characters and mapping, but is not a secret or encryption key.
 
-The example alphabet and value are fictional. The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
-
-Velox passes the supplied alphabet and checked `Byte` minimum length to a new shipped `TSqids` object, converts `aValue` to the library's `UInt64`, and calls `EncodeSingle`. An empty alphabet is replaced by `abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789`. A non-empty alphabet is validated for length, ASCII, uniqueness and literal spaces, deterministically shuffled, and used to filter the shipped default blocklist. Encoding adds separators/padding and regenerates blocklisted results. The object is freed in `finally`.
+An empty alphabet is replaced by `abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789`. A non-empty alphabet is validated for length, ASCII, uniqueness and literal spaces, deterministically shuffled, and used to filter the shipped default blocklist. Encoding adds separators/padding and regenerates blocklisted results.
 
 **Edge cases and quirks**
 
@@ -80,10 +79,6 @@ Velox passes the supplied alphabet and checked `Byte` minimum length to a new sh
 
 None beyond per-call alphabet/blocklist processing and temporary allocation.
 
-**Performance and concurrency**
-
-Each call validates/shuffles the alphabet and filters the default blocklist before encoding. Runtime is normally small but can include regeneration attempts and padding work. Instances are per-call and share no mutable state.
-
 **Remarks**
 
 Version the alphabet and preserve its exact order wherever tokens are durable or cross system boundaries. Keep tokens as strings. Apply normal authorisation to the decoded object; a custom alphabet is not a security boundary.
@@ -94,7 +89,7 @@ Version the alphabet and preserve its exact order wherever tokens are durable or
 - [`SqidEncode`](SqidEncode.md) uses Velox's fixed uppercase-and-digit alphabet.
 - [`SqidEncodeLower`](SqidEncodeLower.md) uses Velox's fixed lowercase-and-digit alphabet.
 
-**External references**
+**Further reading**
 
 - [Sqids FAQ](https://sqids.org/faq) - official guidance on custom alphabets, padding, blocklists, reversibility and limitations.
 

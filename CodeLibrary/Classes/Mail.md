@@ -1,6 +1,6 @@
 ---
 title: Mail
-description: Source-backed guidance for Velox's modified Indy message, address, MIME-part, boundary and file-attachment classes.
+description: "Guide to Velox's modified Indy message, address, MIME-part, boundary and file-attachment classes."
 sidebar_position: 9
 classification: public
 status: approved
@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [velox, scripting, classes, mail, email, indy, mime, attachments]
 ---
 
-The Mail branch exposes the mutable object model that Velox uses while parsing, transforming and generating Internet messages. It is based on Indy but includes Velox modifications and a deliberately restricted PascalScript surface. Use these pages for the current product behavior rather than assuming that every upstream Indy member or constructor is available.
+The Mail branch exposes the mutable object model that Velox uses while parsing, transforming and generating Internet messages. It is based on Indy but includes Velox modifications and a deliberately restricted Velox Scripting surface. Use these pages for the current product behavior rather than assuming that every upstream Indy member or constructor is available.
 
 ## Where to start
 
@@ -40,19 +40,11 @@ Header recipients (`To`, `CCList`, `BccList`) are message content. SMTP envelope
 
 Message-level charset, transfer encoding and ContentType do not describe every MIME part. Multipart layouts delegate content headers to parts, and parsing/generation can normalize fields. Derived properties and cached counts are snapshots of current mutable state, not independent truth.
 
-## Files, security and concurrency
+Apply size/count limits before expensive parsing or copying, sanitize filenames, validate addresses according to the real business/transport requirement, avoid logging bodies/credentials/personal data, and do not construct raw headers from unchecked text.
 
-An outgoing `TIdAttachmentFile` can retain a source path and read it later during transport; changing/deleting that file changes or breaks the send. A received attachment can point at a temporary file removed when the part is destroyed. Copy required data to an approved durable path while the part is live, validate names independently and never trust message-provided filenames as paths.
-
-Mail content is untrusted input. Apply size/count limits before expensive parsing or copying, sanitize filenames, validate addresses according to the real business/transport requirement, avoid logging bodies/credentials/personal data, and do not construct raw headers from unchecked text. The class layer does not itself send mail or establish TLS; transport configuration and send helpers define network behavior.
-
-Do not share one message or its children between concurrent flows. Do not mutate lists/parts while a transport is parsing or serializing them. Snapshot primitive values if later owner mutation is possible.
-
-## External references
+## Further reading
 
 - [Indy upstream source](https://github.com/IndySockets/Indy) - vendor baseline; Velox's shipped modified source remains authoritative for differences.
 - [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322.html) - Internet message syntax.
 - [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045.html) and [RFC 2046](https://www.rfc-editor.org/rfc/rfc2046.html) - MIME content and media types.
 - [RFC 6532](https://www.rfc-editor.org/rfc/rfc6532.html) - internationalized message headers; support still depends on the exact Velox/Indy encoding path.
-
-<small>Created 2026-07-15</small>

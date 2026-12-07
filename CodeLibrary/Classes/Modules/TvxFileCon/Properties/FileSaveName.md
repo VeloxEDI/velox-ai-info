@@ -13,9 +13,11 @@ property FileSaveName: String read;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // FileSaveName generates a filename from processed FilePattern by deleting question marks and replacing asterisks with one GUID.
   if FileCon <> nil then
     Value := FileCon.FileSaveName
   else
@@ -37,17 +39,10 @@ end;
 - It does not write/reserve a file or prove that a transport used the value.
 
 ### Additional Technical Info
+
 `FileSaveName` creates a candidate standalone filename from the FileCon's **FilePattern**, primarily for inbound transports that do not supply a remote/source name.
 
-**Getter implementation**
-
-The getter processes FilePattern through the native action/system tag helper. It then removes every literal `?`. If any `*` exists, it creates one GUID string and replaces all asterisks with that same GUID.
-
-This differs from [`FileSavePath`](FileSavePath.md), which uses configured FileName, counters/data tags, safe-filename policy, directory combination and optional uniqueness.
-
-**Performance and concurrency**
-
-Processing is in-memory plus GUID/context lookup. Repeated reads intentionally can return different values; capture once for one operation.
+It then removes every literal `?`. If any `*` exists, it creates one GUID string and replaces all asterisks with that same GUID.
 
 **Related entries**
 

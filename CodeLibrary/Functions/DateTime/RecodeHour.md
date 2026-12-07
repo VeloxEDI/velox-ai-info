@@ -19,6 +19,7 @@ Function RecodeHour(const AValue: TDateTime; const AHour: Word): TDateTime
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -53,20 +54,15 @@ A newly encoded `TDateTime` with the resolved hour and all other decoded fields 
 
 **Errors**
 
-An hour outside 0-23 and not equal to `65535`, or an unsuitable base value, raises `EConvertError`. Velox does not translate it.
+An hour outside 0-23 and not equal to `65535`, or an unsuitable base value, raises `EConvertError`.
 
 **Usage notes**
 
 Use `IncHour` when the requirement is to move an instant by a fixed number of hours; use `RecodeHour` when the date and smaller fields must stay unchanged.
 
 ### Additional Technical Info
+
 `RecodeHour` replaces the encoded hour field and preserves the date, minute, second and millisecond fields.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.RecodeHour`. It delegates to `RecodeDateTime`, supplying `AHour` and the leave-as-is sentinel for every other field. The shared terminal decodes, resolves and validates through Delphi `TryEncodeDateTime`/`TryEncodeTime`.
 
 **Edge cases and quirks**
 
@@ -79,19 +75,10 @@ The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.RecodeHour`
 
 None on success. Global locale separators are read only on the exception path.
 
-**Performance and concurrency**
-
-Constant-time decoding and encoding with no I/O. Concurrent locale changes can affect only failure-message formatting.
-
 **Related entries**
 
 - [`RecodeDateTime`](RecodeDateTime.md) documents the shared validation path.
 - [`IncHour`](IncHour.md) performs fixed-duration arithmetic.
 - [`IsValidTime`](IsValidTime.md) has the documented 24:00 validation mismatch.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.RecodeHour`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.RecodeHour)
-- [Free Pascal `RecodeHour`](https://www.freepascal.org/docs-html/rtl/dateutils/recodehour.html)
 
 <small>Created 2026-07-15</small>

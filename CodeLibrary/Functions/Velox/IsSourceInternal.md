@@ -18,6 +18,7 @@ Function IsSourceInternal(const aSourceNum : integer) : boolean;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -45,6 +46,7 @@ end;
 - [`IsSourcePartner`](IsSourcePartner.md) is the exact complement and consequently returns `True` for invalid numbers.
 
 ### Additional Technical Info
+
 `IsSourceInternal` reports whether a numeric source is exactly Velox source `1` (`App`). Every other integer returns `False`, including all recognized external sources and invalid values.
 
 **Source classification**
@@ -56,14 +58,6 @@ end;
 | `3` | `Web` | `False` |
 | `4` | `API` | `False` |
 | any other integer | invalid/unknown | `False` |
-
-**Implementation**
-
-The imported function is one exact expression: `Result := (aSourceNum = 1)`. It does not call `GetSourceCode`, inspect request/session state or consult configuration.
-
-**Side effects, errors and performance**
-
-The function is pure, constant-time and performs no I/O. Every integer has a defined Boolean result.
 
 **Related entries**
 

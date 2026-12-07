@@ -18,6 +18,7 @@ Status_Cancelled = 5
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -40,17 +41,16 @@ end;
 | VeloxEngine log ordinal | `5` |
 
 ### Additional Technical Info
-`Status_Cancelled` is the script-visible `LongInt` identifier for the **Cancelled** general processing state. Its fixed value is `5`, paired with [`Status_Cancelled_String`](./Status_Cancelled_String.md).
+
+`Status_Cancelled` is the `LongInt` identifier for the **Cancelled** general processing state. Its fixed value is `5`, paired with [`Status_Cancelled_String`](./Status_Cancelled_String.md).
 
 The identifier represents a cancelled operation in the shared status/log scale. Reading it does not inspect a transaction, create a log item, assign a database field or change an action outcome.
 
-**Implementation**
+Velox declares and registers the fixed `LongInt` value `5`. No general-status number/text converter is registered.
 
-Velox declares and registers the fixed `LongInt` value `5`. The numeric name is registered in the Velox tag map, so `<!Status_Cancelled!>` expands to `5`. No general-status number/text converter is registered.
+`Issue.Status` references this table, and general `Status` columns across transaction, line, issue and event records use the same documented 0-8 scale.
 
-Fresh-build VxData seeds `Status` row `5` with Code `Cancelled`. `Issue.Status` references this table, and general `Status` columns across transaction, line, issue and event records use the same documented 0-8 scale.
-
-The numeric value equals the ordinal of the corresponding `TvxLogStatusType` member. The matching log display text is also `Cancelled`. Native source comments identify this value as currently used by VeloxEngine logging rather than the VeloxEDI transaction-status path.
+The numeric value equals the ordinal of the corresponding `TvxLogStatusType` member.
 
 **Behaviour**
 
@@ -66,7 +66,7 @@ General `Status` describes processing, issue or presentation outcome. It is dist
 - Directly assigning a database `Status` field does not call `TvxLog.SetStatusType`; directly logging a status does not automatically update every transaction row.
 - `Status` is not a lifecycle `StatusNum`. For example, general Cancelled is 5, while shipment lifecycle Cancelled is 7 and POD/tracking Cancelled is 3.
 - The tag expansion produces the number `5`, not the code `Cancelled`.
-- PascalScript retains no status-domain type information after evaluation, so a same-valued constant from another family can be accepted numerically while expressing the wrong meaning.
+- Velox Scripting retains no status-domain type information after evaluation, so a same-valued constant from another family can be accepted numerically while expressing the wrong meaning.
 
 **Side effects**
 
@@ -74,15 +74,11 @@ Reading `Status_Cancelled`, comparing it, or expanding its tag has no I/O or sta
 
 **Errors**
 
-Reading the constant does not raise an error. A wrong representation can cause a conversion or database error in the receiving code. `GetIssueLevel` performs database I/O and can propagate query failures, but constant access does not call it.
-
-**Performance and concurrency**
-
-This is an immutable compiled value. Constant access is constant-time and carries no shared mutable status. Log and database operations have their own state and concurrency behaviour.
+A wrong representation can cause a conversion or database error in the receiving code.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. It returns the fixed value only; it does not test a live action or modify a status field.
+It returns the fixed value only; it does not test a live action or modify a status field.
 
 **Related entries**
 

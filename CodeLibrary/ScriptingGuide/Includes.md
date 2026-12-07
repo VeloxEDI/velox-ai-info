@@ -13,7 +13,7 @@ keywords:
   - preprocessor
 ---
 
-Includes insert shared script source before compilation. Velox enables the PascalScript preprocessor and resolves an include from the map's Global Script, configured scriptlets or the local Velox Scripts folder.
+Includes insert shared script source before compilation. Velox enables the Velox Scripting preprocessor and resolves an include from the map's Global Script, configured scriptlets or the local Velox Scripts folder.
 
 ## Syntax
 
@@ -26,15 +26,15 @@ begin
 end;
 ```
 
-`{$INCLUDE CommonDates}` is the long form. The source-reviewed example assumes the included scriptlet defines `NormaliseDateText`.
+`{$INCLUDE CommonDates}` is the long form.
 
 ## Resolution order
 
 For an include request, the current scripter callback performs:
 
-1. Ignore a request for the calling file itself or the scripter's `Main` file, preventing direct self-inclusion.
+1. Ignore a request for the calling file itself or the script's `Main` file, preventing direct self-inclusion.
 2. If the requested name is exactly `Global Script`, return the Global Script text assigned from the current map.
-3. Look up a configured scriptlet by name. When found, return its script text and record the scriptlet in the scripter's dependency list.
+3. Look up a configured scriptlet by name. When found, return its script text and record the scriptlet in the script's dependency list.
 4. Otherwise, combine the request with the configured Velox Scripts path and, when that file exists, read its bytes while denying concurrent writers.
 5. If nothing is found or a file read fails, return empty source.
 

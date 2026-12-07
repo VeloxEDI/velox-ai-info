@@ -22,9 +22,9 @@ For one call to a view map's data processor, the current implementation performs
 1. Clear the view's cancellation flag. A child call can also reset its master's reprocess flag.
 2. If this is not a reprocess pass, call **OnStartMap** and reset the view's line counter.
 3. Resolve **LinkedData**.
-   - A non-nil data view drives a record loop.
-   - An empty non-nil view creates no destination records.
-   - A nil view causes one unlinked destination record to be processed.
+- A non-nil data view drives a record loop.
+- An empty non-nil view creates no destination records.
+- A nil view causes one unlinked destination record to be processed.
 4. For each record, insert a provisional destination record and initialise the record `Value` to Boolean `True`.
 5. Call **BeforeMap**.
 6. If `Value` is true, run all field OnMap paths, then all field **AfterMap** paths.
@@ -75,7 +75,7 @@ begin
 end;
 ```
 
-This source-reviewed example illustrates one safe decision point. Replace the data variable with the configured name in the map.
+Replace the data variable with the configured name in the map.
 
 ## Common mistakes
 

@@ -15,9 +15,18 @@ function FieldByName(const FieldName: string): TField;
 ### Example
 
 ```Delphi
-procedure ReadCode(const Data: TvxClientDataSet; var Code: string);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
+  Code: string;
 begin
+  // Read a field by case-insensitive name or raises a contextual database error when it is absent.
+  Data := DATA1;
+  // Prepare a working dataset with Code as a field.
+  if not Data.Active then Exit;
+  Code := 'ORD';
   Code := Data.FieldByName('Code').AsString;
+  Value := Code;
 end;
 ```
 
@@ -30,8 +39,6 @@ Reading requires an active dataset and current record. Writing also requires the
 ### Additional Technical Info
 
 `FieldByName` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). The returned field is a live component tied to the dataset and its current record.
-
-#### Source-backed behaviour
 
 The method calls [`FindField`](FindField.md) and raises `EDatabaseError` with the requested name and dataset context when no match exists. The modified `TFields` lookup stores keys using `AnsiLowerCase`, so normal field-name matching is case-insensitive. Object-view fields and aggregate fields are searched after the primary fields.
 
@@ -47,10 +54,5 @@ The method calls [`FindField`](FindField.md) and raises `EDatabaseError` with th
 #### Related members
 
 [`FindField`](FindField.md) returns nil for optional fields. [`Fields`](../Properties/Fields.md) provides indexed access and [`GetFieldNames`](GetFieldNames.md) enumerates names.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.FieldByName](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.FieldByName)
-- [Free Pascal: TDataSet.FieldByName](https://www.freepascal.org/docs-html/fcl/db/tdataset.fieldbyname.html)
 
 <small>Created 2026-07-15</small>

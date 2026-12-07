@@ -1,6 +1,6 @@
 ---
 title: "vxTimeFormat"
-description: "Converts selected external minute tokens from m/mm to Delphi n/nn while protecting common AM/PM markers."
+description: "vxTimeFormat converts selected external minute tokens from m/mm to Velox n/nn while protecting common AM/PM markers."
 sidebar_position: 160
 classification: public
 status: review-required
@@ -19,6 +19,7 @@ Function vxTimeFormat(const aTimeFormat: String): String
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -42,22 +43,19 @@ A copy after the ordered first-match substitutions described below.
 
 **Errors**
 
-No expected validation error because no grammar is checked. Normal string allocation errors can propagate.
+No expected validation error because no grammar is checked.
 
 **Usage notes**
 
 Use this helper for the narrow single-token masks it was designed for. For arbitrary or repeated external format grammars, normalise tokens with a real parser or explicitly verified replacement strategy.
 
 ### Additional Technical Info
-`vxTimeFormat` performs a small ordered text rewrite for external time masks that use `m`/`mm` for minutes. Delphi time formatting uses `n`/`nn` because `m` normally represents a month. This helper is a textual converter, not a format-string parser or formatter.
 
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
+`vxTimeFormat` performs a small ordered text rewrite for external time masks that use `m`/`mm` for minutes. time formatting uses `n`/`nn` because `m` normally represents a month. This helper is a textual converter, not a format-string parser or formatter.
 
-**Implementation**
+It temporarily changes the first `am`, `pm`, `AM` and `PM` to placeholders, replaces the first `mm`, `m`, `MM` and `M` with `nn`, `n`, `NN` and `N`, then restores the first corresponding placeholders.
 
-The Velox date-tools import binds to `vxDateTools.vxTimeFormat`. The helper makes eight case-sensitive protection/replacement calls followed by four restoration calls. It temporarily changes the first `am`, `pm`, `AM` and `PM` to placeholders, replaces the first `mm`, `m`, `MM` and `M` with `nn`, `n`, `NN` and `N`, then restores the first corresponding placeholders.
-
-Every call is Delphi `System.SysUtils.StringReplace(..., [])`. With an empty flag set it is case-sensitive and replaces only the first matching occurrence.
+With an empty flag set it is case-sensitive and replaces only the first matching occurrence.
 
 **Edge cases and quirks**
 
@@ -72,20 +70,9 @@ Every call is Delphi `System.SysUtils.StringReplace(..., [])`. With an empty fla
 
 None; a new string result is returned.
 
-**Performance and concurrency**
-
-Twelve sequential string scans/allocations in the worst case, so work is proportional to input length with a small fixed multiplier. No shared mutable state.
-
 **Related entries**
 
-- [`FormatDateTime`](../Format/FormatDateTime.md) formats a value using Delphi mask semantics.
+- [`FormatDateTime`](../Format/FormatDateTime.md) formats a value using mask semantics.
 - `TimeToStr` uses host formatting rather than a caller-supplied mask; no current generated page exists for a cross-consumer link.
-
-**External references**
-
-The Velox rewrite is custom; these pages document the terminal replacement semantics that create its first-match behaviour:
-
-- [Embarcadero `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.StringReplace)
-- [Free Pascal `StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html)
 
 <small>Created 2026-07-15</small>

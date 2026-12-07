@@ -13,9 +13,11 @@ property NotifyEmail: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // NotifyEmail gets or sets the global non-error notification recipient default resolved by actions that use setup email addresses.
   if Setup <> nil then
     Value := Setup.NotifyEmail
   else
@@ -28,6 +30,7 @@ end;
 `NotifyEmail` gets or sets the global non-error notification recipient default resolved by actions that use setup email addresses.
 
 ### Additional Technical Info
+
 `NotifyEmail` is the global default recipient text for non-error action notifications. It defaults to an empty string.
 
 The getter/setter lock Setup around a raw field operation. They do not validate recipients, send email or persist the setup module.

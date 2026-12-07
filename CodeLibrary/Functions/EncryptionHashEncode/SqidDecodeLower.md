@@ -18,6 +18,7 @@ Function SqidDecodeLower( const aToken : string) : Int64
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 var
@@ -51,18 +52,15 @@ The single decoded value as `Int64`. A token created by [`SqidEncodeLower`](Sqid
 
 **Errors**
 
-`ESqidsException`, range-check, overflow, allocation and script conversion failures propagate. Invalid input is not converted to zero or `-1`.
+Invalid input is not converted to zero or `-1`.
 
 **Usage notes**
 
 Use the lowercase encoder and decoder as a pair. Validate the decoded entity, tenant and caller permissions separately; a valid token is only a reversible representation.
 
 ### Additional Technical Info
+
 `SqidDecodeLower` reverses one token created with Velox's lowercase-and-digit Sqids alphabet and returns its non-negative numeric value as `Int64`. It is useful where a transport requires lowercase identifiers. The token remains reversible and should not contain sensitive information.
-
-The example is source-reviewed and was not executed by the documentation workflow.
-
-**Implementation**
 
 Velox creates the shipped `TSqids` class with the ordered 36-character alphabet `abcdefghijklmnopqrstuvwxyz0123456789`, minimum length zero and the shipped default blocklist. It calls `DecodeSingle`, which requires the decoder to produce exactly one `UInt64`, converts the result to `Int64`, and frees the instance in a `finally` block.
 
@@ -78,17 +76,13 @@ Velox creates the shipped `TSqids` class with the ordered 36-character alphabet 
 
 None beyond a per-call Sqids object and temporary arrays.
 
-**Performance and concurrency**
-
-Work scales mainly with token length, plus per-call alphabet/blocklist setup. Bound untrusted token lengths. Separate calls own separate instances and share no mutable instance state.
-
 **Related entries**
 
 - [`SqidEncodeLower`](SqidEncodeLower.md) produces tokens for this exact alphabet.
 - [`SqidDecode`](SqidDecode.md) uses a distinct uppercase-and-digit alphabet.
 - [`SqidDecodeCustom`](SqidDecodeCustom.md) accepts an explicitly versioned alphabet.
 
-**External references**
+**Further reading**
 
 - [Sqids FAQ](https://sqids.org/faq) - official guidance on case-sensitive alphabets, padding, reversibility and validation.
 

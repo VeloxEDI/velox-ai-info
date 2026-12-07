@@ -17,6 +17,7 @@ Function WithinPastMonths( const ANow, AThen : TDateTime; const AMonths : Intege
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -46,16 +47,11 @@ end;
 
 The result is symmetric and duration-based. A 30-day interval contains 0 complete approximate months; 30 days 10 hours 30 minutes is exactly one such month. Moving from one calendar date to the same day in the next month does not guarantee a result of 1 because actual month lengths vary.
 
-**Errors**
-
-Velox does not catch RTL conversion or arithmetic failures from invalid/non-representable inputs.
-
 ### Additional Technical Info
+
 Reports whether two encoded date/time values are no more than `AMonths` complete approximate months apart. Here a month is a fixed average duration of 30.4375 days; calendar month boundaries and matching day numbers are not used.
 
-**Implementation**
-
-Velox binds directly to `System.DateUtils.WithinPastMonths`. `MonthsBetween` converts each endpoint to a millisecond timestamp, takes the absolute distance and divides it by `Round(86,400,000 * 30.4375)`, or 2,629,800,000 milliseconds. Integer division discards the remainder before the inclusive comparison.
+`MonthsBetween` converts each endpoint to a millisecond timestamp, takes the absolute distance and divides it by `Round(86,400,000 * 30.4375)`, or 2,629,800,000 milliseconds. Integer division discards the remainder before the inclusive comparison.
 
 **Edge cases and quirks**
 
@@ -63,21 +59,11 @@ Velox binds directly to `System.DateUtils.WithinPastMonths`. `MonthsBetween` con
 - The floor operation is deliberately permissive: 2.9 approximate months passes a limit of 2.
 - Negative limits return `False`, even for equal values.
 - Inputs are normalised to milliseconds and no timezone/daylight-saving conversion occurs.
-- Free Pascal exposes the same family and average-duration model; installed Delphi 37.0 constants and arithmetic define Velox behaviour.
-
-**Performance and concurrency**
-
-The calculation is constant-time integer arithmetic with no allocation, host-clock read or shared Velox state.
 
 **Related entries**
 
 - [`MonthsBetween`](MonthsBetween.md) — returns the complete approximate-month count used here.
 - [`WithinPastYears`](WithinPastYears.md) — uses the corresponding 365.25-day year approximation.
 - [`IncMonth`](IncMonth.md) — performs calendar-aware month movement and has different end-of-month semantics.
-
-**External references**
-
-- [Free Pascal: `WithinPastMonths`](https://www.freepascal.org/docs-html/rtl/dateutils/withinpastmonths.html)
-- [Embarcadero DocWiki: `System.DateUtils.WithinPastMonths`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.WithinPastMonths)
 
 <small>Created 2026-07-15</small>

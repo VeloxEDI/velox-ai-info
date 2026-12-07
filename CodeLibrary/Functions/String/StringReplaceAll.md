@@ -1,6 +1,6 @@
 ---
 title: "StringReplaceAll"
-description: "Replaces every non-overlapping occurrence of a pattern using Delphi's case-insensitive string comparison."
+description: "StringReplaceAll replaces every non-overlapping occurrence of a pattern using Velox's case-insensitive string comparison."
 sidebar_position: 59
 classification: public
 status: review-required
@@ -18,10 +18,15 @@ Function StringReplaceAll( const S, OldPattern, NewPattern : string) : string
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
+var
+  InputText: String;
 begin
-  Value := StringReplaceAll('North NORTH north', 'north', 'South');
+  // Use the text from the incoming record.
+  InputText := 'North NORTH north';
+  Value := StringReplaceAll(InputText, 'north', 'South');
   // South South South
 end;
 ```
@@ -49,22 +54,14 @@ end;
 - Embedded NUL is length-counted by this function and does not terminate the replace operation.
 
 ### Additional Technical Info
+
 `StringReplaceAll` returns `S` with every non-overlapping, case-insensitive occurrence of `OldPattern` replaced by `NewPattern`. The source is not modified.
 
-The example is fictional and source-reviewed only.
-
-**Performance and concurrency**
-
-The RTL first locates matches, then allocates the exact result where possible. A large number of matches can require a position array and substantial output memory. Locale is external read-only state for the call.
+A large number of matches can require a position array and substantial output memory.
 
 **Related entries**
 
 - [`StringReplaceFirst`](StringReplaceFirst.md) - replaces only the first match.
 - [`RegExReplace`](RegExReplace.md) - currently does not return or apply its computed regex replacement.
-
-**External references**
-
-- [Embarcadero DocWiki: `System.SysUtils.StringReplace`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.SysUtils.StringReplace)
-- [Free Pascal: `StringReplace`](https://www.freepascal.org/docs-html/rtl/sysutils/stringreplace.html) - compatible flag-driven operation; Velox runs Delphi's implementation.
 
 <small>Created 2026-07-15</small>

@@ -13,6 +13,7 @@ property PasswordEncrypted: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
@@ -43,17 +44,12 @@ Assignment does not affect an already-authenticated database session, reconnect 
 - Handle secret rotation through approved configuration procedures, not ad-hoc runtime script mutation.
 
 ### Additional Technical Info
+
 `PasswordEncrypted` exposes the raw encrypted string stored in the module, primarily so governed configuration can copy an already-encrypted credential without knowing its clear value.
 
 It is ciphertext, not the clear database password. It remains sensitive because it is reversible by Velox and can be replayed in compatible configuration.
 
-**Implementation**
-
 The getter returns the private password field unchanged. The setter also stores the supplied string unchanged: it does not encrypt, decrypt, validate format or test credentials. When ConnectDatabase runs, the separate native Password getter decrypts this field, processes tags and supplies the clear result to connection parameter setup.
-
-**Performance and concurrency**
-
-Raw field access is cheap; decryption/connect occurs later. Concurrent secret mutation can create unpredictable authentication and disclosure risk.
 
 **Related entries**
 

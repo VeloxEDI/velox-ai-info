@@ -15,8 +15,12 @@ TvxLogStatusType = (flsNotSet, flsOK, flsWarning, flsIssue, flsDuplicate, flsCan
 ### Example
 
 ```Delphi
-procedure ClassifyStatus(Status: TvxLogStatusType; var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  Status: TvxLogStatusType;
 begin
+  // Classifies Velox execution and log outcomes that drive success checks, persistence, file routing and notification behavior.
+  Status := flsCancelled;
   case Status of
     flsOK: Value := 'success';
     flsWarning, flsIssue, flsDuplicate: Value := 'attention';
@@ -59,13 +63,9 @@ end;
 - Status changes can affect persistence, notifications, retries, file movement and API response codes. Set the most specific named outcome deliberately.
 
 ### Additional Technical Info
+
 `TvxLogStatusType` is Velox's execution/log outcome classification. It is not a semantic increasing severity scale: several members control different business paths, and `flsHighlight` is displayed as a note. The current setter nevertheless uses ordinal comparison as a retention rule, which creates the important quirks below.
 
 A fresh/reset log uses `flsOK`. `TvxLog.IsSuccess` returns true only for `flsOK`; warning, issue, duplicate, cancelled, error, test and highlight are not reported by that exact helper as success.
-
-**External references**
-
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
 
 <small>Created 2026-07-15</small>

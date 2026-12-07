@@ -17,6 +17,7 @@ Temperature_Ambient_String = 'Ambient'
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -39,17 +40,12 @@ end;
 | Fresh-build DefaultTemp | `20` (measurement unit not declared by the reviewed source/schema) |
 
 ### Additional Technical Info
-`Temperature_Ambient_String` is the script-visible `String` name for the **Ambient** temperature category. Its exact value is `Ambient`, paired with [`Temperature_Ambient`](./Temperature_Ambient.md) value `1`.
+
+`Temperature_Ambient_String` is the `String` name for the **Ambient** temperature category. Its exact value is `Ambient`, paired with [`Temperature_Ambient`](./Temperature_Ambient.md) value `1`.
 
 The constant identifies a category only. It does not read or set a measured temperature, apply refrigeration rules, select a product, validate a shipment or convert measurement units.
 
-**Implementation**
-
-Velox declares and registers the exact text `Ambient`. No temperature text/number converter is registered, and the String name is not in the Velox tag map.
-
-Fresh-build VxData seeds `Temperature` row `1` with Description `Ambient` and `DefaultTemp=20`. The reviewed SQL does not label the temperature unit; do not assume Celsius, Fahrenheit or another scale solely from this constant.
-
-Booking, PreAdvice and Shipment header `TemperatureNum` fields have foreign keys to `Temperature`. `Product.TemperatureNum` exists in the current product table script but has no declared foreign key there.
+No temperature text/number converter is registered, and the String name is not in the Velox tag map.
 
 **Behaviour**
 
@@ -63,7 +59,7 @@ Use the numeric identifier where a `TemperatureNum` key is expected and the text
 - String matching/conversion is caller-owned because no temperature converter is registered.
 - The String identifier is not a tag-map entry.
 - `Product.TemperatureNum` is not constrained by a foreign key in the reviewed fresh-build Product script, unlike Booking, PreAdvice and Shipment header fields.
-- PascalScript retains no temperature-domain type information after evaluation, and values 1-3 overlap many unrelated constant families.
+- Velox Scripting retains no temperature-domain type information after evaluation, and values 1-3 overlap many unrelated constant families.
 
 **Side effects**
 
@@ -71,15 +67,11 @@ Reading `Temperature_Ambient_String`, comparing it has no I/O or state-changing 
 
 **Errors**
 
-Reading the constant does not raise an error. A receiving database field can reject a non-existent key, and caller-written unit conversion or text mapping can fail independently.
-
-**Performance and concurrency**
-
-This is an immutable compiled value. Access is constant-time and carries no shared mutable temperature state.
+A receiving database field can reject a non-existent key, and caller-written unit conversion or text mapping can fail independently.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. It returns fixed category metadata only and does not test refrigeration or live measurements.
+It returns fixed category metadata only and does not test refrigeration or live measurements.
 
 **Related entries**
 

@@ -15,9 +15,18 @@ jsNull = 5
 ### Example
 
 ```Delphi
-function IsConcreteJSONNull(Value: TJSONValue): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  SampleValue: TJSONValue;
 begin
-  Result := Value.ValueType = jsNull;
+  // JsNull identifies a Velox TJSONNull that always reports null and is serialized as the JSON null literal.
+  SampleValue := TJSONString.Create;
+  try
+    SampleValue.AsString := 'Ready';
+    Value := SampleValue.ValueType = jsNull;
+  finally
+    SampleValue.Free;
+  end;
 end;
 ```
 
@@ -26,6 +35,7 @@ end;
 `jsNull` identifies a Velox TJSONNull that always reports null and is serialized as the JSON null literal.
 
 ### Additional Technical Info
+
 `jsNull` is ordinal 5 of [`TJSONValueType`](../../Types/Enumerations/TJSONValueType.md) and is assigned only to concrete `TJSONNull` objects. They always return `IsNull = True` and `NotNull = False`; writing the inherited null flag cannot change those overridden getters.
 
 The scalar `AsString` accessor returns an empty string for any value whose `IsNull` is true, including `TJSONNull`. Container serializers special-case null and emit the literal `null`. Consequently, do not use `AsString = 'null'` to detect this kind. Test `ValueType` for concrete syntax kind and `IsNull` when any null-marked scalar should count.
@@ -36,15 +46,13 @@ Other conversion accessors deliberately collapse null to defaults: Boolean is fa
 
 The parser accepts `null` case-insensitively, although RFC 8259 requires lowercase. Serializers output lowercase `null`.
 
-The example is source-reviewed only; no JSON parsing, object mutation, conversion, runtime or image test ran.
-
 **Related Code Library entries**
 
 - [`jsString`](jsString.md), [`jsNumber`](jsNumber.md) and [`jsBoolean`](jsBoolean.md) - scalar kinds with separate mutable null state.
 - [`jsObject`](jsObject.md) - missing-value lookup behavior.
 - [`TJSONValue.IsNull`](../../Classes/JSON/TJSONValue/Properties/IsNull.md) - null-state flag.
 
-**External references**
+**Further reading**
 
 - [RFC 8259 values and null](https://www.rfc-editor.org/rfc/rfc8259#section-3).
 

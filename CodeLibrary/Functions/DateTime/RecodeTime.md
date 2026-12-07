@@ -19,6 +19,7 @@ Function RecodeTime( const AValue : TDateTime; const AHour, AMinute, ASecond, AM
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -57,45 +58,26 @@ A newly encoded `TDateTime` containing the retained date and the requested or pr
 
 **Errors**
 
-Invalid final fields or invalid base input raise `EConvertError`. Velox performs no exception translation. Error text is locale-dependent and should not control flow.
+Invalid final fields or invalid base input raise `EConvertError`. Error text is locale-dependent and should not control flow.
 
 **Usage notes**
 
 Use `EncodeDateTime` when every date and time field is new. Use `RecodeDateTime` when date fields must also be selectively replaced.
 
 ### Additional Technical Info
+
 `RecodeTime` selectively replaces hour, minute, second and millisecond fields in one operation while retaining the calendar date from `AValue`.
-
-The example is fictional, deterministic and source-reviewed. It was not executed by the documentation workflow.
-
-**Implementation**
-
-The DateUtils import binds directly to Delphi 37.0 `System.DateUtils.RecodeTime`. The wrapper calls `RecodeDateTime`, supplies internal leave-as-is values for year/month/day and forwards all four time arguments. The shared routine decodes the base, resolves every 65535 sentinel, then calls `TryEncodeDateTime`; failure is converted to the DateUtils invalid-date/time exception.
 
 **Edge cases and quirks**
 
-- Although the Embarcadero page says hour 24 is permitted when the smaller fields are zero, the installed Delphi path ultimately calls SysUtils `TryEncodeTime`, which accepts only hours 0 through 23. In Velox, exact 24:00:00.000 therefore raises.
+In Velox, exact 24:00:00.000 therefore raises.
 - Literal 65535 is the only leave-as-is sentinel. Other out-of-range values are not normalised.
 - A sentinel can preserve an existing value while another field is replaced. All retained/replacement fields must still form an encodable result.
 - Leap seconds are not supported.
-- Free Pascal documents the same field replacement shape, but its implementation does not establish the installed Delphi terminal's exact 24:00 behaviour.
-
-**Side effects**
-
-None.
-
-**Performance and concurrency**
-
-Constant-time decode and encode with no external I/O. Successful calls are independent; only error formatting can consult shared process format settings.
 
 **Related entries**
 
 - [`RecodeDateTime`](RecodeDateTime.md) replaces any date or time field.
 - [`IsValidTime`](IsValidTime.md) has the documented 24:00 validation/encoding mismatch.
-
-**External references**
-
-- [Embarcadero `System.DateUtils.RecodeTime`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.DateUtils.RecodeTime)
-- [Free Pascal `RecodeTime`](https://www.freepascal.org/docs-html/rtl/dateutils/recodetime.html)
 
 <small>Created 2026-07-15</small>

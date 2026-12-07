@@ -32,13 +32,7 @@ if Value = '' then
   Value := 'default';
 ```
 
-## How Velox detects it
-
-`ProcessIf` advances past `if` and asks the expression compiler to calculate up to token `then`. If an expression is produced but the current token is not `then`, it frees the temporary expression and emits `ecThenExpected`. Only this `if` compiler path emits the diagnostic.
-
-After accepting `then`, the compiler writes the condition into its Boolean working register and emits the conditional branch. A condition that cannot be converted to the registered Boolean type can therefore report `Type mismatch` after the keyword issue is fixed.
-
-## Correction procedure
+## How to fix it
 
 1. Check that the condition before the reported token is complete.
 2. Balance any parentheses and finish comparisons or function calls.
@@ -59,8 +53,3 @@ After accepting `then`, the compiler writes the condition into its Boolean worki
 - `if..else` - branch association and semicolon rules.
 - `Semicolon (';') expected` - statement separation after the complete conditional.
 - `Type mismatch` - the parsed condition is not Boolean-compatible.
-
-## External references
-
-- [Free Pascal: The If..then..else statement](https://www.freepascal.org/docs-html/ref/refsu57.html)
-- [Embarcadero DocWiki: Declarations and Statements (Delphi)](https://docwiki.embarcadero.com/RADStudio/en/Declarations_and_Statements_%28Delphi%29)

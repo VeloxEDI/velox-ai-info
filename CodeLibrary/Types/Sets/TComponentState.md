@@ -1,6 +1,6 @@
 ---
 title: TComponentState
-description: Reports the active loading, streaming, destruction and design-time flags of a script-visible component.
+description: "TComponentState reports the active loading, streaming, destruction and design-time flags of a component."
 sidebar_position: 1
 classification: public
 status: review-required
@@ -15,9 +15,13 @@ TComponentState = set of TComponentStateE
 ### Example
 
 ```Delphi
-function ComponentIsUsable(const State: TComponentState): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  State: TComponentState;
 begin
-  Result := not (csDestroying in State) and
+  // Check the component state before using it.
+  State := [];
+  Value := not (csDestroying in State) and
             not (csLoading in State) and
             not (csReading in State);
 end;
@@ -25,7 +29,7 @@ end;
 
 ### Usage
 
-`TComponentState` reports the active loading, streaming, destruction and design-time flags of a script-visible component.
+`TComponentState` reports the active loading, streaming, destruction and design-time flags of a component.
 
 #### Behavior and boundaries
 
@@ -36,7 +40,8 @@ end;
 - Do not persist the set's bit pattern. Persist named application state instead if a flow needs a durable lifecycle record.
 
 ### Additional Technical Info
-`TComponentState` is the read-only state returned by the inherited `ComponentState` property of script-visible Delphi components. The PascalScript compiler calls its hidden element enumeration `TComponentStateE`; the installed Delphi source calls the corresponding host element type `TComponentStateItem`. Both current declarations contain the same eleven members in the same order.
+
+`TComponentState` is the read-only state returned by the inherited `ComponentState` property of Velox components. Both current declarations contain the same eleven members in the same order.
 
 | Member | Meaning and relationship |
 |---|---|
@@ -55,11 +60,5 @@ end;
 **Related Code Library entries**
 
 - [Sets](../Sets.md) - set constructors, membership and operator rules.
-
-**External references**
-
-- [Embarcadero TComponentState](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.Classes.TComponentState) - member meanings and relationships.
-- [Embarcadero ComponentState property](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.Classes.TComponent.ComponentState) - read-only framework behavior.
-- [Free Pascal set types](https://www.freepascal.org/docs-html/ref/refsu16.html) - compatible set representation concepts.
 
 <small>Created 2026-07-15</small>

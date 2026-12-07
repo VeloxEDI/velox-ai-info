@@ -15,8 +15,14 @@ procedure DeleteAll;
 ### Example
 
 ```Delphi
-procedure ResetGeneratedRows(const View: TdaCDSQueryDataView);
+procedure ScriptEvent(var Value: variant);
+var
+  View: TdaCDSQueryDataView;
 begin
+  // Empties every record from the concrete view's client dataset with controls suppressed.
+  // Run in a Map event where Dataview is a file-backed view.
+  View := Dataview;
+  if View = nil then Exit;
   View.DeleteAll;
 end;
 ```
@@ -30,17 +36,11 @@ end;
 - Re-establish cursor assumptions and dependent detail data after the call.
 
 ### Additional Technical Info
+
 `DeleteAll` destructively clears the current in-memory record set of a query/file DataView.
 
-#### Source-backed behaviour
+`EmptyDataSet` clears the client dataset efficiently rather than iterating the public `Delete` method.
 
-The base implementation is a no-op stub. Both shipped descendants call `FQuery.DeleteAll`; `TvxClientDataSet.DeleteAll` disables controls, calls `EmptyDataSet`, then re-enables controls in `finally`. `EmptyDataSet` clears the client dataset efficiently rather than iterating the public `Delete` method.
-
-This operation is not a SQL command and does not delete rows from the database source. It can remove every staged/generated output record and invalidate current record/field references and master-detail views. Dataset/provider errors propagate, while control notifications are restored even on failure. It is far more destructive than [`CancelPost`](CancelPost.md), which only abandons one pending buffer.
-
-#### Official terminal references
-
-- [Embarcadero: TCustomClientDataSet.EmptyDataSet](https://docwiki.embarcadero.com/Libraries/Florence/en/Datasnap.DBClient.TCustomClientDataSet.EmptyDataSet)
-- [Free Pascal: TCustomBufDataset.Clear](https://www.freepascal.org/docs-html/current/fcl/db/tcustombufdataset.clear.html) (analogous buffered-dataset operation; not proof of Velox behaviour)
+It can remove every staged/generated output record and invalidate current record/field references and master-detail views.
 
 <small>Created 2026-07-15</small>

@@ -15,8 +15,14 @@ property Active: Boolean read write;
 ### Example
 
 ```Delphi
-procedure EnsureActive(const Data: TvxClientDataSet);
+procedure ScriptEvent(var Value: variant);
+var
+  Data: TvxClientDataSet;
 begin
+  // Active reports or controls whether the dataset cursor is open and available for field and record operations.
+  Data := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not Data.Active then Exit;
   if not Data.Active then
     Data.Active := True;
 end;
@@ -31,21 +37,13 @@ end;
 - Setting the current value is normally a no-op because the Velox override checks equality.
 
 ### Additional Technical Info
+
 `Active` is declared by hidden ancestor `TDataSet` and is normally used through a visible descendant such as [`TvxClientDataSet`](../../../Data/TvxClientDataSet.md). Writing it is the same lifecycle operation as [`Open`](../Methods/Open.md) or [`Close`](../Methods/Close.md).
 
-#### Source-backed behaviour
-
-The modified base getter is false in `dsInactive` and `dsOpening`, true in other states. Setting true runs open events and descendant cursor/field/buffer initialization; incomplete open is cleaned back to inactive. Setting false runs close events, cancels edit/insert state, frees buffers and invokes descendant close.
-
-`TvxClientDataSet` can attach/fetch through its provider when activating. In normal non-edit mode it then disables change logging and constraints, detaches the provider and closes the SQL dataset while retaining client rows. Deactivation cancels unposted edits.
+`TvxClientDataSet` can attach/fetch through its provider when activating. In normal non-edit mode it then disables change logging and constraints, detaches the provider and closes the SQL dataset while retaining client rows.
 
 #### Related members
 
 [`Open`](../Methods/Open.md) and [`Close`](../Methods/Close.md) are procedural aliases. [`IsEmpty`](../Methods/IsEmpty.md) distinguishes active datasets with no current row.
-
-#### Official RTL references
-
-- [Embarcadero: TDataSet.Active](https://docwiki.embarcadero.com/Libraries/Florence/en/Data.DB.TDataSet.Active)
-- [Free Pascal: TDataSet.Active](https://www.freepascal.org/docs-html/fcl/db/tdataset.active.html)
 
 <small>Created 2026-07-15</small>

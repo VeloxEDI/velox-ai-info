@@ -18,6 +18,7 @@ Function GetPODStatusCode(const aPODStatus : Variant) : Variant;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -53,20 +54,13 @@ end;
 - Identical numbers or labels used by another status/type family do not make the domains interchangeable. Use the function for the field's actual semantic family.
 
 ### Additional Technical Info
+
 `GetPODStatusCode` converts a numeric POD status to the canonical Velox code. Its complete mapping is compiled into the product and is not read from customer configuration.
 
-**Implementation**
-
-The source first evaluates `aPODStatus = Null`, then uses a `case` over the listed constants. A recognized value returns its literal code and the `else` branch returns `Null`. It performs no database query or configurable alias lookup.
-
-**Side effects, errors and performance**
-
-For supported input the function is pure, performs no I/O and runs over a small fixed mapping. Variant comparison/conversion failures propagate.
+The source first evaluates `aPODStatus = Null`, then uses a `case` over the listed constants. A recognized value returns its literal code and the `else` branch returns `Null`.
 
 **Related entries**
 
 - [`GetPODStatusNum`](GetPODStatusNum.md) performs the reverse conversion.
-- [Embarcadero: `System.Variants.NullEqualityRule`](https://docwiki.embarcadero.com/Libraries/Florence/en/System.Variants.NullEqualityRule)
-- [Free Pascal: `NullEqualityRule`](https://www.freepascal.org/docs-html/rtl/variants/nullequalityrule.html)
 
 <small>Created 2026-07-15</small>

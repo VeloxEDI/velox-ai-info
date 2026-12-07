@@ -18,6 +18,7 @@ Order_Response_Changed = 3
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
@@ -40,13 +41,10 @@ end;
 | Data field | `Order_Hdr.ResponseStatusNum` |
 
 ### Additional Technical Info
-`Order_Response_Changed` is the script-visible `LongInt` identifier for the **Changed** order-response outcome. Its fixed value is `3`, paired with [`Order_Response_Changed_String`](./Order_Response_Changed_String.md). It is supplementary response detail and does not apply changes or set the order lifecycle by itself.
 
-**Implementation**
+`Order_Response_Changed` is the `LongInt` identifier for the **Changed** order-response outcome. Its fixed value is `3`, paired with [`Order_Response_Changed_String`](./Order_Response_Changed_String.md). It is supplementary response detail and does not apply changes or set the order lifecycle by itself.
 
-Velox declares and registers the fixed `LongInt` value `3`. [`GetOrderResponseStatusCode`](../../Functions/Velox/GetOrderResponseStatusCode.md) maps it to `Changed`; [`GetOrderResponseStatusNum`](../../Functions/Velox/GetOrderResponseStatusNum.md) performs the reverse mapping. The numeric name is registered in the Velox tag map, so `<!Order_Response_Changed!>` expands to `3`.
-
-A fresh VxData database seeds `Order_Response_Status` row `3` with description `Changed`, and `Order_Hdr.ResponseStatusNum` references that domain.
+Velox declares and registers the fixed `LongInt` value `3`.
 
 **Behaviour**
 
@@ -54,7 +52,7 @@ Use `Order_Response_Changed` only in the order-response outcome domain. The fixe
 
 **Edge cases and quirks**
 
-- PascalScript stores the value as an untyped integer for domain purposes. `3` also occurs in other order families and can have a different meaning there.
+- Velox Scripting stores the value as an untyped integer for domain purposes. `3` also occurs in other order families and can have a different meaning there.
 - Line and response value `3` both use text `Changed`, but they belong to different database tables, fields and converters.
 - Response value `2` is `Rejected`, while line value `2` is `Same`; the identical number is not semantically interchangeable.
 - Number-to-text conversion returns `Null` for `Null` or an unsupported value rather than choosing a default.
@@ -65,15 +63,11 @@ Reading `Order_Response_Changed`, expanding its tag or comparing it has no I/O o
 
 **Errors**
 
-Reading the constant does not raise an error. Passing a value from another numeric domain can silently select the wrong branch before a database constraint or later business rule detects it.
-
-**Performance and concurrency**
-
-This is an immutable compiled value. Access and fixed-case conversion are constant-time for practical purposes and carry no shared mutable state.
+Passing a value from another numeric domain can silently select the wrong branch before a database constraint or later business rule detects it.
 
 **Remarks**
 
-The example is source-reviewed and non-destructive. It performs only fixed numeric-to-text conversion.
+It performs only fixed numeric-to-text conversion.
 
 **Related entries**
 

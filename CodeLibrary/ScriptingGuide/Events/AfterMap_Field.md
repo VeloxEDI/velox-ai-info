@@ -25,7 +25,7 @@ begin
 end;
 ```
 
-The source-reviewed example safely trims a non-null, assigned value. Whether text conversion is appropriate depends on the destination field type.
+Whether text conversion is appropriate depends on the destination field type.
 
 ## How it works
 
@@ -40,10 +40,6 @@ The input is the current destination field value after its OnMap logic. A change
 ## Errors
 
 The entire read–execute–write sequence is inside a field-mapping exception handler. An exception is logged as an inability to map the named field and includes the field's OnMap script in the log context. This is a current diagnostic quirk: an AfterMap failure can be accompanied by the OnMap script text rather than the AfterMap source. The function returns the current log status, which can stop later fields.
-
-## Performance and ordering
-
-Each eligible field invokes its own event synchronously. All field OnMap scripts run before any field AfterMap scripts; this lets a field-level AfterMap read other destination fields after their initial mapping. Field AfterMap completes before the record-level AfterMap event and before detail views.
 
 ## Edge cases and quirks
 

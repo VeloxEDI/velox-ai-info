@@ -1,6 +1,6 @@
 ---
 title: ErNoError
-description: "Represents the zero TIFException sentinel used when the current PascalScript executor or handler has no saved VM error."
+description: "ErNoError represents the zero TIFException sentinel used when the current Velox scripting executor or handler has no saved VM error."
 sidebar_position: 30
 classification: public
 status: review-required
@@ -15,9 +15,10 @@ ErNoError = 0
 ### Example
 
 ```Delphi
-function HasNoSavedRuntimeError: Boolean;
+procedure ScriptEvent(var Value: variant);
 begin
-  Result := ExceptionType = ErNoError;
+  // Test the error recorded by the current script.
+  Value := ExceptionType = ErNoError;
 end;
 ```
 
@@ -30,9 +31,10 @@ end;
 [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) ignores `Param` and returns `No Error`.
 
 ### Additional Technical Info
-`ErNoError` is member ordinal 0 of [`TIFException`](../../Types/Enumerations/TIFException.md), the script-visible declaration that is kept in exact ordinal alignment with PascalScript's runtime `TPSError`. Its sidebar position 30 is alphabetical navigation metadata and is not its enumeration value.
 
-`ErNoError` is ordinal 0 and the initial/empty value for PascalScript VM exception state. [`ExceptionType`](../../Functions/Exceptions/ExceptionType.md) returns it when the inspected executor or top handler frame has no saved error.
+`ErNoError` is member ordinal 0 of [`TIFException`](../../Types/Enumerations/TIFException.md), the declaration that is kept in exact ordinal alignment with runtime `TPSError`. Its sidebar position 30 is alphabetical navigation metadata and is not its enumeration value.
+
+`ErNoError` is ordinal 0 and the initial/empty value for Velox Scripting VM exception state. [`ExceptionType`](../../Functions/Exceptions/ExceptionType.md) returns it when the inspected executor or top handler frame has no saved error.
 It means only “no category is stored in this VM state/frame.” It does not prove that a Velox Flow succeeded, that previous work committed, that no warning was logged, or that earlier side effects were rolled back.
 
 #### Behavior, recovery and quirks
@@ -52,9 +54,5 @@ It means only “no category is stored in this VM state/frame.” It does not pr
 - [`ExceptionToString`](../../Functions/Exceptions/ExceptionToString.md) - exact text/parameter mapping for every category.
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
-
-**External references**
-
-- [RemObjects PascalScript `uPSRuntime.pas`](https://github.com/remobjects/pascalscript/blob/master/Source/uPSRuntime.pas) - upstream runtime taxonomy and executor context; the modified source shipped with Velox is authoritative for current behavior.
 
 <small>Created 2026-07-15</small>

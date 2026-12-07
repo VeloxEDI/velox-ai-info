@@ -18,9 +18,11 @@ property CustomIDValue: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // CustomIDValue gets or sets the raw tag-capable SQL expression assigned to the processed-record flag field.
   if Source <> nil then
     Value := Source.CustomIDValue <> ''
   else
@@ -42,19 +44,14 @@ end;
 - Reading or logging the raw/processed expression can disclose embedded values or expanded secrets.
 
 ### Additional Technical Info
+
 `CustomIDValue` stores the raw SQL expression that Velox assigns to [`CustomIDField`](CustomIDField.md) when it flags records as processed.
 
 New definitions default to an empty string. Older FloID-style configuration can migrate to `XFLO_ID + 1`.
 
-**Implementation and use**
+Immediately before native flagging builds SQL, [`CustomIDValueProcessed`](../Methods/CustomIDValueProcessed.md) expands definition data tags and system tags. The result is then concatenated after `SET <field>=` without quoting or parameter binding.
 
-The runtime helper directly reads/writes the stored string. Immediately before native flagging builds SQL, [`CustomIDValueProcessed`](../Methods/CustomIDValueProcessed.md) expands definition data tags and system tags. The result is then concatenated after `SET <field>=` without quoting or parameter binding.
-
-This is an SQL expression, not a typed Delphi value. For example, a numeric expression, SQL function or already-quoted string literal must use syntax accepted by the configured database driver. Velox does not infer the field type or add string quotes.
-
-**Side effects, performance and concurrency**
-
-Assignment changes only in-memory module state. A later successful-flow finalisation can use that changed state to update multiple source rows. Access is constant-time, but do not mutate the expression while records are being processed/finalised or share the mutable definition across unsynchronised threads.
+This is an SQL expression, not a typed Velox value. For example, a numeric expression, SQL function or already-quoted string literal must use syntax accepted by the configured database driver. Velox does not infer the field type or add string quotes.
 
 **Related entries**
 

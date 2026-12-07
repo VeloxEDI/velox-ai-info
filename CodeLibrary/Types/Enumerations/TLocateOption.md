@@ -15,12 +15,20 @@ TLocateOption = (loCaseInsensitive, loPartialKey)
 ### Example
 
 ```Delphi
-procedure FindCustomer(DataSet: TDataSet; var Found: Boolean);
+procedure ScriptEvent(var Value: variant);
+var
+  SampleDataSet: TDataSet;
+  Found: Boolean;
 begin
-  Found := DataSet.Locate(
+  // TLocateOption defines case-insensitive and partial-key matching options for a dataset Locate operation.
+  SampleDataSet := DATA1;
+  // Use a working dataset with the fields referenced below.
+  if not SampleDataSet.Active then Exit;
+  Found := SampleDataSet.Locate(
     'CustomerCode',
     'ABC',
     [loCaseInsensitive, loPartialKey]);
+  Value := Found;
 end;
 ```
 
@@ -46,16 +54,9 @@ end;
 - `TvxClientDataSet.Find` always supplies `[loCaseInsensitive]`; use `Locate` directly when partial or exact case-sensitive behavior is required.
 
 ### Additional Technical Info
+
 `TLocateOption` is the element type of `TLocateOptions`, the set passed to a dataset's `Locate` method. Pass `[]` for exact, case-sensitive matching or combine the named options in a set.
 
-Velox's modified base `TDataSet.Locate` returns false; concrete dataset classes implement the search. Because the imported method is virtual, PascalScript dispatches to the actual dataset class. The exact treatment of options is therefore provider-dependent.
-
-**External references**
-
-- [Embarcadero TLocateOption](https://docwiki.embarcadero.com/Libraries/en/Data.DB.TLocateOption) - Delphi option meanings.
-- [Free Pascal TLocateOption](https://www.freepascal.org/docs-html/fcl/db/tlocateoption.html) - compatible Locate option behavior.
-- [Free Pascal TDataSet.Locate](https://www.freepascal.org/docs-html/fcl/db/tdataset.locate.html) - key and cursor semantics.
-- [Embarcadero enumerated types](https://docwiki.embarcadero.com/RADStudio/en/Simple_Types_(Delphi)) - Delphi ordinal semantics.
-- [Free Pascal ordinal types](https://www.freepascal.org/docs-html/ref/refsu4.html) - compatible enumeration concepts.
+Velox's modified base `TDataSet.Locate` returns false; concrete dataset classes implement the search. Because the imported method is virtual, Velox Scripting dispatches to the actual dataset class. The exact treatment of options is therefore provider-dependent.
 
 <small>Created 2026-07-15</small>

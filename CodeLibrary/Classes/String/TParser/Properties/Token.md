@@ -15,14 +15,26 @@ property Token: Char read;
 ### Example
 
 ```Delphi
-procedure InspectCurrentToken(Parser: TParser);
+procedure ScriptEvent(var Value: variant);
+var
+  Parser: TParser;
+  TokenSource: TStringStream;
 begin
-  if Parser = nil then Exit;
-
-  if Parser.Token = toEOF then Exit;
-  if Parser.Token = toSymbol then
-  begin
-    // Read Parser.TokenString before calling NextToken.
+  // Inspect the current token in the sample text.
+  TokenSource := TStringStream.Create('Order');
+  try
+    Parser := TParser.Create(TokenSource);
+    try
+      if Parser.Token = toEOF then Exit;
+      if Parser.Token = toSymbol then
+      begin
+        // Read Parser.TokenString before calling NextToken.
+      end;
+    finally
+      Parser.Free;
+    end;
+  finally
+    TokenSource.Free;
   end;
 end;
 ```
@@ -32,6 +44,7 @@ end;
 Returns the character code for the parser's current identifier, string, number, punctuation or end-of-file token.
 
 ### Additional Technical Info
+
 `Token` identifies the parser's current lexical item. [`Create`](../Methods/Create.md) reads the first token before returning, and each [`NextToken`](../Methods/NextToken.md) replaces the property with the newly scanned token code. Reading the property does not advance.
 
 | Code | Meaning |
@@ -51,12 +64,5 @@ Velox registers `toEOF` through `toFloat` as hidden compiler constants: scripts 
 [`HexToBinary`](../Methods/HexToBinary.md) also performs internal source consumption and finishes with Token set to the closing `}` rather than the token after it. Account for these method-specific state transitions before calling NextToken.
 
 The property is unsynchronized mutable state. Do not inspect it concurrently with parser navigation from another execution path.
-
-The example is source-reviewed only; no token was inspected.
-
-**External references**
-
-- [Embarcadero: `TParser.Token`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TParser.Token) - native current-token property.
-- [Free Pascal: `TParser.Token`](https://www.freepascal.org/docs-html/rtl/classes/tparser.token.html) - compatible token-code property.
 
 <small>Created 2026-07-15</small>

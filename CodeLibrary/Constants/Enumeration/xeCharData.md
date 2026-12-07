@@ -15,9 +15,16 @@ xeCharData = 2
 ### Example
 
 ```Delphi
-function IsTextNode(Node: TXMLNode): Boolean;
+procedure ScriptEvent(var Value: variant);
+var
+  Node: TXMLNode;
 begin
-  Result := (Node <> nil) and (Node.ElementType = xeCharData);
+  // XeCharData identifies Velox XML character data with escaped core storage, resolved reads and right-trimmed element parsing.
+  // Start an XML document to work with its root element.
+  XML.New;
+  Node := XML.Root;
+  if Node = nil then Exit;
+  Value := (Node <> nil) and (Node.ElementType = xeCharData);
 end;
 ```
 
@@ -26,9 +33,10 @@ end;
 `xeCharData` identifies Velox XML character data with escaped core storage, resolved reads and right-trimmed element parsing.
 
 ### Additional Technical Info
+
 `xeCharData` identifies ordinary character data between XML tags. It is a raw child node rather than an element, so element-only access excludes it even though a parent element's `Value` includes it.
 
-NativeXML stores an escaped, normalised core string. Reading the script-visible `Value` resolves standard entity/reference escapes and restores the configured line-ending style. Assigning `Value` normalises line endings and escapes XML-special characters before storage.
+NativeXML stores an escaped, normalised core string. Reading the `Value` resolves standard entity/reference escapes and restores the configured line-ending style. Assigning `Value` normalises line endings and escapes XML-special characters before storage.
 
 **Parsing and mixed-content quirks**
 
@@ -42,7 +50,7 @@ The parent `Value` setter accepts at most one ordinary CharData node and refuses
 
 Raw traversal can return text nodes and name-based search can encounter their fixed diagnostic name `Text`. Always check ElementType. Borrowed nodes are owned by the `TNativeXML` document and become invalid after clear, reload or free.
 
-**External references**
+**Further reading**
 
 - [W3C XML character data](https://www.w3.org/TR/xml/#syntax)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)

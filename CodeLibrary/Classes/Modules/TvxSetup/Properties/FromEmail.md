@@ -13,9 +13,11 @@ property FromEmail: String read write;
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
+  // FromEmail gets or sets the global sender address copied into newly created Velox email helpers.
   if Setup <> nil then
     Value := Setup.FromEmail
   else
@@ -28,6 +30,7 @@ end;
 `FromEmail` gets or sets the global sender address copied into newly created Velox email helpers.
 
 ### Additional Technical Info
+
 `FromEmail` is the process-wide default sender address. It defaults to an empty string.
 
 The locked getter/setter store raw text only. A new email helper copies this address during construction; a later message-specific nonblank sender can override its copied value. Existing helpers/messages retain their earlier snapshot after Setup changes.

@@ -19,6 +19,7 @@ Procedure SaveBytesToFile( aBytes : TBytes; aFileName : string)
 ```
 
 ### Example
+
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
@@ -53,22 +54,19 @@ This procedure has no return value. Normal return does not prove that all bytes 
 
 **Errors**
 
-Destination-construction exceptions propagate. All later exceptions are swallowed. Consequently, wraparound exception handling alone cannot distinguish complete success from a failed write; verify the resulting file independently when correctness matters.
+All later exceptions are swallowed. Consequently, wraparound exception handling alone cannot distinguish complete success from a failed write; verify the resulting file independently when correctness matters.
 
 **Usage notes**
 
 Do not use normal return as a delivery acknowledgement. For critical output, write to a temporary path with a mechanism that reports errors, verify length/content, then atomically promote where the storage supports it.
 
 ### Additional Technical Info
+
 `SaveBytesToFile` creates or replaces a file with the supplied byte array. It preserves the bytes exactly, but its current error handling is unusual: failure to create/open the destination raises, while every exception after the file opens is suppressed. The procedure has no result that confirms how many bytes reached storage.
 
-The example targets a fictional path and would replace that file. It is source-reviewed and was not executed by the documentation workflow.
+It constructs `TFileStream` with `fmCreate or fmOpenWrite or fmShareExclusive`; `fmCreate` creates or immediately truncates the destination and the compatibility share value is exclusive.
 
-**Implementation**
-
-The script import binds directly to `vxFiles.SaveBytesToFile`. It constructs `TFileStream` with `fmCreate or fmOpenWrite or fmShareExclusive`; `fmCreate` creates or immediately truncates the destination and the compatibility share value is exclusive. For a non-nil array it calls Delphi `WriteBuffer` with the array length, which normally requires an exact write.
-
-The constructor is before the `try` block, so its exceptions propagate. The subsequent `try..except` frees the file and consumes every exception without re-raising or reporting it.
+The constructor is before the `try` block, so its exceptions propagate.
 
 **Edge cases and quirks**
 
@@ -82,20 +80,14 @@ The constructor is before the `try` block, so its exceptions propagate. The subs
 
 Creates or irreversibly replaces file content. Velox supplies no explicit security descriptor: a new Windows file receives its default inherited security, while an existing file keeps the security of the object that `CREATE_ALWAYS` opens.
 
-**Performance and concurrency**
-
-The call is synchronous and writes from the existing array without another full Velox copy. The destination is held exclusively while open, but there is no coordination before open or after close and no durability guarantee beyond normal handle closure.
-
 **Related entries**
 
 - [`LoadFileToBytes`](LoadFileToBytes.md) reads a file into a byte array.
 - [`SaveStreamToFile`](SaveStreamToFile.md) writes an entire stream and has similar exception suppression.
 - [`Base64DecodeFile`](../EncryptionHashEncode/Base64DecodeFile.md) decodes Base64 directly to a file through this writer path.
 
-**External references**
+**Further reading**
 
-- [Embarcadero `TFileStream.Create`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TFileStream.Create) and [`TStream.WriteBuffer`](https://docwiki.embarcadero.com/Libraries/Athens/en/System.Classes.TStream.WriteBuffer) - the exact Delphi create/truncate and fixed-write APIs reached by Velox.
-- [Free Pascal `TFileStream.Create`](https://www.freepascal.org/docs-html/rtl/classes/tfilestream.create.html) and [`TStream.WriteBuffer`](https://www.freepascal.org/docs-html/rtl/classes/tstream.writebuffer.html) - compatible stream context; Velox's exception suppression is product-specific.
-- [Microsoft `CreateFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) - the Windows `CREATE_ALWAYS`, exclusive-share, security and symbolic-link terminal beneath Delphi `FileCreate`.
+- [Microsoft `CreateFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) - the Windows `CREATE_ALWAYS`, exclusive-share, security and symbolic-link terminal beneath `FileCreate`.
 
 <small>Created 2026-07-15</small>
