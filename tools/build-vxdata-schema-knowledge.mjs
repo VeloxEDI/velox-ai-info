@@ -108,7 +108,11 @@ for (const [filename, text] of visited) {
 let page = front('VxData fresh-schema catalogue', 'Table and column catalogue derived from active fresh-build SQLCMD includes.');
 page += `# VxData fresh-schema catalogue\n\nGenerated from \`_Master.sql\` and its active recursive includes: **${seenTables.size} tables**, **${totalColumns} columns**, **${totalForeignKeys} declared table-level foreign keys** across **${index.length} table scripts**.\n\n`;
 page += 'Only descriptive metadata is emitted. Test/demo/backup/To do scripts and the separate default customer setup are not discovery inputs unless explicitly included by the master. No SQL was executed. Column declarations and table-level constraints do not include every later ALTER, index, view, trigger, grant or runtime rule; inspect those source files and live metadata separately.\n\n';
-page += 'The current master explicitly includes `Table_Test.sql`: `Test_Order`, `Test_Order_Line` and `TestNull` are included in these counts but are fixture/demo-oriented tables, not evidence of production integration behaviour.\n\n';
+const fixtures = index.find(item => item.filename.toLowerCase() === 'table_test.sql');
+if (fixtures) {
+  const names = fixtures.tables.map(table => code(table.name)).join(', ');
+  page += `The active master includes ${code(fixtures.filename)}. Its fixture tables (${names}) are included in the counts above.\n\n`;
+}
 page += '| Source | Tables |\n|---|---|\n';
 for (const item of index) page += `| [${item.filename}](${item.slug}.md) | ${item.tables.map(table => code(table.name)).join(', ')} |\n`;
 page += '\nReturn to [the managed VxData profile](../profile.md) for business meanings, status distinctions and join guidance.\n';
