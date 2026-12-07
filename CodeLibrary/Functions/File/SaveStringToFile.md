@@ -1,6 +1,6 @@
 ---
 title: "SaveStringToFile"
-description: Write text using the Windows default encoding, replacing the destination file.
+description: Save text to a new file or replace the contents of an existing file using the Windows default encoding.
 sidebar_position: 44
 classification: public
 status: review-required
@@ -21,20 +21,35 @@ Procedure SaveStringToFile( const aContents, aFileName : string)
 ### Example
 
 ```Delphi
-procedure ScriptEvent(var Value: Variant);
+procedure ScriptEvent(var Value: variant);
+var
+  OutputFile: string;
+  Folder: string;
 begin
-  SaveStringToFile('Example acknowledgement', 'C:\Example\Outbound\ack.txt');
+  // Keep the latest export status in one file.
+  OutputFile := 'C:\Example\Outbound\status.txt';
+  Folder := ExtractFileDir(OutputFile);
+  if not ForceDirectories(Folder) then
+  begin
+    LogError('Cannot create the output folder: ' + Folder);
+    Exit;
+  end;
+
+  SaveStringToFile('Export complete', OutputFile);
+  // status.txt now contains the text 'Export complete'.
 end;
 ```
 
 ### Usage
 
-`SaveStringToFile(aContents, aFileName)` creates or replaces a file using the Windows default text encoding. Supply the text first and the destination path second. The folder must exist and the executing Windows account must have write access. The procedure returns no value. An empty string leaves an empty file.
+Use `SaveStringToFile` when your script has the complete text for a file, such as an acknowledgement or a status message. Pass the text first and the destination filename, including its path, second.
 
-Choose [SaveStringToFileUTF8](SaveStringToFileUTF8.md) when the receiver requires UTF-8. Use a representative non-ASCII character to check encoding with the receiver. For an important output, check the completed file before signalling delivery.
+Velox creates the file if it is missing. If the file exists, Velox replaces all its contents. Passing an empty string creates an empty file or clears an existing one.
+
+The destination folder must exist, and the Windows account running the script needs write access. If you have a full filename, [ExtractFileDir](ExtractFileDir.md) gives you the folder path. Use [FolderExists](FolderExists.md) to check whether the folder exists. Use [ForceDirectories](ForceDirectories.md) when the script should create any missing folders.
 
 ### Additional Technical Info
 
-The script registration and its runtime target `SaveStringToFile_P` both declare a two-argument procedure. The target calls the default overload of `vxFiles.SaveStringToFile`. The file is opened exclusively and truncated before encoding. `StringToFileStream` uses `TEncoding.Default.GetBytes` without adding a byte-order mark, writes once and ignores the returned byte count. A failure can leave an empty or partial replacement. Earlier builds with the old script registration require an encoding-specific writer such as [SaveStringToFileANSI](SaveStringToFileANSI.md).
+The file uses the default text encoding on the Windows computer that runs the script. If the receiving system requires UTF-8, use [SaveStringToFileUTF8](SaveStringToFileUTF8.md).
 
 <small>Created 2026-07-15</small>
