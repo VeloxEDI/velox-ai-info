@@ -42,3 +42,7 @@ Copy and move calls can create destination directories and replace existing file
 - [Microsoft Learn: `FindFirstFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findfirstfilew)
 - [Microsoft Learn: `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw)
 - [Microsoft Learn: `MoveFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw)
+
+## Additional AI Info
+
+A Files search has a current position. If a second search starts before the first finishes, trace which search the next call will advance. Close the completed search before reusing the helper.

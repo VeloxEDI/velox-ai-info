@@ -53,4 +53,8 @@ Calling GenerateHeader solely to inspect the value also mutates many other messa
 - [RFC 2045 section 4](https://www.rfc-editor.org/rfc/rfc2045#section-4) - MIME version/context.
 - [RFC 2046 section 5.1](https://www.rfc-editor.org/rfc/rfc2046#section-5.1) - multipart framing contrasted with single entities.
 
+### Additional AI Info
+
+Use `Msg.IsMsgSinglePartMime` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

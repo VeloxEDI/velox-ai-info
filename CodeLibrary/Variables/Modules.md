@@ -45,3 +45,7 @@ When no destination is supplied before compilation, Velox sets the destination r
 `DBCon` and `FileCon` appear in this Variables group but are function-backed accessors. `DBCon` re-reads the current source's first database-connection link on every call. `FileCon` returns the file connection explicitly injected into the script item. Neither accessor transfers ownership, and neither guarantees a non-nil result.
 
 Use each child page for exact declarations, binding rules, nil cases and safe examples. Generated navigation is the authoritative list of entries.
+
+## Additional AI Info
+
+Identify the module supplied by the current event and the Definition type it uses. A file-backed Source and a database-backed Source expose different members. Resolve the binding before using the class reference.

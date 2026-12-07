@@ -79,4 +79,8 @@ This mathematical relationship explains layout; it is not a recommendation to pe
 - [Microsoft FILETIME](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime) - layout, 1601 UTC epoch and alignment warning.
 - [Microsoft file times](https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times) - filesystem precision, UTC/local behavior and update timing.
 
+### Additional AI Info
+
+For a worked use of `TFileTime` inside another operation, see the example for [dwLowDateTime](TFileTime/dwLowDateTime.md).
+
 <small>Created 2026-07-15</small>

@@ -38,4 +38,8 @@ The numeric ranges group product intents but are not arithmetic. Only the 21 doc
 
 Reading the constant is side-effect free.
 
+### Additional AI Info
+
+When binding the event type, check whether the destination expects a number or text. Use `Event_CreatePODPDF` for the numeric key and [Event_CreatePODPDF_String](Event_CreatePODPDF_String.md) for the text value.
+
 <small>Created 2026-07-15</small>

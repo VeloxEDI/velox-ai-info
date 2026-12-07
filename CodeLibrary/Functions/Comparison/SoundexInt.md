@@ -85,4 +85,8 @@ None. A temporary Soundex string is allocated.
 - [`Soundex`](Soundex.md) defines the source code generation.
 - [`SoundexWord`](SoundexWord.md) uses a fixed four-character `Word` layout.
 
+### Additional AI Info
+
+For a worked use of `SoundexInt` inside another operation, see the example for [DecodeSoundexInt](DecodeSoundexInt.md).
+
 <small>Created 2026-07-15</small>

@@ -45,3 +45,7 @@ Character-set use has a specific compatibility limitation: a normal script `Char
 The runtime does not perform a complete set-allocation bounds check before writing the selected bit. An excessive ordinal from an unrelated or invalid value can write outside the set's storage and corrupt runtime memory. Never bypass compile-time type compatibility and never use external numeric data as a set member through a cast.
 
 For valid compatible members, inclusion/exclusion is idempotent: including an existing member or excluding an absent member leaves the same set value. Mutation is execution-local only when the set variable itself is local; shared/global mutation still requires normal concurrency discipline.
+
+## Additional AI Info
+
+Pass a writable set to Include or Exclude. Use the named member of the correct element type, then check membership on the same set after the call.

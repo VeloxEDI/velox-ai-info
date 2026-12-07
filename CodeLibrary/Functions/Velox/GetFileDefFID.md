@@ -75,4 +75,8 @@ Avoid repeating it in a record-level loop when the name is stable—resolve once
 - [`GUIDToStringNoBraces`](../Guid/GUIDToStringNoBraces.md) renders the binary result for display or logging.
 - [`SQLString`](../String/SQLString.md) documents the lossy escaping applied to the name.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetFileDefFID`, consider [IsEmptyGuid](../Guid/IsEmptyGuid.md) — tests whether all fields of a TGuid equal GUID_NULL.
+
 <small>Created 2026-07-15</small>

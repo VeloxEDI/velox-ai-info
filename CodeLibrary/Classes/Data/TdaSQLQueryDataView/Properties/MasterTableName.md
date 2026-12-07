@@ -64,4 +64,8 @@ Reading populates the local cache on a non-empty result. It does not activate th
 
 The references and cache are unsynchronised and must remain in the configured flow lifecycle.
 
+### Additional AI Info
+
+Use `Dataview.MasterTableName` with the `TdaSQLQueryDataView` receiver illustrated here. The example accesses it through [Dataview](../../../../Variables/Data/Dataview.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

@@ -67,4 +67,8 @@ Assignment and parameter passing use normal managed-string behavior. A value can
 
 - [Microsoft naming files, paths, and namespaces](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file) - Windows path forms and reserved-name context.
 
+### Additional AI Info
+
+When choosing a companion entry for `TFileName`, consider [String](../DataTypes/String.md) — stores managed UnicodeString text as 1-based UTF-16 code units, distinct from ANSI Char, PChar and UTF8String aliases.
+
 <small>Created 2026-07-15</small>

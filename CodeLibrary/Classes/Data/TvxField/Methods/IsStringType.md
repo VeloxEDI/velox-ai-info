@@ -44,4 +44,8 @@ This method is independent of [`IsNullEmpty`](IsNullEmpty.md), which converts *e
 
 It requires a valid live field object.
 
+### Additional AI Info
+
+Use `Field.IsStringType` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

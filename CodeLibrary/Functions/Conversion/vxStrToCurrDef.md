@@ -89,4 +89,8 @@ Local explicit settings avoid mutable-global format races, although a system-loc
 - [`vxTryStrToCurr`](vxTryStrToCurr.md) returns a Boolean success result.
 - [`vxCurrToStr`](vxCurrToStr.md) produces locale-sensitive general numeric text from Currency.
 
+### Additional AI Info
+
+Choose a fallback that the destination can distinguish from a valid result. Use [vxStrToCurr](vxStrToCurr.md) when invalid input should follow the conversion-error path.
+
 <small>Created 2026-07-15</small>

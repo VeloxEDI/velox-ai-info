@@ -39,4 +39,8 @@ Supply a host name or address only. A scheme, port, path, query, fragment or cre
 
 A script write redirects later web-admin navigation process-wide but does not update bookmarks, reverse proxies, certificates or an existing browser/session. Treat it as privileged configuration and restrict it to trusted allowlisted hosts.
 
+### Additional AI Info
+
+Use `Setup.VeloxWebDomain` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

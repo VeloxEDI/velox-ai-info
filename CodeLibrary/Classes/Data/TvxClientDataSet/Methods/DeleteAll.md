@@ -50,4 +50,8 @@ The reset discards the local rows and their pending change history. It is not an
 
 Normal non-edit Velox datasets already have LogChanges disabled. Host edit-mode/provider/database behavior is separate; this method never calls ApplyUpdates or commits a transaction.
 
+### Additional AI Info
+
+Use `DATA1.DeleteAll` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

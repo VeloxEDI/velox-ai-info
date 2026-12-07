@@ -50,4 +50,8 @@ Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`. Assignme
 - [RFC 9110 section 8.3: Content-Type](https://www.rfc-editor.org/rfc/rfc9110#section-8.3)
 - [RFC 8259 section 8.1: JSON Character Encoding](https://www.rfc-editor.org/rfc/rfc8259#section-8.1)
 
+### Additional AI Info
+
+Use `Response.ContentString` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). The Code Library also has `ContentString` on `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

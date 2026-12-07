@@ -55,4 +55,8 @@ Its constructor creates one `TdaChildClientDataSet` owned by the view, connects 
 - Schema recreation invalidates saved field references and can reset active state, record buffers, indexes and position while the Query object reference itself stays unchanged.
 - Format-specific descendants can add parsing/record rules; do not assume every client-dataset-backed view represents the same physical format.
 
+### Additional AI Info
+
+Identify the Map view that supplied this object before changing its cursor. If the mapping only needs the current field, read that row in place so the enclosing view controls iteration.
+
 <small>Created 2026-07-15</small>

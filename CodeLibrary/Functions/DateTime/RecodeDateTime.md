@@ -92,4 +92,8 @@ None on success. The failure path reads process-wide `FormatSettings` to format 
 - [`RecodeHour`](RecodeHour.md) and [`RecodeMilliSecond`](RecodeMilliSecond.md) replace one time field.
 - [`InvalidDateTimeError`](InvalidDateTimeError.md) documents the shared locale-formatted failure constructor.
 
+### Additional AI Info
+
+When invalid input is expected, look at [TryRecodeDateTime](TryRecodeDateTime.md) before choosing `RecodeDateTime`. The Try form lets the caller branch on success.
+
 <small>Created 2026-07-15</small>

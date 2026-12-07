@@ -48,4 +48,8 @@ The getter returns the backing integer and immediately increments it. Reset sets
 - [`ProcessFileName`](../Methods/ProcessFileName.md) — `<FILENO>` consumption order.
 - [`FileSavePath`](FileSavePath.md) — distinct counter and output-path generation.
 
+### Additional AI Info
+
+Use `FileCon.FileNo` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md). The Code Library also has `FileNo` on `TvxFileDef`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

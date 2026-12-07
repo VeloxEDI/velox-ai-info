@@ -60,4 +60,8 @@ The set is passed to three functions that always return a newly allocated `TStri
 - [Char](../DataTypes/Char.md) - the current 8-bit script character boundary.
 - [Sets](../Sets.md) - set constructors and membership rules.
 
+### Additional AI Info
+
+For a real script declaration that uses `TvxSeparators`, start with [StringToToken](../../Functions/String/StringToToken.md), [StringToToken2](../../Functions/String/StringToToken2.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

@@ -75,4 +75,8 @@ It returns `def` whenever `Val` reports a non-zero error position.
 - [`StrToInt64Def`](StrToInt64Def.md) provides the signed 64-bit equivalent.
 - [`StrToUInt64Def`](StrToUInt64Def.md) parses unsigned 64-bit values.
 
+### Additional AI Info
+
+Choose a fallback that the destination can distinguish from a valid result. Use [StrToInt](StrToInt.md) when invalid input should follow the conversion-error path.
+
 <small>Created 2026-07-15</small>

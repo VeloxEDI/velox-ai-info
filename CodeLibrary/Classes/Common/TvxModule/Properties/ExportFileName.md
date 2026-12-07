@@ -44,4 +44,8 @@ New module construction sets it to empty. `Reset` and `ExportModule` do not clea
 
 An empty value selects Velox's generated compare-folder filename. A non-empty value is assigned exactly to the template. The terminal export opens with exclusive sharing and create/truncate semantics, so an existing file can be replaced.
 
+### Additional AI Info
+
+Use `Module.ExportFileName` with the `TvxModule` receiver illustrated here. The example obtains `Module` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

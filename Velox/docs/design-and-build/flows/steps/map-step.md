@@ -27,3 +27,7 @@ Use a Map step to transform data inside a Flow. Choose the Map, the Flow data it
 5. Compare source counts, mapped/rejected counts and committed destination data.
 
 The runtime catches Map exceptions and records a Map error, which stops normal later steps. A live successful attempt later commits Definition-backed data; a failed/test attempt requests rollback. Files, commands and other external effects are outside that database rollback. Changing the Map or either Definition can invalidate field references without changing the step name, so use dependency checks and rerun the full contract suite.
+
+## Additional AI Info
+
+Trace one row from the Flow’s selected source data item through the Map’s source view and into the destination field. After import, reopen the step and read both selected data items. For evidence of a stored result, identify whether the check used standalone **Test Map** or a Flow execution and inspect the destination used by that run.

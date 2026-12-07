@@ -60,4 +60,8 @@ A client dataset may fetch additional provider packets before determining EOF.
 
 [`Prior`](Prior.md) moves backward. [`EOF`](../Properties/EOF.md) is the forward boundary flag.
 
+### Additional AI Info
+
+Use `Data.Next` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

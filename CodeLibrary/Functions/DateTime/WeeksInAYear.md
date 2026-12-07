@@ -61,4 +61,8 @@ The installed routine starts with 52, encodes 1 January of `AYear`, obtains its 
 - [`WeekOfTheYear`](WeekOfTheYear.md) — returns the ISO week containing a date.
 - [`IsInLeapYear`](IsInLeapYear.md) — tests whether an encoded date falls in a leap year.
 
+### Additional AI Info
+
+When choosing a companion entry for `WeeksInAYear`, consider [EncodeDate](EncodeDate.md) — encodes validated Gregorian year, month and day fields as a midnight TDateTime value.
+
 <small>Created 2026-07-15</small>

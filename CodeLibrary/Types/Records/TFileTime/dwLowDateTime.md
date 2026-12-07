@@ -56,4 +56,8 @@ The field holds bits 0..31 of the combined interval count. It advances on every 
 
 - [Microsoft FILETIME](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime) - authoritative low/high field definition.
 
+### Additional AI Info
+
+For a worked use of `dwLowDateTime` inside another operation, see the example for [dwHighDateTime](dwHighDateTime.md).
+
 <small>Created 2026-07-15</small>

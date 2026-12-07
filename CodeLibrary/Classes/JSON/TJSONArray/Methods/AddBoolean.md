@@ -46,4 +46,8 @@ This method accepts a Boolean value only; it does not parse text such as `'true'
 
 - [RFC 8259 section 3: Values](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+Resolve `AddBoolean` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddBoolean` on `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

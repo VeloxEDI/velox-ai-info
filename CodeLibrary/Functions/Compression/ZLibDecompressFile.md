@@ -78,4 +78,8 @@ Only process trusted or size-governed inputs. If the flow requires a physical ex
 - [`ZLibCompressFile`](ZLibCompressFile.md) creates the matching zlib-wrapped bytes from a file.
 - [`GZipDecompressFile`](GZipDecompressFile.md) is not a gzip equivalent in Velox because it returns the input unchanged.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `ZLibDecompressFile`. An empty file raises a decompression buffer error.
+
 <small>Created 2026-07-15</small>

@@ -54,4 +54,8 @@ Velox deliberately hides the actual value in the Code Library declaration. Durin
 - [`Setup`](Setup.md) exposes a safe subset of General Setup properties but does not expose `AzureSecret` as a script property.
 - [`AzureSecrets`](AzureSecrets.md) retrieves named Key Vault values through the configured OAuth credential.
 
+### Additional AI Info
+
+Identify the configured secret name in the target environment. When reporting a lookup problem, record the name or a safe alias and whether lookup succeeded. Keep the retrieved value out of output and logs.
+
 <small>Created 2026-07-19</small>

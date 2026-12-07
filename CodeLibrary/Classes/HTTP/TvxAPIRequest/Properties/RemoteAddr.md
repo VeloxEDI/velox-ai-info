@@ -44,4 +44,8 @@ Parse with an IP-address parser rather than string prefixes, account for IPv4/IP
 - [RFC 9110 section 7.6: Message Forwarding](https://www.rfc-editor.org/rfc/rfc9110#section-7.6)
 - [RFC 7239: Forwarded HTTP Extension](https://www.rfc-editor.org/rfc/rfc7239)
 
+### Additional AI Info
+
+Use `Request.RemoteAddr` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

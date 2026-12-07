@@ -52,4 +52,8 @@ The client dataset builds an expression for the selected field and performs a ca
 
 Locate enters browse mode, can post a pending edit, checks/fetches provider EOF, searches from the underlying cursor's beginning and fires scroll lifecycle around a successful reposition. A normal failed Locate leaves the visible current record unchanged.
 
+### Additional AI Info
+
+Use `DATA1.Find` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md). The Code Library also has `Find` on `TStringList`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

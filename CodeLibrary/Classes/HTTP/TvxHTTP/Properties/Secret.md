@@ -48,4 +48,8 @@ The value is an ordinary managed string with no masking, encryption or explicit 
 - [RFC 6749 section 10.1: Client authentication](https://www.rfc-editor.org/rfc/rfc6749#section-10.1)
 - [Oracle NetSuite client-credentials setup and certificate requirements](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_162730264820.html)
 
+### Additional AI Info
+
+Use `Http.Secret` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

@@ -56,4 +56,8 @@ end;
 | Apostrophe | Doubled inside the outer apostrophes. |
 | NUL | Removed entirely. |
 
+### Additional AI Info
+
+When choosing a companion entry for `SQLString`, consider [SafeSQL](SafeSQL.md) — builds a single-quoted SQL text literal after deleting NUL characters and doubling apostrophes.
+
 <small>Created 2026-07-15</small>

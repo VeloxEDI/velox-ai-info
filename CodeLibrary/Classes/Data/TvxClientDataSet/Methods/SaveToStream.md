@@ -88,4 +88,8 @@ For deterministic replacement, set both `Size := 0` and `Position := 0` before c
 - [`LoadFromStream`](LoadFromStream.md) replaces a dataset from packet bytes at a source's current position.
 - [`TDataPacketFormat`](../../../../Types/Enumerations/TDataPacketFormat.md) defines the three script enum values.
 
+### Additional AI Info
+
+Use `DATA1.SaveToStream` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

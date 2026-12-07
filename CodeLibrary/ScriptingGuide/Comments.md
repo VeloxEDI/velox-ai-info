@@ -62,3 +62,7 @@ The external references describe broader language behaviour and must not overrid
 
 - **Includes** — preprocessor directives that use brace syntax.
 - **Compilation errors** — unterminated comment diagnostics.
+
+## Additional AI Info
+
+Keep the explanation beside the operation in a generated example. For a Map field event, retain the destination dataset and field in the required header comment.

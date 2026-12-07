@@ -61,4 +61,8 @@ A non-negative `TDateTime` fraction between `0` for midnight and just under `1` 
 - [`DecodeTime`](DecodeTime.md) writes the encoded time fields to variables.
 - [`EncodeDateTime`](EncodeDateTime.md) safely combines date and time fields, including pre-epoch dates.
 
+### Additional AI Info
+
+When invalid input is expected, look at [TryEncodeTime](TryEncodeTime.md) before choosing `EncodeTime`. The Try form lets the caller branch on success.
+
 <small>Created 2026-07-15</small>

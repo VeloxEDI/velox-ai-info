@@ -54,4 +54,8 @@ While holding the group lock, Velox scans children from index zero and compares 
 
 The lookup is linear, so repeated access is O(VariableCount). Store the returned reference only for immediate local use when several members are needed, and always nil-check it.
 
+### Additional AI Info
+
+Read `TvxVariableGroup.VariableByCode` from the current object. If a script needs to change it, trace the operation that produces the value. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

@@ -67,3 +67,7 @@ When reproducing it, use the normal compile/test path and avoid executing unrela
 - `Syntax error` — a normal user-source grammar failure.
 - `Type mismatch` — a normal incompatible-type diagnostic.
 - `Compilation errors` — interpreting severity, module and row/column output.
+
+## Additional AI Info
+
+For `Internal error`, isolate the smallest statement that reproduces the message. Check the complete script in its owning editor against [Scripting](../Scripting.md). Compile the corrected statement in the same event before changing the surrounding mapping.

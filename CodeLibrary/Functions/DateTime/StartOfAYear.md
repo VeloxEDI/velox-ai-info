@@ -65,4 +65,8 @@ Use `StartOfTheYear` when the year comes from an existing date/time value.
 - [`StartOfTheYear`](StartOfTheYear.md) derives the year.
 - [`EndOfAYear`](EndOfAYear.md) returns the final millisecond of a supplied year.
 
+### Additional AI Info
+
+For a date-range filter, compare `StartOfAYear` with [EndOfAYear](EndOfAYear.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

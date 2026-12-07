@@ -65,4 +65,8 @@ A write mutates the live component and can affect later native streaming/designe
 - [`Tag`](Tag.md) is a separate native-width general-purpose field.
 - [`ComponentState`](ComponentState.md) exposes read-only lifecycle flags.
 
+### Additional AI Info
+
+Bind `DesignInfo` to the `TComponent` instance used by the surrounding operation. Capture the starting value and read the same member after the change.
+
 <small>Created 2026-07-15</small>

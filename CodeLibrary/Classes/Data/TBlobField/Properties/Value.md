@@ -70,4 +70,8 @@ Assignment can truncate the current record's BLOB and mark it modified before a 
 - [`SaveToStream`](../Methods/SaveToStream.md) reads the BLOB without the defective string adapter.
 - [`LoadFromStream`](../Methods/LoadFromStream.md) writes byte-preserving content from a stream.
 
+### Additional AI Info
+
+Bind `Value` to the `TBlobField` instance used by the surrounding operation. The Code Library also has `Value` on `TBooleanField`, `TDateTimeField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

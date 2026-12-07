@@ -52,4 +52,8 @@ The test does not call [`NextToken`](NextToken.md), consume the symbol or change
 
 An empty `S` returns false for every normal symbol because a symbol token always has a nonempty identifier start.
 
+### Additional AI Info
+
+Resolve `TokenSymbolIs` on `TParser` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

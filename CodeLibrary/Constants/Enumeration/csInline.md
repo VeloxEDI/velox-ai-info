@@ -37,4 +37,8 @@ The state is relevant to component streaming and designer behavior. It does not 
 
 The framework controls the read-only flag. Use named set membership and do not serialize the bit position.
 
+### Additional AI Info
+
+When choosing a companion entry for `csInline`, consider [TComponentState](../../Types/Sets/TComponentState.md) — tComponentState reports the active loading, streaming, destruction and design-time flags of a component.
+
 <small>Created 2026-07-15</small>

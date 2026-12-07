@@ -75,4 +75,8 @@ The caller's prior cursor, field definitions, SQL connection, command and edit s
 - [`ExecSQL`](ExecSQL.md) runs non-query SQL and leaves completion to the flow.
 - [Datasets](../../ScriptingGuide/Datasets.md) covers cursor and object-lifetime rules.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExecSQLData`, consider [ExecSQL](ExecSQL.md) — executes non-query SQL on the Velox Data connection within its current Velox transaction.
+
 <small>Created 2026-07-15</small>

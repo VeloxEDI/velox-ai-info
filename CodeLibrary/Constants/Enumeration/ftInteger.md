@@ -37,4 +37,8 @@ end;
 
 The member does not define database nullability, identity behavior, validation or display formatting. Check range before narrowing from Int64/unsigned/text/decimal inputs; never rely on overflow wrapping. For generated identities use [`ftAutoInc`](ftAutoInc.md) metadata instead.
 
+### Additional AI Info
+
+When generating a field definition, select `ftInteger` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

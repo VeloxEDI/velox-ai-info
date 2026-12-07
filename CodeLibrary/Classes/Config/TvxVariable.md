@@ -53,4 +53,8 @@ Code's setter locks, but its getter deliberately does not. Treat shared variable
 
 The runtime importer contains a constructor binding but the compiler registration does not declare `Create`, and no generated constructor entry exists. Do not rely on constructing this class in Velox scripts.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxVariable` value, check the declarations for [TvxVariableList.Variable](TvxVariableList/Properties/Variable.md), [TvxVariableGroup.Variables](../Modules/TvxVariableGroup/Properties/Variables.md).
+
 <small>Created 2026-07-15</small>

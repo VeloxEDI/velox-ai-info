@@ -85,4 +85,8 @@ Migrate the identifier spelling to `Type_SupplierInvoice` when editing an existi
 - [`GetInvoiceTypeNum`](../../Functions/Velox/GetInvoiceTypeNum.md) converts a recognised code to its numeric type.
 - [`GetInvoiceTypeCode`](../../Functions/Velox/GetInvoiceTypeCode.md) converts a supported number to its canonical code.
 
+### Additional AI Info
+
+When updating an existing mapping that uses `Invoice_Type_SupplierInvoice`, use [`Type_SupplierInvoice`](./Type_SupplierInvoice.md) for a new numeric reference. Check the destination field before using the corresponding text code.
+
 <small>Created 2026-07-15</small>

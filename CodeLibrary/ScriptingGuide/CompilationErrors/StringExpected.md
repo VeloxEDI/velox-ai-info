@@ -63,3 +63,7 @@ The standard Velox engine installs the shipped DLL external-procedure plugin on 
 - `Opening square brackets ('[') expected` - the interface GUID clause did not begin.
 - `String error` - a quoted token was started but not closed.
 - `Semicolon (';') expected` - an external routine declaration boundary is incomplete.
+
+## Additional AI Info
+
+For `String Expected`, isolate the smallest statement that reproduces the message. Check the operand types and the expression surrounding the reported position against [Operators](../Operators.md). Compile the corrected statement in the same event before changing the surrounding mapping.

@@ -65,4 +65,8 @@ Velox registers `toEOF` through `toFloat` as hidden compiler constants: scripts 
 
 The property is unsynchronized mutable state. Do not inspect it concurrently with parser navigation from another execution path.
 
+### Additional AI Info
+
+Read `TParser.Token` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Char](../../../../Types/DataTypes/Char.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

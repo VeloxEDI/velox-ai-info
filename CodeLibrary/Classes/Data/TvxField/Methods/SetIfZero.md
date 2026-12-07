@@ -42,4 +42,8 @@ The condition is recomputed independently rather than calling `IsNullZero`, but 
 
 Assignment uses `TField.Value` and therefore obeys the actual field's conversion, edit/read-only, range and validation rules. It can mark the current record modified or raise, but does not post or commit. Be cautious when zero is valid business data rather than a missing-value sentinel.
 
+### Additional AI Info
+
+Use `Field.SetIfZero` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

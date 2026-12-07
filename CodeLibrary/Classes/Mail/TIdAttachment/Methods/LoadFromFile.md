@@ -69,4 +69,8 @@ Treat `FileName` as security-sensitive input. The method can read any path visib
 
 - [Indy upstream: `TIdAttachment.LoadFromFile`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachment.pas) - upstream call sequence used by the bundled base class.
 
+### Additional AI Info
+
+Generate `TIdAttachment.LoadFromFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromFile` on `TBlobField`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

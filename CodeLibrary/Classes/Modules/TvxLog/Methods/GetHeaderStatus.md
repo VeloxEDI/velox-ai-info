@@ -46,4 +46,8 @@ Overall StatusType escalation mirrors into the header value only when a new over
 - [`GetRowStatus`](GetRowStatus.md) — independent row mirror.
 - [`StatusType`](../Properties/StatusType.md) — non-consumed overall status.
 
+### Additional AI Info
+
+Resolve `GetHeaderStatus` on `TvxLog` before selecting the arguments and return type. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

@@ -41,4 +41,8 @@ No trimming, DNS resolution, port parsing, connection attempt, TLS validation, c
 
 A script can redirect future outbound mail to another server for the whole process.
 
+### Additional AI Info
+
+Use `Setup.SMTPServer` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

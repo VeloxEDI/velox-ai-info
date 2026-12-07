@@ -81,4 +81,8 @@ Because explicit counts are used, the comparison inspects only the prefix region
 
 - [Microsoft `CompareStringW`](https://learn.microsoft.com/en-us/windows/win32/api/stringapiset/nf-stringapiset-comparestringw) - terminal Windows comparison API used by the current RTL.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ASubText`, `AText` when checking `StartsText`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

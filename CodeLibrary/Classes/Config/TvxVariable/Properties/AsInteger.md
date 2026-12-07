@@ -37,4 +37,8 @@ The setter writes an Integer directly to `FValue`, bypassing Value validation an
 
 For empty-string handling, [`AsInteger0`](AsInteger0.md) adds a separate precheck but retains the same ambiguity.
 
+### Additional AI Info
+
+Bind `AsInteger` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsInteger` on `TJSONValue`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -81,3 +81,7 @@ The compiler reports an expected assignment, variable expected or type mismatch 
 - `Arithmetic (Math)` — calculate the right-hand value before storage.
 - `String` — concatenation and text comparison rules.
 - `ScriptEvent` — its `Value` parameter is writable because it is registered as `var Variant`.
+
+## Additional AI Info
+
+Identify the writable destination before emitting :=. In a Map field event, assigning Value and advancing the source dataset have separate effects.

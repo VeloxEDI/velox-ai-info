@@ -75,4 +75,8 @@ For a sorted/indexed client dataset, logical order is index-driven; the requeste
 
 [`Append`](Append.md) starts at the logical end. [`InsertRecord`](InsertRecord.md) supplies positional values and completes immediately.
 
+### Additional AI Info
+
+Use `Data.Insert` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

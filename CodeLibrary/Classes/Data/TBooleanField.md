@@ -55,4 +55,8 @@ A typed write stores zero for False or one for True through the dataset's normal
 - Moving, filtering, closing or rebuilding the dataset changes or invalidates the same borrowed field reference.
 - String assignment can accept case-insensitive prefixes of configured display phrases and resolves overlapping prefixes False-first; typed Value assignment has no such parsing.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `TBooleanField`. Null reads as False through `Value` and inherited `AsBoolean`. Check `IsNull` first whenever null has different business meaning.
+
 <small>Created 2026-07-15</small>

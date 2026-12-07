@@ -62,4 +62,8 @@ An invalid year, month or day raises `EConvertError`.
 - [`EncodeDateTime`](EncodeDateTime.md) adds time fields to the date.
 - [`DecodeDate`](DecodeDate.md) extracts the corresponding calendar fields.
 
+### Additional AI Info
+
+When invalid input is expected, look at [TryEncodeDate](TryEncodeDate.md) before choosing `EncodeDate`. The Try form lets the caller branch on success.
+
 <small>Created 2026-07-15</small>

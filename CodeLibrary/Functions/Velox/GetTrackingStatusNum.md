@@ -66,4 +66,8 @@ The source compares the input with each literal through `SameText`, in table ord
 
 - [`GetTrackingStatusCode`](GetTrackingStatusCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetTrackingStatusNum` inside another operation, see the example for [Tracking_Updated_String](../../Constants/Velox/Tracking_Updated_String.md).
+
 <small>Created 2026-07-15</small>

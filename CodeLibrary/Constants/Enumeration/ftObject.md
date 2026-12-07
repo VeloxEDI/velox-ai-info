@@ -39,4 +39,8 @@ It represents a live object reference or framework-marshalled object, not a seri
 
 Object graphs can expose methods, secrets and mutable process state. Limit use to trusted in-process/framework contracts and treat nil separately.
 
+### Additional AI Info
+
+When generating a field definition, select `ftObject` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

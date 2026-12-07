@@ -70,4 +70,8 @@ May write `ADateTime`; no external state changes.
 - [`TryJulianDateToDateTime`](TryJulianDateToDateTime.md) accepts a full noon-based Julian date.
 - [`DateTimeToModifiedJulianDate`](DateTimeToModifiedJulianDate.md) performs the inverse conversion.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryModifiedJulianDateToDateTime` before using the output variable. Compare the failure contract with [ModifiedJulianDateToDateTime](ModifiedJulianDateToDateTime.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

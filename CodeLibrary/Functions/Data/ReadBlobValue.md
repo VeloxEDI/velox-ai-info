@@ -68,4 +68,8 @@ Dataset field state remains context-owned and must not be read concurrently.
 
 - [`CreateBlobValue`](CreateBlobValue.md) has a separate Variant byte-array buffer overflow.
 
+### Additional AI Info
+
+When choosing a companion entry for `ReadBlobValue`, consider [CreateBlobValue](CreateBlobValue.md) — createBlobValue creates a byte-array Variant from part of a Velox string, subject to a critical Unicode buffer defect.
+
 <small>Created 2026-07-15</small>

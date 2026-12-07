@@ -83,4 +83,8 @@ Overwrites from zero, can extend and repositions `M`; never truncates or frees i
 - [`StringToStreamUTF16BE`](StringToStreamUTF16BE.md) writes the opposite byte order.
 - [`BytesToStream`](BytesToStream.md) clears before writing a prepared byte array.
 
+### Additional AI Info
+
+For a worked use of `StringToStreamUTF16` inside another operation, see the example for [StreamToStringUTF16](StreamToStringUTF16.md).
+
 <small>Created 2026-07-15</small>

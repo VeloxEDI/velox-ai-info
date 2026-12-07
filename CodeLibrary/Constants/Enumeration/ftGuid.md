@@ -39,4 +39,8 @@ The logical value is a 128-bit GUID, but the provider can store text or native b
 
 Null is distinct from the all-zero GUID and from empty/invalid text. Conversion can raise on malformed values. Avoid generating identifiers by string manipulation; use the approved GUID functions.
 
+### Additional AI Info
+
+When generating a field definition, select `ftGuid` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

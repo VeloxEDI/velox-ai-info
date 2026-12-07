@@ -82,4 +82,8 @@ It does not load a UOM record or calculate quantities.
 - [`Type_Quantity`](./Type_Quantity.md) is numerically identical to `Type_Unit`.
 - [`Type_Quantity_String`](./Type_Quantity_String.md) is the identical duplicate text.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use [Type_Unit](Type_Unit.md) for the numeric key and `Type_Unit_String` for the text value. Match the field to `Uom_Type.Num` / `Uom_Type.Description`.
+
 <small>Created 2026-07-15</small>

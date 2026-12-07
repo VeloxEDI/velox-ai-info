@@ -75,4 +75,8 @@ Its shared helper compares and subtracts the raw floating-point values; the resu
 - [`MinutesBetween`](MinutesBetween.md) uses timestamp-normalised integer arithmetic.
 - [`MilliSecondSpan`](MilliSecondSpan.md) applies the same raw-span model at millisecond scale.
 
+### Additional AI Info
+
+When the destination expects a whole-unit count, compare `MinuteSpan` with [MinutesBetween](MinutesBetween.md). Use a partial-unit interval to expose the difference.
+
 <small>Created 2026-07-15</small>

@@ -81,4 +81,8 @@ Opens and reads the nominated file. It performs no destination write.
 - [`GZipDecompressString`](GZipDecompressString.md) decompresses and interprets a UTF-16LE payload.
 - [`ZLibDecompressFile`](ZLibDecompressFile.md) is a functioning file adapter for zlib-wrapped data, not gzip.
 
+### Additional AI Info
+
+When the next step needs expanded bytes, read the compressed bytes with LoadFileToBytes and pass them to GZipDecompress. Use a small known sample and compare the returned bytes with the original uncompressed payload.
+
 <small>Created 2026-07-15</small>

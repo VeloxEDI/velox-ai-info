@@ -79,4 +79,8 @@ None. Only a result string is allocated.
 - [`DecodeSoundexInt`](DecodeSoundexInt.md) handles the variable-length integer representation and has different edge cases.
 - [`SoundexInt`](SoundexInt.md) creates that variable-length representation.
 
+### Additional AI Info
+
+When choosing a companion entry for `DecodeSoundexWord`, consider [SoundexWord](SoundexWord.md) — encodes a four-character Soundex code into a Word.
+
 <small>Created 2026-07-15</small>

@@ -68,4 +68,8 @@ For machine interchange, explicitly normalise the decimal separator and define a
 
 No intended external side effect. The call reads operating-system locale data into a local settings record.
 
+### Additional AI Info
+
+When binding `FloatToStr` to a destination, preserve its `string` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

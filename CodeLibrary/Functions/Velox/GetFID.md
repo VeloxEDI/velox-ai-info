@@ -83,4 +83,8 @@ This is a read-only database operation, but it allocates a query and uses the sh
 - [`EmptyGuid`](../Guid/EmptyGuid.md) is the no-row sentinel.
 - [`GUIDToStringNoBraces`](../Guid/GUIDToStringNoBraces.md) renders the returned record as text.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aTable`, `aName` when checking `GetFID`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

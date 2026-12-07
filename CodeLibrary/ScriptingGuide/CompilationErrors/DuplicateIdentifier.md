@@ -62,3 +62,7 @@ A local name may also conflict with another declaration whose role is not visual
 - `Identifier expected` — valid positions for a declaration name.
 - `Unknown identifier` — a name that cannot be resolved rather than one declared twice.
 - `Includes` — declarations imported into the compiled source.
+
+## Additional AI Info
+
+Compare identifier spelling without regard to case in the same scope. After renaming the duplicate, update the references bound to that declaration.

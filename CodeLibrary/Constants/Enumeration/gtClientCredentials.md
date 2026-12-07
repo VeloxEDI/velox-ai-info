@@ -69,4 +69,8 @@ Do not use client credentials where user delegation or per-user consent is requi
 
 - [RFC 6749 client-credentials grant](https://www.rfc-editor.org/rfc/rfc6749#section-4.4).
 
+### Additional AI Info
+
+Choose `gtClientCredentials` by the meaning of its [TvxGrantType](../../Types/Enumerations/TvxGrantType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.GrantType](../../Classes/HTTP/TvxHTTP/Properties/GrantType.md).
+
 <small>Created 2026-07-15</small>

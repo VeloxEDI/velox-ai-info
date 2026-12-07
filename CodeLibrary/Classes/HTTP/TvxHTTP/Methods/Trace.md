@@ -47,4 +47,8 @@ TRACE is safe/idempotent in protocol classification but is not an application he
 - [RFC 9110 section 17.1: Establishing Authority](https://www.rfc-editor.org/rfc/rfc9110#section-17.1)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)
 
+### Additional AI Info
+
+Use `Http.Trace` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

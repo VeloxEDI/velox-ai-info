@@ -78,4 +78,8 @@ When the array storage is uniquely referenced, the allocator can resize it in pl
 
 - [`GetArrayLength`](GetArrayLength.md) — returns the current element count.
 
+### Additional AI Info
+
+For a worked use of `SetArrayLength` inside another operation, see the example for [GetArrayLength](GetArrayLength.md).
+
 <small>Created 2026-07-15</small>

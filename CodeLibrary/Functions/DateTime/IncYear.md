@@ -77,4 +77,8 @@ Choose `IncYear` when the rule is expressed in calendar years. Use fixed-duratio
 - [`IncMonth`](IncMonth.md) performs the corresponding calendar adjustment.
 - [`IncDay`](IncDay.md) adds fixed 24-hour periods rather than calendar months.
 
+### Additional AI Info
+
+When choosing a companion entry for `IncYear`, consider [IncMonth](IncMonth.md) — moves a `TDateTime` by a signed number of calendar months, clamping the day when necessary and preserving its time.
+
 <small>Created 2026-07-15</small>

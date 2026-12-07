@@ -80,3 +80,7 @@ The current `LinkedDataEvent` check compares only the Velox Scripting base type 
 - `LinkedData` - required linked-data class and ownership contract.
 - `OnStartMap` and `OnEndMap` - no-parameter sequence events.
 - `Forward Parameter Mismatch` - a script implementation differs from its own forward declaration.
+
+## Additional AI Info
+
+Compare the event name, parameter order, types and var modes with the editor-generated header for this event.

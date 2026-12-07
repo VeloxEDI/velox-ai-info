@@ -37,4 +37,8 @@ It returns false for database null, empty string and text consisting only of cha
 
 This is a converted-text test, not merely `not IsNull` and not a field-type test. Formatting and custom field conversion can affect the text or raise. It reads the current record and has no write/navigation side effect.
 
+### Additional AI Info
+
+Use `Field.NotNullEmpty` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

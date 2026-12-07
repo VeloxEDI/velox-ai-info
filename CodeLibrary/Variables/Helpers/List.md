@@ -43,4 +43,8 @@ Velox creates and frees the helper for you. Do not call `List.Free`.
 
 Use `List.CommaText` for comma-separated output or `List.Text` for one entry per line. For other ways to read and change entries, see [TStringList](../../Classes/Lists/TStringList.md).
 
+### Additional AI Info
+
+When generating a field Map that joins item codes, put the collection and the join in the same event. Try two successive records with different codes. The second result should contain only its own codes if the list is cleared at the start of each record.
+
 <small>Created 2026-07-15</small>

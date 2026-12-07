@@ -51,4 +51,8 @@ Changing `Name` does not alter payload, null state, `ValueType` or ownership.
 - [RFC 8259 section 4: Objects](https://www.rfc-editor.org/rfc/rfc8259#section-4)
 - [RFC 8259 section 7: Strings](https://www.rfc-editor.org/rfc/rfc8259#section-7)
 
+### Additional AI Info
+
+Bind `Name` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `Name` on `TIdEMailAddressItem`, `TIdMessagePart`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

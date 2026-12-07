@@ -70,4 +70,8 @@ This source-dependent declaration is material: members specific to one subclass 
 - [`DBCon`](DBCon.md) derives the first current database connection from `Source`.
 - [`FileCon`](FileCon.md) is a separately injected file-connection accessor.
 
+### Additional AI Info
+
+Read the bound Definition in the owning event before generating member access. A database Definition and a file Definition expose different members under the same script name.
+
 <small>Created 2026-07-15</small>

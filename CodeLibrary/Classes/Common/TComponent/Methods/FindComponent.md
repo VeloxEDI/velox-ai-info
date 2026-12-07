@@ -68,4 +68,8 @@ Logically read-only, but the first lookup can allocate/build the sorted-name cac
 - [`Components`](../Properties/Components.md) provides positional immediate-child access.
 - [`ComponentCount`](../Properties/ComponentCount.md) reports the search population.
 
+### Additional AI Info
+
+Resolve `FindComponent` on `TComponent` before selecting the arguments and return type. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

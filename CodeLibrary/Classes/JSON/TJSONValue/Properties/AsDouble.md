@@ -50,4 +50,8 @@ Use [`AsFloat0`](AsFloat0.md) only when conversion failure must deliberately col
 
 - [RFC 8259 section 6: Numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6)
 
+### Additional AI Info
+
+Bind `AsDouble` to the `TJSONValue` instance used by the surrounding operation. Use [Double](../../../../Types/DataTypes/Double.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

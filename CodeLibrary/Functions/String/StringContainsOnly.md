@@ -69,4 +69,8 @@ Do not use this function to validate untrusted or binary-derived text unless emb
 - [`RemoveChars2`](RemoveChars2.md) - uses the same NUL-terminated set scan to filter text.
 - [`IsValidVxIdent`](IsValidVxIdent.md) - validates Velox's specific ASCII identifier grammar.
 
+### Additional AI Info
+
+For a worked use of `StringContainsOnly` inside another operation, see the example for [TvxChars](../../Types/Sets/TvxChars.md).
+
 <small>Created 2026-07-15</small>

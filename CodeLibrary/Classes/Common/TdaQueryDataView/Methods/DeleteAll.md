@@ -43,4 +43,8 @@ end;
 
 It can remove every staged/generated output record and invalidate current record/field references and master-detail views.
 
+### Additional AI Info
+
+Use `View.DeleteAll` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

@@ -45,4 +45,8 @@ No encoding or control-character validation occurs. Do not expose sensitive/inte
 - [Historic RFC 2068 section 14.46: Title](https://www.rfc-editor.org/rfc/rfc2068#section-14.46)
 - [RFC 9110: current HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110)
 
+### Additional AI Info
+
+Bind `Title` to the `TvxAPIResponse` instance used by the surrounding operation. The Code Library also has `Title` on `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

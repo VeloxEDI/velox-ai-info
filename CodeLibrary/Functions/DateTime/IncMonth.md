@@ -77,4 +77,8 @@ Choose `IncMonth` when the rule is expressed in calendar months. Use fixed-durat
 - [`IncYear`](IncYear.md) performs the corresponding calendar adjustment.
 - [`IncDay`](IncDay.md) adds fixed 24-hour periods rather than calendar months.
 
+### Additional AI Info
+
+For a worked use of `IncMonth` inside another operation, see the example for [MonthsPerYear](../../Constants/DateTime/MonthsPerYear.md).
+
 <small>Created 2026-07-15</small>

@@ -56,4 +56,8 @@ end;
 
 `RightPad` currently pads on the **left**. When `S` is shorter than `Len`, it returns `StringOfChar(Ch, Len - Length(S)) + S`. The public name is therefore directionally reversed.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `RightPad`. Zero or negative `Len` returns `S` unchanged.
+
 <small>Created 2026-07-15</small>

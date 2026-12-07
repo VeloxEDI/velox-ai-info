@@ -44,4 +44,8 @@ The method does not set `Content-Type`, `Content-Encoding`, length semantics or 
 
 The complete array is duplicated in memory. A write/allocation exception occurs after the old content has been cleared and can leave partial new content. The client is mutable and unsynchronised.
 
+### Additional AI Info
+
+Use `Http.LoadFromBytes` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

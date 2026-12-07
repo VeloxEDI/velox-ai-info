@@ -39,4 +39,8 @@ Inspect the runtime Variant subtype before converting. Null, Empty, Unassigned, 
 
 Do not assume every provider preserves every Variant subtype or by-reference flag. Normalize to an explicit destination schema and define unsupported-subtype handling. Avoid retaining live interface/object Variants beyond their owner.
 
+### Additional AI Info
+
+When generating a field definition, select `ftVariant` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

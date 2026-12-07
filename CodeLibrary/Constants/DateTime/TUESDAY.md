@@ -37,4 +37,8 @@ SysUtils [`DayOfWeek`](../../Functions/DateTime/DayOfWeek.md) returns `3` for Tu
 
 The value contains no timezone or locale. The date function evaluates the calendar date already encoded in the input; converting an instant between timezones can change that date and therefore its weekday.
 
+### Additional AI Info
+
+Before comparing a weekday result with `TUESDAY`, check the numbering used by [DayOfWeek](../../Functions/DateTime/DayOfWeek.md) and [DayOfTheWeek](../../Functions/DateTime/DayOfTheWeek.md). Use a known Sunday and Monday to check the selected convention.
+
 <small>Created 2026-07-15</small>

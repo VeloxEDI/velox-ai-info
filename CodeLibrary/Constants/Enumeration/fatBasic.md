@@ -67,4 +67,8 @@ The constant is a read-only value. Assignment changes the receiving object's aut
 
 - [RFC 7617: The Basic HTTP Authentication Scheme](https://www.rfc-editor.org/rfc/rfc7617) - wire format and security considerations.
 
+### Additional AI Info
+
+Choose `fatBasic` by the meaning of its [TvxAuthType](../../Types/Enumerations/TvxAuthType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md).
+
 <small>Created 2026-07-15</small>

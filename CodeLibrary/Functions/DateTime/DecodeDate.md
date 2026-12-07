@@ -76,4 +76,8 @@ Only the three caller variables are changed.
 - [`DecodeDateTime`](DecodeDateTime.md) calls both date and time decoders.
 - [`DecodeDateDay`](DecodeDateDay.md) returns year and day-of-year instead of month/day.
 
+### Additional AI Info
+
+For a round-trip check, feed the components from `DecodeDate` into [EncodeDate](EncodeDate.md). Compare the portion of the original timestamp represented by those components.
+
 <small>Created 2026-07-15</small>

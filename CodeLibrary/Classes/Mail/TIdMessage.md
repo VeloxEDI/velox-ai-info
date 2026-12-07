@@ -57,4 +57,8 @@ Operations are not transactional; exceptions can leave partially reset, parsed o
 - [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322.html) - Internet message syntax and semantics.
 - [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045.html) - MIME message headers and transfer encodings.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TIdMessage` value, check the declarations for [Email](../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

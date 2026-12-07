@@ -70,4 +70,8 @@ Use the month-name helpers only when converting locale-specific text. `MonthOf` 
 - [`MonthOfTheYear`](MonthOfTheYear.md) is an exact alias.
 - [`MonthNoFromLongName`](MonthNoFromLongName.md) maps a locale-specific name to the same numeric domain.
 
+### Additional AI Info
+
+Before mapping `MonthOf`, establish which period the receiver counts from. Compare [MonthOfTheYear](MonthOfTheYear.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

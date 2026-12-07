@@ -74,4 +74,8 @@ Invalid or non-finite encoded values can raise during decoding or produce non-us
 - [`IsSameDay`](IsSameDay.md) implements the numeric day-interval comparison.
 - [`DateOf`](DateOf.md) extracts an encoded date part without consulting the clock.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsToday`, consider [IsSameDay](IsSameDay.md) — reports whether one `TDateTime` falls in the numeric day interval selected by another value.
+
 <small>Created 2026-07-15</small>

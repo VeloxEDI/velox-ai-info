@@ -46,4 +46,8 @@ Zero is not treated specially by this property: writing `0` produces the ISO rep
 
 The concrete receiver controls storage. A String node stores ISO text; a compatible date-like String convention round-trips. A Boolean/number may reject the generated text after changing null state, and a container attempts to parse/replace itself. The conversion is synchronous. Parsing/formatting allocates text and depends on date utilities, but the explicit UTC flags avoid local-time-zone lookup on this selected path.
 
+### Additional AI Info
+
+Bind `AsDateTime` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsDateTime` on `TvxField`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

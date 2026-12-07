@@ -50,4 +50,8 @@ If opening fails, the destination has not yet been changed. Once LoadFromStream 
 
 The temporary stream denies other writers according to host sharing semantics, but this is not a content-integrity guarantee across all filesystems/platforms. It also does not validate path roots or file type. The Velox process's filesystem permissions apply.
 
+### Additional AI Info
+
+Generate `TMemoryStream.LoadFromFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromFile` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

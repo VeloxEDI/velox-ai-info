@@ -73,4 +73,8 @@ Writes `AValue` on success only.
 - [`DecodeDateWeek`](DecodeDateWeek.md) performs the inverse decomposition.
 - [`WeeksInAYear`](WeeksInAYear.md) determines whether week 53 exists.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryEncodeDateWeek` before using the output variable. Compare the failure contract with [EncodeDateWeek](EncodeDateWeek.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

@@ -59,4 +59,8 @@ The outermost inherited `BeginUpdate` invokes `OnChanging` immediately before in
 
 Handlers run reentrantly on the same flow/thread. Mutating the sender from the handler can invoke `OnChanging` again indefinitely or alter the state the outer operation is about to edit. Use the callback for short observation/validation, avoid re-entry, and never free the sender there.
 
+### Additional AI Info
+
+Bind `OnChanging` to the `TStringList` instance used by the surrounding operation. [Sql](../../../../Variables/Helpers/Sql.md) supplies a `TStringList` in its documented event context.
+
 <small>Created 2026-07-15</small>

@@ -58,4 +58,8 @@ The parsed source is freed in `finally`. Recursive clone failure can still leave
 
 - [RFC 8259 section 9: Parsers](https://www.rfc-editor.org/rfc/rfc8259#section-9)
 
+### Additional AI Info
+
+Generate `TJSONText.LoadFromStream` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromStream` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

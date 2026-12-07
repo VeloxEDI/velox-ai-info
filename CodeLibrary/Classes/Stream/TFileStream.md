@@ -55,4 +55,8 @@ Newly opened streams begin at Position 0. Reads and writes advance one shared by
 
 All changes are immediate and nontransactional. A failure can leave a partially written/truncated file. Use an approved temporary-file-and-replace workflow where atomic publication matters.
 
+### Additional AI Info
+
+When choosing a companion entry for `TFileStream`, consider [TStream](TStream.md) — provides the common read, write, copy and positioning operations used by Velox streams.
+
 <small>Created 2026-07-15</small>

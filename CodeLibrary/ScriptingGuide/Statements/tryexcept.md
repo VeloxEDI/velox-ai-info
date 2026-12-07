@@ -99,3 +99,7 @@ Missing `except`/`finally` or `end`, invalid handler syntax and unsafe cross-reg
 - `try..finally` — guarantees cleanup while preserving an unhandled exception.
 - `Compilation errors` — compile-time failures are reported before an event runs and are not caught by script `try..except`.
 - `Testing values` — explicit guards for expected Variant states.
+
+## Additional AI Info
+
+For an unexpected failure, preserve the existing cleanup and log the failure before leaving the event. If the error occurs in a helper, make sure the caller sees its failure.

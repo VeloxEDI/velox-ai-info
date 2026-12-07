@@ -54,4 +54,8 @@ Successful greater-ordinal [`StatusType`](StatusType.md) escalation mirrors the 
 - [`StatusType`](StatusType.md) — overall status.
 - [`TvxLogStatusType`](../../../../Types/Enumerations/TvxLogStatusType.md) — enum values.
 
+### Additional AI Info
+
+Bind `RowStatusType` to the `TvxLog` instance used by the surrounding operation. Use [TvxLogStatusType](../../../../Types/Enumerations/TvxLogStatusType.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

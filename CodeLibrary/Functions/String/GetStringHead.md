@@ -59,4 +59,8 @@ Use [`BreakString`](BreakString.md) when both head and tail or a multi-character
 
 `GetStringHead` returns the portion of `S` before the first exact occurrence of the single character `Sep`. The separator and all following text are excluded. If no separator exists, the complete input is returned.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetStringHead`, consider [BreakString](BreakString.md) — splits text around the first exact separator substring and returns the unsplit input as Head when no match exists.
+
 <small>Created 2026-07-15</small>

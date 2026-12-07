@@ -45,4 +45,8 @@ Integer descendants read their native buffer and return zero for null. Narrow de
 
 Writing requires a dataset write state and flows through field read-only checking, validation, DSBase verification, buffer mutation and change notification. Reading zero cannot distinguish a database null from numeric zero; use [`IsNull`](IsNull.md) first. The Velox helper `AsInteger0` intentionally also maps null/empty textual representations to zero, so it does not restore null information.
 
+### Additional AI Info
+
+Bind `AsInteger` to the `TField` instance used by the surrounding operation. The Code Library also has `AsInteger` on `TJSONValue`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

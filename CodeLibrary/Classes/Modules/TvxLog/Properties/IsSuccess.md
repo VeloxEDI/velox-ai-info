@@ -48,4 +48,8 @@ No success/error message is created. Avoid using this as a general status toggle
 - [`IsError`](IsError.md) — exact Error check.
 - [`IsCancelled`](IsCancelled.md) — dedicated compatibility reset.
 
+### Additional AI Info
+
+Bind `IsSuccess` to the `TvxLog` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

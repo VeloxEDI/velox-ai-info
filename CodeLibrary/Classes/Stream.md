@@ -42,3 +42,7 @@ All reads/writes/copies start at a cursor defined by the relevant method. Some l
 `TStringStream` is not the preferred way to guarantee an interoperable wire encoding because its exposed constructor uses the host default encoding. Use explicit Velox conversion/encoding functions and a byte stream for protocols requiring UTF-8 or another fixed charset.
 
 Validate untrusted lengths before allocating/copying and enforce limits upstream.
+
+## Additional AI Info
+
+Trace the owner and current cursor of each stream. After a write, check where the next reader will start. When copying only part of a stream, record the byte count and initial position.

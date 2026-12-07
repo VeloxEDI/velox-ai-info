@@ -51,4 +51,8 @@ The two-list implementation has no locking or transactional rollback. Allocation
 - [Velox's Indy baseline: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - upstream message/MIME context; Velox contains a modified stack implementation.
 - [RFC 2046 section 5.1.1](https://www.rfc-editor.org/rfc/rfc2046.html#section-5.1.1) - multipart boundary syntax and recognition rules.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TIdMIMEBoundary` value, check the declarations for [TIdMessage.MIMEBoundary](TIdMessage/Properties/MIMEBoundary.md).
+
 <small>Created 2026-07-15</small>

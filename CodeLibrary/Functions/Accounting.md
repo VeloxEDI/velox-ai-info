@@ -25,3 +25,7 @@ Choose the calculation that matches the value you have and the field you want to
 | Price before discount | Price after discount | [Discounted](Accounting/Discounted.md) |
 
 These functions return an unrounded result. Apply the rounding rule for the destination field when necessary.
+
+## Additional AI Info
+
+Identify whether the supplied price includes tax and whether the destination wants the tax component or the gross total. For a net price of 80 at 15%, these outputs are 12 and 92 respectively.

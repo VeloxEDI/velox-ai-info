@@ -71,4 +71,8 @@ Define pass/fail/severity semantics, clear stale rows before reuse and keep sens
 - [`GetData`](../../Functions/Data/GetData.md) and [`GetDataFromDB`](../../Functions/Data/GetDataFromDB.md) explicitly populate a dataset.
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 
+### Additional AI Info
+
+The worked record uses `RuleCode`, `Passed`, `Message`. Before generating the same field access on `DATA_Validation`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

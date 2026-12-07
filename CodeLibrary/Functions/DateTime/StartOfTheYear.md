@@ -69,4 +69,8 @@ Use `StartOfAYear` when the desired calendar year is a separate number.
 - [`StartOfAYear`](StartOfAYear.md) constructs a supplied year.
 - [`EndOfTheYear`](EndOfTheYear.md) returns the final encoded millisecond.
 
+### Additional AI Info
+
+For a date-range filter, compare `StartOfTheYear` with [EndOfTheYear](EndOfTheYear.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

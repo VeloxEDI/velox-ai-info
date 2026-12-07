@@ -54,4 +54,8 @@ In the default SMTP path, the envelope sender falls back to the Address of the f
 - [Indy upstream: `IdCoderHeader.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdCoderHeader.pas) - list encoding and display-name decoding.
 - [RFC 5322 section 3.6.2](https://www.rfc-editor.org/rfc/rfc5322#section-3.6.2) - From/Sender originator requirements.
 
+### Additional AI Info
+
+Use `Msg.FromList` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

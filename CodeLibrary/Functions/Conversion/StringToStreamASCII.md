@@ -78,4 +78,8 @@ Overwrites from position zero, can extend and repositions the stream; never trun
 - [`StringToStreamUTF8`](StringToStreamUTF8.md) supports general Unicode text.
 - [`BytesToStream`](BytesToStream.md) clears a memory stream before copying bytes.
 
+### Additional AI Info
+
+For a worked use of `StringToStreamASCII` inside another operation, see the example for [StreamToHex](StreamToHex.md).
+
 <small>Created 2026-07-15</small>

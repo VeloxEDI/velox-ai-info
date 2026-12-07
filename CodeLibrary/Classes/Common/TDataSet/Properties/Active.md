@@ -46,4 +46,8 @@ end;
 
 [`Open`](../Methods/Open.md) and [`Close`](../Methods/Close.md) are procedural aliases. [`IsEmpty`](../Methods/IsEmpty.md) distinguishes active datasets with no current row.
 
+### Additional AI Info
+
+Use `Data.Active` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). The Code Library also has `Active` on `TvxActionItem`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

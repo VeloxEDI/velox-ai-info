@@ -44,4 +44,8 @@ Base `TField.GetAsBoolean` and `SetAsBoolean` both raise a field-access `EDataba
 
 A null Boolean-capable field normally reads the descendant's default Boolean (`False`), which loses the distinction between null and false; check [`IsNull`](IsNull.md) first when that distinction matters. Writes require a client dataset write state and can invoke field validation and change notifications.
 
+### Additional AI Info
+
+Bind `AsBoolean` to the `TField` instance used by the surrounding operation. The Code Library also has `AsBoolean` on `TJSONValue`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

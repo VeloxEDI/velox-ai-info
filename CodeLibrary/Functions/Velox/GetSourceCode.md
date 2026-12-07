@@ -64,4 +64,8 @@ A recognized branch returns its fixed counterpart; the fallback returns `Null`.
 
 - [`GetSourceNum`](GetSourceNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetSourceCode` inside another operation, see the example for [Source_API](../../Constants/Velox/Source_API.md).
+
 <small>Created 2026-07-15</small>

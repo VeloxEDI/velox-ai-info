@@ -107,4 +107,8 @@ There is no timeout, cancellation or DISPID cache. The interface must be used fr
 - [Microsoft: `IDispatch::GetIDsOfNames`](https://learn.microsoft.com/en-us/windows/win32/api/oaidl/nf-oaidl-idispatch-getidsofnames)
 - [Microsoft: `IDispatch::Invoke`](https://learn.microsoft.com/en-us/windows/win32/api/oaidl/nf-oaidl-idispatch-invoke)
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `IdispatchInvoke`. An empty `Name` calls DISPID 0 directly. It does not prove that the object has a default member.
+
 <small>Created 2026-07-15</small>

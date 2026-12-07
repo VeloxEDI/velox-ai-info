@@ -47,4 +47,8 @@ end;
 
 [`Fields`](../Properties/Fields.md) provides typed current-record access. [`IsEmpty`](IsEmpty.md) checks whether a current record exists.
 
+### Additional AI Info
+
+Resolve `GetCurrentRecord` on `TDataSet` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

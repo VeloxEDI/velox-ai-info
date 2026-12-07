@@ -43,4 +43,8 @@ end;
 
 The value exists only when the concrete dataset retains an old/original buffer. Velox normally opens `TvxClientDataSet` with `LogChanges=False` outside edit mode, and DataView code comments explicitly note cases where `OldValue` is no longer useful after posting. Therefore an apparently current/equal/unavailable result is not evidence that a business value never changed.
 
+### Additional AI Info
+
+Read `TField.OldValue` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Variant](../../../../Types/DataTypes/Variant.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

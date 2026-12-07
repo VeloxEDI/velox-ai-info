@@ -85,4 +85,8 @@ The destination dataset must therefore be in a writable edit state, and its norm
 
 For a array field on a dataset using sparse arrays, a child collection can report a logical Count while physically retaining one proxy `TField`. Each indexed read returns that same object after changing its internal offset. Retaining two such indexed results does not retain two elements: both references alias the proxy and the most recently selected index wins. Selecting a destination can consequently retarget a retained source from the same sparse collection before the setter reads it; snapshot the source Variant first and assign the destination's value explicitly. Normal top-level tabular dataset fields do not use this mode, but generic code must not rely on object identity to distinguish sparse elements.
 
+### Additional AI Info
+
+Locate the collection on the dataset that owns the field. When the query changes its column order, resolve business fields by name and check optional fields before dereferencing them.
+
 <small>Created 2026-07-15</small>

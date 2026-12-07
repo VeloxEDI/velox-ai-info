@@ -70,4 +70,8 @@ API action setup can populate Locals from request query fields through `SetLocal
 - [`Local1`](Local1.md) through [`Local10`](Local10.md) are separate scripter-field Variants.
 - [`Locals`](../Locals.md) compares both local-state models.
 
+### Additional AI Info
+
+When choosing a companion entry for `Locals`, consider [TvxVariable](../../Classes/Config/TvxVariable.md) — stores a named Variant with optional encryption, typed conversion aliases and a lazily owned client dataset.
+
 <small>Created 2026-07-15</small>

@@ -44,4 +44,8 @@ Use `TvxFileEventType` to read a file connection’s `FileEvent` or to select an
 
 For a read, write or download, use [LogFileRead](../../Functions/Logging/LogFileRead.md), [LogFileWrite](../../Functions/Logging/LogFileWrite.md) or [LogFileDownload](../../Functions/Logging/LogFileDownload.md). Deleting a saved Test log can also delete files recorded as writes.
 
+### Additional AI Info
+
+For a real script declaration that uses `TvxFileEventType`, start with [LogFileEvent](../../Functions/Logging/LogFileEvent.md), [TvxFileCon.FileEvent](../../Classes/Modules/TvxFileCon/Properties/FileEvent.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

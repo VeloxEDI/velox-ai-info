@@ -69,4 +69,8 @@ No database query occurs immediately.
 - [`LogWarning`](LogWarning.md) uses the lower Warning status; [`LogDuplicate`](LogDuplicate.md) uses the higher Duplicate status.
 - [`LogError`](LogError.md) stops normal flow processing after the script returns.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogIssue`, consider [InvoiceIssue](InvoiceIssue.md) — queues a header-level invoice issue for deferred VxData persistence and status/event updates at successful flow finalization.
+
 <small>Created 2026-07-15</small>

@@ -75,4 +75,8 @@ Ordinary out-of-range `Word` fields return `False` rather than raising.
 - [`IsValidDateWeek`](IsValidDateWeek.md) validates ISO week-of-year fields.
 - [`InvalidDateMonthWeekError`](InvalidDateMonthWeekError.md) always raises the corresponding DateUtils error.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AYear`, `AMonth`, `AWeekOfMonth`, `ADayOfWeek` when checking `IsValidDateMonthWeek`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

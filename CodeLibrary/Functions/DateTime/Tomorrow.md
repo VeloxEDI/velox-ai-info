@@ -67,4 +67,8 @@ Reads the host's local system date. It does not change the clock or persistent s
 - [`Yesterday`](Yesterday.md) returns the preceding host-local date.
 - [`Now`](Now.md) includes the current local time.
 
+### Additional AI Info
+
+When choosing a companion entry for `Tomorrow`, consider [Today](Today.md) — returns the Windows host's current local calendar date at midnight.
+
 <small>Created 2026-07-15</small>

@@ -73,4 +73,8 @@ The wrapper does not call `GetLastError`, log the failed command or return diagn
 
 - [Microsoft Learn: `CreateProcessW`](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw)
 
+### Additional AI Info
+
+When choosing a companion entry for `ExecCmdLine`, consider [ExecCmdLineAndWait](ExecCmdLineAndWait.md) — starts a hidden Windows process, waits at most one hour and returns its DWORD exit code or Velox's failure sentinel.
+
 <small>Created 2026-07-15</small>

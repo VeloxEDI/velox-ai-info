@@ -34,3 +34,7 @@ Administrators must map only approved active Flows, restrict portal access to in
 - [Transaction workflows](transaction-workflows.md)
 - [Access and navigation](access-and-navigation.md)
 - [Troubleshoot the portal](troubleshooting.md)
+
+## Additional AI Info
+
+To trace a portal request, record the selected record IDs, whether the user chose a print or a Flow list action, and the resulting request method and endpoint. Match those details to the deployed REST Flow and its execution log. For a multi-record print, inspect the document contents because the filename uses only the first selected ID.

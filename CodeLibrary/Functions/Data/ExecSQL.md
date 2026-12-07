@@ -72,4 +72,8 @@ The connection is execution-context state and must not be shared across independ
 - [`ExecSQLDest`](ExecSQLDest.md) targets the primary destination.
 - [`ExecSQLDestCommit`](ExecSQLDestCommit.md) requests immediate destination completion when module transactions are enabled.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExecSQL`, consider [ExecSQLData](ExecSQLData.md) — rebinds a client dataset to the Velox Data connection and opens the supplied SQL in a transaction.
+
 <small>Created 2026-07-15</small>

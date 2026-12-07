@@ -67,4 +67,8 @@ It calls `DecodeDateWeek`, retaining only the week number and discarding the ISO
 - [`WeekOf`](WeekOf.md) — exact alias of this result.
 - [`WeeksInAYear`](WeeksInAYear.md) — reports whether an ISO year has 52 or 53 weeks.
 
+### Additional AI Info
+
+Before mapping `WeekOfTheYear`, establish which period the receiver counts from. Compare [WeekOf](WeekOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

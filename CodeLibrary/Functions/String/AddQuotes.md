@@ -68,4 +68,8 @@ Use the format-specific serializer or parameter binding at a trust boundary.
 - [`StripQuotes`](StripQuotes.md) removes one recognised outer quote pair.
 - [`SafeSQL`](SafeSQL.md) performs Velox's separate SQL-text escaping operation; database parameters remain preferable.
 
+### Additional AI Info
+
+When choosing a companion entry for `AddQuotes`, consider [StripQuotes](StripQuotes.md) — removes one matching outer character pair and collapses doubled occurrences of that character inside.
+
 <small>Created 2026-07-15</small>

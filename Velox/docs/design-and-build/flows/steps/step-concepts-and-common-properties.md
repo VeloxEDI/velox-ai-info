@@ -45,4 +45,4 @@ A Flow with zero configured steps logs a cancellation. When every configured ste
 5. Inspect the execution log and every affected destination.
 6. Prove retry and rollback behaviour before enabling scheduling, monitoring or REST.
 
-**Test Run** is not universal isolation. File routing and normal outbound sending are suppressed in specific paths and database work is rolled back, but scripts, reports, commands and external calls can still have effects. See [manual runs](../triggers/manual-runs.md) and [runtime semantics](../runtime/index.md).
+During a **Test Run**, Velox skips the File Router copy and normal outbound sending, and requests rollback of its managed database transactions. Scripts, reports, commands and external calls can still write to their destinations. See [manual runs](../triggers/manual-runs.md) and [runtime semantics](../runtime/index.md).

@@ -43,4 +43,8 @@ The hidden base returns false. `FindField` searches ordinary and aggregate field
 
 A true result says only that a field object exists; it does not prove a value is non-null, writable, or mapped to a database column.
 
+### Additional AI Info
+
+Use `View.FieldExists` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

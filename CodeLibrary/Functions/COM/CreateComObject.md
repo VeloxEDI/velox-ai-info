@@ -93,4 +93,8 @@ There is no timeout or cancellation.
 - [Microsoft: `CoCreateInstance`](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance)
 - [Microsoft: `CoInitializeEx`](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coinitializeex)
 
+### Additional AI Info
+
+When choosing a companion entry for `CreateComObject`, consider [StringToGUID](../Conversion/StringToGUID.md) — stringToGUID parses supported Velox GUID text into a TGUID record.
+
 <small>Created 2026-07-15</small>

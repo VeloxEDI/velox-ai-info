@@ -59,4 +59,8 @@ It deliberately demonstrates the flag defect.
 
 This is not only a documentation naming issue; the branches in the product source call the opposite helper.
 
+### Additional AI Info
+
+When choosing a companion entry for `StringIndex`, consider [IndexText](IndexText.md) — returns the zero-based index of the first whole-string, case-insensitive array match, or -1 when no value matches.
+
 <small>Created 2026-07-15</small>

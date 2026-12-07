@@ -39,4 +39,8 @@ Use this constant for the canonical ASN type token. There is no separate string 
 
 The token is a fixed product code, not localized display text or independent evidence of message direction. Reading it causes no I/O or mutation.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use [Type_SupplierASN](Type_SupplierASN.md) for the numeric key and `Type_SupplierASN_String` for the text value.
+
 <small>Created 2026-07-15</small>

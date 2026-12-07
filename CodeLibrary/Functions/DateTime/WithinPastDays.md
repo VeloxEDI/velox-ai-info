@@ -71,4 +71,8 @@ Reports whether the absolute distance between `ANow` and `AThen`, measured in co
 - [`WithinPastHours`](WithinPastHours.md) — applies the same rule in complete hours.
 - [`DaySpan`](DaySpan.md) — returns a fractional raw day span with different pre-epoch behaviour.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastDays`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

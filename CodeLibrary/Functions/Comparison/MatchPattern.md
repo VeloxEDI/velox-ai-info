@@ -88,4 +88,8 @@ None. Both buffers and all matcher state are local to the call.
 - [`StartsText`](StartsText.md) tests one case-insensitive prefix.
 - [`ContainsText`](ContainsText.md) searches for a case-insensitive substring.
 
+### Additional AI Info
+
+Use distinguishable sample values for `Source`, `Pattern` when checking `MatchPattern`. They share the `String` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

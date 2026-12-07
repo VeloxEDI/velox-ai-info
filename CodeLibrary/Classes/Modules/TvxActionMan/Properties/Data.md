@@ -65,4 +65,8 @@ Reading the reference has no I/O. Operations on the returned manager can reset s
 - [`TvxActionMan`](../../TvxActionMan.md) — owns the manager.
 - [`Source`](../../../../Variables/Modules/Source.md) and [`Dest`](../../../../Variables/Modules/Dest.md) — current definition references supplied directly to scripts.
 
+### Additional AI Info
+
+Use `Action.Data` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md). The Code Library also has `Data` on `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

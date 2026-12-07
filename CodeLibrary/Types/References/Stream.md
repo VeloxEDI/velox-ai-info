@@ -65,4 +65,8 @@ Mutations are not transactional or thread-safe. An exception can leave Position,
 - [TMemoryStream](../../Classes/Stream/TMemoryStream.md) - complete construction, cursor, allocation and method guidance.
 - [Stream classes](../../Classes/Stream.md) - comparison of the exposed stream implementations.
 
+### Additional AI Info
+
+For a real script declaration that uses `Stream`, start with [TParser.Create](../../Classes/String/TParser/Methods/Create.md), [TParser.HexToBinary](../../Classes/String/TParser/Methods/HexToBinary.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

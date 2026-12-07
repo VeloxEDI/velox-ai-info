@@ -69,4 +69,8 @@ Every exception is caught and logged as an error reading data with `GetConfig`, 
 - [`GetDataFromDB`](GetDataFromDB.md) selects a DB Connection module by FID.
 - [Datasets](../../ScriptingGuide/Datasets.md) covers cursor and mutation rules.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetConfig`, consider [GetData](GetData.md) — opens SQL into a client dataset using the Velox Data database connection.
+
 <small>Created 2026-07-15</small>

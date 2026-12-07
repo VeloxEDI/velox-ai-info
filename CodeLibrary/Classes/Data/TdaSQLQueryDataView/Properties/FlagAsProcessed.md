@@ -61,4 +61,8 @@ Before direct view `Next` movement, and through the report pipeline's `OnNext` h
 
 Assignment changes only the in-memory latch. The next capture event can append key-value strings or skip them and restore True. Database writes occur later through the surrounding flow lifecycle.
 
+### Additional AI Info
+
+Use `Dataview.FlagAsProcessed` with the `TdaSQLQueryDataView` receiver illustrated here. The example accesses it through [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

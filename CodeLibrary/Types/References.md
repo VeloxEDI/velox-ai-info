@@ -49,3 +49,7 @@ Host-provided datasets remain host-owned. A script-created `TMemoryStream` or `T
 - Treat `TFileName` as untrusted text until the specific operation has applied an allowed-root, traversal, existence and access policy.
 - Snapshot dataset scalar values before any call that can navigate or rebuild the cursor.
 - Bound memory-stream and string-list growth from partner-controlled input.
+
+## Additional AI Info
+
+Follow an alias to the type it names before inferring ownership. For an object alias, trace where the instance came from before assigning cleanup or changing a shared cursor.

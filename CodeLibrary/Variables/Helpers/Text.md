@@ -38,4 +38,8 @@ Use `Text` to build a multiline field or process a string one line at a time. Us
 
 Each Map event has its own script and `Text` helper. The lines remain available between executions of that script. Call `Text.Clear` before building a fresh block. Velox manages the helper. Do not call `Text.Free`.
 
+### Additional AI Info
+
+For a multiline message, start the message and read the completed text in the same script. Run that script for two messages with different first lines to check where it resets its buffer.
+
 <small>Created 2026-07-15</small>

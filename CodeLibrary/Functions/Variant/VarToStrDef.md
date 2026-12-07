@@ -64,4 +64,8 @@ This means `ADefault` is a Null policy, not a general error default.
 - [`VarToWideStrDef`](VarToWideStrDef.md) provides the same Null-only contract for `WideString`.
 - [`VarIsNull`](VarIsNull.md) distinguishes the fallback branch explicitly.
 
+### Additional AI Info
+
+Choose a fallback that the destination can distinguish from a valid result. Use [VarToStr](VarToStr.md) when invalid input should follow the conversion-error path.
+
 <small>Created 2026-07-15</small>

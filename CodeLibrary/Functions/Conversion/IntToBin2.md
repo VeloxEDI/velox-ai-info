@@ -79,4 +79,8 @@ The zero case is a quirk of this trim calculation: no `1` is found, so the compu
 - [`IntToBin`](IntToBin.md) produces an exact caller-selected width for non-negative values.
 - [`BinToInt`](BinToInt.md) performs a permissive signed 32-bit positional scan and is not a general inverse for every result here.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `IntToBin2`. Zero returns 32 bits instead of the otherwise plausible `00000000`.
+
 <small>Created 2026-07-15</small>

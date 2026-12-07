@@ -77,4 +77,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`DATA_Order`](DATA_Order.md) is the independent header dataset.
 - [`DATA_OrderLineConsignee`](DATA_OrderLineConsignee.md) represents line-level allocation rows.
 
+### Additional AI Info
+
+The worked record uses `Code`, `OrderNo`, `ShipToName`. Before generating the same field access on `DATA_OrderConsignee`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

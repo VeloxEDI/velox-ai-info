@@ -76,4 +76,8 @@ This page documents a known product/importer defect so technical users and AI ag
 - [`Intf_ASN`](./Intf_ASN.md) — supported module identifier with its paired String code.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — rejects names absent from the numeric Velox tag map.
 
+### Additional AI Info
+
+When choosing a companion entry for `Intf_`, consider [Intf_Order](Intf_Order.md) — identifies the Order module by its fixed Interface.Num value 1 for scripts, database references and Velox numeric tags.
+
 <small>Created 2026-07-15</small>

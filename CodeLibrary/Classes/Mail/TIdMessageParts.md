@@ -50,4 +50,8 @@ AttachmentEncoding defaults to `MIME` through a global encoder lookup. Unknown/u
 
 - [Indy upstream: `IdMessageParts.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - complete collection implementation.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TIdMessageParts` value, check the declarations for [TIdMessage.MessageParts](TIdMessage/Properties/MessageParts.md).
+
 <small>Created 2026-07-15</small>

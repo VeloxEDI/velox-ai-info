@@ -76,4 +76,8 @@ The link owns the cached `TvxDBCon`; callers must not free or replace it. Destro
 - [`TvxDBCon`](TvxDBCon.md) — returned module's configuration, connection and transaction behaviour.
 - [`Source`](../../Variables/Modules/Source.md) and [`Dest`](../../Variables/Modules/Dest.md) — context-dependent data definitions that can expose the inherited link collection.
 
+### Additional AI Info
+
+When choosing a companion entry for `TvxDBLink`, consider [TvxDBCon](TvxDBCon.md) — represents a Velox database-connection module and its live pooled SQL connection context.
+
 <small>Created 2026-07-15</small>

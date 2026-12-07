@@ -104,4 +104,8 @@ These are host values, not UTC values, and no timezone marker is added.
 
 The public wrapper obtains locals from the current `TvxActionMan`. It is intended for action-backed script execution. A context without a usable current action cannot supply locals and may fail rather than behaving as a context-free formatter.
 
+### Additional AI Info
+
+When binding `ProcessTags` to a destination, preserve its `String` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

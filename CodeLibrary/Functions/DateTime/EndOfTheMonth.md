@@ -65,4 +65,8 @@ Valid `TDateTime` dates do not raise.
 - [`EndOfAMonth`](EndOfAMonth.md) accepts a year/month pair.
 - [`EndOfTheDay`](EndOfTheDay.md) changes only the time boundary.
 
+### Additional AI Info
+
+For a date-range filter, compare `EndOfTheMonth` with [StartOfTheMonth](StartOfTheMonth.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

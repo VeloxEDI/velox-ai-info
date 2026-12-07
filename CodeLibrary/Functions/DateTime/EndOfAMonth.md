@@ -62,4 +62,8 @@ For an invalid month, do not depend on a particular exception class because the 
 - [`EndOfTheMonth`](EndOfTheMonth.md) derives the year and month from an existing value.
 - [`EndOfAYear`](EndOfAYear.md) returns the equivalent year boundary.
 
+### Additional AI Info
+
+For a date-range filter, compare `EndOfAMonth` with [StartOfAMonth](StartOfAMonth.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

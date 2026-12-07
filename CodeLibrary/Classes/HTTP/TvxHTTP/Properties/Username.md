@@ -51,4 +51,8 @@ Although usernames are often less sensitive than passwords, they are still accou
 - [RFC 6749 section 4.3.2: Password-grant access-token request](https://www.rfc-editor.org/rfc/rfc6749#section-4.3.2)
 - [RFC 9700 section 2.4: Resource-owner password credentials grant](https://www.rfc-editor.org/rfc/rfc9700#section-2.4)
 
+### Additional AI Info
+
+Use `Http.Username` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `Username` on `TvxDBCon`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -56,4 +56,8 @@ The getter returns the private password field unchanged. The setter also stores 
 - [`Username`](Username.md), [`Hostname`](Hostname.md) and [`Database`](Database.md) — associated connection identity/endpoint fields.
 - [`TvxDBCon`](../../TvxDBCon.md) — connection and pooling behaviour.
 
+### Additional AI Info
+
+Use `DBCon.PasswordEncrypted` with the `TvxDBCon` receiver illustrated here. The example accesses it through [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

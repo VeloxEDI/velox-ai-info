@@ -90,4 +90,8 @@ Reads the machine's system-default locale and allocates a result string. No inpu
 - [`vxFormatCurr`](vxFormatCurr.md) formats four-decimal fixed-point currency values.
 - [`vxFormat`](vxFormat.md) formats several open-array arguments with `%` specifiers.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `vxFormatFloat`. Negative and zero appearance comes from section selection; it is not automatically a leading minus in a custom negative section.
+
 <small>Created 2026-07-15</small>

@@ -28,3 +28,7 @@ If no rule matches, the log highlights that the file was not routed. Check the r
 5. Verify the first-match result and final name/path with sanitised files.
 
 Only the first matching route copies. In Test Run the router evaluates the logic but suppresses its normal copy, so use log/formula evidence and a controlled live test before activation. A formula error or missing source/destination can fail/cancel the step. Route destinations use the service identity and can overwrite/collide according to File Connection naming behaviour. See [route/command overview](../file-routing-and-commands.md) and [File Connection naming](../../connections/file/paths-masks-and-naming.md).
+
+## Additional AI Info
+
+Test two overlapping predicates with one sample file. Record the first matching rule and its destination. When the Flow is in Test Run, report that destination as the predicted copy location. To establish an actual copy, check for the file produced by an execution that performs the copy.

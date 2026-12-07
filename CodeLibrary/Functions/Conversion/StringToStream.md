@@ -84,4 +84,8 @@ Overwrites bytes from position zero, can extend the stream and changes position.
 - [`StreamToStringUTF8`](StreamToStringUTF8.md) decodes explicit UTF-8.
 - [`BytesToStream`](BytesToStream.md) clears a memory stream before writing bytes.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `StringToStream`. Invalid UTF-16 surrogate input follows the current Windows UTF-8 encoder's permissive conversion path; this function is not a Unicode-validity test.
+
 <small>Created 2026-07-15</small>

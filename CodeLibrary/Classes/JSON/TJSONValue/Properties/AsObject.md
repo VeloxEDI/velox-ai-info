@@ -46,4 +46,8 @@ Arrays, Strings, numbers, Booleans and null nodes raise `EInvalidCast`. Check [`
 
 Use [`AsText`](AsText.md) when either structured kind is acceptable, or [`AsArray`](AsArray.md) for an array-only view.
 
+### Additional AI Info
+
+Read `TJSONValue.AsObject` from the current object. If a script needs to change it, trace the operation that produces the value. Use [TJSONObject](../../TJSONObject.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

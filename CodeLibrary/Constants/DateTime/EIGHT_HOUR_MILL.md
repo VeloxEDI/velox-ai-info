@@ -44,4 +44,8 @@ The constant itself fits `LongInt`, but repeated multiplication or accumulation 
 - [ONE_HOUR_MILLI](ONE_HOUR_MILLI.md) - base one-hour value.
 - [MSecPerDay](MSecPerDay.md) - nominal 24-hour millisecond day.
 
+### Additional AI Info
+
+When choosing a companion entry for `EIGHT_HOUR_MILL`, consider [IncHour](../../Functions/DateTime/IncHour.md) — adds a signed count of whole hours to a `TDateTime` through DateUtils timestamp arithmetic.
+
 <small>Created 2026-07-15</small>

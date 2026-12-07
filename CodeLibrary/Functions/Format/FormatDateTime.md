@@ -91,4 +91,8 @@ For the difference between locale-sensitive separators and quoted literals, see 
 - [`vxFormatDateTime`](vxFormatDateTime.md) is the underlying Velox wrapper.
 - [`SQLDateTime`](SQLDateTime.md) applies the wrapper with a fixed legacy SQL mask.
 
+### Additional AI Info
+
+When choosing a companion entry for `FormatDateTime`, consider [FormatDateTime](../DateTime/FormatDateTime.md) — formatDateTime formats a TDateTime with Velox format tokens using a fresh snapshot of the Windows system-default locale.
+
 <small>Created 2026-07-15</small>

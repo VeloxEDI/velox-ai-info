@@ -35,4 +35,8 @@ Use `TaxInclusive` when you know the price before tax and need the total includi
 
 Use [TaxAmount](TaxAmount.md) for the tax component. The result is unrounded. Apply the rounding rule required by the destination field.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aValue`, `aTaxRate` when checking `TaxInclusive`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

@@ -80,3 +80,7 @@ Before sending JSON to a strict API, signature process or security-sensitive con
 ## Further reading
 
 - [RFC 8259: The JavaScript Object Notation data interchange format](https://www.rfc-editor.org/rfc/rfc8259)
+
+## Additional AI Info
+
+Choose Json for named members and JsonArray for a sequence. When inspecting an optional property, check how the selected accessor handles a missing name before using it as an existence test.

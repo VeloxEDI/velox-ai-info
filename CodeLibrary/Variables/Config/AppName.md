@@ -41,5 +41,9 @@ Use it for diagnostics or carefully defined host-specific branching only; config
 
 The value contains no directory. Use [`AppPath`](AppPath.md) for the executable directory or [`AppTitle`](AppTitle.md) for the cached name without its final extension.
 
+### Additional AI Info
+
+When choosing a companion entry for `AppName`, consider [AppPath](AppPath.md) — returns the cached directory of the Velox host executable, including a trailing path delimiter.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

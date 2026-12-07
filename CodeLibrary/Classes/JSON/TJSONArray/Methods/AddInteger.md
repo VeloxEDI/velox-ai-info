@@ -46,4 +46,8 @@ The array-specific importer exposes no Int64 adder, so this method's direct inpu
 
 - [RFC 8259 section 6: Numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6)
 
+### Additional AI Info
+
+Resolve `AddInteger` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddInteger` on `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

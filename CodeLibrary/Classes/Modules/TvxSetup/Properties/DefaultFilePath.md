@@ -50,4 +50,8 @@ Avoid assigning user-controlled or relative paths without canonical path-contain
 
 The setter retains an empty string unchanged. For any nonempty value it applies `IncludeTrailingPathDelimiter`, adding a missing final separator. It does not expand environment variables/tags, canonicalise the path, create a directory, check access or save setup.
 
+### Additional AI Info
+
+Use `Setup.DefaultFilePath` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

@@ -85,4 +85,8 @@ Prefer `Intf_City` over the literal `27`. The name preserves the reference-categ
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — expands the supported numeric tag name.
 
+### Additional AI Info
+
+When binding the selected interface, check whether the destination expects a number or text. Use `Intf_City` for the numeric key and [Intf_City_String](Intf_City_String.md) for the text value. Match the field to `Interface.Num = 27`.
+
 <small>Created 2026-07-15</small>

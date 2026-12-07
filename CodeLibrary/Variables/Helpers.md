@@ -29,4 +29,8 @@ Use a helper when a script needs a list, a document or access to the current req
 | Call an HTTP endpoint | [Http](Helpers/Http.md) | Check the response before using its content. |
 | Work with the current email or API call | [Email](Helpers/Email.md), [Request](Helpers/Request.md), [Response](Helpers/Response.md) | Check that the helper is available in this event. |
 
+## Additional AI Info
+
+For text lists, trace the individual script that owns List. For JSON, trace all action scripts that share the helper before clearing it. Select the helper only after deciding whether another event should see the accumulated values.
+
 <small>Created 2026-07-19</small>

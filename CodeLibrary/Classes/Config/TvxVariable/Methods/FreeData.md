@@ -37,4 +37,8 @@ The dataset returned earlier is a borrowed raw object reference. Callers use it 
 
 Dataset destruction may close data and release resources synchronously. The variable destructor also calls FreeData, so scripts must not own/free list- or group-owned variables.
 
+### Additional AI Info
+
+Generate `TvxVariable.FreeData` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

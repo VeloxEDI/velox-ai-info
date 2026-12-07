@@ -78,4 +78,8 @@ No match returns zero.
 - [`MonthNoFromLongName`](MonthNoFromLongName.md) searches the long-month-name array.
 - [`MonthOf`](MonthOf.md) extracts a numeric month from `TDateTime`.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `MonthNoFromShortName`. Zero is an explicit no-match sentinel, not January.
+
 <small>Created 2026-07-15</small>

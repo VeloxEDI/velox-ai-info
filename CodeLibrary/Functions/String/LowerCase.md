@@ -57,4 +57,8 @@ The ordinary public `String` path is therefore deterministic for ASCII identifie
 
 Case conversion alone is not a safe canonicalisation for security identifiers or language-neutral equality: Unicode case folding can change length and has locale-specific rules that neither the normal ASCII branch nor a simple Windows lowercasing call fully represents.
 
+### Additional AI Info
+
+For a worked use of `LowerCase` inside another operation, see the example for [TvxHTTPResponse.ContentType](../../Classes/HTTP/TvxHTTPResponse/Properties/ContentType.md).
+
 <small>Created 2026-07-15</small>

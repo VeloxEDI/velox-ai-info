@@ -108,4 +108,8 @@ Ordinary tokens use the local settings record and avoid races on mutable global 
 - [`SQLDateTimeString`](SQLDateTimeString.md) adds a zero-to-`NULL` branch and SQL quotes.
 - [`EncodeDateTime`](../DateTime/EncodeDateTime.md) constructs a checked value from individual fields.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `vxFormatDateTime`. An empty pattern follows composite `c` behavior rather than always returning an empty string.
+
 <small>Created 2026-07-15</small>

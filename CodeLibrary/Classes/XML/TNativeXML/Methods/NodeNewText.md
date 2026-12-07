@@ -56,4 +56,8 @@ Assigning `Value` on an element uses NativeXML's text-node model; later child ad
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream text-node factory implementation lineage.
 - [W3C XML character data](https://www.w3.org/TR/xml/#syntax) - element content and escaped character rules.
 
+### Additional AI Info
+
+Use `SampleXml.NodeNewText` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
+
 <small>Created 2026-07-15</small>

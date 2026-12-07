@@ -64,4 +64,8 @@ Velox computes `Trim(aString) + aSeparator`, then scans from position 1. Non-sep
 - [`StringToToken`](StringToToken.md) - tokenises using a separator set into a `TStringList`.
 - [`ProperCase`](ProperCase.md) - uses this exact splitter with an ordinary-space separator.
 
+### Additional AI Info
+
+Pass writable script variables for `aStrings` (`TStringArray`) when calling `SplitString`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

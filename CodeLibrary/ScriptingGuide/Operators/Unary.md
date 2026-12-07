@@ -97,3 +97,7 @@ It does not implement the general Velox rule that `@` can take the address of an
 - `Arithmetic (Math)` — binary numeric operations and fixed-width behaviour.
 - `Boolean` — binary logical and bitwise operations.
 - `Relational (Comparison)` — parenthesise a comparison when applying Boolean `not`.
+
+## Additional AI Info
+
+Record the operand type before choosing an operator. A bitwise complement of an integer and a Boolean negation produce different kinds of result.

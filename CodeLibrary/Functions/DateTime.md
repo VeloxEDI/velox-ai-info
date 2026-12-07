@@ -40,3 +40,7 @@ That model has practical consequences:
 Several entries are direct bindings to the 37.0 runtime installed with the product, while `DateUTC` and the script-level `DateTimeToUnix` have Velox implementations. Similar names therefore do not prove identical overloads or error behaviour.
 
 Formatting entries can observe process-wide locale settings. Clock entries observe the Windows host clock. Pure component and arithmetic entries neither attach timezone information nor compensate for daylight-saving transitions. Validate calendar fields before calling low-level routines that index date tables; not every Velox helper performs its own range check.
+
+## Additional AI Info
+
+For date components, identify the period being counted. For differences, decide whether the result needs whole units or a fractional span. For a timestamp crossing systems, determine which input and output times are UTC.

@@ -68,4 +68,8 @@ It converts the value to a timestamp, then calculates `(TimeStamp.Date - 1) mod 
 - [`DecodeDateWeek`](DecodeDateWeek.md) returns ISO week-year, week and this weekday convention together.
 - [`DecodeDayOfWeekInMonth`](DecodeDayOfWeekInMonth.md) returns the weekday occurrence within a calendar month.
 
+### Additional AI Info
+
+Before mapping `DayOfTheWeek`, establish which period the receiver counts from. Compare [DayOf](DayOf.md) with this entry using a timestamp just after a week boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

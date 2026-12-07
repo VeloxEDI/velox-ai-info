@@ -67,3 +67,7 @@ The compiler reports unknown identifiers, parameter-count mismatches and type mi
 - **Types** — registered parameter and result types.
 - **Testing values** — safe Variant inputs.
 - **Compilation errors** — call-site diagnostics.
+
+## Additional AI Info
+
+At a call site, count the individual names in grouped parameters. For a var argument, use writable storage of the declared type and inspect it after the call.

@@ -43,4 +43,8 @@ This is keep-first behavior, not replacement. The existing string/object pair re
 
 Equality uses current case/locale comparison. When `Sorted=False`, the policy is not consulted and duplicates can be appended. It does not remove duplicates already present or repair a list whose physical order was broken.
 
+### Additional AI Info
+
+Choose `dupIgnore` by the meaning of its [TDuplicates](../../Types/Enumerations/TDuplicates.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TStringList.Duplicates](../../Classes/Lists/TStringList/Properties/Duplicates.md).
+
 <small>Created 2026-07-15</small>

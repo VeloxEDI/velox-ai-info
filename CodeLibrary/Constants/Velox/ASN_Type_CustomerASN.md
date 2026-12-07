@@ -41,4 +41,8 @@ Deprecation concerns the symbol name, not the Customer ASN business concept. Mig
 
 Reading either alias is side-effect free.
 
+### Additional AI Info
+
+When choosing a companion entry for `ASN_Type_CustomerASN`, consider [Type_CustomerASN](Type_CustomerASN.md) — identifies canonical Velox ASN type 1 for an ASN in the customer-direction vocabulary.
+
 <small>Created 2026-07-15</small>

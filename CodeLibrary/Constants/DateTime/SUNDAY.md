@@ -37,4 +37,8 @@ This is the most obvious numbering trap: SysUtils [`DayOfWeek`](../../Functions/
 
 The constant does not define week boundaries for reporting, fiscal periods or locale display. State the numbering convention at every external/configuration boundary.
 
+### Additional AI Info
+
+Before comparing a weekday result with `SUNDAY`, check the numbering used by [DayOfWeek](../../Functions/DateTime/DayOfWeek.md) and [DayOfTheWeek](../../Functions/DateTime/DayOfTheWeek.md). Use a known Sunday and Monday to check the selected convention.
+
 <small>Created 2026-07-15</small>

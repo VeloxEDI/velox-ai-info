@@ -40,4 +40,8 @@ The configured folder text comes from startup. When it is rooted, the function u
 - [Microsoft: SHGetFolderPath](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpatha)
 - [Microsoft: CSIDL_COMMON_APPDATA](https://learn.microsoft.com/en-us/windows/win32/shell/csidl)
 
+### Additional AI Info
+
+Resolve `GetCommonAppDataFolder` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>

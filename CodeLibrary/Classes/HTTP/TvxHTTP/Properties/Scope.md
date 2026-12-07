@@ -53,4 +53,8 @@ Writing the property does not invalidate a retained access token. The existing t
 - [RFC 6749 section 3.3: Access-token scope](https://www.rfc-editor.org/rfc/rfc6749#section-3.3)
 - [RFC 6749 section 10.8: Request confidentiality](https://www.rfc-editor.org/rfc/rfc6749#section-10.8)
 
+### Additional AI Info
+
+Use `Http.Scope` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

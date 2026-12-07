@@ -65,4 +65,8 @@ No state is changed. The Windows UTC clock is an observable external input.
 - [`Date`](Date.md) returns the current local date.
 - [`DateTimeToUnix`](DateTimeToUnix.md) converts an already prepared date/time value to epoch seconds without timezone conversion.
 
+### Additional AI Info
+
+When choosing a companion entry for `DateUTC`, consider [Date](Date.md) — returns the current local calendar date as a TDateTime value at midnight.
+
 <small>Created 2026-07-15</small>

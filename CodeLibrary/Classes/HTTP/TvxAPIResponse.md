@@ -103,4 +103,8 @@ Stream assignment can transfer ownership and free a previously assigned stream. 
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 - [RFC 6265: HTTP State Management Mechanism](https://www.rfc-editor.org/rfc/rfc6265)
 
+### Additional AI Info
+
+Set response values on the response supplied to this API event. When testing the endpoint, check the actual status, headers or response body visible to the caller. To find where a script receives or passes a `TvxAPIResponse` value, check the declarations for [Response](../../Variables/Helpers/Response.md), [TvxActionMan.Response](../Modules/TvxActionMan/Properties/Response.md).
+
 <small>Created 2026-07-15</small>

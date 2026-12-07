@@ -77,4 +77,8 @@ Ordinary out-of-range `Word` fields return `False` rather than raising.
 - [`IsValidTime`](IsValidTime.md) implements the time half and documents 24:00.
 - [`InvalidDateTimeError`](InvalidDateTimeError.md) always raises the general conversion error.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AYear`, `AMonth`, `ADay`, `AHour`, `AMinute`, `ASecond`, `AMilliSecond` when checking `IsValidDateTime`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

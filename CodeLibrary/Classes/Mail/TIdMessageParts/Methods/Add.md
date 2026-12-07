@@ -44,4 +44,8 @@ Do not dereference the result and do not use this method as a generic factory. U
 
 - [Indy upstream: `TIdMessageParts.Add`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - explicit nil implementation and rationale comment.
 
+### Additional AI Info
+
+Resolve `Add` on `TIdMessageParts` before selecting the arguments and return type. The Code Library also has `Add` on `TIdEMailAddressList`, `TvxMappingItem`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

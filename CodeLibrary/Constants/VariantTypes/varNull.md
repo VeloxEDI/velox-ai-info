@@ -41,4 +41,8 @@ Technical mappings should test Null before conversion and choose a business outc
 
 [`VarType`](../../Functions/Variant/VarType.md) returns the raw tag without conversion. A canonical Null has no flags; mask when inspecting externally supplied representations.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varNull`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

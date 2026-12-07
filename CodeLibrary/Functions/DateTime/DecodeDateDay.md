@@ -70,4 +70,8 @@ Only `AYear` and `ADayOfYear` are changed.
 - [`DecodeDate`](DecodeDate.md) returns calendar month and day instead.
 - [`DecodeDateWeek`](DecodeDateWeek.md) uses ISO week-numbering fields.
 
+### Additional AI Info
+
+For a round-trip check, feed the components from `DecodeDateDay` into [EncodeDateDay](EncodeDateDay.md). Compare the portion of the original timestamp represented by those components.
+
 <small>Created 2026-07-15</small>

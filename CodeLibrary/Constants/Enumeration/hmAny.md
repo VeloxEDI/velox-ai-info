@@ -53,4 +53,8 @@ The request wrapper can return `hmAny` if WebBroker supplies `mtAny`, but that i
 
 - [RFC 9110 HTTP method overview](https://www.rfc-editor.org/rfc/rfc9110#section-9.1).
 
+### Additional AI Info
+
+Choose `hmAny` by the meaning of its [TvxHTTPMethod](../../Types/Enumerations/TvxHTTPMethod.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxAPIRequest.HTTPMethod](../../Classes/HTTP/TvxAPIRequest/Properties/HTTPMethod.md).
+
 <small>Created 2026-07-15</small>

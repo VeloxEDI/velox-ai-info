@@ -41,4 +41,8 @@ Count includes configured variable child objects regardless of whether their cur
 
 Check the dynamic group reference before reading it, keep count/index use local and short-lived, and do not use it as a durable configuration version.
 
+### Additional AI Info
+
+Read `TvxVariableGroup.VariableCount` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

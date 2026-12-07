@@ -39,4 +39,8 @@ The normal setter accepts Warning only over NotSet or OK. Any current ordinal 2-
 
 Record what was degraded, the affected transaction/data, whether output is complete, and what follow-up is required. A warning is not a generic exception sink and does not imply rollback or retry safety. Do not rank by ordinal: Test and Highlight are numerically higher for declaration reasons, not severity.
 
+### Additional AI Info
+
+Choose `flsWarning` by the meaning of its [TvxLogStatusType](../../Types/Enumerations/TvxLogStatusType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxLog.StatusType](../../Classes/Modules/TvxLog/Properties/StatusType.md), [TvxLog.RowStatusType](../../Classes/Modules/TvxLog/Properties/RowStatusType.md).
+
 <small>Created 2026-07-15</small>

@@ -72,4 +72,8 @@ Use this routine only when the receiving field and subsequent calculations prese
 - [`StrToInt64`](StrToInt64.md) parses signed 64-bit values.
 - [`UInt64ToStr`](UInt64ToStr.md) formats an unsigned value back to decimal text.
 
+### Additional AI Info
+
+When an input can be malformed, decide how the destination should represent it. [StrToUInt64Def](StrToUInt64Def.md) lets the script supply a fallback. A fallback that is also a valid result can hide a rejected input.
+
 <small>Created 2026-07-15</small>

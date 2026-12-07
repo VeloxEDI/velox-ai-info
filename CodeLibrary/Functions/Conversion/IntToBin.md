@@ -68,4 +68,8 @@ While `v > 0`, it tests the low bit, writes `1` at result index `d` when set, de
 
 None outside local/result string allocation.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `IntToBin`. Negative widths are not a supported contract; behaviour depends on the underlying string allocation path. Reject them before calling.
+
 <small>Created 2026-07-15</small>

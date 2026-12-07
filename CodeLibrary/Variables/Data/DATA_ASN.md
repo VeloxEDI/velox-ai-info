@@ -74,4 +74,8 @@ The friendly suffix communicates intended use only. It does not validate record 
 - [`DATA_ASNIN`](DATA_ASNIN.md) is the exact alias.
 - [`DATA_ASNConsignee`](DATA_ASNConsignee.md), [`DATA_ASNPackage`](DATA_ASNPackage.md) and [`DATA_ASNLine`](DATA_ASNLine.md) are distinct child working datasets.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_ASN`, include [DATA_ASNIN](DATA_ASNIN.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

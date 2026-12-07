@@ -104,4 +104,8 @@ Because `lpApplicationName=nil`, the executable token must be unambiguous and qu
 - [Microsoft Learn: `WaitForSingleObject`](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)
 - [Microsoft Learn: `GetExitCodeProcess`](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess)
 
+### Additional AI Info
+
+When choosing a companion entry for `ExecCmdLineAndWait`, consider [ExecCmdLine](ExecCmdLine.md) — starts a hidden Windows process from one CreateProcess command line and returns immediately with the creation result.
+
 <small>Created 2026-07-15</small>

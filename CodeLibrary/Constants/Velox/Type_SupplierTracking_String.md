@@ -89,4 +89,8 @@ Use the constant to make configuration intent explicit, then validate the surrou
 - [`GetTrackingTypeCode`](../../Functions/Velox/GetTrackingTypeCode.md) converts a supported tracking number to text.
 - [`Tracking_Delivered`](./Tracking_Delivered.md), [`Tracking_Updated`](./Tracking_Updated.md) and [`Tracking_Cancelled`](./Tracking_Cancelled.md) are separate tracking lifecycle values.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use [Type_SupplierTracking](Type_SupplierTracking.md) for the numeric key and `Type_SupplierTracking_String` for the text value.
+
 <small>Created 2026-07-15</small>

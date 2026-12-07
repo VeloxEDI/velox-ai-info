@@ -45,4 +45,8 @@ All four date types also occur in Velox [`IsNumericType`](IsNumericType.md), so 
 
 The field/dataset remains externally owned and unsynchronised.
 
+### Additional AI Info
+
+Use `Field.IsDateType` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

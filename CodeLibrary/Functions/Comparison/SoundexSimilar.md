@@ -79,4 +79,8 @@ None. Two temporary result strings are allocated.
 - [`SoundexCompare`](SoundexCompare.md) returns the code ordering.
 - [`ResemblesText`](ResemblesText.md) normally uses four-character Soundex through a configurable procedure.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AText`, `AOther` when checking `SoundexSimilar`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

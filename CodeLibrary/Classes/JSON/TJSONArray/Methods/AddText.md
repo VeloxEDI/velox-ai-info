@@ -51,4 +51,8 @@ Cloning preserves implementation quirks in the source structure. In particular, 
 
 - [RFC 8259 sections 4 and 5: Structured values](https://www.rfc-editor.org/rfc/rfc8259#section-4)
 
+### Additional AI Info
+
+Resolve `AddText` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddText` on `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

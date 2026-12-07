@@ -73,4 +73,8 @@ Use this routine when the required rule is an encoded fixed day offset. For a bu
 - [`IncHour`](IncHour.md) is the next routine in the implementation chain.
 - [`IncWeek`](IncWeek.md) provides a related date/time operation.
 
+### Additional AI Info
+
+For a worked use of `IncDay` inside another operation, see the example for [DaysPerWeek](../../Constants/DateTime/DaysPerWeek.md).
+
 <small>Created 2026-07-15</small>

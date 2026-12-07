@@ -69,4 +69,8 @@ Because slash/backslash/colon are replaced under the default safe-name policy, d
 - [`FileSaveName`](../Properties/FileSaveName.md) and [`FileSavePath`](../Properties/FileSavePath.md) — native generated output values.
 - [`TvxFileCon`](../../TvxFileCon.md) — reset, ownership and side-effect model.
 
+### Additional AI Info
+
+Use `FileCon.ProcessFileName` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

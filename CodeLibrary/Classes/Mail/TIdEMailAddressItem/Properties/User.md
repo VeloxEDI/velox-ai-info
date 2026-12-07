@@ -64,4 +64,8 @@ No network or mailbox I/O occurs.
 - [RFC 5322 section 3.4.1](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4.1) - normative local-part grammar not enforced here.
 - [RFC 6532](https://www.rfc-editor.org/rfc/rfc6532.html) - internationalized local-part/header context.
 
+### Additional AI Info
+
+Bind `User` to the `TIdEMailAddressItem` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

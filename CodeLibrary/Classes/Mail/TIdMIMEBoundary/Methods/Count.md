@@ -40,4 +40,8 @@ Use `Count > 0` to determine whether [`Boundary`](../Properties/Boundary.md) rep
 
 The method deliberately does not compare the parallel parent-part list. If an earlier partial failure or unsafe concurrent mutation desynchronized the two lists, `Count` reports only the boundary side and does not detect or repair the mismatch.
 
+### Additional AI Info
+
+Resolve `Count` on `TIdMIMEBoundary` before selecting the arguments and return type. The Code Library also has `Count` on `TFields`, `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

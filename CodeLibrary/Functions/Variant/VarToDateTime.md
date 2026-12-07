@@ -73,4 +73,8 @@ It avoids a locale-dependent date literal.
 - [`VarIsNull`](VarIsNull.md) lets a script define its own Null rule before conversion.
 - Date/time conversion functions provide alternatives when the input format is known and should not depend on Variant coercion.
 
+### Additional AI Info
+
+When choosing a companion entry for `VarToDateTime`, consider [VarIsNull](VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
+
 <small>Created 2026-07-15</small>

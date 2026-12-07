@@ -42,4 +42,8 @@ A millennium is not a fixed number of days or seconds because leap-year rules ap
 - [YearsPerCentury](YearsPerCentury.md) - 100-year unit ratio.
 - [YearsPerDecade](YearsPerDecade.md) - ten-year unit ratio.
 
+### Additional AI Info
+
+When choosing a companion entry for `YearsPerMillennium`, consider [YearsPerCentury](YearsPerCentury.md) — defines the exact unit ratio of 100 years per century without imposing century numbering or boundary conventions.
+
 <small>Created 2026-07-15</small>

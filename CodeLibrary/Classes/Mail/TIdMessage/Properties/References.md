@@ -72,4 +72,8 @@ It must be combined with a new unique MsgId for the reply.
 - [Indy upstream: `TIdMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - direct References parsing, clearing and generation.
 - [RFC 5322 section 3.6.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.4) - reply-thread semantics and construction rules.
 
+### Additional AI Info
+
+Use `Msg.References` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

@@ -43,4 +43,8 @@ Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`.
 
 - [RFC 9110 section 7.1: Determining the target resource](https://www.rfc-editor.org/rfc/rfc9110#section-7.1)
 
+### Additional AI Info
+
+Read `TvxAPIRequest.ScriptName` from the current object. If a script needs to change it, trace the operation that produces the value. [Request](../../../../Variables/Helpers/Request.md) supplies a `TvxAPIRequest` in its documented event context.
+
 <small>Created 2026-07-15</small>

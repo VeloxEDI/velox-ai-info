@@ -77,4 +77,8 @@ Referencing `Same` does not raise. Invalid numeric conversion can fail before a 
 - [`SameValue`](../../Functions/Comparison/SameValue.md) returns the equality branch as a Boolean.
 - [`SameValueEpsilon`](../../Functions/Comparison/SameValueEpsilon.md) accepts an explicit tolerance.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `Same`. Passing epsilon zero selects Velox's calculated default rather than exact numeric equality.
+
 <small>Created 2026-07-15</small>

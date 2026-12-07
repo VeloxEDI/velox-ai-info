@@ -43,4 +43,8 @@ This convenience loses information: valid zero, null, malformed text, incompatib
 
 The writer is **not** a defaulting writer. It is the exact strict `AsDouble` writer: `FloatToStr` uses current global locale settings, then the concrete value class parses/stores that text or raises. The getter and setter are therefore asymmetric.
 
+### Additional AI Info
+
+Bind `AsFloat0` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsFloat0` on `TvxField`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -50,4 +50,8 @@ An exception from `OnChanging` occurs before sorting. An exception from `OnChang
 
 Average runtime is O(n log n), worst case depends on partition behavior, and the implementation sorts the backing array in place. Locale-aware comparison cost grows with String length.
 
+### Additional AI Info
+
+Generate `TStringList.Sort` as a procedure call. Check its effect on the object or destination before using it as evidence of success. [Sql](../../../../Variables/Helpers/Sql.md) supplies a `TStringList` in its documented event context.
+
 <small>Created 2026-07-15</small>

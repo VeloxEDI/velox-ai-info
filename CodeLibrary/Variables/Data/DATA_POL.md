@@ -79,4 +79,8 @@ The object is constructed once with diagnostic dataset name `DATA_OrderLine`; lo
 - [`DATA_OrderLine`](DATA_OrderLine.md) is the primary name for this exact object.
 - [`DATA_PO`](DATA_PO.md) is a header alias and therefore a different runtime object.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_POL`, include [DATA_OrderLine](DATA_OrderLine.md) and [DATA_SOL](DATA_SOL.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

@@ -44,4 +44,8 @@ Use `fmCreate` with `TFileStream.Create` when you want a new file or intend to r
 
 The stream has exclusive access until you free it. Use a `try..finally` block to release it. Use [fmOpenWrite](fmOpenWrite.md) to open an existing file for writing while preserving its contents, or [fmOpenReadWrite](fmOpenReadWrite.md) for both reading and writing.
 
+### Additional AI Info
+
+When opening a file with `fmCreate`, specify whether the task needs to create, read or update existing contents and whether another process needs access. Match both choices to the [stream constructor](../../Classes/Stream/TFileStream/Methods/Create.md).
+
 <small>Created 2026-07-15</small>

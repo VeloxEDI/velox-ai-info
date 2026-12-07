@@ -56,4 +56,8 @@ The least element. Duplicate minima do not change the result and no index is ret
 - [`MaxIntValue`](MaxIntValue.md) returns the largest array element.
 - [`Low`](Low.md) returns an index or type minimum rather than an array value minimum.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `MinIntValue`. An empty array is invalid. Never pass an empty array.
+
 <small>Created 2026-07-15</small>

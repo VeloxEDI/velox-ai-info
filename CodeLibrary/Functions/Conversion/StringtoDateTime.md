@@ -99,4 +99,8 @@ No persistent state is changed. The result can depend on system locale, current 
 - [`vxStringtoDateTime`](vxStringtoDateTime.md) exposes the underlying parser directly.
 - [`vxStringtoTime`](vxStringtoTime.md) parses a time using Velox's configured format handling.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `StringtoDateTime`. Invalid numeric fields, incomplete dates and failed `TryEncodeDateTime` normally return `0.0` rather than raising.
+
 <small>Created 2026-07-15</small>

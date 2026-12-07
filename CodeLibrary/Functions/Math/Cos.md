@@ -68,4 +68,8 @@ Avoid recomputing the same invariant angle inside a high-volume record loop when
 - [`Sin`](Sin.md) returns the sine of a radian angle.
 - [`Pi`](Pi.md) supplies the circle constant used for angle conversion.
 
+### Additional AI Info
+
+When choosing a companion entry for `Cos`, consider [Sin](Sin.md) — returns the sine of an Extended angle expressed in radians.
+
 <small>Created 2026-07-15</small>

@@ -50,4 +50,8 @@ The operation has no side effect. Cost is normally constant for the hidden NodeC
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - `IsEmpty`, node-count and virtual-value implementation.
 - [W3C XML empty-element tags](https://www.w3.org/TR/xml/#sec-starttags) - XML empty-element syntax, distinct from this API predicate.
 
+### Additional AI Info
+
+Resolve `IsEmpty` on `TXMLNode` before selecting the arguments and return type. The Code Library also has `IsEmpty` on `TNativeXML`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

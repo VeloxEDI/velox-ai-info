@@ -67,4 +67,8 @@ Velox POP/IMAP automatic attachment download ignores `mptText` parts. Generated 
 - [RFC 2045 MIME body parts](https://www.rfc-editor.org/rfc/rfc2045.html)
 - [RFC 2046 text media type](https://www.rfc-editor.org/rfc/rfc2046.html#section-4.1)
 
+### Additional AI Info
+
+Choose `mptText` by the meaning of its [TIdMessagePartType](../../Types/Enumerations/TIdMessagePartType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TIdMessagePart.PartType](../../Classes/Mail/TIdMessagePart/Methods/PartType.md).
+
 <small>Created 2026-07-15</small>

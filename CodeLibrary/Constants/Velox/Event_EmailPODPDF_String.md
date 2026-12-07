@@ -38,4 +38,8 @@ Do not localize, add whitespace or derive event tokens from display labels. The 
 
 Reading the constant is side-effect free.
 
+### Additional AI Info
+
+When binding the event type, check whether the destination expects a number or text. Use [Event_EmailPODPDF](Event_EmailPODPDF.md) for the numeric key and `Event_EmailPODPDF_String` for the text value.
+
 <small>Created 2026-07-15</small>

@@ -76,4 +76,8 @@ Ordinary out-of-range `Word` fields return `False` rather than raising.
 - [`IsValidDateTime`](IsValidDateTime.md) combines this check with `IsValidTime`.
 - [`InvalidDateTimeError`](InvalidDateTimeError.md) always raises a formatted conversion error and is not a validator.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AYear`, `AMonth`, `ADay` when checking `IsValidDate`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

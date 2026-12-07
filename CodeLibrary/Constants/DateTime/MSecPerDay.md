@@ -47,4 +47,8 @@ The value is useful for unit conversion of elapsed durations and timestamp field
 - [EIGHT_HOUR_MILL](EIGHT_HOUR_MILL.md) - nominal eight-hour millisecond interval.
 - [Int64](../../Types/DataTypes/Int64.md) - safe storage for scaled durations.
 
+### Additional AI Info
+
+When choosing a companion entry for `MSecPerDay`, consider [SecsPerDay](SecsPerDay.md) — defines a nominal 24-hour day as 86,400 seconds for explicit elapsed-unit conversion.
+
 <small>Created 2026-07-15</small>

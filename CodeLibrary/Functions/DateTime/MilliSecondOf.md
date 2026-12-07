@@ -73,4 +73,8 @@ This function is suitable for sorting, bucketing or formatting by encoded second
 - [`MilliSecondOfTheMinute`](MilliSecondOfTheMinute.md) extends this field to a zero-based index within the encoded minute.
 - [`IncMilliSecond`](IncMilliSecond.md) adjusts an encoded value by a signed millisecond count.
 
+### Additional AI Info
+
+Before mapping `MilliSecondOf`, establish which period the receiver counts from. Compare [MilliSecondOfTheYear](MilliSecondOfTheYear.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

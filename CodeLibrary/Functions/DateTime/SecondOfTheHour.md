@@ -69,4 +69,8 @@ Use `SecondOf` when only the 0-59 second component is required.
 - [`SecondOf`](SecondOf.md) returns the second component.
 - [`SecondOfTheDay`](SecondOfTheDay.md) includes the hour.
 
+### Additional AI Info
+
+Before mapping `SecondOfTheHour`, establish which period the receiver counts from. Compare [SecondOf](SecondOf.md) with this entry using a timestamp just after a hour boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

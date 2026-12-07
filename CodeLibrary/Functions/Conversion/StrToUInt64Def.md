@@ -75,4 +75,8 @@ That routine calls intrinsic `Val` with a `UInt64` destination and substitutes `
 - [`StrToInt64Def`](StrToInt64Def.md) parses the signed 64-bit range.
 - [`UIntToStr`](UIntToStr.md) formats the current script `UInt64` as decimal text.
 
+### Additional AI Info
+
+Choose a fallback that the destination can distinguish from a valid result. Use [StrToUInt64](StrToUInt64.md) when invalid input should follow the conversion-error path.
+
 <small>Created 2026-07-15</small>

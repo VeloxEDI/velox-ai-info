@@ -43,4 +43,8 @@ end;
 
 Client `SetFieldData` suppresses the normal field-change event in `dsNewValue`, but conversion/provider errors still propagate. This is low-level change-log behaviour and does not itself apply an update to a database.
 
+### Additional AI Info
+
+Bind `NewValue` to the `TField` instance used by the surrounding operation. Use [Variant](../../../../Types/DataTypes/Variant.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

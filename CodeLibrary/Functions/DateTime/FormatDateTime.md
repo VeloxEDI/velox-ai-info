@@ -86,4 +86,8 @@ The function reads the host's system-default locale. It does not modify the inpu
 - [`DateToStr`](DateToStr.md) uses the host's default short-date formatting rather than an explicit pattern.
 - [`EncodeDateTime`](EncodeDateTime.md) constructs the value used by the example.
 
+### Additional AI Info
+
+When choosing a companion entry for `FormatDateTime`, consider [DateToStr](DateToStr.md) — dateToStr formats the date portion of a TDateTime value with the process-wide Velox short-date settings.
+
 <small>Created 2026-07-15</small>

@@ -76,3 +76,7 @@ A malformed expression or non-Boolean-compatible result produces a compile-time 
 - `Boolean` — documents `and`, `or` and `xor` operand rules.
 - `Relational (Comparison)` — documents the comparisons normally used to form conditions.
 - `Testing values` — distinguishes Null, Empty, empty text, zero and `False`.
+
+## Additional AI Info
+
+Follow the false path as well as the true path. Decide whether the event should preserve its incoming value, supply a default or skip the operation.

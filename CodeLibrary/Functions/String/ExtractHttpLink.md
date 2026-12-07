@@ -67,4 +67,8 @@ Velox then iterates all matches and accepts only the first whose **captured valu
 
 Treat the result as untrusted input. Parse and validate it for the intended use before making a request, especially where server-side request forgery, local-network access or credentials are relevant.
 
+### Additional AI Info
+
+When binding `ExtractHttpLink` to a destination, preserve its `string` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

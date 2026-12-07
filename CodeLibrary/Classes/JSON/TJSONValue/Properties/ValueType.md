@@ -58,4 +58,8 @@ The numeric importer defect creates an exception to reliable script construction
 
 - [RFC 8259 section 3: JSON values](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+Read `TJSONValue.ValueType` from the current object. If a script needs to change it, trace the operation that produces the value. Use [TJSONValueType](../../../../Types/Enumerations/TJSONValueType.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

@@ -60,4 +60,8 @@ Read is the partial-count API. It does not raise merely because fewer than Count
 
 The receiving stream is borrowed and not freed. Concurrent reads/writes on the same cursor are unsafe. On an exception, some bytes and cursor movement may already have occurred depending on the descendant.
 
+### Additional AI Info
+
+Resolve `Read` on `TStream` before selecting the arguments and return type. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

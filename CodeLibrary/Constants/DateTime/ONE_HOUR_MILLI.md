@@ -42,4 +42,8 @@ Scaling large hour counts in LongInt can overflow even though the constant itsel
 - [FIVE_MINS_MILLI](FIVE_MINS_MILLI.md) - nominal five-minute value.
 - [EIGHT_HOUR_MILL](EIGHT_HOUR_MILL.md) - eight times this constant.
 
+### Additional AI Info
+
+When choosing a companion entry for `ONE_HOUR_MILLI`, consider [IncHour](../../Functions/DateTime/IncHour.md) — adds a signed count of whole hours to a `TDateTime` through DateUtils timestamp arithmetic.
+
 <small>Created 2026-07-15</small>

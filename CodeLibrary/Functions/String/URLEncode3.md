@@ -63,4 +63,8 @@ The result is assembled using repeated string concatenation, which can cause qua
 - [`URLEncode2`](URLEncode2.md) - byte-oriented variant with the narrower RFC-3986-like ASCII safe set.
 - [`URLDecode`](URLDecode.md) - Velox UTF-8 form-style decoder; it is not guaranteed to reverse arbitrary non-ASCII output from this function.
 
+### Additional AI Info
+
+When choosing a companion entry for `URLEncode3`, consider [URLEncode2](URLEncode2.md) — applies a legacy ASCII-oriented percent encoder with an RFC-3986-like safe-character set.
+
 <small>Created 2026-07-15</small>

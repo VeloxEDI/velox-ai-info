@@ -91,4 +91,8 @@ Create the destination before calling and free it in the same ownership scope. I
 - [`SaveStreamToFile`](SaveStreamToFile.md) writes a stream to a file.
 - [`StreamToBytes`](../Conversion/StreamToBytes.md) copies a memory stream into a byte array.
 
+### Additional AI Info
+
+Pass writable script variables for `aStream` (`TMemoryStream`) when calling `LoadFileToStream`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

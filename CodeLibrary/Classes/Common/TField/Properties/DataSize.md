@@ -43,4 +43,8 @@ Use `DataSize` for diagnostics that need the current field type's low-level valu
 
 Base `TField.GetDataSize` returns zero; descendants override it. Fixed-width integer fields return their native storage size, while string, byte, date/time, BCD and other descendants calculate sizes according to their buffer representation.
 
+### Additional AI Info
+
+Read `TField.DataSize` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

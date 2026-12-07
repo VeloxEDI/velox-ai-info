@@ -48,4 +48,8 @@ Native Assign copies Name.
 - [Indy upstream: `TIdMessagePart.SetContentType`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - name extraction and field storage.
 - [RFC 2045 section 5.1](https://www.rfc-editor.org/rfc/rfc2045.html#section-5.1) - MIME media-type parameter syntax.
 
+### Additional AI Info
+
+Bind `Name` to the `TIdMessagePart` instance used by the surrounding operation. The Code Library also has `Name` on `TIdEMailAddressItem`, `TJSONValue`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -57,4 +57,8 @@ This includes large hexadecimal bit patterns. Do not use TokenInt to parse ident
 
 TokenInt does not advance or otherwise intentionally mutate parser state. After a successful read, call NextToken explicitly. On conversion failure, the current token remains selected.
 
+### Additional AI Info
+
+Resolve `TokenInt` on `TParser` before selecting the arguments and return type. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

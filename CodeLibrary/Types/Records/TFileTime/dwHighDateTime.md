@@ -58,4 +58,8 @@ One increment of this field represents `2^32` FILETIME ticks, or 429.4967296 sec
 - [Microsoft FILETIME](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime) - authoritative high/low field definition.
 - [Microsoft file times](https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times) - filesystem timestamp behavior and precision.
 
+### Additional AI Info
+
+For a worked use of `dwHighDateTime` inside another operation, see the example for [dwLowDateTime](dwLowDateTime.md).
+
 <small>Created 2026-07-15</small>

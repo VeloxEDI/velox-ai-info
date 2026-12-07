@@ -81,4 +81,8 @@ The caller owns the returned dynamic-array value under normal managed-array sema
 - [`AddStringArrayToStrings`](AddStringArrayToStrings.md) — appends array values to an existing `TStringList`.
 - [`GetArrayLength`](GetArrayLength.md) — returns the number of elements in the resulting array.
 
+### Additional AI Info
+
+When choosing a companion entry for `StringsToArray`, consider [AddStringArrayToStrings](AddStringArrayToStrings.md) — appends every element of a string array to a target `TStringList` in order.
+
 <small>Created 2026-07-15</small>

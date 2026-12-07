@@ -50,4 +50,8 @@ Paths are resolved in the Velox process/service account and working-directory co
 
 - [RFC 8259 section 8.1: UTF-8 JSON](https://www.rfc-editor.org/rfc/rfc8259#section-8.1)
 
+### Additional AI Info
+
+Generate `TJSONText.LoadFromFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromFile` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -75,4 +75,8 @@ None outside local format-settings construction and temporary parsing state.
 - [`FloatToStr`](FloatToStr.md) converts in the other direction with Velox's system-locale settings.
 - `vxTryStrToFloat` reports success separately and is documented in its own later Conversion entry.
 
+### Additional AI Info
+
+Choose a fallback that the destination can distinguish from a valid result. Use [StrToFloat](StrToFloat.md) when invalid input should follow the conversion-error path.
+
 <small>Created 2026-07-15</small>

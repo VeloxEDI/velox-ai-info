@@ -75,3 +75,7 @@ No built-in timeout or iteration cap exists, so ensure some body path advances t
 - `while loop` — tests before the body and may run zero times.
 - `for loop` — counted iteration with automatic counter updates.
 - `Boolean` and `Relational (Comparison)` — build the termination condition.
+
+## Additional AI Info
+
+Check the empty-input case before entering the loop if processing even one iteration would write a record. The condition is tested after the body.

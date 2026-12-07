@@ -42,4 +42,8 @@ Use `StopAction` for an expected stop that should reach the enclosing Flow. `Log
 
 [`StopFlow`](StopFlow.md) has the same effect. Use [`CancelExecution`](CancelExecution.md) for map-only cancellation and [`LogError`](../Logging/LogError.md) when the run should fail.
 
+### Additional AI Info
+
+When choosing a companion entry for `StopAction`, consider [StopExecution](StopExecution.md) — signals flow cancellation by cancelling every view in the current map and setting the enclosing action log to flsCancelled.
+
 <small>Created 2026-07-15</small>

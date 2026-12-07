@@ -72,3 +72,7 @@ for Index := 1 to 10 do      // Correct
 - `Assignment` — writable targets, conversion and side-effect rules.
 - `Relational (Comparison)` — using `=` and `<>` to produce Boolean results.
 - `for loop` — the required loop-control assignment form.
+
+## Additional AI Info
+
+Check whether the statement starts with a writable identifier. An assignment uses :=. An equality test belongs inside an expression.

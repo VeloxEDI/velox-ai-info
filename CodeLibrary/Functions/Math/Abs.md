@@ -65,4 +65,8 @@ The operation is pure and normally does not raise for finite values, infinities 
 - [`Sqrt`](Sqrt.md) returns a principal square root rather than merely removing a sign.
 - [`Int`](Int.md) removes a fractional part by rounding toward zero.
 
+### Additional AI Info
+
+When choosing a companion entry for `Abs`, consider [Sqrt](Sqrt.md) — returns the principal square root of an Extended floating-point value.
+
 <small>Created 2026-07-15</small>

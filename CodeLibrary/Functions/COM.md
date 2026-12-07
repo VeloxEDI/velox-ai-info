@@ -49,3 +49,7 @@ All calls are synchronous. The group adds no timeout, cancellation, retry, circu
 
 - [Microsoft: The Component Object Model](https://learn.microsoft.com/en-us/windows/win32/com/the-component-object-model)
 - [Microsoft: `CoInitializeEx`](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coinitializeex)
+
+## Additional AI Info
+
+Decide whether the task needs an existing Automation instance or a newly created one. Confirm the identifier and availability under the Windows account running the script.

@@ -46,4 +46,8 @@ If the object is incompatible, insertion raises before attachment. When a Velox 
 
 The constructor is virtual. Calling it through a descendant type executes the descendant's override and can add validation or state. Prefer a collection's registered `Add` method because it constructs exactly the class the collection requires; the collection type itself is hidden from the public Code Library even though compatible visible descendants expose selected operations.
 
+### Additional AI Info
+
+Use the constructor declared for `TCollectionItem` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+
 <small>Created 2026-07-15</small>

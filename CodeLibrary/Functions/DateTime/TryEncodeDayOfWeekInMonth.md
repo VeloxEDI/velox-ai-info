@@ -77,4 +77,8 @@ May write `AValue`; no external state changes.
 - [`TryEncodeDateMonthWeek`](TryEncodeDateMonthWeek.md) uses ISO month-week ownership instead.
 - [`DecodeDayOfWeekInMonth`](DecodeDayOfWeekInMonth.md) extracts the literal occurrence.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryEncodeDayOfWeekInMonth` before using the output variable. Compare the failure contract with [EncodeDayOfWeekInMonth](EncodeDayOfWeekInMonth.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

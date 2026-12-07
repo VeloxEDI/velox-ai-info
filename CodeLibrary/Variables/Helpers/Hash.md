@@ -35,4 +35,8 @@ Use `Hash` to detect changes between two versions of the same data. Use `HashStr
 
 The current action owns the helper. Check the algorithm and input format when comparing a digest with one produced by another system. See [TvxHash](../../Classes/EncryptionHashEncode/TvxHash.md) for the available methods and properties.
 
+### Additional AI Info
+
+To reproduce a mismatch, collect the algorithm, input byte representation and required digest format. Check whether the sender hashed a file or the text decoded from it.
+
 <small>Created 2026-07-15</small>

@@ -37,4 +37,8 @@ SysUtils [`DayOfWeek`](../../Functions/DateTime/DayOfWeek.md) instead represents
 
 The value is independent of locale preferences about the first displayed day of a calendar. The source date retains its existing local/UTC interpretation.
 
+### Additional AI Info
+
+Before comparing a weekday result with `MONDAY`, check the numbering used by [DayOfWeek](../../Functions/DateTime/DayOfWeek.md) and [DayOfTheWeek](../../Functions/DateTime/DayOfTheWeek.md). Use a known Sunday and Monday to check the selected convention.
+
 <small>Created 2026-07-15</small>

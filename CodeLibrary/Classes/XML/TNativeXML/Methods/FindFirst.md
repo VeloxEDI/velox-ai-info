@@ -54,4 +54,8 @@ FindFirst performs no parsing or allocation and does not filter node types. An i
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream traversal implementation lineage.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - document information items and document order context.
 
+### Additional AI Info
+
+Use `SampleXml.FindFirst` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
+
 <small>Created 2026-07-15</small>

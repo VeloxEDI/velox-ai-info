@@ -67,4 +67,8 @@ This is modified Velox Scripting standard-function selector 4. Although the gene
 
 The result is newly constructed string data. It is not a live view into `S` and changes to a variable later do not update the earlier result.
 
+### Additional AI Info
+
+Use distinguishable sample values for `iFrom`, `iCount` when checking `Copy`. They share the `LongInt` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

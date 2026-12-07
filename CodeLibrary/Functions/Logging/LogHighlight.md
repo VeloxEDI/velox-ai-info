@@ -60,4 +60,8 @@ No immediate database or external I/O occurs. Normal allocation failures can pro
 - [`LogWarning`](LogWarning.md) changes overall status to Warning when lower.
 - [`TvxLogStatusType`](../../Types/Enumerations/TvxLogStatusType.md) includes the separate native highlight item status.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogHighlight`, consider [LogInfo](LogInfo.md) — adds a user information item to the current flow log without changing the flow's overall status.
+
 <small>Created 2026-07-15</small>

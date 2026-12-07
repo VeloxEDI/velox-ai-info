@@ -52,4 +52,8 @@ When redirects are followed, the predicate applies to the final target status. V
 - [RFC 9110 section 15.3: Successful 2xx responses](https://www.rfc-editor.org/rfc/rfc9110#section-15.3)
 - [IANA HTTP Status Code Registry](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml)
 
+### Additional AI Info
+
+Use `Response.Success` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

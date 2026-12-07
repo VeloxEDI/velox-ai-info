@@ -55,4 +55,8 @@ Use explicit Boolean names for configuration intent. When reading numeric/databa
 
 The ordinal values overlap the Velox comparison-result constants: [`Same`](../../Constants/Enumeration/Same.md) is numeric zero and [`MoreThan`](../../Constants/Enumeration/MoreThan.md) is numeric one. They are not Boolean aliases. Preserve the domain explicitly, especially when a `Variant` or external serialization no longer communicates the declared type.
 
+### Additional AI Info
+
+For a real script declaration that uses `Boolean`, start with [Zip](../../Functions/Compression/Zip.md), [IsPM](../../Functions/DateTime/IsPM.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

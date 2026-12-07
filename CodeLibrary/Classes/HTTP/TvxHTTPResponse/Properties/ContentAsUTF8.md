@@ -42,4 +42,8 @@ This local mutation does not affect the remote response. It can be useful to nor
 
 - [RFC 3629: UTF-8](https://www.rfc-editor.org/rfc/rfc3629)
 
+### Additional AI Info
+
+Use `Response.ContentAsUTF8` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). The Code Library also has `ContentAsUTF8` on `TvxHTTP`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

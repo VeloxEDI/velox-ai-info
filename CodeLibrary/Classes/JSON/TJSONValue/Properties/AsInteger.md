@@ -46,4 +46,8 @@ Writing applies [`IntToStr`](../../../../Functions/Conversion/IntToStr.md), then
 
 Null and integer zero both read as `0`; inspect [`IsNull`](IsNull.md) when they differ. For fallback-on-invalid scalar text use [`AsInteger0`](AsInteger0.md), noting its different structured-value behavior.
 
+### Additional AI Info
+
+Bind `AsInteger` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsInteger` on `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

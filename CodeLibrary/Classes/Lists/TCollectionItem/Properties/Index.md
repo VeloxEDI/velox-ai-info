@@ -45,4 +45,8 @@ Reordering is not a copy and does not transfer ownership. The collection continu
 
 Use `ID` when identity must survive ordinary reordering, and re-read `Index` only when current presentation or processing order matters. Do not persist it as a durable identifier.
 
+### Additional AI Info
+
+Bind `Index` to the `TCollectionItem` instance used by the surrounding operation. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

@@ -41,4 +41,8 @@ Use the constant instead of its deprecated alias [`ASN_Type_CustomerASN`](ASN_Ty
 
 Value 1 is not globally unique. Do not substitute order, invoice, party, POD or other type constants solely because their numbers match.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use `Type_CustomerASN` for the numeric key and [Type_CustomerASN_String](Type_CustomerASN_String.md) for the text value.
+
 <small>Created 2026-07-15</small>

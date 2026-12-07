@@ -80,4 +80,8 @@ The Velox function converts the string to `PChar`, advances until the first null
 - [`IsInteger`](IsInteger.md) accepts ASCII digits only.
 - [`Comparison`](../Comparison.md) distinguishes lexical checks from numeric comparison.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsCurrencyNumber`, consider [IsNumber](IsNumber.md) — checks a non-empty lexical number made from digits, one period and an optional leading sign.
+
 <small>Created 2026-07-15</small>

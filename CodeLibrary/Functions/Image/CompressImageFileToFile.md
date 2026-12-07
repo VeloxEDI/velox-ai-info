@@ -112,4 +112,8 @@ There is no file-size, pixel-count or dimension limit, so untrusted images can c
 - [`CompressImageStreamToFile`](CompressImageStreamToFile.md) detects source format from stream bytes.
 - [`ResizeImageFileToFile`](ResizeImageFileToFile.md) can select/convert output format from the destination extension while resizing.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aOriginalImageFile`, `aNewImageFile` when checking `CompressImageFileToFile`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

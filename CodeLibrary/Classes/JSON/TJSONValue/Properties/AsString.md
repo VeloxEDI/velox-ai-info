@@ -62,4 +62,8 @@ The operation is synchronous and unsynchronized. Use [`IsNull`](IsNull.md) befor
 
 - [RFC 8259: JSON](https://www.rfc-editor.org/rfc/rfc8259)
 
+### Additional AI Info
+
+Bind `AsString` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsString` on `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

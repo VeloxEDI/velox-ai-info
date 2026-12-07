@@ -86,4 +86,8 @@ None beyond a per-call Sqids object and temporary arrays.
 
 - [Sqids FAQ](https://sqids.org/faq) - official guidance on case-sensitive alphabets, padding, reversibility and validation.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `SqidDecodeLower`. Empty text, an out-of-alphabet character, or a token yielding zero or multiple numbers causes an exception rather than a sentinel result.
+
 <small>Created 2026-07-15</small>

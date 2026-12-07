@@ -75,4 +75,8 @@ It is a compatibility reference, not the implementation used by Velox.
 - [`StrToInt`](StrToInt.md) is limited to `LongInt` and returns `-1` on failure.
 - [`StrToUInt64`](StrToUInt64.md) parses the full unsigned 64-bit range.
 
+### Additional AI Info
+
+When an input can be malformed, decide how the destination should represent it. [StrToInt64Def](StrToInt64Def.md) lets the script supply a fallback. A fallback that is also a valid result can hide a rejected input.
+
 <small>Created 2026-07-15</small>

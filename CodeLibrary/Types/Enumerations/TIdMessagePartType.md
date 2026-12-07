@@ -69,4 +69,8 @@ The base `TIdMessagePart` returns `mptAttachment`. `TIdText` overrides it with `
 
 - [RFC 2045 MIME](https://www.rfc-editor.org/rfc/rfc2045) - MIME content and transfer structure.
 
+### Additional AI Info
+
+For a real script declaration that uses `TIdMessagePartType`, start with [TIdMessagePart.PartType](../../Classes/Mail/TIdMessagePart/Methods/PartType.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

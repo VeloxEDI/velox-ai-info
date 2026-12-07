@@ -50,4 +50,8 @@ Use a documented timezone conversion before this method when the source value re
 
 - [RFC 3339 date and time format](https://www.rfc-editor.org/rfc/rfc3339)
 
+### Additional AI Info
+
+Resolve `AddDateTime` on `TJSONText` before selecting the arguments and return type. The Code Library also has `AddDateTime` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

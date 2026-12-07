@@ -84,4 +84,8 @@ It returns equal when the absolute difference is within that inclusive boundary,
 - [`LessThanValue`](LessThanValue.md) tests the opposite default-tolerance relationship.
 - [`SameValue`](SameValue.md) tests the equal branch directly.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `MoreThanValue`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

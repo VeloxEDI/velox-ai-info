@@ -69,4 +69,8 @@ The constant only selects configuration. Token acquisition occurs on authenticat
 - [Microsoft identity platform client-credentials flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow) - application-token and `.default` behavior.
 - [RFC 6749: OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) - protocol framework.
 
+### Additional AI Info
+
+Choose `fatMicrosoftOAuth` by the meaning of its [TvxAuthType](../../Types/Enumerations/TvxAuthType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md).
+
 <small>Created 2026-07-15</small>

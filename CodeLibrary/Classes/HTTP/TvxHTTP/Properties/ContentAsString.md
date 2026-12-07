@@ -47,4 +47,8 @@ The body follows the one-shot and pre-terminal-retention rules documented under 
 - [`StringToStream`](../../../../Functions/Conversion/StringToStream.md) matches the UTF-8 write terminal.
 - [`StreamToString`](../../../../Functions/Conversion/StreamToString.md) documents the same BOM-selection and ANSI-fallback read terminal.
 
+### Additional AI Info
+
+Use `Http.ContentAsString` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `ContentAsString` on `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -65,4 +65,8 @@ Its setter does not validate the HTTP range, registered meaning or consistency w
 
 - [IANA: HTTP Status Code Registry](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml)
 
+### Additional AI Info
+
+Use `Action.RESTClientErrorResult` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md).
+
 <small>Created 2026-07-15</small>

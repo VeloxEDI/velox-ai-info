@@ -44,4 +44,8 @@ The method is conversion-based rather than type-strict. A numeric String can suc
 
 Use a `TJSONValue.AsInt64`/`TJSONInteger.Value` path when the source can exceed 32-bit range; this method cannot return Int64.
 
+### Additional AI Info
+
+Resolve `OptInteger` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

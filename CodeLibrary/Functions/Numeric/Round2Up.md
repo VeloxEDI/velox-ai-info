@@ -73,4 +73,8 @@ The dot is removed and the first discarded character is inspected.
 - [`Round2`](Round2.md) uses a six-tenths arithmetic threshold.
 - [`RoundAs`](RoundAs.md) selects this function with token `ROUND2UP`.
 
+### Additional AI Info
+
+When choosing a companion entry for `Round2Up`, consider [Round2BR](Round2BR.md) — round2BR rounds at a decimal position by scaling through Double and applying Velox nearest-even Round.
+
 <small>Created 2026-07-15</small>

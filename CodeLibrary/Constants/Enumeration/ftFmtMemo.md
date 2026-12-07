@@ -41,4 +41,8 @@ Read the schema/provider documentation before interpreting the payload. Preserve
 
 For modern designs, use a documented text type plus an explicit content-format field where possible. Use [`ftMemo`](ftMemo.md) or [`ftWideMemo`](ftWideMemo.md) only when the value is plain text; use [`ftBlob`](ftBlob.md) when no text semantics are guaranteed.
 
+### Additional AI Info
+
+When generating a field definition, select `ftFmtMemo` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

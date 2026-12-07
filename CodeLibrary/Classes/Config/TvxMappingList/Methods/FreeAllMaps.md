@@ -44,4 +44,8 @@ Use [`RemoveMap`](RemoveMap.md) when only one Code needs definition metadata ref
 
 Velox locks the underlying list, iterates from index zero to the previous count, frees each object, replaces its slot with nil, clears the list and then unlocks it. The procedure returns no count or status and has no per-item exception handling.
 
+### Additional AI Info
+
+Use `Mappings.FreeAllMaps` with the `TvxMappingList` receiver illustrated here. The example accesses it through [Mappings](../../../../Variables/Config/Mappings.md).
+
 <small>Created 2026-07-15</small>

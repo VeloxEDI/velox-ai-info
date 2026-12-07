@@ -47,4 +47,8 @@ Use it for diagnostics and governed naming conventions, not as proof of machine 
 - [`GetComputerNameExFQName`](GetComputerNameExFQName.md) returns the combined name.
 - [Microsoft: GetComputerNameExW](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getcomputernameexw)
 
+### Additional AI Info
+
+When choosing a companion entry for `GetComputerNameExHostName`, consider [GetComputerNameExDomain](GetComputerNameExDomain.md) — returns the DNS domain name assigned to the local Windows computer or an empty string on failure.
+
 <small>Created 2026-07-19</small>

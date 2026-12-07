@@ -99,3 +99,7 @@ Replace the data variable with the configured name in the map.
 - **Events** — required procedure signatures.
 - **Datasets** — cursor, edit and post semantics.
 - **Testing values** — Boolean and Variant decisions.
+
+## Additional AI Info
+
+For duplicate or missing rows, follow one parent and two detail records through linked-data selection, field mapping and the record keep decision. Count rows in the saved destination as well as in the working view.

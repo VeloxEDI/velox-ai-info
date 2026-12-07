@@ -89,4 +89,8 @@ None in the function. Argument expressions may have their own side effects befor
 - [`Coalesce`](Coalesce.md) selects only Variant Null and always returns text.
 - [`IfThen`](IfThen.md) selects strings from an explicit Boolean condition.
 
+### Additional AI Info
+
+Use distinguishable sample values for `s1`, `s2` when checking `CoalesceString`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

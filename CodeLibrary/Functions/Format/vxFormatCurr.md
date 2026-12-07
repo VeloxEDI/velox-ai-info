@@ -101,4 +101,8 @@ Reads Windows locale data and allocates a string. It does not mutate `Value` or 
 - [`FormatFloat`](FormatFloat.md) is the unprefixed floating wrapper.
 - [`vxFormat`](vxFormat.md) offers the distinct `%m` general-format placeholder.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `vxFormatCurr`. An empty negative or zero section falls back to the positive section.
+
 <small>Created 2026-07-15</small>

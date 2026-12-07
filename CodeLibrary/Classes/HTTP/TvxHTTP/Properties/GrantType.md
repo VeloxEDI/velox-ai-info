@@ -65,4 +65,8 @@ Check TLS trust for the token endpoint as well as for the protected resource. Th
 - [RFC 6749 appendix B: Form encoding](https://www.rfc-editor.org/rfc/rfc6749#appendix-B)
 - [RFC 9700: OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700)
 
+### Additional AI Info
+
+Use `Http.GrantType` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

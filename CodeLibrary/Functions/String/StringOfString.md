@@ -63,4 +63,8 @@ Velox computes `C := Length(aText)`, calls `SetLength(Result, C * aCount)`, obta
 - [`DupeString`](DupeString.md) - Velox StrUtils repeated-string implementation with similar purpose.
 - [`StringOfChar`](StringOfChar.md) - specialised single-character fill.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `StringOfString`. Empty `aText` returns an empty string for any count.
+
 <small>Created 2026-07-15</small>

@@ -75,4 +75,8 @@ The bounds tests occur before indexing, so invalid positions return `False` rath
 - [`ExcludeTrailingPathDelimiter`](ExcludeTrailingPathDelimiter.md) uses it before removing a final character.
 - [`EnsureWebPathDelimiter`](EnsureWebPathDelimiter.md) addresses web-style delimiter requirements through Velox code.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `IsPathDelimiter`. An empty string or any out-of-range index returns `False`.
+
 <small>Created 2026-07-15</small>

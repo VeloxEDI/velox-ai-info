@@ -61,4 +61,8 @@ All item objects can be destroyed, descendant notifications can run and live ind
 - [`Count`](../Properties/Count.md) reports the live number of remaining items.
 - [`Delete`](Delete.md) destroys one indexed item; [`BeginUpdate`](BeginUpdate.md) explains notification batching.
 
+### Additional AI Info
+
+Generate `TCollection.Clear` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Clear` on `TIdMIMEBoundary`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -43,4 +43,8 @@ File saves can replace/truncate a destination; stream saves begin at the existin
 
 - [W3C XML](https://www.w3.org/TR/xml/) - XML syntax context; the MIDAS packet schema is product-specific.
 
+### Additional AI Info
+
+Choose `dfXML` by the meaning of its [TDataPacketFormat](../../Types/Enumerations/TDataPacketFormat.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxClientDataSet.SaveToFile](../../Classes/Data/TvxClientDataSet/Methods/SaveToFile.md), [TvxClientDataSet.SaveToStream](../../Classes/Data/TvxClientDataSet/Methods/SaveToStream.md).
+
 <small>Created 2026-07-15</small>

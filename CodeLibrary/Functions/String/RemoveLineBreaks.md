@@ -51,4 +51,8 @@ Velox performs two case-sensitive replace-all passes:
 
 The first pass matters because it removes the carriage return that belongs to a Windows line ending. The second pass handles lone line feeds.
 
+### Additional AI Info
+
+When choosing a companion entry for `RemoveLineBreaks`, consider [EncodeLineBreaks](EncodeLineBreaks.md) — replaces every CRLF pair and every remaining lone LF with an exact caller-supplied marker while leaving lone CR unchanged.
+
 <small>Created 2026-07-15</small>

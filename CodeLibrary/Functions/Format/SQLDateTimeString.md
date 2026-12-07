@@ -106,4 +106,8 @@ None beyond locale reads and string allocation. No SQL is executed.
 - [`vxFormat`](vxFormat.md) supplies the outer single-quote template.
 - [`EncodeDateTime`](../DateTime/EncodeDateTime.md) constructs a checked value for the nonzero branch.
 
+### Additional AI Info
+
+When choosing a companion entry for `SQLDateTimeString`, consider [SQLDateTime](SQLDateTime.md) — sQLDateTime formats a TDateTime as unquoted millisecond SQL date/time text, including zero as Velox's epoch.
+
 <small>Created 2026-07-15</small>

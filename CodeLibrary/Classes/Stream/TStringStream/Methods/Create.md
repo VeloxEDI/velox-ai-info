@@ -57,4 +57,8 @@ After construction, inherited Read/Write operations are raw byte operations. The
 
 The caller owns a successful result and must call Free. Allocation/encoding failures occur during construction before a usable result exists. Avoid converting unbounded text without an external size limit.
 
+### Additional AI Info
+
+Use the constructor declared for `TStringStream` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+
 <small>Created 2026-07-15</small>

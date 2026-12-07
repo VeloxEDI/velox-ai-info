@@ -45,4 +45,8 @@ The compiled modified `TField.Clear` checks whether the field's `FieldKind` is i
 
 A detached base field is not a useful script object: the implementation dereferences its dataset before it can issue the normal missing-dataset error.
 
+### Additional AI Info
+
+Generate `TField.Clear` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Clear` on `TIdMIMEBoundary`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

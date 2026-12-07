@@ -49,4 +49,8 @@ end;
 
 [`Clear`](Clear.md) removes all entries. [`Move`](Move.md) internally detaches an object before deleting its old entry. [`Objects`](../Properties/Objects.md) exposes associations.
 
+### Additional AI Info
+
+Generate `TStrings.Delete` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Delete` on `TJSONArray`, `TJSONObject`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

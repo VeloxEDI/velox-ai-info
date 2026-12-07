@@ -39,4 +39,8 @@ Changing Setup affects future helper construction only; it does not rewrite a me
 
 Treat the name as externally visible identity. Prevent header injection/control characters and unauthorised brand impersonation, and keep it consistent with [`FromEmail`](FromEmail.md) and mail-domain policy. A script write changes shared in-memory configuration for unrelated executions.
 
+### Additional AI Info
+
+Use `Setup.FromDisplayName` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

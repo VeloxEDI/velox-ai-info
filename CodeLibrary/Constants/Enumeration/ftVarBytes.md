@@ -43,4 +43,8 @@ The special branch then constructs only `SizeOf(Pointer)` bytes before calling `
 
 The enum conveys no encoding or packed structure. Null, zero-length and all-zero values are distinct. Choose [`ftBytes`](ftBytes.md) for an exact fixed-length sequence and [`ftBlob`](ftBlob.md) when size or streaming requirements exceed ordinary record-buffer use.
 
+### Additional AI Info
+
+When generating a field definition, select `ftVarBytes` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

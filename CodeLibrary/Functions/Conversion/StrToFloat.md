@@ -80,4 +80,8 @@ None outside constructing a local format-settings record and allocating temporar
 - [`StrToBool`](StrToBool.md) tries global-format floating parser as its first Boolean rule and therefore has a different locale source.
 - [`FloatToStr`](FloatToStr.md) formats a floating value using the same Velox system-locale policy.
 
+### Additional AI Info
+
+When an input can be malformed, decide how the destination should represent it. [StrToFloatDef](StrToFloatDef.md) lets the script supply a fallback. A fallback that is also a valid result can hide a rejected input.
+
 <small>Created 2026-07-15</small>

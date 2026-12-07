@@ -64,4 +64,8 @@ The source first evaluates `aOrderLineStatus = Null`, then uses a `case` over th
 
 - [`GetOrderLineStatusNum`](GetOrderLineStatusNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetOrderLineStatusCode` inside another operation, see the example for [Order_Line_New](../../Constants/Velox/Order_Line_New.md).
+
 <small>Created 2026-07-15</small>

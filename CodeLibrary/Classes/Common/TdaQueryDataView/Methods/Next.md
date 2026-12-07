@@ -44,4 +44,8 @@ The hidden base is an empty stub. `TdaSQLQueryDataView.Next` first calls `Record
 
 The terminal dataset resolves pending edits before movement, sends scroll events and sets EOF after moving beyond the last record. Calling at EOF still performs browse-mode/event logic; SQL primary-key capture occurs before the attempted move.
 
+### Additional AI Info
+
+Use `View.Next` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

@@ -60,4 +60,8 @@ Copy(AText, Length(AText) + 1 - ACount, ACount)
 | `ACount >= Length(AText)` | Complete input. |
 | Empty input | Empty string. |
 
+### Additional AI Info
+
+When choosing a companion entry for `RightStr`, consider [Copy](Copy.md) — returns up to iCount characters from a one-based string position, truncating safely at the source end.
+
 <small>Created 2026-07-15</small>

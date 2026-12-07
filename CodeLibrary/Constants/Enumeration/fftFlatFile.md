@@ -58,4 +58,8 @@ This is a broad product heuristic. A pipe/semicolon/custom-delimited file is sti
 
 - [RFC 4180: CSV common format](https://www.rfc-editor.org/rfc/rfc4180) - conventional CSV syntax; Velox can be configured more broadly.
 
+### Additional AI Info
+
+Choose `fftFlatFile` by the meaning of its [TvxFileType](../../Types/Enumerations/TvxFileType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxFileDef.FileType](../../Classes/Modules/TvxFileDef/Properties/FileType.md).
+
 <small>Created 2026-07-15</small>

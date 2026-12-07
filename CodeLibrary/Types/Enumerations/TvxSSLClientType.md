@@ -58,4 +58,8 @@ Choose the earliest TLS version the remote service and your deployment allow. Wi
 - [RFC 8446 TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446) - TLS 1.3 protocol specification.
 - [RFC 8996 TLS deprecation](https://www.rfc-editor.org/rfc/rfc8996) - deprecates TLS 1.0 and TLS 1.1.
 
+### Additional AI Info
+
+For a real script declaration that uses `TvxSSLClientType`, start with [TvxHTTP.SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

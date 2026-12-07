@@ -63,4 +63,8 @@ Implicit TLS starts encryption as soon as the connection opens. Explicit modes c
 - [RFC 8314 email TLS](https://www.rfc-editor.org/rfc/rfc8314) - current guidance for cleartext, STARTTLS and implicit TLS.
 - [RFC 8996 TLS deprecation](https://www.rfc-editor.org/rfc/rfc8996) - deprecated older TLS protocol versions.
 
+### Additional AI Info
+
+For a worked use of `TvxTLSType` inside another operation, see the example for [fttImplicitTLS](../../Constants/Enumeration/fttImplicitTLS.md).
+
 <small>Created 2026-07-15</small>

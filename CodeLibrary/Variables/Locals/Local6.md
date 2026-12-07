@@ -59,4 +59,8 @@ The value type follows assignments and can change. `Unassigned`, `Null`, empty t
 - [`Locals`](../Locals.md) explains scope and the reuse hazard.
 - [`Locals`](Locals.md) is the distinct action-owned named variable list.
 
+### Additional AI Info
+
+Give `Local6` a value on every path through the event, including a record that omits the source field. Use [Global6](../Globals/Global6.md) when the value belongs to multiple scripts in the same action.
+
 <small>Created 2026-07-15</small>

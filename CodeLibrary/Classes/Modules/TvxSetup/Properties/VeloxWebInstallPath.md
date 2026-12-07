@@ -45,4 +45,8 @@ Host code appends `wwwroot\openapi\` to locate generated OpenAPI files and store
 
 Do not confuse this server filesystem path with [`VeloxWebUrl`](VeloxWebUrl.md). Exposing or changing it can disclose/redirect web-root file access and requires governed host configuration.
 
+### Additional AI Info
+
+When a user needs the Velox Web installation path, inspect the host setup. A successful compile of a script that reads this property cannot establish a usable runtime binding.
+
 <small>Created 2026-07-15</small>

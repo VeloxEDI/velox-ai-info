@@ -52,4 +52,8 @@ The receiver owns all appended clones. References obtained from the source do no
 
 - [RFC 8259 section 5: Arrays](https://www.rfc-editor.org/rfc/rfc8259#section-5)
 
+### Additional AI Info
+
+Generate `TJSONArray.Combine` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Combine` on `TJSONObject`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

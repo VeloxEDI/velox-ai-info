@@ -73,4 +73,8 @@ The friendly suffix communicates intended use only. It does not validate record 
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Adjustment`](DATA_Adjustment.md) is the distinct header working dataset.
 
+### Additional AI Info
+
+The worked record uses `ProductCode`, `Qty`. Before generating the same field access on `DATA_AdjustmentLine`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

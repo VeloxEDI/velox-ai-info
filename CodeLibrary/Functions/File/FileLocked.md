@@ -77,4 +77,8 @@ Interpret the result as “not openable with this exact mode.” Handle the real
 - [`FileIsReadOnly`](FileIsReadOnly.md) checks only the enumerated attribute.
 - [`FileExists`](FileExists.md) does not prove this access mode is available.
 
+### Additional AI Info
+
+When choosing a companion entry for `FileLocked`, consider [WaitForFileLockRelease](WaitForFileLockRelease.md) — polls Velox's read/write lock probe once per second for the requested interval, then returns the final probe result.
+
 <small>Created 2026-07-15</small>

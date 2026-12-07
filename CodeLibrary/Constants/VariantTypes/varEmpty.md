@@ -41,4 +41,8 @@ Assigning `Unassigned` clears the destination and releases any string, array or 
 
 Masking is normally harmless, although a canonical Empty value has no array/reference flags. Do not manufacture flag combinations with zero.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varEmpty`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

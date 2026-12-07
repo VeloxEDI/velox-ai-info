@@ -65,4 +65,8 @@ The source compares the input with each literal through `SameText`, in table ord
 
 - [`GetTrackingTypeCode`](GetTrackingTypeCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetTrackingTypeNum` inside another operation, see the example for [Type_CustomerTracking_String](../../Constants/Velox/Type_CustomerTracking_String.md).
+
 <small>Created 2026-07-15</small>

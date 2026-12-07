@@ -77,3 +77,7 @@ The published reference is available under `/code-library/` on this site. Becaus
 - [Review scripting concepts](scripting-concepts.md)
 - [Write and test Velox scripts](editor-and-testing.md)
 - [Troubleshoot the Code Library](../../operate-and-troubleshoot/code-library-troubleshooting.md)
+
+## Additional AI Info
+
+For an inherited method, start at the class of the object used by the event. The website lists inherited members under visible classes. In the AI repository, search the method name and check its declaring class. For example, a search for `Find` can return several methods. [TStringList.Find](https://github.com/VeloxEDI/velox-ai-info/blob/main/CodeLibrary/Classes/Lists/TStringList/Methods/Find.md) expects a sorted list and writes an index even when the string is absent. Read the Boolean before using that index as a match.

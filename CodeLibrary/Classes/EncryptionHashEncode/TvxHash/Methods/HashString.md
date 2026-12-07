@@ -55,4 +55,8 @@ The method is synchronous, allocates the UTF-8 byte array and iterates the diges
 
 - [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) defines SHA-384 and its 384-bit result.
 
+### Additional AI Info
+
+Use `Hash.HashString` with the `TvxHash` receiver illustrated here. The example accesses it through [Hash](../../../../Variables/Helpers/Hash.md).
+
 <small>Created 2026-07-15</small>

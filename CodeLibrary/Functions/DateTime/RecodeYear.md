@@ -76,4 +76,8 @@ Check leap-day input before changing to a non-leap year if failure is not accept
 - [`IncYear`](IncYear.md) shifts by calendar years through month arithmetic.
 - [`IsInLeapYear`](IsInLeapYear.md) tests the base value's year.
 
+### Additional AI Info
+
+When choosing a companion entry for `RecodeYear`, consider [IncYear](IncYear.md) — moves a `TDateTime` by a signed number of calendar years through month arithmetic and end-of-month clamping.
+
 <small>Created 2026-07-15</small>

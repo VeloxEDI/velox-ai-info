@@ -83,4 +83,8 @@ It then subtracts the smaller value from the larger and uses an inclusive `<= Ep
 - [`CompareValue`](CompareValue.md) uses this same test before returning an ordering.
 - [`IsZero`](IsZero.md) compares one value against zero with the resolution floor.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `SameValue`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

@@ -76,4 +76,8 @@ That function immediately returns `SecondOf(AValue)`, which decodes the time and
 - [`SecondOf`](SecondOf.md) is the delegated target.
 - [`SecondOfTheHour`](SecondOfTheHour.md) returns a wider index.
 
+### Additional AI Info
+
+Before mapping `SecondOfTheMinute`, establish which period the receiver counts from. Compare [SecondOf](SecondOf.md) with this entry using a timestamp just after a minute boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

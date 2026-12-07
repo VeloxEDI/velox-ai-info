@@ -74,4 +74,8 @@ Each one-character indexed string value is passed to `SysUtils.StrToInt`, multip
 
 - [GS1 General Specifications, release 26.0](https://ref.gs1.org/standards/genspecs/26.0.0/)
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `CheckDigit`. An empty input skips the loop and returns `10` rather than signalling missing data.
+
 <small>Created 2026-07-15</small>

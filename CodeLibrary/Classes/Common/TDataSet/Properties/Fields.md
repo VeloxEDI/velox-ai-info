@@ -48,4 +48,8 @@ Field order drives the positional `AppendRecord` and `InsertRecord` APIs.
 
 [`FieldCount`](FieldCount.md) supplies the valid index range. Visible [`TFields`](../../../Data/TFields.md) documents its own methods/properties.
 
+### Additional AI Info
+
+Use `Data.Fields` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

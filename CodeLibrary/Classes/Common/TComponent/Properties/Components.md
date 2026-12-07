@@ -68,4 +68,8 @@ Read-only and no ownership transfer. Mutating or freeing the returned component 
 - [`ComponentIndex`](ComponentIndex.md) reorders positions.
 - [`DestroyComponents`](../Methods/DestroyComponents.md) invalidates every returned child reference.
 
+### Additional AI Info
+
+Read `TComponent.Components` from the current object. If a script needs to change it, trace the operation that produces the value. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

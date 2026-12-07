@@ -52,4 +52,8 @@ The destination folder must exist, and the Windows account running the script ne
 
 The file uses the default text encoding on the Windows computer that runs the script. If the receiving system requires UTF-8, use [SaveStringToFileUTF8](SaveStringToFileUTF8.md).
 
+### Additional AI Info
+
+Both arguments accept text, so reversing them can still compile. For an export, trace the payload to the first argument and the resolved path to the second. For a history file that must keep earlier entries, choose an append operation. For a snapshot, read the destination back after a controlled write and compare its contents.
+
 <small>Created 2026-07-15</small>

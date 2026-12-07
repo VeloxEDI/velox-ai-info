@@ -70,3 +70,7 @@ The procedure must have one `var Variant` parameter. Compilation failure is logg
 - **AfterMap (Record)** — last opportunity to change the record-control value before detail processing.
 - **AfterDetailMap** — runs after any child processing for the record.
 - **Datasets** — editing and posting rules.
+
+## Additional AI Info
+
+When a rejected record still appears, follow the Boolean through the record-level AfterMap event as well. That later event can change the keep decision.

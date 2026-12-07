@@ -39,4 +39,8 @@ The normal setter accepts Issue only over NotSet, OK or Warning. Duplicate, Canc
 
 The constant creates no issue record or description and does not select a responsible party, remediation, retry or acknowledgement. Capture the affected transaction/field, rule, observed/expected value and safe recovery action in structured/log detail.
 
+### Additional AI Info
+
+Choose `flsIssue` by the meaning of its [TvxLogStatusType](../../Types/Enumerations/TvxLogStatusType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxLog.StatusType](../../Classes/Modules/TvxLog/Properties/StatusType.md), [TvxLog.RowStatusType](../../Classes/Modules/TvxLog/Properties/RowStatusType.md).
+
 <small>Created 2026-07-15</small>

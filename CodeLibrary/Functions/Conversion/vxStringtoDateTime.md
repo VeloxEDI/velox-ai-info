@@ -109,4 +109,8 @@ Ordinary syntax and range failures return `0.0` rather than raising.
 - [`vxStringtoDateTimeValid`](vxStringtoDateTimeValid.md) duplicates the parser and exposes its final validation state.
 - [`vxStringtoTime`](vxStringtoTime.md) derives a mask from the system short-time format and calls this parser.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `vxStringtoDateTime`. When exactly one input character remains at a literal mask position, the parser does not delete it. It can survive to the unchecked suffix described below.
+
 <small>Created 2026-07-15</small>

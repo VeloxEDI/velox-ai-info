@@ -56,4 +56,8 @@ Its output is retained diagnostic text for later log persistence/display. Use no
 - [`Clear`](Clear.md) — clears the collected SQL list.
 - [`TvxLog`](../../TvxLog.md) — log ownership and persistence context.
 
+### Additional AI Info
+
+Generate `TvxLog.LogSQLScript` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

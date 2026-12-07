@@ -51,4 +51,8 @@ An already-connected SQLDATA session is not retargeted; deliberate disconnect/re
 - [`Database`](Database.md), [`Username`](Username.md) and [`PasswordEncrypted`](PasswordEncrypted.md) — related fields.
 - [`TvxDBCon`](../../TvxDBCon.md) — connection lifecycle.
 
+### Additional AI Info
+
+Use `DBCon.Hostname` with the `TvxDBCon` receiver illustrated here. The example accesses it through [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

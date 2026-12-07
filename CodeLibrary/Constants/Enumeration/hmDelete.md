@@ -53,4 +53,8 @@ Velox returns HTTP error status/content through `Response` rather than raising p
 - [RFC 9110 DELETE](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.5).
 - [RFC 9110 idempotent methods](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2).
 
+### Additional AI Info
+
+Choose `hmDelete` by the meaning of its [TvxHTTPMethod](../../Types/Enumerations/TvxHTTPMethod.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxAPIRequest.HTTPMethod](../../Classes/HTTP/TvxAPIRequest/Properties/HTTPMethod.md).
+
 <small>Created 2026-07-15</small>

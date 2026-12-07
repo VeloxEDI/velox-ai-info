@@ -62,4 +62,8 @@ There is no method-level nil guard. The lower stream handler detects that no wri
 - [Indy upstream: `TIdMessageClient.SendMsg`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - NoEncode/generated and headers-only branches.
 - [RFC 5321 section 4.5.2](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.2) - dot transparency and termination.
 
+### Additional AI Info
+
+Use `Message.SaveToStream` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

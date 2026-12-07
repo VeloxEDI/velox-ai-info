@@ -44,4 +44,8 @@ Any reference to the removed node or one of its descendants becomes dangling imm
 
 Name matching uses `SameText`; no case-sensitive deletion variant is exposed. The method does not change the object's own `Name`. Objects remain semantic non-null containers: `IsNull` reads false and serialization processes the remaining fields regardless of the inherited private null-storage bit.
 
+### Additional AI Info
+
+Generate `TJSONObject.Delete` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Delete` on `TJSONArray`, `TvxClientDataSet`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

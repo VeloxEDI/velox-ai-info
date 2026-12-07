@@ -48,4 +48,8 @@ Empty assignment clears only this field. Native `Assign` copies it.
 - [Indy upstream: `TIdMessagePart`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - field and ContentType extraction behavior.
 - [RFC 2045 section 5.1](https://www.rfc-editor.org/rfc/rfc2045.html#section-5.1) - Content-Type parameters.
 
+### Additional AI Info
+
+Bind `CharSet` to the `TIdMessagePart` instance used by the surrounding operation. The Code Library also has `CharSet` on `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

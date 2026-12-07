@@ -80,4 +80,8 @@ A nonempty source clears the saved packet before reading. A corrupt or short sou
 - [`SaveToStream`](SaveToStream.md) produces a compatible packet at a destination's current position.
 - [`EmptyDataSet`](EmptyDataSet.md) is the explicit local bulk-reset operation.
 
+### Additional AI Info
+
+Use `DATA2.LoadFromStream` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA2](../../../../Variables/Data/DATA2.md).
+
 <small>Created 2026-07-15</small>

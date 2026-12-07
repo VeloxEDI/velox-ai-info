@@ -48,4 +48,8 @@ Choose an approved HTTPS destination. For certificate or protocol errors, check 
 - [IANA HTTP Method Registry](https://www.iana.org/assignments/http-methods/http-methods.xhtml)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)
 
+### Additional AI Info
+
+Use `Http.CustomRequest` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

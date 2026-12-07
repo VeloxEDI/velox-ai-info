@@ -39,4 +39,8 @@ The enum does not say whether the stream is readable, writable, seekable, memory
 
 Bound reads/copies for untrusted or very large streams, propagate errors, and avoid assuming `Size` is available. Streams are generally mutable and not inherently thread-safe.
 
+### Additional AI Info
+
+When generating a field definition, select `ftStream` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

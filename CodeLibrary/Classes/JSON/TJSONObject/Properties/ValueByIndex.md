@@ -48,4 +48,8 @@ The result is borrowed. The object owns it and frees it on indexed/name deletion
 
 Changing `Name` can create duplicates or unsafe unescaped field names; no index or uniqueness structure is maintained. Use this property when duplicates must be inspected explicitly rather than collapsed by first-name lookup.
 
+### Additional AI Info
+
+Read `TJSONObject.ValueByIndex` from the current object. If a script needs to change it, trace the operation that produces the value. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

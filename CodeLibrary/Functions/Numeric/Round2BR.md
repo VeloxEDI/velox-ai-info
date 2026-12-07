@@ -77,4 +77,8 @@ Result := Round(x) / Nominator;
 - [`Round2Up`](Round2Up.md) uses text and midpoint-away-from-zero semantics for supported input.
 - [`RoundAs`](RoundAs.md) dispatches to this function with token `ROUND2BR`.
 
+### Additional AI Info
+
+When choosing a companion entry for `Round2BR`, consider [Round](Round.md) — rounds an Extended value to the nearest 32-bit LongInt using the active floating-point rounding mode.
+
 <small>Created 2026-07-15</small>

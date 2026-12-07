@@ -77,4 +77,8 @@ No external side effect. The function allocates result and zlib working memory.
 - [`ZLibCompress`](ZLibCompress.md) creates a zlib-wrapped stream instead.
 - [`Zip`](Zip.md) creates a named multi-entry ZIP archive.
 
+### Additional AI Info
+
+When choosing a companion entry for `GZipCompress`, consider [GZipCompressString](GZipCompressString.md) — gZipCompressString encodes a Velox Unicode string as UTF-16LE and returns gzip-compressed bytes.
+
 <small>Created 2026-07-15</small>

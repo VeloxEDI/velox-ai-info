@@ -79,4 +79,8 @@ The raw property alone is therefore not proof that the directory exists, is reac
 - [`DoMoveToAudit`](DoMoveToAudit.md) — one-shot finalisation latch.
 - [`IssueDir`](IssueDir.md) and [`DuplicateDir`](DuplicateDir.md) — status-specific alternatives.
 
+### Additional AI Info
+
+Use `FileCon.AuditDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

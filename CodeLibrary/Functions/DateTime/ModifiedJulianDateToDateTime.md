@@ -74,4 +74,8 @@ It adds the fixed offset 2,400,000.5 and delegates to `JulianDateToDateTime`. Th
 - [`JulianDateToDateTime`](JulianDateToDateTime.md) accepts the full Julian date number with a noon integer boundary.
 - `DateTimeToModifiedJulianDate` performs the inverse conversion.
 
+### Additional AI Info
+
+When invalid input is expected, look at [TryModifiedJulianDateToDateTime](TryModifiedJulianDateToDateTime.md) before choosing `ModifiedJulianDateToDateTime`. The Try form lets the caller branch on success.
+
 <small>Created 2026-07-15</small>

@@ -39,4 +39,8 @@ Setting it therefore changes stored in-memory configuration but does not current
 
 Prefer read-only diagnostics in scripts and use governed setup administration if a durable value is required.
 
+### Additional AI Info
+
+Use `Setup.EnableLogUserReporting` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

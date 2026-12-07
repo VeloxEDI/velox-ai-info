@@ -50,4 +50,8 @@ Treat values as externally supplied addressing data: validate them against the i
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - owned list, header projection and parsing.
 - [RFC 5536, Newsgroups header](https://www.rfc-editor.org/rfc/rfc5536#section-3.1.4) - Internet news message field semantics.
 
+### Additional AI Info
+
+Use `Msg.NewsGroups` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

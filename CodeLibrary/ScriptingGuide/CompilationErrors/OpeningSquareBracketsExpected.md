@@ -59,3 +59,7 @@ Failure at step 2 emits `ecOpenBlockExpected`. An invalid string value reaches t
 - `String Expected` - the opening bracket exists but the GUID string token does not.
 - `Closing square bracket (']') expected` - the GUID clause is not closed.
 - `Opening parenthesis ('(') expected` - the interface ancestor clause is missing.
+
+## Additional AI Info
+
+For `Opening square brackets ('[') expected`, isolate the smallest statement that reproduces the message. Check the operand types and the expression surrounding the reported position against [Operators](../Operators.md). Compile the corrected statement in the same event before changing the surrounding mapping.

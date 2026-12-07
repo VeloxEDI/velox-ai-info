@@ -69,4 +69,8 @@ None beyond reading the operating-system clock.
 - [`Now`](Now.md) returns current local date and time from one snapshot.
 - [`Today`](Today.md) returns the current local date at midnight.
 
+### Additional AI Info
+
+When choosing a companion entry for `Time`, consider [Now](Now.md) — returns the Windows host's current local date and time as an untagged `TDateTime`.
+
 <small>Created 2026-07-15</small>

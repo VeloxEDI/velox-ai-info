@@ -46,4 +46,8 @@ The result is borrowed aliasing, not parsing or cloning. It has the same lifetim
 
 Scalar String, number, Boolean and null nodes raise `EInvalidCast`. Use [`ValueType`](ValueType.md), [`AsArray`](AsArray.md) or [`AsObject`](AsObject.md) when a more precise contract is available.
 
+### Additional AI Info
+
+Read `TJSONValue.AsText` from the current object. If a script needs to change it, trace the operation that produces the value. Use [TJSONText](../../TJSONText.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

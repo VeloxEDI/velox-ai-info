@@ -87,4 +87,8 @@ Errors from missing fields, invalid dataset state, conversion or an underlying q
 - [`Datasets`](../../ScriptingGuide/Datasets.md) explains map cursor and ownership rules.
 - [`TdaSQLQueryDataView`](../../Classes/Data/TdaSQLQueryDataView.md) and [`TdaCDSQueryDataView`](../../Classes/Data/TdaCDSQueryDataView.md) document the visible concrete class surfaces.
 
+### Additional AI Info
+
+Determine which view or field event owns the current view. Read the row in place when mapping one field. Moving the cursor in that event can change which record the enclosing Map processes next.
+
 <small>Created 2026-07-15</small>

@@ -65,3 +65,7 @@ Velox enables short-circuit Boolean evaluation. Removing any of the four identit
 
 - `Calculation always evaluates to` - a Boolean literal fixes the complete result.
 - `Boolean` - operator precedence and short-circuit behaviour.
+
+## Additional AI Info
+
+For `is not needed`, isolate the smallest statement that reproduces the message. Check the operand types and the expression surrounding the reported position against [Operators](../Operators.md). Compile the corrected statement in the same event before changing the surrounding mapping.

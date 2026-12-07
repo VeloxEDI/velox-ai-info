@@ -82,3 +82,7 @@ The Velox Code Library and current scripting imports define the public script su
 - `Unknown type` - a required type name cannot be resolved.
 - `Unknown Property` - host setup nominated a default property that was never registered.
 - `Syntax error` - the token sequence does not fit the supported grammar.
+
+## Additional AI Info
+
+First decide whether the missing name is a configured variable, an event-specific data view, a member or a global function. Open the matching event or the declaring class before suggesting a replacement.

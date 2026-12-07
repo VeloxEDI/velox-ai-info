@@ -73,4 +73,8 @@ Use this routine when the required rule is an encoded fixed minute offset. For a
 - [`IncSecond`](IncSecond.md) is the next routine in the implementation chain.
 - [`IncHour`](IncHour.md) provides a related date/time operation.
 
+### Additional AI Info
+
+When choosing a companion entry for `IncMinute`, consider [IncSecond](IncSecond.md) — adds a signed count of whole seconds to a `TDateTime` through DateUtils timestamp arithmetic.
+
 <small>Created 2026-07-15</small>

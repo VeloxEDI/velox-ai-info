@@ -52,4 +52,8 @@ Stream assignment can raise while freeing the old object, reading `Size`, conver
 
 - [RFC 9110 section 6.4: Content](https://www.rfc-editor.org/rfc/rfc9110#section-6.4)
 
+### Additional AI Info
+
+Use `Response.Content` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). The Code Library also has `Content` on `TvxAPIRequest`, `TvxHTTP`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

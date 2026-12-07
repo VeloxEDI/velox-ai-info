@@ -73,4 +73,8 @@ Use `StartOfTheWeek` to derive Monday midnight from an existing date/time value.
 - [`EncodeDateWeek`](EncodeDateWeek.md) is the delegated encoder.
 - [`StartOfTheWeek`](StartOfTheWeek.md) derives the Monday boundary.
 
+### Additional AI Info
+
+For a date-range filter, compare `StartOfAWeek` with [EndOfAWeek](EndOfAWeek.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

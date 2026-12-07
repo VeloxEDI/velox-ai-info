@@ -65,4 +65,8 @@ The source compares the input with each literal through `SameText`, in table ord
 
 - [`GetShipmentManifestTypeCode`](GetShipmentManifestTypeCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetShipmentManifestTypeNum` inside another operation, see the example for [Type_CustomerShipment_String](../../Constants/Velox/Type_CustomerShipment_String.md).
+
 <small>Created 2026-07-15</small>

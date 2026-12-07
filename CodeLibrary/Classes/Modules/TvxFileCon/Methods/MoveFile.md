@@ -67,4 +67,8 @@ Filesystem errors are caught/logged and the method returns shared `Log.Status`. 
 
 - [Microsoft Learn: `MoveFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw)
 
+### Additional AI Info
+
+Use `FileCon.MoveFile` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md). The Code Library also has `MoveFile` on `TvxScriptFiles`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

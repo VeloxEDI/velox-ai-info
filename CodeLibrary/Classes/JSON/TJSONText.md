@@ -67,4 +67,8 @@ Generic loading is destructive before validation. Saving buffers the complete do
 
 - [RFC 8259: The JavaScript Object Notation data interchange format](https://www.rfc-editor.org/rfc/rfc8259)
 
+### Additional AI Info
+
+To find where a script receives or passes a `TJSONText` value, check the declarations for [TJSONArray](TJSONArray.md), [TJSONObject](TJSONObject.md).
+
 <small>Created 2026-07-15</small>

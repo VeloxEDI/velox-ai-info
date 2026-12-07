@@ -55,4 +55,8 @@ For a `Exception`, the runtime saves `Exception.Message` as `ExceptionParam` and
 - [`RaiseException`](../../Functions/Exceptions/RaiseException.md) and [`RaiseLastException`](../../Functions/Exceptions/RaiseLastException.md) - create a new error or preserve the caught one.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) - handler availability, propagation and rollback boundaries.
 
+### Additional AI Info
+
+For a script that reports `erException`, capture the operation and the first error message before another call changes the error context. Use the named category when explaining the failure. Use [LogError](../../Functions/Logging/LogError.md) and exit when generating a new validation branch.
+
 <small>Created 2026-07-15</small>

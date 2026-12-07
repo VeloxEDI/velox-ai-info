@@ -52,4 +52,8 @@ The operation allocates replacement nodes after destructive clearing and is not 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream document reset implementation lineage.
 - [W3C XML document structure](https://www.w3.org/TR/xml/#sec-documents) - prolog and document-element model.
 
+### Additional AI Info
+
+Use `SampleXml.Clear` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
+
 <small>Created 2026-07-15</small>

@@ -82,4 +82,8 @@ None beyond temporary memory. The implementation burns its LockBox hash state, b
 - [`HMACSHA256Hex`](HMACSHA256Hex.md) returns the same keyed algorithm as uppercase hexadecimal.
 - [`EncryptString`](EncryptString.md) is reversible encryption rather than a digest.
 
+### Additional AI Info
+
+For a worked use of `HashString` inside another operation, see the example for [Hash](../../Variables/Helpers/Hash.md).
+
 <small>Created 2026-07-15</small>

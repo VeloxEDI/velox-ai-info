@@ -73,4 +73,8 @@ This function is suitable for sorting, bucketing or formatting by encoded day po
 - [`MilliSecondOf`](MilliSecondOf.md) returns only the 0–999 field within a second.
 - [`IncMilliSecond`](IncMilliSecond.md) adjusts an encoded value by a signed millisecond count.
 
+### Additional AI Info
+
+Before mapping `MilliSecondOfTheDay`, establish which period the receiver counts from. Compare [MilliSecondOf](MilliSecondOf.md) with this entry using a timestamp just after a day boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

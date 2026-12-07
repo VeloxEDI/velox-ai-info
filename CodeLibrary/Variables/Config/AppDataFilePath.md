@@ -43,5 +43,9 @@ Scripts must avoid filename collisions, incomplete-file pickup and unsafe constr
 
 Reading the value can perform I/O. Velox ignores the Boolean result from [`ForceDirectories`](../../Functions/File/ForceDirectories.md), so a caller must still handle failures on the actual open/write.
 
+### Additional AI Info
+
+Resolve `AppDataFilePath` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

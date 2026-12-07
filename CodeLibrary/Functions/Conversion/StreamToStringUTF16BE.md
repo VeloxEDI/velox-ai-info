@@ -82,4 +82,8 @@ Changes `M.Position`; no content or ownership change.
 - [`StreamToStringUTF16`](StreamToStringUTF16.md) selects little-endian UTF-16.
 - [`StreamToString`](StreamToString.md) detects and consumes supported BOMs.
 
+### Additional AI Info
+
+When choosing a companion entry for `StreamToStringUTF16BE`, consider [StringToStreamUTF16BE](StringToStreamUTF16BE.md) — encodes a string as BOM-free big-endian UTF-16 into a supplied stream from position zero.
+
 <small>Created 2026-07-15</small>

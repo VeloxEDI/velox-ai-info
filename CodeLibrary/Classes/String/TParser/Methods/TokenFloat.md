@@ -62,4 +62,8 @@ There is no `try/finally` around that temporary change. If conversion raises for
 
 The suffix does not change the returned Velox Scripting type; every successful call returns Extended. The method does not advance on success.
 
+### Additional AI Info
+
+Resolve `TokenFloat` on `TParser` before selecting the arguments and return type. Use [Extended](../../../../Types/DataTypes/Extended.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

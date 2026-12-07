@@ -53,3 +53,7 @@ if Value = '' then
 - `if..else` - branch association and semicolon rules.
 - `Semicolon (';') expected` - statement separation after the complete conditional.
 - `Type mismatch` - the parsed condition is not Boolean-compatible.
+
+## Additional AI Info
+
+When diagnosing `'THEN' expected`, start at the first reported location. Check that the condition before the reported token is complete. Compile again in the original event to see which later messages remain.

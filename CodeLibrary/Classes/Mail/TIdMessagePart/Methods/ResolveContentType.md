@@ -58,4 +58,8 @@ The method does not write [`ContentType`](../Properties/ContentType.md), repair 
 - [RFC 2045 section 5.2](https://www.rfc-editor.org/rfc/rfc2045.html#section-5.2) - default `text/plain` MIME content type.
 - [RFC 2046 section 5.1.5](https://www.rfc-editor.org/rfc/rfc2046.html#section-5.1.5) - `multipart/digest` child default.
 
+### Additional AI Info
+
+Resolve `ResolveContentType` on `TIdMessagePart` before selecting the arguments and return type. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

@@ -17,7 +17,7 @@ A Flow run is more than its action-step loop. Correct operation and recovery req
 3. Each active action step executes in order while status is successful and the run is not cancelled.
 4. If no steps are configured, the Flow becomes cancelled.
 5. In live mode, success commits Definition/system database work and moves eligible source files to Audit or Transport; failure rolls back database work and moves eligible files to Error.
-6. In test mode, database work is rolled back and normal source-file/Transport movement is suppressed.
+6. In a Flow Test Run, Velox requests rollback of its managed database transactions and skips normal source-file and outbound Transport movement. Check any external writes made by individual steps separately.
 7. Data is closed/reset; an eligible failed attempt can auto-retry after its delay.
 8. Final status is logged, selected logs are saved, REST error responses and notifications are produced where applicable.
 9. On success, configured linked successor Flows run in order.
@@ -32,3 +32,7 @@ A Flow run is more than its action-step loop. Correct operation and recovery req
 - [Files, records and messages](../data/files-records-and-messages.md)
 
 An earlier external effect may remain even when final status is Error. Always correlate the log, database outcome, source-file location, outbound queue/delivery and receiving system before rerunning.
+
+## Additional AI Info
+
+Record both choices when invoking a Flow through MCP. `test_mode` selects Test or Production configuration, and `test` requests Test Run behaviour. Record the actual database or folder used by a step if the task asks whether its output changed. [Verify a Test change](../../../technical-reference/velox-mcp-workflows.md#prepare-and-verify-a-test-change)

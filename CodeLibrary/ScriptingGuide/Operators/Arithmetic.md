@@ -99,3 +99,7 @@ Variant conversions, large managed values or operand functions can dominate cost
 - `Unary` — unary sign and negation.
 - `Boolean` — integer bit masks with `and`, `or` and `xor`.
 - `Relational (Comparison)` — compares numeric results.
+
+## Additional AI Info
+
+When mapping a quotient, choose between an integer result and a fractional result before selecting the operator. Check a non-exact division with the actual destination type.

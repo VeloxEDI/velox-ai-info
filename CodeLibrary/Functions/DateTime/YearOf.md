@@ -70,4 +70,8 @@ Returns the Gregorian calendar year component represented by `AValue`. For a val
 - [`WeekOfTheYear`](WeekOfTheYear.md) — returns an ISO week whose associated year can differ.
 - [`WeeksInYear`](WeeksInYear.md) — passes this calendar-year result to `WeeksInAYear`.
 
+### Additional AI Info
+
+When choosing a companion entry for `YearOf`, consider [DecodeDate](DecodeDate.md) — writes the calendar year, month and day components of a TDateTime value to caller variables.
+
 <small>Created 2026-07-15</small>

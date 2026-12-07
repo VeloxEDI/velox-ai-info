@@ -47,4 +47,8 @@ Treat this value as diagnostic/configuration context. Do not use it alone to aut
 - [`GetComputerNameExFQName`](GetComputerNameExFQName.md) returns the combined fully qualified DNS name.
 - [Microsoft: GetComputerNameExW](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getcomputernameexw)
 
+### Additional AI Info
+
+When choosing a companion entry for `GetComputerNameExDomain`, consider [GetComputerNameExHostName](GetComputerNameExHostName.md) — returns the DNS host name of the local Windows computer or an empty string on failure.
+
 <small>Created 2026-07-19</small>

@@ -65,4 +65,8 @@ The direct setter does not reject separators, rooted text, relative traversal, w
 - [`FilePattern`](FilePattern.md) and [`FileSaveName`](FileSaveName.md) — separate wildcard-derived name path.
 - [`FileNo`](FileNo.md) — state consumed by `<FILENO>`.
 
+### Additional AI Info
+
+Use `FileCon.FileName` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md). The Code Library also has `FileName` on `TIdMessagePart`, `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -117,4 +117,8 @@ Large attachments increase disk, memory and network cost; the per-call connectio
 - [`SendEmail`](SendEmail.md) accepts explicit sender values while leaving CC and BCC empty.
 - [`IsEmailValid`](IsEmailValid.md) provides a narrow syntax check that this function does not run automatically.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aTo`, `aSubject`, `aMessageHTML` when checking `SendEmailTo`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

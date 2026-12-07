@@ -67,4 +67,8 @@ Velox implements this as `VarToStrDef(V, NullAsStringValue)`: it first tests for
 - [`VarToWideStr`](VarToWideStr.md) returns the distinct `WideString`/OLE string type.
 - [`VarIsNull`](VarIsNull.md) preserves the distinction before converting.
 
+### Additional AI Info
+
+When an input can be malformed, decide how the destination should represent it. [VarToStrDef](VarToStrDef.md) lets the script supply a fallback. A fallback that is also a valid result can hide a rejected input.
+
 <small>Created 2026-07-15</small>

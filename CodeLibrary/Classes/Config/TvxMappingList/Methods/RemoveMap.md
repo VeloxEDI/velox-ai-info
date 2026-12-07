@@ -50,4 +50,8 @@ The next `Mappings[aCode]` access creates a new item and performs a fresh `[Mapp
 
 Coordinate targeted invalidation at a configuration boundary. Prefer it over [`FreeAllMaps`](FreeAllMaps.md) when only one definition must be reloaded, but apply the same borrowed-reference safety discipline.
 
+### Additional AI Info
+
+Use `Mappings.RemoveMap` with the `TvxMappingList` receiver illustrated here. The example accesses it through [Mappings](../../../../Variables/Config/Mappings.md).
+
 <small>Created 2026-07-15</small>

@@ -44,4 +44,8 @@ This property mutates only the locally buffered response and cannot change what 
 
 - [RFC 9110 section 8.3: Content-Type](https://www.rfc-editor.org/rfc/rfc9110#section-8.3)
 
+### Additional AI Info
+
+Use `Response.ContentAsString` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). The Code Library also has `ContentAsString` on `TvxHTTP`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

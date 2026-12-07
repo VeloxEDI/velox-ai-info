@@ -51,3 +51,7 @@ File access occurs under the Windows identity and permissions of the executing V
 ## Further reading
 
 - [Library of Congress: ZIP File Format (PKWARE)](https://www.loc.gov/preservation/digital/formats/fdd/fdd000354.shtml)
+
+## Additional AI Info
+
+Establish whether the input is a file, compressed bytes or text. Check the expanded bytes against a known small payload. A readable filename or a non-empty byte array alone does not confirm decompression.

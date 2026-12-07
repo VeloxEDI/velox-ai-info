@@ -84,4 +84,8 @@ None. Neither the target text nor the array is modified.
 - [`MatchPattern`](MatchPattern.md) supports `*` and `?` wildcards.
 - [`ContainsText`](ContainsText.md) searches within one string.
 
+### Additional AI Info
+
+When choosing a companion entry for `MatchText`, consider [SameText](SameText.md) — sameText reports whether two strings are equal without case sensitivity using Velox's ordinal text rules.
+
 <small>Created 2026-07-15</small>

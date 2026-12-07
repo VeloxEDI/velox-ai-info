@@ -70,4 +70,8 @@ The packet is a client-dataset transport representation, not CSV, arbitrary XML 
 - [`LoadFromStream`](LoadFromStream.md) is the delegated packet reader and explains stream-position and empty-source behaviour.
 - [`SaveToFile`](SaveToFile.md) creates a compatible packet file.
 
+### Additional AI Info
+
+Use `DATA1.LoadFromFile` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

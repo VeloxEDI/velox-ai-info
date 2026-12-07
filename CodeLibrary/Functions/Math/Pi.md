@@ -70,4 +70,8 @@ Keep units explicit in variable names because [`Sin`](Sin.md) and [`Cos`](Cos.md
 - [`Sin`](Sin.md) accepts an angle in radians.
 - [`Cos`](Cos.md) accepts an angle in radians.
 
+### Additional AI Info
+
+When choosing a companion entry for `Pi`, consider [Sin](Sin.md) — returns the sine of an Extended angle expressed in radians.
+
 <small>Created 2026-07-15</small>

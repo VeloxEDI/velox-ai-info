@@ -69,4 +69,8 @@ It was not sent or runtime-tested.
 - [RFC 5322 section 3.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4) - normative address-list and group syntax.
 - [RFC 5322 section 3.2.2](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.2.2) - comments and quoted-pair context.
 
+### Additional AI Info
+
+Bind `EMailAddresses` to the `TIdEMailAddressList` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

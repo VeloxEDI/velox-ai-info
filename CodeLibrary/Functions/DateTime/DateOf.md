@@ -72,4 +72,8 @@ Use `DateOf` when you already have a timestamp. Use [`Date`](Date.md) only when 
 - [`DecodeDate`](DecodeDate.md) returns year, month and day as separate values.
 - [`CompareDate`](CompareDate.md) compares two date portions without returning them.
 
+### Additional AI Info
+
+When choosing a companion entry for `DateOf`, consider [Date](Date.md) — returns the current local calendar date as a TDateTime value at midnight.
+
 <small>Created 2026-07-15</small>

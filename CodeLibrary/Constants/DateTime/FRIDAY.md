@@ -37,4 +37,8 @@ Do not compare it directly with SysUtils [`DayOfWeek`](../../Functions/DateTime/
 
 The constant contains no date, timezone or locale. `DayOfTheWeek` evaluates the date as encoded without converting local/UTC basis.
 
+### Additional AI Info
+
+Before comparing a weekday result with `FRIDAY`, check the numbering used by [DayOfWeek](../../Functions/DateTime/DayOfWeek.md) and [DayOfTheWeek](../../Functions/DateTime/DayOfTheWeek.md). Use a known Sunday and Monday to check the selected convention.
+
 <small>Created 2026-07-15</small>

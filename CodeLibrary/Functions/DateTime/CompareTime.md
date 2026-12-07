@@ -72,4 +72,8 @@ It converts each argument with `TimeToMilliSeconds`, compares the two integer co
 - [`CompareDate`](CompareDate.md) compares only the date.
 - [`DecodeTime`](DecodeTime.md) exposes the individual time components.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `CompareTime`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

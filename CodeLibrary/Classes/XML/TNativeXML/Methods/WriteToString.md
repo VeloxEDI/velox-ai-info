@@ -54,4 +54,8 @@ Like SaveToStream, the underlying serialization is nontransactional and can fail
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream method lineage predating current Unicode importer expectations.
 - [W3C XML character encoding](https://www.w3.org/TR/xml/#charencoding) - byte encoding and text declaration rules.
 
+### Additional AI Info
+
+To serialise XML for a receiver, choose a documented save or stream operation with the required encoding. Check the receiver can read the resulting document before using it in a delivery step.
+
 <small>Created 2026-07-15</small>

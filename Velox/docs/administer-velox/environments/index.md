@@ -62,3 +62,7 @@ Background services load configuration using their assigned connection and Windo
 - [Manage Velox modules](../modules-and-folders/lifecycle-actions.md)
 - [Compare and promote Velox configuration](../../promote-and-govern/promote-configuration.md)
 - [Control Velox services](../service-control/index.md)
+
+## Additional AI Info
+
+When comparing two settings with the same display name, keep the configuration database, Test or Production selection and module FID together. Read the selected environment and target module again before applying a change.

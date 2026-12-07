@@ -65,4 +65,8 @@ Unsupported raw values can cause year decoding or subsequent encoding to fail. N
 - [`EndOfAYear`](EndOfAYear.md) accepts the calendar year explicitly.
 - [`EndOfTheMonth`](EndOfTheMonth.md) returns a month boundary.
 
+### Additional AI Info
+
+For a date-range filter, compare `EndOfTheYear` with [StartOfTheYear](StartOfTheYear.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

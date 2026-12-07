@@ -37,4 +37,8 @@ end;
 
 It is metadata, not an instruction to create an identity column or increment a value. Generation timing, starting value, gaps, rollback behavior, read-only state and retrieval after insert are provider-specific. Do not calculate `MAX + 1` in script; that races concurrent writers. Null/new-record placeholders can exist before the generated value is returned.
 
+### Additional AI Info
+
+When generating a field definition, select `ftAutoInc` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

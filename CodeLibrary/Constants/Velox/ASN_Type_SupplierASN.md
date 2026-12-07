@@ -41,4 +41,8 @@ Migration only changes the script symbol, not stored data. Verify the field's se
 
 Reading either alias is side-effect free.
 
+### Additional AI Info
+
+When choosing a companion entry for `ASN_Type_SupplierASN`, consider [Type_SupplierASN](Type_SupplierASN.md) — identifies canonical Velox ASN type 2 for an ASN in the supplier-direction vocabulary.
+
 <small>Created 2026-07-15</small>

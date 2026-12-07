@@ -53,4 +53,8 @@ Use [`LoadFromString`](LoadFromString.md) when deliberate member-fragment wrappi
 
 - [RFC 8259 section 8.1: Character encoding](https://www.rfc-editor.org/rfc/rfc8259#section-8.1)
 
+### Additional AI Info
+
+Generate `TJSONObject.LoadFromStream` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromStream` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

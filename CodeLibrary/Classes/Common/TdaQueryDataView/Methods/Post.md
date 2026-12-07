@@ -45,4 +45,8 @@ Both shipped descendants execute `if FQuery.Modified then FQuery.Post`. Conseque
 
 When called, client-dataset `Post` commits the current record buffer and runs dataset events/provider verification.
 
+### Additional AI Info
+
+Use `View.Post` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

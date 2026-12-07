@@ -68,4 +68,8 @@ The routine delegates to `DecodeTime`, discards the decoded hour, minute and mil
 - [`SecondOfTheMinute`](SecondOfTheMinute.md) is an exact alias.
 - [`MilliSecondOf`](MilliSecondOf.md) extracts the smaller millisecond field.
 
+### Additional AI Info
+
+Before mapping `SecondOf`, establish which period the receiver counts from. Compare [SecondOfTheYear](SecondOfTheYear.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

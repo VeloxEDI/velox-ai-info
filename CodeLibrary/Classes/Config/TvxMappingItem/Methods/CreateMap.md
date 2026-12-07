@@ -60,4 +60,8 @@ SyncURL and Description are assigned only after the identity is read, so an earl
 
 Call this only from an intentional configuration workflow. Ordinary translation code should use preconfigured mappings and check MapNum before relying on values.
 
+### Additional AI Info
+
+Resolve `CreateMap` on `TvxMappingItem` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

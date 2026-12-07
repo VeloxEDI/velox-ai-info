@@ -52,4 +52,8 @@ When current field components exist, the modified base calls `List.SetStrings(Fi
 
 [`FieldCount`](../Properties/FieldCount.md) counts instantiated fields. [`FindField`](FindField.md) and [`FieldByName`](FieldByName.md) resolve a selected name.
 
+### Additional AI Info
+
+Use `Data.GetFieldNames` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

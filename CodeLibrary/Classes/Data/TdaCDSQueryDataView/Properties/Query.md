@@ -71,4 +71,8 @@ It does not close/free the old Query, change component ownership, reconnect the 
 
 Reading has no direct side effect, although subsequent dataset calls can navigate/edit shared state. Assignment changes the view's internal pointer immediately without repairing any dependent object graph.
 
+### Additional AI Info
+
+Use `Dataview.Query` with the `TdaCDSQueryDataView` receiver illustrated here. The example accesses it through [Dataview](../../../../Variables/Data/Dataview.md). The Code Library also has `Query` on `TdaSQLQueryDataView`, `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

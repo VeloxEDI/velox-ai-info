@@ -83,4 +83,8 @@ No external side effect. The function allocates expanding memory.
 - [`GZipDecompressString`](GZipDecompressString.md) also decodes the expanded bytes as UTF-16LE.
 - [`GZipDecompressFile`](GZipDecompressFile.md) is currently defective and does not invoke this function.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `GZipDecompress`. Empty input returns empty bytes. This differs from current `ZDecompress`, which raises a buffer error for an empty zlib input.
+
 <small>Created 2026-07-15</small>

@@ -47,4 +47,8 @@ Writing false is intentionally different from every other quick-status false set
 
 This is a real status reset, but it adds no message and does not remove existing log items/evidence. Use it only when cancellation is intentionally being cleared; it can also erase Error/Test/Highlight status.
 
+### Additional AI Info
+
+Bind `IsCancelled` to the `TvxLog` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

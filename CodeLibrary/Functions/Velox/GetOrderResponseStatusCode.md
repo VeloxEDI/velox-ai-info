@@ -63,4 +63,8 @@ The source first evaluates `aOrderResponseStatus = Null`, then uses a `case` ove
 
 - [`GetOrderResponseStatusNum`](GetOrderResponseStatusNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetOrderResponseStatusCode` inside another operation, see the example for [Order_Response_Changed](../../Constants/Velox/Order_Response_Changed.md).
+
 <small>Created 2026-07-15</small>

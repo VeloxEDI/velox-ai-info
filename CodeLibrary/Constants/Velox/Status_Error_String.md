@@ -85,4 +85,8 @@ It returns the fixed value only; it does not test a live action or modify a stat
 - [`Status_Error`](./Status_Error.md) is the paired numeric identifier.
 - [`GetIssueLevel`](../../Functions/Logging/GetIssueLevel.md) returns the numeric status configured for an Issue row.
 
+### Additional AI Info
+
+When binding the general processing status, check whether the destination expects a number or text. Use [Status_Error](Status_Error.md) for the numeric key and `Status_Error_String` for the text value. Match the field to `Status.Num` / `Status.Code`; `Issue.Status`; general record/event `Status` fields.
+
 <small>Created 2026-07-15</small>

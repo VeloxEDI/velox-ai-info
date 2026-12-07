@@ -90,4 +90,8 @@ The caller's stream position changes. Reading can also trigger implementation-sp
 - [`MD5HashHex`](MD5HashHex.md) hashes UTF-8 text and returns lowercase hexadecimal.
 - [`StringToStreamUTF8`](../Conversion/StringToStreamUTF8.md) writes the UTF-8 bytes used in the example.
 
+### Additional AI Info
+
+When choosing a companion entry for `MD5HashStream`, consider [MD5HashHex](MD5HashHex.md) — returns a hexadecimal MD5 digest of non-empty UTF-8 text.
+
 <small>Created 2026-07-15</small>

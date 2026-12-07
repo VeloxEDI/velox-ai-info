@@ -75,4 +75,8 @@ Referencing the constant does not raise. The comparison that produces it can fai
 - [`LessThanValue`](../../Functions/Comparison/LessThanValue.md) exposes this branch as a Boolean.
 - [`LessThanValueEpsilon`](../../Functions/Comparison/LessThanValueEpsilon.md) exposes it with an explicit tolerance.
 
+### Additional AI Info
+
+When choosing a companion entry for `LessThan`, consider [Same](Same.md) — identifies the zero ordering result returned when a Velox numeric comparison treats two values as equal within tolerance.
+
 <small>Created 2026-07-15</small>

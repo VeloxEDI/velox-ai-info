@@ -69,4 +69,8 @@ The object model is mutable and unsynchronized. Do not share document or node re
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - conceptual XML information-item model.
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - names, character data and document structure rules.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TXMLNode` value, check the declarations for [TNativeXML.Root](TNativeXML/Properties/Root.md), [TXMLNode.Parent](TXMLNode/Properties/Parent.md).
+
 <small>Created 2026-07-15</small>

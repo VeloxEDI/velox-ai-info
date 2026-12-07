@@ -37,4 +37,8 @@ end;
 
 Do not confuse declaration ordinal 4 or sidebar position 136 with the value domain. Negative assignments and narrowing require explicit validation; signed Smallint cannot represent 32,768..65,535. Null/provider/database constraints remain separate.
 
+### Additional AI Info
+
+When generating a field definition, select `ftWord` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

@@ -49,4 +49,8 @@ Duplicate names resolve to the first physical match at each level. The returned 
 
 - [RFC 8259 section 3: JSON Boolean literals](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+Resolve `GetChildBoolean` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

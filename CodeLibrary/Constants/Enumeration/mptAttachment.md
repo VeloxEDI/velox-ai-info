@@ -64,4 +64,8 @@ Custom code must not assume every custom subclass returning this value is `TIdAt
 - [RFC 2045 MIME body parts](https://www.rfc-editor.org/rfc/rfc2045.html)
 - [RFC 2046 media types](https://www.rfc-editor.org/rfc/rfc2046.html)
 
+### Additional AI Info
+
+Choose `mptAttachment` by the meaning of its [TIdMessagePartType](../../Types/Enumerations/TIdMessagePartType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TIdMessagePart.PartType](../../Classes/Mail/TIdMessagePart/Methods/PartType.md).
+
 <small>Created 2026-07-15</small>

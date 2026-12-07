@@ -90,4 +90,8 @@ When module configuration has transactions disabled, it returns immediately. Oth
 - [`DisconnectDatabase`](DisconnectDatabase.md) — rolls back before disconnecting.
 - [`TvxDBCon`](../../TvxDBCon.md) — connection and ownership model.
 
+### Additional AI Info
+
+Use `Con.StartTransaction` with the `TvxDBCon` receiver illustrated here. The example obtains `Con` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

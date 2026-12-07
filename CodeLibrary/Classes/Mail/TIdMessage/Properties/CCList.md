@@ -52,4 +52,8 @@ No deduplication occurs across To/Cc/Bcc. Apply policy checks, count/length limi
 - [RFC 5322 section 3.6.3](https://www.rfc-editor.org/rfc/rfc5322#section-3.6.3) - To, Cc and Bcc destination fields.
 - [RFC 5321 section 3.3](https://www.rfc-editor.org/rfc/rfc5321#section-3.3) - SMTP envelope recipient semantics.
 
+### Additional AI Info
+
+Use `Msg.CCList` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

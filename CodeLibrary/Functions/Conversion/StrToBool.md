@@ -77,4 +77,8 @@ The first non-numeric Boolean conversion can initialise the two process-wide Boo
 - [`TryStrToBool`](TryStrToBool.md) reports conversion success separately from the parsed value.
 - [`StrToFloat`](StrToFloat.md) exposes Velox's system-locale floating parser directly.
 
+### Additional AI Info
+
+When an input can be malformed, decide how the destination should represent it. [StrToBoolDef](StrToBoolDef.md) lets the script supply a fallback. A fallback that is also a valid result can hide a rejected input.
+
 <small>Created 2026-07-15</small>

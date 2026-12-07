@@ -41,4 +41,8 @@ On the current Windows build, ANSI conversion can depend on the process/system c
 
 Null is distinct from `''`. Provider collation, trailing-space treatment and case sensitivity control database comparisons; a string comparison may not reproduce them. Validate and truncate deliberately before assignment because drivers can reject, truncate or transform oversized values differently.
 
+### Additional AI Info
+
+When generating a field definition, select `ftString` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

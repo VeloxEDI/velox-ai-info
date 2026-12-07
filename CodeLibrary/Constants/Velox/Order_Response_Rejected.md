@@ -75,4 +75,8 @@ It performs only fixed numeric-to-text conversion.
 - [`GetOrderResponseStatusCode`](../../Functions/Velox/GetOrderResponseStatusCode.md) converts a supported number to text.
 - [`GetOrderResponseStatusNum`](../../Functions/Velox/GetOrderResponseStatusNum.md) converts recognised text to a number.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use `Order_Response_Rejected` for the numeric key and [Order_Response_Rejected_String](Order_Response_Rejected_String.md) for the text value. Match the field to `Order_Response_Status.Num`.
+
 <small>Created 2026-07-15</small>

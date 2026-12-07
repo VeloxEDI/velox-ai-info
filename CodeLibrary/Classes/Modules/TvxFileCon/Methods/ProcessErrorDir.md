@@ -53,4 +53,8 @@ Avoid repeated secret/tag lookups and unsynchronised evaluation on one shared Fi
 - [`ProcessFileDir`](ProcessFileDir.md) — primary directory compared by native routing.
 - [`TvxFileCon`](../../TvxFileCon.md) — move flags, logs and ownership.
 
+### Additional AI Info
+
+Use `FileCon.ProcessErrorDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

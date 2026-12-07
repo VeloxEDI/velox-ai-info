@@ -69,4 +69,8 @@ The terminal extracts the hour and one-based calendar day, converts preceding da
 - [`HourOfTheDay`](HourOfTheDay.md) returns only the current hour field.
 - [`HourOfTheYear`](HourOfTheYear.md) uses the same model across the calendar year.
 
+### Additional AI Info
+
+Before mapping `HourOfTheMonth`, establish which period the receiver counts from. Compare [HourOf](HourOf.md) with this entry using a timestamp just after a month boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

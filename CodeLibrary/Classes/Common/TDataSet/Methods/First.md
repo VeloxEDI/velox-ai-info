@@ -47,4 +47,8 @@ For an empty dataset BOF and EOF can both be true.
 
 [`Last`](Last.md) moves to the opposite boundary. [`MoveBy`](MoveBy.md), [`Next`](Next.md) and [`Prior`](Prior.md) navigate relatively.
 
+### Additional AI Info
+
+Use `Data.First` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

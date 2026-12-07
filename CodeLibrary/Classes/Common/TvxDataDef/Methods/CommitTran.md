@@ -69,4 +69,8 @@ Zero configured connections returns true.
 - Check and surface the Boolean result; database, driver, connection and lazy-load errors are logged internally rather than re-raised by this wrapper.
 - This method affects database transactions only. It cannot commit or reverse files, HTTP calls, messages or other external effects.
 
+### Additional AI Info
+
+Use `Data.CommitTran` with the `TvxDataDef` receiver illustrated here. The example obtains `Data` from [Source](../../../../Variables/Modules/Source.md). The Code Library also has `CommitTran` on `TvxDBCon`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -95,4 +95,8 @@ Calls Windows UUID-generation services and writes the function result record. No
 
 - [Microsoft `UuidCreate`](https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-uuidcreate) - exact installed Windows terminal and status meanings.
 
+### Additional AI Info
+
+When choosing a companion entry for `NewGuid`, consider [EmptyGuid](EmptyGuid.md) — returns the all-zero GUID_NULL value as a TGuid record.
+
 <small>Created 2026-07-15</small>

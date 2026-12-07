@@ -50,4 +50,8 @@ Header Sender, From authors and SMTP MAIL FROM serve different purposes and may 
 - [RFC 5322 section 3.6.2](https://www.rfc-editor.org/rfc/rfc5322#section-3.6.2) - From and Sender roles.
 - [RFC 5321 section 3.3](https://www.rfc-editor.org/rfc/rfc5321#section-3.3) - SMTP envelope sender context.
 
+### Additional AI Info
+
+Use `Msg.Sender` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

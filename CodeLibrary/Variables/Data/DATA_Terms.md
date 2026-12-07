@@ -68,4 +68,8 @@ This convention guides queries and field names; it is not a runtime schema contr
 - [`GetData`](../../Functions/Data/GetData.md) and [`GetDataFromDB`](../../Functions/Data/GetDataFromDB.md) explicitly populate a dataset.
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Description`. Before generating the same field access on `DATA_Terms`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

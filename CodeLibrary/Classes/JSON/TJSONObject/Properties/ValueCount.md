@@ -42,4 +42,8 @@ Deletion reduces the count by one, while `Erase`, virtual `Clear` and successful
 
 Count says nothing about unique names, non-null values or valid serialization. A count of zero currently serializes through the object's `}` defect.
 
+### Additional AI Info
+
+Read `TJSONObject.ValueCount` from the current object. If a script needs to change it, trace the operation that produces the value. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

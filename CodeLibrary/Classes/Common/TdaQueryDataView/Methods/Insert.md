@@ -45,4 +45,8 @@ Each descendant returns immediately if `FQuery.State = dsInsert`; otherwise it c
 
 Entering insert alone does not make `Modified` true, and this DataView's [`Post`](Post.md) only posts when `Modified` is true. Appending can first resolve any prior edit through dataset browse-mode rules.
 
+### Additional AI Info
+
+Use `View.Insert` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

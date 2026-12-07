@@ -53,3 +53,7 @@ Compilation failures are logged and leave the event unassigned. Runtime exceptio
 - **AfterMap (Record)** — decides whether detail processing runs.
 - **OnEndMap** — completes the entire view-map sequence after all records.
 - **Map processing flow** — nested detail and reprocess loops.
+
+## Additional AI Info
+
+Use a parent with zero details and one with several to distinguish completion of the detail phase from successful creation of a particular child row.

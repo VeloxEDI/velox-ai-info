@@ -52,4 +52,8 @@ The read has no intended mutation, but the borrowed message/body must remain sta
 
 - [Indy upstream: `TIdMessage.IsBodyEmpty`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - exact four-character whitespace test.
 
+### Additional AI Info
+
+Use `Message.IsBodyEmpty` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

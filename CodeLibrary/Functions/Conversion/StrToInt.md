@@ -73,4 +73,8 @@ A zero error position returns the parsed value; any non-zero error position is d
 - [`StrToIntDef`](StrToIntDef.md) lets the caller choose the failure value.
 - [`StrToUInt64`](StrToUInt64.md) parses the unsigned 64-bit range.
 
+### Additional AI Info
+
+When an input can be malformed, decide how the destination should represent it. [StrToIntDef](StrToIntDef.md) lets the script supply a fallback. A fallback that is also a valid result can hide a rejected input.
+
 <small>Created 2026-07-15</small>

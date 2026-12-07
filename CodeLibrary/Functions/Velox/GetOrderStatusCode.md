@@ -67,4 +67,8 @@ The source first evaluates `aOrderStatus = Null`, then uses a `case` over the li
 
 - [`GetOrderStatusNum`](GetOrderStatusNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetOrderStatusCode` inside another operation, see the example for [Order_Changed](../../Constants/Velox/Order_Changed.md).
+
 <small>Created 2026-07-15</small>

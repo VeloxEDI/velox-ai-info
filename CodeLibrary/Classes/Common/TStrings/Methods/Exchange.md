@@ -49,4 +49,8 @@ Both indexes must be within `0..Count-1`.
 
 [`Move`](Move.md) relocates one pair by delete/insert. [`Strings`](../Properties/Strings.md) and [`Objects`](../Properties/Objects.md) expose the paired values.
 
+### Additional AI Info
+
+Generate `TStrings.Exchange` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

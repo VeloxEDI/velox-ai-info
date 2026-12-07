@@ -62,4 +62,8 @@ The statement can modify the source system and the full text is logged. SQL erro
 - [`ExecSQLStatementSource`](ExecSQLStatementSource.md) accepts a zero-based source index.
 - [`ExecSQLDest`](ExecSQLDest.md) explicitly starts/reuses a destination Velox transaction.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExecSQLSource`, consider [ExecSQLStatementSource](ExecSQLStatementSource.md) — executes SQL on a selected source database connection.
+
 <small>Created 2026-07-15</small>

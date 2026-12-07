@@ -57,4 +57,8 @@ Can replace destination content, allocate/free owned subobjects and invoke desce
 - [`TObject.Free`](../../TObject/Methods/Free.md) is lifetime destruction, not content assignment.
 - [`TCollection.Clear`](../../TCollection/Methods/Clear.md) illustrates a destructive operation some descendant assignments can perform internally.
 
+### Additional AI Info
+
+Generate `TPersistent.Assign` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

@@ -46,4 +46,8 @@ Reads expose mutable pre-finalisation state only. Test [`Response`](../../../../
 - [RFC 9112 section 4: Status Line](https://www.rfc-editor.org/rfc/rfc9112#section-4)
 - [RFC 9110 section 15: Status Codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
 
+### Additional AI Info
+
+Use `Response.ReasonString` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md).
+
 <small>Created 2026-07-15</small>

@@ -67,4 +67,8 @@ The product does not require the runtime field to have been constructed as an ac
 - [`Datasets`](../../ScriptingGuide/Datasets.md) covers field null, cursor and edit rules.
 - [`AfterMap (Field)`](../../ScriptingGuide/Events/AfterMap_Field.md) explains the field-level value write-back sequence.
 
+### Additional AI Info
+
+Read the source or destination field supplied to this particular Map event. If the task refers to a different column, identify its dataset and resolve that named field there before selecting an accessor.
+
 <small>Created 2026-07-15</small>

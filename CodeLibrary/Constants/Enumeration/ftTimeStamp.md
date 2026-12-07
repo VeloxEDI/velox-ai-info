@@ -41,4 +41,8 @@ The provider/database can have coarser or finer precision, so verify rounding wh
 
 Use a defined wire format and explicit timezone policy. Choose [`ftTimeStampOffset`](ftTimeStampOffset.md) when the actual data contract retains an offset.
 
+### Additional AI Info
+
+When generating a field definition, select `ftTimeStamp` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

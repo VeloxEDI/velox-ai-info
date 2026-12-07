@@ -76,4 +76,8 @@ Depending on the active floating-point exception mask, such a condition can rais
 - [`NthRoot`](NthRoot.md) calculates positive-value roots using logarithm and real exponentiation.
 - [`Sqrt`](Sqrt.md) is the direct square-root operation.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `Power`. Zero with a negative exponent requires division by zero after the integer calculation and is outside the supported finite domain.
+
 <small>Created 2026-07-15</small>

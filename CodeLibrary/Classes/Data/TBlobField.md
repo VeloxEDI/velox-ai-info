@@ -59,4 +59,8 @@ Every transfer asks the owning dataset to create a BLOB stream for this field. T
 - A field returned as `TField` must actually be a BLOB-compatible runtime class before casting it to `TBlobField`.
 - Memo, wide-memo, graphic and typed-binary descendants can attach different meaning to the bytes, but the four transfer methods themselves do not encode or decode them.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TBlobField` value, check the declarations for [ReadBlobValue](../../Functions/Data/ReadBlobValue.md).
+
 <small>Created 2026-07-15</small>

@@ -57,4 +57,8 @@ Allocation, algorithm lookup or codec initialization failures can raise. Do not 
 
 - [NIST SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final) describes the selected CBC mode; LockBox framing and key setup are product/vendor implementation details.
 
+### Additional AI Info
+
+Use the constructor declared for `TvxEncryption` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+
 <small>Created 2026-07-15</small>

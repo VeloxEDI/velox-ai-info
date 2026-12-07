@@ -68,4 +68,8 @@ The implementation tests the input against each literal code with `SameText`, in
 
 - [`GetInvoiceTypeCode`](GetInvoiceTypeCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetInvoiceTypeNum` inside another operation, see the example for [Type_CustomerCredit_String](../../Constants/Velox/Type_CustomerCredit_String.md).
+
 <small>Created 2026-07-15</small>

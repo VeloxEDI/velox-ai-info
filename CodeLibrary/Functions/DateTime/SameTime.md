@@ -78,4 +78,8 @@ That helper obtains `TimeOf` using raw `Frac`, takes its absolute value, multipl
 - [`TimeOf`](TimeOf.md) exposes the raw fractional part.
 - [`SameDateTime`](SameDateTime.md) includes the encoded calendar date.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `SameTime`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

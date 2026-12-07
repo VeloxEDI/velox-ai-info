@@ -34,4 +34,8 @@ Config values can contain credentials, personal data, routing values and SQL/URL
 - [`Variables > Config`](../Variables/Config.md) lists the global variables through which scripts normally acquire these objects.
 - [`Modules`](Modules.md) covers configured/executing Velox module instances rather than shared helper caches.
 
+## Additional AI Info
+
+For a named value, identify the list supplying it and its lifetime. A value in action locals, a persisted setting and a secret retrieved by name can share a code but require different verification.
+
 <small>Created 2026-07-15</small>

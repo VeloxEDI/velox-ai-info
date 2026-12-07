@@ -93,4 +93,8 @@ Version the alphabet and preserve its exact order wherever tokens are durable or
 
 - [Sqids FAQ](https://sqids.org/faq) - official guidance on custom alphabets, padding, blocklists, reversibility and limitations.
 
+### Additional AI Info
+
+For a worked use of `SqidEncodeCustom` inside another operation, see the example for [SqidDecodeCustom](SqidDecodeCustom.md).
+
 <small>Created 2026-07-15</small>

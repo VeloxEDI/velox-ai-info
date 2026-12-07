@@ -62,4 +62,8 @@ The implementation first evaluates `aASNType = Null`, then uses a `case` stateme
 
 - [`GetASNTypeNum`](GetASNTypeNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `GetASNTypeCode`. With default loose `NullEqualityRule`, a `Null` input follows the explicit null branch and returns `Null`. That rule is process-global; changing it to strict or error semantics can alter or break the comparison before the `case` statement.
+
 <small>Created 2026-07-15</small>

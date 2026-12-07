@@ -67,4 +67,8 @@ Velox exposes only three-argument predicate and follows the installed 365.25-day
 - [`YearSpan`](YearSpan.md) — returns a fractional approximate-year span through raw arithmetic.
 - [`IncYear`](IncYear.md) — shifts a date by calendar years with different leap-day behaviour.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastYears`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

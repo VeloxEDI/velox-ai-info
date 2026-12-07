@@ -84,4 +84,8 @@ Explicit local settings avoid races on global format record; a system-locale cha
 - [`vxStrToFloat`](vxStrToFloat.md) parses the corresponding system-locale decimal/scientific grammar.
 - [`vxCurrToStr`](vxCurrToStr.md) formats fixed-point `Currency` without reducing it to floating point.
 
+### Additional AI Info
+
+When choosing a companion entry for `vxFloatToStr`, consider [FloatToStr](FloatToStr.md) — formats an Extended value using Velox's system-default locale format settings.
+
 <small>Created 2026-07-15</small>

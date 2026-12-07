@@ -58,4 +58,8 @@ The target property is not cleared after the call. The only current native overr
 - Export captures live in-memory state, which can differ from the last saved configuration database state.
 - Expect dialogs on the base path; the native quiet-export flag is not exposed by this script surface.
 
+### Additional AI Info
+
+Use `Module.ExportModule` with the `TvxModule` receiver illustrated here. The example obtains `Module` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

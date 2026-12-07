@@ -70,4 +70,8 @@ Returns an absolute fractional number of approximate years between `ANow` and `A
 - [`WithinPastYears`](WithinPastYears.md) — applies an inclusive limit to the complete-year result.
 - [`DaySpan`](DaySpan.md) — supplies the raw day span divided here.
 
+### Additional AI Info
+
+When the destination expects a whole-unit count, compare `YearSpan` with [YearsBetween](YearsBetween.md). Use a partial-unit interval to expose the difference.
+
 <small>Created 2026-07-15</small>

@@ -80,4 +80,8 @@ Normal `FindFirst` errors become zero.
 - [`FileIsReadOnly`](FileIsReadOnly.md) uses the same first-match search pattern for attributes.
 - [`LoadFileToBytes`](LoadFileToBytes.md) reads content and has different memory/error effects.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `vxFileSize`. Zero conflates an empty file, no match, invalid path, inaccessible directory and other ordinary search failure.
+
 <small>Created 2026-07-15</small>

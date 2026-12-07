@@ -85,4 +85,8 @@ None. The function does not mutate its input or perform external I/O.
 - [`SendEmailCC`](SendEmailCC.md) accepts recipient strings but does not invoke this validation helper.
 - [`SendEmailTo`](SendEmailTo.md) sends through the configured default sender and likewise performs no `IsEmailValid` pre-check.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `IsEmailValid`. Empty components, leading/trailing separators and consecutive dots or hyphens fail under the grouped pattern.
+
 <small>Created 2026-07-15</small>

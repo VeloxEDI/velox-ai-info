@@ -62,4 +62,8 @@ The standard scriptlet `Initialise(aDIssue, aDEvent)` assigns its `aDEvent` argu
 - [`DIssue`](DIssue.md) is the paired current issue view.
 - [`Velox`](../Velox.md) explains initialisation and legacy behaviour.
 
+### Additional AI Info
+
+When choosing a companion entry for `DEvent`, consider [TdaSQLQueryDataView](../../Classes/Data/TdaSQLQueryDataView.md) — represents a host-managed database query view with a live client dataset, link metadata and end-of-flow record-flagging controls.
+
 <small>Created 2026-07-15</small>

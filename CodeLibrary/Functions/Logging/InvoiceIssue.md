@@ -110,4 +110,8 @@ The API does not report affected-row counts. A nonexistent invoice number may pr
 - [`LogIssue`](LogIssue.md) records a business issue in the current flow log without creating `Invoice_Issue` data.
 - [`LogSQL`](LogSQL.md) records trace text only and does not execute the SQL passed to it.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aInvoiceNum`, `aIssueNum` when checking `InvoiceIssue`. They share the `integer` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

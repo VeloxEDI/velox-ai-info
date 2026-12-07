@@ -81,4 +81,8 @@ None beyond temporary allocation. It does not contact an identity provider or mo
 - [`Base64Decode`](Base64Decode.md) supplies the permissive UTF-8 decoding behaviour.
 - [`Base64DecodeBytes`](Base64DecodeBytes.md) returns raw bytes when text interpretation is inappropriate.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `GetBasicAuthUser`. If the decoded credential contains no colon, it is returned in full rather than rejected as malformed.
+
 <small>Created 2026-07-15</small>

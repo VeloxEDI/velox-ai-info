@@ -49,4 +49,8 @@ EOF is true on an empty dataset and after movement beyond the last visible row. 
 
 SQL-view `Next` performs primary-key capture before movement, so a conventional loop has that additional side effect.
 
+### Additional AI Info
+
+Use `View.EOF` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

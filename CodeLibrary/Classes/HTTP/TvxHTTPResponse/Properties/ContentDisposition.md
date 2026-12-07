@@ -43,4 +43,8 @@ This is server-controlled input and can be malformed, misleading or stale. Befor
 - [RFC 6266: Content-Disposition in HTTP](https://www.rfc-editor.org/rfc/rfc6266)
 - [RFC 9110 section 5: Fields](https://www.rfc-editor.org/rfc/rfc9110#section-5)
 
+### Additional AI Info
+
+Use `Response.ContentDisposition` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

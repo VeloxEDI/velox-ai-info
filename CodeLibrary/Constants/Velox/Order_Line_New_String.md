@@ -79,4 +79,8 @@ Use the exact constant casing when emitting canonical text.
 - [`GetOrderLineStatusNum`](../../Functions/Velox/GetOrderLineStatusNum.md) performs text-to-number conversion.
 - [`GetOrderLineStatusCode`](../../Functions/Velox/GetOrderLineStatusCode.md) performs number-to-text conversion.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use [Order_Line_New](Order_Line_New.md) for the numeric key and `Order_Line_New_String` for the text value. Match the field to `Order_Line_Status.Description`.
+
 <small>Created 2026-07-15</small>

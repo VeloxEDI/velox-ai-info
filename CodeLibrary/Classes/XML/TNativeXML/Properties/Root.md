@@ -54,4 +54,8 @@ Store Root only for a short operation scope. Re-read it after any method that ca
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream first-element lookup lineage.
 - [W3C XML document element](https://www.w3.org/TR/xml/#sec-documents) - root/document-element requirement.
 
+### Additional AI Info
+
+Use `SampleXml.Root` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

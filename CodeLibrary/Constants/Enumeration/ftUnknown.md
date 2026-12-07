@@ -39,4 +39,8 @@ Treat it as unresolved metadata, not a string, Variant or safe generic value. It
 
 Do not persist ordinal zero as a substitute for a real external type or silently coerce unknown values; that can hide schema drift and data loss.
 
+### Additional AI Info
+
+When generating a field definition, select `ftUnknown` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

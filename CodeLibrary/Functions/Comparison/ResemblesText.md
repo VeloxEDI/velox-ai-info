@@ -81,4 +81,8 @@ The standard Soundex procedure has no external side effect. The dispatcher reads
 - [`Soundex`](Soundex.md) returns the code for inspection or storage.
 - [`SameText`](SameText.md) performs case-insensitive text equality instead of phonetic grouping.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AText`, `AOther` when checking `ResemblesText`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

@@ -67,4 +67,8 @@ This is a one-line Velox wrapper over `System.Frac`.
 - [`Int`](../Math/Int.md) returns the complementary integer-valued floating part.
 - [`Trunc`](Trunc.md) returns a narrowed integer rather than a fractional value.
 
+### Additional AI Info
+
+When choosing a companion entry for `Frac`, consider [Int](../Math/Int.md) — returns the integer part of an Extended value by rounding toward zero while retaining a floating-point result.
+
 <small>Created 2026-07-15</small>

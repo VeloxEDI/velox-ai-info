@@ -79,4 +79,8 @@ Velox performs its inclusive `SameValue` test before evaluating `A < B`.
 - [`LessThanValue`](LessThanValue.md) uses the calculated default tolerance.
 - [`IsZeroEpsilon`](IsZeroEpsilon.md) applies an explicit band around zero.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `LessThanValueEpsilon`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

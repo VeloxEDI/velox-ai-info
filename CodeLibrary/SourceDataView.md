@@ -14,3 +14,7 @@ end;
 ### Usage
 
 Read a field from the current record in the source view of type `%s`. The cursor stays on the same record.
+
+### Additional AI Info
+
+Take the view name and field code from the active source Definition. For a Map field expression, read from the current row and let the enclosing Map advance it.

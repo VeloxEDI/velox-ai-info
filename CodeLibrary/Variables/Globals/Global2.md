@@ -56,4 +56,8 @@ The ten numbered fields are independent; assigning this slot does not change ano
 - [`Globals`](../Globals.md) explains scope selection.
 - [`Globals`](Globals.md) is the distinct process-wide named variable list.
 
+### Additional AI Info
+
+To pass a value between two scripts in this action, assign `Global2` before the consumer runs and trace all other writers to that slot. Use [Local2](../Locals/Local2.md) when the value belongs to one script.
+
 <small>Created 2026-07-15</small>

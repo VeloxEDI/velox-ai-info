@@ -49,4 +49,8 @@ Construction or insertion errors propagate. The implementation has no cleanup if
 
 - [RFC 8259 section 3: Values](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+Resolve `AddBoolean` on `TJSONText` before selecting the arguments and return type. The Code Library also has `AddBoolean` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

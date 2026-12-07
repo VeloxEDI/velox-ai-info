@@ -55,4 +55,8 @@ The returned node is borrowed and remains owned by its document. Do not Free it.
 - [W3C XML names](https://www.w3.org/TR/xml/#NT-Name) - XML name syntax and case significance.
 - [W3C XPath](https://www.w3.org/TR/xpath/) - standard path language, which this method does not implement.
 
+### Additional AI Info
+
+Resolve `FindNode` on `TXMLNode` before selecting the arguments and return type. Use [TXMLNode](../../TXMLNode.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

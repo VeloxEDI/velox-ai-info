@@ -51,4 +51,8 @@ For the inverse operation that collects ASCII digits, see [`ExtractInteger`](Ext
 
 Velox views `S` as `PChar`, scans until `P^ = #0`, and appends each code unit that is not an ASCII digit.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `StripNumbers`. Empty input and a string beginning with NUL return empty.
+
 <small>Created 2026-07-15</small>

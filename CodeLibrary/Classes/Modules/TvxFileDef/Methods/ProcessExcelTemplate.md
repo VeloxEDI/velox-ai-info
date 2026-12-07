@@ -58,4 +58,8 @@ Those failures occur in the Excel engine, not in this processor.
 - [`ProcessXSDSchema`](ProcessXSDSchema.md) — analogous Schema-folder resolution.
 - [`FileType`](../Properties/FileType.md) — Excel engine selection.
 
+### Additional AI Info
+
+Use `Dest.ProcessExcelTemplate` with the `TvxFileDef` receiver illustrated here. The example accesses it through [Dest](../../../../Variables/Modules/Dest.md).
+
 <small>Created 2026-07-15</small>

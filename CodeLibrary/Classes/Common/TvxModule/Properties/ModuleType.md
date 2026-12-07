@@ -40,4 +40,8 @@ Native add/save operations write it to the module table's `MODULETYPE` field, an
 
 Prefer the declared script type or supported Velox type helpers when behaviour depends on capabilities rather than maintaining a hard-coded class-name list.
 
+### Additional AI Info
+
+Use `Module.ModuleType` with the `TvxModule` receiver illustrated here. The example obtains `Module` from [Source](../../../../Variables/Modules/Source.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

@@ -51,4 +51,8 @@ The setter also targets the first match. A nonempty value adds an empty entry wh
 
 [`IndexOfName`](../Methods/IndexOfName.md) identifies the selected entry. [`Names`](Names.md) and [`ValueFromIndex`](ValueFromIndex.md) expose indexed parts.
 
+### Additional AI Info
+
+Bind `Values` to the `TStrings` instance used by the surrounding operation. The Code Library also has `Values` on `TJSONObject`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

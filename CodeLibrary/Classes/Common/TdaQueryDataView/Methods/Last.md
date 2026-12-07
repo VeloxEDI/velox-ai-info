@@ -43,4 +43,8 @@ Both shipped descendants call `FQuery.Last`. The terminal dataset resolves pendi
 
 On an empty dataset both boundary flags remain true.
 
+### Additional AI Info
+
+Use `View.Last` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

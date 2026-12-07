@@ -50,4 +50,8 @@ When the live dataset itself is filtered, the active cursor is used.
 
 [`FindPrior`](FindPrior.md) continues backward. [`FindFirst`](FindFirst.md) restarts forward.
 
+### Additional AI Info
+
+Use `Data.FindLast` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

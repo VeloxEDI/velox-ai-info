@@ -44,4 +44,8 @@ Zero does not distinguish why the item lacks an identity. It can mean:
 
 [`GetInValue`](../Methods/GetInValue.md) and [`GetOutValue`](../Methods/GetOutValue.md) return an `Invalid Map` diagnostic string when MapNum is zero. [`Add`](../Methods/Add.md) attempts automatic creation, while [`Delete`](../Methods/Delete.md) silently returns True without SQL.
 
+### Additional AI Info
+
+Read `TvxMappingItem.MapNum` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

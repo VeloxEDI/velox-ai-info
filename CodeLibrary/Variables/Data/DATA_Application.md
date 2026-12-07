@@ -73,4 +73,8 @@ The friendly suffix communicates intended use only. It does not validate record 
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - `DATA_Host` is an exact alias documented later in this group.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_Application`, include [DATA_Host](DATA_Host.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

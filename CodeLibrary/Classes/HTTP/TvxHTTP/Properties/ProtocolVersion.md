@@ -51,4 +51,8 @@ Use [`pv1_1`](../../../../Constants/Enumeration/pv1_1.md) unless a known endpoin
 - [RFC 9112: HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112)
 - [RFC 1945: HTTP/1.0](https://www.rfc-editor.org/rfc/rfc1945)
 
+### Additional AI Info
+
+Use `Http.ProtocolVersion` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `ProtocolVersion` on `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

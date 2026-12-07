@@ -53,4 +53,8 @@ Velox normally defines `Required` to mean that a nonblank value is required. Sta
 - Calling it on a non-null field changes only metadata; it does not schedule a future null.
 - Calling `Clear` without `ForceNull` sets null but may let the Velox SQL writer omit the column rather than explicitly assigning SQL NULL, depending on that writer's update rules.
 
+### Additional AI Info
+
+Use `Field.ForceNull` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

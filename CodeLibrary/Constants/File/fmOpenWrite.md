@@ -45,4 +45,8 @@ OR the value with exactly one share mode; the example denies all compatible comp
 
 The returned stream must be freed by its caller.
 
+### Additional AI Info
+
+When opening a file with `fmOpenWrite`, specify whether the task needs to create, read or update existing contents and whether another process needs access. Match both choices to the [stream constructor](../../Classes/Stream/TFileStream/Methods/Create.md).
+
 <small>Created 2026-07-15</small>

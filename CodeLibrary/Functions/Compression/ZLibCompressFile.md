@@ -78,4 +78,8 @@ Opens and reads the file and allocates output memory. It performs no destination
 - [`ZLibDecompressFile`](ZLibDecompressFile.md) reads a zlib-wrapped file and returns expanded bytes.
 - [`GZipCompressFile`](GZipCompressFile.md) emits gzip rather than zlib framing.
 
+### Additional AI Info
+
+When choosing a companion entry for `ZLibCompressFile`, consider [ZLibCompress](ZLibCompress.md) — zLibCompress compresses a byte array into a zlib-wrapped deflate stream at Velox's default level.
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ Two short string operations/allocations. No state change or expected conversion 
 - [`NewGuidStringNoBraces`](NewGuidStringNoBraces.md) combines creation and this output shape.
 - [`SafeStringToGuid`](SafeStringToGuid.md) parses brace-wrapped or 36-character input.
 
+### Additional AI Info
+
+For a worked use of `GUIDToStringNoBraces` inside another operation, see the example for [NewGuid](NewGuid.md).
+
 <small>Created 2026-07-15</small>

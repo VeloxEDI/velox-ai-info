@@ -81,4 +81,8 @@ None. The function does not read the system clock, timezone or locale.
 - [`DaySpan`](DaySpan.md) supplies the fractional-day residual used internally.
 - [`HoursBetween`](HoursBetween.md) returns complete hours without building display text.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aNow`, `aThen` when checking `Duration`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

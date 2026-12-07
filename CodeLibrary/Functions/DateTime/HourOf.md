@@ -65,4 +65,8 @@ Unsupported or non-finite raw values can fail during timestamp conversion. No fu
 - [`HourOfTheDay`](HourOfTheDay.md) is an exact alias.
 - [`HourOfTheWeek`](HourOfTheWeek.md) combines this component with the ISO weekday.
 
+### Additional AI Info
+
+Before mapping `HourOf`, establish which period the receiver counts from. Compare [HourOfTheYear](HourOfTheYear.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

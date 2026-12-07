@@ -73,4 +73,8 @@ That dialect name does not change the `UInt64` terminal.
 - [`StrToUInt64`](StrToUInt64.md) parses unsigned decimal or hexadecimal text.
 - [`Int64ToStr`](Int64ToStr.md) formats signed 64-bit values.
 
+### Additional AI Info
+
+When choosing a companion entry for `UInt64ToStr`, consider [UIntToStr](UIntToStr.md) — formats the script's unsigned integer value as locale-independent decimal text.
+
 <small>Created 2026-07-15</small>

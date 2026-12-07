@@ -57,4 +57,8 @@ For calculated single-part MIME, the message-level generated header is removed a
 - [RFC 2045 section 6](https://www.rfc-editor.org/rfc/rfc2045#section-6) - Content-Transfer-Encoding rules.
 - [RFC 2045 section 6.4](https://www.rfc-editor.org/rfc/rfc2045#section-6.4) - multipart restrictions.
 
+### Additional AI Info
+
+Use `Msg.ContentTransferEncoding` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

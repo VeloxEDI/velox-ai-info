@@ -61,4 +61,8 @@ With False, it records nothing, sets the shared field back to True and returns.
 
 Assignment changes only the shared in-memory latch. The next event can append key values or skip and restore it. Database writes remain part of end-of-flow processing.
 
+### Additional AI Info
+
+Use `Dataview.RecordPKValue` with the `TdaSQLQueryDataView` receiver illustrated here. The example accesses it through [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

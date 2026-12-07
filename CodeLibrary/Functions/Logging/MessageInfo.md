@@ -91,4 +91,8 @@ Messages can become visible to interactive users, Windows Event Viewer readers a
 
 - [Microsoft `ReportEventW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-reporteventw)
 
+### Additional AI Info
+
+When choosing a companion entry for `MessageInfo`, consider [LogInfo](LogInfo.md) — adds a user information item to the current flow log without changing the flow's overall status.
+
 <small>Created 2026-07-15</small>

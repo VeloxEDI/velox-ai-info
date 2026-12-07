@@ -42,4 +42,8 @@ A present field counts even when its child `IsNull` is true. With duplicate name
 
 The empty string is a valid lookup name if an object contains a child with an empty `Name`. No normalization beyond `SameText` is performed.
 
+### Additional AI Info
+
+Resolve `Contains` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

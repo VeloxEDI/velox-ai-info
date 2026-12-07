@@ -75,4 +75,8 @@ No Velox exception handling surrounds decoding.
 - [`MilliSecondSpan`](MilliSecondSpan.md) returns a fractional absolute raw span.
 - [`MilliSecondOfTheDay`](MilliSecondOfTheDay.md) returns one unsigned millisecond-of-day index.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ANow`, `AThen` when checking `vxMilliSecsSpan`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

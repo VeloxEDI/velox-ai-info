@@ -51,4 +51,8 @@ For a nonempty assigned value, a negative index first adds an empty entry; the s
 
 [`Names`](Names.md) supplies the retained name. [`Values`](Values.md) performs first-match access by name. [`NameValueSeparator`](NameValueSeparator.md) controls parsing.
 
+### Additional AI Info
+
+Bind `ValueFromIndex` to the `TStrings` instance used by the surrounding operation. Capture the starting value and read the same member after the change.
+
 <small>Created 2026-07-15</small>

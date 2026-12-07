@@ -70,4 +70,8 @@ Valid encoded dates do not raise.
 - [`DaysInYear`](DaysInYear.md) returns the maximum ordinal for the value's year.
 - [`DayOfTheMonth`](DayOfTheMonth.md) returns the day within the month.
 
+### Additional AI Info
+
+Before mapping `DayOfTheYear`, establish which period the receiver counts from. Compare [DayOf](DayOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

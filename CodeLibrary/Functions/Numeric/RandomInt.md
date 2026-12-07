@@ -69,4 +69,8 @@ The span is multiplied by the next global `System.Random` Extended value.
 - Product range checking remains enabled in this custom unit; a final out-of-range Integer assignment can raise `ERangeError`.
 - Shared generator races and calls elsewhere make sequences coupled and non-repeatable in concurrent processing.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aMin`, `aMax` when checking `RandomInt`. They share the `Integer` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

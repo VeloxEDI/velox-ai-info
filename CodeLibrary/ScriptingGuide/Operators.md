@@ -74,3 +74,7 @@ Variant operands defer type selection and conversion until runtime. A comparison
 - **Testing values** — Null and Variant-safe guards.
 - **Statements** — assignments and conditional/loop expressions.
 - **Functions** — calls used as operands and their side effects.
+
+## Additional AI Info
+
+Identify the types on both sides before choosing the operator. In particular, test whether a missing Variant changes a predicate used for routing.

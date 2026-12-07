@@ -45,4 +45,8 @@ Every completed request disconnects. The property nevertheless remains set after
 - [RFC 3986: Uniform Resource Identifier syntax](https://www.rfc-editor.org/rfc/rfc3986)
 - [RFC 9110 section 4.2: HTTP-related URI schemes](https://www.rfc-editor.org/rfc/rfc9110#section-4.2)
 
+### Additional AI Info
+
+Use `Http.URL` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `URL` on `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

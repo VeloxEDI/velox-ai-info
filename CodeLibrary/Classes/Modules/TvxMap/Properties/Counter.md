@@ -57,4 +57,8 @@ Counter is not a source-row number, guaranteed current line number, durable reco
 
 If destination Insert raises after the increment, or CancelPost raises after the decrement, the value can describe attempted bookkeeping rather than completed work. A direct script assignment can be negative or otherwise unrelated to processing.
 
+### Additional AI Info
+
+Use `Map.Counter` with the `TvxMap` receiver illustrated here. The example accesses it through [Map](../../../../Variables/Modules/Map.md).
+
 <small>Created 2026-07-15</small>

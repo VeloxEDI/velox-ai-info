@@ -71,4 +71,8 @@ This avoids the older two-gigabyte limitation noted in the source and supports o
 
 - [Microsoft Learn: `WIN32_FIND_DATAW`](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-win32_find_dataw)
 
+### Additional AI Info
+
+Use `Files.FileSize` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

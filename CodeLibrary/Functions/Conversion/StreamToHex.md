@@ -79,4 +79,8 @@ Mutates `S.Position`; it does not change the stream's content or ownership.
 - [`StreamToBytes`](StreamToBytes.md) returns the raw bytes.
 - [`HexToBin`](HexToBin.md) creates a stream from hexadecimal text.
 
+### Additional AI Info
+
+For a worked use of `StreamToHex` inside another operation, see the example for [StringToStream](StringToStream.md).
+
 <small>Created 2026-07-15</small>

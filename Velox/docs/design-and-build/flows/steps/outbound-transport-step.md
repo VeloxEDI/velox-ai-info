@@ -27,3 +27,7 @@ An Outbound Transport step links a configured outbound Transport to File Definit
 6. Obtain receiver acknowledgement/business reconciliation where required.
 
 An `OK` Flow means the registration step did not fail; it is not proof of delivery. Test mode suppresses normal outbound sending in the core completion path, but other Flow effects remain possible. Automatic Flow retry and Transport retry are separate mechanisms and can duplicate registration/delivery unless the interface has correlation/idempotency controls. See [files, records and messages](../data/files-records-and-messages.md) and [retry semantics](../runtime/retry-failure-and-cancellation.md).
+
+## Additional AI Info
+
+For one test file, collect the Flow log number, the queued Transport record, the attempt count and the last result. A queued item with zero attempts still awaits its first send. Use the receiver’s acknowledgement when the task asks whether a business document was accepted.

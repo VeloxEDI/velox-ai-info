@@ -42,4 +42,8 @@ It is not a fixed day count because centuries contain different numbers of leap 
 - [YearsPerDecade](YearsPerDecade.md) - ten-year unit ratio.
 - [YearsPerMillennium](YearsPerMillennium.md) - thousand-year unit ratio.
 
+### Additional AI Info
+
+When choosing a companion entry for `YearsPerCentury`, consider [YearsPerDecade](YearsPerDecade.md) — defines the exact unit ratio of 10 years per decade without choosing a reporting boundary.
+
 <small>Created 2026-07-15</small>

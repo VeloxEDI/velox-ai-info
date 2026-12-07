@@ -58,4 +58,8 @@ Use this predicate when the distinction between never-assigned and explicitly mi
 - [`VarIsNull`](VarIsNull.md) recognises the explicit Null state.
 - [`VarType`](VarType.md) returns the actual type code rather than a Boolean classification.
 
+### Additional AI Info
+
+For a worked use of `VarIsEmpty` inside another operation, see the example for [Variant](../../Types/DataTypes/Variant.md).
+
 <small>Created 2026-07-15</small>

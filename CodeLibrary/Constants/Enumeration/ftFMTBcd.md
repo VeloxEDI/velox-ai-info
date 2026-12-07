@@ -37,4 +37,8 @@ end;
 
 The enum alone does not state either value. Inspect the actual field definition/provider and keep arithmetic/serialization in a decimal-capable representation. Converting to Currency can lose range/scale; converting to Float can lose decimal exactness. Define rounding explicitly whenever a destination has narrower scale.
 
+### Additional AI Info
+
+When generating a field definition, select `ftFMTBcd` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

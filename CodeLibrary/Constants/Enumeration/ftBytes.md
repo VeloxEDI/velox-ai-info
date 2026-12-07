@@ -41,4 +41,8 @@ This member carries no encoding or structure. It can hold hashes, protocol ident
 
 Null remains separate from a sequence containing zero bytes, and a zero-filled sequence is different from an empty value. Prefer explicit byte-array access and preserve exact length. Use [`ftVarBytes`](ftVarBytes.md) when the logical length varies, or [`ftBlob`](ftBlob.md) for large/streamed binary content.
 
+### Additional AI Info
+
+When generating a field definition, select `ftBytes` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

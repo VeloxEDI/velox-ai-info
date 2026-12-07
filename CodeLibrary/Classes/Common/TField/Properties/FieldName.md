@@ -45,4 +45,8 @@ Every assignment first calls `CheckInactive`; an open or opening dataset normall
 
 If the stored `DisplayLabel` exactly equals the assigned name, the setter clears that label so effective [`DisplayName`](DisplayName.md) still falls back to the field name. Renaming only changes dataset metadata; it does not rename a database column, SQL alias or configured mapping elsewhere.
 
+### Additional AI Info
+
+Bind `FieldName` to the `TField` instance used by the surrounding operation. The Code Library also has `FieldName` on `TvxClientDataSet`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -43,3 +43,7 @@ ReportBuilder normally uses automatic Code 128 encoding. Its shipped automatic e
 - [GS1 Application Identifiers](https://ref.gs1.org/ai/?lang=en)
 - [GS1 General Specifications, release 26.0](https://ref.gs1.org/standards/genspecs/26.0.0/)
 - [ReportBuilder: Manual Encode 128](https://rbwiki.digital-metaphors.com/rcl/barcode/manual-encode-128/)
+
+## Additional AI Info
+
+For GS1 output, first establish whether the receiver wants application-identifier text or a barcode-renderer string. Check the required separator and check-digit rules before concatenating fields.

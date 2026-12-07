@@ -73,4 +73,8 @@ The friendly suffix communicates intended use only. It does not validate record 
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_ASN`](DATA_ASN.md), [`DATA_ASNConsignee`](DATA_ASNConsignee.md) and [`DATA_ASNLine`](DATA_ASNLine.md) are distinct related working datasets.
 
+### Additional AI Info
+
+The worked record uses `Code`, `SSCC`. Before generating the same field access on `DATA_ASNPackage`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

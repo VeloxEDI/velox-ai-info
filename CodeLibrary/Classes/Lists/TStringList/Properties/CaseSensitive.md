@@ -50,4 +50,8 @@ This transition is not transactional. If a sorting/event exception occurs, the c
 
 Changing comparison can make previously distinct values equal or the reverse. [`Duplicates`](Duplicates.md) is not applied retroactively, so the re-sort retains every existing entry even under `dupIgnore` or `dupError`.
 
+### Additional AI Info
+
+Bind `CaseSensitive` to the `TStringList` instance used by the surrounding operation. [Sql](../../../../Variables/Helpers/Sql.md) supplies a `TStringList` in its documented event context.
+
 <small>Created 2026-07-15</small>

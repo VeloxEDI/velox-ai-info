@@ -56,4 +56,8 @@ This is modified Velox Scripting standard-function selector 12:
 
 The input value is not modified. Only the returned copy changes, and sequences inside the retained boundaries remain byte-for-byte/code-unit-for-code-unit intact.
 
+### Additional AI Info
+
+For a worked use of `Trim` inside another operation, see the example for [StopStep](../ProgramControl/StopStep.md).
+
 <small>Created 2026-07-15</small>

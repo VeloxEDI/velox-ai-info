@@ -71,3 +71,7 @@ Both integer and real constant calculations can reach the compile-time zero-divi
 - `Arithmetic (Math)` — operator types, integer division and constant folding.
 - `try..except` — handling runtime exceptions, not compile-time diagnostics.
 - `Calculation always evaluates to` — another result discovered during compilation.
+
+## Additional AI Info
+
+When diagnosing `Divide by Zero`, start at the first reported location. Inspect the full divisor expression, including constants hidden in parentheses. Compile again in the original event to see which later messages remain.

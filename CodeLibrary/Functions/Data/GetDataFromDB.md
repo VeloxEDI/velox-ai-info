@@ -74,4 +74,8 @@ The existing cursor/schema/edit state is destroyed. `ConnectDatabase` can open a
 - [`GetDataSetFromSource`](GetDataSetFromSource.md) selects a configured source by index.
 - [`GetDataSetFromDest`](GetDataSetFromDest.md) selects a configured destination by index.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetDataFromDB`, consider [GetData](GetData.md) — opens SQL into a client dataset using the Velox Data database connection.
+
 <small>Created 2026-07-15</small>

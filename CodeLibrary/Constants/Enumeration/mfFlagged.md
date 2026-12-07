@@ -59,4 +59,8 @@ Assigning `Message.Flags` does not update the server. Preserve other members wit
 - [RFC 3501 system flags](https://www.rfc-editor.org/rfc/rfc3501.html#section-2.3.2)
 - [RFC 9051 flags message attribute](https://www.rfc-editor.org/rfc/rfc9051.html#name-flags-message-attribute)
 
+### Additional AI Info
+
+Choose `mfFlagged` by the meaning of its [TIdMessageFlags](../../Types/Enumerations/TIdMessageFlags.md) member. Keep the name in generated scripts so a reviewer can check the selected option.
+
 <small>Created 2026-07-15</small>

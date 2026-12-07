@@ -70,4 +70,8 @@ This function is useful for daily bucketing or comparisons after the caller has 
 - [`MinuteOf`](MinuteOf.md) returns only the minute-within-hour field.
 - [`MinutesBetween`](MinutesBetween.md) calculates an interval between two values.
 
+### Additional AI Info
+
+Before mapping `MinuteOfTheDay`, establish which period the receiver counts from. Compare [MinuteOf](MinuteOf.md) with this entry using a timestamp just after a day boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

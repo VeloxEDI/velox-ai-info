@@ -55,4 +55,8 @@ For reliable non-ASCII input, supply explicitly UTF-8/BOM-tagged bytes through [
 
 - [RFC 8259 section 8.1: Character encoding](https://www.rfc-editor.org/rfc/rfc8259#section-8.1)
 
+### Additional AI Info
+
+Resolve `CreateFromString` on `TJSONText` before selecting the arguments and return type. The Code Library also has `CreateFromString` on `TJSONObject`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

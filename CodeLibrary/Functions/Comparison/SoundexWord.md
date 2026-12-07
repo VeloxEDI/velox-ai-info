@@ -84,4 +84,8 @@ Require non-empty, suitably normalised name text before calling. Store the reada
 - [`Soundex`](Soundex.md) returns the readable four-character source code.
 - [`SoundexInt`](SoundexInt.md) supports a caller-supplied encoded length.
 
+### Additional AI Info
+
+For a worked use of `SoundexWord` inside another operation, see the example for [DecodeSoundexWord](DecodeSoundexWord.md).
+
 <small>Created 2026-07-15</small>

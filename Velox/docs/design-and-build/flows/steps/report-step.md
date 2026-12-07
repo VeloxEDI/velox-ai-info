@@ -33,3 +33,7 @@ A Report step opens its source Definition and renders a selected Report to a vie
 5. Repeat after changing output type, template, runtime identity or destination host.
 
 For a REST invocation the step streams the selected format into the API response. This takes precedence over the configured destination. For scheduled or manual delivery, test the actual service identity, output path, printer or mailbox.
+
+## Additional AI Info
+
+For a missing attachment, identify the generated report filename and each extra attachment path separately. Check the received attachment list for the same run. An email with the generated PDF can still be missing an extra file that the runtime account could not read.

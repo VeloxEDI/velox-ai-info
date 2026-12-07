@@ -47,4 +47,8 @@ Names select the first duplicate at each level. Lookups use `FindValue` and do n
 
 - [RFC 8259 section 6: Numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6)
 
+### Additional AI Info
+
+Resolve `GetChildDouble` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

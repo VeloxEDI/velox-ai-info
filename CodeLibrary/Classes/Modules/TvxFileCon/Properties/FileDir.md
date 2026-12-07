@@ -97,4 +97,8 @@ Adding/saving a FileCon also copies ProcessFileDir into the `MAINFILEPATH` opera
 - [`FileName`](FileName.md) and [`FileSavePath`](FileSavePath.md) — output-path construction.
 - [`FilePattern`](FilePattern.md) — discovery and monitoring pattern.
 
+### Additional AI Info
+
+Use `FileCon.FileDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

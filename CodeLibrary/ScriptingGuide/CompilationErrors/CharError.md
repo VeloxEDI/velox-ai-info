@@ -65,3 +65,7 @@ Value := #$41;
 - `String error` — malformed or unterminated quoted text.
 - `String` — text operators and runtime representation.
 - `Syntax error` — invalid tokens that do not use the character-specific path.
+
+## Additional AI Info
+
+When diagnosing `Char error`, start at the first reported location. Inspect the token beginning with `#` at or immediately before the reported position. Compile again in the original event to see which later messages remain.

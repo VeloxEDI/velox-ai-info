@@ -65,4 +65,8 @@ Read-only for the collection under the reviewed implementation. The result does 
 - [`Count`](../Properties/Count.md) is the current scan bound.
 - [`Delete`](Delete.md) accepts a position, not an item ID.
 
+### Additional AI Info
+
+Resolve `FindItemID` on `TCollection` before selecting the arguments and return type. Use [TCollectionItem](../../../Lists/TCollectionItem.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

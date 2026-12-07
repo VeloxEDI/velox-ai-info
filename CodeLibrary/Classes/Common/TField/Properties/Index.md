@@ -43,4 +43,8 @@ The getter searches the parent object field's child list when one exists, otherw
 
 The setter does not call `CheckInactive`, so an active dataset's presentation/order metadata can change. Existing `TField` object references remain valid, but code using numeric `Fields[...]` positions observes the new order immediately.
 
+### Additional AI Info
+
+Bind `Index` to the `TField` instance used by the surrounding operation. The Code Library also has `Index` on `TCollectionItem`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

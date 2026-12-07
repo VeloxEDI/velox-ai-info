@@ -48,4 +48,8 @@ Ordinary Velox construction installs no response decompressor. A `Content-Encodi
 
 - [RFC 9110 section 6.4: Content](https://www.rfc-editor.org/rfc/rfc9110#section-6.4)
 
+### Additional AI Info
+
+Use `Response.Content` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

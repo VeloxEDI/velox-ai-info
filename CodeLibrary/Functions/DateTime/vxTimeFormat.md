@@ -75,4 +75,8 @@ None; a new string result is returned.
 - [`FormatDateTime`](../Format/FormatDateTime.md) formats a value using mask semantics.
 - `TimeToStr` uses host formatting rather than a caller-supplied mask; no current generated page exists for a cross-consumer link.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `vxTimeFormat`. Empty input or a string with no matching tokens is returned unchanged.
+
 <small>Created 2026-07-15</small>

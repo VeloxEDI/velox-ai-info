@@ -106,4 +106,8 @@ Sending large encoded attachments adds stream/encoding cost.
 - [Indy `IdMessage.pas` upstream source](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - compatibility reference; Velox's compiled modified source is authoritative.
 - [Indy `IdMessageClient.pas` upstream source](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - MIME body writer compatibility reference.
 
+### Additional AI Info
+
+Choose `meMIME` by the meaning of its [TIdMessageEncoding](../../Types/Enumerations/TIdMessageEncoding.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TIdMessage.Encoding](../../Classes/Mail/TIdMessage/Properties/Encoding.md).
+
 <small>Created 2026-07-15</small>

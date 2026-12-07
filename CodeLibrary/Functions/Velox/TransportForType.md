@@ -74,4 +74,8 @@ The function uses exact string equalities in an `if`/`else if` chain.
 - [`GetNameForModuleType`](GetNameForModuleType.md) maps the same transport classes to broader `Inbound Transport`/`Outbound Transport` labels.
 - [`GetTransportFID`](GetTransportFID.md) resolves a configured transport module name rather than a class name.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `TransportForType`. Empty input returns exactly `ERROR: `.
+
 <small>Created 2026-07-15</small>

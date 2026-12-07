@@ -67,3 +67,7 @@ Do not use zero as a generic missing-value sentinel; see [`GetEventTypeCode`](Ve
 Treat mapping output as typed metadata, not authorization. Validate external inputs against the exact conversion function, handle `Null`/`EmptyGuid` explicitly, and apply the execution context's normal access, logging and sensitive-data controls. When a result is used to select later configuration or SQL behavior, restrict it to the documented fixed outputs rather than concatenating arbitrary fallback text.
 
 The navigation below is generated from the current Code Library inventory.
+
+## Additional AI Info
+
+Identify what a value represents before choosing a conversion: a Flow FID, an interface, a party type or a document status. A description, code and numeric key can refer to the same record but serve different inputs.

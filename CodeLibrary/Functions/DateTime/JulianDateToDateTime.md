@@ -78,4 +78,8 @@ Record the astronomical scale and timezone convention alongside the input in the
 - [`IncMilliSecond`](IncMilliSecond.md) is used by the terminal adjustment and establishes millisecond quantisation.
 - [`IsValidDate`](IsValidDate.md) documents supported Gregorian component range.
 
+### Additional AI Info
+
+When invalid input is expected, look at [TryJulianDateToDateTime](TryJulianDateToDateTime.md) before choosing `JulianDateToDateTime`. The Try form lets the caller branch on success.
+
 <small>Created 2026-07-15</small>

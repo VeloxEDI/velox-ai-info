@@ -50,4 +50,8 @@ end;
 
 Use it for display or human-text comparison only when the execution account's locale is part of the design. Do not use it for cryptographic material, protocol identifiers, persistent keys or machine-independent canonicalisation.
 
+### Additional AI Info
+
+When binding `AnsiUpperCase` to a destination, preserve its `String` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

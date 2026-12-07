@@ -44,4 +44,8 @@ Setting this value does not change `FolderFID`, rename a folder, move the module
 
 An empty result can mean the module is at the root, the folder is missing, the object has not been fully loaded or the cache was cleared.
 
+### Additional AI Info
+
+Use `Module.FolderName` with the `TvxModule` receiver illustrated here. The example obtains `Module` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

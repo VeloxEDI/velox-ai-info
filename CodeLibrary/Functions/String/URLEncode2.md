@@ -65,4 +65,8 @@ Use [`URLEncode`](URLEncode.md) for Unicode data. Reserve `URLEncode2` for an ex
 - [`URLEncode3`](URLEncode3.md) - another byte-oriented Velox variant with a more permissive, non-standard safe set.
 - [`URLDecode`](URLDecode.md) - UTF-8 form-style decoder; it is not guaranteed to reverse arbitrary non-ASCII output from this function.
 
+### Additional AI Info
+
+When choosing a companion entry for `URLEncode2`, consider [URLEncode](URLEncode.md) — uRLEncode encodes Unicode text as Velox form-style URL data using UTF-8 percent escapes and plus signs for spaces.
+
 <small>Created 2026-07-15</small>

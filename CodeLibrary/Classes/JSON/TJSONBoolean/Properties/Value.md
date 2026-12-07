@@ -48,4 +48,8 @@ The property does not change the node's `Name`, ownership or parent. A parent-ow
 
 - [RFC 8259 section 3: JSON values](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+Bind `Value` to the `TJSONBoolean` instance used by the surrounding operation. The Code Library also has `Value` on `TBlobField`, `TBooleanField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

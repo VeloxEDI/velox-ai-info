@@ -55,4 +55,8 @@ An ANSI string length and copy count are byte/code-unit based. If the active cod
 
 `LeftStr` returns the leading portion of `AText`, limited to `ACount` ANSI string units. It leaves the input unchanged and is equivalent to `Copy(AText, 1, ACount)`.
 
+### Additional AI Info
+
+When choosing a companion entry for `LeftStr`, consider [MidStr](MidStr.md) — midStr returns up to ACount AnsiString units from a one-based start position.
+
 <small>Created 2026-07-15</small>

@@ -74,4 +74,8 @@ This routine is appropriate for case-insensitive ASCII protocol tokens. Choose a
 - [`MatchText`](MatchText.md) searches a candidate array using a different locale-aware terminal path.
 - [`SameHash`](SameHash.md) performs case-sensitive non-empty equality.
 
+### Additional AI Info
+
+For a worked use of `SameText` inside another operation, see the example for [TvxHTTPResponse.HeaderName](../../Classes/HTTP/TvxHTTPResponse/Properties/HeaderName.md).
+
 <small>Created 2026-07-15</small>

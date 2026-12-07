@@ -49,4 +49,8 @@ For portable JSON, reject non-finite values and validate the eventual serialized
 
 - [RFC 8259 section 6: Numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6)
 
+### Additional AI Info
+
+Bind `Value` to the `TJSONDouble` instance used by the surrounding operation. The Code Library also has `Value` on `TBlobField`, `TBooleanField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

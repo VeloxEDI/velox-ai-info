@@ -47,4 +47,8 @@ In stock Velox, `Required` describes whether a non-null ordinary data field shou
 
 Velox ReportBuilder/DataView SQL generation tests `Required` when deciding whether an empty/null field is included. If true and the value is null/empty, it emits SQL `NULL`; otherwise optional null values can be omitted or, for some numeric paths, represented by a fallback. DataView field setup commonly resets the flag to false first.
 
+### Additional AI Info
+
+Bind `Required` to the `TField` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

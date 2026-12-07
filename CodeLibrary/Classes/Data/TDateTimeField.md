@@ -73,4 +73,8 @@ Empty string assignment clears. A non-empty `ftDateTime` string uses `StrToDateT
 - `TDateField`/`TTimeField` provider conversion can discard the component their subtype does not represent; do not use them as interchangeable full timestamps.
 - `DisplayFormat` changes presentation and sends an active dataset-change notification; it does not modify or post the stored value.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TDateTimeField` value, check the declarations for [TDateField](TDateField.md), [TTimeField](TTimeField.md).
+
 <small>Created 2026-07-15</small>

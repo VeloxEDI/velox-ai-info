@@ -37,3 +37,7 @@ Do not assume a type's complete API or memory layout is exposed. The Code Librar
 - **Constants** — named values typed by these declarations.
 - **Functions** — parameters and results that use these types.
 - **Classes** — reference-type objects with callable members.
+
+## Additional AI Info
+
+Start with the parameter or field that consumes the value. A numeric-looking input may need an unsigned integer, an ordinal member, a set or a text code. Select its declared type before generating a conversion.

@@ -47,3 +47,7 @@ Square root, logarithmic nth-root construction and power operations have mathema
 `NaN` and infinity do not behave like ordinary ordered numbers. Validate externally supplied values before using a result in equality, range, array-size or loop decisions. Use the [Numeric](Numeric.md) group for integer bounds, rounding algorithms and pseudo-random values; those entries have different result widths and global-state behavior.
 
 No group-wide rounding or tolerance policy is applied. Choose and document one at the integration boundary when a result will be compared, serialized or stored at fixed precision.
+
+## Additional AI Info
+
+Start from the destination’s numeric contract. An integer-valued answer can still have a floating-point type. Check a fractional and a negative input before choosing truncation or rounding.

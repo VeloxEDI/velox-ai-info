@@ -59,4 +59,8 @@ The returned `TStringList` is newly allocated and caller-owned. Always free it a
 - [`StringToToken`](StringToToken.md) - discards blank fields.
 - [`SplitString`](SplitString.md) - also discards blanks and writes a dynamic array.
 
+### Additional AI Info
+
+For a worked use of `StringToTokenAllowBlank` inside another operation, see the example for [TvxSeparators](../../Types/Sets/TvxSeparators.md).
+
 <small>Created 2026-07-15</small>

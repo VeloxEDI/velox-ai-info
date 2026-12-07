@@ -74,4 +74,8 @@ None; the helper does not read the host clock or timezone.
 - [`UTCtoLocal`](UTCtoLocal.md) applies the host's sampled current offset.
 - [`IncSecond`](IncSecond.md) performs timestamp-normalised second increments.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `UnixToDateTime`. Negative values before 1970 are accepted as arithmetic input.
+
 <small>Created 2026-07-15</small>

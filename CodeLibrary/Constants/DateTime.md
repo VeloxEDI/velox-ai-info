@@ -41,3 +41,7 @@ The uppercase weekday constants are Monday-based (`MONDAY=1` ... `SUNDAY=7`). Th
 `MSecPerDay` is already 86,400,000. Signed 32-bit multiplication by 25 overflows because the mathematical result is 2,160,000,000. Promote/accumulate in [`Int64`](../Types/DataTypes/Int64.md) before multi-day millisecond arithmetic and still impose an application limit. Floating `TDateTime` calculations have different rounding and calendar concerns.
 
 `DateDelta` is unrelated to these duration constants. It exists for timestamp ordinal conversion and should be used only when reproducing that exact representation.
+
+## Additional AI Info
+
+For weekday filters, confirm whether the chosen function counts from Sunday or Monday. For a duration, match the constant’s unit to the caller. A millisecond count and a fraction of a TDateTime day require different arithmetic.

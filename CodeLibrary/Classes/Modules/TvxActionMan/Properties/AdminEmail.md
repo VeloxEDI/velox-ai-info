@@ -60,4 +60,8 @@ The flow's status-to-recipient selection uses this value for unset/error log sta
 - [`Locals`](../../../../Variables/Locals/Locals.md) — values used during tag replacement.
 - [`TvxActionMan`](../../TvxActionMan.md) — owning flow manager.
 
+### Additional AI Info
+
+Use `Action.AdminEmail` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md). The Code Library also has `AdminEmail` on `TvxSetup`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

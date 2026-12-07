@@ -45,4 +45,8 @@ Scaling many intervals in `LongInt` can overflow; promote to Int64 before multip
 - [ONE_HOUR_MILLI](ONE_HOUR_MILLI.md) - nominal one-hour milliseconds.
 - [MSecPerDay](MSecPerDay.md) - nominal one-day milliseconds.
 
+### Additional AI Info
+
+When choosing a companion entry for `FIVE_MINS_MILLI`, consider [IncMinute](../../Functions/DateTime/IncMinute.md) — adds a signed count of whole minutes to a `TDateTime` through DateUtils timestamp arithmetic.
+
 <small>Created 2026-07-15</small>

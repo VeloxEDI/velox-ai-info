@@ -79,4 +79,8 @@ Overwrites bytes from zero, can extend and repositions the stream; never truncat
 - [`StringToStreamUTF16`](StringToStreamUTF16.md) writes little-endian UTF-16.
 - [`StreamToString`](StreamToString.md) can consume a supported BOM and choose byte order.
 
+### Additional AI Info
+
+For a worked use of `StringToStreamUTF16BE` inside another operation, see the example for [StreamToStringUTF16BE](StreamToStringUTF16BE.md).
+
 <small>Created 2026-07-15</small>

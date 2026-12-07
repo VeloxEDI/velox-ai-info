@@ -53,4 +53,8 @@ Do not assume that a `TIntegerArray` is sorted, unique or stable unless the func
 - [Integer](../DataTypes/Integer.md) - signed 32-bit element behavior.
 - [Arrays](../Arrays.md) - shared dynamic-array behavior and safe-copy guidance.
 
+### Additional AI Info
+
+When choosing a companion entry for `TIntegerArray`, consider [Integer](../DataTypes/Integer.md) — stores Velox scripting's fixed signed 32-bit LongInt-compatible value rather than a platform-sized integer.
+
 <small>Created 2026-07-15</small>

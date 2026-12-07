@@ -40,4 +40,8 @@ The setter calls `StringToGUID(Value)` and assigns the result to `FolderFID`.
 
 It does not move or save the module, and a later save can carry forward stale folder-name metadata if callers changed only this property.
 
+### Additional AI Info
+
+Use `Module.FolderFIDS` with the `TvxModule` receiver illustrated here. The example obtains `Module` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

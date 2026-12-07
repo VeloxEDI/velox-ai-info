@@ -90,4 +90,8 @@ The value is tied to one executor's current control-flow state; it provides no s
 - [`ExceptionToString`](ExceptionToString.md) produces the user-facing VM error text.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) explains how the active handler frame is created and consumed.
 
+### Additional AI Info
+
+When binding `ExceptionPos` to a destination, preserve its `Cardinal` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

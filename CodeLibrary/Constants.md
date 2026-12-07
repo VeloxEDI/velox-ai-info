@@ -35,3 +35,7 @@ Numeric values can vary between unrelated enumerations even when labels look sim
 
 - **Types > Enumerations** and **Types > Sets** — domains represented by named values.
 - **Functions** and **Classes** — calls and properties that consume constants.
+
+## Additional AI Info
+
+Resolve the destination field first. An issue code such as [I1021](Constants/Velox/I1021.md) is text, whereas an issue level drives severity handling. Store the evidence for each separately.

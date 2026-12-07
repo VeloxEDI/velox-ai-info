@@ -74,4 +74,8 @@ GUID comparison should normally be performed on typed values or case-insensitive
 
 None outside allocation of the returned string.
 
+### Additional AI Info
+
+For a worked use of `GUIDToString` inside another operation, see the example for [StringToGUID](StringToGUID.md).
+
 <small>Created 2026-07-15</small>

@@ -57,4 +57,8 @@ The message can still contain sensitive data and can be persisted in a test log.
 - [`LogHighlight`](LogHighlight.md) adds a prominent Note without changing status.
 - [`LogSQL`](LogSQL.md) is independently controlled by the flow's SQL-logging setting, not by test mode.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogTest`, consider [LogInfo](LogInfo.md) — adds a user information item to the current flow log without changing the flow's overall status.
+
 <small>Created 2026-07-15</small>

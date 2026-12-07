@@ -45,4 +45,8 @@ sets EOF true for an empty opened dataset, but also when `Last` is called or a f
 
 `Empty` and `NotEmpty` are strict Boolean complements, so both share the same naming defect. They are useful only if the caller intentionally wants to know whether EOF is currently false.
 
+### Additional AI Info
+
+Resolve `NotEmpty` on `TvxClientDataSet` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

@@ -67,4 +67,8 @@ The override does not change batching; database cost depends on captured rows an
 
 Set this in governed Velox configuration using a trusted literal appropriate to the connection. Leave it empty when the first selected table is the correct update target.
 
+### Additional AI Info
+
+Use `Dataview.FlagTableName` with the `TdaSQLQueryDataView` receiver illustrated here. The example accesses it through [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

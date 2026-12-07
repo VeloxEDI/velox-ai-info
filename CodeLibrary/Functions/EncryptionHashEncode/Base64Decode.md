@@ -78,4 +78,8 @@ None beyond temporary allocation. The input is not modified and no external I/O 
 - [`Base64Encode`](Base64Encode.md) encodes UTF-8 text.
 - [`GetBasicAuthUser`](GetBasicAuthUser.md) uses this helper while extracting a Basic-authentication user name.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `Base64Decode`. If the decoded byte sequence is not valid UTF-8, the observed text follows the installed Velox UTF-8 conversion behaviour. Use the byte-returning helper when exact binary preservation matters.
+
 <small>Created 2026-07-15</small>

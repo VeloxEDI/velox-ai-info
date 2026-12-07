@@ -62,3 +62,7 @@ The interface shape is a Velox Scripting compiler rule. Unlike general syntax, t
 - `Closing parenthesis expected` - the construct opened correctly but was not closed.
 - `Invalid number of parameters` - a normal callable has the wrong actual argument count.
 - `Class type expected` - an interface/class-related expression has the wrong resolved type.
+
+## Additional AI Info
+
+When diagnosing `Opening parenthesis ('(') expected`, start at the first reported location. Identify the exact construct immediately before the reported token. Compile again in the original event to see which later messages remain.

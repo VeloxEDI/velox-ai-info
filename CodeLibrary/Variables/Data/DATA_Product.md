@@ -77,4 +77,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_ProductQty`](DATA_ProductQty.md) is an independent product/location quantity dataset.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Description`, `Uom`. Before generating the same field access on `DATA_Product`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

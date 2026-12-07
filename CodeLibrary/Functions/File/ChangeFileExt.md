@@ -79,4 +79,8 @@ The current Windows implementation finds the last occurrence of a dot, the platf
 - [`ExtractFilePath`](ExtractFilePath.md) returns the drive and path portion.
 - [`vxMoveFile`](vxMoveFile.md) performs a real file-system move.
 
+### Additional AI Info
+
+For a worked use of `ChangeFileExt` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
+
 <small>Created 2026-07-15</small>

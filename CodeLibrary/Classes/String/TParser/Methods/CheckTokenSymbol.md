@@ -52,4 +52,8 @@ The method compares Unicode Strings, but source decoding still follows the parse
 
 An empty `S` cannot match a normal identifier because identifier tokens require at least one valid starting character.
 
+### Additional AI Info
+
+Generate `TParser.CheckTokenSymbol` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

@@ -36,3 +36,7 @@ The conversion helpers copy string values. They do not transfer ownership of the
 - The effective Velox calls take parameters even though the generated declarations in the index omit them: `GetArrayLength(Arr)` and `SetArrayLength(Arr, Count)`.
 - In the shipped Velox Scripting runtime, a negative new array length is coerced to zero.
 - Collection arguments must refer to live objects. The helpers do not check for `nil` before dereferencing them.
+
+## Additional AI Info
+
+Trace the element type, number of dimensions and valid bounds before indexing. A Variant that contains an array can have bounds supplied by its producer.

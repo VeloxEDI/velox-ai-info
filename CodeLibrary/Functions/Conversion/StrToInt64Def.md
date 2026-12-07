@@ -72,4 +72,8 @@ Choose `def` outside the valid business domain where possible, even though every
 - [`StrToIntDef`](StrToIntDef.md) provides a 32-bit fallback conversion.
 - [`StrToUInt64Def`](StrToUInt64Def.md) covers the unsigned 64-bit range.
 
+### Additional AI Info
+
+Choose a fallback that the destination can distinguish from a valid result. Use [StrToInt64](StrToInt64.md) when invalid input should follow the conversion-error path.
+
 <small>Created 2026-07-15</small>

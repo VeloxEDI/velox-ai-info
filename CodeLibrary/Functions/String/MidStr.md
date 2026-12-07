@@ -55,4 +55,8 @@ Counts are ANSI bytes or code units in this version. A boundary can split a mult
 
 `MidStr` returns up to `ACount` units from `AText`, beginning at one-based position `AStart`. It is the installed Velox StrUtils ANSI wrapper around `Copy` and leaves the input unchanged.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AStart`, `ACount` when checking `MidStr`. They share the `Integer` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

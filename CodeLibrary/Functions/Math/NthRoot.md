@@ -82,4 +82,8 @@ Floating-point domain, division, overflow and underflow conditions are not caugh
 - [`Power`](Power.md) accepts only an integer exponent and therefore cannot directly express `1 / aN`.
 - [`Abs`](Abs.md) can support an explicitly sign-managed odd-root calculation.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `NthRoot`. If a negative odd-root result is required, validate the input and explicitly apply the sign around `NthRoot(aN, Abs(aValue))`.
+
 <small>Created 2026-07-15</small>

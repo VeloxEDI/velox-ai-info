@@ -41,4 +41,8 @@ The getter reports only whole seconds, so externally injected millisecond values
 
 A timeout raises an operational exception; it is not converted into an HTTP status in [`Response`](Response.md). The request finaliser disconnects and clears pending content when the exception occurs after the request `try/finally`, but an earlier authentication failure has its separately documented exit behavior.
 
+### Additional AI Info
+
+Use `Http.ConnectTimeout` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

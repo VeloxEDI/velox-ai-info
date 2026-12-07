@@ -59,4 +59,8 @@ Suppression is not an absolute scrub: `ExtraHeaders` are appended later and may 
 - [RFC 5322 section 3.6.3](https://www.rfc-editor.org/rfc/rfc5322#section-3.6.3) - destination fields and Bcc privacy models.
 - [RFC 5321 section 3.3](https://www.rfc-editor.org/rfc/rfc5321#section-3.3) - SMTP envelope recipients are distinct from message headers.
 
+### Additional AI Info
+
+Use `Msg.BccList` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

@@ -50,4 +50,8 @@ This constructor differs from [`LoadFromString`](LoadFromString.md), which wraps
 
 - [RFC 8259 section 4: Objects](https://www.rfc-editor.org/rfc/rfc8259#section-4)
 
+### Additional AI Info
+
+Resolve `CreateFromString` on `TJSONObject` before selecting the arguments and return type. The Code Library also has `CreateFromString` on `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

@@ -60,4 +60,8 @@ Single-part MIME takes content headers from its one part, whose own CharSet can 
 - [Indy upstream: `CharsetToEncoding`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdGlobalProtocols.pas) - lookup and silent 8-bit fallback.
 - [RFC 2046 section 4.1.2](https://www.rfc-editor.org/rfc/rfc2046#section-4.1.2) - MIME text charset parameter semantics.
 
+### Additional AI Info
+
+Use `Msg.CharSet` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md). The Code Library also has `CharSet` on `TIdMessagePart`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

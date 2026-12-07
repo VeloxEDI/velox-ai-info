@@ -60,4 +60,8 @@ The vendored LockBox string hasher skips hashing when the input string is empty.
 
 - [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) defines SHA-384 and its 384-bit digest.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxHash` value, check the declarations for [Hash](../../Variables/Helpers/Hash.md).
+
 <small>Created 2026-07-15</small>

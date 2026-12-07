@@ -83,4 +83,8 @@ No persistent change. It performs one or more file-system existence queries and 
 - [`MakeUniqueFilenameNumber`](MakeUniqueFilenameNumber.md) uses sequential numeric suffixes.
 - [`FileExists`](FileExists.md) defines the query's file/link/directory behaviour.
 
+### Additional AI Info
+
+When choosing a companion entry for `MakeUniqueFilename`, consider [FileExists](FileExists.md) — use FileExists to make a simple decision based on whether a path currently identifies a file, such as choosing whether to process an optional inbound file.
+
 <small>Created 2026-07-15</small>

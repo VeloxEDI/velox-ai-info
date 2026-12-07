@@ -73,4 +73,8 @@ If the contract permits an optional UTF-8 BOM and requires it to be consumed, [`
 - [`LoadFileToString`](LoadFileToString.md) detects and removes a leading UTF-8 BOM.
 - [`LoadFileToBytes`](LoadFileToBytes.md) returns the original encoded bytes.
 
+### Additional AI Info
+
+When choosing a companion entry for `LoadFileToStringUTF8`, consider [LoadFileToString](LoadFileToString.md) — reads an entire file as text using BOM detection with ASCII fallback.
+
 <small>Created 2026-07-15</small>

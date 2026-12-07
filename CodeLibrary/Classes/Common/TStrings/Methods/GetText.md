@@ -53,4 +53,8 @@ Embedded null characters also terminate PChar consumers before the managed text'
 
 [`SetText`](SetText.md) accepts PChar input and replaces the list. [`Text`](../Properties/Text.md) is the normal script-facing equivalent.
 
+### Additional AI Info
+
+Resolve `GetText` on `TStrings` before selecting the arguments and return type. Use [PChar](../../../../Types/DataTypes/PChar.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

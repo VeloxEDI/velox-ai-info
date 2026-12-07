@@ -61,4 +61,8 @@ The list lock remains held for this entire sequence, including synchronous datab
 
 The native ancestor supplies thread-list storage, but its hidden members are not duplicated or exposed here. Use only the members registered on this public class.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxMappingList` value, check the declarations for [Mappings](../../Variables/Config/Mappings.md).
+
 <small>Created 2026-07-15</small>

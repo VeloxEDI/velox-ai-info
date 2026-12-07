@@ -81,3 +81,7 @@ end;
 - `while loop` — pre-test condition behaviour.
 - `repeat loop` — the loop form that does not use `do`.
 - `with` — record/class member context.
+
+## Additional AI Info
+
+When diagnosing `'DO' expected`, start at the first reported location. Identify the owning `for`, `while` or `with` keyword. Compile again in the original event to see which later messages remain.

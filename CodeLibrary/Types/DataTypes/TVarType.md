@@ -58,4 +58,8 @@ IsByRef := (Code and varByRef) <> 0;
 - With default `PackVarCreation=True`, equal numeric values can have different exact integer/floating tags according to their source and range. Use exact codes for representation decisions, not as the only business numeric test.
 Converting either to a default value can erase that distinction.
 
+### Additional AI Info
+
+For a real script declaration that uses `TVarType`, start with [VarType](../../Functions/Variant/VarType.md), [VarAsType](../../Functions/Variant/VarAsType.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

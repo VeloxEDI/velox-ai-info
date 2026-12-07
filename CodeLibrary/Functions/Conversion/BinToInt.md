@@ -78,4 +78,8 @@ None outside local string and integer values.
 - [`IntToBin2`](IntToBin2.md) emits 8, 16, 24 or 32 bits from a `LongInt`.
 - [`HexToInt`](HexToInt.md) is a strict hexadecimal conversion that raises on unsupported text.
 
+### Additional AI Info
+
+When choosing a companion entry for `BinToInt`, consider [IntToBin](IntToBin.md) — writes positive LongInt bits into a caller-sized zero-filled binary string.
+
 <small>Created 2026-07-15</small>

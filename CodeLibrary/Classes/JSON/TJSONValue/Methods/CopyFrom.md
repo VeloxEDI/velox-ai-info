@@ -51,4 +51,8 @@ Container replacement is destructive and non-transactional. Existing owned child
 
 Successful copying preserves duplicate object names, physical order, descendant concrete classes, retained scalar payload and stored null flags. Container `IsNull` getters still remain fixed false even though the hidden base flag is copied. Complexity is constant for scalars and linear/recursive for a complete container tree. No locking or concurrent-mutation protection is provided.
 
+### Additional AI Info
+
+Generate `TJSONValue.CopyFrom` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `CopyFrom` on `TStream`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

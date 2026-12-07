@@ -67,4 +67,8 @@ Remaining values return their fixed literals, and the fallback returns `Null`.
 
 - [`GetUomTypeNum`](GetUomTypeNum.md) performs the reverse text lookup and documents its duplicate source branch.
 
+### Additional AI Info
+
+For a worked use of `GetUomTypeCode` inside another operation, see the example for [Type_Tie](../../Constants/Velox/Type_Tie.md).
+
 <small>Created 2026-07-15</small>

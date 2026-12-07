@@ -62,3 +62,7 @@ end;
 - `BEGIN expected` - a required block body did not start.
 - `Comment error` - a block comment reached end of source without closing.
 - `String error` - a quoted string reached a line or source boundary without closing.
+
+## Additional AI Info
+
+Work backwards from the last complete block. Check for an unfinished string, comment or block before adding an end at the reported position.

@@ -54,4 +54,8 @@ When disabled, a redirect is normally returned for inspection rather than raisin
 - [RFC 9110 section 15.4: Redirection responses](https://www.rfc-editor.org/rfc/rfc9110#section-15.4)
 - [RFC 9110 section 10.2.2: Location](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.2)
 
+### Additional AI Info
+
+Use `Http.HandleRedirects` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

@@ -60,4 +60,8 @@ Assignment is in-memory state mutation. It does not authenticate a caller, valid
 
 - [`Flags`](../Flags.md) compares bindings, defaults and proven consumers for the complete group.
 
+### Additional AI Info
+
+Trace the script or configured operation that consumes `NotifyCompanyEvent`. The number selects an event. Match that event to its recorded outcome before reporting a notification or send.
+
 <small>Created 2026-07-15</small>

@@ -83,3 +83,7 @@ Compilation fails for a missing identifier, `:=`, `to`/`downto` or `do`, an unsu
 - `while loop` — use when repetition is governed by a changing Boolean condition.
 - `repeat loop` — use when the body must run before its first condition test.
 - `break` and `continue` are compiler-recognised loop controls documented by the scripting statement model.
+
+## Additional AI Info
+
+Check the first and last index with an empty collection and a single-entry collection. Resolve whether the container uses a count or an inclusive upper bound.

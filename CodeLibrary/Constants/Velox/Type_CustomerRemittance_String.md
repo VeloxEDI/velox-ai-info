@@ -80,4 +80,8 @@ Customer/supplier and sales/purchase naming expresses Velox's transaction vocabu
 
 - [`Type_CustomerRemittance`](./Type_CustomerRemittance.md) is the paired numeric identifier.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use [Type_CustomerRemittance](Type_CustomerRemittance.md) for the numeric key and `Type_CustomerRemittance_String` for the text value. Match the field to `Remittance_Type.Num; Remittance_Hdr.TypeNum`.
+
 <small>Created 2026-07-15</small>

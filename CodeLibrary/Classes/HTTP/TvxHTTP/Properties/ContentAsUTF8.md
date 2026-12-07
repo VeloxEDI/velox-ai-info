@@ -45,4 +45,8 @@ Use this property for JSON and other modern text interfaces whose byte contract 
 - [`StringToStreamUTF8`](../../../../Functions/Conversion/StringToStreamUTF8.md) and [`StreamToStringUTF8`](../../../../Functions/Conversion/StreamToStringUTF8.md) document the same explicit UTF-8 terminals.
 - [`ContentAsString`](ContentAsString.md) has a different read contract despite using the same UTF-8 write path.
 
+### Additional AI Info
+
+Use `Http.ContentAsUTF8` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `ContentAsUTF8` on `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

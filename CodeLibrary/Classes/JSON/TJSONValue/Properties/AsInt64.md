@@ -46,4 +46,8 @@ Writing converts the signed value with [`IntToStr`](../../../../Functions/Conver
 
 Null and integer zero both read as `0`; check `IsNull` when they differ. Conversion is synchronous and constant-space. The integer routines are locale-independent for decimal output.
 
+### Additional AI Info
+
+Bind `AsInt64` to the `TJSONValue` instance used by the surrounding operation. Use [Int64](../../../../Types/DataTypes/Int64.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

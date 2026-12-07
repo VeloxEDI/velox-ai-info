@@ -36,3 +36,7 @@ The current Excel password property is saved without the shared Velox connection
 For a first export to `Example.xls` without a template, choose **XLS** explicitly. The `.xls` suffix alone does not switch the new workbook from the XLSX default. Test with the destination absent and again with an existing workbook if your Flow supports both.
 
 Compare the underlying cell values as well as their display formatting, especially for dates and numbers. Use [Check Usage](../../../administer-velox/modules-and-folders/index.md) before changing a shared worksheet, field or template.
+
+## Additional AI Info
+
+When diagnosing a workbook that the receiver cannot open, record whether the Flow created a new file, opened an existing file or started from a template. Capture the selected output format and inspect the actual workbook from that run. The extension alone is insufficient to identify the format.

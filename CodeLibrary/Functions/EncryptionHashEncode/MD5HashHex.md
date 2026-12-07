@@ -77,4 +77,8 @@ When persisting or comparing the result, record `MD5`, UTF-8 and lowercase hexad
 - [`SHA1HashHex`](SHA1HashHex.md) provides the corresponding legacy SHA-1 representation.
 - [`HashString`](HashString.md) provides a stronger SHA-384 text fingerprint.
 
+### Additional AI Info
+
+When choosing a companion entry for `MD5HashHex`, consider [LoadAndHashFile](LoadAndHashFile.md) — reads a file and returns an uppercase MD5 hexadecimal digest of its complete byte content.
+
 <small>Created 2026-07-15</small>

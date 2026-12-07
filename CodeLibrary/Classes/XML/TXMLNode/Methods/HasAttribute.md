@@ -50,4 +50,8 @@ The operation is linear in the immediate attribute count, allocates no caller-ow
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - attribute filtering and exact-name comparison implementation.
 - [W3C XML attributes](https://www.w3.org/TR/xml/#sec-starttags) - attribute syntax and name rules.
 
+### Additional AI Info
+
+Resolve `HasAttribute` on `TXMLNode` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

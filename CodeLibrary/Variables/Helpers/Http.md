@@ -41,4 +41,8 @@ Use `Http` when a script needs to read data from an HTTP endpoint. Set the reque
 
 The client keeps its request settings between calls. Set the headers and body that the next endpoint expects. Velox manages the client. See [TvxHTTP](../../Classes/HTTP/TvxHTTP.md) for the available methods and properties.
 
+### Additional AI Info
+
+For an outbound call, check the response status and read the required content before the next request on this helper. An error response may still contain a well-formed body.
+
 <small>Created 2026-07-15</small>

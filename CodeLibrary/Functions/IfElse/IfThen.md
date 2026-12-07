@@ -102,4 +102,8 @@ None in the installed function. Side effects in `AValue`, `ATrue` or `AFalse` ex
 - [`IfNull`](IfNull.md) selects between Variants using Null equality.
 - [`CoalesceString`](CoalesceString.md) selects between strings using exact empty first text.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `IfThen`. Empty strings, whitespace and identical branch strings are all valid.
+
 <small>Created 2026-07-15</small>

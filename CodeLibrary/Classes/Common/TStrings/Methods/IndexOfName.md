@@ -53,4 +53,8 @@ The requested `Name` is not trimmed, and only a separator immediately after the 
 
 [`Names`](../Properties/Names.md) extracts a key by index. [`ValueFromIndex`](../Properties/ValueFromIndex.md) returns the value at a known index.
 
+### Additional AI Info
+
+Resolve `IndexOfName` on `TStrings` before selecting the arguments and return type. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

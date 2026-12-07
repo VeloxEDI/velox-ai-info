@@ -79,4 +79,8 @@ Paths are interpreted by the Velox process and use its identity, working environ
 
 - [Indy upstream: `IdAttachment.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachment.pas) - upstream abstract storage and transfer design; Velox executes its bundled and modified source.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TIdAttachment` value, check the declarations for [TIdAttachmentFile](TIdAttachmentFile.md).
+
 <small>Created 2026-07-15</small>

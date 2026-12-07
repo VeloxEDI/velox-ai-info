@@ -48,4 +48,8 @@ The underlying parser is not strict RFC 8259 validation. It accepts missing/trai
 
 - [RFC 8259 sections 5-7: Arrays, numbers and strings](https://www.rfc-editor.org/rfc/rfc8259#section-5)
 
+### Additional AI Info
+
+Generate `TJSONArray.LoadFromString` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromString` on `TJSONObject`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

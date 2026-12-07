@@ -57,4 +57,8 @@ The value also does not identify unique business records, distinguish inserts fr
 
 Use the property as current execution context only. Check [`Map`](../../../../Variables/Modules/Map.md) for nil, avoid concurrent writes and use destination/database acknowledgements when a durable or committed count matters.
 
+### Additional AI Info
+
+Use `Map.RecordCount` with the `TvxMap` receiver illustrated here. The example accesses it through [Map](../../../../Variables/Modules/Map.md). The Code Library also has `RecordCount` on `TvxViewMap`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

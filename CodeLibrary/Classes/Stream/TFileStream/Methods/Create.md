@@ -65,4 +65,8 @@ Failure raises `EFCreateError` or `EFOpenError` with the expanded path and opera
 
 The constructor performs no sandboxing, extension validation or path normalization policy. Validate trusted roots before calling it. Opening succeeds or fails independently of whether later Read, Write or Size changes are appropriate for the selected access mode.
 
+### Additional AI Info
+
+Use the constructor declared for `TFileStream` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+
 <small>Created 2026-07-15</small>

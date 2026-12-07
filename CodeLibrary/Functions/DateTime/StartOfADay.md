@@ -75,4 +75,8 @@ The implementation calls `StartOfAMonth(AYear, AMonth)`, which encodes day 1, th
 - [`StartOfAMonth`](StartOfAMonth.md) supplies the encoded base used by this routine.
 - [`EncodeDate`](EncodeDate.md) validates all three calendar fields.
 
+### Additional AI Info
+
+For a date-range filter, compare `StartOfADay` with [EndOfADay](EndOfADay.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

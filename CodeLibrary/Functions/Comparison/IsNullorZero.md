@@ -89,4 +89,8 @@ The wrapper does not mutate the Variant. Custom Variant comparison handlers can 
 - [`IsZeroEpsilon`](IsZeroEpsilon.md) uses an explicit floating tolerance.
 - [`Testing values`](../../ScriptingGuide/TestingValues.md) explains safe Variant checks.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsNullorZero`, consider [VarIsNull](../Variant/VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
+
 <small>Created 2026-07-15</small>

@@ -73,4 +73,8 @@ Use this routine when the required rule is an encoded fixed week offset. For a b
 - [`IncDay`](IncDay.md) is the next routine in the implementation chain.
 - [`IncYear`](IncYear.md) provides a related date/time operation.
 
+### Additional AI Info
+
+For a worked use of `IncWeek` inside another operation, see the example for [WeeksPerFortnight](../../Constants/DateTime/WeeksPerFortnight.md).
+
 <small>Created 2026-07-15</small>

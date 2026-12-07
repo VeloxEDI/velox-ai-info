@@ -75,4 +75,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Application`](DATA_Application.md) is the primary name for this exact object.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_Host`, include [DATA_Application](DATA_Application.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

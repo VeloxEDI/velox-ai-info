@@ -46,4 +46,8 @@ The body remains one-shot after an HTTP terminal, but pre-terminal setup failure
 
 - [`StringToStreamANSI`](../../../../Functions/Conversion/StringToStreamANSI.md) and [`StreamToStringANSI`](../../../../Functions/Conversion/StreamToStringANSI.md) expose the same encoding behavior for caller-owned streams.
 
+### Additional AI Info
+
+Use `Http.ContentAsANSI` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `ContentAsANSI` on `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -61,3 +61,7 @@ The defined message class is Hint, not Error. If a compiler variant emits it, th
 - `Variable never used` — the unused-declaration hint actually emitted by the current compiler.
 - `Unsatisfied forward` — a declared routine that lacks an implementation.
 - `Includes` — declarations and calls brought into the compilation unit.
+
+## Additional AI Info
+
+For `Function never used`, isolate the smallest statement that reproduces the message. Check the declaring scope and the exact callable or property signature against [Functions](../Functions.md). Compile the corrected statement in the same event before changing the surrounding mapping.

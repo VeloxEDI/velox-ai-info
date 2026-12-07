@@ -45,4 +45,8 @@ Valid indexes are `0` through [`Count`](../Properties/Count.md) `- 1`. A negativ
 
 The method does not write the inherited private null-storage bit. This has no observable container-state consequence: `TJSONText.IsNull` always returns false, and deleting the last element produces an empty owned list that serializes as `[]` even after an earlier `IsNull=True` assignment. For identity-based deletion use [`DeleteValue`](DeleteValue.md), with its absent-value error boundary.
 
+### Additional AI Info
+
+Generate `TJSONArray.Delete` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Delete` on `TJSONObject`, `TvxClientDataSet`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

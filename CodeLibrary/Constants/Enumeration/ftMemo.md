@@ -41,4 +41,8 @@ Use [`ftWideMemo`](ftWideMemo.md) for Unicode large text where the provider supp
 
 Null, empty text and a zero-length but non-Null LOB can be distinct. Display conversions may clip or substitute a class description depending on dataset display settings, so display text is not a lossless export path.
 
+### Additional AI Info
+
+When generating a field definition, select `ftMemo` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

@@ -66,4 +66,8 @@ Assignment is in-memory state mutation. It does not authenticate a caller, valid
 
 - [`Flags`](../Flags.md) compares bindings, defaults and proven consumers for the complete group.
 
+### Additional AI Info
+
+Identify the owning transport and the operation that follows the custom handler. Check message disposition for IMAP or the response path for HTTP. Track Handled separately from the procedure’s Value result.
+
 <small>Created 2026-07-15</small>

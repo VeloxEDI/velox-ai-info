@@ -57,4 +57,8 @@ For text bodies, the `ContentAs...` properties use the same stream. Their setter
 
 - [RFC 9110 section 6: Message abstraction](https://www.rfc-editor.org/rfc/rfc9110#section-6)
 
+### Additional AI Info
+
+Use `Http.Content` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `Content` on `TvxAPIRequest`, `TvxAPIResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

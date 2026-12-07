@@ -39,4 +39,8 @@ It is not a Velox Scripting dynamic array and does not imply zero-based indexing
 
 Do not infer a JSON array or flatten nested values without an explicit schema. Large arrays can create many child fields and values, so avoid repeated full traversal when a single pass suffices.
 
+### Additional AI Info
+
+When generating a field definition, select `ftArray` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

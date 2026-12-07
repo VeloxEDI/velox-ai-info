@@ -81,3 +81,7 @@ Keep resource ownership explicit and avoid holding scarce resources across expen
 - `try..except` — handles a runtime exception rather than only cleaning up.
 - `begin..end` — groups statements without exception semantics.
 - `Datasets` — follow dataset ownership and edit-state rules; do not infer ownership from access.
+
+## Additional AI Info
+
+Use finally to release resources owned by this procedure even after an early exit. Keep helper objects supplied by Velox out of the cleanup block.

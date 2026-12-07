@@ -74,4 +74,8 @@ Use this for an inclusive encoded lower boundary. `EndOfTheDay` returns 23:59:59
 - [`EndOfTheDay`](EndOfTheDay.md) returns the day's final encoded millisecond.
 - [`DateOf`](DateOf.md) uses the same raw date-part operation.
 
+### Additional AI Info
+
+For a date-range filter, compare `StartOfTheDay` with [EndOfTheDay](EndOfTheDay.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

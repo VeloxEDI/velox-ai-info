@@ -45,4 +45,8 @@ Base `TField.GetAsString` returns a parenthesised field-class description and up
 
 Assignment is descendant-specific: empty text often clears numeric/date fields, string fields store empty text as a value subject to size, and parsing of numeric/date text can use current locale settings. The write also requires edit/insert state and invokes validation/provider checks.
 
+### Additional AI Info
+
+Bind `AsString` to the `TField` instance used by the surrounding operation. The Code Library also has `AsString` on `TJSONValue`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

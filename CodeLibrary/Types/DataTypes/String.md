@@ -45,4 +45,8 @@ Strings are managed, reference-counted values and may contain embedded NUL chara
 
 Stream Read/Write methods are a special unsafe adapter: their String argument is treated as untyped bytes and is not resized or encoded. Follow those member pages; do not generalize that behavior to normal text.
 
+### Additional AI Info
+
+For a real script declaration that uses `String`, start with [Zip](../../Functions/Compression/Zip.md), [Pos](../../Functions/String/Pos.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

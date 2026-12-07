@@ -55,4 +55,8 @@ Validate any count derived from input and impose a business limit before calling
 
 For one repeated character, [`StringOfChar`](StringOfChar.md) expresses the intent directly. To join a collection with separators, use a joining routine instead of embedding separators into `AText` unless a trailing separator is wanted.
 
+### Additional AI Info
+
+When choosing a companion entry for `DupeString`, consider [StringOfChar](StringOfChar.md) — returns a script string filled with a requested number of copies of one character.
+
 <small>Created 2026-07-15</small>

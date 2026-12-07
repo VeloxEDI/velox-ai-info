@@ -52,4 +52,8 @@ The getter locks only long enough to return the list reference, then releases th
 
 Do not free the returned list or retain it after Setup is reloaded/destroyed. For governed changes, construct/prepare a complete list and use a controlled setup update rather than incrementally mutating the global list during parallel processing.
 
+### Additional AI Info
+
+Use `Setup.EmailBody` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

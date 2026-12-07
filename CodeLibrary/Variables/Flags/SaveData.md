@@ -64,4 +64,8 @@ Check the destination after the Flow completes. For a database target, a success
 
 - [`Flags`](../Flags.md) compares bindings, defaults and proven consumers for the complete group.
 
+### Additional AI Info
+
+When explaining a Test result, identify which operation wrote the output. This flag governs the Map’s final destination save. A file written explicitly in an event needs its own evidence and recovery decision.
+
 <small>Created 2026-07-15</small>

@@ -77,4 +77,8 @@ Convert local wall-clock values to a common absolute timescale first when the in
 - [`DaysBetween`](DaysBetween.md) returns complete millisecond-based 24-hour units.
 - [`CompareDateTime`](CompareDateTime.md) returns ordering instead of magnitude.
 
+### Additional AI Info
+
+When the destination expects a whole-unit count, compare `DaySpan` with [DaysBetween](DaysBetween.md). Use a partial-unit interval to expose the difference.
+
 <small>Created 2026-07-15</small>

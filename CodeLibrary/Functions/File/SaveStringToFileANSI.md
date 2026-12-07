@@ -49,4 +49,8 @@ Use `SaveStringToFileANSI` when the receiving system expects the Windows ANSI co
 
 The folder must exist and the account running the script must have write access. Use [ExtractFileDir](ExtractFileDir.md) to get the folder name and [ForceDirectories](ForceDirectories.md) to create missing folders. The output has no byte-order mark. Choose [SaveStringToFileUTF8](SaveStringToFileUTF8.md) if the receiver accepts UTF-8 and the text includes characters beyond the Windows code page.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aContents`, `aFileName` when checking `SaveStringToFileANSI`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

@@ -39,4 +39,8 @@ The flag is framework-controlled and the script property is read-only. It does n
 
 Test membership with `in`; do not compare the whole set to integer 5 or persist bit `1 shl 5` as a business contract. The returned set is an instantaneous lifecycle snapshot.
 
+### Additional AI Info
+
+When choosing a companion entry for `csAncestor`, consider [TComponentState](../../Types/Sets/TComponentState.md) — tComponentState reports the active loading, streaming, destruction and design-time flags of a component.
+
 <small>Created 2026-07-15</small>

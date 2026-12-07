@@ -64,4 +64,8 @@ The source first evaluates `aOrderType = Null`, then uses a `case` over the list
 
 - [`GetOrderTypeNum`](GetOrderTypeNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetOrderTypeCode` inside another operation, see the example for [Type_SalesOrder](../../Constants/Velox/Type_SalesOrder.md).
+
 <small>Created 2026-07-15</small>

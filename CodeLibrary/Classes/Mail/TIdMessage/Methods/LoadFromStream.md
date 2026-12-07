@@ -63,4 +63,8 @@ The old message is already cleared when allocation, I/O, header conversion, deco
 - [Indy upstream: `TIdMessageClient.ProcessMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - stream adapter, header/body and EOF framing behavior.
 - [RFC 5321 section 4.5.2](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.2) - dot transparency and end-of-mail framing.
 
+### Additional AI Info
+
+Use `Message.LoadFromStream` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

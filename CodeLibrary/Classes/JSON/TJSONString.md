@@ -57,4 +57,8 @@ Inherited `CopyFrom` assumes another `TJSONString` without a runtime type check;
 
 - [RFC 8259 section 7: Strings](https://www.rfc-editor.org/rfc/rfc8259#section-7)
 
+### Additional AI Info
+
+To find where a script receives or passes a `TJSONString` value, check the declarations for [TJSONArray.AddGUID](TJSONArray/Methods/AddGUID.md), [TJSONText.AddGUID](TJSONText/Methods/AddGUID.md).
+
 <small>Created 2026-07-20</small>

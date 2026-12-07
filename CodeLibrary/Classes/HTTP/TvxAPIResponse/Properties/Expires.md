@@ -47,4 +47,8 @@ Assignment accepts any representable value and performs no I/O. Local/UTC conver
 - [RFC 9111 section 5.3: Expires](https://www.rfc-editor.org/rfc/rfc9111#section-5.3)
 - [RFC 9111 section 5.2: Cache-Control](https://www.rfc-editor.org/rfc/rfc9111#section-5.2)
 
+### Additional AI Info
+
+Use `Response.Expires` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). The Code Library also has `Expires` on `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

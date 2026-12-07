@@ -39,4 +39,8 @@ Error stops selected reprocessing loops. File routing currently groups it with O
 
 The value contains no exception, message, stack, failed module, retry classification or rollback guarantee. Always record diagnostic context and preserve external side-effect/transaction boundaries. Higher ordinal does not mean higher semantic severity: Test and Highlight numerically outrank Error due declaration order.
 
+### Additional AI Info
+
+Choose `flsError` by the meaning of its [TvxLogStatusType](../../Types/Enumerations/TvxLogStatusType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxLog.StatusType](../../Classes/Modules/TvxLog/Properties/StatusType.md), [TvxLog.RowStatusType](../../Classes/Modules/TvxLog/Properties/RowStatusType.md).
+
 <small>Created 2026-07-15</small>

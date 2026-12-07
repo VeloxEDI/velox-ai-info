@@ -65,4 +65,8 @@ No exception path for any `Word` input.
 - [`DaysInAMonth`](DaysInAMonth.md) applies the leap result to February.
 - [`DayOfTheYear`](DayOfTheYear.md) returns a date's ordinal within the year.
 
+### Additional AI Info
+
+When choosing a companion entry for `DaysInAYear`, consider [DaysInYear](DaysInYear.md) — returns the number of days in the calendar year containing a TDateTime value.
+
 <small>Created 2026-07-15</small>

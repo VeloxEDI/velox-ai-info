@@ -76,4 +76,8 @@ With default epsilon, its tolerance is based on the smaller operand magnitude an
 - [`LessThanValueEpsilon`](LessThanValueEpsilon.md) supplies a tolerance.
 - [`IsZero`](IsZero.md) uses the related default-resolution zero test.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `LessThanValue`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

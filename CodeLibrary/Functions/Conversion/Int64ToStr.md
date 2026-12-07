@@ -62,4 +62,8 @@ selected overload handles the full signed range, including `-9223372036854775808
 - `Int64ToStr` and [`IntToStr`](IntToStr.md) currently produce identical text for the same script value. They remain distinct Velox Scripting standard names and runtime dispatch cases.
 - The symbol would be unavailable in a Velox Scripting build compiled with `PS_NOINT64`; that option is not enabled in the reviewed Velox build.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `Int64ToStr`. Zero returns `0`; positive values have no leading plus sign.
+
 <small>Created 2026-07-15</small>

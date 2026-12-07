@@ -70,4 +70,8 @@ Use `MinuteOfTheDay`, `MinuteOfTheWeek`, `MinuteOfTheMonth` or `MinuteOfTheYear`
 - [`MinuteOfTheHour`](MinuteOfTheHour.md) is an exact alias.
 - [`MinuteOfTheDay`](MinuteOfTheDay.md) includes the encoded hour position.
 
+### Additional AI Info
+
+Before mapping `MinuteOf`, establish which period the receiver counts from. Compare [MinuteOfTheYear](MinuteOfTheYear.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

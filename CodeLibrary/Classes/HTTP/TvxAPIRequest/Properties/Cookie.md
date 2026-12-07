@@ -43,4 +43,8 @@ Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`; never log 
 
 - [RFC 6265 section 4.2: Cookie header](https://www.rfc-editor.org/rfc/rfc6265#section-4.2)
 
+### Additional AI Info
+
+Read `TvxAPIRequest.Cookie` from the current object. If a script needs to change it, trace the operation that produces the value. [Request](../../../../Variables/Helpers/Request.md) supplies a `TvxAPIRequest` in its documented event context.
+
 <small>Created 2026-07-15</small>

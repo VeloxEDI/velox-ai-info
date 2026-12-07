@@ -81,4 +81,8 @@ Search properties describe only the current entry. Calling `Next`, reading `Coun
 - [Microsoft Learn: `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw)
 - [Microsoft Learn: `MoveFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw)
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxScriptFiles` value, check the declarations for [Files](../../Variables/Helpers/Files.md).
+
 <small>Created 2026-07-15</small>

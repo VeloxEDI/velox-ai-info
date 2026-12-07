@@ -71,3 +71,7 @@ Newer language constructs and unregistered overloads can be absent.
 - **Includes** — scriptlet and file resolution.
 - **Compilation errors** — interpreting compiler output.
 - **Functions** — reading registered routine declarations.
+
+## Additional AI Info
+
+Ask which editor owns the script before choosing its header. Compile the script in that same event so Velox can resolve the event-specific views and variables.

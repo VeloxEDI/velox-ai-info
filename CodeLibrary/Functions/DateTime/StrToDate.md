@@ -82,4 +82,8 @@ No persistent state is changed. The routine reads global format settings and, wh
 - [`DateToStr`](DateToStr.md) formats a date with host settings.
 - [`vxStrToDate`](../Conversion/vxStrToDate.md) is the Velox conversion helper when its governed format rules are required.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `StrToDate`. A missing year is replaced with the host's current year. A missing day becomes day one where the active format permits omission. A month is required.
+
 <small>Created 2026-07-15</small>

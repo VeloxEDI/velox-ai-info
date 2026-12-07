@@ -76,3 +76,7 @@ The Velox helper `CheckBoolean` currently compares its Variant with `Null` and o
 - **ScriptEvent** — general mutable Variant contract.
 - **BeforeMap** and **AfterMap (Record)** — Boolean control carried in a Variant.
 - **Datasets** — field null state and cursor emptiness.
+
+## Additional AI Info
+
+Build a small input set containing Null, an empty string, zero and a non-empty value. Identify which inputs the business rule should accept before selecting a field or Variant test.

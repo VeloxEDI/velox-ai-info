@@ -41,4 +41,8 @@ Exact tag checking is a storage test. Validate semantic range/precision and expl
 
 When serialising, establish how NaN and infinities are handled because many database, JSON and partner formats reject them.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varSingle`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

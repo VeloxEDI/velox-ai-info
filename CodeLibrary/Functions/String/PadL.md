@@ -51,4 +51,8 @@ Unlike [`LeftPad`](LeftPad.md), which appends a caller-selected character despit
 
 `PadL` left-pads a string with ordinary ASCII spaces until its length is at least `I`. Existing text is right-aligned within the resulting code-unit width. It never truncates.
 
+### Additional AI Info
+
+When choosing a companion entry for `PadL`, consider [LeftPad](LeftPad.md) — pads to a minimum length with a chosen character but, contrary to its name, appends that padding on the right.
+
 <small>Created 2026-07-15</small>

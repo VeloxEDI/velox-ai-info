@@ -82,4 +82,8 @@ Prefer this constant over the literal `POD` so the intent is searchable and rema
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — reusable dataset commonly used to load interface row data.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — numeric Velox-tag processing; this String name is deliberately not a tag.
 
+### Additional AI Info
+
+When binding the selected interface, check whether the destination expects a number or text. Use [Intf_POD](Intf_POD.md) for the numeric key and `Intf_POD_String` for the text value. Match the field to `Interface.Num = 5`.
+
 <small>Created 2026-07-15</small>

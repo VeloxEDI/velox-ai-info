@@ -47,4 +47,8 @@ Treat SyncURL as untrusted descriptive/configuration data unless a separately do
 
 Empty string is ambiguous between absent metadata, database NULL, an absent mapping and a swallowed metadata-load failure. Use [`MapNum`](MapNum.md) when mapping existence matters.
 
+### Additional AI Info
+
+Read `TvxMappingItem.SyncURL` from the current object. If a script needs to change it, trace the operation that produces the value. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

@@ -66,4 +66,8 @@ The source compares the input with each literal through `SameText`, in table ord
 
 - [`GetSourceCode`](GetSourceCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetSourceNum` inside another operation, see the example for [Source_API_String](../../Constants/Velox/Source_API_String.md).
+
 <small>Created 2026-07-15</small>

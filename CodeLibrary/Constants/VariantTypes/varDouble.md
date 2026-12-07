@@ -46,4 +46,8 @@ The type can also carry signed zero, positive/negative infinity and NaN. Those v
 
 [`VarType`](../../Functions/Variant/VarType.md) itself performs no conversion. Mask away flags for base classification.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varDouble`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

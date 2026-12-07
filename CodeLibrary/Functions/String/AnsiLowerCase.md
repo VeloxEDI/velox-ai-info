@@ -54,4 +54,8 @@ For the current build, the runtime's public `String` value is `AnsiString`.
 
 Use this routine for human text whose locale behaviour is acceptable. Do not use locale-sensitive casing to generate stable identifiers, protocol keys, signatures or cross-machine comparison keys. For ASCII Velox identifiers, use the identifier-specific rules instead.
 
+### Additional AI Info
+
+When binding `AnsiLowerCase` to a destination, preserve its `String` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

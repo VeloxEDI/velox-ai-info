@@ -51,4 +51,8 @@ This order creates a significant quirk for `TStringList`: if `Sorted=True`, dele
 
 [`Exchange`](Exchange.md) swaps two existing pairs without delete/insert in `TStringList`. [`Delete`](Delete.md) and [`InsertObject`](InsertObject.md) are the destructive steps.
 
+### Additional AI Info
+
+Generate `TStrings.Move` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

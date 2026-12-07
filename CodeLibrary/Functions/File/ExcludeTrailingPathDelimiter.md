@@ -76,4 +76,8 @@ The routine copies `S`, calls the installed [`IsPathDelimiter`](IsPathDelimiter.
 - [`IsPathDelimiter`](IsPathDelimiter.md) performs the underlying one-position test.
 - [`EnsureCorrectPathDelimiter`](EnsureCorrectPathDelimiter.md) is a Velox-owned path helper with a different contract.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExcludeTrailingPathDelimiter`, consider [IsPathDelimiter](IsPathDelimiter.md) — tests whether a one-based string position contains the platform path delimiter.
+
 <small>Created 2026-07-15</small>

@@ -79,4 +79,8 @@ The conversion handles pre-epoch sign representation and maps the floating value
 - [`SameDate`](SameDate.md) ignores time fields.
 - [`SameTime`](SameTime.md) ignores date fields.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `SameDateTime`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

@@ -67,4 +67,8 @@ Use `StartOfTheMonth` when the year and month should be decoded from an existing
 - [`StartOfTheMonth`](StartOfTheMonth.md) derives the month from a value.
 - [`StartOfADay`](StartOfADay.md) adds a supplied day offset to this boundary.
 
+### Additional AI Info
+
+For a date-range filter, compare `StartOfAMonth` with [EndOfAMonth](EndOfAMonth.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

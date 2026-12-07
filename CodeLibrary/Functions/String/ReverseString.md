@@ -51,4 +51,8 @@ Use `ReverseString` to reverse the UTF-16 code units in a string. It is suitable
 
 Use this function for code-unit-oriented ASCII or controlled BMP text. It is not a locale-aware reversal, word reversal or grapheme-cluster reversal.
 
+### Additional AI Info
+
+When binding `ReverseString` to a destination, preserve its `string` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

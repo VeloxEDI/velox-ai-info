@@ -66,4 +66,8 @@ Reports whether two encoded date/time values are no more than `AMonths` complete
 - [`WithinPastYears`](WithinPastYears.md) — uses the corresponding 365.25-day year approximation.
 - [`IncMonth`](IncMonth.md) — performs calendar-aware month movement and has different end-of-month semantics.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastMonths`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

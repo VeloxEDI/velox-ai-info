@@ -39,4 +39,8 @@ The value does not open a database, select a driver or prove that a connection i
 
 Treat unknown values as unsupported rather than casting by ordinal. Never serialize the live object or expose credentials from its properties/logging.
 
+### Additional AI Info
+
+When generating a field definition, select `ftConnection` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

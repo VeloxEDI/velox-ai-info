@@ -68,3 +68,7 @@ Velox formats compiler messages with module, row and column details. Because the
 - `Closing square bracket (']') expected` — array, set and indexed-expression brackets.
 - `Identifier expected` — malformed attribute and declaration names.
 - `Internal error` — evidence to retain for compiler conditions that cannot be explained by supported syntax.
+
+## Additional AI Info
+
+For `Attributes not closed`, isolate the smallest statement that reproduces the message. Check the complete script in its owning editor against [Scripting](../Scripting.md). Compile the corrected statement in the same event before changing the surrounding mapping.

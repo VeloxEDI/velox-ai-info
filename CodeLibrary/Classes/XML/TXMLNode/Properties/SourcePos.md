@@ -52,4 +52,8 @@ The property has no side effect.
 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - conditional `SOURCEPOS` field and zero fallback.
 
+### Additional AI Info
+
+Read `TXMLNode.SourcePos` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `SourcePos` on `TParser`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

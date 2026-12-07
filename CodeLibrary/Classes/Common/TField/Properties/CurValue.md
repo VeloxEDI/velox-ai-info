@@ -43,4 +43,8 @@ The base dataset temporarily changes its internal state, calls the concrete fiel
 
 When no current-value buffer is available, the client override also yields `Unassigned`. Therefore callers must not interpret every non-value as database null. The temporary state change is internal and restored with `finally`, but descendant getters and conversion exceptions can still propagate.
 
+### Additional AI Info
+
+Read `TField.CurValue` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Variant](../../../../Types/DataTypes/Variant.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

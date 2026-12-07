@@ -67,4 +67,8 @@ Loads clear the current tree before parsing and are nontransactional. Normal XML
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - XML document, encoding and well-formedness rules.
 - [OWASP XML Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_Security_Cheat_Sheet.html) - untrusted XML risk and resource-limit guidance.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TNativeXML` value, check the declarations for [XML](../../Variables/Helpers/XML.md).
+
 <small>Created 2026-07-15</small>

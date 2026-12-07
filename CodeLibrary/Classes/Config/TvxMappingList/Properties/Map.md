@@ -57,4 +57,8 @@ Item := Mappings.Map['OrderStatus'];
 Item := Mappings['OrderStatus'];
 ```
 
+### Additional AI Info
+
+Use `Mappings.Map` with the `TvxMappingList` receiver illustrated here. The example accesses it through [Mappings](../../../../Variables/Config/Mappings.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

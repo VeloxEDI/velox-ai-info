@@ -41,4 +41,8 @@ Use [`fttUseRequireTLS`](fttUseRequireTLS.md) when encryption is mandatory. Cert
 
 - [Indy `TIdUseTLS` source](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdExplicitTLSClientServerBase.pas).
 
+### Additional AI Info
+
+Choose `fttUseExplicitTLS` by the meaning of its [TvxTLSType](../../Types/Enumerations/TvxTLSType.md) member. Keep the name in generated scripts so a reviewer can check the selected option.
+
 <small>Created 2026-07-15</small>

@@ -51,4 +51,8 @@ On an unsorted `TStringList` it behaves like an append; on a sorted one it behav
 
 [`Add`](Add.md) is the exact terminal call. [`AddObject`](AddObject.md) adds an association, and [`Strings`](../Properties/Strings.md) provides indexed access.
 
+### Additional AI Info
+
+Generate `TStrings.Append` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

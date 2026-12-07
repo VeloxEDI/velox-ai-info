@@ -57,4 +57,8 @@ The native field remains its concrete class (`TStringField`, `TDateTimeField`, a
 
 The dataset owns the field. It follows the current cursor and is invalid after close/schema rebuild/destruction. Never free it.
 
+### Additional AI Info
+
+Read `TvxClientDataSet.FieldName` from the current object. If a script needs to change it, trace the operation that produces the value. Identify which action dataset the script uses and which step populated it. Check Active and the required row or field before reading from it.
+
 <small>Created 2026-07-15</small>

@@ -69,4 +69,8 @@ The predicate compares that value directly with the supplied limit.
 - [`WithinPastSeconds`](WithinPastSeconds.md) — floors the same millisecond distance to complete seconds.
 - [`SameDateTime`](SameDateTime.md) — tests millisecond-normalised date/time equality directly.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastMilliSeconds`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

@@ -79,3 +79,7 @@ Repeated `FieldByName` and conversion in large loops also adds work; retain a fi
 - **LinkedData** — selecting the view whose cursor drives map records.
 - **Map processing flow** — the enclosing insert/edit/post sequence.
 - **Testing values** — field and Variant null handling.
+
+## Additional AI Info
+
+When generating a field expression, preserve the Map’s cursor. Choose a separate working dataset if the task needs an independent traversal.

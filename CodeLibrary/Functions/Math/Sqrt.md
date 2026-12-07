@@ -68,4 +68,8 @@ With floating-point invalid exceptions unmasked, a negative radicand can raise i
 - [`Power`](Power.md) raises a value to an integer exponent.
 - [`Abs`](Abs.md) removes a sign but does not calculate a root.
 
+### Additional AI Info
+
+When choosing a companion entry for `Sqrt`, consider [NthRoot](NthRoot.md) — computes an nth root of a positive Extended value through base-10 logarithm and exponentiation.
+
 <small>Created 2026-07-15</small>

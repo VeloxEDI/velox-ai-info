@@ -37,4 +37,8 @@ end;
 
 Expect rounding when values arrive through Double/decimal/text providers. Use tolerance-aware comparisons and never use Single for money or exact identifiers. Provider support, NaN/Infinity and Null remain separate concerns.
 
+### Additional AI Info
+
+When generating a field definition, select `ftSingle` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

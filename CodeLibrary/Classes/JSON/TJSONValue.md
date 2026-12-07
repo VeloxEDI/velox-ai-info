@@ -65,4 +65,8 @@ Date/time conversion uses ISO 8601 with the UTC flags set to true. GUID text is 
 
 - [RFC 8259: The JavaScript Object Notation data interchange format](https://www.rfc-editor.org/rfc/rfc8259)
 
+### Additional AI Info
+
+To find where a script receives or passes a `TJSONValue` value, check the declarations for [TJSONNull](TJSONNull.md), [TJSONText](TJSONText.md).
+
 <small>Created 2026-07-15</small>

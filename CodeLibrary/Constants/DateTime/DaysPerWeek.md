@@ -50,4 +50,8 @@ Multiplication occurs in the surrounding expression type. Validate large/untrust
 - [IncWeek](../../Functions/DateTime/IncWeek.md) - direct week calendar increment.
 - [WeekSpan](../../Functions/DateTime/WeekSpan.md) - span measured in seven-day units.
 
+### Additional AI Info
+
+When choosing a companion entry for `DaysPerWeek`, consider [WeeksPerFortnight](WeeksPerFortnight.md) — defines the exact two-week size of a fortnight without choosing a calendar anchor or year-boundary policy.
+
 <small>Created 2026-07-15</small>

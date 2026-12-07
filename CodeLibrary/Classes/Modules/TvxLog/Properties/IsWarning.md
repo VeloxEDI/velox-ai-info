@@ -47,4 +47,8 @@ The setter creates no warning/OK message. Use it primarily to inspect exact type
 - [`StatusType`](StatusType.md) — monotonic enum status.
 - [`IsCancelled`](IsCancelled.md) — unique false-reset path.
 
+### Additional AI Info
+
+Bind `IsWarning` to the `TvxLog` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

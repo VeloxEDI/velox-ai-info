@@ -41,4 +41,8 @@ Directory work occurs under the process path critical section, but the Boolean `
 
 The identity is the account running the process. Designer and service executions normally resolve different profiles. Use this for genuinely per-account state, not for configuration that every Velox service/administrator must share. Validate appended filenames and avoid storing credentials in lightly protected user files.
 
+### Additional AI Info
+
+Resolve `UserDataConfigPath` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>

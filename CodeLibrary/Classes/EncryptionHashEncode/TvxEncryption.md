@@ -59,4 +59,8 @@ The monitor is used only during constructor password assignment, not around `Enc
 
 - [NIST SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final) defines CBC mode and its confidentiality scope.
 
+### Additional AI Info
+
+When choosing a companion entry for `TvxEncryption`, consider [EncryptString](TvxEncryption/Methods/EncryptString.md) — converts plaintext through the host ANSI code page and returns randomized unauthenticated Velox/LockBox AES-CBC ciphertext as Base64.
+
 <small>Created 2026-07-15</small>

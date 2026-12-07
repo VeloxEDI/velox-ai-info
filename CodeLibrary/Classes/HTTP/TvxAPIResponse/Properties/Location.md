@@ -45,4 +45,8 @@ Setting Location does not create a resource, alter routing, add a response body 
 - [RFC 9110 section 10.2.2: Location](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.2)
 - [RFC 9110 section 15.4: Redirection](https://www.rfc-editor.org/rfc/rfc9110#section-15.4)
 
+### Additional AI Info
+
+Use `Response.Location` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md).
+
 <small>Created 2026-07-15</small>

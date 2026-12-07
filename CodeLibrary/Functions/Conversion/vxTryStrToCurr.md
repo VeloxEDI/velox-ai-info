@@ -88,4 +88,8 @@ On success the caller's output variable is written. No persistent product state 
 - [`vxStrToCurrDef`](vxStrToCurrDef.md) returns a caller-supplied fallback and cannot distinguish fallback collision.
 - [`vxTryStrToFloat`](vxTryStrToFloat.md) has a floating `Extended` destination and accepts floating special values.
 
+### Additional AI Info
+
+Pass writable script variables for `Value` (`Currency`) when calling `vxTryStrToCurr`. Branch on the returned Boolean before consuming the output.
+
 <small>Created 2026-07-15</small>

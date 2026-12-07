@@ -61,4 +61,8 @@ Use this helper only when an external format explicitly requires printable ASCII
 
 Runtime is linear in the input length; repeated string appends can create allocation overhead for large values.
 
+### Additional AI Info
+
+When binding `CleanString` to a destination, preserve its `string` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

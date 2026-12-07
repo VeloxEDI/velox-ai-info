@@ -73,3 +73,7 @@ The surrounding Velox event boundary can also catch unexpected failures. Generat
 - **Operators** — expressions used by assignments and conditions.
 - **Comments** — documenting non-obvious control flow.
 - **Compilation errors** — missing delimiters and structural diagnostics.
+
+## Additional AI Info
+
+Trace the execution path for an empty input, one matching input and one rejected input. Confirm that loops advance and that an early exit skips the remaining writes.

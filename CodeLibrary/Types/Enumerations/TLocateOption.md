@@ -59,4 +59,8 @@ end;
 
 Velox's modified base `TDataSet.Locate` returns false; concrete dataset classes implement the search. Because the imported method is virtual, Velox Scripting dispatches to the actual dataset class. The exact treatment of options is therefore provider-dependent.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `TLocateOption`. Null key values generate `IS NULL`; unsupported field kinds raise a bad-field-type database error.
+
 <small>Created 2026-07-15</small>

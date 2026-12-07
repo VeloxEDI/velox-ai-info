@@ -64,4 +64,8 @@ False changes the current and total in-memory result state. True has no side eff
 - [`IgnoreCancel`](IgnoreCancel.md) — controls cancellation handling, not this failure latch.
 - [`TvxActionMan`](../../TvxActionMan.md) — owning execution object.
 
+### Additional AI Info
+
+Use `Action.ActionStatus` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md).
+
 <small>Created 2026-07-15</small>

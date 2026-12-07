@@ -75,4 +75,8 @@ Ordinary out-of-range `Word` fields return `False` rather than raising.
 - [`IsValidDateTime`](IsValidDateTime.md) combines this result with Gregorian date validation.
 - [`EncodeTime`](EncodeTime.md) constructs ordinary time values but does not accept the 24:00 validation special case.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AHour`, `AMinute`, `ASecond`, `AMilliSecond` when checking `IsValidTime`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

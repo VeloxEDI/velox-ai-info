@@ -52,4 +52,8 @@ Sequence numbers are transient. Sorting through IndexFieldNames, filters/ranges,
 
 An inactive dataset, invalid/out-of-range sequence number, browse/post/validation failure, read-only/empty state or event/provider error raises. Movement happens before deletion, so a failure after successful movement can leave a different current record without deleting it.
 
+### Additional AI Info
+
+Use `DATA1.DeleteRecNo` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

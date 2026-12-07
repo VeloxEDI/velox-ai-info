@@ -85,4 +85,8 @@ None. The function reads the current executor or handler frame.
 - [`RaiseException`](RaiseException.md) supplies the type and parameter stored by a deliberately raised VM error.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) explains the handler state in which these values are normally read.
 
+### Additional AI Info
+
+For a worked use of `ExceptionParam` inside another operation, see the example for [OleCheck](../COM/OleCheck.md).
+
 <small>Created 2026-07-15</small>

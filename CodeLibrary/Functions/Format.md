@@ -35,3 +35,7 @@ Placeholder formatting consumes an open array of Variants and can fail on an inc
 Date/time formatting operates on a `TDateTime` value, which carries no time zone. The [Format entry](Format/FormatDateTime.md) explains the formatter used by scripts. The [Date & Time entry](DateTime/FormatDateTime.md) documents the same callable.
 
 The SQL helpers return text fragments, not bound parameters. They do not validate SQL dialect, column type, date range, session language or injection safety for surrounding concatenated content. Prefer database parameters where the active API supports them.
+
+## Additional AI Info
+
+For an external message, obtain a sample of the required output text. Test the relevant date, decimal and separator choices using the account and locale that will run the script.

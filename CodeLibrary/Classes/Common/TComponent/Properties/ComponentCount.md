@@ -59,4 +59,8 @@ A nil receiver fails. The property itself has no not-found error.
 - [`Components`](Components.md) indexes the same immediate owner list.
 - [`DestroyComponents`](../Methods/DestroyComponents.md) reduces the count by destroying children.
 
+### Additional AI Info
+
+Read `TComponent.ComponentCount` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

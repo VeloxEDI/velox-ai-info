@@ -40,4 +40,8 @@ Never place credentials, tokens, personal data, customer-isolated transaction st
 
 Neither global form is persisted to the VxData database or synchronised among service processes/servers. Use governed configuration or durable storage for state that must be shared, audited, recovered or made atomic.
 
+## Additional AI Info
+
+Before choosing a numbered slot, search every script in the action for readers and writers. If two steps need different meanings at the same time, use distinct slots or named values.
+
 <small>Created 2026-07-19</small>

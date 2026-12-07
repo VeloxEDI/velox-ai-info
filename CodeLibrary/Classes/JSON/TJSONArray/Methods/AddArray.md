@@ -47,4 +47,8 @@ The method marks the receiving array non-null through the protected add terminal
 
 - [RFC 8259 section 5: Arrays](https://www.rfc-editor.org/rfc/rfc8259#section-5)
 
+### Additional AI Info
+
+Resolve `AddArray` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddArray` on `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

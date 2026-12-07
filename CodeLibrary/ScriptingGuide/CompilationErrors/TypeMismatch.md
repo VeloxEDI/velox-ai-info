@@ -87,3 +87,7 @@ Correcting it may change whether a conversion occurs at compile time or runtime,
 - `Unknown type` - a type name could not be resolved at all.
 - `Unknown identifier` - a value, routine or member name could not be resolved.
 - `Invalid number of parameters` - the call has the wrong argument count rather than incompatible argument types.
+
+## Additional AI Info
+
+Record both types at the failing expression. Check the declared field, property or parameter type before converting a Variant or changing the event header.

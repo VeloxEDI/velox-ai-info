@@ -52,4 +52,8 @@ Receipt requests disclose an address and can reveal message-reading behavior. Us
 - [RFC 8098 section 2.1](https://www.rfc-editor.org/rfc/rfc8098#section-2.1) - Disposition-Notification-To semantics and consent considerations.
 - [RFC 5322 section 3.4](https://www.rfc-editor.org/rfc/rfc5322#section-3.4) - mailbox syntax used by the address item.
 
+### Additional AI Info
+
+Use `Msg.ReceiptRecipient` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

@@ -48,4 +48,8 @@ A null date/time field generally reads `0.0`, which is a valid date value rather
 
 Assignment writes the numeric Velox value to the pending dataset record. It does not parse a mask, use `DisplayFormat`, or convert between local time and UTC. String-field conversion can use runtime locale parsing, so it should not be used as a substitute for an explicit governed parser. `TvxField.AsDateTime` is an API overlay that casts the underlying object to `TDateTimeField`; using it on a non-date field is unsafe even if the symbol is visible.
 
+### Additional AI Info
+
+Bind `AsDateTime` to the `TField` instance used by the surrounding operation. The Code Library also has `AsDateTime` on `TJSONValue`, `TvxField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

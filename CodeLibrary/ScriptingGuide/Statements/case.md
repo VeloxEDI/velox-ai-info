@@ -85,3 +85,7 @@ Missing structural tokens cause compilation errors. An incompatible comparison n
 - `if..else` — better for two choices or unrelated Boolean conditions.
 - `Relational (Comparison)` — defines the comparisons used by labels and ranges.
 - `begin..end` — groups several statements under one label.
+
+## Additional AI Info
+
+Match the selector type to the listed labels and decide how an unrecognised value should be handled before generating the branches.

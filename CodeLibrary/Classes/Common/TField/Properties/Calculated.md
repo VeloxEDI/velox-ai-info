@@ -45,4 +45,8 @@ Assigning `True` sets `FieldKind` to `fkCalculated`. Assigning `False` changes t
 
 The property changes field metadata, not the current value. A calculated field is commonly outside stored field kinds, so base [`Clear`](../Methods/Clear.md) can be a no-op and state-value members can return `Null` rather than a stored record value.
 
+### Additional AI Info
+
+Bind `Calculated` to the `TField` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

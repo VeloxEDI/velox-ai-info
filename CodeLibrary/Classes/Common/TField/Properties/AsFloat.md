@@ -44,4 +44,8 @@ Numeric descendants implement the conversion; integer fields return their intege
 
 A null compatible numeric field normally reads `0.0`; use [`IsNull`](IsNull.md) to retain null semantics. IEEE `Double` cannot exactly represent every decimal database value or every 64-bit integer. Assignment goes through dataset write-state, read-only, `OnValidate`, provider verification and change-event handling.
 
+### Additional AI Info
+
+Bind `AsFloat` to the `TField` instance used by the surrounding operation. The Code Library also has `AsFloat` on `TJSONValue`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

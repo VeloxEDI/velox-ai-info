@@ -88,4 +88,8 @@ Prefer this named constant over the literal `3`. It preserves the business meani
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — reusable dataset commonly used to load interface row data.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — expands supported `<!...!>` numeric tags in configuration text.
 
+### Additional AI Info
+
+When binding the selected interface, check whether the destination expects a number or text. Use `Intf_Invoice` for the numeric key and [Intf_Invoice_String](Intf_Invoice_String.md) for the text value. Match the field to `Interface.Num = 3`.
+
 <small>Created 2026-07-15</small>

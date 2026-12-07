@@ -44,4 +44,8 @@ Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`.
 - [RFC 9110 section 7.1: Determining the target resource](https://www.rfc-editor.org/rfc/rfc9110#section-7.1)
 - [RFC 3986: URI Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986)
 
+### Additional AI Info
+
+Read `TvxAPIRequest.URL` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `URL` on `TvxHTTP`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

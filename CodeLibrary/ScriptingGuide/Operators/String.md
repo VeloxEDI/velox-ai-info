@@ -89,3 +89,7 @@ A sequence such as `S := S + Piece` in a large loop can approach quadratic copyi
 - `Assignment` — stores the concatenated result.
 - `Relational (Comparison)` — complete operand compatibility and Variant comparison rules.
 - `Testing values` — distinguishes Null, Empty and empty text.
+
+## Additional AI Info
+
+For a code containing leading zeroes, keep both concatenated pieces as text. Check the final string against the receiver’s expected representation.

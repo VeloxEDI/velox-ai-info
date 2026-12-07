@@ -39,3 +39,7 @@ Streams passed by the script remain caller/Velox-owned. Image procedures can rea
 File destinations are external side effects and can be created or replaced before a later mapping failure. Source images can be hostile or unexpectedly large: compressed byte size does not bound decoded pixel memory. Restrict file size, pixel dimensions, format and destination path before processing untrusted input.
 
 These pages are based on product-source analysis.
+
+## Additional AI Info
+
+Identify input and output format, dimensions and required destination file. For a conversion, inspect the produced image and the call result before handing it to the next step.

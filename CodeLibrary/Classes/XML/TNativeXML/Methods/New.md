@@ -54,4 +54,8 @@ New is destructive and nontransactional. Allocation failure while recreating nod
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream New/Clear implementation lineage.
 - [W3C XML encoding declaration](https://www.w3.org/TR/xml/#NT-EncodingDecl) - required agreement between declaration and entity encoding.
 
+### Additional AI Info
+
+Use `SampleXml.New` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
+
 <small>Created 2026-07-15</small>

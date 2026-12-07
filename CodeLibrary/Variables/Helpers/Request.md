@@ -37,4 +37,8 @@ Read the path and other details of the current API request. Use `Request` in a s
 
 Velox manages the request for the API call. To set the status or content sent back to the caller, use [Response](Response.md). See [TvxAPIRequest](../../Classes/HTTP/TvxAPIRequest.md) for the available methods and properties.
 
+### Additional AI Info
+
+For an inbound API event, get the method, path and required input from the request supplied to that event. Use the Http client for a separate outbound call.
+
 <small>Created 2026-07-15</small>

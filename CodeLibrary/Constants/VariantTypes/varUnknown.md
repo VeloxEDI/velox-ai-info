@@ -44,4 +44,8 @@ Use [`varDispatch`](varDispatch.md) for an Automation-dispatch representation. A
 
 [`VarType`](../../Functions/Variant/VarType.md) reads only the type field and does not call the interface. Converting to a dispatch or concrete interface may query the object and fail.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varUnknown`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

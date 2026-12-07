@@ -81,4 +81,8 @@ Opens and reads the named file. It does not deliberately alter the file.
 - [`LoadFileToStringUTF8`](LoadFileToStringUTF8.md) reads a file under an explicit UTF-8 contract.
 - [`SaveBytesToFile`](SaveBytesToFile.md) writes a byte array to a file.
 
+### Additional AI Info
+
+When choosing a companion entry for `LoadFileToBytes`, consider [LoadFileToStream](LoadFileToStream.md) — replaces a supplied memory stream's contents with all bytes from a file.
+
 <small>Created 2026-07-15</small>

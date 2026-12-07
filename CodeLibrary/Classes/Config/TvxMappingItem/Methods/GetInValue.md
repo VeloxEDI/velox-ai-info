@@ -59,4 +59,8 @@ It reads only `Fields[0]` from the first current row, closes/frees the query and
 
 For one-to-one mappings, enforce output uniqueness operationally if reverse lookup must be deterministic. Prefer [`GetOutValue`](GetOutValue.md) when translating the table's unique input key in its intended direction.
 
+### Additional AI Info
+
+Resolve `GetInValue` on `TvxMappingItem` before selecting the arguments and return type. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

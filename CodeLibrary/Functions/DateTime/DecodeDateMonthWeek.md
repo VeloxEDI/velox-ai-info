@@ -77,4 +77,8 @@ Only the four output variables are changed.
 - [`DecodeDayOfWeekInMonth`](DecodeDayOfWeekInMonth.md) returns the simple nth weekday in the literal calendar month.
 - [`DayOfTheWeek`](DayOfTheWeek.md) returns the same weekday numbering alone.
 
+### Additional AI Info
+
+For a round-trip check, feed the components from `DecodeDateMonthWeek` into [EncodeDateMonthWeek](EncodeDateMonthWeek.md). Compare the portion of the original timestamp represented by those components.
+
 <small>Created 2026-07-15</small>

@@ -84,4 +84,8 @@ The constructor recognizes array, string, Boolean, null, number and object subcl
 
 - [RFC 8259 JSON values](https://www.rfc-editor.org/rfc/rfc8259#section-3) - standard JSON value kinds.
 
+### Additional AI Info
+
+For a real script declaration that uses `TJSONValueType`, start with [TJSONValue.ValueType](../../Classes/JSON/TJSONValue/Properties/ValueType.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

@@ -37,4 +37,8 @@ SysUtils [`DayOfWeek`](../../Functions/DateTime/DayOfWeek.md) represents Wednesd
 
 The constant does not identify a particular calendar date or business day. Holiday and cutoff rules remain external configuration.
 
+### Additional AI Info
+
+Before comparing a weekday result with `WEDNESDAY`, check the numbering used by [DayOfWeek](../../Functions/DateTime/DayOfWeek.md) and [DayOfTheWeek](../../Functions/DateTime/DayOfTheWeek.md). Use a known Sunday and Monday to check the selected convention.
+
 <small>Created 2026-07-15</small>

@@ -36,3 +36,7 @@ Variant type codes are `Word` values. A base code such as `varInteger`, `varDate
 The array constructor in Velox accepts a length rather than bounds array and always requests bounds `0..aLength - 1`. The public get/set wrappers accept one index, so they cannot operate on a multidimensional Variant array. Fixed-element arrays coerce assigned values to their element type, whereas a `varVariant` array can hold mixed Variant values.
 
 Numeric range, incompatible types, Null policy, host locale, date formats and process-wide Variant formatting settings can affect the result. Keep conversions near a clear input boundary and handle the documented exceptions instead of assuming that every Variant has a useful textual or numeric representation.
+
+## Additional AI Info
+
+Check null, unassigned and the actual scalar or array type before conversion. If the destination requires text, decide what to write for each missing state before calling a conversion helper.

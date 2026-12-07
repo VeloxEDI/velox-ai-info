@@ -63,4 +63,8 @@ The containing item is mutable and normally collection-owned; concurrent reads/w
 - [RFC 5322 section 3.4.1: Addr-Spec Specification](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4.1) - normative local-part and domain structure not enforced by this setter.
 - [RFC 6532](https://www.rfc-editor.org/rfc/rfc6532.html) - internationalized header context; support must be established end to end.
 
+### Additional AI Info
+
+Bind `Address` to the `TIdEMailAddressItem` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

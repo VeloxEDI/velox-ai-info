@@ -64,4 +64,8 @@ This selector covers only HTTP/1.0 and HTTP/1.1. It does not enable HTTP/2 or HT
 - [RFC 1945 HTTP/1.0](https://www.rfc-editor.org/rfc/rfc1945) - HTTP/1.0 protocol definition.
 - [RFC 9112 HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112) - current HTTP/1.1 message syntax and connection management.
 
+### Additional AI Info
+
+For a real script declaration that uses `TIdHTTPProtocolVersion`, start with [TvxHTTP.ProtocolVersion](../../Classes/HTTP/TvxHTTP/Properties/ProtocolVersion.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

@@ -52,4 +52,8 @@ Use [`ErrorStr`](ErrorStr.md) with an explicit message instead. That route has a
 
 This page records a current product-source compatibility defect rather than promising legacy behavior. A future importer can replace Error(Integer) with a correctly typed wrapper; until then it remains visible but unsupported.
 
+### Additional AI Info
+
+When reviewing an existing script, distinguish the integer Error method from ErrorStr. For new script validation, report the failure with LogError and exit through the owning event.
+
 <small>Created 2026-07-15</small>

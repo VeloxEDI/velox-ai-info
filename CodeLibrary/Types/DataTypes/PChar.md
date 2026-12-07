@@ -41,4 +41,8 @@ Prefer String for script text. PChar exists for legacy/native interop and is uns
 
 No pointer dereference/allocation example is provided because the safe operation depends entirely on the originating API.
 
+### Additional AI Info
+
+When choosing a companion entry for `PChar`, consider [String](String.md) — stores managed UnicodeString text as 1-based UTF-16 code units, distinct from ANSI Char, PChar and UTF8String aliases.
+
 <small>Created 2026-07-15</small>

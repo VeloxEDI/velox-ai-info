@@ -57,4 +57,8 @@ This is raw sibling navigation, not next-element navigation. Check [`ElementType
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - `TsdNodeList.GetNextSiblingOf` behavior.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - ordered children and information-item kinds.
 
+### Additional AI Info
+
+Resolve `NextSibling` on `TXMLNode` before selecting the arguments and return type. Use [TXMLNode](../../TXMLNode.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

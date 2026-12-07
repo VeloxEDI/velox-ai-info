@@ -60,4 +60,8 @@ The method starts an update batch. It does not itself add, remove, free or copy 
 - [`EndUpdate`](EndUpdate.md) decrements the same counter and can release the deferred update.
 - [`Clear`](Clear.md), [`Delete`](Delete.md) and [`Insert`](Insert.md) are destructive/mutating operations commonly batched.
 
+### Additional AI Info
+
+Generate `TCollection.BeginUpdate` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

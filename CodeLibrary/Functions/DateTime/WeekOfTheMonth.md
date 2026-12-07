@@ -67,4 +67,8 @@ The installed source's offset and month-length bounds produce 1 through 5; Velox
 - [`WeekOfTheYear`](WeekOfTheYear.md) — applies the corresponding four-day rule to ISO week-years.
 - [`NthDayOfWeek`](NthDayOfWeek.md) — returns the ordinal occurrence of a weekday in the literal calendar month.
 
+### Additional AI Info
+
+Before mapping `WeekOfTheMonth`, establish which period the receiver counts from. Compare [WeekOf](WeekOf.md) with this entry using a timestamp just after a month boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

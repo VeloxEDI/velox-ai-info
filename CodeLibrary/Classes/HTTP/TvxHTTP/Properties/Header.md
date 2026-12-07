@@ -66,4 +66,8 @@ Velox does not validate field names or values for the HTTP token grammar, carria
 - [RFC 9110 section 5.5: Field values](https://www.rfc-editor.org/rfc/rfc9110#section-5.5)
 - [RFC 9112 section 5.2: Obsolete line folding](https://www.rfc-editor.org/rfc/rfc9112#section-5.2)
 
+### Additional AI Info
+
+Use `Http.Header` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `Header` on `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

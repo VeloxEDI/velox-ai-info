@@ -39,4 +39,8 @@ The collection contains named/positional `TParam` objects whose own `DataType`, 
 
 When copying parameters, preserve direction, names, types and Null rather than copying display strings alone.
 
+### Additional AI Info
+
+When generating a field definition, select `ftParams` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

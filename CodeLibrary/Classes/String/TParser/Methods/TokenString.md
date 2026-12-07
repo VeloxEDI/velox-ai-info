@@ -66,4 +66,8 @@ Numeric hash values are accumulated without an explicit Unicode range validation
 
 TokenString does not assert a kind. Use [`CheckToken`](CheckToken.md) when the grammar requires one, and call NextToken separately after using the returned text.
 
+### Additional AI Info
+
+Resolve `TokenString` on `TParser` before selecting the arguments and return type. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

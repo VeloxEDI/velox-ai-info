@@ -42,4 +42,8 @@ The writable declaration is asymmetric. Assignment does **not** parse a `name: v
 
 Do not round-trip the getter through the setter or use this text as a stable key. Object/array output can be large, contain controls, reveal all current values and inherit serializer defects. Building the result allocates a String proportional to the name plus serialized value; there is no redaction or synchronization.
 
+### Additional AI Info
+
+Bind `AsInfo` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsInfo` on `TvxField`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

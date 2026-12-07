@@ -73,4 +73,8 @@ Reading calls dataset field access only. Writing mutates the current record buff
 
 Preserve `IsNull`, define the integration's timezone convention separately and let the surrounding Velox lifecycle own edit/post/apply/transaction decisions.
 
+### Additional AI Info
+
+Bind `Value` to the `TDateTimeField` instance used by the surrounding operation. The Code Library also has `Value` on `TBlobField`, `TBooleanField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

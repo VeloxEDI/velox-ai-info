@@ -47,4 +47,8 @@ Because all contributing fields are read under one lock, a single result is inte
 
 The computed URL is also saved into a derived setup database column during a host SaveModule operation. Reading it has no side effects and does not prove that saved or live service configuration is reachable.
 
+### Additional AI Info
+
+Use `Setup.VeloxAPIUrl` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

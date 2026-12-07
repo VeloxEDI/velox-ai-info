@@ -77,4 +77,8 @@ Mutates the source Position, replaces the current record's BLOB buffer and marks
 - [`LoadFromFile`](LoadFromFile.md) opens a file and delegates to this method.
 - [`SaveToStream`](SaveToStream.md) copies the current BLOB into a caller-owned destination stream.
 
+### Additional AI Info
+
+Generate `TBlobField.LoadFromStream` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromStream` on `TIdAttachment`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

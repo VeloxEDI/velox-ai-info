@@ -85,4 +85,8 @@ Prefer `Intf_Uom` over the literal `23`. The name preserves the reference-catego
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — expands the supported numeric tag name.
 
+### Additional AI Info
+
+When binding the selected interface, check whether the destination expects a number or text. Use `Intf_Uom` for the numeric key and [Intf_Uom_String](Intf_Uom_String.md) for the text value. Match the field to `Interface.Num = 23`.
+
 <small>Created 2026-07-15</small>

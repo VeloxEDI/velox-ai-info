@@ -50,4 +50,8 @@ The constant chooses the engine family; it does not define the JSON document sha
 
 - [RFC 8259: JSON Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259) - syntax, encoding and interoperability constraints.
 
+### Additional AI Info
+
+Choose `fftJSONFile` by the meaning of its [TvxFileType](../../Types/Enumerations/TvxFileType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxFileDef.FileType](../../Classes/Modules/TvxFileDef/Properties/FileType.md).
+
 <small>Created 2026-07-15</small>

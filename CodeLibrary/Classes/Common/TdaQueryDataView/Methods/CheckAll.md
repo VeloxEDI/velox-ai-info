@@ -43,4 +43,8 @@ The base implementation lazily creates one `TvxStringAppend` with initial capaci
 
 Values `('AB','C')` and `('A','BC')` therefore produce the same text; null and empty string commonly both contribute nothing. Field reordering changes the result.
 
+### Additional AI Info
+
+Use `View.CheckAll` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). The Code Library also has `CheckAll` on `TvxClientDataSet`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

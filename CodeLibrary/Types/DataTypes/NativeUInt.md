@@ -41,4 +41,8 @@ The Win64 upper range does not fit Int64, and the Win32 upper half does not fit 
 
 Do not persist or transmit NativeUInt without first converting to a fixed documented width. A handle/pointer-shaped value also remains valid only for the process and lifetime defined by the originating API.
 
+### Additional AI Info
+
+When choosing a companion entry for `NativeUInt`, consider [Cardinal](Cardinal.md) — stores an unsigned 32-bit LongWord-compatible value from zero through 4,294,967,295.
+
 <small>Created 2026-07-15</small>

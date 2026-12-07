@@ -73,4 +73,8 @@ The runtime importer contains an earlier erroneous helper also registered under 
 - [`LinkedActionFID`](LinkedActionFID.md) — separate declared property affected by the runtime naming defect.
 - [`TvxActionMan`](../../TvxActionMan.md) — collection owner.
 
+### Additional AI Info
+
+Use `Action.Actions` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

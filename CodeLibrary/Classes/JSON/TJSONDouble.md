@@ -61,4 +61,8 @@ When the instance is reached through a `TJSONValue` reference, that type's scrip
 
 - [RFC 8259 section 6: Numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6)
 
+### Additional AI Info
+
+When choosing a companion entry for `TJSONDouble`, consider [Value](TJSONDouble/Properties/Value.md) — reads or replaces the retained Double payload without enforcing JSON range, finiteness or text-format rules.
+
 <small>Created 2026-07-20</small>

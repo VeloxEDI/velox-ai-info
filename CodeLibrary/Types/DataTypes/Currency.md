@@ -43,4 +43,8 @@ Define the business rounding rule before converting from Double, database decima
 
 Database money/decimal types can have different ranges and scales. Validate both before binding. For interchange, send a documented decimal string or numeric schema rather than the in-memory scaled Int64 layout.
 
+### Additional AI Info
+
+For a real script declaration that uses `Currency`, start with [vxCurrToStr](../../Functions/Conversion/vxCurrToStr.md), [vxStrToCurr](../../Functions/Conversion/vxStrToCurr.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

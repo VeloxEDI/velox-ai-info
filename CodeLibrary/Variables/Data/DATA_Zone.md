@@ -71,4 +71,8 @@ This convention guides queries and field names; it is not a runtime schema contr
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Region`](DATA_Region.md) and [`DATA_Country`](DATA_Country.md) are independent reference workspaces.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Zone`, `CountryNum`. Before generating the same field access on `DATA_Zone`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

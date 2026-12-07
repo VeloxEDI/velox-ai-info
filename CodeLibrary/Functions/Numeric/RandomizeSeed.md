@@ -65,4 +65,8 @@ System.RandSeed := aSeed;
 - [`Random`](Random.md) consumes the resulting global state.
 - [`RandomInt`](RandomInt.md) consumes the same state and adds distribution bias.
 
+### Additional AI Info
+
+When choosing a companion entry for `RandomizeSeed`, consider [Randomize](Randomize.md) — reseeds Velox's shared pseudo-random generator from current Windows timing.
+
 <small>Created 2026-07-15</small>

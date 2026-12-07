@@ -79,4 +79,8 @@ Repeated calls create separate file records. The current item carries the log's 
 - [`LogFileEvent`](LogFileEvent.md) can safely express `fetWrite` by ordinal but has the same cleanup hazard and is defective for later enum members.
 - [`TvxFileEventType`](../../Types/Enumerations/TvxFileEventType.md) defines the event names.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogFileWrite`, consider [LogFileRead](LogFileRead.md) — queues a Read file-audit record for a path in the current flow log without opening or verifying the file.
+
 <small>Created 2026-07-15</small>

@@ -40,4 +40,8 @@ Variants can change runtime type. `Unassigned`, `Null`, empty text, zero and `Fa
 
 Neither form is automatically persisted. Named Locals use locks for individual list/value access, but compound read-modify-write is not an atomic business operation. Do not hand either form to asynchronous work.
 
+## Additional AI Info
+
+Choose a numbered slot after checking how the same script reuses it. Test a second record that skips the assignment path to expose a value accidentally carried forward.
+
 <small>Created 2026-07-19</small>

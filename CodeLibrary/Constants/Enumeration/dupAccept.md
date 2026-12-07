@@ -45,4 +45,8 @@ When `Sorted=False`, duplicate policy is not consulted and ordinary append/inser
 
 Use this only where multiplicity is part of the data contract.
 
+### Additional AI Info
+
+Choose `dupAccept` by the meaning of its [TDuplicates](../../Types/Enumerations/TDuplicates.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TStringList.Duplicates](../../Classes/Lists/TStringList/Properties/Duplicates.md).
+
 <small>Created 2026-07-15</small>

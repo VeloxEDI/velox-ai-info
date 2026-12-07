@@ -44,4 +44,8 @@ Base `TField.GetAsCurrency` returns `GetAsFloat`, and base `SetAsCurrency` calls
 
 A null numeric field commonly reads zero through its concrete getter, so use [`IsNull`](IsNull.md) when null and monetary zero have different meanings. Writing follows the client dataset edit/validation/DSBase verification path and can round, reject overflow, or lose precision according to the destination field class.
 
+### Additional AI Info
+
+Bind `AsCurrency` to the `TField` instance used by the surrounding operation. Use [Currency](../../../../Types/DataTypes/Currency.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

@@ -43,4 +43,8 @@ On Windows its share-table entry is zero, exactly like [`fmShareExclusive`](fmSh
 
 Do not use the name “Compat” to infer portable or collaborative behavior. Prefer an explicit intent-revealing choice: DenyWrite for shared stable reads, DenyNone for intentionally concurrent access, or Exclusive when no competing compatible open is acceptable.
 
+### Additional AI Info
+
+When opening a file with `fmShareCompat`, specify whether the task needs to create, read or update existing contents and whether another process needs access. Match both choices to the [stream constructor](../../Classes/Stream/TFileStream/Methods/Create.md).
+
 <small>Created 2026-07-15</small>

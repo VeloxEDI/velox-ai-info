@@ -51,4 +51,8 @@ WorkVar := Locals['BatchReference'];
 
 For repeated access within a controlled execution, holding the borrowed variable can avoid linear lookup, but never retain it across owner cleanup or cache-management calls.
 
+### Additional AI Info
+
+Use `Locals.Variable` with the `TvxVariableList` receiver illustrated here. The example accesses it through [Locals](../../../../Variables/Locals/Locals.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

@@ -74,4 +74,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`GetData`](../../Functions/Data/GetData.md) and [`GetDataFromDB`](../../Functions/Data/GetDataFromDB.md) explicitly populate a dataset.
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Message`. Before generating the same field access on `DATA_Info`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

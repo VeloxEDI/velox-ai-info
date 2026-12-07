@@ -102,4 +102,8 @@ The existing dataset is closed and its SQL binding, command, field definitions, 
 - [`GetData`](GetData.md) instead rebinds the dataset to a database query.
 - [Datasets](../../ScriptingGuide/Datasets.md) explains dataset cursor and edit state.
 
+### Additional AI Info
+
+Trace the next operation as well as the schema. After creation, an active dataset with zero rows is ready for its first append. If the dataset is inactive, use the creation error in the log before attempting any field assignments.
+
 <small>Created 2026-07-15</small>

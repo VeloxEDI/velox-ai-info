@@ -58,4 +58,8 @@ Searching for nil returns the first entry with no associated object. A dangling 
 
 [`Objects`](../Properties/Objects.md) reads and writes associations. [`AddObject`](AddObject.md) creates a pair. [`IndexOf`](IndexOf.md) searches text.
 
+### Additional AI Info
+
+Resolve `IndexOfObject` on `TStrings` before selecting the arguments and return type. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

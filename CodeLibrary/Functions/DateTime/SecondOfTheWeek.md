@@ -70,4 +70,8 @@ Use `StartOfTheWeek` to obtain the encoded Monday boundary itself.
 - [`StartOfTheWeek`](StartOfTheWeek.md) returns Monday midnight.
 - [`MilliSecondOfTheWeek`](MilliSecondOfTheWeek.md) includes milliseconds.
 
+### Additional AI Info
+
+Before mapping `SecondOfTheWeek`, establish which period the receiver counts from. Compare [SecondOf](SecondOf.md) with this entry using a timestamp just after a week boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

@@ -69,4 +69,8 @@ The unchecked 32-bit narrowing is a critical difference from public `Int64` cont
 - [`Frac`](Frac.md) returns the complementary signed fractional part.
 - [`Round`](Round.md) rounds to nearest before applying the same unchecked 32-bit narrowing.
 
+### Additional AI Info
+
+When choosing a companion entry for `Trunc`, consider [Int](../Math/Int.md) — returns the integer part of an Extended value by rounding toward zero while retaining a floating-point result.
+
 <small>Created 2026-07-15</small>

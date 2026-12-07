@@ -61,4 +61,8 @@ Do not use this helper when grammatically correct general ordinals are required.
 - The identifier's “Day” wording does not restrict the input to `1..31`.
 - Formatting is invariant decimal text; it does not insert locale-specific grouping.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `GetDayth`. Negative values and zero are accepted and are not meaningful calendar validation results.
+
 <small>Created 2026-07-15</small>

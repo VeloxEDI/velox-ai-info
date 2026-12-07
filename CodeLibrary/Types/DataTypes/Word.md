@@ -39,4 +39,8 @@ Validate negative or larger Integer/Variant values before assignment. A Word con
 
 A Word may contain a bit mask or a numeric value, but the type itself gives no meaning to bits. Use documented symbolic constants and masks rather than magic numbers.
 
+### Additional AI Info
+
+For a real script declaration that uses `Word`, start with [DayOf](../../Functions/DateTime/DayOf.md), [HourOf](../../Functions/DateTime/HourOf.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

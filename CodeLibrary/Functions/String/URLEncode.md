@@ -68,4 +68,8 @@ Do not encode the same value twice: a percent from the first result is encoded a
 - [`URLEncode2`](URLEncode2.md) - ASCII-oriented RFC-3986-like safe set, but not Unicode-safe.
 - [`URLEncode3`](URLEncode3.md) - non-standard Velox legacy safe set, also not Unicode-safe.
 
+### Additional AI Info
+
+When choosing a companion entry for `URLEncode`, consider [URLDecode](URLDecode.md) — uRLDecode decodes Velox form-style URL text, including plus signs and percent-encoded UTF-8 bytes.
+
 <small>Created 2026-07-15</small>

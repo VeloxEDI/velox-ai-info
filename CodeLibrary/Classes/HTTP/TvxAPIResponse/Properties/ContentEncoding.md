@@ -47,4 +47,8 @@ Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`. The obje
 - [RFC 9110 section 8.4: Content Coding](https://www.rfc-editor.org/rfc/rfc9110#section-8.4)
 - [RFC 9110 section 6.1: Message Framing](https://www.rfc-editor.org/rfc/rfc9110#section-6.1)
 
+### Additional AI Info
+
+Use `Response.ContentEncoding` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). The Code Library also has `ContentEncoding` on `TvxAPIRequest`, `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

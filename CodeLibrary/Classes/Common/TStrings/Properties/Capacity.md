@@ -53,4 +53,8 @@ Capacity can exceed Count and can change automatically as entries grow or when [
 
 [`Count`](Count.md) is the logical size. [`Add`](../Methods/Add.md) grows storage when required and [`Clear`](../Methods/Clear.md) can reset it.
 
+### Additional AI Info
+
+Bind `Capacity` to the `TStrings` instance used by the surrounding operation. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

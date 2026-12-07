@@ -70,4 +70,8 @@ Reads a host file, replaces the current record's BLOB buffer and marks the field
 - [`LoadFromStream`](LoadFromStream.md) performs the same BLOB replacement from a caller-owned stream.
 - [`SaveToFile`](SaveToFile.md) creates or replaces a file from the current BLOB.
 
+### Additional AI Info
+
+Generate `TBlobField.LoadFromFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromFile` on `TIdAttachment`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

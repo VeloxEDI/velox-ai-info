@@ -63,4 +63,8 @@ The implementation first evaluates `aInvoiceStatus = Null`, then uses a `case` s
 
 - [`GetInvoiceStatusNum`](GetInvoiceStatusNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetInvoiceStatusCode` inside another operation, see the example for [Invoice_Updated](../../Constants/Velox/Invoice_Updated.md).
+
 <small>Created 2026-07-15</small>

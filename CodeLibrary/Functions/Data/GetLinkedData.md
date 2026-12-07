@@ -55,4 +55,8 @@ Use [`LinkedData`](LinkedData.md), with no argument, when the requirement is the
 - [`GetDataViewforDataSet`](GetDataViewforDataSet.md) is the same alias under a clearer name.
 - [`LinkedData`](LinkedData.md) has map-context semantics.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetLinkedData`, consider [LinkDataView](LinkDataView.md) — rebinds and returns the scripter's reusable query data view for a supplied client dataset.
+
 <small>Created 2026-07-15</small>

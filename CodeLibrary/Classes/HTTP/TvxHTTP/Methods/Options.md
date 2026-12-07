@@ -43,4 +43,8 @@ Inspect the returned HTTP status and headers. A connection failure can raise an 
 - [RFC 9110 section 10.2.1: Allow](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.1)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)
 
+### Additional AI Info
+
+Use `Http.Options` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

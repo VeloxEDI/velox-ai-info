@@ -62,4 +62,8 @@ The policy is consulted while a sorted list inserts a value. It does not retroac
 - [TStringList.Sorted](../../Classes/Lists/TStringList/Properties/Sorted.md) - sorting prerequisite and reordering effects.
 - [TStringList](../../Classes/Lists/TStringList.md) - list ownership and comparison context.
 
+### Additional AI Info
+
+For a real script declaration that uses `TDuplicates`, start with [TStringList.Duplicates](../../Classes/Lists/TStringList/Properties/Duplicates.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

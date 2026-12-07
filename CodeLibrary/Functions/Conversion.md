@@ -63,4 +63,8 @@ The functions do not intentionally access Velox datasets, configuration or exter
 - [`Data types`](../Types/DataTypes.md) describes the script types used by these declarations.
 - [`Encryption, hashing and encoding`](EncryptionHashEncode.md) contains Base64 and other transport encodings.
 
+## Additional AI Info
+
+Decide what should happen to malformed input and to a legitimate zero. Choose the strict, Try or default form that preserves that difference, then check the range of the destination field.
+
 <small>Created 2026-07-15</small>

@@ -83,4 +83,8 @@ Prefer `Intf_User_String` over literal `User` so the category dependency and its
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — numeric tag processing; this String name is not a tag.
 
+### Additional AI Info
+
+When binding the selected interface, check whether the destination expects a number or text. Use [Intf_User](Intf_User.md) for the numeric key and `Intf_User_String` for the text value. Match the field to `Interface.Num = 36`.
+
 <small>Created 2026-07-15</small>

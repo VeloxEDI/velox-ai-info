@@ -36,3 +36,7 @@ Only imported members are available. Public Velox members that were not register
 - **Variables** — ways a script obtains live object instances.
 - **Functions** — global routines that can create, find or operate on objects.
 - **Types** — records, arrays and references that are not class instances.
+
+## Additional AI Info
+
+Begin with the object supplied to the event. For example, follow [Http](Variables/Helpers/Http.md) to [TvxHTTP](Classes/HTTP/TvxHTTP.md) for an outbound request. Look up its response separately before interpreting the status.

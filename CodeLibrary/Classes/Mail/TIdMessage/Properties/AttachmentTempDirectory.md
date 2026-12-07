@@ -54,4 +54,8 @@ Paths are interpreted under the Velox process identity and working environment. 
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - property normalization and message lifetime.
 - [Indy upstream: `IdAttachmentFile.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachmentFile.pas) - receive-time temporary-file creation and destruction.
 
+### Additional AI Info
+
+Use `Msg.AttachmentTempDirectory` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

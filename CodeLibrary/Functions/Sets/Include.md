@@ -101,4 +101,8 @@ intrinsic `System.Include` accepts a member compatible with the set's base type;
 
 - [`Exclude`](Exclude.md) clears the membership bit and has the same compiler/runtime limitations.
 
+### Additional AI Info
+
+For a worked use of `Include` inside another operation, see the example for [TIdMessageFlagsSet](../../Types/Sets/TIdMessageFlagsSet.md).
+
 <small>Created 2026-07-15</small>

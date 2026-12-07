@@ -83,4 +83,8 @@ A replacement outside 0-999 and not equal to `65535`, or an unsuitable base valu
 - [`IncMilliSecond`](IncMilliSecond.md) performs signed millisecond arithmetic.
 - [`MilliSecondOf`](MilliSecondOf.md) reads the component without changing it.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `RecodeMilliSecond`. Zero clears the millisecond field; 999 sets its greatest valid value.
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ This convention guides queries and field names; it is not a runtime schema contr
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Shipment`](DATA_Shipment.md) documents the separate shipment-header workspace.
 
+### Additional AI Info
+
+The worked record uses `Num`, `Code`, `Description`. Before generating the same field access on `DATA_Type`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

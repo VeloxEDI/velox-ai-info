@@ -50,4 +50,8 @@ Use the public date/time conversion functions unless an external binary/API cont
 - [TDateTime](../../Types/DataTypes/TDateTime.md) - floating date/time representation.
 - [Date & Time constants](../DateTime.md) - unit and calendar constants; none substitutes for this offset.
 
+### Additional AI Info
+
+When choosing a companion entry for `DateDelta`, consider [TDateTime](../../Types/DataTypes/TDateTime.md) — use TDateTime for date and time values passed between Velox fields and scripting functions.
+
 <small>Created 2026-07-15</small>

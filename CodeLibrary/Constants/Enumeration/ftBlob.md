@@ -39,4 +39,8 @@ Velox normally represents this member with `TBlobField`. Use the field or datase
 
 Treat the bytes as opaque until the schema or producer supplies a format. `AsString` is especially unsafe for arbitrary binary content because the generic blob path decodes bytes through the host ANSI encoding. Empty and Null are distinct provider concepts, although modified zero-length blobs require dataset-specific handling. Stream lifetime, edit state, transaction scope, maximum LOB size and concurrent access are all controlled by the concrete dataset/provider.
 
+### Additional AI Info
+
+When generating a field definition, select `ftBlob` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

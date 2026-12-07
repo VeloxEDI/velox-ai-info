@@ -48,4 +48,8 @@ The flag describes the current filtered/indexed view and can change after filter
 
 [`EOF`](EOF.md) is the forward boundary. [`First`](../Methods/First.md), [`Prior`](../Methods/Prior.md) and [`MoveBy`](../Methods/MoveBy.md) update it.
 
+### Additional AI Info
+
+Use `Data.BOF` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

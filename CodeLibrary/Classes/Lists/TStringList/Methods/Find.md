@@ -54,4 +54,8 @@ When duplicates are accepted, the search continues toward the lower insertion bo
 
 The method does not mutate the list or fire change events. It is O(log n) comparisons and uses no extra list-sized allocation. A comparator/runtime failure propagates and may leave the `var Index` value from the caller unchanged; use it only after normal return.
 
+### Additional AI Info
+
+Search a sorted two-entry list for a value between the entries. A false result can still supply a valid insertion position. Branch on the Boolean before treating the output index as the position of an existing string.
+
 <small>Created 2026-07-15</small>

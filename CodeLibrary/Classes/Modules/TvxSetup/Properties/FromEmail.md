@@ -39,4 +39,8 @@ The property performs no email syntax/domain validation, authentication, SPF/DKI
 
 Sender identity is security-sensitive. Prevent control characters/header injection and unauthorised spoofing, and coordinate it with [`FromDisplayName`](FromDisplayName.md) and mail infrastructure. Script writes are process-global, immediate in memory and not automatically saved.
 
+### Additional AI Info
+
+Use `Setup.FromEmail` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

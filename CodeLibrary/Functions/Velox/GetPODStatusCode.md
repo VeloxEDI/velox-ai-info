@@ -63,4 +63,8 @@ The source first evaluates `aPODStatus = Null`, then uses a `case` over the list
 
 - [`GetPODStatusNum`](GetPODStatusNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetPODStatusCode` inside another operation, see the example for [POD_Updated](../../Constants/Velox/POD_Updated.md).
+
 <small>Created 2026-07-15</small>

@@ -75,4 +75,8 @@ The Velox implementation returns `False` for `S = ''`, then scans a `PChar` unti
 - [`IsCurrencyNumber`](IsCurrencyNumber.md) is a broader punctuation whitelist.
 - [`Comparison`](../Comparison.md) explains why these lexical helpers are not numeric parsers.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsInteger`, consider [IsNumber](IsNumber.md) — checks a non-empty lexical number made from digits, one period and an optional leading sign.
+
 <small>Created 2026-07-15</small>

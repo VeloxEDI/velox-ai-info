@@ -56,4 +56,8 @@ Soundex represents pronunciation approximately and collisions are expected. The 
 - [`Testing values`](../ScriptingGuide/TestingValues.md) explains `Variant`, `Null`, `Empty`, Boolean and sentinel-value choices in Velox scripts.
 - [`Functions`](../ScriptingGuide/Functions.md) explains how to read and call generated Code Library declarations.
 
+## Additional AI Info
+
+For a match, identify how the chosen operation treats case, whitespace and missing values. Use two values that differ in just one of those respects before relying on the comparison for routing.
+
 <small>Created 2026-07-15</small>

@@ -55,4 +55,8 @@ No collection item is added or deleted. The `Text`/raw-field setters do not call
 
 - [Indy upstream: `TIdEMailAddressList.SortByDomain`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - exact content-swapping bubble sort.
 
+### Additional AI Info
+
+Generate `TIdEMailAddressList.SortByDomain` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

@@ -62,3 +62,7 @@ end;
 - `while` - pre-test loop control.
 - `repeat..until` - post-test loop control.
 - `Invalid jump` - a `goto` crosses a protected structured region.
+
+## Additional AI Info
+
+When diagnosing `Not in a loop`, start at the first reported location. Decide whether the intended target is a loop, the current routine or an enclosing business operation. Compile again in the original event to see which later messages remain.

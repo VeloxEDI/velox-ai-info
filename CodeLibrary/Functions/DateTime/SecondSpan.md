@@ -76,4 +76,8 @@ This routine is suitable when fractional precision is more important than comple
 - [`SecondsBetween`](SecondsBetween.md) uses millisecond timestamps and returns complete seconds.
 - [`MilliSecondSpan`](MilliSecondSpan.md) scales the same raw span to milliseconds.
 
+### Additional AI Info
+
+When the destination expects a whole-unit count, compare `SecondSpan` with [SecondsBetween](SecondsBetween.md). Use a partial-unit interval to expose the difference.
+
 <small>Created 2026-07-15</small>

@@ -41,4 +41,8 @@ In a field or view event, Velox finds the containing map and marks each of its v
 
 The enclosing Flow keeps its existing log status. Earlier writes, file operations and messages retain their effects. [`StopStep`](StopStep.md) is an alias. Use [`StopExecution`](StopExecution.md) when the enclosing Flow also needs a cancellation signal.
 
+### Additional AI Info
+
+When choosing a companion entry for `CancelExecution`, consider [StopStep](StopStep.md) — aliases CancelExecution, cancelling every view and field in the current map without cancelling the enclosing flow.
+
 <small>Created 2026-07-15</small>

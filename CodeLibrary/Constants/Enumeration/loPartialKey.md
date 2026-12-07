@@ -83,4 +83,8 @@ A short or empty prefix can match many records, and repeated locates can be cost
 - [`TLocateOption`](../../Types/Enumerations/TLocateOption.md) defines both members.
 - [`TLocateOptions`](../../Types/Sets/TLocateOptions.md) shows the supported set combinations.
 
+### Additional AI Info
+
+Choose `loPartialKey` by the meaning of its [TLocateOption](../../Types/Enumerations/TLocateOption.md) member. Keep the name in generated scripts so a reviewer can check the selected option.
+
 <small>Created 2026-07-15</small>

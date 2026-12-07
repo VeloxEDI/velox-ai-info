@@ -76,4 +76,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`DATA_Consignor`](DATA_Consignor.md) is the primary name for this exact object.
 - [`DATA_Customer`](DATA_Customer.md) is a different runtime object.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_CustomerShip`, include [DATA_Consignor](DATA_Consignor.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

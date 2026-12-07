@@ -39,4 +39,8 @@ Use Char for ASCII delimiters, tokens and protocol markers. For arbitrary user t
 
 Char is also distinct from [`Byte`](Byte.md): both occupy one byte internally, but Char participates in character/string operations while Byte is numeric/binary. Do not use either as a promise that data is valid UTF-8.
 
+### Additional AI Info
+
+For a real script declaration that uses `Char`, start with [LeftPad](../../Functions/String/LeftPad.md), [RightPad](../../Functions/String/RightPad.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

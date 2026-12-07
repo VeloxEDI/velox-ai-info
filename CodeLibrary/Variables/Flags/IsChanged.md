@@ -60,4 +60,8 @@ Assignment is in-memory state mutation. It does not authenticate a caller, valid
 
 - [`Flags`](../Flags.md) compares bindings, defaults and proven consumers for the complete group.
 
+### Additional AI Info
+
+For a change reported through `IsChanged`, identify the action that set it and the code that responds to it. Confirm the stored change against the destination when the user asks what was saved.
+
 <small>Created 2026-07-15</small>

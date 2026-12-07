@@ -47,4 +47,8 @@ The two clears are non-transactional: a destruction exception can prevent Body f
 
 - [Indy upstream: `TIdMessage.ClearBody`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - exact two-step implementation.
 
+### Additional AI Info
+
+Use `Message.ClearBody` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

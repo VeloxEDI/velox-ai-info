@@ -44,4 +44,8 @@ EOF is true when an empty dataset opens, but also after `Last`, after attempting
 
 The complement method `NotEmpty` is just `not EOF` and has the inverse defect. Neither method checks BOF, RecordCount or physical storage.
 
+### Additional AI Info
+
+Resolve `Empty` on `TvxClientDataSet` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

@@ -93,4 +93,8 @@ Large/remote directories can block the script thread.
 - [`vxDeleteFile`](vxDeleteFile.md) raises a Velox OS error for one failed deletion.
 - [`ExtractFilePath`](ExtractFilePath.md) defines the directory check input.
 
+### Additional AI Info
+
+When choosing a companion entry for `PurgeFiles`, consider [DeleteFile](DeleteFile.md) — deletes a file or symbolic link and reports whether the operating-system operation succeeded.
+
 <small>Created 2026-07-15</small>

@@ -78,4 +78,8 @@ It then calls [`IncludeCorrectPathDelimeter`](IncludeCorrectPathDelimeter.md), w
 - [`IncludeCorrectPathDelimeter`](IncludeCorrectPathDelimeter.md) appends a delimiter without converting existing separators.
 - [`IncludeTrailingPathDelimiter`](IncludeTrailingPathDelimiter.md) follows the platform delimiter only and does not use the web heuristic.
 
+### Additional AI Info
+
+When choosing a companion entry for `EnsureCorrectPathDelimiter`, consider [IncludeCorrectPathDelimeter](IncludeCorrectPathDelimeter.md) — appends a forward or backslash selected from the input's leading web-path heuristic.
+
 <small>Created 2026-07-15</small>

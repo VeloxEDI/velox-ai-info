@@ -41,3 +41,7 @@ The short Code Library catalogue label omits the parameter. Preserve the complet
 - `Not an array property` - the named item is a property but has no index parameters.
 - `Unknown Property` - the named default member is absent from the registered class.
 - `Read-only property` - a normal script tries to write a registered property with no setter.
+
+## Additional AI Info
+
+For `Not a property`, isolate the smallest statement that reproduces the message. Check the declaring scope and the exact callable or property signature against [Functions](../Functions.md). Compile the corrected statement in the same event before changing the surrounding mapping.

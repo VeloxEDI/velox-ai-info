@@ -37,4 +37,8 @@ Read or change the response for the current API call. Use `Response` in an API a
 
 Velox manages this response. Use [Request](Request.md) to read the incoming request. See [TvxAPIResponse](../../Classes/HTTP/TvxAPIResponse.md) for the available methods and properties.
 
+### Additional AI Info
+
+For an inbound API Flow, set the response on the supplied Response object and inspect what the caller receives. For a call the script sends itself, inspect the response on its outbound Http client.
+
 <small>Created 2026-07-15</small>

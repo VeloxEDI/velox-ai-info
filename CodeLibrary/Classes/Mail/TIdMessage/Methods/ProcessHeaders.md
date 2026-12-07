@@ -60,4 +60,8 @@ The projection is sequential and non-transactional. A malformed later field can 
 - [RFC 2047](https://www.rfc-editor.org/rfc/rfc2047.html) - encoded header words decoded for selected fields.
 - [RFC 5322 section 3.6](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6) - structured message fields.
 
+### Additional AI Info
+
+Use `Message.ProcessHeaders` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

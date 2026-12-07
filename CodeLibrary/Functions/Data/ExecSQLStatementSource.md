@@ -58,4 +58,8 @@ The statement may change the external source system and is logged in full.
 - [`ExecSQLSource`](ExecSQLSource.md) fixes the source index at `0`.
 - [`ExecSQLStatementDest`](ExecSQLStatementDest.md) explicitly starts/reuses a destination transaction.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExecSQLStatementSource`, consider [ExecSQLSource](ExecSQLSource.md) — executes SQL on the primary source database connection.
+
 <small>Created 2026-07-15</small>

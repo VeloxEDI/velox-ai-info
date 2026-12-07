@@ -74,4 +74,8 @@ The friendly suffix communicates intended use only. It does not validate record 
 - [`DATA_Address`](DATA_Address.md) is a separate address working dataset.
 - `DATA_Region` and `DATA_Zone` are separate friendly datasets documented later.
 
+### Additional AI Info
+
+The worked record uses `Code`, `City`. Before generating the same field access on `DATA_City`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

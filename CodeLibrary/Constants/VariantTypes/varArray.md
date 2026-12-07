@@ -49,4 +49,8 @@ Pass only an allowed base code—not `varArray` or [`varByRef`](varByRef.md)—a
 
 Arrays are managed mutable storage. Copying an ordinary Variant array follows Velox/Automation ownership rules; by-reference forms can share a live array. Bound externally supplied lengths, avoid concurrent mutation and never infer safe memory usage from this bit alone.
 
+### Additional AI Info
+
+Use `varArray` when interpreting the value returned by [VarType](../../Functions/Variant/VarType.md). Separate the base type and modifier bits before selecting a conversion or array operation.
+
 <small>Created 2026-07-15</small>

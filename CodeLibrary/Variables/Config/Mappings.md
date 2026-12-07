@@ -55,4 +55,8 @@ These methods have live database side effects and shared cache consequences. Nev
 - [`TvxMappingList`](../../Classes/Config/TvxMappingList.md)
 - [`TvxMappingItem`](../../Classes/Config/TvxMappingItem.md)
 
+### Additional AI Info
+
+When choosing a companion entry for `Mappings`, consider [TvxMappingList](../../Classes/Config/TvxMappingList.md) — owns the process-global cache of named mapping items and lazily loads their definition metadata from the system database.
+
 <small>Created 2026-07-19</small>

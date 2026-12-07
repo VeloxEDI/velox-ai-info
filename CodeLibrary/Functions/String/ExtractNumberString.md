@@ -70,4 +70,8 @@ The decimal character is always a literal dot; locale-specific commas are discar
 
 Before numeric conversion, verify that the result contains at least one digit and conforms to the exact accepted syntax. Apply domain/range checks after conversion. Use [`ExtractInteger`](ExtractInteger.md) only when every digit from all groups should be concatenated.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExtractNumberString`, consider [ExtractInteger](ExtractInteger.md) — concatenates every ASCII digit found anywhere in a string without parsing a sign, separator or numeric value.
+
 <small>Created 2026-07-15</small>

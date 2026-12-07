@@ -53,4 +53,8 @@ The method has no side effects or allocation ownership for the caller. A stale n
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - fixed element-type name table.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - standard XML information-item terminology for comparison.
 
+### Additional AI Info
+
+Resolve `ElementTypeName` on `TXMLNode` before selecting the arguments and return type. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

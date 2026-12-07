@@ -50,4 +50,8 @@ Reading an already populated value and direct writes are locked, but related mod
 - Do not read it merely to test whether identity exists when creating an identifier would be undesirable; the script surface exposes no non-mutating empty check for this property.
 - Prefer [`FIDS`](FIDS.md) for logging/serialisation, while retaining the same lazy-creation warning.
 
+### Additional AI Info
+
+Use `Module.FID` with the `TvxModule` receiver illustrated here. The example obtains `Module` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

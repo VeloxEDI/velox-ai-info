@@ -45,4 +45,8 @@ A `TJSONString` stores that form. Other scalar classes can reject it after chang
 
 Reading null and reading a stored all-zero GUID both produce the same binary record. Check `IsNull` when the distinction matters. The conversion is synchronous, constant-space apart from the returned String, and locale-independent.
 
+### Additional AI Info
+
+Bind `AsGUID` to the `TJSONValue` instance used by the surrounding operation. Use [TGUID](../../../../Types/DataTypes/TGUID.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

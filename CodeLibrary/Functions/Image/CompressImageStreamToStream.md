@@ -121,4 +121,8 @@ Advances/reads the source and mutates the destination. Both streams remain open 
 - [`CompressImageFileToStream`](CompressImageFileToStream.md) chooses source format from extension.
 - [`ResizeImageStreamToStream`](ResizeImageStreamToStream.md) resizes while preserving detected format.
 
+### Additional AI Info
+
+Pass writable script variables for `aNewImageStream` (`TStream`) when calling `CompressImageStreamToStream`. Branch on the returned Boolean before consuming the output.
+
 <small>Created 2026-07-15</small>

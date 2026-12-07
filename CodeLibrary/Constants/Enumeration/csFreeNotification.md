@@ -37,4 +37,8 @@ The flag does not identify the observers, promise that callbacks are safe, keep 
 
 The property is read-only and can change as components register/remove notifications. Do not use it as a concurrency or lifetime guard.
 
+### Additional AI Info
+
+When choosing a companion entry for `csFreeNotification`, consider [TComponentState](../../Types/Sets/TComponentState.md) — tComponentState reports the active loading, streaming, destruction and design-time flags of a component.
+
 <small>Created 2026-07-15</small>

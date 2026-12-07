@@ -53,4 +53,8 @@ Native TStringStream exposes DataString and Encoding, but neither is registered 
 
 A constructed instance is script-owned and must be freed. It owns its encoded byte buffer. Passing it to another method normally lends the object for the duration of that call; do not free it while a consumer still uses it.
 
+### Additional AI Info
+
+When choosing a companion entry for `TStringStream`, consider [TStream](TStream.md) — provides the common read, write, copy and positioning operations used by Velox streams.
+
 <small>Created 2026-07-15</small>

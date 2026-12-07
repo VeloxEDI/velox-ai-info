@@ -36,3 +36,7 @@ File, stream and query operations run synchronously under the identity of the ex
 
 - [Data variables](../Variables/Data.md) provide the named datasets that Velox binds into script scope.
 - [Modules classes](Modules.md) expose map, connection and action objects that own or consume data.
+
+## Additional AI Info
+
+Start at the object used in the script. DATA1 is a working dataset. A field on the current row has its own methods and null checks. Resolve which one owns the member before generating access.

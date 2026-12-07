@@ -48,4 +48,8 @@ Existing entries are cleared first. With the default platform line break, CRLF, 
 
 [`GetText`](GetText.md) allocates a PChar and has no exposed safe deallocator. [`Text`](../Properties/Text.md) joins and replaces using the same line semantics.
 
+### Additional AI Info
+
+Generate `TStrings.SetText` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

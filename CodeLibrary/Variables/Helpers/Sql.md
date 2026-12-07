@@ -38,4 +38,8 @@ Use `Sql` to assemble a statement when it is easier to work with one line at a t
 
 The action owns `Sql`. Later scripts in the same action can change its contents. Use a query parameter for each value supplied by a user or incoming document. See [TStringList](../../Classes/Lists/TStringList.md) for the available methods and properties.
 
+### Additional AI Info
+
+Before running a composed query, identify the code that fills this text buffer and the separate call that executes it. When the event starts a new statement, initialise the buffer before adding clauses.
+
 <small>Created 2026-07-15</small>

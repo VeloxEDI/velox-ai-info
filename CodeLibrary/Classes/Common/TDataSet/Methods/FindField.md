@@ -55,4 +55,8 @@ A non-nil result is a live `TField` component whose Value represents the dataset
 
 [`GetFieldNames`](GetFieldNames.md) can populate a list of available names. [`FieldCount`](../Properties/FieldCount.md) counts current field components.
 
+### Additional AI Info
+
+Use `Data.FindField` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). The Code Library also has `FindField` on `TFields`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -85,3 +85,7 @@ The parser cannot always know that `end` is missing at the line where it should 
 - `begin..end` — compound-statement rules.
 - `'BEGIN' expected` — opening a declared routine body.
 - `Unexpected end of file` — source ending while a different structure remains incomplete.
+
+## Additional AI Info
+
+When diagnosing `'END' expected`, start at the first reported location. Work backwards from the reported location and list every open `begin`, `case`, `try`, class and record. Compile again in the original event to see which later messages remain.

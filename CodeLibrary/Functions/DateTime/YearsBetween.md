@@ -68,4 +68,8 @@ The installed routine converts each endpoint to an `Int64` millisecond timestamp
 - [`YearSpan`](YearSpan.md) — returns fractional approximate years using raw subtraction.
 - [`DaysBetween`](DaysBetween.md) — exposes the complete-day timestamp distance.
 
+### Additional AI Info
+
+For a partial unit, compare `YearsBetween` with [YearSpan](YearSpan.md) before mapping the result. Check a pair of timestamps less than one unit apart.
+
 <small>Created 2026-07-15</small>

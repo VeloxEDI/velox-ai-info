@@ -45,4 +45,8 @@ An erased object immediately serializes through the known empty-object defect as
 
 Erasing an already empty object is safe.
 
+### Additional AI Info
+
+Generate `TJSONObject.Erase` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Erase` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

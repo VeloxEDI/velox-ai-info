@@ -64,4 +64,8 @@ The loop is O(n*m) with a linear unsorted `IndexOf` over up to `m` unique domain
 
 - [Indy upstream: `TIdEMailAddressList.GetDomains`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - exact clear/lowercase/IndexOf loop.
 
+### Additional AI Info
+
+Generate `TIdEMailAddressList.GetDomains` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

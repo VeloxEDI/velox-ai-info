@@ -58,4 +58,8 @@ The alias exposes exactly the [`TvxClientDataSet`](../../Classes/Data/TvxClientD
 - [TvxClientDataSet](../../Classes/Data/TvxClientDataSet.md) - complete public class behavior and ownership rules.
 - [Datasets guide](../../ScriptingGuide/Datasets.md) - dataset use within Velox scripts and flows.
 
+### Additional AI Info
+
+When choosing a companion entry for `Dataset`, consider [Assigned](../../Functions/Comparison/Assigned.md) — tests whether a supported scalar, string, array, class or interface value is nonzero, nonempty or non-nil.
+
 <small>Created 2026-07-15</small>

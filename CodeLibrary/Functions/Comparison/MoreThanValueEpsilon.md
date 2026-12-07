@@ -81,4 +81,8 @@ Passing `0` does not request exact comparison: Velox replaces zero with its magn
 - [`SameValueEpsilon`](SameValueEpsilon.md) tests the inclusive same branch.
 - [`LessThanValueEpsilon`](LessThanValueEpsilon.md) tests the opposite branch.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `MoreThanValueEpsilon`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

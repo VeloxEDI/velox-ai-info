@@ -53,4 +53,8 @@ The input is interpreted through Indy's message-stream framing: EOF is converted
 - [Indy upstream: `TIdMessage.LoadFromFile`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - existence/open/delegation lifecycle baseline.
 - [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322.html) - parsed Internet message format.
 
+### Additional AI Info
+
+Use `Message.LoadFromFile` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

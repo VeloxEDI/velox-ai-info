@@ -70,4 +70,8 @@ Reads the Windows local system clock. It does not change the clock or other proc
 - [`NowUTC`](NowUTC.md) reads current UTC fields instead of host-local fields.
 - [`IsToday`](IsToday.md) compares against the host's current local date.
 
+### Additional AI Info
+
+When choosing a companion entry for `Now`, consider [NowUTC](NowUTC.md) — returns the Windows system clock's current UTC date and time as an untagged millisecond-resolution `TDateTime`.
+
 <small>Created 2026-07-15</small>

@@ -61,4 +61,8 @@ Otherwise the underlying `TvxSQLConnection` calls `BeginTransaction` only when `
 
 If a call raises, Velox logs `Error creating SQL transaction`, returns false and stops. An empty connection list returns true after setting the flag.
 
+### Additional AI Info
+
+Use `Data.StartTransaction` with the `TvxDataDef` receiver illustrated here. The example obtains `Data` from [Source](../../../../Variables/Modules/Source.md). The Code Library also has `StartTransaction` on `TvxDBCon`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

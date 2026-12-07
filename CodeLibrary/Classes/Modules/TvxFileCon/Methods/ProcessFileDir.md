@@ -52,4 +52,8 @@ It returns text only. The same processed value is also used for routing equality
 - [`ProcessAuditDir`](ProcessAuditDir.md) and [`ProcessErrorDir`](ProcessErrorDir.md) — routed destinations.
 - [`TvxFileCon`](../../TvxFileCon.md) — complete state and I/O boundary.
 
+### Additional AI Info
+
+Use `FileCon.ProcessFileDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

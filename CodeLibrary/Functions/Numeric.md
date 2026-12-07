@@ -35,3 +35,7 @@ Binary floating-point cannot represent every decimal fraction. Define required d
 [`Random`](Numeric/Random.md), [`RandomInt`](Numeric/RandomInt.md), [`Randomize`](Numeric/Randomize.md) and [`RandomizeSeed`](Numeric/RandomizeSeed.md) use shared Velox generator state. Concurrent calls can interleave and sequences are predictable. `RandomizeSeed` establishes a repeatable signed 32-bit seed only when no other process-wide random call intervenes. `RandomInt` uses a biased rounded mapping rather than a uniform integer selection.
 
 Never use these entries for tokens, passwords, GUID replacements, nonces, security sampling or adversarial fairness.
+
+## Additional AI Info
+
+For a business amount, state the rounding rule, precision and point in the calculation where rounding applies. Use a halfway value to distinguish the candidate methods.

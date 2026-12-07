@@ -50,4 +50,8 @@ Mutation is unsynchronised and can affect duplicate routing/audit.
 - [`StatusType`](StatusType.md) — ordinal escalation and Boolean Status inconsistency.
 - [`IsCancelled`](IsCancelled.md) — exceptional false-reset implementation.
 
+### Additional AI Info
+
+Bind `IsDuplicate` to the `TvxLog` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

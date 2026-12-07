@@ -78,4 +78,8 @@ The supplied list is cleared and repopulated. The shared file cursor is consumed
 - [`Count`](../Properties/Count.md) consumes the same remaining range but then restarts the stored search.
 - [`Search`](Search.md) controls which names can be included.
 
+### Additional AI Info
+
+Use `Files.GetFilenames` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md).
+
 <small>Created 2026-07-15</small>

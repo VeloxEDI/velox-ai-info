@@ -72,4 +72,8 @@ This function deliberately follows ISO Monday ordering even if a user's regional
 - [`MilliSecondOfTheWeek`](MilliSecondOfTheWeek.md) provides millisecond resolution.
 - [`MinuteOfTheDay`](MinuteOfTheDay.md) resets at every encoded midnight.
 
+### Additional AI Info
+
+Before mapping `MinuteOfTheWeek`, establish which period the receiver counts from. Compare [MinuteOf](MinuteOf.md) with this entry using a timestamp just after a week boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

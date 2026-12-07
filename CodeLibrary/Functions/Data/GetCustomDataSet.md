@@ -60,4 +60,8 @@ The implementation contains only `CreateData(aDataSet, aFields)`, so every contr
 
 - [`GetData`](GetData.md) actually opens a database query.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetCustomDataSet`, consider [CreateData](CreateData.md) — recreates a client dataset from Velox comma-delimited field definitions and opens it in memory.
+
 <small>Created 2026-07-15</small>

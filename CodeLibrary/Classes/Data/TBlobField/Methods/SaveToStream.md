@@ -84,4 +84,8 @@ For deterministic replacement of a reused memory stream, set `Stream.Size := 0` 
 - [`SaveToFile`](SaveToFile.md) creates/truncates a file before delegating to this method.
 - [`LoadFromStream`](LoadFromStream.md) replaces the current BLOB from a whole source stream.
 
+### Additional AI Info
+
+Generate `TBlobField.SaveToStream` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `SaveToStream` on `TIdAttachment`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

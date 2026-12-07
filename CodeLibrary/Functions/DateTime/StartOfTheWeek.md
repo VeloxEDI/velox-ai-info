@@ -72,4 +72,8 @@ Use `StartOfAWeek` when ISO year/week/weekday numbers are already known.
 - [`StartOfAWeek`](StartOfAWeek.md) encodes supplied ISO fields.
 - [`SecondOfTheWeek`](SecondOfTheWeek.md) returns a Monday-zero second index.
 
+### Additional AI Info
+
+For a date-range filter, compare `StartOfTheWeek` with [EndOfTheWeek](EndOfTheWeek.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

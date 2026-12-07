@@ -47,4 +47,8 @@ Base `TDataSet` returns false because `FindRecord` is a stub. `TCustomClientData
 
 [`FindPrior`](FindPrior.md) moves backward; [`FindFirst`](FindFirst.md) restarts the sequence.
 
+### Additional AI Info
+
+Use `Data.FindNext` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). The Code Library also has `FindNext` on `TNativeXML`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -46,4 +46,8 @@ Modified base `TDataSet.SetFilterText` checks bidirectional capability and store
 
 [`Filtered`](Filtered.md) controls whether the expression restricts the live view. [`FindFirst`](../Methods/FindFirst.md) can use the filter as a search criterion.
 
+### Additional AI Info
+
+Use `Data.Filter` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

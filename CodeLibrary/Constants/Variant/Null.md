@@ -53,4 +53,8 @@ Two important exceptions are deliberate:
 
 Creating or assigning the inline sentinel performs no I/O and mutates no Velox configuration. Assignment replaces the destination Variant's previous value. Arithmetic, ordering, Boolean conversion and assignment to strongly typed destinations should not be used as implicit missing-value policies; branch explicitly and decide the integration's required fallback/error behavior.
 
+### Additional AI Info
+
+Use a missing database value and an empty string as separate checks. Test for `Null` using [VarIsNull](../../Functions/Variant/VarIsNull.md) before converting the value to text.
+
 <small>Created 2026-07-15</small>

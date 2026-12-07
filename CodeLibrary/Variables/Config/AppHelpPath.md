@@ -46,5 +46,9 @@ The function acquires the shared path critical section and obtains the cached ex
 - [`AppPath`](AppPath.md) is the base executable directory.
 - [`AppName`](AppName.md) identifies the current host executable.
 
+### Additional AI Info
+
+Resolve `AppHelpPath` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

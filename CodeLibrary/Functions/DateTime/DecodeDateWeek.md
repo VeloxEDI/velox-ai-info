@@ -76,4 +76,8 @@ Only the three output variables are changed.
 - [`DecodeDateMonthWeek`](DecodeDateMonthWeek.md) applies the four-day rule to months.
 - [`DayOfTheWeek`](DayOfTheWeek.md) returns the same ISO weekday numbering.
 
+### Additional AI Info
+
+For a round-trip check, feed the components from `DecodeDateWeek` into [EncodeDateWeek](EncodeDateWeek.md). Compare the portion of the original timestamp represented by those components.
+
 <small>Created 2026-07-15</small>

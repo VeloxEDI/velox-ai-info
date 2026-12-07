@@ -77,3 +77,7 @@ Use synthetic input in Test and check the result independently. A configured bac
 - **Variables** — objects and values bound for the current execution context.
 - **Classes** — methods and properties on objects.
 - **Types** and **Constants** — declarations used by calls, fields and expressions.
+
+## Additional AI Info
+
+Find the event that consumes the result before copying an example. [Field AfterMap](ScriptingGuide/Events/AfterMap_Field.md) returns a field value. [Record AfterMap](ScriptingGuide/Events/AfterMap_Record.md) can decide whether to keep the record.

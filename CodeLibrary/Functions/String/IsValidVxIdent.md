@@ -60,4 +60,8 @@ This routine validates character shape only. It does not check Velox Scripting r
 
 [`IdentifierEncode`](IdentifierEncode.md) maps invalid characters but has a current first-character suffix defect; never assume its result passes this validation without calling `IsValidVxIdent`.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsValidVxIdent`, consider [IdentifierEncode](IdentifierEncode.md) — replaces non-ASCII identifier characters with underscores but currently appends the intended vx_ prefix when the first character is invalid.
+
 <small>Created 2026-07-15</small>

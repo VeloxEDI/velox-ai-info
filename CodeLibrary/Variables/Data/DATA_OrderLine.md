@@ -78,4 +78,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`DATA_POL`](DATA_POL.md) is a purchase-order-line name for this exact object.
 - [`DATA_Order`](DATA_Order.md) is the independent header dataset.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_OrderLine`, include [DATA_POL](DATA_POL.md) and [DATA_SOL](DATA_SOL.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

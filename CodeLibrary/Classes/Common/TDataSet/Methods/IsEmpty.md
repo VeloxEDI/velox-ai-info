@@ -47,4 +47,8 @@ The modified base returns `FActiveRecord >= FRecordCount`. After close/initializ
 
 [`RecordCount`](../Properties/RecordCount.md) is descendant count metadata. [`BOF`](../Properties/BOF.md) and [`EOF`](../Properties/EOF.md) are boundary flags.
 
+### Additional AI Info
+
+Use `Data.IsEmpty` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). The Code Library also has `IsEmpty` on `TNativeXML`, `TXMLNode`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

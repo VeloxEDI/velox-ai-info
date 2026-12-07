@@ -64,4 +64,8 @@ Every stage can change live message/part/header state before a later failure. Re
 - [RFC 2047](https://www.rfc-editor.org/rfc/rfc2047.html) - encoded non-ASCII header words.
 - [RFC 5322 section 3.6.3](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.3) - destination address fields including Bcc.
 
+### Additional AI Info
+
+Use `Message.GenerateHeader` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

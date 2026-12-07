@@ -41,4 +41,8 @@ Preserve the original bytes when migrating data unless a trusted format-specific
 
 For new integrations, prefer an explicit modern schema with a documented content type and length. Use [`ftBlob`](ftBlob.md) for generic binary LOB semantics; keep `ftDBaseOle` only when interoperating with an existing source that genuinely reports it.
 
+### Additional AI Info
+
+When generating a field definition, select `ftDBaseOle` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

@@ -61,4 +61,8 @@ end;
 
 - [Sets](../Sets.md) - set constructors, membership and operator rules.
 
+### Additional AI Info
+
+For a worked use of `TComponentState` inside another operation, see the example for [csFixups](../../Constants/Enumeration/csFixups.md).
+
 <small>Created 2026-07-15</small>

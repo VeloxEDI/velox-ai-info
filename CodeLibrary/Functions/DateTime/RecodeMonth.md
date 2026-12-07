@@ -76,4 +76,8 @@ Validate the intended combined date in advance when month input is user-controll
 - [`IncMonth`](IncMonth.md) shifts by calendar months and clamps invalid month-end days.
 - [`RecodeYear`](RecodeYear.md) replaces the year with the same combined-date rule.
 
+### Additional AI Info
+
+When choosing a companion entry for `RecodeMonth`, consider [IncMonth](IncMonth.md) — moves a `TDateTime` by a signed number of calendar months, clamping the day when necessary and preserving its time.
+
 <small>Created 2026-07-15</small>

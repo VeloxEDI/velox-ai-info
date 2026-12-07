@@ -86,4 +86,8 @@ None beyond temporary arrays and a per-call Sqids object.
 
 - [Sqids FAQ](https://sqids.org/faq) - official format guidance covering reversibility, non-negative numbers, alphabet/minimum-length limits and canonical validation.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `SqidDecode`. Empty input, a character outside the alphabet, or a token that decodes to zero or multiple numbers causes `DecodeSingle` to raise; there is no invalid-token sentinel.
+
 <small>Created 2026-07-15</small>

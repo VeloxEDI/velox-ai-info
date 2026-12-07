@@ -45,4 +45,8 @@ Never include secrets in diagnostic/custom headers unless the recipient and rete
 - [Indy upstream: `TIdMessage.AddHeader`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - direct list append implementation.
 - [RFC 5322 section 2.2](https://www.rfc-editor.org/rfc/rfc5322.html#section-2.2) - header-field structure and field ordering.
 
+### Additional AI Info
+
+Use `Message.AddHeader` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

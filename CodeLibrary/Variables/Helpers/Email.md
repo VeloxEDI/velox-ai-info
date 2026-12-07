@@ -37,4 +37,8 @@ Read or update the email supplied to the current script. Check that `Email` has 
 
 Velox manages the message. Use `MessageParts` to inspect its parts when you need an attachment or a particular message body. See [TIdMessage](../../Classes/Mail/TIdMessage.md) for the available methods and properties.
 
+### Additional AI Info
+
+Check which event supplied Email before modifying recipients or attachments. If the task is to verify delivery, trace the actual send and match the received message.
+
 <small>Created 2026-07-15</small>

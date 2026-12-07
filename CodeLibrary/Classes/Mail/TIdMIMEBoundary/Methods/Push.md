@@ -46,4 +46,8 @@ Insertion at index zero shifts existing entries, making the operation O(depth).
 
 - [RFC 2046 section 5.1.1](https://www.rfc-editor.org/rfc/rfc2046.html#section-5.1.1) - multipart boundary parameter and delimiter rules.
 
+### Additional AI Info
+
+Generate `TIdMIMEBoundary.Push` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

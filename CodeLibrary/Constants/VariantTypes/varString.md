@@ -46,4 +46,8 @@ On the current Unicode Windows target, an ordinary script `String` Variant norma
 
 [`VarAsType`](../../Functions/Variant/VarAsType.md) can request the base tag for a supported conversion, but do so only with a governed encoding. [`VarType`](../../Functions/Variant/VarType.md) performs no decoding.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varString`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

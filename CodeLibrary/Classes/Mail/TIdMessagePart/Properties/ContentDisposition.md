@@ -48,4 +48,8 @@ No disposition-token, filename, path or extension validation occurs. FileName is
 - [Indy upstream: `TIdMessagePart.SetContentDisposition`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - exact extraction/stale-field behavior.
 - [RFC 2183](https://www.rfc-editor.org/rfc/rfc2183.html) - Content-Disposition and filename parameters.
 
+### Additional AI Info
+
+Bind `ContentDisposition` to the `TIdMessagePart` instance used by the surrounding operation. The Code Library also has `ContentDisposition` on `TIdMessage`, `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

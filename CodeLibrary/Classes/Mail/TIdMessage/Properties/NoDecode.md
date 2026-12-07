@@ -54,4 +54,8 @@ Combining NoDecode with [`NoEncode`](NoEncode.md) can be useful for a mostly raw
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - default and retained property lifetime.
 - [RFC 2045, transfer encodings](https://www.rfc-editor.org/rfc/rfc2045#section-6) - encodings deliberately left undecoded by this mode.
 
+### Additional AI Info
+
+Use `Msg.NoDecode` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

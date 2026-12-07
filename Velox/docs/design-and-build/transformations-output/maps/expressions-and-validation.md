@@ -30,3 +30,7 @@ Execution creates/synchronises data sources, runs start/view/field events, maps 
 Compile every event, then test zero/one/many records, every conditional branch, null/empty values, minimum/maximum numbers/dates/text, master/detail repetitions, invalid input and a forced destination failure. Compare record counts and persisted output with the source contract. If a formula intentionally skips or changes a record, make that result visible in logs or reconciliation evidence.
 
 See [scripting concepts](../../scripting-code-library/scripting-concepts.md) and [Map runtime](runtime-and-troubleshooting.md).
+
+## Additional AI Info
+
+Before supplying an expression, identify the destination view, field and event. A field event can assign a Boolean as field data. A record event can use a Boolean to keep or cancel the record. Test one row that should pass and one that should be excluded, and compare the resulting fields and row count.

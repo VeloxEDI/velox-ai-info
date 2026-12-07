@@ -45,4 +45,8 @@ Surrogate pairs are copied as code units, and unpaired-surrogate handling follow
 - [`StringToStreamUTF16BE`](../../../../Functions/Conversion/StringToStreamUTF16BE.md) and [`StreamToStringUTF16BE`](../../../../Functions/Conversion/StreamToStringUTF16BE.md) document the same explicit big-endian terminals.
 - [`ContentAsUTF16`](ContentAsUTF16.md) selects little-endian byte order; [`ContentAsString`](ContentAsString.md) can select byte order from a supported BOM on read.
 
+### Additional AI Info
+
+Use `Http.ContentAsUTF16BE` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `ContentAsUTF16BE` on `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

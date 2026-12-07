@@ -52,3 +52,7 @@ Both operands of a set operation must be the same set type. Set assignment copie
 - Test flags individually when semantics are independent. Equality with a one-member constructor rejects any additional flags.
 - An empty set means no selected flags/options; it is not Null and carries no unknown state by itself.
 - Character sets are limited to the 8-bit public `Char` domain even though the current script `String` is Unicode.
+
+## Additional AI Info
+
+Find the element type for the set and use its named members. Check an empty set and one containing two members before relying on a filter that combines options.

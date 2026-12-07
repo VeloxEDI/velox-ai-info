@@ -36,3 +36,7 @@ Only registered declarations are callable. Variant coercion, locale-sensitive co
 - **Scripting Guide > Functions** — how to read and call registered declarations.
 - **Types** — parameter and return types used by functions.
 - **Classes** — methods called through an object rather than as global routines.
+
+## Additional AI Info
+
+For two similarly named operations, check parameter order and the observable outcome. For example, [TaxAmount](Functions/Accounting/TaxAmount.md) supplies the tax field and [TaxInclusive](Functions/Accounting/TaxInclusive.md) supplies the gross total.

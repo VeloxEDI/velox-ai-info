@@ -66,4 +66,8 @@ For ordinary finite input it has no external side effects and no Velox-specific 
 - [`Cos`](Cos.md) returns the cosine of a radian angle.
 - [`Pi`](Pi.md) supplies the circle constant used for angle conversion.
 
+### Additional AI Info
+
+When choosing a companion entry for `Sin`, consider [Cos](Cos.md) — returns the cosine of an Extended angle expressed in radians.
+
 <small>Created 2026-07-15</small>

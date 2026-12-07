@@ -75,4 +75,8 @@ Its shared span helper compares the two raw floating-point values, subtracts the
 - [`MilliSecondsBetween`](MilliSecondsBetween.md) uses timestamp-normalised millisecond arithmetic.
 - [`MinuteSpan`](MinuteSpan.md) applies the same raw span model at minute scale.
 
+### Additional AI Info
+
+When the destination expects a whole-unit count, compare `MilliSecondSpan` with [MilliSecondsBetween](MilliSecondsBetween.md). Use a partial-unit interval to expose the difference.
+
 <small>Created 2026-07-15</small>

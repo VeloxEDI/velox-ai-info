@@ -52,4 +52,8 @@ Mapping-code matching in memory is case-insensitive. Database matching follows t
 
 All operations use the host's system connection and execute in the calling script thread. SQL values are quoted by Velox's `SafeSQL`, which removes NUL characters and doubles apostrophes, but database field lengths and collation still apply.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxMappingItem` value, check the declarations for [TvxMappingList.Map](TvxMappingList/Properties/Map.md).
+
 <small>Created 2026-07-15</small>

@@ -35,4 +35,8 @@ Use `DiscountAmount` to fill the discount field on an invoice line. Pass the pri
 
 To get the price after discount, use [Discounted](Discounted.md). The result is unrounded. Apply the rounding rule required by the destination field.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aValue`, `aDiscPC` when checking `DiscountAmount`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

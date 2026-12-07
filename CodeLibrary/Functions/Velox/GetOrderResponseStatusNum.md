@@ -67,4 +67,8 @@ The source compares the input with each literal using `SameText`, in table order
 
 - [`GetOrderResponseStatusCode`](GetOrderResponseStatusCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetOrderResponseStatusNum` inside another operation, see the example for [Order_Response_Changed_String](../../Constants/Velox/Order_Response_Changed_String.md).
+
 <small>Created 2026-07-15</small>

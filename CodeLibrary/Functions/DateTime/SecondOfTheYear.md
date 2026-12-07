@@ -72,4 +72,8 @@ Velox returns `SecondOf(AValue) + MinuteOfTheYear(AValue) * 60`; the delegated c
 - [`StartOfTheYear`](StartOfTheYear.md) returns 1 January midnight.
 - [`MilliSecondOfTheYear`](MilliSecondOfTheYear.md) includes milliseconds.
 
+### Additional AI Info
+
+Before mapping `SecondOfTheYear`, establish which period the receiver counts from. Compare [SecondOf](SecondOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

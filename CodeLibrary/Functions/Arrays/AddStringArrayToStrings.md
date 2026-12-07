@@ -89,4 +89,8 @@ The caller remains responsible for the target list's lifetime. Velox uses this h
 - [`StringsToArray`](StringsToArray.md) — copies values in the opposite direction into a new array.
 - [`SetArrayLength`](SetArrayLength.md) — creates or resizes the source dynamic array.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `AddStringArrayToStrings`. If an `Add` operation fails part way through, elements already appended remain in the list. The active `finally` block still calls `EndUpdate`; there is no rollback.
+
 <small>Created 2026-07-15</small>

@@ -51,4 +51,8 @@ Requests use the Velox process’s network access. Select a trusted destination 
 - [RFC 9110 section 9.2.2: Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)
 
+### Additional AI Info
+
+Use the HTTP client for the outbound call and read the status from its response before consuming the content. An HTTP error body can contain valid JSON. Parsing it successfully does not show that the requested operation succeeded.
+
 <small>Created 2026-07-15</small>

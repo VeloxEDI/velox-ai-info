@@ -45,4 +45,8 @@ Header folding is unrelated to HTTP response parsing, body encoding or UI line w
 - [RFC 9112 section 5.2: Obsolete line folding](https://www.rfc-editor.org/rfc/rfc9112#section-5.2)
 - [RFC 9110 section 5.5: Field values](https://www.rfc-editor.org/rfc/rfc9110#section-5.5)
 
+### Additional AI Info
+
+Use `Http.HeaderFoldLength` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

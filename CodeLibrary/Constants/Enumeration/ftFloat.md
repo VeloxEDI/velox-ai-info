@@ -37,4 +37,8 @@ end;
 
 Use tolerance/domain-aware comparison and an explicit invariant serialization format. Do not use Float for currency, exact decimal identifiers or values requiring preserved database DECIMAL scale. Null and provider conversion/overflow behavior remain independent.
 
+### Additional AI Info
+
+When generating a field definition, select `ftFloat` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

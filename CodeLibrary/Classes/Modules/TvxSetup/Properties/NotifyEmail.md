@@ -41,4 +41,8 @@ This property is not the general default recipient copied by a new low-level ema
 
 Tags can dynamically redirect messages and disclose operational data. Validate the expanded address/list syntax and restrict untrusted values. A direct assignment changes shared in-memory setup for later lookups but does not update already-captured recipients or prove delivery.
 
+### Additional AI Info
+
+Use `Setup.NotifyEmail` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md). The Code Library also has `NotifyEmail` on `TvxActionMan`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

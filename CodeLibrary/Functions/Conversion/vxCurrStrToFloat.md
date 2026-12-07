@@ -88,4 +88,8 @@ The call allocates a filtered string and a local format-settings record but chan
 - [`vxTryStrToFloat`](vxTryStrToFloat.md) reports conversion failure without raising.
 - [`vxStrToCurr`](vxStrToCurr.md) returns fixed-point `Currency` but does not accept currency symbols or grouping separators.
 
+### Additional AI Info
+
+When choosing a companion entry for `vxCurrStrToFloat`, consider [vxTryStrToFloat](vxTryStrToFloat.md) — attempts a system-locale Extended conversion and reports whether the output value is valid.
+
 <small>Created 2026-07-15</small>

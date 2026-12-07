@@ -57,4 +57,8 @@ Delimited output bypasses the alignment case entirely, so this quirk applies onl
 - UI consumers can account for font metrics, control padding and bidirectional layout; the enum alone does not define those policies.
 - `TField.Alignment` is primarily display metadata. Velox additionally reuses it as fixed-width serialization metadata, with the incomplete behavior above.
 
+### Additional AI Info
+
+When choosing a companion entry for `taCenter`, consider [taLeftJustify](taLeftJustify.md) — selects left-aligned TAlignment rendering and Velox right-padding or trailing truncation for fixed-width fields.
+
 <small>Created 2026-07-15</small>

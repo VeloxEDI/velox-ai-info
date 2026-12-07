@@ -41,3 +41,7 @@ Stream procedures mutate caller-owned streams and can change their content and p
 Existence, uniqueness and lock checks are snapshots. Another process can change the path before the next operation. Write-to-final-name, copy, move and delete calls can partially succeed or fail for sharing, permission, disk, network and antivirus reasons. Some wrappers return a Boolean, some raise, and some current adapters suppress failures or are unsafe to call; the selected child page gives the real contract.
 
 Do not assume filesystem effects roll back when a mapping or database transaction fails. Design idempotent retries and use staging/atomic replacement where the receiving system supports it.
+
+## Additional AI Info
+
+Start with the intended change to the file: create, replace, append or read. For a text file, check the encoding, destination folder and existing-content behaviour before choosing the function.

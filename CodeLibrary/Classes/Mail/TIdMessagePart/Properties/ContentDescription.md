@@ -48,4 +48,8 @@ Native part `Assign` copies the complete Headers list, including this value.
 - [Indy upstream: `TIdMessagePart.GetContentDescription`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - exact header mapping.
 - [RFC 2045 section 8](https://www.rfc-editor.org/rfc/rfc2045.html#section-8) - Content-Description field.
 
+### Additional AI Info
+
+Bind `ContentDescription` to the `TIdMessagePart` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

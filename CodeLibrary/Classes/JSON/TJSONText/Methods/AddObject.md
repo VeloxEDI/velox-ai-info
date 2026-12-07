@@ -49,4 +49,8 @@ Deleting the field/array entry, erasing or reloading the parent, or freeing the 
 
 - [RFC 8259 section 4: Objects](https://www.rfc-editor.org/rfc/rfc8259#section-4)
 
+### Additional AI Info
+
+Resolve `AddObject` on `TJSONText` before selecting the arguments and return type. The Code Library also has `AddObject` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

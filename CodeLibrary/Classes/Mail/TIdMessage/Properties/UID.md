@@ -58,4 +58,8 @@ Treat incoming UID text as untrusted protocol data when logging or building comm
 - [Indy upstream: `TIdIMAP4`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdIMAP4.pas) - UID parsing and assignment during retrieval.
 - [RFC 3501 section 2.3.1.1](https://www.rfc-editor.org/rfc/rfc3501.html#section-2.3.1.1) - UID uniqueness, persistence and UIDVALIDITY rules implemented by this Indy generation.
 
+### Additional AI Info
+
+Use `Msg.UID` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

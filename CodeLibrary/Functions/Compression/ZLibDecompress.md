@@ -77,4 +77,8 @@ Apply an expected maximum expanded size before accepting external compressed dat
 - [`ZLibDecompressString`](ZLibDecompressString.md) decodes the expanded bytes as UTF-16LE.
 - [`GZipDecompress`](GZipDecompress.md) expects gzip and has different empty/truncated behaviour.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `ZLibDecompress`. Empty input raises `EZDecompressionError` with a zlib buffer-error message; it does not return empty bytes.
+
 <small>Created 2026-07-15</small>

@@ -77,4 +77,8 @@ Changing `DisplayFormat` affects presentation only and sends an active dataset-c
 - Locale-sensitive strings are unsuitable as stable integration interchange. Prefer typed mapping or explicit invariant conversion.
 - Conversion rounds the TDateTime value to milliseconds, and provider/database storage can reduce precision further.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `TTimeField`. Null and midnight both read as zero through Value; preserve `IsNull` or Variant Null.
+
 <small>Created 2026-07-15</small>

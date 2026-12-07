@@ -72,4 +72,8 @@ On the first *different* value it frees the normal owned Query and permanently s
 
 Reading has no immediate side effect. First different assignment frees an object and changes ownership mode; every different assignment changes the shared dataset behind the DataSource/pipeline.
 
+### Additional AI Info
+
+Use `Dataview.Query` with the `TdaSQLQueryDataView` receiver illustrated here. The example accesses it through [Dataview](../../../../Variables/Data/Dataview.md). The Code Library also has `Query` on `TdaCDSQueryDataView`, `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

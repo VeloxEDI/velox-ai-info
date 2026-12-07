@@ -76,4 +76,8 @@ The shared record has no lock; concurrent or re-entrant calls can skip entries, 
 
 - [Microsoft Learn: `FindNextFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findnextfilew)
 
+### Additional AI Info
+
+Use `Files.Next` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md).
+
 <small>Created 2026-07-15</small>

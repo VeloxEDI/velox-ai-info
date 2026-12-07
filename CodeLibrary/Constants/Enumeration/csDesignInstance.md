@@ -37,4 +37,8 @@ It does not mean the component is the root of a Velox execution flow, module tre
 
 The read-only flag is a transient design-framework detail. Check membership by name and avoid persisting its ordinal/bit because enum extension could change a serialized numeric contract.
 
+### Additional AI Info
+
+When choosing a companion entry for `csDesignInstance`, consider [TComponentState](../../Types/Sets/TComponentState.md) — tComponentState reports the active loading, streaming, destruction and design-time flags of a component.
+
 <small>Created 2026-07-15</small>

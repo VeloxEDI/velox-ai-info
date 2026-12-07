@@ -56,4 +56,8 @@ The base class implementation returns `mptAttachment`, but exact `TIdMessagePart
 - [Indy upstream: `TIdMessagePart.PartType`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - base classification and counting consumer.
 - [Indy upstream: `TIdText.PartType`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdText.pas) - text override.
 
+### Additional AI Info
+
+Resolve `PartType` on `TIdMessagePart` before selecting the arguments and return type. Use [TIdMessagePartType](../../../../Types/Enumerations/TIdMessagePartType.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

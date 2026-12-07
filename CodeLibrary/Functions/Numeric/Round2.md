@@ -77,4 +77,8 @@ Result := (Trunc(x) + (Trunc(Frac(x) * 10) div 6)) / Nominator;
 - [`Round2Up`](Round2Up.md) uses textual midpoint-away-from-zero logic.
 - [`RoundAs`](RoundAs.md) selects among these named algorithms.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `Round2`. If `x` cannot be converted by `Trunc` to `Int64`, a floating invalid-operation error propagates.
+
 <small>Created 2026-07-15</small>

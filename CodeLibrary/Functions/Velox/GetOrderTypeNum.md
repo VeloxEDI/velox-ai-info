@@ -68,4 +68,8 @@ The source compares the input with each literal using `SameText`, in table order
 
 - [`GetOrderTypeCode`](GetOrderTypeCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetOrderTypeNum` inside another operation, see the example for [Type_SalesOrder_String](../../Constants/Velox/Type_SalesOrder_String.md).
+
 <small>Created 2026-07-15</small>

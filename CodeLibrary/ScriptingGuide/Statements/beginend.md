@@ -67,3 +67,7 @@ The nested block is legal but unnecessary here; it demonstrates that its stateme
 - `if` and `if..else` — use a compound block when a branch must execute several statements.
 - `for loop`, `while loop` and `repeat loop` — blocks define a multi-statement loop body.
 - `try..except` and `try..finally` — these statements use block-like regions but also install runtime exception handling.
+
+## Additional AI Info
+
+When adding a second statement to a conditional or loop, check which begin/end pair owns it. Test the path that skips the group.

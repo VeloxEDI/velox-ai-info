@@ -43,4 +43,8 @@ The base getter returns `DataPipelines[0].BOF`; both shipped descendants overrid
 
 Reading requires a valid created view/pipeline/dataset lifecycle.
 
+### Additional AI Info
+
+Use `View.BOF` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

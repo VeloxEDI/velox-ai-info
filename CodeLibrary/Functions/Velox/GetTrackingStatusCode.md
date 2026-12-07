@@ -62,4 +62,8 @@ A recognized branch returns its fixed counterpart; the fallback returns `Null`.
 
 - [`GetTrackingStatusNum`](GetTrackingStatusNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetTrackingStatusCode` inside another operation, see the example for [Tracking_Updated](../../Constants/Velox/Tracking_Updated.md).
+
 <small>Created 2026-07-15</small>

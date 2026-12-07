@@ -72,4 +72,8 @@ Use this pair only for an interface that explicitly adopts Velox UTF-16LE string
 - [`GZipCompress`](GZipCompress.md) accepts arbitrary bytes.
 - [`ZLibCompressString`](ZLibCompressString.md) uses the same text encoding with a zlib wrapper.
 
+### Additional AI Info
+
+For a worked use of `GZipCompressString` inside another operation, see the example for [GZipDecompress](GZipDecompress.md).
+
 <small>Created 2026-07-15</small>

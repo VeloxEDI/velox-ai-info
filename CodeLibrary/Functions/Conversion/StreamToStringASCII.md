@@ -81,4 +81,8 @@ Changes `M.Position`; does not change bytes, size or ownership.
 - [`StreamToStringUTF8`](StreamToStringUTF8.md) decodes UTF-8.
 - [`StreamToString`](StreamToString.md) performs BOM detection with ANSI fallback.
 
+### Additional AI Info
+
+When choosing a companion entry for `StreamToStringASCII`, consider [StringToStreamASCII](StringToStreamASCII.md) — stringToStreamASCII encodes a string with Velox's ASCII encoding into a supplied stream from position zero.
+
 <small>Created 2026-07-15</small>

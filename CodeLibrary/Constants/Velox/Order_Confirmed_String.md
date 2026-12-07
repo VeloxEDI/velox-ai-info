@@ -76,4 +76,8 @@ Use the constant's exact casing for canonical output even though reverse convers
 - [`GetOrderStatusNum`](../../Functions/Velox/GetOrderStatusNum.md) performs text-to-number conversion.
 - [`GetOrderStatusCode`](../../Functions/Velox/GetOrderStatusCode.md) returns canonical text.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use [Order_Confirmed](Order_Confirmed.md) for the numeric key and `Order_Confirmed_String` for the text value. Match the field to `Order_Status.Description` for row `4`.
+
 <small>Created 2026-07-15</small>

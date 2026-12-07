@@ -49,4 +49,8 @@ Filtering, indexes, inserts/deletes and refresh/reopen can change numbering. `Tv
 
 [`RecordCount`](RecordCount.md) gives descendant count metadata. [`MoveBy`](../Methods/MoveBy.md) is relative navigation.
 
+### Additional AI Info
+
+Use `Data.RecNo` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

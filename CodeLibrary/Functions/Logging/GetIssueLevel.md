@@ -86,4 +86,8 @@ Avoid repeated calls for the same issue inside high-volume row loops when the re
 - [`InvoiceLineIssue`](InvoiceLineIssue.md) is intended to call the same lookup for a line issue but currently has a runtime registration defect.
 - [`TvxLogStatusType`](../../Types/Enumerations/TvxLogStatusType.md) defines the native status ordering represented by the common values.
 
+### Additional AI Info
+
+For a worked use of `GetIssueLevel` inside another operation, see the example for [I1000](../../Constants/Velox/I1000.md).
+
 <small>Created 2026-07-15</small>

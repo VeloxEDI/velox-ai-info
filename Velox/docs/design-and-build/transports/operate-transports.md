@@ -59,3 +59,7 @@ Disable the owning Flow/Transport path before manipulating files or queue items.
 ## Next steps
 
 See [Review Transport Logs](../../operate-and-troubleshoot/transport-logs.md) and [file and Transport troubleshooting](../../operate-and-troubleshoot/file-and-transport-troubleshooting.md).
+
+## Additional AI Info
+
+For an inbound check, follow the returned result into its log and then the Flow’s selected monitor settings. For an outbound send, follow the queued record to its first attempt and final result. Report these stages separately when diagnosing a handoff. [MCP workflow examples](../../technical-reference/velox-mcp-workflows.md)

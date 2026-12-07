@@ -44,4 +44,8 @@ Reading null returns `0.0`. A non-null read calls locale-sensitive `StrToFloat(A
 
 Use the alias that makes the surrounding Velox configuration clearest, but do not treat the two names as distinct representations or conversion policies. Use [`AsFloat0`](AsFloat0.md) for the separate default-on-read behavior, and inspect [`IsNull`](IsNull.md) to preserve null-versus-zero meaning.
 
+### Additional AI Info
+
+Bind `AsFloat` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsFloat` on `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

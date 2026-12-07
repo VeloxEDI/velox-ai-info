@@ -88,4 +88,8 @@ Customer/supplier and sales/purchase naming expresses Velox's transaction vocabu
 - [`GetOrderTypeNumForInvoiceType`](../../Functions/Velox/GetOrderTypeNumForInvoiceType.md) returns the corresponding sales/purchase order number.
 - [`GetOrderTypeForInvoiceType`](../../Functions/Velox/GetOrderTypeForInvoiceType.md) returns the corresponding sales/purchase order text.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use [Type_CustomerCredit](Type_CustomerCredit.md) for the numeric key and `Type_CustomerCredit_String` for the text value. Match the field to `Invoice_Type.Num; Invoice_Hdr.TypeNum`.
+
 <small>Created 2026-07-15</small>

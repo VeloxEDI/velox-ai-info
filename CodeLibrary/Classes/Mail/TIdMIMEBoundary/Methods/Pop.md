@@ -43,4 +43,8 @@ Independent count checks make the method tolerant of partially desynchronized li
 
 Deleting index zero shifts every remaining string and is O(depth).
 
+### Additional AI Info
+
+Generate `TIdMIMEBoundary.Pop` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

@@ -79,4 +79,8 @@ Delete operations change the in-memory dataset and can post a pending edit, fire
 
 Prefer named fields and business keys. Treat cursor position as transient, use BOF and EOF together for an empty cursor test, and let the owning Velox process control activation, updates and transactions.
 
+### Additional AI Info
+
+Identify which action dataset the script uses and which step populated it. Check Active and the required row or field before reading from it. To find where a script receives or passes a `TvxClientDataSet` value, check the declarations for [GetData](../../Functions/Data/GetData.md), [GetConfig](../../Functions/Data/GetConfig.md).
+
 <small>Created 2026-07-15</small>

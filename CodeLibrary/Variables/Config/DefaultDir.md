@@ -50,4 +50,8 @@ Use the named [`AppDataScriptPath`](AppDataScriptPath.md), [`AppDataFilePath`](A
 
 The Setup setter ensures a non-empty configured value has a trailing path delimiter; an empty value stays empty. The constant itself does not check the directory, create it, resolve a relative path or grant access. Appending a filename to an empty value produces a path relative to the process current directory, which is usually undesirable—validate that `DefaultDir <> ''` when configuration requires an absolute base.
 
+### Additional AI Info
+
+Resolve `DefaultDir` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>

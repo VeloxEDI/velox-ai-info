@@ -70,4 +70,8 @@ The source first evaluates `aPartyType = Null`, then uses a `case` over the list
 
 - [`GetPartyTypeNum`](GetPartyTypeNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetPartyTypeCode` inside another operation, see the example for [Type_Agent](../../Constants/Velox/Type_Agent.md).
+
 <small>Created 2026-07-15</small>

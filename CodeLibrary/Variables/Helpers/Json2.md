@@ -36,4 +36,8 @@ Use a second JSON object when a script works with two messages at the same time.
 
 The action owns `Json2`. Later scripts in the same action can read its current properties. Load a fresh object when you start a different task. See [TJSONObject](../../Classes/JSON/TJSONObject.md) for the available methods and properties.
 
+### Additional AI Info
+
+When comparing two messages, keep the first in [Json](Json.md) and load the second into Json2. Name the two source messages in the script comments so a later edit cannot silently reverse the comparison.
+
 <small>Created 2026-07-15</small>

@@ -60,4 +60,8 @@ Velox owns the current File Connection. Do not free it in the script.
 - [`Source`](Source.md) and [`Dest`](Dest.md) expose data definitions rather than this injected connection.
 - [`DBCon`](DBCon.md) derives its result from Source's first database-connection link.
 
+### Additional AI Info
+
+When choosing a companion entry for `FileCon`, consider [Source](Source.md) — provides the current source file or database definition for the script context.
+
 <small>Created 2026-07-15</small>

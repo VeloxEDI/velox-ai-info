@@ -74,3 +74,7 @@ For an update, start from the complete current module text. Preserve unrelated f
 Clients that support MCP resources can also discover the server status, recent diagnostic messages and a log-level resource template when **Expose diagnostics resources** is enabled. These describe the MCP process. Use the execution and Transport log tools above for customer integration outcomes.
 
 `start_service`, `stop_service` and `restart_service` control the selected processing or API service. Starting processing can run configured work. A restart of the shared `VeloxMCPService`, where supported, requires `test_mode: false` and disconnects clients. Its acknowledgement means the restart was scheduled. Reconnect, read its status and compare the process ID with the one observed beforehand. The conditional `close` tool ends a client-launched stdio process when its input is a supported pipe.
+
+## Additional AI Info
+
+Use the tool schema advertised by the connected instance. For a new configuration note the revision sentinel is `missing`. For a new module FID it is `absent`. When editing an existing object, pass the revision returned for that object and environment. If it has changed, reread it before reconciling the requested edit.

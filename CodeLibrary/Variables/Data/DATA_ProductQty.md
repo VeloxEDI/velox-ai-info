@@ -79,4 +79,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`DATA_Product`](DATA_Product.md) is the independent product-master dataset.
 - [`DATA_Location`](DATA_Location.md) is commonly used for location Party data.
 
+### Additional AI Info
+
+The worked record uses `ProductNum`, `PartyNum`, `Qty`. Before generating the same field access on `DATA_ProductQty`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

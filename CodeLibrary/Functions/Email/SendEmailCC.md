@@ -134,4 +134,8 @@ The attached connection intercept also assembles sent/received protocol text in 
 - [`SendEmailTo`](SendEmailTo.md) calls this function with blank CC, BCC and sender values so General Setup supplies the sender.
 - [`IsEmailValid`](IsEmailValid.md) applies a narrow syntax pattern; this function does not call it automatically.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aTo`, `aCC`, `aBCC`, `aFrom`, `aFromName`, `aSubject`, `aMessageHTML` when checking `SendEmailCC`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

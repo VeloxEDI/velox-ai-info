@@ -64,4 +64,8 @@ Allocates an object and can mutate the owner's component list, run validation an
 - [`DestroyComponents`](DestroyComponents.md) is the owner's destructive child cleanup.
 - [`TObject.Free`](../../TObject/Methods/Free.md) explains caller cleanup.
 
+### Additional AI Info
+
+Use the constructor declared for `TComponent` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+
 <small>Created 2026-07-15</small>

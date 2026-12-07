@@ -82,4 +82,8 @@ It converts a fixed identifier only and does not create or classify a live trans
 - [`GetSourceNum`](../../Functions/Velox/GetSourceNum.md) converts recognised text to a source number.
 - [`IsSourceInternal`](../../Functions/Velox/IsSourceInternal.md) and [`IsSourcePartner`](../../Functions/Velox/IsSourcePartner.md) apply the current internal/partner branch rule.
 
+### Additional AI Info
+
+When binding the source classification, check whether the destination expects a number or text. Use `Source_Web` for the numeric key and [Source_Web_String](Source_Web_String.md) for the text value. Match the field to `Source.Num` / `Source.Description`.
+
 <small>Created 2026-07-15</small>

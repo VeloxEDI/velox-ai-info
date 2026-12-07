@@ -96,4 +96,8 @@ Use `meDefault` when the final part collection is known before output and Indy's
 - [RFC 2046, MIME media types](https://www.rfc-editor.org/rfc/rfc2046.html)
 - [Indy `IdMessage.pas` upstream source](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - compatibility reference; Velox's compiled modified source is authoritative.
 
+### Additional AI Info
+
+Choose `meDefault` by the meaning of its [TIdMessageEncoding](../../Types/Enumerations/TIdMessageEncoding.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TIdMessage.Encoding](../../Classes/Mail/TIdMessage/Properties/Encoding.md).
+
 <small>Created 2026-07-15</small>

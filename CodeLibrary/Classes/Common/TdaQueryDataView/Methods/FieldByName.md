@@ -43,4 +43,8 @@ The hidden base returns nil. Both visible descendants call `FQuery.Fields.FieldB
 
 The default [`Fields`](../Properties/Fields.md) property first resolves an alias and then calls this method. Lookup is case-insensitive in the underlying field dictionary, but callers should preserve configured spelling for clarity.
 
+### Additional AI Info
+
+Use `View.FieldByName` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). The Code Library also has `FieldByName` on `TFields`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -37,4 +37,8 @@ Most Velox execution occurs at runtime, so this flag is normally absent. Its pre
 
 The flag propagates through component ownership relationships and can accompany `csAncestor`, `csInline` or `csDesignInstance`. Treat it as read-only context and test it with set membership.
 
+### Additional AI Info
+
+For a worked use of `csDesigning` inside another operation, see the example for [csDesignInstance](csDesignInstance.md).
+
 <small>Created 2026-07-15</small>

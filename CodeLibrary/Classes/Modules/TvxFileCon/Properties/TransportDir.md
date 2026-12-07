@@ -78,4 +78,8 @@ This staging move is separate from [`RecordFileForTransport`](../Methods/RecordF
 - [`DoMoveToTransport`](DoMoveToTransport.md) — one-shot staging latch.
 - [`TransportFiles`](TransportFiles.md) — separate mutable recorded-file list.
 
+### Additional AI Info
+
+Use `FileCon.TransportDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

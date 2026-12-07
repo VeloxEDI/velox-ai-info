@@ -41,4 +41,8 @@ Single's integer precision is limited to 24 binary significant bits, so consecut
 
 NaN/infinity are representation possibilities but may be rejected by JSON/database consumers or affected by process floating-point settings. Locale-sensitive text conversion is a separate concern.
 
+### Additional AI Info
+
+When choosing a companion entry for `Single`, consider [Double](Double.md) — stores an IEEE 754 binary64 approximate real value with about fifteen to sixteen significant decimal digits.
+
 <small>Created 2026-07-15</small>

@@ -35,4 +35,8 @@ Failed reads, including Null or nonconvertible text, propagate the Velox Variant
 
 The setter stores a `varDate` Variant directly. It bypasses Value validation and encryption. Both directions use raw `FValue`, so this alias is unsuitable for an encrypted variable whose normal stored representation is ciphertext.
 
+### Additional AI Info
+
+Bind `AsDateTime` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsDateTime` on `TJSONValue`, `TvxField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

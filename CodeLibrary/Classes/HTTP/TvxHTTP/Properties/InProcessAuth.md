@@ -52,4 +52,8 @@ Writing this property does not clear an existing authentication object. Set it b
 - [RFC 9110 section 11: HTTP authentication](https://www.rfc-editor.org/rfc/rfc9110#section-11)
 - [RFC 6750 section 3: Bearer-token error response](https://www.rfc-editor.org/rfc/rfc6750#section-3)
 
+### Additional AI Info
+
+Use `Http.InProcessAuth` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

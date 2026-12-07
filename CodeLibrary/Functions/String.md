@@ -39,3 +39,7 @@ Some helpers are length-aware and preserve embedded `#0`; others scan through `P
 Text helpers do not make content safe for its destination. [`SafeSQL`](String/SafeSQL.md) and [`SQLString`](String/SQLString.md) build lossy quoted literal fragments and are not substitutes for database parameters. URL encoding is not URL validation, and regex-shaped HTTP extraction is not authorization against SSRF or untrusted destinations.
 
 `StringToToken...` returns native `TStringList` objects that the caller must free; array-output procedures replace caller storage.
+
+## Additional AI Info
+
+For a text transformation, use sample input that exposes the difference between the candidate calls, such as whitespace at each end or a repeated delimiter. Preserve leading zeroes in business identifiers.

@@ -74,4 +74,8 @@ No persistent change. A search handle is opened and closed on success.
 - [`FileLocked`](FileLocked.md) tests a particular read/write open mode rather than an attribute.
 - [`FileExists`](FileExists.md) distinguishes files from directories but still returns a snapshot.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `FileIsReadOnly`. Missing paths, no wildcard match, malformed input, inaccessible storage and ordinary search errors all collapse to `False`.
+
 <small>Created 2026-07-15</small>

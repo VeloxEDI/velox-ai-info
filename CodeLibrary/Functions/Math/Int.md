@@ -74,4 +74,8 @@ The operation is pure. The wrapper performs no range check or exception translat
 - [`Abs`](Abs.md) removes a sign without removing a fraction.
 - [`Trunc`](../Numeric/Trunc.md) also rounds toward zero but returns an integer.
 
+### Additional AI Info
+
+When choosing a companion entry for `Int`, consider [Trunc](../Numeric/Trunc.md) — discards an Extended value's fraction toward zero and narrows the result to a 32-bit LongInt.
+
 <small>Created 2026-07-15</small>

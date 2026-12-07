@@ -48,4 +48,8 @@ This property is also unrelated to the separate read-only `IsEncoded` field on i
 - [Velox-modified Indy: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - upstream declaration and historical comments; the no-consumer finding is confirmed against Velox's complete current source tree.
 - [Indy upstream: `IdMessageClient.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - implemented parse/send switches (`NoDecode` and `NoEncode`).
 
+### Additional AI Info
+
+Use `Msg.IsEncoded` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md). The Code Library also has `IsEncoded` on `TIdMessagePart`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

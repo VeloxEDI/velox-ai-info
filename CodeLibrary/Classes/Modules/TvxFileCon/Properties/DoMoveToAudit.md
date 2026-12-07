@@ -54,4 +54,8 @@ The direct setter stores the Boolean without moving or validating anything. Rese
 - [`DoMoveToTransport`](DoMoveToTransport.md) and [`DoMoveToError`](DoMoveToError.md) — other routing latches.
 - [`CurrentFileName`](CurrentFileName.md) and [`ProcessAuditDir`](../Methods/ProcessAuditDir.md) — source/destination context.
 
+### Additional AI Info
+
+Use `FileCon.DoMoveToAudit` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

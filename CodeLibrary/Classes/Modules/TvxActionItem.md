@@ -73,4 +73,8 @@ The object is live and shared with its parent manager. Changes through one refer
 - [`TvxActionMan`](TvxActionMan.md) — owns the configured action-item collection.
 - [`Action`](../../Variables/Modules/Action.md) — supplies the current action manager to a script.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxActionItem` value, check the declarations for [TvxActionReport](TvxActionReport.md), [TvxActionMan.Actions](TvxActionMan/Properties/Actions.md).
+
 <small>Created 2026-07-15</small>

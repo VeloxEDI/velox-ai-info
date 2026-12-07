@@ -58,4 +58,8 @@ For reversible transport, choose a marker that cannot naturally occur in the dat
 - [`EncodeLineFeeds`](EncodeLineFeeds.md) replaces CRLF pairs only.
 - [`RemoveLineBreaks`](RemoveLineBreaks.md) removes CRLF and remaining LF.
 
+### Additional AI Info
+
+When choosing a companion entry for `EncodeLineBreaks`, consider [EncodeLineFeeds](EncodeLineFeeds.md) — replaces Windows CRLF pairs with an exact marker but, despite its name, leaves lone LF and lone CR characters unchanged.
+
 <small>Created 2026-07-15</small>

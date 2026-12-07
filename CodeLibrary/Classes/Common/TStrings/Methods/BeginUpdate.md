@@ -57,4 +57,8 @@ An exception entering update state occurs before the increment.
 
 [`EndUpdate`](EndUpdate.md) decrements the same unchecked counter. Bulk methods such as [`AddStrings`](AddStrings.md), [`Exchange`](Exchange.md) and [`Move`](Move.md) use this pair internally.
 
+### Additional AI Info
+
+Generate `TStrings.BeginUpdate` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

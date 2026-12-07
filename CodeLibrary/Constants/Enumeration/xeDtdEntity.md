@@ -47,4 +47,8 @@ The returned node is borrowed and remains valid only while its owning document a
 - [W3C XML entity declarations](https://www.w3.org/TR/xml/#sec-entity-decl)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)
 
+### Additional AI Info
+
+Choose `xeDtdEntity` by the meaning of its [TsdElementType](../../Types/Enumerations/TsdElementType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TXMLNode.ElementType](../../Classes/XML/TXMLNode/Methods/ElementType.md).
+
 <small>Created 2026-07-15</small>

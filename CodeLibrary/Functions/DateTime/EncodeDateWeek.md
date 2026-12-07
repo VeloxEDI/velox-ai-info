@@ -67,4 +67,8 @@ The implementation encodes 1 January of `AYear`, obtains its ISO weekday, then a
 - [`DecodeDateWeek`](DecodeDateWeek.md) converts a date back to ISO week fields.
 - [`DayOfTheWeek`](DayOfTheWeek.md) uses the same Monday-based weekday numbering.
 
+### Additional AI Info
+
+When invalid input is expected, look at [TryEncodeDateWeek](TryEncodeDateWeek.md) before choosing `EncodeDateWeek`. The Try form lets the caller branch on success.
+
 <small>Created 2026-07-15</small>

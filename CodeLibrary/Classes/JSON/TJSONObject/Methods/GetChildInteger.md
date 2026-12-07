@@ -43,4 +43,8 @@ A present Boolean converts to `1` or `0`. A present JSON number or String is con
 
 The method does not enforce a JSON integer node: a numeric String can succeed, while a Double such as `2.0` usually fails because its text contains a decimal point. Duplicate names resolve to the first physical field at each level.
 
+### Additional AI Info
+
+Resolve `GetChildInteger` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

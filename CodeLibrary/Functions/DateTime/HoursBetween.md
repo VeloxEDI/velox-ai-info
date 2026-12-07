@@ -70,4 +70,8 @@ The terminal subtracts those counts, takes the absolute value and divides by mil
 - [`HourSpan`](HourSpan.md) returns a fractional raw numeric span but has different pre-epoch behaviour.
 - [`DaysBetween`](DaysBetween.md) performs the equivalent whole-day calculation.
 
+### Additional AI Info
+
+For a partial unit, compare `HoursBetween` with [HourSpan](HourSpan.md) before mapping the result. Check a pair of timestamps less than one unit apart.
+
 <small>Created 2026-07-15</small>

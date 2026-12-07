@@ -36,4 +36,8 @@ Build a JSON object or read the properties of a JSON message. Use `LoadFromStrin
 
 The action owns `Json`. Later scripts in the same action can read its current properties. Load a fresh object when you start a different task. See [TJSONObject](../../Classes/JSON/TJSONObject.md) for the available methods and properties.
 
+### Additional AI Info
+
+If two events use this object, trace both the writer and the reader before adding a reset. To compare two JSON objects in the same action, load the second document into [Json2](Json2.md) so the first remains available.
+
 <small>Created 2026-07-15</small>

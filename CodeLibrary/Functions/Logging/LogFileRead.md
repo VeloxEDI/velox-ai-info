@@ -74,4 +74,8 @@ Repeated calls are not deduplicated. A recorded Read event is not proof that con
 - [`LogFileEvent`](LogFileEvent.md) has a shifted-enum defect for events after Write.
 - [`TvxFileEventType`](../../Types/Enumerations/TvxFileEventType.md) defines the script constants.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogFileRead`, consider [LogFileWrite](LogFileWrite.md) — queues a Write file-audit record for a path in the current flow log without creating or validating the file.
+
 <small>Created 2026-07-15</small>

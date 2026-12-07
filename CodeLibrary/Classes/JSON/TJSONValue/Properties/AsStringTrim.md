@@ -43,4 +43,8 @@ The writer trims the supplied String first, then calls the concrete virtual raw 
 
 Trimming is destructive when leading/trailing whitespace is data. Null, empty and all-trimmable text all read as blank, so inspect `IsNull` separately. Scalar parse failures and container replacement behavior remain type-specific; no rollback is added. The operation allocates trimmed text and, for containers, can also serialize or parse the complete tree.
 
+### Additional AI Info
+
+Bind `AsStringTrim` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsStringTrim` on `TvxField`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

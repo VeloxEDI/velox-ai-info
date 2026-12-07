@@ -74,4 +74,8 @@ end;
 
 - [RFC 9110 methods](https://www.rfc-editor.org/rfc/rfc9110.html#name-methods) - HTTP method semantics, safety and idempotency.
 
+### Additional AI Info
+
+For a real script declaration that uses `TvxHTTPMethod`, start with [TvxAPIRequest.HTTPMethod](../../Classes/HTTP/TvxAPIRequest/Properties/HTTPMethod.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

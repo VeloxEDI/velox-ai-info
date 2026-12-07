@@ -53,4 +53,8 @@ The first request initialises the local proxy, intercept and TLS handler as need
 
 Destruction releases the response and request streams, stored headers, locally created intercept/SSL objects, the per-client cookie manager, the Indy client and any OAuth authenticator. Do not free the log passed in `aLog` as part of the client cleanup.
 
+### Additional AI Info
+
+Use the constructor declared for `TvxHTTP` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+
 <small>Created 2026-07-15</small>

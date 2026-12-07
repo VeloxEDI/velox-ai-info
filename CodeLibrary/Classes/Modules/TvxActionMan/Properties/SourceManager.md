@@ -69,4 +69,8 @@ Velox owns the manager and its configured graph. Never free it or retain childre
 - [`Source`](../../../../Variables/Modules/Source.md) and [`Dest`](../../../../Variables/Modules/Dest.md) — current definition pointers.
 - [`Request`](Request.md) and [`Response`](Response.md) — propagated into configured definitions.
 
+### Additional AI Info
+
+Use `Action.SourceManager` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md).
+
 <small>Created 2026-07-15</small>

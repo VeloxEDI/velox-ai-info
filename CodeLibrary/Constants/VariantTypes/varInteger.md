@@ -41,4 +41,8 @@ Automation dispatch can also map some unsigned values to signed codes under host
 
 [`VarType`](../../Functions/Variant/VarType.md) only reads the code; mask away array/by-reference flags for base classification. Arithmetic can promote or change the resulting tag.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varInteger`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

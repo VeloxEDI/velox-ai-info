@@ -75,4 +75,8 @@ Avoid repeating it in a record-level loop when the name is stable—resolve once
 - [`GUIDToStringNoBraces`](../Guid/GUIDToStringNoBraces.md) renders the binary result for display or logging.
 - [`SQLString`](../String/SQLString.md) documents the lossy escaping applied to the name.
 
+### Additional AI Info
+
+For a worked use of `GetActionFID` inside another operation, see the example for [TvxActionMan.ExecuteFlow](../../Classes/Modules/TvxActionMan/Methods/ExecuteFlow.md).
+
 <small>Created 2026-07-15</small>

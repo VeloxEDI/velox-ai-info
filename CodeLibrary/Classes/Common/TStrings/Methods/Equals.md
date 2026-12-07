@@ -59,4 +59,8 @@ The comparison remains case-sensitive even when a `TStringList` is configured fo
 
 [`IndexOf`](IndexOf.md) uses the descendant's comparison policy instead. [`Count`](../Properties/Count.md) and [`Strings`](../Properties/Strings.md) are the only content considered here.
 
+### Additional AI Info
+
+Resolve `Equals` on `TStrings` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

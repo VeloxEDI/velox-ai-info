@@ -78,4 +78,8 @@ Parsing is lexical and does not require a real path.
 - [`ExtractFileDrive`](ExtractFileDrive.md) returns only the leading drive or UNC share.
 - [`IncludeTrailingPathDelimiter`](IncludeTrailingPathDelimiter.md) ensures a directory string ends in the platform delimiter.
 
+### Additional AI Info
+
+For a worked use of `ExtractFilePath` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
+
 <small>Created 2026-07-15</small>

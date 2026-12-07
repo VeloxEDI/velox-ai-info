@@ -48,4 +48,8 @@ This separation matters because native relationship saving can reuse a non-empty
 
 #### Official type reference
 
+### Additional AI Info
+
+Use `Target.FolderFID` with the `TvxModule` receiver illustrated here. The example obtains `Target` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

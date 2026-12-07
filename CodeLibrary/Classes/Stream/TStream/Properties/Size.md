@@ -52,4 +52,8 @@ Setter behavior is also descendant-specific:
 
 It keeps only bytes before the current cursor and cannot restore the discarded tail. File and memory mutation is immediate and nontransactional.
 
+### Additional AI Info
+
+Bind `Size` to the `TStream` instance used by the surrounding operation. The Code Library also has `Size` on `TBits`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

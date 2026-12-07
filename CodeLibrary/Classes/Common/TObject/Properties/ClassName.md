@@ -63,4 +63,8 @@ Read-only with no ownership or state change.
 - [`Create`](../Methods/Create.md) creates a bare object.
 - [`Free`](../Methods/Free.md) invalidates the reference and therefore this pseudo-property.
 
+### Additional AI Info
+
+Read `TObject.ClassName` from the current object. If a script needs to change it, trace the operation that produces the value. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

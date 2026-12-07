@@ -64,3 +64,7 @@ Stop repeating the test when an unexpected side effect appears. Keep the Flow ma
 ## Next steps
 
 After repeatable manual verification, review [execution policy](../flow-properties-and-execution-policy.md) and configure either a [schedule](schedules.md) or [file monitor](file-monitors.md). Keep the Flow inactive until its operational owner accepts the trigger and recovery procedure.
+
+## Additional AI Info
+
+For a timed-out manual run, look up the Flow FID in the selected environment before starting another run. If an execution is active, keep its execution and process identifiers. If a service did not answer, report the missing observation. A later retry could repeat an already completed file or database write. [Check a timed-out Flow](../../../technical-reference/velox-mcp-workflows.md#check-whether-a-timed-out-flow-is-still-running)

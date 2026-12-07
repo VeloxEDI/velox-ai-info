@@ -53,4 +53,8 @@ A `TvxLog` object returns itself. Changing parent or owner clears the cache. If 
 - [`TvxLog`](../../../Modules/TvxLog.md) documents the returned class.
 - [`LogSQLComment`](../../../Modules/TvxLog/Methods/LogSQLComment.md) writes a comment to the SQL log.
 
+### Additional AI Info
+
+Use `Data.Log` with the `TvxLogRelative` receiver illustrated here. The example obtains `Data` from [Source](../../../../Variables/Modules/Source.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

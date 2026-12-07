@@ -60,4 +60,8 @@ When the property is `False`, qualifying Body content is encoded/written as lite
 - [Indy upstream: `IdMessage.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - default/reset behavior.
 - [RFC 2046, multipart syntax](https://www.rfc-editor.org/rfc/rfc2046#section-5.1.1) - preamble versus body-part semantics.
 
+### Additional AI Info
+
+Use `Msg.ConvertPreamble` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

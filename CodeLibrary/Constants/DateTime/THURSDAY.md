@@ -37,4 +37,8 @@ SysUtils [`DayOfWeek`](../../Functions/DateTime/DayOfWeek.md) returns `5` for Th
 
 ISO week-numbering years use the week containing Thursday to determine week-year membership, but this constant alone does not calculate a week number or week-year. Use the documented Decode/WeekOf functions.
 
+### Additional AI Info
+
+Before comparing a weekday result with `THURSDAY`, check the numbering used by [DayOfWeek](../../Functions/DateTime/DayOfWeek.md) and [DayOfTheWeek](../../Functions/DateTime/DayOfTheWeek.md). Use a known Sunday and Monday to check the selected convention.
+
 <small>Created 2026-07-15</small>

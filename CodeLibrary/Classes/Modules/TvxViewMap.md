@@ -67,4 +67,8 @@ For example, description `Orders` becomes `M_ORDERS`. The code applies uppercase
 
 The object is owned by its map. Do not free it or retain it after execution/reload. Inherited mapping/event members remain documented at their declaring entries.
 
+### Additional AI Info
+
+When choosing a companion entry for `TvxViewMap`, consider [LineNo](TvxViewMap/Properties/LineNo.md) — gets or sets the view insertion line number that restarts before each non-reprocess view-processing loop.
+
 <small>Created 2026-07-15</small>

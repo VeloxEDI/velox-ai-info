@@ -52,4 +52,8 @@ It can allocate capacity and emits change notifications.
 
 [`InsertObject`](InsertObject.md) inserts a paired object. [`Add`](Add.md) is appropriate when order is descendant-controlled. [`Delete`](Delete.md) shifts later indexes down.
 
+### Additional AI Info
+
+Generate `TStrings.Insert` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

@@ -48,4 +48,8 @@ The property is independent of [`IsEncoded`](IsEncoded.md), which remains false 
 - [Indy upstream: `TIdMessagePart.SetContentTransfer`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - raw header mapping.
 - [RFC 2045 section 6](https://www.rfc-editor.org/rfc/rfc2045.html#section-6) - MIME transfer-encoding rules.
 
+### Additional AI Info
+
+Bind `ContentTransfer` to the `TIdMessagePart` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

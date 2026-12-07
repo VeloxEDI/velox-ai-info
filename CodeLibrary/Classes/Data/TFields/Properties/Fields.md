@@ -85,4 +85,8 @@ Second := FieldList[1];
 
 can make `First` and `Second` reference the same object positioned at element 1. The most recent indexed access controls both references. A setter first selects the destination offset through this same proxy. If its Source came from the same sparse collection, that selection also retargets Source before `Source.Value` is evaluated, so the apparent cross-element assignment can become a destination-to-itself copy. Read the source into a Variant scalar, select the destination, then assign that destination field's `AsVariant`; do not use field-object identity or the collection setter to copy between sparse elements.
 
+### Additional AI Info
+
+Bind `Fields` to the `TFields` instance used by the surrounding operation. Capture the starting value and read the same member after the change.
+
 <small>Created 2026-07-15</small>

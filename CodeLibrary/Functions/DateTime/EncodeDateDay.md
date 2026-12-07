@@ -65,4 +65,8 @@ It first validates the year and ordinal against `DaysInAYear`, constructs 1 Janu
 - [`DecodeDateDay`](DecodeDateDay.md) performs the inverse decomposition.
 - [`DayOfTheYear`](DayOfTheYear.md) extracts an ordinal from an existing value.
 
+### Additional AI Info
+
+When invalid input is expected, look at [TryEncodeDateDay](TryEncodeDateDay.md) before choosing `EncodeDateDay`. The Try form lets the caller branch on success.
+
 <small>Created 2026-07-15</small>

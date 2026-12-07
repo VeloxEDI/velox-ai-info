@@ -52,4 +52,8 @@ Indy's default SMTP envelope construction ignores ReplyTo: recipients come from 
 - [Indy upstream: `IdSMTPBase.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdSMTPBase.pas) - envelope fields that do not include ReplyTo.
 - [RFC 5322 section 3.6.2](https://www.rfc-editor.org/rfc/rfc5322#section-3.6.2) - Reply-To originator-field semantics.
 
+### Additional AI Info
+
+Use `Msg.ReplyTo` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

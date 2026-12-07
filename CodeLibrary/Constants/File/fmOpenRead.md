@@ -45,4 +45,8 @@ Use [`fmShareDenyNone`](fmShareDenyNone.md) only when concurrent writes are acce
 
 The file cursor starts at byte 0. The returned stream must be freed in `finally`. Opening and reading remain separate non-atomic steps: permissions, replacement, truncation by permitted writers, short reads and storage errors can still matter according to the chosen sharing policy.
 
+### Additional AI Info
+
+When opening a file with `fmOpenRead`, specify whether the task needs to create, read or update existing contents and whether another process needs access. Match both choices to the [stream constructor](../../Classes/Stream/TFileStream/Methods/Create.md).
+
 <small>Created 2026-07-15</small>

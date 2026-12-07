@@ -47,4 +47,8 @@ Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 - [RFC 9110 section 8.8.2: Last-Modified](https://www.rfc-editor.org/rfc/rfc9110#section-8.8.2)
 - [RFC 9110 section 13.1.3: If-Modified-Since](https://www.rfc-editor.org/rfc/rfc9110#section-13.1.3)
 
+### Additional AI Info
+
+Use `Response.LastModified` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md).
+
 <small>Created 2026-07-15</small>

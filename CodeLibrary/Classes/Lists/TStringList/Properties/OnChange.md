@@ -59,4 +59,8 @@ During inherited `BeginUpdate`/`EndUpdate`, element-level callbacks are suppress
 
 Handlers run on the same flow/thread and should be short. Mutating the same list in the callback can recursively trigger events and invalidate indexes/iteration. Do not free the sender, retain it beyond its owner, or assume thread safety. Set the property to nil before teardown when surrounding code can trigger late work; native destruction also clears event fields.
 
+### Additional AI Info
+
+Bind `OnChange` to the `TStringList` instance used by the surrounding operation. [Sql](../../../../Variables/Helpers/Sql.md) supplies a `TStringList` in its documented event context.
+
 <small>Created 2026-07-15</small>

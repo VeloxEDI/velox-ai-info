@@ -82,4 +82,8 @@ Mutates `M.Position`; no stream bytes or ownership change.
 - [`StreamToStringUTF8`](StreamToStringUTF8.md), [`StreamToStringUTF16`](StreamToStringUTF16.md) and [`StreamToStringUTF16BE`](StreamToStringUTF16BE.md) select fixed Unicode encodings.
 - [`StreamToBytes`](StreamToBytes.md) avoids text interpretation.
 
+### Additional AI Info
+
+When choosing a companion entry for `StreamToString`, consider [StreamToStringUTF8](StreamToStringUTF8.md) — reads an entire stream from the beginning and decodes it explicitly as UTF-8.
+
 <small>Created 2026-07-15</small>

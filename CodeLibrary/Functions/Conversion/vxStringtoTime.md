@@ -90,4 +90,8 @@ No persistent state is changed. The system locale, current local date and time o
 - [`vxStringtoDateTime`](vxStringtoDateTime.md) is the mask parser used after short-time-format conversion.
 - [`vxStringtoDateTimeValid`](vxStringtoDateTimeValid.md) exposes final encoder success for a caller-supplied mask.
 
+### Additional AI Info
+
+When choosing a companion entry for `vxStringtoTime`, consider [vxStringtoDateTime](vxStringtoDateTime.md) — parses date/time text against a supplied Velox format mask using system-locale names and settings.
+
 <small>Created 2026-07-15</small>

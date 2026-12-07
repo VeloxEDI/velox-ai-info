@@ -55,4 +55,8 @@ The prefix is always added, even if the input already begins with comment syntax
 - [`Clear`](Clear.md) — clears the SQL trace with the rest of the current log.
 - [`TvxLog`](../../TvxLog.md) — ownership and diagnostic lifecycle.
 
+### Additional AI Info
+
+Generate `TvxLog.LogSQLComment` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

@@ -107,4 +107,8 @@ The function catches, logs and translates none of these failures.
 - [GS1 General Specifications, release 26.0](https://ref.gs1.org/standards/genspecs/26.0.0/)
 - [ReportBuilder: Manual Encode 128](https://rbwiki.digital-metaphors.com/rcl/barcode/manual-encode-128/)
 
+### Additional AI Info
+
+Use distinguishable sample values for `aPackDate`, `aExpiryDate` when checking `EAN13toEAN128`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

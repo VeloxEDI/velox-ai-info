@@ -65,4 +65,8 @@ A successful write mutates the owner's live list but does not free, adopt or ren
 - [`Components`](Components.md) reads the owner list by position.
 - [`ComponentCount`](ComponentCount.md) defines its current size.
 
+### Additional AI Info
+
+Bind `ComponentIndex` to the `TComponent` instance used by the surrounding operation. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

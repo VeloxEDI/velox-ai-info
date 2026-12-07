@@ -54,4 +54,8 @@ For an ordinary collection, the getter returns the native ordered list count. Wh
 
 Reading Count has no data mutation, navigation, post or apply side effect. A retained/dangling collection reference is invalid and can fail. Count does not prove that a later field access is safe if another operation rebuilds the schema in between.
 
+### Additional AI Info
+
+Read `TFields.Count` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `Count` on `TIdMIMEBoundary`, `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

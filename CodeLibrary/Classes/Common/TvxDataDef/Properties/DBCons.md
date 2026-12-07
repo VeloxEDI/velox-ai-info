@@ -74,4 +74,8 @@ Reading the link is cheap, but subsequently reading its `DBCon` property may cre
 - [`StartTransaction`](../Methods/StartTransaction.md) visits these links in this order.
 - [`TvxDBLink`](../../../Modules/TvxDBLink.md) documents the returned type.
 
+### Additional AI Info
+
+Use `Data.DBCons` with the `TvxDataDef` receiver illustrated here. The example obtains `Data` from [Source](../../../../Variables/Modules/Source.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

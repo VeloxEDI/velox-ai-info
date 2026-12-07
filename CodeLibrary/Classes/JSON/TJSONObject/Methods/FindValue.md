@@ -46,4 +46,8 @@ The returned reference is borrowed. The object owns it; never free it separately
 
 Duplicate names are permitted. Only the first case-insensitive match is returned. Iterate [`ValueByIndex`](../Properties/ValueByIndex.md) when physical duplicates or exact spelling matter.
 
+### Additional AI Info
+
+Resolve `FindValue` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

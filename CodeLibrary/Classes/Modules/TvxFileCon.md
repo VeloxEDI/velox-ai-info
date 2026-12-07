@@ -72,4 +72,8 @@ Reset does not itself clear the deprecated `FileData`, `FileHash` or `TransportF
 - [`ProcessAuditDir`](TvxFileCon/Methods/ProcessAuditDir.md), [`ProcessIssueDir`](TvxFileCon/Methods/ProcessIssueDir.md), [`ProcessDuplicateDir`](TvxFileCon/Methods/ProcessDuplicateDir.md), [`ProcessErrorDir`](TvxFileCon/Methods/ProcessErrorDir.md), [`ProcessTransportDir`](TvxFileCon/Methods/ProcessTransportDir.md) and [`ProcessTempDir`](TvxFileCon/Methods/ProcessTempDir.md) — routed directories.
 - [`FileCon`](../../Variables/Modules/FileCon.md) — current scripting context accessor.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxFileCon` value, check the declarations for [FileCon](../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

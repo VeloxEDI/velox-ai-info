@@ -80,4 +80,8 @@ Only an epsilon equal to zero is replaced by magnitude-scaled default.
 - [`CompareValueEpsilon`](CompareValueEpsilon.md) returns a three-way result using this same equality test.
 - [`IsZeroEpsilon`](IsZeroEpsilon.md) compares one value with zero using an explicit tolerance.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `SameValueEpsilon`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

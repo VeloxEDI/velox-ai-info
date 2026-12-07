@@ -80,4 +80,8 @@ In Velox, exact 24:00:00.000 therefore raises.
 - [`RecodeDateTime`](RecodeDateTime.md) replaces any date or time field.
 - [`IsValidTime`](IsValidTime.md) has the documented 24:00 validation/encoding mismatch.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AHour`, `AMinute`, `ASecond`, `AMilliSecond` when checking `RecodeTime`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

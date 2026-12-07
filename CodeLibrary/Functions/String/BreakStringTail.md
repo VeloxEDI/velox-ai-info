@@ -62,4 +62,8 @@ The implementation uses literal, case-sensitive `Pos` and `Copy`. It does not in
 
 Use [`BreakString`](BreakString.md) when the no-match input should be returned through `Head` instead.
 
+### Additional AI Info
+
+Pass writable script variables for `Head` (`string`), `Tail` (`string`) when calling `BreakStringTail`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

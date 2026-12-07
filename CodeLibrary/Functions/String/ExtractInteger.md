@@ -63,4 +63,8 @@ The Velox terminal preallocates a result as long as the input, fills accepted ch
 
 - [`ExtractNumberString`](ExtractNumberString.md) also retains one dot and an optional first retained sign.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExtractInteger`, consider [ExtractNumberString](ExtractNumberString.md) — collects ASCII digits, the first dot and a sign accepted before any retained character, without guaranteeing a valid number.
+
 <small>Created 2026-07-15</small>

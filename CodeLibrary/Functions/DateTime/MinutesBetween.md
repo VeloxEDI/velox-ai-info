@@ -79,4 +79,8 @@ Invalid or non-finite input can raise during timestamp conversion.
 - [`MinuteSpan`](MinuteSpan.md) returns a fractional raw span.
 - [`MilliSecondsBetween`](MilliSecondsBetween.md) returns the underlying whole-millisecond distance.
 
+### Additional AI Info
+
+For a partial unit, compare `MinutesBetween` with [MinuteSpan](MinuteSpan.md) before mapping the result. Check a pair of timestamps less than one unit apart.
+
 <small>Created 2026-07-15</small>

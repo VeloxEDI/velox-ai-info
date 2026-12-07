@@ -52,4 +52,8 @@ The named field must convert successfully through `StringToGUID`. Malformed non-
 
 - [RFC 9562: UUIDs](https://www.rfc-editor.org/rfc/rfc9562)
 
+### Additional AI Info
+
+For `TJSONArray.FindObject`, supply writable variables for `aObject` (`TJSONObject`). Read these outputs after the call and check the Boolean result before using them.
+
 <small>Created 2026-07-20</small>

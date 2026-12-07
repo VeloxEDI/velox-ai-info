@@ -44,4 +44,8 @@ That history makes it an interoperability/internal tag, not a normal durable scr
 
 [`VarType`](../../Functions/Variant/VarType.md) can report the code without interpreting the payload. This page intentionally documents the current source conflict rather than repeating the older friendly label as guaranteed behavior.
 
+### Additional AI Info
+
+For an ordinary text field, look up varUString, varString or varOleStr according to the producer. A value tagged varStrArg needs its provider’s interpretation before conversion.
+
 <small>Created 2026-07-15</small>

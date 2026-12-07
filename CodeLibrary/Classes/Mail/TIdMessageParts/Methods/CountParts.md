@@ -45,4 +45,8 @@ Recount is non-transactional: counters are cleared before scanning. An invalid i
 
 - [Indy upstream: `TIdMessageParts.CountParts`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - exact reset/scan/classify loop.
 
+### Additional AI Info
+
+Generate `TIdMessageParts.CountParts` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

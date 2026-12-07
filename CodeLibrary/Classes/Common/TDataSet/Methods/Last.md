@@ -47,4 +47,8 @@ Other descendants can perform expensive remote fetch during Last.
 
 [`First`](First.md) moves to the first record. [`RecordCount`](../Properties/RecordCount.md) can become complete only after full fetch in generic datasets.
 
+### Additional AI Info
+
+Use `Data.Last` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

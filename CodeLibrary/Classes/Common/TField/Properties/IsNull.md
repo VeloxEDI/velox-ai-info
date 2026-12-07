@@ -43,4 +43,8 @@ end;
 
 Null is different from `''`, `0`, `False`, an empty blob and Variant `Unassigned`. Typed getters often return those type defaults for null and therefore discard this distinction.
 
+### Additional AI Info
+
+Read `TField.IsNull` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `IsNull` on `TJSONValue`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

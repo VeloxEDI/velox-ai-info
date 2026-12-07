@@ -67,4 +67,8 @@ Never free `Settings` or returned variables. Check [`VarIsNull`](../../Functions
 
 The subclass is hidden in Code Library navigation because it adds no public members of its own; its inherited script surface is documented under [`TvxVariableList`](../../Classes/Config/TvxVariableList.md).
 
+### Additional AI Info
+
+When choosing a companion entry for `Settings`, consider [VarIsNull](../../Functions/Variant/VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
+
 <small>Created 2026-07-19</small>

@@ -61,4 +61,8 @@ The object is stable only for the lifetime of its owning field collection/schema
 
 Lookup itself does not navigate, edit, post or apply data. Subsequent access operates on the current record. The failure path creates and raises an exception; it does not return nil.
 
+### Additional AI Info
+
+Resolve `FieldByName` on `TFields` before selecting the arguments and return type. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

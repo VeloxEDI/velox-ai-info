@@ -42,3 +42,7 @@ When you finish, check usage before archiving the tutorial Flow. Other modules m
 
 - [Create and configure Flows](../design-and-build/flows/create-flow.md)
 - [Review execution logs](../operate-and-troubleshoot/execution-logs.md)
+
+## Additional AI Info
+
+When walking someone through this example remotely, check three observations in order. The Custom Script step has the intended source data item. The script compiles in that step. The execution log for this Flow contains the sample message and a final status. If the message is absent, read the first source-open or execution error before editing the message.

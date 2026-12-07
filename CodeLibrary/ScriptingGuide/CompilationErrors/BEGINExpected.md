@@ -68,3 +68,7 @@ end;
 - `begin..end` — compound statements, separators and the top-level Velox exception.
 - `'END' expected` — locating a missing closing keyword.
 - `Semicolon (';') expected` — routine headings and statement separation.
+
+## Additional AI Info
+
+For `'BEGIN' expected`, isolate the smallest statement that reproduces the message. Check the enclosing statement and its block boundaries against [Statements](../Statements.md). Compile the corrected statement in the same event before changing the surrounding mapping.

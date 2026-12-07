@@ -41,4 +41,8 @@ Binary floating representation limits exact fractional precision. Database/provi
 
 For higher-structure SQL values use [`ftTimeStamp`](ftTimeStamp.md); to retain an explicit offset use [`ftTimeStampOffset`](ftTimeStampOffset.md). Define an unambiguous output format rather than exporting field display text.
 
+### Additional AI Info
+
+When generating a field definition, select `ftDateTime` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

@@ -62,4 +62,8 @@ Do not select this grant for a new or current integration. Migrate the provider/
 - [RFC 6749 resource-owner-password grant](https://www.rfc-editor.org/rfc/rfc6749#section-4.3).
 - [RFC 9700 prohibition of the password grant](https://www.rfc-editor.org/rfc/rfc9700#section-2.4).
 
+### Additional AI Info
+
+Choose `gtPassword` by the meaning of its [TvxGrantType](../../Types/Enumerations/TvxGrantType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.GrantType](../../Classes/HTTP/TvxHTTP/Properties/GrantType.md).
+
 <small>Created 2026-07-15</small>

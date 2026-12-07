@@ -52,4 +52,8 @@ The process account must have directory/file permissions. An arbitrary path can 
 - [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322.html) - Internet message content represented inside the transport framing.
 - [RFC 5321 section 4.5.2](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.2) - dot termination/transparency context.
 
+### Additional AI Info
+
+Use `Message.SaveToFile` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

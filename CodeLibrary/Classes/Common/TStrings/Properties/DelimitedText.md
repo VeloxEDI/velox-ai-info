@@ -53,4 +53,8 @@ The setter begins an update, clears the list, skips `#1..space` around fields wh
 
 [`CommaText`](CommaText.md) temporarily fixes comma/double quote. [`Delimiter`](Delimiter.md), [`QuoteChar`](QuoteChar.md) and [`StrictDelimiter`](StrictDelimiter.md) define this format.
 
+### Additional AI Info
+
+Bind `DelimitedText` to the `TStrings` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

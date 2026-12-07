@@ -57,4 +57,8 @@ Most Velox source consumers use [`opRemove`](opRemove.md) to clear dependencies;
 
 Component ownership and notification lists are mutable framework state, not a thread-safe event bus; process them on the component's owning thread and avoid blocking, recursive ownership changes or retaining unverified references.
 
+### Additional AI Info
+
+When choosing a companion entry for `opInsert`, consider [opRemove](opRemove.md) — opRemove identifies a Velox component notification sent while an ownership link is being removed or a component is being destroyed.
+
 <small>Created 2026-07-15</small>

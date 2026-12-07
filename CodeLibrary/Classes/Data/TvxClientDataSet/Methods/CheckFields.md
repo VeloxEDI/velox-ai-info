@@ -52,4 +52,8 @@ The token list is freed in a `finally` block. That block also copies the partial
 
 Builder capacity persists after large results.
 
+### Additional AI Info
+
+Use `DATA1.CheckFields` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

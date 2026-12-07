@@ -75,4 +75,8 @@ Velox replacement is non-recursive: matches created or left by a replacement are
 - [`MakeUniqueFilename`](MakeUniqueFilename.md) selects a currently unused candidate but does not sanitise it.
 - [`AppendIdFilename`](AppendIdFilename.md) appends an identifier without sanitisation.
 
+### Additional AI Info
+
+When choosing a companion entry for `MakeSafeCleanFilename`, consider [Trim](../String/Trim.md) — trim returns a copy without leading or trailing Velox control and space characters.
+
 <small>Created 2026-07-15</small>

@@ -66,4 +66,8 @@ Exceptions after the query object exists are logged and suppressed to the initia
 - [`GetSQLValueFromSource`](GetSQLValueFromSource.md) performs the same operation on a source connection.
 - [`GetDataSetFromDest`](GetDataSetFromDest.md) exposes the full result cursor.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetSQLValueFromDest`, consider [VarIsNull](../Variant/VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
+
 <small>Created 2026-07-15</small>

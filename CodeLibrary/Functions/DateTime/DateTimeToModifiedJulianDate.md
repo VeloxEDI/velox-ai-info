@@ -70,4 +70,8 @@ Valid Velox dates do not raise. Conversion errors are raised unchanged to the sc
 - [`DateTimeToJulianDate`](DateTimeToJulianDate.md) returns the unmodified noon-boundary value.
 - [`DateTimeToUnix`](DateTimeToUnix.md) returns seconds from the 1970 epoch instead of fractional days.
 
+### Additional AI Info
+
+When choosing a companion entry for `DateTimeToModifiedJulianDate`, consider [DateTimeToJulianDate](DateTimeToJulianDate.md) — converts a TDateTime value to a Julian date whose day boundary is noon.
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ The object is valid only for the bounded waiting request and must not be retaine
 - [`Request`](Request.md) — paired incoming object.
 - [`RESTSuccessResult`](RESTSuccessResult.md), [`RESTClientErrorResult`](RESTClientErrorResult.md) and [`RESTServerErrorResult`](RESTServerErrorResult.md) — final status policies.
 
+### Additional AI Info
+
+Use `Action.Response` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md). The Code Library also has `Response` on `TvxHTTP`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

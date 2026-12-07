@@ -50,4 +50,8 @@ Field edits/data events set it, while insert completion, Post, Cancel and tempor
 
 [`Edit`](../Methods/Edit.md), [`Post`](../Methods/Post.md) and [`Cancel`](../Methods/Cancel.md) define its lifecycle.
 
+### Additional AI Info
+
+Use `Data.Modified` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

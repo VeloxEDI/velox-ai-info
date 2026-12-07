@@ -41,4 +41,8 @@ The member does not say whether the Oracle source column is a plain timestamp, a
 
 `AsDateTime` converts to a timezone-free Velox serial and can lose structure/precision. Prefer the structured field value/custom Variant when exact components matter. Text parsing and display depend on Velox/provider formatting and should not be treated as a stable wire contract.
 
+### Additional AI Info
+
+When generating a field definition, select `ftOraTimeStamp` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

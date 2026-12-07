@@ -41,4 +41,8 @@ Use this family when the provider exposes Unicode-capable text. Converting it to
 
 Null remains distinct from `''`. Validate length using the destination's definition rather than string length alone, and do not assume that local case/ordering rules reproduce database comparisons. Use [`ftFixedWideChar`](ftFixedWideChar.md) for fixed-width metadata and [`ftWideMemo`](ftWideMemo.md) for large Unicode text.
 
+### Additional AI Info
+
+When generating a field definition, select `ftWideString` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

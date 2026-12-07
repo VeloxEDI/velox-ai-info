@@ -59,4 +59,8 @@ Assignment is in-memory state mutation. It does not authenticate a caller, valid
 
 - [`Flags`](../Flags.md) compares bindings, defaults and proven consumers for the complete group.
 
+### Additional AI Info
+
+Identify whether an authenticated API request supplied the user number in this action. Verify the authenticated caller and applicable permissions separately before making an access decision.
+
 <small>Created 2026-07-15</small>

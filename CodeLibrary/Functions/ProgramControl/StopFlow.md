@@ -42,4 +42,8 @@ Velox registers this name to [`StopAction`](StopAction.md), which delegates to [
 
 Use [`CancelExecution`](CancelExecution.md) when only the map should stop. If the Flow must report a processing error, use [`LogError`](../Logging/LogError.md) and exit.
 
+### Additional AI Info
+
+When choosing a companion entry for `StopFlow`, consider [StopAction](StopAction.md) — cancels every view in the current map and marks the enclosing flow log cancelled after the script returns.
+
 <small>Created 2026-07-15</small>

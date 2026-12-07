@@ -51,4 +51,8 @@ An empty value removes the current transient Indy entry. Reads reflect current m
 - [RFC 9110 section 10.2.1: Allow](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.1)
 - [RFC 9110 section 15.5.6: 405 Method Not Allowed](https://www.rfc-editor.org/rfc/rfc9110#section-15.5.6)
 
+### Additional AI Info
+
+Bind `Allow` to the `TvxAPIResponse` instance used by the surrounding operation. [Response](../../../../Variables/Helpers/Response.md) supplies a `TvxAPIResponse` in its documented event context.
+
 <small>Created 2026-07-15</small>

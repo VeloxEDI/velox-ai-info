@@ -73,4 +73,8 @@ ETA/ETD require an explicit time-zone/precision contract, and copied vessel iden
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Vessel`](DATA_Vessel.md) and [`DATA_Port`](DATA_Port.md) are independent workspaces; no automatic join or cursor synchronisation occurs.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Description`, `VesselNum`. Before generating the same field access on `DATA_Voyage`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

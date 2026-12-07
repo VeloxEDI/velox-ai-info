@@ -69,4 +69,8 @@ When transactions are disabled it does nothing. A SQL log comment is written onl
 - [`StartTransaction`](StartTransaction.md) and [`RollbackTran`](RollbackTran.md) — begin/cancel paths.
 - [`TvxDBCon`](../../TvxDBCon.md) — shared connection context.
 
+### Additional AI Info
+
+Use `Con.CommitTran` with the `TvxDBCon` receiver illustrated here. The example obtains `Con` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

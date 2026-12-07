@@ -61,4 +61,8 @@ This omission matches the IMAP4rev1 rule that clients cannot alter `\Recent`. IM
 - [RFC 3501 Recent semantics](https://www.rfc-editor.org/rfc/rfc3501.html#section-2.3.2)
 - [RFC 9051 changes from IMAP4rev1](https://www.rfc-editor.org/rfc/rfc9051.html#name-changes-from-rfc-3501-imap4r)
 
+### Additional AI Info
+
+Choose `mfRecent` by the meaning of its [TIdMessageFlags](../../Types/Enumerations/TIdMessageFlags.md) member. Keep the name in generated scripts so a reviewer can check the selected option.
+
 <small>Created 2026-07-15</small>

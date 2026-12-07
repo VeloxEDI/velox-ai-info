@@ -68,4 +68,8 @@ For modern, timezone-neutral values this is the convenient fractional counterpar
 - [`HoursBetween`](HoursBetween.md) returns complete hours using chronological millisecond timestamps.
 - [`DaySpan`](DaySpan.md) is the raw day-span terminal multiplied by 24 here.
 
+### Additional AI Info
+
+When the destination expects a whole-unit count, compare `HourSpan` with [HoursBetween](HoursBetween.md). Use a partial-unit interval to expose the difference.
+
 <small>Created 2026-07-15</small>

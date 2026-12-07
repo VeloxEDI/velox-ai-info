@@ -46,4 +46,8 @@ The row mirror receives a new overall status only when StatusType successfully e
 - [`GetHeaderStatus`](GetHeaderStatus.md) — independent header mirror.
 - [`StatusType`](../Properties/StatusType.md) — persistent overall status.
 
+### Additional AI Info
+
+Resolve `GetRowStatus` on `TvxLog` before selecting the arguments and return type. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

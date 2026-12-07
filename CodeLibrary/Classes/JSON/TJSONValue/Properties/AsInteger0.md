@@ -43,4 +43,8 @@ Valid zero, null, false, invalid/overflowing scalar text and some unsuitable num
 
 The writer is the exact strict `AsInteger` writer. It formats the 32-bit value with [`IntToStr`](../../../../Functions/Conversion/IntToStr.md) and delegates to the concrete virtual setter; there is no fallback or error suppression on assignment. This read/write asymmetry is intentional in the code.
 
+### Additional AI Info
+
+Bind `AsInteger0` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsInteger0` on `TvxField`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -77,4 +77,8 @@ Compare the result using the case rules required by the receiving system. An ext
 - [`ExtractFileName`](ExtractFileName.md) returns the name and extension together.
 - [`MatchesMask`](MatchesMask.md) can compare a name against a file-mask convention.
 
+### Additional AI Info
+
+For a worked use of `ExtractFileExt` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
+
 <small>Created 2026-07-15</small>

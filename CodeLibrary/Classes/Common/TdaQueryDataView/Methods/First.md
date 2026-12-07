@@ -43,4 +43,8 @@ Both visible descendants call `FQuery.First`. The terminal dataset method calls 
 
 On an empty view it leaves BOF and EOF true. Event and provider errors propagate, and event handlers can add further effects.
 
+### Additional AI Info
+
+Use `View.First` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

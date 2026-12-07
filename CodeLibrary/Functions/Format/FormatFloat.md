@@ -102,4 +102,8 @@ Local settings avoid races on global `FormatSettings`; output can still differ a
 - [`vxFormatCurr`](vxFormatCurr.md) applies the same mask family to fixed-point `Currency` input.
 - [`Format`](Format.md) supports `%f`, `%g` and `%n` inside a general placeholder string.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `FormatFloat`. An empty negative or zero section falls back to the positive section.
+
 <small>Created 2026-07-15</small>

@@ -59,4 +59,8 @@ Memory use is proportional to the requested byte count, and several helper funct
 - [Byte](../DataTypes/Byte.md) - element range and conversion rules.
 - [Arrays](../Arrays.md) - shared dynamic-array behavior and interchange guidance.
 
+### Additional AI Info
+
+For a real script declaration that uses `TBytes`, start with [GZipCompress](../../Functions/Compression/GZipCompress.md), [ZLibCompress](../../Functions/Compression/ZLibCompress.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

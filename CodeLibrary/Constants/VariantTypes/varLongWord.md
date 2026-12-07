@@ -41,4 +41,8 @@ Current Velox Automation dispatch has a host-global `DispatchUnsignedAsSigned` c
 
 Mask [`VarType`](../../Functions/Variant/VarType.md) when flags can be present.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varLongWord`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

@@ -40,4 +40,8 @@ Use `TBits` to track which slots are occupied. Create the object, set [Size](TBi
 
 [OpenBit](TBits/Methods/OpenBit.md) returns the index of the first free slot. If all slots are occupied, it returns `Size`. Check the index before reading a slot. Writing beyond the last slot grows the set. If you shrink the set and later grow it, initialise the positions you plan to reuse.
 
+### Additional AI Info
+
+When choosing a companion entry for `TBits`, consider [Size](TBits/Properties/Size.md) — gets or sets the logical bit count, resizing word-rounded storage while preserving overlapping allocated bytes.
+
 <small>Created 2026-07-15</small>

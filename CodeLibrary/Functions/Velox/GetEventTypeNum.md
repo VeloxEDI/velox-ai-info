@@ -86,4 +86,8 @@ The function compares the input with every source literal using `SameText`, in s
 
 - [`GetEventTypeCode`](GetEventTypeCode.md) performs the reverse numeric lookup.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `GetEventTypeNum`. Empty text and numeric text such as `'41'` return `Null`; the function does not parse numeric input.
+
 <small>Created 2026-07-15</small>

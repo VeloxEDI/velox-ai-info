@@ -66,4 +66,8 @@ The Velox descendant preserves string whitespace, disables calculated fields/fet
 - [`GetData`](../../Functions/Data/GetData.md)
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md)
 
+### Additional AI Info
+
+The worked record uses `Code`, `Quantity`. Before generating the same field access on `DATA2`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

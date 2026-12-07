@@ -47,4 +47,8 @@ Writing a value does not invalidate existing OAuth authentication or access toke
 - [RFC 6749 section 10.12: Cross-site request forgery](https://www.rfc-editor.org/rfc/rfc6749#section-10.12)
 - [RFC 9700 section 4.7: Authorization-code injection](https://www.rfc-editor.org/rfc/rfc9700#section-4.7)
 
+### Additional AI Info
+
+Use `Http.State` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

@@ -34,4 +34,8 @@ Sets the minimum client version to TLS 1.2. The peer and client can negotiate a 
 
 - [RFC 8446: TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446) — TLS 1.3 negotiation.
 
+### Additional AI Info
+
+Choose `fstAuto` by the meaning of its [TvxSSLClientType](../../Types/Enumerations/TvxSSLClientType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md).
+
 <small>Created 2026-07-15</small>

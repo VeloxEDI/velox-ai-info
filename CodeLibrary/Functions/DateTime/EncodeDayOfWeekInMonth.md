@@ -65,4 +65,8 @@ Some out-of-range combinations can still calculate a valid day in the named mont
 - [`DecodeDayOfWeekInMonth`](DecodeDayOfWeekInMonth.md) returns the literal ordinal occurrence and weekday.
 - [`EncodeDateMonthWeek`](EncodeDateMonthWeek.md) uses ISO month-week ownership instead.
 
+### Additional AI Info
+
+When invalid input is expected, look at [TryEncodeDayOfWeekInMonth](TryEncodeDayOfWeekInMonth.md) before choosing `EncodeDayOfWeekInMonth`. The Try form lets the caller branch on success.
+
 <small>Created 2026-07-15</small>

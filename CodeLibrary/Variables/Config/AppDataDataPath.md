@@ -43,5 +43,9 @@ The function does not connect to a database, choose a transaction, create a file
 
 Since Velox ignores `ForceDirectories`' return value, the path can be returned even after a non-exceptional creation failure. File operations must handle missing-directory, permission, sharing and disk errors themselves.
 
+### Additional AI Info
+
+Resolve `AppDataDataPath` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

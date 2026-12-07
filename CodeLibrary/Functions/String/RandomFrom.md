@@ -69,4 +69,8 @@ The StrUtils implementation evaluates `AValues[Random(High(AValues) + 1)]`. In t
 
 Apart from empty input, a very large array is limited by the script array and signed integer range. Returning an element copies or shares the managed string according to string semantics.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `RandomFrom`. Empty strings are valid array elements and may be returned.
+
 <small>Created 2026-07-15</small>

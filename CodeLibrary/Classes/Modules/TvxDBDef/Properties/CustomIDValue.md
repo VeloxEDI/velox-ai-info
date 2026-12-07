@@ -59,4 +59,8 @@ This is an SQL expression, not a typed Velox value. For example, a numeric expre
 - [`CustomIDField`](CustomIDField.md) — target column identifier.
 - [`UpdateIDFields`](UpdateIDFields.md), [`DoUpdateIDFields`](DoUpdateIDFields.md) and [`TvxDBDef`](../../TvxDBDef.md) — gates and update lifecycle.
 
+### Additional AI Info
+
+Use `Source.CustomIDValue` with the `TvxDBDef` receiver illustrated here. The example accesses it through [Source](../../../../Variables/Modules/Source.md).
+
 <small>Created 2026-07-15</small>

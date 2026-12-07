@@ -48,4 +48,8 @@ Base `TDataSet.Open` only sets Active. The modified active setter runs before-op
 
 [`Close`](Close.md) deactivates and releases buffers. [`RecordCount`](../Properties/RecordCount.md) describes materialized count.
 
+### Additional AI Info
+
+Use `Data.Open` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

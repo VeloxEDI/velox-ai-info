@@ -71,4 +71,8 @@ The current-time read uses the Velox process's local environment. Clock accuracy
 - [Indy upstream: `TIdMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - derived getter, transition setter and per-generation clock behavior.
 - [RFC 5322 section 3.6.1](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.1) - origination date semantics.
 
+### Additional AI Info
+
+Use `Msg.UseNowForDate` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

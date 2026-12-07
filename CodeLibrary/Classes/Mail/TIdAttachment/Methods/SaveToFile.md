@@ -69,4 +69,8 @@ This special blocked behavior applies only to the file-backed override. [`SaveTo
 
 - [Indy upstream: `IdAttachmentFile.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachmentFile.pas) - upstream file-backed override; Velox adds operating-system error detail and save notification.
 
+### Additional AI Info
+
+Generate `TIdAttachment.SaveToFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `SaveToFile` on `TBlobField`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -81,4 +81,8 @@ It demonstrates the supported numeric-to-code mapping without reading or updatin
 - [`GetInvoiceStatusCode`](../../Functions/Velox/GetInvoiceStatusCode.md) maps supported numbers to text.
 - [`GetInvoiceStatusNum`](../../Functions/Velox/GetInvoiceStatusNum.md) maps recognised text to a number.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use `Invoice_Updated` for the numeric key and [Invoice_Updated_String](Invoice_Updated_String.md) for the text value. Match the field to `Invoice_Status.Num` and `Invoice_Hdr.StatusNum`.
+
 <small>Created 2026-07-15</small>

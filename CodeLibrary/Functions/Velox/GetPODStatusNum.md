@@ -67,4 +67,8 @@ The source compares the input with each literal using `SameText`, in table order
 
 - [`GetPODStatusCode`](GetPODStatusCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetPODStatusNum` inside another operation, see the example for [POD_Updated_String](../../Constants/Velox/POD_Updated_String.md).
+
 <small>Created 2026-07-15</small>

@@ -54,4 +54,8 @@ If an SQLDATA object is assigned, the method calls its `Disconnect`. That connec
 - [`StartTransaction`](StartTransaction.md) — transaction begin.
 - [`TvxDBCon`](../../TvxDBCon.md) — retained pooled connection model.
 
+### Additional AI Info
+
+Use `DBCon.DisconnectDatabase` with the `TvxDBCon` receiver illustrated here. The example accesses it through [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

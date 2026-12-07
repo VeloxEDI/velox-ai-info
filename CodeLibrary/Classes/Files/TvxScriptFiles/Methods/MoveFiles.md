@@ -108,4 +108,8 @@ There is no timeout, progress, cancellation, retry, checksum or synchronization.
 - [Microsoft Learn: `MoveFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw)
 - [Microsoft Learn: `FindNextFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findnextfilew)
 
+### Additional AI Info
+
+Use `Files.MoveFiles` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md).
+
 <small>Created 2026-07-15</small>

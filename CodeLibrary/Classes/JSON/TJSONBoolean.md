@@ -55,4 +55,8 @@ Inherited `CopyFrom` must receive another `TJSONBoolean`; the override performs 
 
 - [RFC 8259 section 3: JSON values and Boolean literals](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+To find where a script receives or passes a `TJSONBoolean` value, check the declarations for [TJSONArray.AddBoolean](TJSONArray/Methods/AddBoolean.md), [TJSONText.AddBoolean](TJSONText/Methods/AddBoolean.md).
+
 <small>Created 2026-07-20</small>

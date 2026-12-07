@@ -62,4 +62,8 @@ Use [`RemoveChars`](RemoveChars.md) when the removal values are naturally suppli
 
 `RemoveChars2` returns the source characters that are not members of `aCharsToRemove`. It performs a single membership scan through a NUL-terminated `PChar` view of the string.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `RemoveChars2`. Empty input and a string beginning with NUL both return empty.
+
 <small>Created 2026-07-15</small>

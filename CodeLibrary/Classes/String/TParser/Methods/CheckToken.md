@@ -57,4 +57,8 @@ Use this method before a type-specific getter when the grammar requires an exact
 
 The constructor exposed to scripts installs no OnError callback, so the current Velox-created parser cannot suppress the exception. Handle it at the flow boundary when input can be invalid.
 
+### Additional AI Info
+
+Generate `TParser.CheckToken` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

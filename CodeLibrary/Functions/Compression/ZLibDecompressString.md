@@ -70,4 +70,8 @@ Prefer [`ZLibDecompress`](ZLibDecompress.md) when the protocol specifies an enco
 - [`ZLibDecompress`](ZLibDecompress.md) returns bytes without interpreting text.
 - [`GZipDecompressString`](GZipDecompressString.md) applies the same text decoding after custom gzip expansion.
 
+### Additional AI Info
+
+When choosing a companion entry for `ZLibDecompressString`, consider [ZLibDecompress](ZLibDecompress.md) — expands a zlib-wrapped byte array into its original bytes.
+
 <small>Created 2026-07-15</small>

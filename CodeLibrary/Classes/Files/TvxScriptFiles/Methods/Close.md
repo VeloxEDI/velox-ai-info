@@ -58,4 +58,8 @@ The Windows enumeration handle is released, and the shared `Exists` state change
 - [`Search`](Search.md) creates the handle and replaces any prior search.
 - [`Next`](Next.md) advances an active search but does not close it at the end.
 
+### Additional AI Info
+
+Use `Files.Close` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md).
+
 <small>Created 2026-07-15</small>

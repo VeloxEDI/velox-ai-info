@@ -75,4 +75,8 @@ Velox exits with an empty result when `Input = ''`.
 - [`HashString`](HashString.md) returns an unkeyed SHA-384 fingerprint.
 - [`HMACSHA256Hex`](HMACSHA256Hex.md) returns a keyed SHA-256 MAC as uppercase hexadecimal.
 
+### Additional AI Info
+
+When choosing a companion entry for `SHA1HashHex`, consider [SHA1Hash](SHA1Hash.md) — returns a Base64-encoded SHA-1 digest of non-empty UTF-8 text.
+
 <small>Created 2026-07-15</small>

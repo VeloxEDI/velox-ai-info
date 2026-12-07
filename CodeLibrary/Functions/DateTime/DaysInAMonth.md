@@ -70,4 +70,8 @@ Use an upstream validation rule or `IsValidDate` before processing untrusted num
 - [`DaysInMonth`](DaysInMonth.md) derives year and month from an existing `TDateTime`.
 - [`DaysInAYear`](DaysInAYear.md) returns the complete year length.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AYear`, `AMonth` when checking `DaysInAMonth`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

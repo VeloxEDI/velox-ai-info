@@ -92,3 +92,7 @@ Avoid hiding expensive dataset navigation or external module operations inside a
 - `case` — expresses several mutually exclusive choices.
 - `begin..end` — groups multiple statements and disambiguates nested branches.
 - `Boolean` and `Relational (Comparison)` — form source-safe conditions.
+
+## Additional AI Info
+
+Use inputs that take both branches, then verify the event result on each path. An inherited Variant value can otherwise conceal a missing assignment.

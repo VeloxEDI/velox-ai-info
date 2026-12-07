@@ -59,4 +59,8 @@ The parameterless `TStringList.Create` exposed to scripts creates a non-owning l
 
 [`AddObject`](../Methods/AddObject.md), [`InsertObject`](../Methods/InsertObject.md) and [`IndexOfObject`](../Methods/IndexOfObject.md) operate on associations. [`Strings`](Strings.md) is the paired text.
 
+### Additional AI Info
+
+Bind `Objects` to the `TStrings` instance used by the surrounding operation. Capture the starting value and read the same member after the change.
+
 <small>Created 2026-07-15</small>

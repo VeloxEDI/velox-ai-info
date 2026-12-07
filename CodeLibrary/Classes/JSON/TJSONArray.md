@@ -72,4 +72,8 @@ Names on array children are ignored during array serialization. Numeric double/I
 
 - [RFC 8259: The JavaScript Object Notation data interchange format](https://www.rfc-editor.org/rfc/rfc8259)
 
+### Additional AI Info
+
+Use JsonArray for an action-owned array and JsonArray2 when two arrays must coexist. Trace the producer before clearing an array another event may still need. To find where a script receives or passes a `TJSONArray` value, check the declarations for [JsonArray](../../Variables/Helpers/JsonArray.md), [JsonArray2](../../Variables/Helpers/JsonArray2.md).
+
 <small>Created 2026-07-20</small>

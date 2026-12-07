@@ -43,4 +43,8 @@ It returns false for an empty view and also for a non-empty view whose pipeline 
 
 The property assumes pipeline index zero exists and can raise during incomplete initialization.
 
+### Additional AI Info
+
+Use `View.NotEmpty` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

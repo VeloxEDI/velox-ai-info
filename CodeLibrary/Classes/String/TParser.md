@@ -88,4 +88,8 @@ Velox narrows native `SourcePos: NativeInt` to LongInt and native `TokenInt: Int
 
 Treat input as untrusted: malformed data raises, large input can consume processing time or grow a destination passed to HexToBinary, and no parser operation is transactional.
 
+### Additional AI Info
+
+When choosing a companion entry for `TParser`, consider [TStream](../Stream/TStream.md) — provides the common read, write, copy and positioning operations used by Velox streams.
+
 <small>Created 2026-07-15</small>

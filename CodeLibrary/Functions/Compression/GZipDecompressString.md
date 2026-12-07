@@ -73,4 +73,8 @@ For arbitrary gzip payloads call [`GZipDecompress`](GZipDecompress.md) and inter
 - [`GZipDecompress`](GZipDecompress.md) returns bytes without text conversion.
 - [`ZLibDecompressString`](ZLibDecompressString.md) applies the same text decoding to zlib-wrapped data.
 
+### Additional AI Info
+
+When choosing a companion entry for `GZipDecompressString`, consider [GZipDecompress](GZipDecompress.md) — expands a gzip byte array through Velox's custom decompressor.
+
 <small>Created 2026-07-15</small>

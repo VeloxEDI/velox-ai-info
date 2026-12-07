@@ -76,4 +76,8 @@ Do not retain field references across a close, schema replacement or later query
 - [`GetData`](../../Functions/Data/GetData.md) and [`GetDataFromDB`](../../Functions/Data/GetDataFromDB.md) populate a dataset from SQL.
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed dataset class.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Quantity`. Before generating the same field access on `DATA1`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

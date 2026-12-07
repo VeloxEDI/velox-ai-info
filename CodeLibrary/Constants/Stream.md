@@ -43,3 +43,7 @@ Offsets are signed `Int64`. `soFromCurrent` and `soFromEnd` are the normal choic
 The return value is the new absolute position. Check or retain it when exact positioning matters. The imported Int64 overload deliberately avoids the older `Seek(LongInt, Word)` overload's 2 GB signed offset/result limit, but the origin argument remains the legacy numeric Word contract.
 
 Reading these constants has no side effect.
+
+## Additional AI Info
+
+For a seek, establish the byte offset, its sign and its origin. A zero offset can mean the beginning, the current position or the end depending on the selected constant.

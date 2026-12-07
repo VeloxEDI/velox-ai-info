@@ -86,4 +86,8 @@ No file or network I/O. Temporary codec, key and plaintext/ciphertext data are c
 - [`Base64Decode`](Base64Decode.md) is a general text decoder and is not a substitute for decrypting an encrypted value.
 - [`HMACSHA256`](HMACSHA256.md) provides message authentication when a suitable non-empty secret key and protocol are used; it does not decrypt data.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `DecryptString`. Empty ciphertext returns empty plaintext. This makes an empty encrypted value indistinguishable from a deliberately encrypted empty value at this API boundary; `EncryptString('')` also returns empty.
+
 <small>Created 2026-07-15</small>

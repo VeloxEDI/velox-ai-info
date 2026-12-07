@@ -79,4 +79,8 @@ It exercises only the fixed numeric-to-code converter.
 - [`GetOrderStatusCode`](../../Functions/Velox/GetOrderStatusCode.md) maps supported numbers to text.
 - [`GetOrderStatusNum`](../../Functions/Velox/GetOrderStatusNum.md) maps recognised text to a number.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use `Order_Cancelled` for the numeric key and [Order_Cancelled_String](Order_Cancelled_String.md) for the text value. Match the field to `Order_Status.Num`.
+
 <small>Created 2026-07-15</small>

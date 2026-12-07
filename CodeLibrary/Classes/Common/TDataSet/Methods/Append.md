@@ -75,4 +75,8 @@ Defaults and calculated-field callbacks can run before script assignments. The p
 
 [`Insert`](Insert.md) starts a row near the current position. [`AppendRecord`](AppendRecord.md) supplies values and completes the add in one call.
 
+### Additional AI Info
+
+Use `Data.Append` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

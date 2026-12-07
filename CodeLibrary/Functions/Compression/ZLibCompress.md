@@ -74,4 +74,8 @@ Use this function only when the peer expects zlib framing. Protocols that requir
 - [`GZipCompress`](GZipCompress.md) emits gzip framing through custom Velox code.
 - [`Zip`](Zip.md) creates a file archive.
 
+### Additional AI Info
+
+When choosing a companion entry for `ZLibCompress`, consider [ZLibDecompress](ZLibDecompress.md) — expands a zlib-wrapped byte array into its original bytes.
+
 <small>Created 2026-07-15</small>

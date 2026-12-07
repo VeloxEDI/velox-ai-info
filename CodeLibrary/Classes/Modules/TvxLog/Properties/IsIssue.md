@@ -47,4 +47,8 @@ No Issue/OK message is added. Treat the property as an exact convenience check, 
 - [`StatusType`](StatusType.md) — ordinal setter.
 - [`IsCancelled`](IsCancelled.md) — exceptional true reset on false assignment.
 
+### Additional AI Info
+
+Bind `IsIssue` to the `TvxLog` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

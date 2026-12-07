@@ -123,4 +123,8 @@ Reads/decodes the source file and mutates destination stream at its current posi
 - [`CompressImageFileToStream`](CompressImageFileToStream.md) re-encodes without resizing.
 - [`SaveStreamToFile`](../File/SaveStreamToFile.md) persists a completed stream under its own position/error rules.
 
+### Additional AI Info
+
+Pass writable script variables for `aNewImageStream` (`TStream`) when calling `ResizeImageFileToStream`. Branch on the returned Boolean before consuming the output.
+
 <small>Created 2026-07-15</small>

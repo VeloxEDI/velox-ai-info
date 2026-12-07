@@ -72,4 +72,8 @@ if Result then
 
 Use [`RegExMatch`](RegExMatch.md) when only a Boolean test is required. There is currently no working public regex replacement function in this entry. For exact literal replacement, use [`StringReplaceAll`](StringReplaceAll.md) or [`StringReplaceFirst`](StringReplaceFirst.md) as appropriate.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ARegExpr`, `AInputStr`, `AReplaceStr` when checking `RegExReplace`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

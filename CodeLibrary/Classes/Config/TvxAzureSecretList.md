@@ -76,4 +76,8 @@ Inherited `RemoveVariable(Code)` can force a later refetch of one code and `Free
 
 - [Azure Key Vault Get Secret REST API](https://learn.microsoft.com/en-us/rest/api/keyvault/secrets/get-secret/get-secret) — official request, OAuth scope, permission, version and response model; Velox's exact hardcoded URL/version remains as described above.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxAzureSecretList` value, check the declarations for [AzureSecrets](../../Variables/Config/AzureSecrets.md).
+
 <small>Created 2026-07-15</small>

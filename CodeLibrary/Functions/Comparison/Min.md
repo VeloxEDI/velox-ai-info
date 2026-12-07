@@ -36,4 +36,8 @@ Use `Min` to select the lesser of two values. For example, use it to limit the a
 
 If either input is `NaN`, the result is `NaN`. To select the greater value, use [Max](Max.md). To compare numbers with a tolerance, use [CompareValue](CompareValue.md).
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `Min`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

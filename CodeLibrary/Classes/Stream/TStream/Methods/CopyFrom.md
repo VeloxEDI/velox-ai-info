@@ -63,4 +63,8 @@ Writes use [`WriteBuffer`](WriteBuffer.md), so a destination short write is retr
 
 Source and destination should be distinct. Passing the same stream shares one cursor and can overwrite, extend or otherwise corrupt content rather than create a snapshot. Also do not concurrently use either stream during the copy.
 
+### Additional AI Info
+
+Resolve `CopyFrom` on `TStream` before selecting the arguments and return type. The Code Library also has `CopyFrom` on `TJSONValue`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

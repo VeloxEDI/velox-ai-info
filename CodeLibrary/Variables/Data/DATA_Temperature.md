@@ -71,4 +71,8 @@ Do not infer Celsius, Fahrenheit, a permitted transport range or a monitoring re
 - [`GetData`](../../Functions/Data/GetData.md) and [`GetDataFromDB`](../../Functions/Data/GetDataFromDB.md) explicitly populate a dataset.
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 
+### Additional AI Info
+
+The worked record uses `Num`, `Description`, `DefaultTemp`. Before generating the same field access on `DATA_Temperature`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

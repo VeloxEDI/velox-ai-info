@@ -45,4 +45,8 @@ Match media types case-insensitively and account for parameters rather than assu
 - [RFC 9110 section 8.3: Content-Type](https://www.rfc-editor.org/rfc/rfc9110#section-8.3)
 - [IANA Media Types Registry](https://www.iana.org/assignments/media-types/media-types.xhtml)
 
+### Additional AI Info
+
+Use `Response.ContentType` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

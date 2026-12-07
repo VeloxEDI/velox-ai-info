@@ -55,4 +55,8 @@ The source remains caller-owned and is not freed. A copy error can leave partial
 
 Body-capable HTTP methods later ask Indy to send the complete pending stream; Indy rewinds it for writing. The request `finally` normally clears the destination after use, but an early authentication preflight exit can preserve it. No media type or content coding is inferred.
 
+### Additional AI Info
+
+Use `Http.LoadFromStream` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

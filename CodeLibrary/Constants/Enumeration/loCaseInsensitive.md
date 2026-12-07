@@ -88,4 +88,8 @@ Repeated case-insensitive locates over a large in-memory dataset can be expensiv
 - [`TLocateOptions`](../../Types/Sets/TLocateOptions.md) shows valid option combinations.
 - [`TvxClientDataSet.Find`](../../Classes/Data/TvxClientDataSet/Methods/Find.md) always uses this option.
 
+### Additional AI Info
+
+Choose `loCaseInsensitive` by the meaning of its [TLocateOption](../../Types/Enumerations/TLocateOption.md) member. Keep the name in generated scripts so a reviewer can check the selected option.
+
 <small>Created 2026-07-15</small>

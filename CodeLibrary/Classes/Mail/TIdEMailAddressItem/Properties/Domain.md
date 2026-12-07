@@ -65,4 +65,8 @@ It was not used for delivery.
 - [Indy upstream: `IdEMailAddress.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - exact backward getter and first-at setter.
 - [RFC 5322 section 3.4.1](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4.1) - domain grammar that this property does not validate.
 
+### Additional AI Info
+
+Bind `Domain` to the `TIdEMailAddressItem` instance used by the surrounding operation. The Code Library also has `Domain` on `TvxHTTP`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

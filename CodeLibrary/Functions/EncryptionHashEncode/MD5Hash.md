@@ -76,4 +76,8 @@ The Velox wrapper first initialises the result to an empty string and exits imme
 - [`SHA1Hash`](SHA1Hash.md) is the analogous legacy SHA-1/Base64 helper.
 - [`HashString`](HashString.md) returns an unkeyed SHA-384 text fingerprint.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `MD5Hash`. Empty input is a Velox shortcut and returns `''`. A system that hashes an empty byte sequence normally will produce a non-empty 24-character Base64 value, so callers must align this special case explicitly.
+
 <small>Created 2026-07-15</small>

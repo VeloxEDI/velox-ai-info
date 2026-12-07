@@ -59,4 +59,8 @@ Built-in `varEmpty` is clear. Built-in `varDispatch` and `varUnknown` values are
 - [`VarIsNull`](VarIsNull.md) tests exactly Null.
 - [`VarType`](VarType.md) exposes the raw type code when the distinction must be handled explicitly.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `VarIsClear`. Empty text, zero, false and an empty but allocated Variant array are not clear.
+
 <small>Created 2026-07-15</small>

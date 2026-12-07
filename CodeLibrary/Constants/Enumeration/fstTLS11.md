@@ -34,4 +34,8 @@ Sets a legacy minimum of TLS 1.1. Use a modern minimum for new connections. The 
 
 - [RFC 8996: Deprecating TLS 1.0 and TLS 1.1](https://www.rfc-editor.org/rfc/rfc8996).
 
+### Additional AI Info
+
+Choose `fstTLS11` by the meaning of its [TvxSSLClientType](../../Types/Enumerations/TvxSSLClientType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md).
+
 <small>Created 2026-07-15</small>

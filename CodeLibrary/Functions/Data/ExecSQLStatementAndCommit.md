@@ -69,4 +69,8 @@ The indexed connection belongs to the current map and must not be retained or us
 - [`ExecSQLDestCommit`](ExecSQLDestCommit.md) fixes `aDBIndex` at `0`.
 - [`ExecSQLStatementDest`](ExecSQLStatementDest.md) leaves transaction completion to the flow.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `ExecSQLStatementAndCommit`. With transactions enabled, Test mode executes the statement before rollback and cannot reverse non-transactional external effects; with transactions disabled, the function does not roll it back.
+
 <small>Created 2026-07-15</small>

@@ -58,4 +58,8 @@ The alias adds no nil check. Calling a member through nil fails. Setting the loc
 - [TStringList](../../Classes/Lists/TStringList.md) - complete public class, sorting, events and ownership behavior.
 - [TStringArray](../Arrays/TStringArray.md) - independent dynamic array of copied String values.
 
+### Additional AI Info
+
+When choosing a companion entry for `StringList`, consider [TStringList](../../Classes/Lists/TStringList.md) — implements a caller-owned mutable string and object-pair list with searching, sorting, duplicate policy and change events.
+
 <small>Created 2026-07-15</small>

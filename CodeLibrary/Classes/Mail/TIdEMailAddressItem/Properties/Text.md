@@ -68,4 +68,8 @@ Impose header length limits.
 - [RFC 5322 section 3.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4) - normative address and address-list syntax.
 - [RFC 5322 section 3.2.2](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.2.2) - quoted-pair and comment syntax handled permissively by Indy.
 
+### Additional AI Info
+
+Bind `Text` to the `TIdEMailAddressItem` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

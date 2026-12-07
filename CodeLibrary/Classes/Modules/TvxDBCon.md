@@ -64,4 +64,8 @@ The native `SQLDATA` getter uses the system connection for the two default modul
 - [`DBCon`](../../Variables/Modules/DBCon.md) — current context accessor.
 - [`TvxDBLink`](TvxDBLink.md) — configured link to a DB connection module.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxDBCon` value, check the declarations for [DBCon](../../Variables/Modules/DBCon.md), [TvxDBLink.DBCon](TvxDBLink/Properties/DBCon.md).
+
 <small>Created 2026-07-15</small>

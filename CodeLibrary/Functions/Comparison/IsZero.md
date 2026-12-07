@@ -75,4 +75,8 @@ There is no normal data-dependent exception. Converting a nonnumeric script valu
 - [`CompareValue`](CompareValue.md) compares two values using the same default-tolerance family.
 - [`IsNullorZero`](IsNullorZero.md) performs a different Variant equality operation and must not be treated as equivalent.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsZero`, consider [IsZeroEpsilon](IsZeroEpsilon.md) — tests whether an Extended value is within an explicit tolerance of zero.
+
 <small>Created 2026-07-15</small>

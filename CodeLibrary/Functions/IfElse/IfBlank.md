@@ -89,4 +89,8 @@ None in the body. Argument expressions can have side effects before entry.
 - [`IfEmpty`](IfEmpty.md) tests exact Variant-to-text output.
 - [`IfThen`](IfThen.md) uses an explicit Boolean condition.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aValue1`, `aValue2` when checking `IfBlank`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

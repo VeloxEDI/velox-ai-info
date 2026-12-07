@@ -54,4 +54,8 @@ Apply allow/deny policy, count/length bounds and strict address validation befor
 - [RFC 5322 section 3.6.3](https://www.rfc-editor.org/rfc/rfc5322#section-3.6.3) - destination header fields.
 - [RFC 5321 section 3.3](https://www.rfc-editor.org/rfc/rfc5321#section-3.3) - envelope recipients and RCPT commands.
 
+### Additional AI Info
+
+Use `Msg.Recipients` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

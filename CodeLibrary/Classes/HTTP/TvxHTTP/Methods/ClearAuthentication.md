@@ -45,4 +45,8 @@ The standard [`Http`](../../../../Variables/Helpers/Http.md) object remains host
 
 - [RFC 9110 section 11: HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9110#section-11)
 
+### Additional AI Info
+
+Use `Http.ClearAuthentication` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

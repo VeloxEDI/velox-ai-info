@@ -50,4 +50,8 @@ Clear Realm to avoid the forced-401/Basic fallback. If a modern scheme such as B
 - [RFC 9110 section 11.5: Protection Spaces](https://www.rfc-editor.org/rfc/rfc9110#section-11.5)
 - [RFC 7617: Basic HTTP Authentication](https://www.rfc-editor.org/rfc/rfc7617)
 
+### Additional AI Info
+
+Use `Response.Realm` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md).
+
 <small>Created 2026-07-15</small>

@@ -103,4 +103,8 @@ Treat both arguments as trusted/validated inputs. File associations, user profil
 - [Microsoft Learn: `WaitForSingleObject`](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)
 - [Microsoft Learn: `GetExitCodeProcess`](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess)
 
+### Additional AI Info
+
+Use distinguishable sample values for `aCommand`, `aParams` when checking `ExecShellCmdAndWait`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

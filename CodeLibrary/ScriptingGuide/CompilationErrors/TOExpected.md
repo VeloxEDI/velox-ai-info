@@ -74,3 +74,7 @@ end;
 - `DO expected` - the loop direction is present but the body separator is missing.
 - `Type mismatch` - the counter or a bound has an unsupported type.
 - `Variable Expected` - the counter is not writable variable storage.
+
+## Additional AI Info
+
+When diagnosing `'TO' expected`, start at the first reported location. Check that the statement begins `for Counter := InitialValue`. Compile again in the original event to see which later messages remain.

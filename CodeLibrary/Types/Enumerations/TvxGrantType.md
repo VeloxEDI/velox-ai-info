@@ -66,4 +66,8 @@ end;
 - [RFC 6749 grant types](https://www.rfc-editor.org/rfc/rfc6749#section-1.3) - OAuth 2.0 grant model.
 - [RFC 9700 OAuth security BCP](https://www.rfc-editor.org/rfc/rfc9700) - current security guidance, including password-grant prohibition.
 
+### Additional AI Info
+
+For a real script declaration that uses `TvxGrantType`, start with [TvxHTTP.GrantType](../../Classes/HTTP/TvxHTTP/Properties/GrantType.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

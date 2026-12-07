@@ -61,4 +61,8 @@ Read-only and no ownership transfer. Never free the result merely because this m
 - [`TPersistent.Assign`](../../TPersistent/Methods/Assign.md) documents the base persistent copy protocol.
 - [`TComponent.Owner`](../../TComponent/Properties/Owner.md) is the component-specific lifetime owner property.
 
+### Additional AI Info
+
+Resolve `Owner` on `TCollection` before selecting the arguments and return type. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

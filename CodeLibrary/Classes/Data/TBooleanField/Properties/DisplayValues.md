@@ -71,4 +71,8 @@ Changes shared presentation/parsing metadata for the field object across records
 
 - [`Value`](Value.md) reads and writes the typed Boolean independently of these phrases.
 
+### Additional AI Info
+
+Bind `DisplayValues` to the `TBooleanField` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

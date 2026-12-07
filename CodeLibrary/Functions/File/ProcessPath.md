@@ -98,4 +98,8 @@ Avoid it in concurrent service/Flow execution where pure lexical parsing is suff
 - [`ExtractFileName`](ExtractFileName.md) returns the lexical final component.
 - [`FileExists`](FileExists.md) and [`DirectoryExists`](DirectoryExists.md) expose the underlying kind checks separately.
 
+### Additional AI Info
+
+Pass writable script variables for `Drive` (`Char`), `DirPart` (`string`), `FilePart` (`string`) when calling `ProcessPath`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

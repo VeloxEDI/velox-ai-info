@@ -43,4 +43,8 @@ This property is read-only but belongs to the live host-owned [`TvxAPIRequest`](
 
 - [RFC 9110 section 12.5.1: Accept](https://www.rfc-editor.org/rfc/rfc9110#section-12.5.1)
 
+### Additional AI Info
+
+Use `Request.Accept` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

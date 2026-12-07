@@ -55,4 +55,8 @@ Seek changes shared mutable state and performs no synchronization. Do not move a
 
 Assigning Position calls Seek from the beginning; reading Size can itself seek on descendants that use TStream's default implementation.
 
+### Additional AI Info
+
+Resolve `Seek` on `TStream` before selecting the arguments and return type. Use [Int64](../../../../Types/DataTypes/Int64.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

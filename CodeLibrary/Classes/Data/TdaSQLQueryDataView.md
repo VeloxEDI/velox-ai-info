@@ -66,4 +66,8 @@ Primary-key descriptors support generated SQL for destination inserts/updates an
 
 The view, queries, key list and pipeline have no object-level synchronisation and must remain within their owning flow/thread.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TdaSQLQueryDataView` value, check the declarations for [DEvent](../../Variables/Velox/DEvent.md), [DIssue](../../Variables/Velox/DIssue.md).
+
 <small>Created 2026-07-15</small>

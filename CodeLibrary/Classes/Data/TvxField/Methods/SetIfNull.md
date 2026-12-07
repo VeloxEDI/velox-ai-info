@@ -37,4 +37,8 @@ The replacement is written through `TField.Value`. Concrete-field conversion, ra
 
 Although Empty and Clear are unusual field values, the implementation deliberately accepts all three Variant states. The field reference remains owned by the active dataset and follows its cursor.
 
+### Additional AI Info
+
+Use `Field.SetIfNull` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

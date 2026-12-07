@@ -88,4 +88,8 @@ Temporarily opens/closes the file on successful probes and blocks the executing 
 
 - [Microsoft `CreateFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) and [Microsoft `Sleep`](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-sleep) - exact Windows open and wait terminals.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `WaitForFileLockRelease`. A missing file can consume the full wait and still return `False`; this function does not wait for existence in a distinguishable way.
+
 <small>Created 2026-07-15</small>

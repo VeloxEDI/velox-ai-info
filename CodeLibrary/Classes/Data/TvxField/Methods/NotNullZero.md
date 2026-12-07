@@ -40,4 +40,8 @@ Consequently Boolean true is normally true and Boolean false is false; a string 
 
 The method reads the current field once through the underlying [`IsNullZero`](IsNullZero.md) call. Variant conversion/comparison can raise for unsupported values. It does not write or navigate.
 
+### Additional AI Info
+
+Use `Field.NotNullZero` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

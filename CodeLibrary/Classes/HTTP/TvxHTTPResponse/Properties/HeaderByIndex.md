@@ -47,4 +47,8 @@ Do not emit all returned lines to ordinary logs without redaction. Raw response 
 
 - [RFC 9110 section 5: Fields](https://www.rfc-editor.org/rfc/rfc9110#section-5)
 
+### Additional AI Info
+
+Use `Response.HeaderByIndex` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

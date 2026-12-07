@@ -80,4 +80,8 @@ When the cached field is nil, the getter:
 - [`TvxDBLink`](../../TvxDBLink.md) — collection, ownership and lifecycle context.
 - [`TvxDBCon`](../../TvxDBCon.md) — returned module contract.
 
+### Additional AI Info
+
+Read `TvxDBLink.DBCon` from the current object. If a script needs to change it, trace the operation that produces the value. Use [TvxDBCon](../../TvxDBCon.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

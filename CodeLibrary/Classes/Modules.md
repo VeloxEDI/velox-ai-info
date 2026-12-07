@@ -44,3 +44,7 @@ Inherited members are documented at the class that declares them. Some shared im
 
 - [`Variables > Modules`](../Variables/Modules.md) — host-provided ways to obtain the current live modules.
 - [`Data`](Data.md) — datasets, views and fields operated on by module objects.
+
+## Additional AI Info
+
+When the same property appears on several modules, resolve the runtime object first. For example, Action and Flow refer to the same action manager. A File Connection and a File Definition represent different objects.

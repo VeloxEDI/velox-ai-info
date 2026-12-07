@@ -41,5 +41,9 @@ If the directory does not exist, that helper calls [`ForceDirectories`](../../Fu
 
 A script that creates its own log must choose a collision-safe name, define encoding and rotation, avoid logging credentials or payload secrets, and release file handles promptly. This accessor does not use Velox's structured logging services and does not itself create, append, rotate or secure a log file.
 
+### Additional AI Info
+
+Resolve `AppDataLogPath` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

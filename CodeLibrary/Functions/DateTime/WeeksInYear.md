@@ -64,4 +64,8 @@ Returns the number of ISO 8601 weeks in the Gregorian calendar year component of
 - [`YearOf`](YearOf.md) — supplies the calendar year used here.
 - [`DecodeDateWeek`](DecodeDateWeek.md) — returns the ISO week-year required for an ISO year/week key.
 
+### Additional AI Info
+
+When choosing a companion entry for `WeeksInYear`, consider [WeeksInAYear](WeeksInAYear.md) — returns whether a supplied ISO week-year contains 52 or 53 weeks.
+
 <small>Created 2026-07-15</small>
