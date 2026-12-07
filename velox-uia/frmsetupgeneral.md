@@ -54,7 +54,7 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 | GeneralSetup.edtGitEmail | NamedBy labGitEmail: Commit author email | edtGitEmail / TcxTextEdit | General Setup / Velox / Config GIT | Author email address recorded on configuration Git commits. | Forms/frmSetupGeneral.pas:2224 |
 | GeneralSetup.edtGitUsername | NamedBy labGitUsername: Git username | edtGitUsername / TcxTextEdit | General Setup / Velox / Config GIT | User name used to authenticate with the remote Git repository. | Forms/frmSetupGeneral.pas:2227 |
 | GeneralSetup.edtGitSecret | NamedBy labGitSecret: Git secret / PAT | edtGitSecret / TcxTextEdit | General Setup / Velox / Config GIT / Properties.EchoMode=eemPassword | Password or personal access token used for remote Git authentication. | Forms/frmSetupGeneral.pas:2230 |
-| GeneralSetup.memoAgentsMD | NamedBy labAgentsMD: Agents.md | memoAgentsMD / TcxMemo | General Setup / Velox / Config GIT | Agent instructions exported to AGENTS.md in this configuration folder when General Setup is saved. Clearing this field clears the exported file. | Forms/frmSetupGeneral.pas:2290 |
+| GeneralSetup.memoAgentsMD | NamedBy labAgentsMD: Agents.md | memoAgentsMD / TcxMemo | General Setup / Velox / Config GIT | Site instructions appended to the built-in knowledge rules in AGENTS.md when General Setup is saved. Clear this field to export only the built-in rules. | Forms/frmSetupGeneral.pas:2290 |
 | GeneralSetup.cbAIProvider | NamedBy labAIProvider: AI Provider | cbAIProvider / TcxComboBox | General Setup / Velox / AI | Primary AI provider used by Velox AI requests. | Forms/frmSetupGeneral.pas:2242 |
 | GeneralSetup.cbAIModel | NamedBy labAIModel: Model | cbAIModel / TcxComboBox | General Setup / Velox / AI | Model used by the primary AI provider. | Forms/frmSetupGeneral.pas:2248 |
 | GeneralSetup.cbAIReasoningEffort | NamedBy labAIReasoningEffort: Reasoning Effort | cbAIReasoningEffort / TcxComboBox | General Setup / Velox / AI | Default reasoning effort requested from AI models that support it. | Forms/frmSetupGeneral.pas:2254 |
@@ -288,5 +288,5 @@ SHA-256 of each source file used for this page, including inherited forms. These
 - `Forms/frmBaseViewForm.pas`: `369148297e18e42d25b3f4ee35c6177af7a654dba01047e2dd0ea7195bbc6220`.
 - `Forms/frmBaseEditForm.dfm`: `b5a52ec787cb9cfca2369adfe54ad000737fe153a4382c88116ba30467e51cef`.
 - `Forms/frmBaseEditForm.pas`: `73c04cdcf7884e1a53773c1d9eb7d50f53018a340282e4c4c170cc073595f868`.
-- `Forms/frmSetupGeneral.dfm`: `7a1ded9f16a93b0e98be2db497fbd21c5e18c7032a0d39b23c4dd1fcb81a018f`.
-- `Forms/frmSetupGeneral.pas`: `44f0e87fbba42c789093315ee483a71d10037944bd39453dafcc00944a36151a`.
+- `Forms/frmSetupGeneral.dfm`: `29317aa803e6b5483cf1b9dc667ae23dbf7b9d15f3e1087c90abe4332bc2bd29`.
+- `Forms/frmSetupGeneral.pas`: `b2d2ec87d227a92d808ec95e4579a6699bc8a0450f08b641fd3ad2329c787ece`.
