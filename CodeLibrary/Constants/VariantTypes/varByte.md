@@ -41,4 +41,8 @@ For `varArray or varByte`, the flag identifies Automation byte-array storage, no
 
 Type inspection performs no conversion or I/O. Mask before testing when flags may be present.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varByte`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

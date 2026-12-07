@@ -69,4 +69,8 @@ Use `StartOfAMonth` when the year and month are supplied independently.
 - [`StartOfAMonth`](StartOfAMonth.md) constructs a supplied month.
 - [`EndOfTheMonth`](EndOfTheMonth.md) returns the final encoded millisecond.
 
+### Additional AI Info
+
+For a date-range filter, compare `StartOfTheMonth` with [EndOfTheMonth](EndOfTheMonth.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

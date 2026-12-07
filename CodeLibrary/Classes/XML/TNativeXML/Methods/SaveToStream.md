@@ -70,4 +70,8 @@ Output is nontransactional. Stream exceptions, invalid tree data or memory failu
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream buffered serializer lineage.
 - [W3C XML encoding detection](https://www.w3.org/TR/xml/#charencoding) - BOM and declaration rules.
 
+### Additional AI Info
+
+Use `SampleXml.SaveToStream` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
+
 <small>Created 2026-07-15</small>

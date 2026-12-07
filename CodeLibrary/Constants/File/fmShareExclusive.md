@@ -45,4 +45,8 @@ Velox's legacy [`fmCreate`](fmCreate.md) value `$FFFF` is specifically remapped 
 
 The returned stream owns the handle. Free it in `finally` to release exclusivity promptly. Network filesystems, non-Windows targets and non-cooperating access can differ; treat sharing as platform/handle coordination rather than a security boundary.
 
+### Additional AI Info
+
+When opening a file with `fmShareExclusive`, specify whether the task needs to create, read or update existing contents and whether another process needs access. Match both choices to the [stream constructor](../../Classes/Stream/TFileStream/Methods/Create.md).
+
 <small>Created 2026-07-15</small>

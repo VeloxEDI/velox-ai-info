@@ -71,3 +71,7 @@ Velox displays the parser position at which the required type check fails. That 
 - `with` — supported record/class owners and member-resolution risks.
 - `Classes` — types and members registered for Velox scripts.
 - `Type mismatch` — assigning or passing a value of an incompatible type.
+
+## Additional AI Info
+
+For `Class type expected`, isolate the smallest statement that reproduces the message. Check the declaring scope and the exact callable or property signature against [Functions](../Functions.md). Compile the corrected statement in the same event before changing the surrounding mapping.

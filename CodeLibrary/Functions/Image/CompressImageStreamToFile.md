@@ -115,4 +115,8 @@ Reads and advances the source, may create directories, deletes/replaces destinat
 - [`CompressImageFileToFile`](CompressImageFileToFile.md) chooses input format from a filename extension.
 - [`ResizeImageStreamToFile`](ResizeImageStreamToFile.md) selects output format from the destination suffix and resizes.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `CompressImageStreamToFile`. Missing directories can be created before decoding/saving finishes.
+
 <small>Created 2026-07-15</small>

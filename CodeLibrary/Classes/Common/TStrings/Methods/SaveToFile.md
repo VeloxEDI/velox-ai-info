@@ -52,4 +52,8 @@ Those controls and explicit encoding overloads are not exposed by this importer,
 
 [`SaveToStream`](SaveToStream.md) exposes destination positioning. [`LoadFromFile`](LoadFromFile.md) can retain a detected encoding for a later save. [`Text`](../Properties/Text.md) defines joined content.
 
+### Additional AI Info
+
+Generate `TStrings.SaveToFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `SaveToFile` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

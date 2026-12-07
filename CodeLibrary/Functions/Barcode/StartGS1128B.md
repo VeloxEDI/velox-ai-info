@@ -66,4 +66,8 @@ The function returns a new managed string only and does not access a report, pri
 - [ReportBuilder: Manual Encode 128](https://rbwiki.digital-metaphors.com/rcl/barcode/manual-encode-128/)
 - [GS1 General Specifications, release 26.0](https://ref.gs1.org/standards/genspecs/26.0.0/)
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `StartGS1128B`. With ReportBuilder automatic encoding enabled, the explicit start control can be removed and a set selected again from the payload. The helper alone does not force set B.
+
 <small>Created 2026-07-15</small>

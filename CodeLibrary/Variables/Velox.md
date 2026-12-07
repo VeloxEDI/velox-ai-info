@@ -33,4 +33,8 @@ Deprecated `InitialiseInterchange` assigns interchange issue/event views to thes
 
 An issue/event dataview row is configured data, not automatic proof that a notification was sent, a transaction failed/succeeded, a database commit occurred or an audit event is complete. Validate required fields and keys, distinguish current-row state from persisted state, and use the documented function that performs the intended effect.
 
+## Additional AI Info
+
+For event or issue data, identify the scriptlet and view that supplied the current row. Verify a stored event or issue through the destination write before reporting that the row was persisted.
+
 <small>Created 2026-07-19</small>

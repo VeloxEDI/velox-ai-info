@@ -52,4 +52,8 @@ Only this owner-based constructor is exposed. NativeXML constructors that choose
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream constructor implementation lineage.
 - [W3C XML elements](https://www.w3.org/TR/xml/#sec-starttags) - element-name and start/end-tag requirements.
 
+### Additional AI Info
+
+Use the constructor declared for `TNativeXML` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+
 <small>Created 2026-07-15</small>

@@ -52,3 +52,7 @@ Value := Item.ID;
 - `Write-only property` - a setter exists but no getter is registered.
 - `Not a property` - a host default-property registration named a non-property item.
 - `Assignment (':=') expected` - assignment syntax rather than property accessibility.
+
+## Additional AI Info
+
+For a failed assignment, check the property declaration on the receiver. If it returns an object, look up a documented method on that object to make the intended change.

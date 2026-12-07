@@ -74,4 +74,8 @@ The product's native enum contains a ninth trailing member, `fatNTLM`, labelled 
 - [RFC 6750 bearer tokens](https://www.rfc-editor.org/rfc/rfc6750) - bearer-token usage and protection.
 - [RFC 6749 OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) - OAuth authorization framework.
 
+### Additional AI Info
+
+For a real script declaration that uses `TvxAuthType`, start with [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

@@ -83,4 +83,8 @@ None. The terminal reads the DateUtils average-month global but does not modify 
 - [`MonthsBetween`](MonthsBetween.md) truncates a timestamp-normalised distance to complete average months.
 - [`MinuteSpan`](MinuteSpan.md) demonstrates the same raw span family at a fixed-unit scale.
 
+### Additional AI Info
+
+When the destination expects a whole-unit count, compare `MonthSpan` with [MonthsBetween](MonthsBetween.md). Use a partial-unit interval to expose the difference.
+
 <small>Created 2026-07-15</small>

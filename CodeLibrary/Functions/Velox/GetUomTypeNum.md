@@ -70,4 +70,8 @@ The source comparison chain contains separate `Type_Quantity_String` and `Type_U
 
 - [`GetUomTypeCode`](GetUomTypeCode.md) performs the numeric-to-code conversion and always renders value `1` as `Unit`.
 
+### Additional AI Info
+
+For a worked use of `GetUomTypeNum` inside another operation, see the example for [Type_Tie_String](../../Constants/Velox/Type_Tie_String.md).
+
 <small>Created 2026-07-15</small>

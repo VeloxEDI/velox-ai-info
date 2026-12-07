@@ -54,3 +54,7 @@ These declarations illustrate the distinction; Velox users do not register host 
 - `Not a property` - the named default member has the wrong registered item kind.
 - `Unknown Property` - no registered member has the requested name.
 - `Period ('.') expected` - one possible user-code result when `Object[Index]` has no valid default property.
+
+## Additional AI Info
+
+For `Not an array property`, isolate the smallest statement that reproduces the message. Check the declaring scope and the exact callable or property signature against [Functions](../Functions.md). Compile the corrected statement in the same event before changing the surrounding mapping.

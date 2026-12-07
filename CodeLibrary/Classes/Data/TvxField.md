@@ -68,4 +68,8 @@ The owning view/dataset controls lifetime. A retained reference follows cursor m
 - `AsSQL` and `AsSQLTrim` getters quote formatted display text, not a typed parameter value; both setters contain a lossy substring bug and should not be used for round trips.
 The Velox Scripting parser ignores the trailing token after the completed return type and the runtime importer binds the method, so the method remains available.
 
+### Additional AI Info
+
+Resolve the field against the current dataset and record. Test a null, a blank and a legitimate zero when the mapping treats them differently. To find where a script receives or passes a `TvxField` value, check the declarations for [Field](../../Variables/Data/Field.md), [TvxClientDataSet.FieldName](TvxClientDataSet/Properties/FieldName.md).
+
 <small>Created 2026-07-15</small>

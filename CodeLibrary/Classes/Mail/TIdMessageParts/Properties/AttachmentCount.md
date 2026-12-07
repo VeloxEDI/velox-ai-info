@@ -45,4 +45,8 @@ The count is independent of whether an attachment has a filename, Content-ID, re
 
 - [Indy upstream: `TIdMessageParts`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - field, property and `CountParts` implementation.
 
+### Additional AI Info
+
+Read `TIdMessageParts.AttachmentCount` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

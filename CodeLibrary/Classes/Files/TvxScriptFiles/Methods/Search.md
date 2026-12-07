@@ -89,4 +89,8 @@ Native enumeration errors are swallowed into `Exists = False`. String allocation
 
 - [Microsoft Learn: `FindFirstFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findfirstfilew)
 
+### Additional AI Info
+
+Use `Files.Search` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md).
+
 <small>Created 2026-07-15</small>

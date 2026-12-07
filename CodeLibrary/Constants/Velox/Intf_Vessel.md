@@ -85,4 +85,8 @@ Prefer the named constant over literal `32`. It preserves category intent while 
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — expands the supported numeric tag.
 
+### Additional AI Info
+
+When binding the selected interface, check whether the destination expects a number or text. Use `Intf_Vessel` for the numeric key and [Intf_Vessel_String](Intf_Vessel_String.md) for the text value. Match the field to `Interface.Num = 32`.
+
 <small>Created 2026-07-15</small>

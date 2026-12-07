@@ -45,4 +45,8 @@ The raw list belongs to the associated Indy response. Velox does not clear it at
 
 - [RFC 9110 section 5: Fields](https://www.rfc-editor.org/rfc/rfc9110#section-5)
 
+### Additional AI Info
+
+Use `Response.HeaderCount` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

@@ -45,4 +45,8 @@ Use an approved intranet endpoint, control redirects across trust boundaries, an
 
 - [Microsoft Negotiate authentication overview](https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-overview)
 
+### Additional AI Info
+
+Use `Http.Domain` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `Domain` on `TIdEMailAddressItem`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

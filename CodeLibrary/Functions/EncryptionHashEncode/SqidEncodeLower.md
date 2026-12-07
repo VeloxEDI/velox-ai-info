@@ -81,4 +81,8 @@ Use the lowercase encoder and decoder as a versioned pair. Check permissions on 
 
 - [Sqids FAQ](https://sqids.org/faq) - official guidance on intended use, non-negative values, minimum length, blocklists and reversibility.
 
+### Additional AI Info
+
+For a worked use of `SqidEncodeLower` inside another operation, see the example for [SqidDecodeLower](SqidDecodeLower.md).
+
 <small>Created 2026-07-15</small>

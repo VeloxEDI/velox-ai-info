@@ -63,4 +63,8 @@ Allocates heap memory and creates an object identity.
 - [`Free`](Free.md) is the nil-safe cleanup operation.
 - [`ClassName`](../Properties/ClassName.md) exposes the actual runtime class name.
 
+### Additional AI Info
+
+Use the constructor declared for `TObject` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+
 <small>Created 2026-07-15</small>

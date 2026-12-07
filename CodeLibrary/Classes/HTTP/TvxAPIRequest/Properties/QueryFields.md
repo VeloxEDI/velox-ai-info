@@ -45,4 +45,8 @@ Define an allow-list of parameter names, maximum counts/lengths, duplicate polic
 
 - [RFC 3986 section 2.1: Percent-Encoding](https://www.rfc-editor.org/rfc/rfc3986#section-2.1)
 
+### Additional AI Info
+
+Use `Request.QueryFields` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

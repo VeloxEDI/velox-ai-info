@@ -54,4 +54,8 @@ GUIDs provide a large identifier space, not authenticity, authorization, orderin
 
 - [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562.html) - UUID formats and byte-order conventions.
 
+### Additional AI Info
+
+For a real script declaration that uses `TGUID`, start with [GetFID](../../Functions/Velox/GetFID.md), [NewGuid](../../Functions/Guid/NewGuid.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

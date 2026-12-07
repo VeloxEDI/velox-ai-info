@@ -75,4 +75,8 @@ Writes `AValue` on success only. No other state changes.
 - [`DecodeDateDay`](DecodeDateDay.md) performs the inverse decomposition.
 - [`DayOfTheYear`](DayOfTheYear.md) extracts the one-based ordinal.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryEncodeDateDay` before using the output variable. Compare the failure contract with [EncodeDateDay](EncodeDateDay.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

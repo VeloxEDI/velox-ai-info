@@ -43,4 +43,8 @@ Treat the value as untrusted and possibly empty. Test [`Request`](../../../../Va
 
 - [RFC 9110 section 7.6.1: Connection](https://www.rfc-editor.org/rfc/rfc9110#section-7.6.1)
 
+### Additional AI Info
+
+Use `Request.Connection` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

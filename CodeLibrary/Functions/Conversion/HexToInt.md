@@ -77,4 +77,8 @@ None outside temporary/result string allocation.
 - [`HexToBin`](HexToBin.md) decodes pairs into a stream but has a different, permissive failure contract.
 - [`BinToInt`](BinToInt.md) performs Velox's permissive 32-bit positional binary scan.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `HexToInt`. Empty input, whitespace and embedded/trailing separators are invalid.
+
 <small>Created 2026-07-15</small>

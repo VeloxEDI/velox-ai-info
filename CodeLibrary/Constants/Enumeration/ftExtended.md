@@ -37,4 +37,8 @@ end;
 
 It is binary floating point: many decimal fractions are approximate, NaN/Infinity/provider support varies, and exact equality/money/decimal identifiers are unsafe uses. Preserve the source schema and actual field class rather than assuming the enum guarantees wider-than-Double storage.
 
+### Additional AI Info
+
+When generating a field definition, select `ftExtended` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

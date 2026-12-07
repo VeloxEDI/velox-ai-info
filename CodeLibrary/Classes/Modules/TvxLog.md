@@ -72,4 +72,8 @@ Messages added through native Info/Warning/Issue/Duplicate/Cancelled/Error paths
 - [`TvxLogStatusType`](../../Types/Enumerations/TvxLogStatusType.md) — registered enum.
 - [`LogSQLScript`](TvxLog/Methods/LogSQLScript.md) and [`LogSQLComment`](TvxLog/Methods/LogSQLComment.md) — diagnostic trace only.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxLog` value, check the declarations for [TvxHTTP.Create](../HTTP/TvxHTTP/Methods/Create.md).
+
 <small>Created 2026-07-15</small>

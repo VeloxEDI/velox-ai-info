@@ -75,4 +75,8 @@ The shared recode path raises `EConvertError` when the completed value cannot be
 - [`SecondOf`](SecondOf.md) reads the second field.
 - [`RecodeMilliSecond`](RecodeMilliSecond.md) replaces the smaller millisecond field.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `RecodeSecond`. Passing `65535` preserves the existing second value.
+
 <small>Created 2026-07-15</small>

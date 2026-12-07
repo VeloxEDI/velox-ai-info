@@ -64,4 +64,8 @@ Potentially large destructive mutation with arbitrary descendant destructors/not
 - [`Components`](../Properties/Components.md) returns the live references this method invalidates.
 - [`Owner`](../Properties/Owner.md) explains lifetime ownership.
 
+### Additional AI Info
+
+Generate `TComponent.DestroyComponents` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

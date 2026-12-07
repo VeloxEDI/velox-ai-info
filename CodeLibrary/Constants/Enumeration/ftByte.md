@@ -37,4 +37,8 @@ end;
 
 Negative or greater-than-255 assignments require provider conversion/range handling and must not be silently wrapped. Null, validation constraints and database type remain separate metadata. Avoid confusing the alphabetical sidebar position 91 with ordinal 44 or the value range.
 
+### Additional AI Info
+
+When generating a field definition, select `ftByte` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

@@ -81,4 +81,8 @@ None. The input is passed by value.
 - [`RecodeTime`](RecodeTime.md) replaces several time fields together.
 - [`RecodeDateTime`](RecodeDateTime.md) exposes all replaceable fields.
 
+### Additional AI Info
+
+When choosing a companion entry for `RecodeMinute`, consider [RecodeTime](RecodeTime.md) — replaces all clock fields while preserving the encoded calendar date.
+
 <small>Created 2026-07-15</small>

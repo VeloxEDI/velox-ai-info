@@ -68,4 +68,8 @@ Capture the value once when one processing decision needs a stable reference ins
 - [`Now`](Now.md) returns current host-local fields.
 - [`LocalToUTC`](LocalToUTC.md) applies Velox's legacy local-to-UTC conversion to an existing encoded value and has different caveats.
 
+### Additional AI Info
+
+For a worked use of `NowUTC` inside another operation, see the example for [TJSONArray.AddDatetime](../../Classes/JSON/TJSONArray/Methods/AddDatetime.md).
+
 <small>Created 2026-07-15</small>

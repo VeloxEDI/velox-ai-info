@@ -61,4 +61,8 @@ end;
 - [RFC 8259 JSON](https://www.rfc-editor.org/rfc/rfc8259) - JSON interchange format.
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - XML document format.
 
+### Additional AI Info
+
+For a real script declaration that uses `TvxFileType`, start with [TvxFileDef.FileType](../../Classes/Modules/TvxFileDef/Properties/FileType.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

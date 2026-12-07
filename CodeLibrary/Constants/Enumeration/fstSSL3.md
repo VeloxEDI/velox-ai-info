@@ -34,4 +34,8 @@ Sets the obsolete SSL 3.0 minimum. Use a modern TLS minimum for new connections.
 
 - [RFC 7568: Deprecating SSLv3](https://www.rfc-editor.org/rfc/rfc7568) - prohibition and migration context.
 
+### Additional AI Info
+
+Choose `fstSSL3` by the meaning of its [TvxSSLClientType](../../Types/Enumerations/TvxSSLClientType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md).
+
 <small>Created 2026-07-15</small>

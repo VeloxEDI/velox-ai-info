@@ -35,4 +35,8 @@ The setter assigns the string through Value, so native validation can raise and 
 
 Formatting of numbers/dates and custom Variants follows Velox Variant conversion and process/runtime settings; this property does not apply a Velox format mask. Use explicit formatting when deterministic interchange text is required.
 
+### Additional AI Info
+
+Bind `AsString` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsString` on `TJSONValue`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -48,4 +48,8 @@ DisplayName + ': ' + AsString
 
 `DisplayName` is normally the field's display label or field name. The value portion uses `AsString`, not `DisplayText`; display formatting or an `OnGetText` presentation can therefore differ from other UI output. A null value normally contributes an empty string, leaving the label and colon.
 
+### Additional AI Info
+
+Use `Field.AsInfo` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md). The Code Library also has `AsInfo` on `TJSONValue`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

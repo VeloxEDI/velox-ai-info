@@ -72,4 +72,8 @@ Invalid or non-finite encoded values can raise during decoding or produce non-us
 - [`IsValidDate`](IsValidDate.md) checks individual Gregorian date fields.
 - [`DaysInAYear`](DaysInAYear.md) returns 365 or 366 for a year.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsInLeapYear`, consider [IsValidDate](IsValidDate.md) — isValidDate validates Gregorian year, month and day fields against Velox's supported calendar range.
+
 <small>Created 2026-07-15</small>

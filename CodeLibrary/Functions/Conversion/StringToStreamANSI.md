@@ -80,4 +80,8 @@ Overwrites from offset zero, can extend and repositions `M`; never shortens or f
 - [`StringToStreamUTF8`](StringToStreamUTF8.md) writes portable UTF-8.
 - [`BytesToStream`](BytesToStream.md) supplies replacement semantics for a prepared byte array.
 
+### Additional AI Info
+
+For a worked use of `StringToStreamANSI` inside another operation, see the example for [StreamToStringANSI](StreamToStringANSI.md).
+
 <small>Created 2026-07-15</small>

@@ -65,4 +65,8 @@ The data definition owns its lifetime; retaining it after the owner is freed is 
 - [`ModuleLoaded`](../../TvxModule/Properties/ModuleLoaded.md) explains why its writable flag is not a load operation.
 - [`TvxFileDef`](../../../Modules/TvxFileDef.md) is the visible data-definition descendant commonly using this property.
 
+### Additional AI Info
+
+Use `Data.FileCon` with the `TvxDataDef` receiver illustrated here. The example obtains `Data` from [Source](../../../../Variables/Modules/Source.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

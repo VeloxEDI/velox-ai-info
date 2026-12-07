@@ -73,4 +73,8 @@ Preserve leading characters in identifiers and validate the source before operat
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Voyage`](DATA_Voyage.md) is the independent voyage workspace that can reference a vessel.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Description`, `IMONo`. Before generating the same field access on `DATA_Vessel`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

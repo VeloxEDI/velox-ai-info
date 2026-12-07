@@ -73,4 +73,8 @@ The friendly suffix communicates intended use only. It does not validate record 
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - `DATA_Voyage`, `DATA_Vessel`, `DATA_Port` and `DATA_Temperature` are separate friendly datasets documented later.
 
+### Additional AI Info
+
+The worked record uses `BookingNo`, `VoyageNo`. Before generating the same field access on `DATA_Booking`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

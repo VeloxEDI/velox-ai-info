@@ -45,4 +45,8 @@ The function only returns a path. Do not use it to construct a command from untr
 
 - [Microsoft: GetSystemDirectoryW](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemdirectoryw)
 
+### Additional AI Info
+
+Resolve `SystemDirectory` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>

@@ -62,4 +62,8 @@ The search works on string code units. Do not use half of a surrogate pair or on
 - [`BreakStringLast`](BreakStringLast.md) uses this primitive but has a Velox multi-character length defect; supply it one delimiter character only.
 - [`PosEx`](PosEx.md) searches forward for an exact substring from an offset.
 
+### Additional AI Info
+
+Use distinguishable sample values for `Delimiters`, `S` when checking `LastDelimiter`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

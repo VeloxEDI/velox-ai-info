@@ -58,3 +58,7 @@ Enum ordinals are implementation contracts, not durable external interchange for
 - XML, HTTP and mail members expose the versions/types compiled into Velox; they are not a complete catalogue of newer standards.
 
 Effects, validation and errors occur when a consumer uses it—for example, opening a transport, locating a dataset record or serializing a packet. Each child page documents that terminal path and its quirks.
+
+## Additional AI Info
+
+Start at the consuming field, method or property and follow its declared enumeration. For example, a dataset Locate takes a set of locate options. An unrelated enumeration member can have the same ordinal.

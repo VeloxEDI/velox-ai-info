@@ -74,4 +74,8 @@ Because `DATA_ASNINL` and `DATA_ASNLine` share object identity, a query, `Create
 - [`DATA_ASNLine`](DATA_ASNLine.md) is the primary friendly name for this object.
 - [`DATA_ASN`](DATA_ASN.md) is a different header object.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_ASNINL`, include [DATA_ASNLine](DATA_ASNLine.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

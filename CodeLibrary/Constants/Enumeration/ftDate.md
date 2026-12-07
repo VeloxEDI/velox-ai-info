@@ -41,4 +41,8 @@ Text assignment uses `StrToDate` with current host `FormatSettings`; display use
 
 This member carries no timezone. Treat a business date such as an invoice date as a calendar value, not an instant to convert between UTC and local time.
 
+### Additional AI Info
+
+When generating a field definition, select `ftDate` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

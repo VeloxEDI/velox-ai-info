@@ -73,4 +73,8 @@ The friendly suffix communicates intended use only. It does not validate record 
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_BillTo`](DATA_BillTo.md) is the distinct opposite billing-role container.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Name`. Before generating the same field access on `DATA_BillFrom`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

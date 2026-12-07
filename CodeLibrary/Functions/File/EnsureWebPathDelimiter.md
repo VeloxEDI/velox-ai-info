@@ -77,4 +77,8 @@ This helper is suitable for Velox web-path conventions, not general URL canonica
 - [`IncludeWebPathDelimeter`](IncludeWebPathDelimeter.md) adds boundary slashes without converting backslashes.
 - [`EnsureCorrectPathDelimiter`](EnsureCorrectPathDelimiter.md) chooses web or Windows style from a leading heuristic.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `EnsureWebPathDelimiter`. Empty input stays empty rather than becoming `'/'`.
+
 <small>Created 2026-07-15</small>

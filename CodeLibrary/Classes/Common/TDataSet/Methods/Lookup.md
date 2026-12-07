@@ -52,4 +52,8 @@ Semicolon-separated multiple result fields return the dataset default property's
 
 [`Locate`](Locate.md) moves the cursor and returns Boolean. [`Fields`](../Properties/Fields.md) reads the current live record.
 
+### Additional AI Info
+
+Use `Data.Lookup` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

@@ -69,4 +69,8 @@ Changing FileType after the DataModule/schema/engine state has been prepared can
 - [`ProcessXSDSchema`](../Methods/ProcessXSDSchema.md) — XML-specific schema path.
 - [`ProcessExcelTemplate`](../Methods/ProcessExcelTemplate.md) — Excel-specific template path.
 
+### Additional AI Info
+
+Use `Source.FileType` with the `TvxFileDef` receiver illustrated here. The example accesses it through [Source](../../../../Variables/Modules/Source.md).
+
 <small>Created 2026-07-15</small>

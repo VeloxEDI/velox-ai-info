@@ -53,4 +53,8 @@ end;
 
 Because `rfReplaceAll` is absent, scanning stops after the first match.
 
+### Additional AI Info
+
+Use distinguishable sample values for `S`, `OldPattern`, `NewPattern` when checking `StringReplaceFirst`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

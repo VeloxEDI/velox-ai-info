@@ -93,3 +93,7 @@ Bit masks should use constants and variables of a deliberate compatible integer 
 - `Unary` — Boolean and bitwise `not`.
 - `Relational (Comparison)` — creates Boolean values from comparisons.
 - `if`, `while loop` and `repeat loop` — consume Boolean conditions.
+
+## Additional AI Info
+
+When the input is an integer flag field, identify the bit mask before applying a Boolean-style condition. For a predicate, return the Boolean result required by the owning event.

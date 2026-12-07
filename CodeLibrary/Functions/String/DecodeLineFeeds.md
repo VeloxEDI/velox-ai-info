@@ -61,4 +61,8 @@ Choose a marker that cannot occur as ordinary data, or escape the data at the fo
 - [`EncodeLineBreaks`](EncodeLineBreaks.md) converts CRLF and lone LF to a marker.
 - [`EncodeLineFeeds`](EncodeLineFeeds.md) converts CRLF pairs only.
 
+### Additional AI Info
+
+For a round-trip check, feed the components from `DecodeLineFeeds` into [EncodeLineFeeds](EncodeLineFeeds.md). Compare the portion of the original timestamp represented by those components.
+
 <small>Created 2026-07-15</small>

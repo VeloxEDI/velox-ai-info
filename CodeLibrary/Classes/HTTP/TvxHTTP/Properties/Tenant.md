@@ -51,4 +51,8 @@ Writing a new tenant does not invalidate an unexpired OAuth access token or cach
 - [Microsoft identity platform OAuth 2.0 client-credentials flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow)
 - [Oracle NetSuite OAuth 2.0 client-credentials flow](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_162730264820.html)
 
+### Additional AI Info
+
+Use `Http.Tenant` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

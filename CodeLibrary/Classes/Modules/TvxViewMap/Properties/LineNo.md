@@ -50,4 +50,8 @@ The direct setter performs no insert, cancel or validation and accepts negative/
 
 LineNo is not guaranteed to match a source dataset row, file line, view RecordCount, saved record number or durable key. Treat it as current event-loop context only.
 
+### Additional AI Info
+
+Bind `LineNo` to the `TvxViewMap` instance used by the surrounding operation. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

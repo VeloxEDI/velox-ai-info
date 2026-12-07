@@ -88,4 +88,8 @@ Use the constant to make configuration intent explicit, then validate the surrou
 - [`GetPODTypeCode`](../../Functions/Velox/GetPODTypeCode.md) converts a supported POD number to text.
 - [`POD_Delivered`](./POD_Delivered.md), [`POD_Updated`](./POD_Updated.md) and [`POD_Cancelled`](./POD_Cancelled.md) are separate POD lifecycle values.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use `Type_CustomerPOD` for the numeric key and [Type_CustomerPOD_String](Type_CustomerPOD_String.md) for the text value.
+
 <small>Created 2026-07-15</small>

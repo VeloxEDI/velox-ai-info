@@ -65,4 +65,8 @@ Invalid ISO year/week/day fields raise `EConvertError` through `EncodeDateWeek`.
 - [`EndOfTheWeek`](EndOfTheWeek.md) always returns the Sunday ending the week that contains an existing value.
 - [`EncodeDateWeek`](EncodeDateWeek.md) returns the selected day's midnight.
 
+### Additional AI Info
+
+For a date-range filter, compare `EndOfAWeek` with [StartOfAWeek](StartOfAWeek.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

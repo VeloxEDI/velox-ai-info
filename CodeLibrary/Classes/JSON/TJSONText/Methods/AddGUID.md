@@ -48,4 +48,8 @@ No GUID parsing occurs here; the caller must already provide `TGUID`. Conversion
 
 - [RFC 8259 section 7: Strings](https://www.rfc-editor.org/rfc/rfc8259#section-7)
 
+### Additional AI Info
+
+Resolve `AddGUID` on `TJSONText` before selecting the arguments and return type. The Code Library also has `AddGUID` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

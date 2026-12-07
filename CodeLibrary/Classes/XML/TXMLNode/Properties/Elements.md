@@ -58,4 +58,8 @@ Each access scans from the start of the relevant immediate list until it reaches
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - filtered element getter and nil bounds behavior.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - ordered element content and other information-item kinds.
 
+### Additional AI Info
+
+Read `TXMLNode.Elements` from the current object. If a script needs to change it, trace the operation that produces the value. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

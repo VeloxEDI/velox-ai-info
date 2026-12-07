@@ -45,4 +45,8 @@ The failed insertion does not transfer/store the new associated object. If the c
 
 With `Sorted=False`, the duplicate policy is normally ignored.
 
+### Additional AI Info
+
+Choose `dupError` by the meaning of its [TDuplicates](../../Types/Enumerations/TDuplicates.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TStringList.Duplicates](../../Classes/Lists/TStringList/Properties/Duplicates.md).
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ The installed Velox UTF-8 identifier helper does not fully validate continuation
 
 NextToken changes the parser state even when later conversion fails. It performs buffered stream reads and can raise for an invalid string, unsupported encoding, line exceeding the fixed buffer, or underlying I/O failure.
 
+### Additional AI Info
+
+Resolve `NextToken` on `TParser` before selecting the arguments and return type. Use [Char](../../../../Types/DataTypes/Char.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

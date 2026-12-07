@@ -41,4 +41,8 @@ When a byte is rendered as text, choose decimal, hexadecimal or an encoding expl
 
 Byte arrays are appropriate for raw payloads; a String buffer in the Stream adapter is an untyped compatibility surface, not a safer replacement.
 
+### Additional AI Info
+
+For a worked use of `Byte` inside another operation, see the example for [D4](TGUID/D4.md).
+
 <small>Created 2026-07-15</small>

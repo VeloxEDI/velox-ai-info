@@ -53,4 +53,8 @@ It can also differ from the global `TestMode` configuration value if native orch
 - [`Log`](Log.md) explains how the value reaches a private log.
 - [`TestMode`](../../../../Variables/Config/TestMode.md) is the separate global configuration variable.
 
+### Additional AI Info
+
+Use `Data.Test` with the `TvxLogRelative` receiver illustrated here. The example obtains `Data` from [Source](../../../../Variables/Modules/Source.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

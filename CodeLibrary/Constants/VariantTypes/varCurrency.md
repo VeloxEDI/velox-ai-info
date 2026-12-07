@@ -44,4 +44,8 @@ This representation is usually safer than binary floating point for monetary val
 
 The raw code can also include array/by-reference flags. [`VarType`](../../Functions/Variant/VarType.md) itself performs no conversion; mask to inspect the base type.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varCurrency`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

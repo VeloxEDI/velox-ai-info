@@ -42,4 +42,8 @@ Clearing a message's live MIME boundary stack changes parser/encoder working sta
 
 The operation is non-transactional: the boundary list is cleared before the parent list. An exceptional failure or concurrent access between those operations could expose mismatched internal state.
 
+### Additional AI Info
+
+Generate `TIdMIMEBoundary.Clear` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Clear` on `TIdMessage`, `TJSONValue`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -58,4 +58,8 @@ When default email is enabled, the getter processes the global setup NotifyEmail
 - [`Locals`](../../../../Variables/Locals/Locals.md) — tag-value source.
 - [`TvxActionMan`](../../TvxActionMan.md) — owning flow manager.
 
+### Additional AI Info
+
+Use `Action.NotifyEmail` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md). The Code Library also has `NotifyEmail` on `TvxSetup`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

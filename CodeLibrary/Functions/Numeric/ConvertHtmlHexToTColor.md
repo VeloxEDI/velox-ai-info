@@ -70,4 +70,8 @@ The operation is pure. Validate/trim the input before calling when malformed tex
 
 - [`ExtractNumber`](ExtractNumber.md) is another permissive text-to-number helper, with different filtering and locale rules.
 
+### Additional AI Info
+
+When choosing a companion entry for `ConvertHtmlHexToTColor`, consider [StrToInt](../Conversion/StrToInt.md) — strToInt parses a signed LongInt through Velox scripting, returning -1 when the text is invalid.
+
 <small>Created 2026-07-15</small>

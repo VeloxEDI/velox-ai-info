@@ -69,4 +69,8 @@ Time and memory are proportional to `aLength`; large or malicious lengths can ex
 - [`VarArraySet`](VarArraySet.md) converts and assigns one element.
 - [`VarType`](VarType.md) reports `varArray` together with the element base code.
 
+### Additional AI Info
+
+For a worked use of `VarArrayCreate` inside another operation, see the example for [VarType](VarType.md).
+
 <small>Created 2026-07-15</small>

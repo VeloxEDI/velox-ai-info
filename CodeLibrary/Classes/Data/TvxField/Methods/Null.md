@@ -39,4 +39,8 @@ This method is unrelated to the Pascal/Variant `Null` value constructor except f
 
 The state follows the current dataset record. Use [`IsNullEmpty`](IsNullEmpty.md) or [`IsNullZero`](IsNullZero.md) only when their wider sentinel rules are intended.
 
+### Additional AI Info
+
+Use `Field.Null` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

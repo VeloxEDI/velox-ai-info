@@ -46,4 +46,8 @@ The getter calls `OnGetText(Field, Text, False)` when assigned; otherwise it cal
 
 Concrete parsing can clear on empty text, strip configured thousand separators, use current locale date/number rules, round/range-check, or reject invalid input. A successful assignment follows normal edit-state, validation, provider and change-event handling.
 
+### Additional AI Info
+
+Bind `Text` to the `TField` instance used by the surrounding operation. The Code Library also has `Text` on `TIdEMailAddressItem`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

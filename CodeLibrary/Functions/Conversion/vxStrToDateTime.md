@@ -88,4 +88,8 @@ Local explicit settings avoid Velox global-format races; a later system-locale c
 - [`vxStringtoDateTime`](vxStringtoDateTime.md) uses a caller-supplied Velox mask and returns zero on ordinary failure.
 - [`vxStringtoTime`](vxStringtoTime.md) converts `ShortTimeFormat` into a Velox mask and anchors the result to today.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `vxStrToDateTime`. Negative `TDateTime` dates are combined with time by subtraction to preserve representation of pre-epoch timestamps.
+
 <small>Created 2026-07-15</small>

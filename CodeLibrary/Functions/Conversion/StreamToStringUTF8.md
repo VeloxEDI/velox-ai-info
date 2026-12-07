@@ -79,4 +79,8 @@ Changes `M.Position`; does not change stream content or ownership.
 - [`StringToStream`](StringToStream.md) currently uses the same UTF-8 writer path.
 - [`StreamToString`](StreamToString.md) detects and removes a leading UTF-8 BOM.
 
+### Additional AI Info
+
+When choosing a companion entry for `StreamToStringUTF8`, consider [StreamToString](StreamToString.md) — reads an entire stream and decodes a recognised BOM, falling back to the system ANSI encoding.
+
 <small>Created 2026-07-15</small>

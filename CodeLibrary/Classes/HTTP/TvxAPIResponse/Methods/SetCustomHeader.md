@@ -53,4 +53,8 @@ The response and list are host-owned and mutable. The call can raise for a nil/i
 - [RFC 9110 section 5: Fields](https://www.rfc-editor.org/rfc/rfc9110#section-5)
 - [RFC 9112 section 6: Message Body and Transfer Codings](https://www.rfc-editor.org/rfc/rfc9112#section-6)
 
+### Additional AI Info
+
+Use `Response.SetCustomHeader` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md).
+
 <small>Created 2026-07-15</small>

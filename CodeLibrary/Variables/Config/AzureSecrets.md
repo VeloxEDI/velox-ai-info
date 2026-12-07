@@ -59,4 +59,8 @@ This lookup can perform authentication, DNS/TLS/network I/O and JSON parsing. Ke
 - [`TvxAzureSecretList`](../../Classes/Config/TvxAzureSecretList.md)
 - [`TvxVariableList`](../../Classes/Config/TvxVariableList.md)
 
+### Additional AI Info
+
+For a lookup that still returns an old value, distinguish the selected vault, requested name and cached result. Verify a fresh retrieval without putting the retrieved credential in diagnostic output.
+
 <small>Created 2026-07-19</small>

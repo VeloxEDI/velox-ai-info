@@ -63,3 +63,7 @@ Prefer structured control flow where it expresses the same intent more clearly.
 - `Invalid jump` - the label exists but a jump crosses a protected boundary.
 - `Colon (':') expected` - malformed labelled-statement syntax.
 - `Duplicate identifier` - a conflicting declaration in the same scope.
+
+## Additional AI Info
+
+When diagnosing `Label '%s' not set`, start at the first reported location. Find the exact label named in the diagnostic's full text. Compile again in the original event to see which later messages remain.

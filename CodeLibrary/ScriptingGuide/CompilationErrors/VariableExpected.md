@@ -88,3 +88,7 @@ The check occurs before or alongside type compatibility. A literal passed to a `
 - `Assignment (':=') expected` - a writable target was resolved but the assignment token is missing.
 - `Read-only property` - a property has no registered setter.
 - `Write-only property` - a property has no registered getter.
+
+## Additional AI Info
+
+If the failing argument is an expression or a property, declare a writable local of the exact var parameter type. Copy the value in and, if required, write the changed value back after the call.

@@ -84,4 +84,8 @@ Reads the host clock and timezone-derived local time. It does not modify the clo
 - [`IncHour`](IncHour.md) performs a fixed encoded-hour adjustment without reading the host clock.
 - [`IsToday`](IsToday.md) is another host-local-clock-dependent DateUtils predicate.
 
+### Additional AI Info
+
+When choosing a companion entry for `LocalToUTC`, consider [IncHour](IncHour.md) — adds a signed count of whole hours to a `TDateTime` through DateUtils timestamp arithmetic.
+
 <small>Created 2026-07-15</small>

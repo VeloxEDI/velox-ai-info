@@ -65,4 +65,8 @@ Use `fatNetsuiteOAuth` with the registered account, application and signing key 
 - [RFC 7523: JWT profiles for OAuth 2.0 client authentication](https://www.rfc-editor.org/rfc/rfc7523) - client-assertion model.
 - [RFC 7518: JSON Web Algorithms](https://www.rfc-editor.org/rfc/rfc7518) - ES512 identifier and signing requirements.
 
+### Additional AI Info
+
+Choose `fatNetsuiteOAuth` by the meaning of its [TvxAuthType](../../Types/Enumerations/TvxAuthType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md).
+
 <small>Created 2026-07-15</small>

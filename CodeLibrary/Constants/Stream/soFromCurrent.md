@@ -51,4 +51,8 @@ The constant is the legacy `LongInt` ordinal 1. Velox's current script method ac
 
 The constant does not imply that every `TStream` descendant is seekable. Unsupported descendants can raise or otherwise reject the operation.
 
+### Additional AI Info
+
+For a seek using `soFromCurrent`, record the initial position, the signed offset and the resulting position. The same offset can select a different byte when the origin changes.
+
 <small>Created 2026-07-15</small>

@@ -75,4 +75,8 @@ Use `SameDateTime` when date and millisecond-resolved time must both match. Use 
 - [`SameDateTime`](SameDateTime.md) compares date and time down to the encoded millisecond.
 - [`IsSameDay`](IsSameDay.md) has different value/basis interval semantics.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `SameDate`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

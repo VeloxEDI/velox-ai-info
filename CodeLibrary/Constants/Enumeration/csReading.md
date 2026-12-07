@@ -37,4 +37,8 @@ Property setters can run while sibling properties and referenced components are 
 
 This does not mean a file, dataset or network response is being read for business processing. It describes framework property deserialization only. Scripts cannot set it and should not use it as a concurrency guard.
 
+### Additional AI Info
+
+For a worked use of `csReading` inside another operation, see the example for [TComponentState](../../Types/Sets/TComponentState.md).
+
 <small>Created 2026-07-15</small>

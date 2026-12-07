@@ -72,4 +72,8 @@ A fixed UTC offset is not a civil time-zone definition: daylight-saving changes,
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Zone`](DATA_Zone.md) is a separate geographic/business-zone workspace and does not establish a time-zone relation.
 
+### Additional AI Info
+
+The worked record uses `ZoneCode`, `OffsetMinutes`, `Description`. Before generating the same field access on `DATA_ZoneOffset`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

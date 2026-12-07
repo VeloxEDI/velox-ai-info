@@ -65,4 +65,8 @@ The reviewed parser does not resolve an external DTD through files or the networ
 - [W3C XML encoding detection](https://www.w3.org/TR/xml/#charencoding) - XML byte encoding rules.
 - [OWASP XML Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_Security_Cheat_Sheet.html) - parser resource and trust boundaries.
 
+### Additional AI Info
+
+Use `SampleXml.LoadFromStream` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
+
 <small>Created 2026-07-15</small>

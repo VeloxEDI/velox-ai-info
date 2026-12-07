@@ -73,4 +73,8 @@ The resulting Variant is assigned back; a failure in addition/assignment propaga
 - [`Inc`](Inc.md) increments supported typed integer storage but does not return the previous value and does not accept a Variant through its registered path.
 - [`Dec`](Dec.md) decrements supported typed integer storage.
 
+### Additional AI Info
+
+Pass writable script variables for `aValue` (`variant`) when calling `GetAndInc`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

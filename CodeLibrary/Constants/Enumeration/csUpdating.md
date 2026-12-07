@@ -37,4 +37,8 @@ It is unrelated to a dataset update, software upgrade, Git pull or Velox configu
 
 The framework owns the transient read-only flag. Avoid side effects that assume the final inherited state while it is present.
 
+### Additional AI Info
+
+When choosing a companion entry for `csUpdating`, consider [TComponentState](../../Types/Sets/TComponentState.md) — tComponentState reports the active loading, streaming, destruction and design-time flags of a component.
+
 <small>Created 2026-07-15</small>

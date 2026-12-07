@@ -41,4 +41,8 @@ The getter converts decrypted [`Value`](Value.md) with [`VarToStr`](../../../../
 
 This is text quoting, not parameter binding and not type-aware SQL serialization. Prefer database parameters where available.
 
+### Additional AI Info
+
+Bind `AsSQL` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsSQL` on `TJSONValue`, `TvxField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

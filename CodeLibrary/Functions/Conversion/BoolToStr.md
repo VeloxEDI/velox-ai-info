@@ -68,4 +68,8 @@ With `UseBoolStrs = True`, it ensures the global `TrueBoolStrs` and `FalseBoolSt
 
 It does not modify Velox flow data or configuration directly.
 
+### Additional AI Info
+
+When binding `BoolToStr` to a destination, preserve its `string` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

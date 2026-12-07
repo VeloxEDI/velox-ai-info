@@ -57,4 +57,8 @@ This is modified Velox Scripting standard-function selector 27. The runtime has 
 
 Target length can cause a large allocation; apply a sensible limit to external values.
 
+### Additional AI Info
+
+When binding `PadZ` to a destination, preserve its `String` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

@@ -91,4 +91,8 @@ Product source registers the complete 25-member declaration shown above.
 
 - [RemObjects PascalScript source](https://github.com/remobjects/pascalscript) - upstream compiler/runtime project.
 
+### Additional AI Info
+
+For a real script declaration that uses `TIFException`, start with [ExceptionType](../../Functions/Exceptions/ExceptionType.md), [RaiseException](../../Functions/Exceptions/RaiseException.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

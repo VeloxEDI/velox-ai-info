@@ -45,4 +45,8 @@ Writing a new value does not clear the active request authentication or retained
 - [RFC 6749 section 4.1.1: Authorization request](https://www.rfc-editor.org/rfc/rfc6749#section-4.1.1)
 - [RFC 6749 section 10.6: Authorization-code redirect URI manipulation](https://www.rfc-editor.org/rfc/rfc6749#section-10.6)
 
+### Additional AI Info
+
+Use `Http.CallbackURL` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

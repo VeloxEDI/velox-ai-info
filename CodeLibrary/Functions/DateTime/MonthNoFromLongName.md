@@ -78,4 +78,8 @@ The wrapper reads process-wide locale state and creates a temporary local format
 - [`MonthNoFromShortName`](MonthNoFromShortName.md) searches the separate short-month-name array.
 - [`MonthOf`](MonthOf.md) extracts a numeric month from an encoded date/time.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `MonthNoFromLongName`. Zero means no match and is not a valid month number.
+
 <small>Created 2026-07-15</small>

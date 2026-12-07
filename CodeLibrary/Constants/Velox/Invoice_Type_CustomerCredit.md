@@ -85,4 +85,8 @@ Migrate the identifier spelling to `Type_CustomerCredit` when editing an existin
 - [`GetInvoiceTypeNum`](../../Functions/Velox/GetInvoiceTypeNum.md) converts a recognised code to its numeric type.
 - [`GetInvoiceTypeCode`](../../Functions/Velox/GetInvoiceTypeCode.md) converts a supported number to its canonical code.
 
+### Additional AI Info
+
+When updating an existing mapping that uses `Invoice_Type_CustomerCredit`, use [`Type_CustomerCredit`](./Type_CustomerCredit.md) for a new numeric reference. Check the destination field before using the corresponding text code.
+
 <small>Created 2026-07-15</small>

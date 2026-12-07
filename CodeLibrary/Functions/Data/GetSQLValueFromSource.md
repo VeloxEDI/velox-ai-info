@@ -62,4 +62,8 @@ The exact SQL is logged. Query-body errors are logged with script and SQL contex
 - [`GetSQLValueFromDest`](GetSQLValueFromDest.md) targets a destination.
 - [`GetDataSetFromSource`](GetDataSetFromSource.md) returns a full live dataset.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetSQLValueFromSource`, consider [GetSQLValueFromDest](GetSQLValueFromDest.md) — runs a query on a selected destination connection and returns the first field value or Null.
+
 <small>Created 2026-07-15</small>

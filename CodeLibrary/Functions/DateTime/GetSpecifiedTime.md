@@ -70,4 +70,8 @@ Invalid date or time fields raise `EConvertError` through [`EncodeDate`](EncodeD
 - [`EncodeDateTime`](EncodeDateTime.md) combines the same fields with correct pre-epoch sign handling.
 - [`DecodeDate`](DecodeDate.md) supplies the retained calendar fields.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aHour`, `aMinute`, `aSecond` when checking `GetSpecifiedTime`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

@@ -83,4 +83,8 @@ Normal return still requires application-level confirmation of the expected outp
 - [Indy upstream: `IdAttachmentFile.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachmentFile.pas) - upstream descendant context; Velox's bundled copy contains material modifications described above.
 - [Indy upstream: `IdAttachment.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachment.pas) - inherited complete-content transfer contract.
 
+### Additional AI Info
+
+When choosing a companion entry for `TIdAttachmentFile`, consider [TIdAttachment](TIdAttachment.md) — defines the abstract mail-part transfer contract used by concrete attachments to load and save complete file or stream content.
+
 <small>Created 2026-07-15</small>

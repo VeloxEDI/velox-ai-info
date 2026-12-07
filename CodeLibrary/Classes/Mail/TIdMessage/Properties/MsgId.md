@@ -67,4 +67,8 @@ No message was generated.
 - [Indy upstream: `EnsureMsgIDBrackets`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdGlobalProtocols.pas) - exact normalization boundary.
 - [RFC 5322 section 3.6.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.4) - Message-ID syntax, uniqueness and relationship to reply fields.
 
+### Additional AI Info
+
+Use `Msg.MsgId` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

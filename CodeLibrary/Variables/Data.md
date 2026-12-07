@@ -50,4 +50,8 @@ Dataset names do not authenticate users, authorise parties, enforce application 
 
 See [`Datasets`](../ScriptingGuide/Datasets.md) for the scripting cursor, field and edit model. Each child page documents the exact runtime binding, current product convention, aliases and implementation quirks for that public name.
 
+## Additional AI Info
+
+Start with the call that filled the dataset. For an in-memory schema trace CreateData. For a query trace the selected connection and SQL. Then identify which later step reads the current record or replaces the contents.
+
 <small>Created 2026-07-19</small>

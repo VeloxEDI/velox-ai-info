@@ -43,4 +43,8 @@ A present non-null value is converted with `ISO8601ToDate(value.AsString, True)`
 
 The lookup is observational: it uses `FindValue` and does not create missing null fields. `0` is only a default chosen by the caller; a non-null value that converts to date zero is returned normally.
 
+### Additional AI Info
+
+Resolve `GetChildDateTime` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

@@ -59,4 +59,8 @@ The method performs no XML name, hierarchy, namespace, schema or document-elemen
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - owning node-list and Parent assignment implementation.
 - [W3C XML document structure](https://www.w3.org/TR/xml/#sec-documents) - XML structural constraints that NodeAdd itself does not enforce.
 
+### Additional AI Info
+
+Resolve `NodeAdd` on `TXMLNode` before selecting the arguments and return type. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

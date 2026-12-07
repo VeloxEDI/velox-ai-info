@@ -64,4 +64,8 @@ It uses the same fast append path when the target is empty and both source and t
 
 [`AddObject`](AddObject.md) defines each pair insertion. [`BeginUpdate`](BeginUpdate.md) and [`EndUpdate`](EndUpdate.md) define notification batching. [`Equals`](Equals.md) ignores object associations.
 
+### Additional AI Info
+
+Generate `TStrings.AddStrings` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

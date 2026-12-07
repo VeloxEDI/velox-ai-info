@@ -50,4 +50,8 @@ With the current default line break, inputs of at least `$15000000` bytes use th
 
 [`LoadFromStream`](LoadFromStream.md) starts from a stream's current position. [`SaveToFile`](SaveToFile.md) creates/truncates and uses retained/default encoding.
 
+### Additional AI Info
+
+Generate `TStrings.LoadFromFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromFile` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

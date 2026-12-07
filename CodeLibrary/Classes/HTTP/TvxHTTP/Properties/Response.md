@@ -50,4 +50,8 @@ The response body is fully buffered in memory. Decode it using the explicit `Con
 - [RFC 9110 section 15: Status codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
 - [RFC 9110 section 6: Message abstraction](https://www.rfc-editor.org/rfc/rfc9110#section-6)
 
+### Additional AI Info
+
+Use `Http.Response` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

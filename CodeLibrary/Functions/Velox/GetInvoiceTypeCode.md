@@ -64,4 +64,8 @@ The implementation first evaluates `aInvoiceType = Null`, then uses a `case` sta
 
 - [`GetInvoiceTypeNum`](GetInvoiceTypeNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetInvoiceTypeCode` inside another operation, see the example for [Type_CustomerCredit](../../Constants/Velox/Type_CustomerCredit.md).
+
 <small>Created 2026-07-15</small>

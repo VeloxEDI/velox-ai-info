@@ -45,4 +45,8 @@ Do not use the property as a stable key. Labels can be derived, localized, dupli
 
 The setter can synchronously invoke collection-specific update code and propagate its exceptions after no base text has been stored. Neither the item nor collection notifications are thread-safe.
 
+### Additional AI Info
+
+Bind `DisplayName` to the `TCollectionItem` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

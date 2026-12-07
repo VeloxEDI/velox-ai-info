@@ -37,4 +37,8 @@ Code reached during this phase should avoid unrelated mutations or I/O that woul
 
 The flag does not mean an ordinary file, stream, database or HTTP body is being written. It is framework-controlled, read-only and transient.
 
+### Additional AI Info
+
+When choosing a companion entry for `csWriting`, consider [TComponentState](../../Types/Sets/TComponentState.md) — tComponentState reports the active loading, streaming, destruction and design-time flags of a component.
+
 <small>Created 2026-07-15</small>

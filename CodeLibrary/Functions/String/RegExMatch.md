@@ -59,4 +59,8 @@ end;
 
 Expressions with catastrophic backtracking can consume disproportionate CPU; inputs and patterns from untrusted sources require external size, complexity or timeout controls.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ARegExpr`, `AInputStr` when checking `RegExMatch`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

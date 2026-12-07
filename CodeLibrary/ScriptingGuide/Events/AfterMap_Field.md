@@ -54,3 +54,7 @@ The entire read–execute–write sequence is inside a field-mapping exception h
 - **AfterMap (Record)** — record-control event that follows the field pass.
 - **Testing values** — Variant state checks before conversion.
 - **Datasets** — field assignment and posting behaviour.
+
+## Additional AI Info
+
+Trace the destination dataset and field together. A Boolean assigned here can become field data. Put a decision to keep or cancel the whole record in its record event.

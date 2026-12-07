@@ -110,4 +110,8 @@ The complete current script registration continues through `ftSingle`, as shown 
 
 - [TvxClientDataSet](../../Classes/Data/TvxClientDataSet.md) - dataset operations and field access.
 
+### Additional AI Info
+
+When choosing a companion entry for `TFieldType`, consider [TvxClientDataSet](../../Classes/Data/TvxClientDataSet.md) — provides Velox's host-owned in-memory client dataset for DATA variables, view queries, navigation, lookup, mutation, and packet persistence.
+
 <small>Created 2026-07-15</small>

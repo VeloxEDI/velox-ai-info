@@ -45,4 +45,8 @@ The script registration is read-only even though the native class has a setter. 
 
 Treat Code as an identifier, not proof that the mapping exists; use [`MapNum`](MapNum.md) to distinguish a loaded/created definition from a cached missing item.
 
+### Additional AI Info
+
+Read `TvxMappingItem.Code` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `Code` on `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

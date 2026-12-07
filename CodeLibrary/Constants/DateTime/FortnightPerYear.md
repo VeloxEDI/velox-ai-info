@@ -44,4 +44,8 @@ Define the anchor date, partial-period handling and year/week convention before 
 - [WeeksPerFortnight](WeeksPerFortnight.md) - exact two-week ratio.
 - [WeeksPerYear](WeeksPerYear.md) - related 52-week approximation.
 
+### Additional AI Info
+
+When choosing a companion entry for `FortnightPerYear`, consider [WeeksPerFortnight](WeeksPerFortnight.md) — defines the exact two-week size of a fortnight without choosing a calendar anchor or year-boundary policy.
+
 <small>Created 2026-07-15</small>

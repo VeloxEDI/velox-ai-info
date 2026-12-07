@@ -49,4 +49,8 @@ Unlike [`Post`](Post.md), this wrapper calls Indy `DoRequest` directly and does 
 - [RFC 9110 section 13.1.1: If-Match](https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)
 
+### Additional AI Info
+
+Use `Http.Put` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

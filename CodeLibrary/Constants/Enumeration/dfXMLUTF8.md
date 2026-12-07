@@ -37,4 +37,8 @@ It is normally the portable text choice when a receiver explicitly supports MIDA
 
 Select the format through this argument rather than inferring it from extension. Treat the result as bytes at a stream boundary; do not pass it through an ANSI String conversion. File and stream mutation, cursor, truncation, allocation and exception rules remain those of the chosen save method.
 
+### Additional AI Info
+
+Choose `dfXMLUTF8` by the meaning of its [TDataPacketFormat](../../Types/Enumerations/TDataPacketFormat.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxClientDataSet.SaveToFile](../../Classes/Data/TvxClientDataSet/Methods/SaveToFile.md), [TvxClientDataSet.SaveToStream](../../Classes/Data/TvxClientDataSet/Methods/SaveToStream.md).
+
 <small>Created 2026-07-15</small>

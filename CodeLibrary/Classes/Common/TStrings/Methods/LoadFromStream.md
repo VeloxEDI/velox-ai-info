@@ -59,4 +59,8 @@ The ordinary branch ignores the actual byte count returned by `Read`; a short-re
 
 [`LoadFromFile`](LoadFromFile.md) supplies a shared-read file stream. [`Text`](../Properties/Text.md) describes line splitting. [`SaveToStream`](SaveToStream.md) writes at a destination's current position.
 
+### Additional AI Info
+
+Generate `TStrings.LoadFromStream` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromStream` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

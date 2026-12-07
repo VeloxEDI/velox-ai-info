@@ -40,4 +40,8 @@ The getter rewinds and decodes the complete stream with the explicit ASCII encod
 
 Indy transmits the entire stream size and rewinds it independently, so reading this property before a request does not cause an empty send. The normal request `finally` clears the body, while a failure before the HTTP terminal can leave it queued. The body is held in memory and can appear in HTTP request logging.
 
+### Additional AI Info
+
+Use `Http.ContentAsASCII` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `ContentAsASCII` on `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

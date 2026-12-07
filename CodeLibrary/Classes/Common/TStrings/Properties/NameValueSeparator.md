@@ -51,4 +51,8 @@ A value can contain further separator characters because only the first is struc
 
 [`Names`](Names.md) and [`Values`](Values.md) interpret entries using this character. [`Strings`](Strings.md) exposes the original text.
 
+### Additional AI Info
+
+Bind `NameValueSeparator` to the `TStrings` instance used by the surrounding operation. Use [Char](../../../../Types/DataTypes/Char.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

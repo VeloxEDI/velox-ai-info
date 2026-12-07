@@ -70,4 +70,8 @@ The source compares the input with each literal through `SameText`, in table ord
 
 - [`GetShipmentStatusCode`](GetShipmentStatusCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetShipmentStatusNum` inside another operation, see the example for [Shipment_Draft_String](../../Constants/Velox/Shipment_Draft_String.md).
+
 <small>Created 2026-07-15</small>

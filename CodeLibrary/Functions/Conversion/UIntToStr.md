@@ -71,4 +71,8 @@ Velox Scripting conditionally declares `UIntToStr(UInt64)` when 64-bit support i
 - [`StrToUInt64`](StrToUInt64.md) converts text in the opposite direction.
 - [`IntToStr`](IntToStr.md) formats a signed `Int64` value.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `UIntToStr`. Zero returns `0`, and the maximum unsigned value returns all 20 decimal digits.
+
 <small>Created 2026-07-15</small>

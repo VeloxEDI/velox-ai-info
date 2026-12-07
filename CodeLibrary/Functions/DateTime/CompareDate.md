@@ -75,4 +75,8 @@ None. The function reads only its arguments.
 - [`CompareTime`](CompareTime.md) ignores the calendar date.
 - [`DateOf`](DateOf.md) returns the truncated date value rather than a relationship.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `CompareDate`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

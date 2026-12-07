@@ -68,4 +68,8 @@ The native field defaults to the empty GUID and is used by the product's configu
 - [`GetActionFID`](../../../../Functions/Velox/GetActionFID.md) — resolves a named flow safely.
 - [`TGUID`](../../../../Types/DataTypes/TGUID.md) — declared identifier type.
 
+### Additional AI Info
+
+Leave this property out of generated scripts. For an explicit nested execution, use [GetActionFID](../../../../Functions/Velox/GetActionFID.md) to resolve the target, then look up the execution method for the intended caller context.
+
 <small>Created 2026-07-15</small>

@@ -64,4 +64,8 @@ Fixed-type conversion can allocate temporary string/interface data, and replacin
 - [`VarArrayGet`](VarArrayGet.md) reads a copied element.
 - [`VarAsType`](VarAsType.md) lets a script perform and handle conversion before the write.
 
+### Additional AI Info
+
+Pass writable script variables for `S` (`Variant`) when calling `VarArraySet`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

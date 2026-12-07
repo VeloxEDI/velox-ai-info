@@ -68,4 +68,8 @@ All body bytes, status text, filenames and headers are untrusted remote input. B
 - [RFC 9110 section 6: Message abstraction](https://www.rfc-editor.org/rfc/rfc9110#section-6)
 - [RFC 9110 section 15: Status codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
 
+### Additional AI Info
+
+Read the response for the outbound Http call that just completed. Capture the status and the response evidence needed before issuing another request on the same client. To find where a script receives or passes a `TvxHTTPResponse` value, check the declarations for [TvxHTTP.Response](TvxHTTP/Properties/Response.md).
+
 <small>Created 2026-07-20</small>

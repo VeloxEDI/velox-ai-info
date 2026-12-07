@@ -79,4 +79,8 @@ No persistent file-system change is made. The Windows implementation can briefly
 - [`ForceDirectories`](ForceDirectories.md) creates missing path components.
 - [`CheckFolder`](CheckFolder.md) is a Velox-owned folder check with a separate implementation.
 
+### Additional AI Info
+
+When choosing a companion entry for `DirectoryExists`, consider [ForceDirectories](ForceDirectories.md) — creates every missing directory in a path and reports whether the complete path exists afterward.
+
 <small>Created 2026-07-15</small>

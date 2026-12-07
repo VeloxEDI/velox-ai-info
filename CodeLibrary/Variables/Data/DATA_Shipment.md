@@ -77,4 +77,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_ShipmentManifest`](DATA_ShipmentManifest.md) and [`DATA_ShipmentLine`](DATA_ShipmentLine.md) are independent objects.
 
+### Additional AI Info
+
+The worked record uses `ManifestNum`, `Code`, `ShipmentNo`. Before generating the same field access on `DATA_Shipment`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

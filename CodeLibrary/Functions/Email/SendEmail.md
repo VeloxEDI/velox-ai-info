@@ -120,4 +120,8 @@ No size, timeout or retry argument is exposed.
 - [`SendEmailTo`](SendEmailTo.md) also omits CC/BCC and uses configured sender details rather than explicit sender arguments.
 - [`IsEmailValid`](IsEmailValid.md) performs a narrow syntax screen but is not called by this function.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aTo`, `aFrom`, `aFromName`, `aSubject`, `aMessageHTML` when checking `SendEmail`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

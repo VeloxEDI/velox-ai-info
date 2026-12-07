@@ -66,4 +66,8 @@ Recode logic decodes all fields, replaces only the four time fields and re-encod
 - [`EndOfADay`](EndOfADay.md) accepts separate calendar fields.
 - [`EndOfTheMonth`](EndOfTheMonth.md) also moves to the month's final date.
 
+### Additional AI Info
+
+For a date-range filter, compare `EndOfTheDay` with [StartOfTheDay](StartOfTheDay.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

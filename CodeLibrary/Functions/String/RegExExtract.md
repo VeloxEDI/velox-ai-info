@@ -61,4 +61,8 @@ end;
 
 Velox clears `aPiece`, calls the static two-string `TRegEx.Match(aInput, aExpression)` overload, copies `TMatch.Success` to the Boolean result and, on success, copies `TMatch.Value` to `aPiece`. The default Velox options include `roNotEmpty`.
 
+### Additional AI Info
+
+Pass writable script variables for `aPiece` (`String`) when calling `RegExExtract`. Branch on the returned Boolean before consuming the output.
+
 <small>Created 2026-07-15</small>

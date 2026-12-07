@@ -63,4 +63,8 @@ Raw Read/Write methods expose a Velox Scripting String as byte storage. They do 
 
 Methods mutate the object in place and are not transactional or thread-safe. On an exception, Size, Position and some bytes can already have changed.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TMemoryStream` value, check the declarations for [HexToBin](../../Functions/Conversion/HexToBin.md), [BytesToStream](../../Functions/Conversion/BytesToStream.md).
+
 <small>Created 2026-07-15</small>

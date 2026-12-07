@@ -64,4 +64,8 @@ The final non-empty token is emitted after the same marker removal.
 
 `StringToToken2` is a specialised tokenizer. It normally discards separators and blank source fields, removes every literal `[*]` marker from emitted tokens, and treats `@` specially by seeding the following token with the `@` character. A marker-only field is an exception: it is non-empty before marker removal, so an empty string is added to the result.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `StringToToken2`. Empty input returns an allocated empty list. Tokens are not otherwise trimmed or decoded.
+
 <small>Created 2026-07-15</small>

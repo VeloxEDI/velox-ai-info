@@ -51,4 +51,8 @@ Object field names are inserted between quotes without escaping. A name containi
 
 - [RFC 8259 section 4: Objects](https://www.rfc-editor.org/rfc/rfc8259#section-4)
 
+### Additional AI Info
+
+Resolve `AddObject` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddObject` on `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

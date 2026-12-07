@@ -45,4 +45,8 @@ Surrogate pairs remain two UTF-16 code units and current encoding does not make 
 - [`StringToStreamUTF16`](../../../../Functions/Conversion/StringToStreamUTF16.md) and [`StreamToStringUTF16`](../../../../Functions/Conversion/StreamToStringUTF16.md) document the same explicit little-endian terminals.
 - [`ContentAsUTF16BE`](ContentAsUTF16BE.md) selects big-endian byte order; [`ContentAsString`](ContentAsString.md) can remove a supported leading BOM on read.
 
+### Additional AI Info
+
+Use `Http.ContentAsUTF16` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md). The Code Library also has `ContentAsUTF16` on `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

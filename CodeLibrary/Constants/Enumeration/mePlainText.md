@@ -98,4 +98,8 @@ The constant itself does not raise. Assignment, charset conversion, message/atta
 - [RFC 2045, MIME and content-transfer encoding](https://www.rfc-editor.org/rfc/rfc2045.html)
 - [Indy `IdMessageClient.pas` upstream source](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - legacy body/attachment writer compatibility reference; Velox's source is authoritative.
 
+### Additional AI Info
+
+Choose `mePlainText` by the meaning of its [TIdMessageEncoding](../../Types/Enumerations/TIdMessageEncoding.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TIdMessage.Encoding](../../Classes/Mail/TIdMessage/Properties/Encoding.md).
+
 <small>Created 2026-07-15</small>

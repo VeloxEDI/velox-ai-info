@@ -77,4 +77,8 @@ This is not a streaming decoder and may require substantial memory for large inp
 - [`Base64DecodeBytes`](Base64DecodeBytes.md) returns the decoded bytes without file I/O.
 - [`Base64EncodeFile`](Base64EncodeFile.md) reads a complete file and returns Base64 text.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aBase64String`, `aFileName` when checking `Base64DecodeFile`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

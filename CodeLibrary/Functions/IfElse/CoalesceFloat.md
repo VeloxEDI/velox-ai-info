@@ -99,4 +99,8 @@ The function itself only compares and converts. Both argument expressions are ev
 - [`Coalesce`](Coalesce.md) returns selected text.
 - [`IfNull`](IfNull.md) preserves the selected Variant without forcing a numeric conversion.
 
+### Additional AI Info
+
+Use distinguishable sample values for `v1`, `v2` when checking `CoalesceFloat`. They share the `variant` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

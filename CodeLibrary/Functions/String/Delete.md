@@ -65,4 +65,8 @@ This is modified Velox Scripting standard-procedure selector 5. The handler disp
 
 No Velox map state, logging or transaction state is changed. An alias to the same string variable observes the normal Velox Scripting/string assignment semantics, including copy-on-write for managed strings.
 
+### Additional AI Info
+
+Pass writable script variables for `S` (`String`) when calling `Delete`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

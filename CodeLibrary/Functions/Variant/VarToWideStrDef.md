@@ -67,4 +67,8 @@ Velox uses `VarIsNull` to select the default branch. A non-Null value is assigne
 - [`VarToStrDef`](VarToStrDef.md) returns the native `string` type with the same Null-only default rule.
 - [`VarIsNull`](VarIsNull.md) explicitly identifies the default branch.
 
+### Additional AI Info
+
+Choose a fallback that the destination can distinguish from a valid result. Use [VarToWideStr](VarToWideStr.md) when invalid input should follow the conversion-error path.
+
 <small>Created 2026-07-15</small>

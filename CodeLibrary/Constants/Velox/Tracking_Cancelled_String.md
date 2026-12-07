@@ -83,4 +83,8 @@ It performs only fixed in-process conversion; it does not test or change a live 
 - [`GetTrackingStatusCode`](../../Functions/Velox/GetTrackingStatusCode.md) converts a supported number to text.
 - [`GetTrackingStatusNum`](../../Functions/Velox/GetTrackingStatusNum.md) converts recognised text to a number.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use [Tracking_Cancelled](Tracking_Cancelled.md) for the numeric key and `Tracking_Cancelled_String` for the text value. Match the field to `Shipment_Tracking_Status.Num`.
+
 <small>Created 2026-07-15</small>

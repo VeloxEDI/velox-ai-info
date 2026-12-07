@@ -71,4 +71,8 @@ A script changes the currently loaded object unless a separate authorised host w
 - [`CustomIDValueProcessed`](../Methods/CustomIDValueProcessed.md) — tag-expanded SQL expression.
 - [`TvxDBDef`](../../TvxDBDef.md) — complete record-flagging lifecycle.
 
+### Additional AI Info
+
+Use `Source.UpdateIDFields` with the `TvxDBDef` receiver illustrated here. The example accesses it through [Source](../../../../Variables/Modules/Source.md).
+
 <small>Created 2026-07-15</small>

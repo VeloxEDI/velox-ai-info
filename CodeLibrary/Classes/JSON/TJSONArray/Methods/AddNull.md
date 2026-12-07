@@ -45,4 +45,8 @@ The returned node is owned by the array. Do not free it, and do not retain it af
 
 - [RFC 8259 section 3: JSON values and null](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+Resolve `AddNull` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddNull` on `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

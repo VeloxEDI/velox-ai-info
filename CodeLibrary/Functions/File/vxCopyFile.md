@@ -89,4 +89,8 @@ Copies all file content synchronously and can block for large or remote files.
 
 - [Microsoft `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw) - exact terminal, flags, metadata, link, encryption and failure behavior.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aSourceFile`, `aDestFile` when checking `vxCopyFile`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

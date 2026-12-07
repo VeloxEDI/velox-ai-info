@@ -53,4 +53,8 @@ The Velox Scripting [`NotNull`](NotNull.md) registration is wrong and calls this
 
 - [RFC 8259 section 3: JSON null](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+Bind `IsNull` to the `TJSONValue` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

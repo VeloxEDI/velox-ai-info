@@ -45,4 +45,8 @@ The implementation returns the stored `DisplayLabel` when it is non-empty; other
 
 Changing [`DisplayLabel`](DisplayLabel.md) or renaming an inactive field therefore changes this result. Native access, conversion and validation errors use it for user-facing field identification, so logs may contain a friendly label rather than the programmatic lookup name.
 
+### Additional AI Info
+
+Read `TField.DisplayName` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `DisplayName` on `TCollectionItem`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

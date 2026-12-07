@@ -51,4 +51,8 @@ After proxy/intercept/SSL initialisation Velox clears only the response body. If
 - [RFC 9110 section 5.1: Field names](https://www.rfc-editor.org/rfc/rfc9110#section-5.1)
 - [RFC 9110 section 5.2: Field lines and combined values](https://www.rfc-editor.org/rfc/rfc9110#section-5.2)
 
+### Additional AI Info
+
+Use `Response.Header` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

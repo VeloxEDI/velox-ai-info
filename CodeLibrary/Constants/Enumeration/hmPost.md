@@ -58,4 +58,8 @@ The current Velox API Service executes inbound POST at a matched endpoint and `T
 
 - [RFC 9110 POST](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.3).
 
+### Additional AI Info
+
+Choose `hmPost` by the meaning of its [TvxHTTPMethod](../../Types/Enumerations/TvxHTTPMethod.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxAPIRequest.HTTPMethod](../../Classes/HTTP/TvxAPIRequest/Properties/HTTPMethod.md).
+
 <small>Created 2026-07-15</small>

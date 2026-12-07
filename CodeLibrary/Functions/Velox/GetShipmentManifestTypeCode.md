@@ -61,4 +61,8 @@ A recognized branch returns its fixed counterpart; the fallback returns `Null`.
 
 - [`GetShipmentManifestTypeNum`](GetShipmentManifestTypeNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetShipmentManifestTypeCode` inside another operation, see the example for [Type_CustomerShipment](../../Constants/Velox/Type_CustomerShipment.md).
+
 <small>Created 2026-07-15</small>

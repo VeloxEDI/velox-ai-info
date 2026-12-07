@@ -77,4 +77,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_RemittanceLine`](DATA_RemittanceLine.md) is the independent line dataset.
 
+### Additional AI Info
+
+The worked record uses `Code`, `RemittanceNo`, `CurrencyCode`. Before generating the same field access on `DATA_Remittance`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

@@ -42,4 +42,8 @@ Previously returned variables and datasets become dangling references. The list 
 
 Work is proportional to cached entry count and object/dataset destruction occurs synchronously while other operations on the list are blocked.
 
+### Additional AI Info
+
+Use `Locals.FreeAllVariables` with the `TvxVariableList` receiver illustrated here. The example accesses it through [Locals](../../../../Variables/Locals/Locals.md).
+
 <small>Created 2026-07-15</small>

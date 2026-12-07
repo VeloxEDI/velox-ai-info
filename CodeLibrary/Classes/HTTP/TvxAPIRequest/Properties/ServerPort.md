@@ -52,4 +52,8 @@ Normal TCP ports fit the exposed Integer, but `-1` is an error sentinel and must
 - [RFC 3986 section 3.2.3: Port](https://www.rfc-editor.org/rfc/rfc3986#section-3.2.3)
 - [RFC 9110 section 7.2: Host and :authority](https://www.rfc-editor.org/rfc/rfc9110#section-7.2)
 
+### Additional AI Info
+
+Use `Request.ServerPort` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

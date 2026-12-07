@@ -76,3 +76,7 @@ For a function with a declared return type, the compiler emits `Variable 'Result
 - `Function never used` - a defined hint that the current compiler does not emit.
 - `Unknown identifier` - a misspelled intended reference cannot be resolved.
 - `Unsatisfied Forward` - a routine is declared but never implemented.
+
+## Additional AI Info
+
+For `Variable never used`, isolate the smallest statement that reproduces the message. Check the declaring scope and the exact callable or property signature against [Functions](../Functions.md). Compile the corrected statement in the same event before changing the surrounding mapping.

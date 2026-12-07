@@ -88,4 +88,8 @@ There is no progress, timeout, retry or lock in Velox.
 
 - [Microsoft Learn: `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw)
 
+### Additional AI Info
+
+Use `Files.CopyFile` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md). The Code Library also has `CopyFile` on `TvxFileCon`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

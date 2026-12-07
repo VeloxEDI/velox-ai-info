@@ -45,4 +45,8 @@ It registers hidden `TJSONNumber` beneath `TObject`, not `TJSONValue`, so a dire
 
 Construction is synchronous. Scalar cost is constant; object and array constructors additionally allocate their owning list. Allocation errors and `EJSONError` propagate.
 
+### Additional AI Info
+
+Use the constructor declared for `TJSONValue` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+
 <small>Created 2026-07-15</small>

@@ -58,4 +58,8 @@ Do not use equality with `''`, `0` or `False` as an Empty test. It invokes Varia
 
 The function performs no I/O or Velox-state mutation. Clearing a destination can release reference-counted resources immediately. Other references to separately owned objects are governed by their own ownership; Unassigned is not a substitute for freeing a script-owned object.
 
+### Additional AI Info
+
+Use a missing database value and an empty string as separate checks. Test for `Unassigned` using [VarIsEmpty](../../Functions/Variant/VarIsEmpty.md) before converting the value to text.
+
 <small>Created 2026-07-15</small>

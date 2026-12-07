@@ -47,4 +47,8 @@ After all map view processing, Velox logs each view's RecordCount as records pro
 
 The count can include more than one insertion for a source record when script activity consumes an insert and the engine reopens another. It can also remain incremented/decremented when a downstream Insert/CancelPost raises.
 
+### Additional AI Info
+
+Bind `RecordCount` to the `TvxViewMap` instance used by the surrounding operation. The Code Library also has `RecordCount` on `TvxMap`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

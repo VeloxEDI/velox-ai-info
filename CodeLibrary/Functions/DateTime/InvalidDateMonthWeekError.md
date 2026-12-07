@@ -80,4 +80,8 @@ Control leaves the current statement by exception. There is no external I/O or p
 - [`IsValidDateMonthWeek`](IsValidDateMonthWeek.md) performs the associated non-raising field check.
 - [`InvalidDateTimeError`](InvalidDateTimeError.md) builds the general date/time conversion error and has additional base-value and locale behaviour.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AYear`, `AMonth`, `AWeekOfMonth`, `ADayOfWeek` when checking `InvalidDateMonthWeekError`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

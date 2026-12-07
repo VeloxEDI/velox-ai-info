@@ -45,4 +45,8 @@ Invalid ISO text or incompatible structured/scalar output raises a conversion ex
 
 Duplicate names select the first physical value. A non-null timestamp that converts to zero is returned as zero and is not replaced by the default.
 
+### Additional AI Info
+
+Resolve `OptDateTime` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

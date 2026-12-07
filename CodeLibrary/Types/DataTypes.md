@@ -55,3 +55,7 @@ Variant is convenient at Velox boundaries but shifts validation to runtime. Test
 - Use GUID conversion functions rather than manually joining record fields or raw memory.
 - Never use PChar or native-sized integers as persistent identifiers.
 - Treat managed Strings, Variants, arrays and record values as local values; do not expose their process memory layout.
+
+## Additional AI Info
+
+Start with the receiving field and the highest and lowest values it must preserve. A successful conversion on a small sample does not establish that every identifier or monetary value fits.

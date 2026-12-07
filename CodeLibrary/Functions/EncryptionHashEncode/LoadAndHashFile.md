@@ -82,4 +82,8 @@ The function opens and reads the file. It does not intentionally write or delete
 - [`MD5HashHex`](MD5HashHex.md) hashes UTF-8 text through `System.Hash` and uses lowercase output.
 - [`HashString`](HashString.md) provides Velox's SHA-384 text fingerprint helper.
 
+### Additional AI Info
+
+When choosing a companion entry for `LoadAndHashFile`, consider [MD5HashStream](MD5HashStream.md) — hashes bytes from a stream's current position to its end with MD5 and returns uppercase hexadecimal text.
+
 <small>Created 2026-07-15</small>

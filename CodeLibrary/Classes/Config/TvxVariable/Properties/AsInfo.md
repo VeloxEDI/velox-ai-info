@@ -35,4 +35,8 @@ The setter is deliberately asymmetric: it assigns the complete incoming string t
 
 Value-path assignment honours native validation and encryption. Code and Value are read within a re-entrant monitor, but Code's underlying getter itself is unlocked elsewhere. Treat AsInfo as diagnostic output, not a serialization format; never log secret values merely because the property is named "Info".
 
+### Additional AI Info
+
+Bind `AsInfo` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsInfo` on `TJSONValue`, `TvxField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

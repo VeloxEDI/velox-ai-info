@@ -101,4 +101,8 @@ The caller's `aSuccess` variable is always mutated. No persistent Velox state is
 - [`vxStringtoDateTime`](vxStringtoDateTime.md) has the same parser but no success output.
 - [`StringtoDateTime`](StringtoDateTime.md) is the unprefixed alias of that no-success variant.
 
+### Additional AI Info
+
+Pass writable script variables for `aSuccess` (`Boolean`) when calling `vxStringtoDateTimeValid`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

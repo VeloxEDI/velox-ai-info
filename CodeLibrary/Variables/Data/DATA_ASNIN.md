@@ -73,4 +73,8 @@ Because `DATA_ASNIN` and `DATA_ASN` share object identity, a query, `CreateData`
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_ASN`](DATA_ASN.md) is the primary friendly name for this object.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_ASNIN`, include [DATA_ASN](DATA_ASN.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

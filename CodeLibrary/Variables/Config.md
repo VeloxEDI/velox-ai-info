@@ -38,4 +38,8 @@ Compile-time constants do not automatically refresh. A General Setup or test/pro
 
 The generated child navigation below is the authoritative complete list of Config entries.
 
+## Additional AI Info
+
+Resolve a path under the account that will run the script. For configuration values, check the selected installation and environment. When tracing secrets, record lookup success and keep the value outside logs.
+
 <small>Created 2026-07-19</small>

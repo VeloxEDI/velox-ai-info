@@ -50,4 +50,8 @@ Product source defines the actual contract: `RegisterConstants` locks Setup and 
 
 `TvxSetup.GetVeloxWebUrl` always formats `https://<VeloxWebDomain>:<VeloxWebPort>/`. It includes the port and trailing slash, even when the port is the HTTPS default. Despite the constant name, the value contains no automatic `/admin` path and grants no administrative permission.
 
+### Additional AI Info
+
+When choosing a companion entry for `VeloxWebAdmin`, consider [Setup](Setup.md) — exposes the live host-owned General Setup module and its script-registered property subset.
+
 <small>Created 2026-07-19</small>

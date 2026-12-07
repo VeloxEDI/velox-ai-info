@@ -41,4 +41,8 @@ The classification does not by itself establish an EDI message standard, transpo
 
 Number 2 is reused by many unrelated type/status families. Never infer interchangeability from the integer alone.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use `Type_SupplierASN` for the numeric key and [Type_SupplierASN_String](Type_SupplierASN_String.md) for the text value.
+
 <small>Created 2026-07-15</small>

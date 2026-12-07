@@ -88,4 +88,8 @@ Prefer this named constant over the literal `2`. It preserves the business meani
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — reusable dataset commonly used to load interface row data.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — expands supported `<!...!>` numeric tags in configuration text.
 
+### Additional AI Info
+
+When binding the selected interface, check whether the destination expects a number or text. Use `Intf_ASN` for the numeric key and [Intf_ASN_String](Intf_ASN_String.md) for the text value. Match the field to `Interface.Num = 2`.
+
 <small>Created 2026-07-15</small>

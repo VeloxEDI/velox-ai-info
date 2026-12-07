@@ -51,4 +51,8 @@ Velox XML File Definitions can load XSD/schema information and map root/child co
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - document syntax and processor requirements.
 - [RFC 7303: XML Media Types](https://www.rfc-editor.org/rfc/rfc7303) - `application/xml` and encoding rules.
 
+### Additional AI Info
+
+Choose `fftXMLFile` by the meaning of its [TvxFileType](../../Types/Enumerations/TvxFileType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxFileDef.FileType](../../Classes/Modules/TvxFileDef/Properties/FileType.md).
+
 <small>Created 2026-07-15</small>

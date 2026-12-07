@@ -69,4 +69,8 @@ No text is trimmed, escaped for presentation or redacted. Do not include credent
 - [`LogCancel`](LogCancel.md) normally stops later action steps through cancelled status.
 - [`LogError`](LogError.md) makes the Boolean flow status false and attaches the current script.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogDuplicate`, consider [LogIssue](LogIssue.md) — adds a user business-issue item and raises the current flow's overall status to Issue without directly stopping processing.
+
 <small>Created 2026-07-15</small>

@@ -85,4 +85,8 @@ Prefer `Intf_Suburb` over the literal `26`. The name preserves the reference-cat
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — expands the supported numeric tag name.
 
+### Additional AI Info
+
+When binding the selected interface, check whether the destination expects a number or text. Use `Intf_Suburb` for the numeric key and [Intf_Suburb_String](Intf_Suburb_String.md) for the text value. Match the field to `Interface.Num = 26`.
+
 <small>Created 2026-07-15</small>

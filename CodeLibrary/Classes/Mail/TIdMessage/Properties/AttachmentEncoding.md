@@ -57,4 +57,8 @@ The registry and message are shared mutable state without script-level synchroni
 - [Indy upstream: `IdMessageParts.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - registry lookup and selected encoder storage.
 - [RFC 2045, Content-Transfer-Encoding](https://www.rfc-editor.org/rfc/rfc2045#section-6) - wire-level transfer encodings, which are distinct from this registry selector.
 
+### Additional AI Info
+
+Use `Msg.AttachmentEncoding` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md). The Code Library also has `AttachmentEncoding` on `TIdMessageParts`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ Database persistence happens later if the final status is configured to save.
 - [`LogWarning`](LogWarning.md), [`LogIssue`](LogIssue.md) and [`LogDuplicate`](LogDuplicate.md) raise nonfatal overall statuses.
 - [`TvxLogStatusType`](../../Types/Enumerations/TvxLogStatusType.md) lists the native status order.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogCancel`, consider [InvoiceIssue](InvoiceIssue.md) — queues a header-level invoice issue for deferred VxData persistence and status/event updates at successful flow finalization.
+
 <small>Created 2026-07-15</small>

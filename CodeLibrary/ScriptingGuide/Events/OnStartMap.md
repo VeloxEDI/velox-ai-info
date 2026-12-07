@@ -61,3 +61,7 @@ Compilation errors are logged against the OnStartMap script and prevent a delega
 - **LinkedData** — selects the records processed after this event.
 - **OnEndMap** — matching sequence-completion boundary.
 - **Map processing flow** — complete nested sequence.
+
+## Additional AI Info
+
+Choose initialisation that should happen once for this view. If the state must start fresh for each record, put that reset at the record boundary instead.

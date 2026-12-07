@@ -52,3 +52,7 @@ Compilation and no-parameter signature errors are logged against OnEndMap. Runti
 - **OnStartMap** — matching sequence-start boundary.
 - **AfterDetailMap** — last per-record event before sequence completion.
 - **Map processing flow** — conditions that suppress or repeat the boundary.
+
+## Additional AI Info
+
+Check which view just finished before using its totals. If the task requires proof of delivery, follow the final destination write and any outbound Transport as separate steps.

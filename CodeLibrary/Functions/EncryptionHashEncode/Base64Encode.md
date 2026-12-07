@@ -69,4 +69,8 @@ The Velox wrapper creates `TBase64Encoding` with line length `0`, calls its stri
 - [`Base64EncodeBytes`](Base64EncodeBytes.md) encodes exact binary bytes.
 - [`Base64EncodeFile`](Base64EncodeFile.md) reads and encodes a complete file.
 
+### Additional AI Info
+
+When choosing a companion entry for `Base64Encode`, consider [Base64Decode](Base64Decode.md) — decodes standard Base64 text and interprets the resulting bytes as UTF-8 text.
+
 <small>Created 2026-07-15</small>

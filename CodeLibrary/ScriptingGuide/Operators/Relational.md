@@ -96,3 +96,7 @@ The compiler makes a `nil` value of the comparison partner's type where supporte
 - `Boolean` — combines comparison results.
 - `String` — concatenation and text-specific considerations.
 - `Testing values` — safe Null/Empty/Boolean testing.
+
+## Additional AI Info
+
+Choose the comparison using the actual types of both operands. Include a missing value in a Map test before treating the comparison as a two-way decision.

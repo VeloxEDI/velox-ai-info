@@ -60,4 +60,8 @@ The returned UTF8String is a value; the caller owns no node through it. Non-ASCI
 - [W3C XPath](https://www.w3.org/TR/xpath/) - standard path language, which FullPath does not implement.
 - [W3C XML namespaces](https://www.w3.org/TR/xml-names/) - namespace-name model not resolved by this property.
 
+### Additional AI Info
+
+Read `TXMLNode.FullPath` from the current object. If a script needs to change it, trace the operation that produces the value. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

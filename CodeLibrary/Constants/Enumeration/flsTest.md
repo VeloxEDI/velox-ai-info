@@ -39,4 +39,8 @@ Default save and notification sets exclude Test. The static email table maps it 
 
 Test mode does not automatically make external side effects safe. Use dedicated test data/endpoints and understand cleanup, especially paths recorded as Write in persisted Test logs.
 
+### Additional AI Info
+
+Choose `flsTest` by the meaning of its [TvxLogStatusType](../../Types/Enumerations/TvxLogStatusType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxLog.StatusType](../../Classes/Modules/TvxLog/Properties/StatusType.md), [TvxLog.RowStatusType](../../Classes/Modules/TvxLog/Properties/RowStatusType.md).
+
 <small>Created 2026-07-15</small>

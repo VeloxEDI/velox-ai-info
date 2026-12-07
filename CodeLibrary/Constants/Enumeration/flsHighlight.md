@@ -39,4 +39,8 @@ Message-log level mapping deliberately does not promote Highlight to overall sta
 
 Use Highlight to render an important informational log line through the intended logging helper, not to classify Flow completion. Never rank outcomes by enum ordinal.
 
+### Additional AI Info
+
+Choose `flsHighlight` by the meaning of its [TvxLogStatusType](../../Types/Enumerations/TvxLogStatusType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxLog.StatusType](../../Classes/Modules/TvxLog/Properties/StatusType.md), [TvxLog.RowStatusType](../../Classes/Modules/TvxLog/Properties/RowStatusType.md).
+
 <small>Created 2026-07-15</small>

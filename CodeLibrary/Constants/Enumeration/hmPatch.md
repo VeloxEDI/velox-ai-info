@@ -58,4 +58,8 @@ After any attempt, Velox clears staged request content and disconnects. It retur
 
 - [RFC 5789 PATCH](https://www.rfc-editor.org/rfc/rfc5789#section-2).
 
+### Additional AI Info
+
+Choose `hmPatch` by the meaning of its [TvxHTTPMethod](../../Types/Enumerations/TvxHTTPMethod.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxAPIRequest.HTTPMethod](../../Classes/HTTP/TvxAPIRequest/Properties/HTTPMethod.md).
+
 <small>Created 2026-07-15</small>

@@ -44,4 +44,8 @@ Do not call `Clear` merely to release a borrowed `Email` reference; it mutates t
 
 - [Indy upstream: `TIdMessage.Clear`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - ordered header/body reset baseline.
 
+### Additional AI Info
+
+Use `Message.Clear` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

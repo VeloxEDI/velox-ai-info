@@ -54,4 +54,8 @@ The compiled getter returns `FFields.Count`. Dynamic fields are normally created
 
 [`Fields`](Fields.md) returns the collection. [`GetFieldNames`](../Methods/GetFieldNames.md) exports names and [`RecordCount`](RecordCount.md) counts rows.
 
+### Additional AI Info
+
+Use `Data.FieldCount` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

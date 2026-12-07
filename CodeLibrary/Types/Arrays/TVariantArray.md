@@ -62,4 +62,8 @@ When a Velox function returns a Variant array, the runtime can convert its first
 - [Variant](../DataTypes/Variant.md) - element type tags, Empty, Null and conversion rules.
 - [Arrays](../Arrays.md) - shared dynamic-array behavior and size controls.
 
+### Additional AI Info
+
+When choosing a companion entry for `TVariantArray`, consider [VarIsEmpty](../../Functions/Variant/VarIsEmpty.md) — tests whether a Variant contains exactly the Empty or Unassigned state.
+
 <small>Created 2026-07-15</small>

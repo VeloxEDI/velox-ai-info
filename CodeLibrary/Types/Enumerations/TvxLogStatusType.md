@@ -68,4 +68,8 @@ end;
 
 A fresh/reset log uses `flsOK`. `TvxLog.IsSuccess` returns true only for `flsOK`; warning, issue, duplicate, cancelled, error, test and highlight are not reported by that exact helper as success.
 
+### Additional AI Info
+
+For a real script declaration that uses `TvxLogStatusType`, start with [TvxLog.StatusType](../../Classes/Modules/TvxLog/Properties/StatusType.md), [TvxLog.RowStatusType](../../Classes/Modules/TvxLog/Properties/RowStatusType.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

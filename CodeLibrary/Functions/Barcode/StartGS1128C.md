@@ -71,4 +71,8 @@ The function creates string data only. It does not alter the receiving report's 
 - [ReportBuilder: Manual Encode 128](https://rbwiki.digital-metaphors.com/rcl/barcode/manual-encode-128/)
 - [GS1 General Specifications, release 26.0](https://ref.gs1.org/standards/genspecs/26.0.0/)
 
+### Additional AI Info
+
+When choosing a companion entry for `StartGS1128C`, consider [StartGS1128A](StartGS1128A.md) — returns ReportBuilder's Code 128 start-set A character followed by its FNC1 character.
+
 <small>Created 2026-07-15</small>

@@ -50,4 +50,8 @@ Modified base `TDataSet.GetRecordCount` returns `-1`. `TCustomClientDataSet` req
 
 [`IsEmpty`](../Methods/IsEmpty.md) checks current-buffer emptiness. [`FieldCount`](FieldCount.md) counts columns, not rows.
 
+### Additional AI Info
+
+Use `Data.RecordCount` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

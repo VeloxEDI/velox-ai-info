@@ -75,3 +75,7 @@ The token has to be interpreted from its surrounding grammar, not from its Engli
 - `Assignment (':=') expected` — the executable storage operator.
 - `Constants` — values registered or declared for scripts.
 - `Types` — type aliases and exposed type definitions.
+
+## Additional AI Info
+
+When diagnosing `Equals ('=') expected`, start at the first reported location. Find the owning `type` or `const` block. Compile again in the original event to see which later messages remain.

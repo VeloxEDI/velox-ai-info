@@ -39,3 +39,7 @@ For support, include the release, Help asset timestamps, symbol, owning event, c
 ## Recovery boundary
 
 See [use the Code Library](../design-and-build/scripting-code-library/code-library.md), [editor and testing](../design-and-build/scripting-code-library/editor-and-testing.md) and [update local documentation](../technical-reference/update-local-documentation.md).
+
+## Additional AI Info
+
+For a member that appears in search but fails in a script, collect the installed release, event, receiver type, exact call and first error. Say whether the failure occurred at compile time or during execution. A match for the same member name on another class cannot establish that this receiver supports it.

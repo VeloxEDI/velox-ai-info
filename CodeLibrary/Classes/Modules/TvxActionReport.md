@@ -72,4 +72,8 @@ The object itself is a live configured step; execution can query data, render a 
 - [`TvxActionItem`](TvxActionItem.md) — inherited active/ownership contract.
 - [`TvxActionMan.Actions`](TvxActionMan/Properties/Actions.md) — obtains configured steps.
 
+### Additional AI Info
+
+When choosing a companion entry for `TvxActionReport`, consider [Actions](TvxActionMan/Properties/Actions.md) — returns a borrowed configured action step by zero-based index from the live flow manager.
+
 <small>Created 2026-07-15</small>

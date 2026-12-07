@@ -65,4 +65,8 @@ Bytes always come from source offset zero through `Size - 1`; source `Position` 
 
 [`SaveToFile`](SaveToFile.md) is a destructive file wrapper around this exact operation. [`Position`](../../../Stream/TStream/Properties/Position.md) controls only the destination side here.
 
+### Additional AI Info
+
+Generate `TCustomMemoryStream.SaveToStream` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `SaveToStream` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

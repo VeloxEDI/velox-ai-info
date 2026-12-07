@@ -55,4 +55,8 @@ Use [`PosEx`](PosEx.md) when the search must start at a caller-specified offset.
 
 `Pos` searches `S` from its beginning for the first exact occurrence of `SubStr`. It returns the one-based starting position or `0` when no match exists.
 
+### Additional AI Info
+
+Use distinguishable sample values for `SubStr`, `S` when checking `Pos`. They share the `String` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

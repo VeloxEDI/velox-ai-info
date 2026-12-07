@@ -39,4 +39,8 @@ Use it for the canonical ASN type token rather than constructing text from UI la
 
 The token is a product vocabulary value, not a localized caption or proof of document direction. Reading it performs no I/O or mutation.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use [Type_CustomerASN](Type_CustomerASN.md) for the numeric key and `Type_CustomerASN_String` for the text value.
+
 <small>Created 2026-07-15</small>

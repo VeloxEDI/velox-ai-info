@@ -41,3 +41,7 @@ Record the decision for each ambiguous side effect and who verified the receiver
 ## Recovery boundary
 
 Flow auto-retry and Transport retry are separate mechanisms. Review [retry/failure semantics](../design-and-build/flows/runtime/retry-failure-and-cancellation.md) and [Transport Logs](transport-logs.md).
+
+## Additional AI Info
+
+For an uncertain send, use the original business key, Flow log number and Transport record to trace the same item. Record which side effects are confirmed, still queued or unknown. If a service did not answer the running-action check, keep its state unknown until you have another observation. [MCP investigation examples](../technical-reference/velox-mcp-workflows.md)

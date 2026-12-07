@@ -81,4 +81,8 @@ None. The terminal reads the DateUtils average-month global but does not modify 
 - [`MonthSpan`](MonthSpan.md) returns fractional approximate months using raw span arithmetic.
 - [`IncMonth`](IncMonth.md) performs calendar-month adjustment with end-of-month clamping.
 
+### Additional AI Info
+
+For a partial unit, compare `MonthsBetween` with [MonthSpan](MonthSpan.md) before mapping the result. Check a pair of timestamps less than one unit apart.
+
 <small>Created 2026-07-15</small>

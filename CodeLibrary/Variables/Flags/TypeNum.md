@@ -60,4 +60,8 @@ Assignment is in-memory state mutation. It does not authenticate a caller, valid
 
 - [`Flags`](../Flags.md) compares bindings, defaults and proven consumers for the complete group.
 
+### Additional AI Info
+
+Resolve `TypeNum` in the business domain used by the script that consumes it. Check the configured numeric reference there before describing it as a user-visible value or saved change.
+
 <small>Created 2026-07-15</small>

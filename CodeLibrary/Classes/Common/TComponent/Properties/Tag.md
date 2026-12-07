@@ -65,4 +65,8 @@ Writing changes live component metadata and may affect descendant/application co
 - [`DesignInfo`](DesignInfo.md) is separate reserved designer metadata.
 - [`ClassName`](../../TObject/Properties/ClassName.md) is diagnostic runtime type text, not a Tag schema.
 
+### Additional AI Info
+
+Bind `Tag` to the `TComponent` instance used by the surrounding operation. Use [NativeInt](../../../../Types/DataTypes/NativeInt.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

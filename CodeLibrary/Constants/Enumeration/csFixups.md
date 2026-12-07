@@ -37,4 +37,8 @@ While present, a reference property can be nil or incomplete even though its ser
 
 This is a component-streaming state, not a Velox data-repair queue, retry status or general configuration-validation result.
 
+### Additional AI Info
+
+When choosing a companion entry for `csFixups`, consider [TComponentState](../../Types/Sets/TComponentState.md) — tComponentState reports the active loading, streaming, destruction and design-time flags of a component.
+
 <small>Created 2026-07-15</small>

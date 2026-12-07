@@ -63,4 +63,8 @@ Read-only. Testing a flag does not pause, cancel or change the corresponding lif
 - [`DestroyComponents`](../Methods/DestroyComponents.md) participates in destruction state.
 - [`Owner`](Owner.md) explains the ownership graph affected by lifecycle operations.
 
+### Additional AI Info
+
+Read `TComponent.ComponentState` from the current object. If a script needs to change it, trace the operation that produces the value. Use [TComponentState](../../../../Types/Sets/TComponentState.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

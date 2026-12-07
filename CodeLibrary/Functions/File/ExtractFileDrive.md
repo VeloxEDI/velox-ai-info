@@ -77,4 +77,8 @@ The current Windows helper recognises a colon in the second character, a convent
 - [`ExtractFilePath`](ExtractFilePath.md) returns the prefix through the final delimiter.
 - [`ProcessPath`](ProcessPath.md) exposes a legacy VCL split into drive, directory and file outputs.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `ExtractFileDrive`. Empty and malformed/incomplete UNC text can return an empty or partial lexical result; it does not raise a validation error.
+
 <small>Created 2026-07-15</small>

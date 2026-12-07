@@ -81,4 +81,8 @@ Record whether a `TDateTime` variable represents UTC or local time in the surrou
 - [`DateUTC`](DateUTC.md) returns the current UTC date, but discards the current time.
 - [`DateTimeToModifiedJulianDate`](DateTimeToModifiedJulianDate.md) uses fractional days and a different epoch.
 
+### Additional AI Info
+
+When choosing a companion entry for `DateTimeToUnix`, consider [DateUTC](DateUTC.md) — returns the current UTC calendar date at midnight by reading the Windows system clock.
+
 <small>Created 2026-07-15</small>

@@ -56,4 +56,8 @@ Valid indexed positions are `0` through `Count - 1`; a zero count means no valid
 
 [`Strings`](Strings.md) and [`Objects`](Objects.md) use this index range. [`Capacity`](Capacity.md) is allocation headroom.
 
+### Additional AI Info
+
+Read `TStrings.Count` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `Count` on `TFields`, `TIdMIMEBoundary`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

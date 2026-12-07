@@ -60,4 +60,8 @@ Array assignment does not immediately copy all elements. Replacing an element th
 - [String](../DataTypes/String.md) - Unicode element semantics and encoding boundaries.
 - [Arrays](../Arrays.md) - shared dynamic-array behavior and safe-copy guidance.
 
+### Additional AI Info
+
+For a real script declaration that uses `TStringArray`, start with [Zip](../../Functions/Compression/Zip.md), [Join](../../Functions/String/Join.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

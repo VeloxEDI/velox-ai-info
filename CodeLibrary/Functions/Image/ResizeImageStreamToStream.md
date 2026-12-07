@@ -127,4 +127,8 @@ Advances/reads source, mutates destination and allocates codec/GDI resources. Do
 - [`ResizeImageFileToStream`](ResizeImageFileToStream.md) selects source format from filename extension.
 - [`CompressImageStreamToStream`](CompressImageStreamToStream.md) re-encodes without resizing.
 
+### Additional AI Info
+
+Pass writable script variables for `aNewImageStream` (`TStream`) when calling `ResizeImageStreamToStream`. Branch on the returned Boolean before consuming the output.
+
 <small>Created 2026-07-15</small>

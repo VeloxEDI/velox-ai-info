@@ -51,4 +51,8 @@ This type is used by [`SoundexInt`](../../Functions/Comparison/SoundexInt.md). A
 - [DecodeSoundexInt](../../Functions/Comparison/DecodeSoundexInt.md) - matching decoder and short-length limitations.
 - [TSoundexLength](TSoundexLength.md) - length used by the string-code family.
 
+### Additional AI Info
+
+For a real script declaration that uses `TSoundexIntLength`, start with [SoundexInt](../../Functions/Comparison/SoundexInt.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

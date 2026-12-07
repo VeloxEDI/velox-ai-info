@@ -68,4 +68,8 @@ terminal handles the complete signed range, including the minimum `Int64` value.
 - [`IntToHex`](IntToHex.md) returns uppercase hexadecimal bit-pattern text.
 - [`FloatToStr`](FloatToStr.md) has locale and precision behaviour that does not apply here.
 
+### Additional AI Info
+
+For a worked use of `IntToStr` inside another operation, see the example for [I1220](../../Constants/Velox/I1220.md).
+
 <small>Created 2026-07-15</small>

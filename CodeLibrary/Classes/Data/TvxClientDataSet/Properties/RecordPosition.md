@@ -40,4 +40,8 @@ Use `RecordPosition` to save your place while you read another record in the sam
 
 Positions depend on the dataset’s current order. Setting an invalid position raises an error. Moving the cursor can post a pending edit, so finish editing before you move it.
 
+### Additional AI Info
+
+Use `DATA1.RecordPosition` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

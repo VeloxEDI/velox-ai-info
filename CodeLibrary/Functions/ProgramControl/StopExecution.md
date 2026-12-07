@@ -44,4 +44,8 @@ The Flow executor observes the log flag between steps. With `Action.IgnoreCancel
 
 The call leaves the Boolean success status unchanged. A successful non-Test run can still commit database work, update source flags and move imported files during normal finalisation. A worker cancellation requested by an operator follows a separate path. Once observed, it overrides `IgnoreCancel`, rolls back open work and skips remaining file and flag finalisation. Completed external effects can persist in either case.
 
+### Additional AI Info
+
+When choosing a companion entry for `StopExecution`, consider [LogError](../Logging/LogError.md) — marks the Process as failed with a user error; the current script must explicitly exit or propagate failure.
+
 <small>Created 2026-07-15</small>

@@ -59,4 +59,8 @@ For attributes and character-data nodes, Value reads decoded/replaced text and w
 - [W3C XML character data](https://www.w3.org/TR/xml/#syntax) - XML character-data and markup rules.
 - [W3C XML CDATA sections](https://www.w3.org/TR/xml/#sec-cdata-sect) - CDATA semantics relevant to mixed content.
 
+### Additional AI Info
+
+Bind `Value` to the `TXMLNode` instance used by the surrounding operation. The Code Library also has `Value` on `TBlobField`, `TBooleanField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

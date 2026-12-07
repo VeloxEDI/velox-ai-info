@@ -59,4 +59,8 @@ The group method does not inspect the lower-level Boolean, so normal completion 
 
 If a connection call raises, the exception is logged, the result becomes false and the `while Result` condition prevents later connections from being visited.
 
+### Additional AI Info
+
+Use `Data.RollbackTran` with the `TvxDataDef` receiver illustrated here. The example obtains `Data` from [Source](../../../../Variables/Modules/Source.md). The Code Library also has `RollbackTran` on `TvxDBCon`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

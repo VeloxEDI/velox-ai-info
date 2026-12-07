@@ -65,3 +65,7 @@ Value := Counter;
 - `Invalid number of parameters` - the selected callable has a different argument count.
 - `Variable Expected` - an output argument is not assignable storage.
 - `Functions` - interpreting registered procedure and function declarations.
+
+## Additional AI Info
+
+When diagnosing `No result`, start at the first reported location. Check the exact Code Library declaration and determine whether it is a `procedure` or `function`. Compile again in the original event to see which later messages remain.

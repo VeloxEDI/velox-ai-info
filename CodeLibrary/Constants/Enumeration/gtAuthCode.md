@@ -57,4 +57,8 @@ Use this value only for an endpoint deliberately compatible with this non-standa
 - [RFC 6749 authorization-code grant](https://www.rfc-editor.org/rfc/rfc6749#section-4.1).
 - [RFC 9700 authorization-code and PKCE guidance](https://www.rfc-editor.org/rfc/rfc9700#section-2.1.1).
 
+### Additional AI Info
+
+Choose `gtAuthCode` by the meaning of its [TvxGrantType](../../Types/Enumerations/TvxGrantType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.GrantType](../../Classes/HTTP/TvxHTTP/Properties/GrantType.md).
+
 <small>Created 2026-07-15</small>

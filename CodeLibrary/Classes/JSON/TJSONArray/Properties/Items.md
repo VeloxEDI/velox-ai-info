@@ -45,4 +45,8 @@ Valid indexes are zero through [`Count`](Count.md) minus one. Negative or too-la
 
 Use `ValueType` or `IsNull` before accessing a type-specific view. Names stored on array items are not used when the parent serializes them.
 
+### Additional AI Info
+
+Read `TJSONArray.Items` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `Items` on `TIdEMailAddressList`, `TIdMessageParts`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

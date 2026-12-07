@@ -79,4 +79,8 @@ The parsed `Extended` helper result is narrowed to this function's `Double` retu
 
 - [`ConvertHtmlHexToTColor`](ConvertHtmlHexToTColor.md) parses a fixed hexadecimal shape rather than filtering decimal text.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExtractNumber`, consider [ConvertHtmlHexToTColor](ConvertHtmlHexToTColor.md) — converts a six-digit HTML RGB hex string to a Windows BGR TColor integer, returning red for other lengths.
+
 <small>Created 2026-07-15</small>

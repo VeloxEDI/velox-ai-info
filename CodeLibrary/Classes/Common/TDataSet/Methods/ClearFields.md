@@ -46,4 +46,8 @@ The method requires an edit-mode state; otherwise it raises `EDatabaseError` (`D
 
 [`Fields`](../Properties/Fields.md) exposes the reinitialized values. [`Cancel`](Cancel.md) restores/abandons the complete edit instead.
 
+### Additional AI Info
+
+Use `Data.ClearFields` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

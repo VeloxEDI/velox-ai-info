@@ -47,4 +47,8 @@ NaN and infinity are possible at the representation level, although a particular
 
 Text parsing/formatting can be locale-dependent. Use explicit invariant format functions for protocols and persisted text.
 
+### Additional AI Info
+
+For a real script declaration that uses `Double`, start with [DaySpan](../../Functions/DateTime/DaySpan.md), [HourSpan](../../Functions/DateTime/HourSpan.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

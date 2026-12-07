@@ -47,3 +47,7 @@ Element Value aggregates immediate text/whitespace/CDATA. Setting Value can inse
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream vendor lineage for the shipped implementation.
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) and [XML Information Set](https://www.w3.org/TR/xml-infoset/) - XML structure and information-item model.
 - [OWASP XML Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_Security_Cheat_Sheet.html) - untrusted XML controls and resource-risk guidance.
+
+## Additional AI Info
+
+Separate the document from the selected node. Establish the path and its parent before changing a child. If sibling elements share a name, check which occurrence the lookup selected.

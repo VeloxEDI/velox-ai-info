@@ -65,4 +65,8 @@ None.
 - [`EmptyGuidString`](EmptyGuidString.md) renders it as text.
 - [`SafeStringToGuid`](SafeStringToGuid.md) returns the empty GUID for exact empty input.
 
+### Additional AI Info
+
+For a worked use of `IsEmptyGuid` inside another operation, see the example for [EmptyGuid](EmptyGuid.md).
+
 <small>Created 2026-07-15</small>

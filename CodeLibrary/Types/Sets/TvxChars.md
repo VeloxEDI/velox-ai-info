@@ -55,4 +55,8 @@ If embedded NUL or non-ASCII input is possible, reject it before using these hel
 - [Char](../DataTypes/Char.md) - the current 8-bit script character boundary.
 - [Sets](../Sets.md) - constructors, ranges and membership operations.
 
+### Additional AI Info
+
+For a real script declaration that uses `TvxChars`, start with [RemoveChars2](../../Functions/String/RemoveChars2.md), [StringContainsOnly](../../Functions/String/StringContainsOnly.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

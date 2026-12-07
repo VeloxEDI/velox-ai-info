@@ -70,4 +70,8 @@ Assignment changes in-memory configuration. When all outer conditions are met, l
 
 Later update cost scales with captured keys, configured batch size and database latency.
 
+### Additional AI Info
+
+Use `Dataview.FlagIdFields` with the `TdaSQLQueryDataView` receiver illustrated here. The example accesses it through [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

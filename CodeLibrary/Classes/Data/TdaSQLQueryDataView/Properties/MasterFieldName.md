@@ -67,4 +67,8 @@ An uncached read can mutate the selected `TdaField`'s link references and can wr
 
 Read after the view and its master have opened. For composite/multiple links, inspect and correct the data definition instead of inferring the whole relationship from this first-field value.
 
+### Additional AI Info
+
+Use `Dataview.MasterFieldName` with the `TdaSQLQueryDataView` receiver illustrated here. The example accesses it through [Dataview](../../../../Variables/Data/Dataview.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

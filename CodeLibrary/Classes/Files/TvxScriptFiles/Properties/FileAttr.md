@@ -83,4 +83,8 @@ The getter returns the `Attr` field unchanged behind an `Exists` guard. It does 
 - [Microsoft Learn: file attribute constants](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants)
 - [Microsoft Learn: `WIN32_FIND_DATAW`](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-win32_find_dataw)
 
+### Additional AI Info
+
+Use `Files.FileAttr` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

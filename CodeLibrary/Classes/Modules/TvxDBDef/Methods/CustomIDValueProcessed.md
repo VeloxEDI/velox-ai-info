@@ -66,4 +66,8 @@ This differs from the global [`ProcessTags`](../../../../Functions/String/Proces
 - [`UpdateIDFields`](../Properties/UpdateIDFields.md) and [`DoUpdateIDFields`](../Properties/DoUpdateIDFields.md) — persisted enablement and transient execution latch.
 - [`TvxDBDef`](../../TvxDBDef.md) — full update lifecycle and SQL boundary.
 
+### Additional AI Info
+
+Use `Source.CustomIDValueProcessed` with the `TvxDBDef` receiver illustrated here. The example accesses it through [Source](../../../../Variables/Modules/Source.md).
+
 <small>Created 2026-07-15</small>

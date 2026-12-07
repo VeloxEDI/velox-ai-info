@@ -90,4 +90,8 @@ The documentation example deliberately does not execute the entry. No runtime or
 - [`GetIssueLevel`](GetIssueLevel.md) documents the status lookup the intended implementation uses.
 - [`LogIssue`](LogIssue.md) adds a current-flow business issue message but does not create an invoice-line issue record.
 
+### Additional AI Info
+
+For a line-specific issue, preserve the invoice and line identity and report that the available call cannot safely record that relationship. Use [InvoiceIssue](InvoiceIssue.md) only when a header-level issue meets the requirement.
+
 <small>Created 2026-07-15</small>

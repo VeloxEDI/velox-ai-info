@@ -46,4 +46,8 @@ This property does not negotiate HTTP/2/HTTP/3, change connection behavior or va
 - [RFC 9112 section 2.3: HTTP Version](https://www.rfc-editor.org/rfc/rfc9112#section-2.3)
 - [RFC 9112 section 4: Status Line](https://www.rfc-editor.org/rfc/rfc9112#section-4)
 
+### Additional AI Info
+
+Use `Response.Version` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md).
+
 <small>Created 2026-07-15</small>

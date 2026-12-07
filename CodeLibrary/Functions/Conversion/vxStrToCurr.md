@@ -85,4 +85,8 @@ The call only constructs local settings and parser state.
 - [`vxCurrStrToFloat`](vxCurrStrToFloat.md) discards many non-numeric characters and returns floating `Extended`, so its acceptance and precision contracts differ.
 - [`vxCurrToStr`](vxCurrToStr.md) formats Currency with the same system-locale policy.
 
+### Additional AI Info
+
+When an input can be malformed, decide how the destination should represent it. [vxStrToCurrDef](vxStrToCurrDef.md) lets the script supply a fallback. A fallback that is also a valid result can hide a rejected input.
+
 <small>Created 2026-07-15</small>

@@ -79,4 +79,8 @@ Invalid or non-finite encoded input can raise during timestamp conversion.
 - [`MilliSecondSpan`](MilliSecondSpan.md) returns a fractional result but uses raw `TDateTime` subtraction.
 - [`MinutesBetween`](MinutesBetween.md) truncates the same timestamp-normalised distance to complete minutes.
 
+### Additional AI Info
+
+For a partial unit, compare `MilliSecondsBetween` with [MilliSecondSpan](MilliSecondSpan.md) before mapping the result. Check a pair of timestamps less than one unit apart.
+
 <small>Created 2026-07-15</small>

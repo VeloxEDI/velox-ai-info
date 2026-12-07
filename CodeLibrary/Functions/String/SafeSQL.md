@@ -66,4 +66,8 @@ In the comment, the returned literal contains outer quotes and the source apostr
 | NUL | Deleted, not escaped or rejected. |
 | Other characters | Copied unchanged between the outer quotes. |
 
+### Additional AI Info
+
+When choosing a companion entry for `SafeSQL`, consider [SQLString](SQLString.md) — builds a single-quoted SQL text literal by removing NUL characters and doubling each apostrophe.
+
 <small>Created 2026-07-15</small>

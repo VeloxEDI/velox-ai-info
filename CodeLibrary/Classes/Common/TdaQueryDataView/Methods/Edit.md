@@ -44,4 +44,8 @@ The terminal `TDataSet.Edit` checks browse state, datasource editing permission 
 
 No field changes occur until assignments are made. [`Post`](Post.md) only calls the client post when `FQuery.Modified` is true, and client posting is still not the same as the SQL DataView save/apply operation.
 
+### Additional AI Info
+
+Use `View.Edit` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

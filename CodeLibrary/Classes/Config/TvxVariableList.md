@@ -51,4 +51,8 @@ Base lists initialise a missing value to Null. Settings performs synchronous sys
 
 Missing and failed values are cached. Source updates or transient recovery are not observed automatically. Explicit removal/all-clear forces later lazy acquisition.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxVariableList` value, check the declarations for [Locals](../../Variables/Locals/Locals.md), [Globals](../../Variables/Globals/Globals.md).
+
 <small>Created 2026-07-15</small>

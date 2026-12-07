@@ -50,4 +50,8 @@ Status changes can affect continuation, error-file movement, notification and pe
 - [`IsSuccess`](IsSuccess.md) — complementary exact OK check with similar mismatch.
 - [`IsCancelled`](IsCancelled.md) — only quick property whose false setter genuinely resets.
 
+### Additional AI Info
+
+Bind `IsError` to the `TvxLog` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

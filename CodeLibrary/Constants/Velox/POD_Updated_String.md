@@ -83,4 +83,8 @@ It performs only fixed in-process conversion; it does not test or change a live 
 - [`GetPODStatusCode`](../../Functions/Velox/GetPODStatusCode.md) converts a supported number to text.
 - [`GetPODStatusNum`](../../Functions/Velox/GetPODStatusNum.md) converts recognised text to a number.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use [POD_Updated](POD_Updated.md) for the numeric key and `POD_Updated_String` for the text value. Match the field to `Shipment_POD_Status.Num`.
+
 <small>Created 2026-07-15</small>

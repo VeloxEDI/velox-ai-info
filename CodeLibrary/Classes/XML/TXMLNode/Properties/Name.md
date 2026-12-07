@@ -60,4 +60,8 @@ The operation is unsynchronized and nontransactional.
 - [W3C XML names](https://www.w3.org/TR/xml/#NT-Name) - legal XML Name grammar.
 - [W3C XML namespaces](https://www.w3.org/TR/xml-names/) - namespace and reserved-prefix constraints not enforced here.
 
+### Additional AI Info
+
+Bind `Name` to the `TXMLNode` instance used by the surrounding operation. The Code Library also has `Name` on `TIdEMailAddressItem`, `TIdMessagePart`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

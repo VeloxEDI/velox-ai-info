@@ -55,3 +55,7 @@ A wrong signature fails event verification. Compilation errors are logged and le
 - **OnStartMap** — executes immediately before initial linked-data resolution.
 - **BeforeMap** — first record-control event for each selected record.
 - **Datasets** — view cursors, fields and ownership.
+
+## Additional AI Info
+
+To diagnose an unexpected row count, distinguish an unset link from a linked view that has zero records. Check the chosen source view and count destination records for each case.

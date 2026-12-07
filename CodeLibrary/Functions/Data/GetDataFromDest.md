@@ -62,4 +62,8 @@ The terminal method closes the dataset, disables `ParamCheck`, clears `FieldDefs
 - [`GetDataSetFromDest`](GetDataSetFromDest.md) selects a destination index.
 - [`GetDataFromSource`](GetDataFromSource.md) targets source index `0`.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetDataFromDest`, consider [GetDataSetFromDest](GetDataSetFromDest.md) — opens SQL into a client dataset using a selected destination database connection.
+
 <small>Created 2026-07-15</small>

@@ -62,4 +62,8 @@ Any number of skipped initial blanks produces one leading delimiter before the f
 
 Velox first calculates a result length, allocates once, then copies delimiters and values with `Move`. Large untrusted arrays or strings should be bounded before joining.
 
+### Additional AI Info
+
+When binding `Join` to a destination, preserve its `string` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

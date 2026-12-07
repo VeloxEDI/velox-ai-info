@@ -66,4 +66,8 @@ With transactions enabled, Test mode attempts to prevent the successful statemen
 - [`ExecSQLStatementAndCommit`](ExecSQLStatementAndCommit.md) selects the destination index explicitly.
 - [`ExecSQLDest`](ExecSQLDest.md) leaves completion to normal flow ownership.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExecSQLDestCommit`, consider [ExecSQLStatementAndCommit](ExecSQLStatementAndCommit.md) — executes SQL on a selected destination and requests immediate commit or Test rollback when transactions are enabled.
+
 <small>Created 2026-07-15</small>

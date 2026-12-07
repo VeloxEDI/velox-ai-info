@@ -82,4 +82,8 @@ Execution is synchronous: the calling script and its worker remain blocked until
 Check the caller’s log and any external effects before considering a retry.
 - Multiple callers can execute the same FID concurrently; downstream resources must tolerate that concurrency.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExecuteFlow`, consider [ExecuteFlow](../../Classes/Modules/TvxActionMan/Methods/ExecuteFlow.md) — synchronously executes another Velox flow identified by its TGuid and returns its result.
+
 <small>Created 2026-07-15</small>

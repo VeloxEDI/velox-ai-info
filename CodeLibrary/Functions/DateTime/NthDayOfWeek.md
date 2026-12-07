@@ -70,4 +70,8 @@ Use the matching encode/decode day-of-week-in-month routines when a year, month,
 - [`EncodeDayOfWeekInMonth`](EncodeDayOfWeekInMonth.md) constructs a date from occurrence and weekday fields.
 - [`DecodeDayOfWeekInMonth`](DecodeDayOfWeekInMonth.md) returns the occurrence and weekday as separate outputs.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `NthDayOfWeek`. Invalid or non-finite encoded input can raise while extracting the day-of-month.
+
 <small>Created 2026-07-15</small>

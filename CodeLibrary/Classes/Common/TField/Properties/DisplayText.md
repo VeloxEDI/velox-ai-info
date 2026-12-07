@@ -43,4 +43,8 @@ end;
 
 A null field commonly produces an empty string, but the callback can choose another representation.
 
+### Additional AI Info
+
+Read `TField.DisplayText` from the current object. If a script needs to change it, trace the operation that produces the value. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

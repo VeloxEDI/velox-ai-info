@@ -48,4 +48,8 @@ The setter begins an update, clears the list and splits text. With the default l
 
 [`GetText`](../Methods/GetText.md) allocates an unmanaged PChar and should generally be avoided. [`LoadFromFile`](../Methods/LoadFromFile.md) and [`SaveToFile`](../Methods/SaveToFile.md) encode/decode this representation.
 
+### Additional AI Info
+
+Bind `Text` to the `TStrings` instance used by the surrounding operation. The Code Library also has `Text` on `TIdEMailAddressItem`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

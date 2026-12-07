@@ -55,4 +55,8 @@ Do not modify the collection while it is being generated, sent, saved, cleared o
 - [Indy upstream: `IdMessageClient.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - parsing and serialization side effects.
 - [RFC 2046, multipart media type](https://www.rfc-editor.org/rfc/rfc2046#section-5.1) - MIME multipart model.
 
+### Additional AI Info
+
+Use `Msg.MessageParts` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

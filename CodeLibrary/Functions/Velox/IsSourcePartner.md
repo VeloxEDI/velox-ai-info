@@ -68,4 +68,8 @@ The function returns `not IsSourceInternal(aSourceNum)`. The internal helper tes
 - [`IsSourceInternal`](IsSourceInternal.md) is the predicate being negated.
 - [`GetSourceCode`](GetSourceCode.md) and [`GetSourceNum`](GetSourceNum.md) provide the recognized four-value mapping.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsSourcePartner`, consider [GetSourceCode](GetSourceCode.md) — converts a Velox source number to its canonical code.
+
 <small>Created 2026-07-15</small>

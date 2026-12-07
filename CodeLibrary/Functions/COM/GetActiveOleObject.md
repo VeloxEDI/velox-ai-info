@@ -96,4 +96,8 @@ Lookup and interface negotiation are synchronous and have no timeout or retry.
 - [Microsoft: `GetActiveObject`](https://learn.microsoft.com/en-us/windows/win32/api/oleauto/nf-oleauto-getactiveobject)
 - [Microsoft: `CLSIDFromProgID`](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-clsidfromprogid)
 
+### Additional AI Info
+
+When choosing a companion entry for `GetActiveOleObject`, consider [CreateOleObject](CreateOleObject.md) — creates a registered Windows Automation object by ProgID and returns its IDispatch interface.
+
 <small>Created 2026-07-15</small>

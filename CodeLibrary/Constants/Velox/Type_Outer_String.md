@@ -80,4 +80,8 @@ It does not load a UOM record or calculate quantities.
 - [`GetUomTypeCode`](../../Functions/Velox/GetUomTypeCode.md) converts a supported type number to text.
 - [`GetUomTypeNum`](../../Functions/Velox/GetUomTypeNum.md) converts recognised text to a type number.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use [Type_Outer](Type_Outer.md) for the numeric key and `Type_Outer_String` for the text value. Match the field to `Uom_Type.Num` / `Uom_Type.Description`.
+
 <small>Created 2026-07-15</small>

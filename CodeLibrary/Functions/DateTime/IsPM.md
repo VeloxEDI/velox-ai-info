@@ -72,4 +72,8 @@ Invalid or non-finite encoded values can raise during decoding or produce non-us
 - [`HourOf`](HourOf.md) returns the decoded hour component.
 - [`IsValidTime`](IsValidTime.md) validates explicit time fields.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `IsPM`. Invalid or non-finite input can raise while its time is decoded.
+
 <small>Created 2026-07-15</small>

@@ -42,4 +42,8 @@ Body-capable methods send the internal stream only when its size is positive. Th
 
 Copying duplicates the entire file in memory before any network send. Check file size and operational limits before loading large inputs.
 
+### Additional AI Info
+
+Use `Http.LoadFromFile` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

@@ -72,4 +72,8 @@ Opens and reads the file without deliberately modifying it.
 - [`LoadFileToStringUTF8`](LoadFileToStringUTF8.md) provides a portable Unicode byte contract.
 - [`SaveStringToFileANSI`](SaveStringToFileANSI.md) performs the corresponding ANSI encoding.
 
+### Additional AI Info
+
+When choosing a companion entry for `LoadFileToStringANSI`, consider [LoadFileToString](LoadFileToString.md) — reads an entire file as text using BOM detection with ASCII fallback.
+
 <small>Created 2026-07-15</small>

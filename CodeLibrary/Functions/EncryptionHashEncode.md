@@ -44,3 +44,7 @@ Record all of the following in an integration specification:
 Hashes are not encryption, unkeyed hashes do not prove who produced a value, and ordinary equality checks may leak timing information in security-sensitive protocols. Never log plaintext secrets or HMAC/encryption keys. File helpers read or write complete files under the Velox service identity and can consume substantial memory for large inputs.
 
 Algorithm names alone do not establish interoperability. Follow the selected child page's verified encoding, case, empty-input, stream-position, file-effect and error rules.
+
+## Additional AI Info
+
+Determine whether the receiver needs reversible encoding, encryption or a digest. Verify the operation using the receiver’s input bytes, text encoding and expected output representation.

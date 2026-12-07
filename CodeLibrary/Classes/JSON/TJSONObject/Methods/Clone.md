@@ -49,4 +49,8 @@ The source is not changed. A nil receiver fails before the method can run. Alloc
 
 Cloning preserves existing serializer states. An empty object clone still serializes through the `}` defect, duplicate fields remain in output and unsafe field names remain unescaped.
 
+### Additional AI Info
+
+Resolve `Clone` on `TJSONObject` before selecting the arguments and return type. The Code Library also has `Clone` on `TJSONValue`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

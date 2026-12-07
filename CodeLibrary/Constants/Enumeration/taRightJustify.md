@@ -56,4 +56,8 @@ Delimited output ignores Alignment. [`taCenter`](taCenter.md) also receives no f
 
 Padding/truncation is linear in the resulting string length and does not report lost content; range and length validation must occur before export.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `taRightJustify`. if the text is shorter than `DisplayWidth`, it prepends spaces until the width is reached; or
+
 <small>Created 2026-07-15</small>

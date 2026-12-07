@@ -69,3 +69,7 @@ end;
 - **Testing values** — safe Variant state checks.
 - **Functions** — parameter modes in registered declarations.
 - **Compilation errors** — procedure header and type mismatch messages.
+
+## Additional AI Info
+
+Use the header supplied by the selected editor. Before adding a success assignment, identify who reads Value. A File Router consumes it as a match condition.

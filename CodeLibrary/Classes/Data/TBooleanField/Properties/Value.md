@@ -71,4 +71,8 @@ Assignment marks the current field/record modified through the owning dataset's 
 
 - [`DisplayValues`](DisplayValues.md) controls only the field's string/display conversion.
 
+### Additional AI Info
+
+Bind `Value` to the `TBooleanField` instance used by the surrounding operation. The Code Library also has `Value` on `TBlobField`, `TDateTimeField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -71,4 +71,8 @@ Variable-group tags use:
 
 Tag processing adds `V_` internally, loads/resolves the group and variable, and replaces all case-insensitive tag occurrences with the variable's `AsString`. A missing group or variable raises an exception. Script indexed access instead returns nil for a missing code.
 
+### Additional AI Info
+
+When choosing a companion entry for `TvxVariableGroup`, consider [TvxVariable](../Config/TvxVariable.md) — stores a named Variant with optional encryption, typed conversion aliases and a lazily owned client dataset.
+
 <small>Created 2026-07-15</small>

@@ -77,4 +77,8 @@ The object is constructed once with diagnostic dataset name `DATA_Order`; lower-
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Order`](DATA_Order.md) is the primary name and [`DATA_PO`](DATA_PO.md) another alias.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_SO`, include [DATA_Order](DATA_Order.md) and [DATA_PO](DATA_PO.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

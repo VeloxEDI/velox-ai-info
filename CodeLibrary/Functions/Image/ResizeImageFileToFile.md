@@ -121,4 +121,8 @@ There is no decompression-bomb or maximum-output guard.
 - [`ResizeImageStreamToFile`](ResizeImageStreamToFile.md) detects source bytes and selects output from destination extension.
 - [`CompressImageFileToFile`](CompressImageFileToFile.md) re-encodes without resizing or destination-format conversion.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aOriginalImageFile`, `aNewImageFile` when checking `ResizeImageFileToFile`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

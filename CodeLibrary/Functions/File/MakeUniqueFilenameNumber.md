@@ -85,4 +85,8 @@ No persistent change. It performs one or more file-system existence queries.
 - [`AppendIdFilename`](AppendIdFilename.md) always inserts a GUID without checking storage.
 - [`FileExists`](FileExists.md) defines the query semantics and race boundary.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `MakeUniqueFilenameNumber`. If `order2.csv` and `order3.csv` exist, the next proposal is `order4.csv`.
+
 <small>Created 2026-07-15</small>

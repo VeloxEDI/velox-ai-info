@@ -64,4 +64,8 @@ Use ASCII when interoperability is more important than localized display, or del
 - [RFC 2047](https://www.rfc-editor.org/rfc/rfc2047.html) - encoded-word representation for non-ASCII header text.
 - [RFC 5322 section 3.6.8](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.8) - optional field syntax used for extension headers.
 
+### Additional AI Info
+
+Use `Msg.Organization` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

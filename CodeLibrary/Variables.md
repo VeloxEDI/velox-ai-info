@@ -41,3 +41,7 @@ Always distinguish an unavailable object (`nil`) from an available object whose 
 - **Scripting Guide > Datasets** — safe navigation and field access.
 - **Classes** — the methods and properties exposed on variable objects.
 - **Scripting Guide > Testing values** — `Null`, empty and sentinel checks.
+
+## Additional AI Info
+
+First identify the lifetime you need. [List](Variables/Helpers/List.md) retains entries in one script, while [Global1](Variables/Globals/Global1.md) can carry a value to another script in the same action.

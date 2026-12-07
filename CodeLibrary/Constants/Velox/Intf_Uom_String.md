@@ -82,4 +82,8 @@ Prefer `Intf_Uom_String` over the literal `Uom` to make the interface-category d
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — dataset for explicit interface-row queries.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — numeric tag processing; this String name is not a tag.
 
+### Additional AI Info
+
+When binding the selected interface, check whether the destination expects a number or text. Use [Intf_Uom](Intf_Uom.md) for the numeric key and `Intf_Uom_String` for the text value. Match the field to `Interface.Num = 23`.
+
 <small>Created 2026-07-15</small>

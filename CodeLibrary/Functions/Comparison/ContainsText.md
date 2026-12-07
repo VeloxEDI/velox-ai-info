@@ -83,4 +83,8 @@ None. The supplied strings are not modified; temporary transformed strings are l
 - [`EndsText`](EndsText.md) tests a suffix and has different empty-input behaviour.
 - [`Comparison`](../Comparison.md) compares the group's text semantics.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AText`, `ASubText` when checking `ContainsText`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

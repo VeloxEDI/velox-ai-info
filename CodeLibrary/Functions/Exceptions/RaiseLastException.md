@@ -86,4 +86,8 @@ When applicable, the procedure changes VM control flow, transfers ownership of a
 - [`ExceptionPos`](ExceptionPos.md) documents the non-preserved handler-position sentinel.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) explains nested handlers and re-raise control flow.
 
+### Additional AI Info
+
+In a review, identify the active handler and the caller that receives the error. When generating a new failure path, follow the documented LogError and Exit pattern, including propagation from helper procedures.
+
 <small>Created 2026-07-15</small>

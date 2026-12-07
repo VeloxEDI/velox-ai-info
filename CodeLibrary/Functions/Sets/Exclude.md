@@ -101,4 +101,8 @@ For wrong broad runtime types—such as a non-set first argument or `Char` membe
 
 - [`Include`](Include.md) sets the corresponding membership bit and has the same compiler/runtime limitations.
 
+### Additional AI Info
+
+For a worked use of `Exclude` inside another operation, see the example for [TIdMessageFlagsSet](../../Types/Sets/TIdMessageFlagsSet.md).
+
 <small>Created 2026-07-15</small>

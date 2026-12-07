@@ -78,4 +78,8 @@ Run this under a service account only with an allow-listed, controlled path. If 
 - [`GZipDecompressFile`](GZipDecompressFile.md) is currently defective and must not be treated as the file inverse.
 - [`ZLibCompressFile`](ZLibCompressFile.md) uses a zlib wrapper rather than gzip.
 
+### Additional AI Info
+
+When choosing a companion entry for `GZipCompressFile`, consider [GZipCompress](GZipCompress.md) — compresses a byte array into a gzip member through Velox's custom System.ZLib wrapper.
+
 <small>Created 2026-07-15</small>

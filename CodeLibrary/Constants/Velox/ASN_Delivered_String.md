@@ -41,4 +41,8 @@ The same token appears in other status domains. Always retain the ASN field/fami
 
 Reading the constant is side-effect free.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use [ASN_Delivered](ASN_Delivered.md) for the numeric key and `ASN_Delivered_String` for the text value.
+
 <small>Created 2026-07-15</small>

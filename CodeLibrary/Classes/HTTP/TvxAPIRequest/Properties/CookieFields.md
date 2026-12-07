@@ -45,4 +45,8 @@ Test [`Request`](../../../../Variables/Helpers/Request.md) and `CookieFields` fo
 
 - [RFC 6265 section 4.2: Cookie header](https://www.rfc-editor.org/rfc/rfc6265#section-4.2)
 
+### Additional AI Info
+
+Use `Request.CookieFields` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

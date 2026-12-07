@@ -47,4 +47,8 @@ Multiplying by 12 can overflow for an unbounded Integer year count before the ca
 - [IncMonth](../../Functions/DateTime/IncMonth.md) - month-based calendar increment.
 - [IncYear](../../Functions/DateTime/IncYear.md) - direct year increment.
 
+### Additional AI Info
+
+When choosing a companion entry for `MonthsPerYear`, consider [IncMonth](../../Functions/DateTime/IncMonth.md) — moves a `TDateTime` by a signed number of calendar months, clamping the day when necessary and preserving its time.
+
 <small>Created 2026-07-15</small>

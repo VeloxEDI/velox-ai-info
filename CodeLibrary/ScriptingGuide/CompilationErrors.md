@@ -75,3 +75,7 @@ end;
 - **Scripting** — compile and event-verification sequence.
 - **Includes** — resolving module-specific failures.
 - **Statements** and **Operators** — grammar and token use.
+
+## Additional AI Info
+
+Start with the first compiler message and its location in the selected event. Compile a correction there before investigating later diagnostics, which can follow from the same missing token or declaration.

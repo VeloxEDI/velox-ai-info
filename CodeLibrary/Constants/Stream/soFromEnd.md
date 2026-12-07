@@ -49,4 +49,8 @@ Velox registers the legacy `LongInt` value 2 and exposes an Int64 offset/result 
 
 The Int64 return reports the resulting absolute position. Keep it rather than round-tripping a large value through Velox's LongInt Position property.
 
+### Additional AI Info
+
+For a seek using `soFromEnd`, record the initial position, the signed offset and the resulting position. The same offset can select a different byte when the origin changes.
+
 <small>Created 2026-07-15</small>

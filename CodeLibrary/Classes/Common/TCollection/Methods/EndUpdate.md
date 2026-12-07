@@ -66,4 +66,8 @@ Mutates the update counter and can synchronously invoke descendant `Update` beha
 - [`BeginUpdate`](BeginUpdate.md) opens the required matching level.
 - [`Clear`](Clear.md) uses an internally balanced batch around item destruction.
 
+### Additional AI Info
+
+Generate `TCollection.EndUpdate` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

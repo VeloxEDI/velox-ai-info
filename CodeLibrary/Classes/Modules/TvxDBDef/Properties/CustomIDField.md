@@ -62,4 +62,8 @@ Assignment therefore changes live definition configuration that may be consumed 
 - [`UpdateIDFields`](UpdateIDFields.md) and [`DoUpdateIDFields`](DoUpdateIDFields.md) — update gates.
 - [`TvxDBDef`](../../TvxDBDef.md) — generated SQL and lifecycle.
 
+### Additional AI Info
+
+Use `Source.CustomIDField` with the `TvxDBDef` receiver illustrated here. The example accesses it through [Source](../../../../Variables/Modules/Source.md).
+
 <small>Created 2026-07-15</small>

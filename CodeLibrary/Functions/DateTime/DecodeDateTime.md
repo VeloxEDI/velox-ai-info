@@ -81,4 +81,8 @@ Only the seven caller variables are changed.
 - [`DecodeTime`](DecodeTime.md) returns only time fields.
 - [`DecodeDateWeek`](DecodeDateWeek.md) returns ISO week fields rather than calendar month/day.
 
+### Additional AI Info
+
+For a round-trip check, feed the components from `DecodeDateTime` into [EncodeDateTime](EncodeDateTime.md). Compare the portion of the original timestamp represented by those components.
+
 <small>Created 2026-07-15</small>

@@ -55,4 +55,8 @@ Indy's default SMTP path chooses `Sender.Address` for the MAIL FROM envelope; if
 - [RFC 5322 section 3.6.2](https://www.rfc-editor.org/rfc/rfc5322#section-3.6.2) - originator fields.
 - [RFC 5321 section 3.3](https://www.rfc-editor.org/rfc/rfc5321#section-3.3) - envelope MAIL FROM context.
 
+### Additional AI Info
+
+Use `Msg.From` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md). The Code Library also has `From` on `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

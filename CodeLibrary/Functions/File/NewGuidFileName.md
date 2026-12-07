@@ -74,4 +74,8 @@ No file-system change. A GUID request is made to the operating system.
 - [`MakeUniqueFilename`](MakeUniqueFilename.md) returns a GUID-suffixed candidate only when the preferred file exists.
 - [`TempFileName`](TempFileName.md) actually creates an empty temporary file and returns its path.
 
+### Additional AI Info
+
+For a worked use of `NewGuidFileName` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
+
 <small>Created 2026-07-15</small>

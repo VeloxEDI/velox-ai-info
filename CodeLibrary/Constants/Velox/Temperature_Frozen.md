@@ -77,4 +77,8 @@ It returns fixed category metadata only and does not test refrigeration or live 
 
 - [`Temperature_Frozen_String`](./Temperature_Frozen_String.md) is the paired category text.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use `Temperature_Frozen` for the numeric key and [Temperature_Frozen_String](Temperature_Frozen_String.md) for the text value. Match the field to `Temperature.Num` / `Temperature.Description`.
+
 <small>Created 2026-07-15</small>

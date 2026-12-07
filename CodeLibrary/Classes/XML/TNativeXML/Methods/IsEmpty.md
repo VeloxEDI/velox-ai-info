@@ -49,4 +49,8 @@ The method does not mutate state. Concurrent mutation is unsafe, and a result ca
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream root-clear test lineage.
 - [W3C XML document structure](https://www.w3.org/TR/xml/#sec-documents) - distinction between the prolog and document element.
 
+### Additional AI Info
+
+Use `SampleXml.IsEmpty` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md). The Code Library also has `IsEmpty` on `TXMLNode`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

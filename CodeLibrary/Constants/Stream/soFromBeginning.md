@@ -51,4 +51,8 @@ Velox registers this legacy name as a `LongInt` constant and exposes `Seek(Offse
 
 Assigning Position also seeks from the beginning, but the direct method exposes the wider offset/result contract. Stream ownership is unchanged.
 
+### Additional AI Info
+
+For a seek using `soFromBeginning`, record the initial position, the signed offset and the resulting position. The same offset can select a different byte when the origin changes.
+
 <small>Created 2026-07-15</small>

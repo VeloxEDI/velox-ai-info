@@ -100,4 +100,8 @@ The function itself reads no Velox configuration and mutates no argument. Both a
 - [`IfEmpty`](IfEmpty.md) tests exact `VarToStr` output and returns a Variant.
 - [`IfNull`](IfNull.md) preserves the selected Variant type and does not treat Empty/blank as Null.
 
+### Additional AI Info
+
+Use distinguishable sample values for `v1`, `v2` when checking `CoalesceEmpty`. They share the `variant` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

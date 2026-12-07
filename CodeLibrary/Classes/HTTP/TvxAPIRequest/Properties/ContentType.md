@@ -45,4 +45,8 @@ Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil` and treat t
 
 - [RFC 9110 section 8.3: Content-Type](https://www.rfc-editor.org/rfc/rfc9110#section-8.3)
 
+### Additional AI Info
+
+Use `Request.ContentType` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

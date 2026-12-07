@@ -76,4 +76,8 @@ The function allocates a Variant array and temporarily locks its data. The curre
 
 - [`ReadBlobValue`](ReadBlobValue.md) contains a separate stream-position and byte/character defect.
 
+### Additional AI Info
+
+When choosing a companion entry for `CreateBlobValue`, consider [ReadBlobValue](ReadBlobValue.md) — attempts to read a blob field into a string but currently returns uninitialized character data for non-empty blobs.
+
 <small>Created 2026-07-15</small>

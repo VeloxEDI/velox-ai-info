@@ -50,4 +50,8 @@ Cloning a container is linear in the complete descendant count, recursive, and c
 
 Construction, allocation and descendant copying exceptions propagate. There is no `try..except` around the newly constructed result. If `CopyFrom` raises, the new root is not freed and a partially cloned tree can leak. Use ordinary error handling around untrusted or very large structures; the method offers no transactional or size limit.
 
+### Additional AI Info
+
+Resolve `Clone` on `TJSONValue` before selecting the arguments and return type. The Code Library also has `Clone` on `TJSONObject`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

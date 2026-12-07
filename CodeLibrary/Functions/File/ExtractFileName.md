@@ -78,4 +78,8 @@ The path does not need to exist.
 - [`ExtractFileExt`](ExtractFileExt.md) returns only the extension.
 - [`MakeSafeFilename`](MakeSafeFilename.md) is a separate Velox-owned transformation.
 
+### Additional AI Info
+
+For a worked use of `ExtractFileName` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
+
 <small>Created 2026-07-15</small>

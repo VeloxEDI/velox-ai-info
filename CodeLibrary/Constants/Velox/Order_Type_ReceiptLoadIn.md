@@ -84,4 +84,8 @@ When editing an existing script, replace the deprecated name with `Type_ReceiptL
 - [`GetOrderTypeNum`](../../Functions/Velox/GetOrderTypeNum.md) converts recognised code text to a number.
 - [`GetOrderTypeCode`](../../Functions/Velox/GetOrderTypeCode.md) returns canonical code text.
 
+### Additional AI Info
+
+When updating an existing mapping that uses `Order_Type_ReceiptLoadIn`, use [`Type_ReceiptLoadIn`](./Type_ReceiptLoadIn.md) for a new numeric reference. Check the destination field before using the corresponding text code.
+
 <small>Created 2026-07-15</small>

@@ -88,4 +88,8 @@ Use the constant to make configuration intent explicit, then validate the surrou
 - [`GetShipmentManifestTypeCode`](../../Functions/Velox/GetShipmentManifestTypeCode.md) converts a supported shipment manifest number to text.
 - [`Shipment_Draft`](./Shipment_Draft.md) through [`Shipment_Cancelled`](./Shipment_Cancelled.md) are separate shipment lifecycle values.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use `Type_CustomerShipment` for the numeric key and [Type_CustomerShipment_String](Type_CustomerShipment_String.md) for the text value.
+
 <small>Created 2026-07-15</small>

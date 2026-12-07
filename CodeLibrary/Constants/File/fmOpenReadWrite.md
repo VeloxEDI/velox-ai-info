@@ -45,4 +45,8 @@ OR this access value with one share-mode alternative. A more permissive share mo
 
 The returned stream is owned by the caller and must be freed. Invalid paths, missing files, permissions and incompatible handles raise during construction; read/write/resize failures can occur later and leave an in-place update partially applied.
 
+### Additional AI Info
+
+When opening a file with `fmOpenReadWrite`, specify whether the task needs to create, read or update existing contents and whether another process needs access. Match both choices to the [stream constructor](../../Classes/Stream/TFileStream/Methods/Create.md).
+
 <small>Created 2026-07-15</small>

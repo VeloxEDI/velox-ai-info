@@ -46,4 +46,8 @@ The returned node is a borrowed mutable reference owned by the array. It becomes
 
 - [RFC 8259 section 7: Strings](https://www.rfc-editor.org/rfc/rfc8259#section-7)
 
+### Additional AI Info
+
+Resolve `AddString` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddString` on `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

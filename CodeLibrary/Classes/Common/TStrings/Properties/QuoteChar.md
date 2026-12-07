@@ -51,4 +51,8 @@ That can make delimiter-containing, quote-containing or empty values fail to rou
 
 [`DelimitedText`](DelimitedText.md) implements quoting. [`CommaText`](CommaText.md) fixes this setting temporarily.
 
+### Additional AI Info
+
+Bind `QuoteChar` to the `TStrings` instance used by the surrounding operation. Use [Char](../../../../Types/DataTypes/Char.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

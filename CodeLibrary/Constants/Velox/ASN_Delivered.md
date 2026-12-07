@@ -41,4 +41,8 @@ Many other Velox families reuse number 1 and the word Delivered. The ASN family 
 
 Test nullable inputs explicitly. Reading the constant has no side effects, I/O or allocation.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use `ASN_Delivered` for the numeric key and [ASN_Delivered_String](ASN_Delivered_String.md) for the text value.
+
 <small>Created 2026-07-15</small>

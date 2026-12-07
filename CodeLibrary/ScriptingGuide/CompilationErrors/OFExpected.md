@@ -66,3 +66,7 @@ The token following `array`, `set` or the `case` selector is not interchangeable
 - `case` - selector types, labels and `else` behaviour.
 - `Closing square bracket (']') expected` - an unfinished array range.
 - `Unknown type` - `of` is present but the element type is unavailable.
+
+## Additional AI Info
+
+When diagnosing `'OF' expected`, start at the first reported location. Identify whether the parser is in a `case`, `set`, array or parameter declaration. Compile again in the original event to see which later messages remain.

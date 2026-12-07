@@ -54,4 +54,8 @@ For example, display text `O'Brien` becomes `'O''Brien'`. Database null normally
 
 This is product-specific SQL-shaped text, not type-aware serialization or parameter binding. Prefer parameters. Do not use it for identifiers, complete SQL fragments or authorization-sensitive construction.
 
+### Additional AI Info
+
+Use `Field.AsSQL` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md). The Code Library also has `AsSQL` on `TJSONValue`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

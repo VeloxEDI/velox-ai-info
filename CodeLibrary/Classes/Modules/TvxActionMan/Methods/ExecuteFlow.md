@@ -80,4 +80,8 @@ Cleanup releases borrowed locals and the temporary parent/log association even w
 - [`TGUID`](../../../../Types/DataTypes/TGUID.md) — identifier representation.
 - [`Locals`](../../../../Variables/Locals/Locals.md) — shared named-local behaviour.
 
+### Additional AI Info
+
+Use `Action.ExecuteFlow` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md).
+
 <small>Created 2026-07-15</small>

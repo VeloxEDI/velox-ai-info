@@ -49,4 +49,8 @@ The setter calls `SetAsVariant`: Variant `Null` calls [`Clear`](../Methods/Clear
 
 Concrete descendants can redeclare `Value` with a static type: [`TBooleanField`](../../../Data/TBooleanField.md) uses Boolean, [`TDateTimeField`](../../../Data/TDateTimeField.md) uses `TDateTime`, and [`TBlobField`](../../../Data/TBlobField.md) uses string. The expression's compile-time field type therefore affects Velox Scripting typing even when all objects inherit `TField`.
 
+### Additional AI Info
+
+Bind `Value` to the `TField` instance used by the surrounding operation. The Code Library also has `Value` on `TBlobField`, `TBooleanField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

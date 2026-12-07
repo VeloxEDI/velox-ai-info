@@ -48,4 +48,8 @@ This creates an important shrink/re-grow behavior: setting size from 32 to 8 hid
 
 A very large value can exhaust process memory.
 
+### Additional AI Info
+
+Bind `Size` to the `TBits` instance used by the surrounding operation. The Code Library also has `Size` on `TStream`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

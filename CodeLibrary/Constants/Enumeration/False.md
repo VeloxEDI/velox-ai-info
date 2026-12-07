@@ -80,4 +80,8 @@ Short-circuiting can avoid evaluation of the right operand.
 - [`Same`](Same.md) is the numeric zero result of Velox comparison functions; it is not a Boolean alias.
 - [`Boolean operators`](../../ScriptingGuide/Operators/Boolean.md) explains logical expressions.
 
+### Additional AI Info
+
+When choosing a companion entry for `False`, consider [Boolean](../../Types/DataTypes/Boolean.md) — boolean represents Velox scripting's two logical values False and True with ordinals zero and one.
+
 <small>Created 2026-07-15</small>

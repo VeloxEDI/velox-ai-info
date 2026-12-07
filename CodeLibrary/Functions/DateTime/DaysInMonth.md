@@ -66,4 +66,8 @@ February reflects the decoded year's leap status. Every valid date in the same m
 - [`DaysInYear`](DaysInYear.md) returns the containing year length.
 - [`DayOfTheMonth`](DayOfTheMonth.md) returns the current day number rather than the month maximum.
 
+### Additional AI Info
+
+When choosing a companion entry for `DaysInMonth`, consider [DaysInAMonth](DaysInAMonth.md) — returns the number of days in a specified year and month, including leap-year February.
+
 <small>Created 2026-07-15</small>

@@ -66,4 +66,8 @@ These are identity checks, not name or type searches. An `opRemove` notification
 
 An owned component may be destroyed as part of its owner's teardown without every sibling receiving the same route of notification unless the relevant free-notification relationship exists. Code holding a non-owned component reference should register for free notification rather than relying only on shared ownership-tree propagation.
 
+### Additional AI Info
+
+When reviewing an object notification, match opRemove to the object named in that notification. Check stored references to that object before using them again.
+
 <small>Created 2026-07-15</small>

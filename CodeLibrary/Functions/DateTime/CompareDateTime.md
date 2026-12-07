@@ -72,4 +72,8 @@ The routine first calls `SameDate`.
 - [`CompareDate`](CompareDate.md) ignores time of day.
 - [`CompareTime`](CompareTime.md) ignores the date.
 
+### Additional AI Info
+
+Use distinguishable sample values for `A`, `B` when checking `CompareDateTime`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

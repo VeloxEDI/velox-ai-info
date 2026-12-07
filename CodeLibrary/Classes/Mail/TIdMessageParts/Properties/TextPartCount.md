@@ -45,4 +45,8 @@ Classification is based on the native runtime class's `PartType`, not MIME `Cont
 
 - [Indy upstream: `TIdMessageParts`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - cached field, property and classification loop.
 
+### Additional AI Info
+
+Read `TIdMessageParts.TextPartCount` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

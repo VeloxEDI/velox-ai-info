@@ -45,4 +45,8 @@ The base `AddRecord(..., True)` path performs insert checks/events, disables con
 
 [`InsertRecord`](InsertRecord.md) uses non-append placement. [`Fields`](../Properties/Fields.md) exposes the positional order.
 
+### Additional AI Info
+
+Use `Data.AppendRecord` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

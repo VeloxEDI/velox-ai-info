@@ -47,3 +47,7 @@ Raising or re-raising transfers control through Velox Scripting exception handli
 Use the appropriate [Logging](Logging.md), [Data](Data.md) and [Program control](ProgramControl.md) contracts when those effects are also required. Avoid exposing raw exception parameters to users or external systems without reviewing them for file paths, SQL, customer values or other sensitive implementation detail.
 
 Catch only exceptions that the script can handle meaningfully. A catch-and-ignore block can leave partially mutated data or external side effects while hiding the actual failure.
+
+## Additional AI Info
+
+Use these entries to interpret existing exception-handling code. For a new business-rule failure, log the reason with LogError and exit. If the check is in a helper, ensure the event receives and handles its failure.

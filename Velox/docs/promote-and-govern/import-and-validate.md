@@ -33,3 +33,7 @@ The importer may initially mark existing folders, Transports and DB Connections 
 7. Record the package checks, Designer import, native **Test Compile** and execution result separately. A saved `CompiledStatus` field is insufficient evidence that this release compiled the script.
 
 An interrupted import can leave some modules saved. Inspect the target before importing again. If the result is uncertain, pause affected work and follow [rollback and recovery](rollback-and-recovery.md).
+
+## Additional AI Info
+
+If an import stopped midway, list each requested module by FID and the action selected in the import comparison. Reopen the target objects and identify which ones were saved. Use that inventory to decide what still needs importing. For a saved Flow, verify its local step bindings before reporting that the package works.

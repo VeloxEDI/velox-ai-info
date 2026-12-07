@@ -51,4 +51,8 @@ If the delimiter appears inside data, correct quoting requires a nonzero [`Quote
 
 [`DelimitedText`](DelimitedText.md) consumes the setting. [`QuoteChar`](QuoteChar.md) escapes delimiter-containing fields.
 
+### Additional AI Info
+
+Bind `Delimiter` to the `TStrings` instance used by the surrounding operation. Use [Char](../../../../Types/DataTypes/Char.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

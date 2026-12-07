@@ -70,4 +70,8 @@ The normalized `VX_LOG_ITEM` description is limited to a 448- or 840-character p
 - [`LogError`](LogError.md) makes status false, attaches the script and may show an error dialog.
 - [`MessageInfo`](MessageInfo.md) targets a foreground information dialog or background system/Windows event instead of the action log.
 
+### Additional AI Info
+
+For a worked use of `LogWarning` inside another operation, see the example for [TdaSQLQueryDataView.FKFieldName](../../Classes/Data/TdaSQLQueryDataView/Properties/FKFieldName.md).
+
 <small>Created 2026-07-15</small>

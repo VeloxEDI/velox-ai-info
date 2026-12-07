@@ -55,4 +55,8 @@ The current logical record may be resynchronised, but its numeric RecordPosition
 
 On an inactive dataset, the requested value/mode is stored for later activation without an immediate sort or field validation against an open cursor.
 
+### Additional AI Info
+
+Use `DATA1.IndexFieldNames` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

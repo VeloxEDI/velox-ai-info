@@ -87,4 +87,8 @@ May write a complete result or a date-only partial result to `AValue`; no extern
 - [`TryEncodeDate`](TryEncodeDate.md) validates only the date fields.
 - [`TryEncodeTime`](TryEncodeTime.md) exposes a different exception-catching adapter for time fields.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryEncodeDateTime` before using the output variable. Compare the failure contract with [EncodeDateTime](EncodeDateTime.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

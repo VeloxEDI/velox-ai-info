@@ -39,4 +39,8 @@ The member identifies storage mechanics, not a specific interface IID or callabl
 
 Nil is distinct from a valid interface returning Null/Empty. Use [`ftIDispatch`](ftIDispatch.md) only for Automation-compatible references.
 
+### Additional AI Info
+
+When generating a field definition, select `ftInterface` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

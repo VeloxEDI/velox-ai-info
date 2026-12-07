@@ -62,4 +62,8 @@ Matching is literal, case-sensitive and not aware of quoting, escaping, regular 
 
 Use [`BreakStringTail`](BreakStringTail.md) when a missing separator should leave the original text in `Tail` instead. Use [`BreakStringLast`](BreakStringLast.md) only for a single-character delimiter when the last occurrence is required.
 
+### Additional AI Info
+
+Pass writable script variables for `Head` (`string`), `Tail` (`string`) when calling `BreakString`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

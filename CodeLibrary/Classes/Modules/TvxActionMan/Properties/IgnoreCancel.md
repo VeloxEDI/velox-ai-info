@@ -62,4 +62,8 @@ Writing changes how the manager mutates its shared log cancellation state after 
 - [`Actions`](Actions.md) — step collection governed by the loop.
 - [`TvxActionItem.Active`](../../TvxActionItem/Properties/Active.md) — causes a step to be skipped before execution.
 
+### Additional AI Info
+
+Use `Action.IgnoreCancel` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md).
+
 <small>Created 2026-07-15</small>

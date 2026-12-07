@@ -53,4 +53,8 @@ Use [`SetIfZero`](SetIfZero.md) to assign under the same condition and [`NotNull
 
 The explicit date check is redundant in the current source because all four date types are also in the numeric set, but it records the intended date-sentinel behavior.
 
+### Additional AI Info
+
+Use `Field.IsNullZero` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

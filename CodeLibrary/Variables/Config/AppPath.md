@@ -41,5 +41,9 @@ The directory belongs to the current process, so Designer and service executions
 
 Do not assume scripts can or should write beside the executable; use an appropriate [`AppDataPath`](AppDataPath.md) subdirectory for mutable machine-wide data. The path is useful for locating installed, versioned read-only resources when that deployment convention is intentional.
 
+### Additional AI Info
+
+Resolve `AppPath` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

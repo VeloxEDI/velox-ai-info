@@ -73,4 +73,8 @@ Keep the result in an `Int64`-capable destination when using it for ordering or 
 - [`MinuteOfTheYear`](MinuteOfTheYear.md) returns the corresponding whole-minute index.
 - [`MilliSecondOfTheMonth`](MilliSecondOfTheMonth.md) resets at each calendar month.
 
+### Additional AI Info
+
+Before mapping `MilliSecondOfTheYear`, establish which period the receiver counts from. Compare [MilliSecondOf](MilliSecondOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

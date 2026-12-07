@@ -54,4 +54,8 @@ The getter does not create the directory, create/write/reserve the file, verify 
 - [`FileNo`](FileNo.md) and [`ProcessFileName`](../Methods/ProcessFileName.md) — separate `<FILENO>` state.
 - [`CurrentFileName`](CurrentFileName.md) — assigned final candidate.
 
+### Additional AI Info
+
+Use `FileCon.FileSavePath` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

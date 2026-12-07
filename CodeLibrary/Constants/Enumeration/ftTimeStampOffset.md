@@ -41,4 +41,8 @@ Current Velox paths use inconsistent minute-sign conventions for west-of-UTC fra
 
 Null is separate from the all-zero record. Fractional precision can be rounded by provider conversions. An offset identifies an instant but not a named timezone or its daylight-saving history; store a zone identifier separately when future civil-time rules matter.
 
+### Additional AI Info
+
+When generating a field definition, select `ftTimeStampOffset` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

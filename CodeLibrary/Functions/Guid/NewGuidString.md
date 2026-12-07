@@ -67,4 +67,8 @@ Calls Windows UUID services and allocates a string. Velox performs no persistenc
 
 - [Microsoft `UuidCreate`](https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-uuidcreate)
 
+### Additional AI Info
+
+When choosing a companion entry for `NewGuidString`, consider [NewGuid](NewGuid.md) — requests a new Windows UUID as a TGuid but discards the operating-system status.
+
 <small>Created 2026-07-15</small>

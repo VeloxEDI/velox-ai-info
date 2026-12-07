@@ -46,4 +46,8 @@ Use the result for logging, endpoint composition under trusted configuration, or
 - [`GetComputerNameExHostName`](GetComputerNameExHostName.md) and [`GetComputerNameExDomain`](GetComputerNameExDomain.md) expose the component formats.
 - [Microsoft: GetComputerNameExW](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getcomputernameexw)
 
+### Additional AI Info
+
+When choosing a companion entry for `GetComputerNameExFQName`, consider [GetComputerNameExHostName](GetComputerNameExHostName.md) — returns the DNS host name of the local Windows computer or an empty string on failure.
+
 <small>Created 2026-07-19</small>

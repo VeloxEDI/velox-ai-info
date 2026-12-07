@@ -86,4 +86,8 @@ Local settings avoid Velox global-format races; host locale changes can alter su
 - [`vxTryStrToDate`](vxTryStrToDate.md) returns a Boolean and an output date.
 - [`vxStringtoDateTimeValid`](vxStringtoDateTimeValid.md) accepts a caller-supplied Velox mask and reports the custom parser's final encoder state.
 
+### Additional AI Info
+
+Choose a fallback that the destination can distinguish from a valid result. Use [vxStrToDate](vxStrToDate.md) when invalid input should follow the conversion-error path.
+
 <small>Created 2026-07-15</small>

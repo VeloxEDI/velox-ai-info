@@ -44,4 +44,8 @@ The type code does not prove that the pointer is non-nil, that a requested membe
 
 [`VarType`](../../Functions/Variant/VarType.md) reads only the tag and does not invoke the object. Mask the code when flags may be present. Actual late binding uses the current host's Automation support and threading/apartment rules; the Variant constant does not make a server thread-safe.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varDispatch`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

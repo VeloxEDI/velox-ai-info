@@ -82,4 +82,8 @@ Before implementing a signing protocol, define canonical message construction, U
 - [`HashString`](HashString.md) is an unkeyed SHA-384 change fingerprint.
 - [`EncryptString`](EncryptString.md) provides reversible confidentiality in Velox's compatibility format, not message authentication.
 
+### Additional AI Info
+
+Use distinguishable sample values for `Value`, `Key` when checking `HMACSHA256Hex`. They share the `String` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

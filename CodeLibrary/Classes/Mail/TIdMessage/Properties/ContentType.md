@@ -55,4 +55,8 @@ Calculated single-part MIME clears the message-level generated content headers a
 - [RFC 2045 section 5](https://www.rfc-editor.org/rfc/rfc2045#section-5) - Content-Type field syntax and defaults.
 - [RFC 2046](https://www.rfc-editor.org/rfc/rfc2046) - media types and multipart rules.
 
+### Additional AI Info
+
+Use `Msg.ContentType` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md). The Code Library also has `ContentType` on `TIdMessagePart`, `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

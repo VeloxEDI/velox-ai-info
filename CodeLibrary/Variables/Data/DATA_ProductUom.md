@@ -74,4 +74,8 @@ This convention guides queries and field names; it is not a runtime schema contr
 - [`DATA_Product`](DATA_Product.md) is the independent product-master workspace.
 - [`DATA_UOM`](DATA_UOM.md) is the independent UOM-reference workspace.
 
+### Additional AI Info
+
+The worked record uses `ProductNum`, `Code`, `Uom`. Before generating the same field access on `DATA_ProductUom`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

@@ -65,4 +65,8 @@ On Windows, `Date` reads the host's local system date and encodes it at midnight
 - [`Tomorrow`](Tomorrow.md) — returns the next host-local calendar date.
 - [`DateUTC`](DateUTC.md) — reads the current UTC calendar date at midnight.
 
+### Additional AI Info
+
+When choosing a companion entry for `Yesterday`, consider [Today](Today.md) — returns the Windows host's current local calendar date at midnight.
+
 <small>Created 2026-07-15</small>

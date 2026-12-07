@@ -47,4 +47,8 @@ It cannot undo a row already posted, changes applied to a provider/database, or 
 
 [`Post`](Post.md) accepts the pending record buffer. [`Close`](Close.md) cancels edits while deactivating.
 
+### Additional AI Info
+
+Use `Data.Cancel` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

@@ -65,4 +65,8 @@ The instance has mutable codec state and no method-level lock. Conversion, alloc
 
 - [NIST SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final) defines CBC as a confidentiality mode; the LockBox frame and missing authentication are implementation properties.
 
+### Additional AI Info
+
+Resolve `EncryptString` on `TvxEncryption` before selecting the arguments and return type. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

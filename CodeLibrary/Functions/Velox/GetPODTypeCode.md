@@ -62,4 +62,8 @@ The source first evaluates `aPODType = Null`, then uses a `case` over the listed
 
 - [`GetPODTypeNum`](GetPODTypeNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetPODTypeCode` inside another operation, see the example for [Type_CustomerPOD](../../Constants/Velox/Type_CustomerPOD.md).
+
 <small>Created 2026-07-15</small>

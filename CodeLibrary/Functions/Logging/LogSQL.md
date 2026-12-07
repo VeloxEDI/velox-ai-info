@@ -68,4 +68,8 @@ There is no per-entry or total trace-size limit in this wrapper. High-volume row
 - [`LogInfo`](LogInfo.md) creates an ordinary information item rather than SQL trace content.
 - [`InvoiceIssue`](InvoiceIssue.md) executes deferred generated SQL through the system-data transaction; `LogSQL` does not.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogSQL`, consider [LogSQLComment](LogSQLComment.md) — appends text prefixed with two hyphens to the current SQL trace when SQL logging is enabled; it does not execute SQL.
+
 <small>Created 2026-07-15</small>

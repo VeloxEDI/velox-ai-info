@@ -35,4 +35,8 @@ Use `Discounted` when you need the net price after a discount. Pass the original
 
 Use [DiscountAmount](DiscountAmount.md) to record the discount itself in a separate field. The result is unrounded. Apply the rounding rule required by the destination field.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aValue`, `aDiscPC` when checking `Discounted`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

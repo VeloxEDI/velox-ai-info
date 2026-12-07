@@ -81,4 +81,8 @@ Consumes pseudorandom state and creates temporary plaintext, salt, key and ciphe
 - [`HashString`](HashString.md) is a one-way SHA-384 digest and cannot recover the original text.
 - [`HMACSHA256Hex`](HMACSHA256Hex.md) authenticates data with a caller-supplied non-empty key but does not encrypt it.
 
+### Additional AI Info
+
+For a worked use of `EncryptString` inside another operation, see the example for [DecryptString](DecryptString.md).
+
 <small>Created 2026-07-15</small>

@@ -53,4 +53,8 @@ end;
 - The operation works in code units and does not construct multi-code-unit grapheme clusters.
 - Very large positive counts can raise allocation or overflow exceptions. No maximum is enforced by Velox before the call.
 
+### Additional AI Info
+
+When choosing a companion entry for `StringOfChar`, consider [Replicate](Replicate.md) — returns a script string containing one character repeated a requested number of times.
+
 <small>Created 2026-07-15</small>

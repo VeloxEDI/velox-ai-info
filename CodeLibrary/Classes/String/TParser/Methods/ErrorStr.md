@@ -50,4 +50,8 @@ Calling ErrorStr does not advance, reset or free the parser. If the caller catch
 
 `Message` is not a format string and receives no substitutions. Do not include secrets or complete confidential payloads: exception text can reach mapping errors, logs or support diagnostics. An empty message is accepted but still produces the native parse-error wrapper and line number.
 
+### Additional AI Info
+
+Generate `TParser.ErrorStr` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

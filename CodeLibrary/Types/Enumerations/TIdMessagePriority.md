@@ -68,4 +68,8 @@ end;
 
 - [RFC 5322 Internet Message Format](https://www.rfc-editor.org/rfc/rfc5322) - base message-header model; priority extensions are non-core fields.
 
+### Additional AI Info
+
+For a real script declaration that uses `TIdMessagePriority`, start with [TIdMessage.Priority](../../Classes/Mail/TIdMessage/Properties/Priority.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

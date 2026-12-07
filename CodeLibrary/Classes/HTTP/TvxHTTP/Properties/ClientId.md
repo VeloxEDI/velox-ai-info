@@ -51,4 +51,8 @@ OAuth defines a client identifier as public rather than secret, but it is still 
 - [RFC 6749 section 2.2: Client identifier](https://www.rfc-editor.org/rfc/rfc6749#section-2.2)
 - [RFC 6749 section 4.4.2: Client-credentials access-token request](https://www.rfc-editor.org/rfc/rfc6749#section-4.4.2)
 
+### Additional AI Info
+
+Use `Http.ClientId` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

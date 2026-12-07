@@ -45,4 +45,8 @@ The property is read-only in scripts. Use it to locate/reconcile items only whil
 
 The owning collection remains mutable and unsynchronised, so an ID does not keep the object alive or make concurrent access safe.
 
+### Additional AI Info
+
+Read `TCollectionItem.ID` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

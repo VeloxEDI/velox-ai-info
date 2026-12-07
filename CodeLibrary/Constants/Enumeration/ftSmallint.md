@@ -37,4 +37,8 @@ end;
 
 Validate range before narrowing from Integer/Int64/decimal/text input and preserve Null separately. The enum does not define database column constraints or overflow handling; never depend on truncation/wraparound.
 
+### Additional AI Info
+
+When generating a field definition, select `ftSmallint` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

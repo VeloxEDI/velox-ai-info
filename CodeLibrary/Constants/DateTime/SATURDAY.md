@@ -37,4 +37,8 @@ SysUtils [`DayOfWeek`](../../Functions/DateTime/DayOfWeek.md) returns `7` for Sa
 
 The constant does not define whether Saturday is a working day, weekend, holiday or cutoff day. Those are configuration/business-calendar rules.
 
+### Additional AI Info
+
+Before comparing a weekday result with `SATURDAY`, check the numbering used by [DayOfWeek](../../Functions/DateTime/DayOfWeek.md) and [DayOfTheWeek](../../Functions/DateTime/DayOfTheWeek.md). Use a known Sunday and Monday to check the selected convention.
+
 <small>Created 2026-07-15</small>

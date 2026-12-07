@@ -47,4 +47,8 @@ The list belongs to the data definition and can be rebuilt when modules are load
 - [`DBCons`](DBCons.md) accesses an individual link.
 - [`TvxDBLink`](../../../Modules/TvxDBLink.md) describes each counted object.
 
+### Additional AI Info
+
+Use `Data.DBConCount` with the `TvxDataDef` receiver illustrated here. The example obtains `Data` from [Source](../../../../Variables/Modules/Source.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

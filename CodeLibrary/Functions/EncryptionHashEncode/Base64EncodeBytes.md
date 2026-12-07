@@ -73,4 +73,8 @@ Use this function for binary values already held in memory. Use [`Base64EncodeFi
 - [`Base64Encode`](Base64Encode.md) first converts a string to UTF-8.
 - [`HMACSHA256`](HMACSHA256.md) uses this helper to format its 32-byte MAC.
 
+### Additional AI Info
+
+For a worked use of `Base64EncodeBytes` inside another operation, see the example for [GZipCompress](../Compression/GZipCompress.md).
+
 <small>Created 2026-07-15</small>

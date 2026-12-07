@@ -54,4 +54,8 @@ Write is the partial-count API: a writable descendant can return less than Count
 
 The operation is immediate and nontransactional. An exception or short write can leave partial output and an advanced cursor. Validate ByteCount, destination authority/capacity and retry policy before calling.
 
+### Additional AI Info
+
+Resolve `Write` on `TStream` before selecting the arguments and return type. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

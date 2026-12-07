@@ -64,4 +64,8 @@ No persistent state is changed. Reading the operating-system clock is an observa
 - [`DateOf`](DateOf.md) strips time from an existing value without reading the clock.
 - [`DateToStr`](DateToStr.md) formats a date with process-wide settings.
 
+### Additional AI Info
+
+For a worked use of `Date` inside another operation, see the example for [IsToday](IsToday.md).
+
 <small>Created 2026-07-15</small>

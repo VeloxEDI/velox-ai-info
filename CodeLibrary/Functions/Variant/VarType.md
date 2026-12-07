@@ -75,4 +75,8 @@ The same Variant must not be mutated concurrently while its representation is be
 - [`VarIsEmpty`](VarIsEmpty.md), [`VarIsNull`](VarIsNull.md) and [`VarIsClear`](VarIsClear.md) express common semantic tests without manual masks.
 - [`VarArrayCreate`](VarArrayCreate.md) returns a code containing the selected element type plus `varArray`.
 
+### Additional AI Info
+
+For a worked use of `VarType` inside another operation, see the example for [varTypeMask](../../Constants/VariantTypes/varTypeMask.md).
+
 <small>Created 2026-07-15</small>

@@ -68,4 +68,8 @@ Unsupported raw values can fail during weekday/time decoding. No function catche
 - [`DayOfTheWeek`](DayOfTheWeek.md) supplies the ISO weekday component.
 - [`EndOfTheWeek`](EndOfTheWeek.md) returns the Sunday boundary for the same week model.
 
+### Additional AI Info
+
+Before mapping `HourOfTheWeek`, establish which period the receiver counts from. Compare [HourOf](HourOf.md) with this entry using a timestamp just after a week boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

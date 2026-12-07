@@ -39,4 +39,8 @@ The status setter accepts this member only when the current ordinal is 0-3. It c
 
 Record the identity and matching rule that caused duplication. Two executions carrying this enum can have entirely different deduplication scopes, retention and replay policies. Do not persist ordinal 4 as a cross-version integration value.
 
+### Additional AI Info
+
+Choose `flsDuplicate` by the meaning of its [TvxLogStatusType](../../Types/Enumerations/TvxLogStatusType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxLog.StatusType](../../Classes/Modules/TvxLog/Properties/StatusType.md), [TvxLog.RowStatusType](../../Classes/Modules/TvxLog/Properties/RowStatusType.md).
+
 <small>Created 2026-07-15</small>

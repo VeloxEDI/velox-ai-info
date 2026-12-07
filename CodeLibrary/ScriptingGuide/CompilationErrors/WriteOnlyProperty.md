@@ -71,3 +71,7 @@ This behaviour explains why assigning the property and reading it back are not s
 - `Unknown Property` - host setup nominated a default property that is absent.
 - `Not a property` - host setup found a same-named member of another kind.
 - `Variable Expected` - a construct requires addressable storage rather than a property-produced value.
+
+## Additional AI Info
+
+Locate the expression that tries to read the property, including a comparison or a log message. Keep the assigned value in a local variable if the script needs it again.

@@ -65,4 +65,8 @@ When `<DEFAULTDIR>` is present (case-insensitive Velox tag matching), it replace
 - [`ProcessExcelTemplate`](ProcessExcelTemplate.md) — analogous Excel-folder resolution.
 - [`FileType`](../Properties/FileType.md) — XML branch selection.
 
+### Additional AI Info
+
+Use `Source.ProcessXSDSchema` with the `TvxFileDef` receiver illustrated here. The example accesses it through [Source](../../../../Variables/Modules/Source.md).
+
 <small>Created 2026-07-15</small>

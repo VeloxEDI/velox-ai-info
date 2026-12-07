@@ -67,4 +67,8 @@ The conversion helper returns zero if conversion/encoding fails. Velox adds a se
 - [Microsoft Learn: `WIN32_FIND_DATAW`](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-win32_find_dataw)
 - [Microsoft Learn: `FILETIME`](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime)
 
+### Additional AI Info
+
+Use `Files.FileTimeStamp` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

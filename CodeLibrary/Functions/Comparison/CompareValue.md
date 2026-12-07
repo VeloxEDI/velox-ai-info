@@ -95,4 +95,8 @@ None. The wrapper and Velox comparison do not mutate either input.
 - [`IsZero`](IsZero.md) compares one value with zero using the same default-resolution family.
 - [`LessThanValue`](LessThanValue.md) returns a Boolean from this ordering operation.
 
+### Additional AI Info
+
+For a worked use of `CompareValue` inside another operation, see the example for [LessThan](../../Constants/Enumeration/LessThan.md).
+
 <small>Created 2026-07-15</small>

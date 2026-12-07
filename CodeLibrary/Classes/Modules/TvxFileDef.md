@@ -74,4 +74,8 @@ These methods do not perform general action/data tag expansion. If the default t
 - [`TvxFileType`](../../Types/Enumerations/TvxFileType.md) — registered format enumeration.
 - [`TvxFileCon`](TvxFileCon.md) — file paths, naming and current I/O state.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxFileDef` value, check the declarations for [Dest](../../Variables/Modules/Dest.md), [Source](../../Variables/Modules/Source.md).
+
 <small>Created 2026-07-15</small>

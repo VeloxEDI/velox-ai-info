@@ -70,4 +70,8 @@ Do not use `Globals` for tenant-isolated transactions, credentials, personal dat
 - [`Global1`](Global1.md) through [`Global10`](Global10.md) are action-scoped scratch Variants, not aliases of this list.
 - [`Globals`](../Globals.md) compares both scopes.
 
+### Additional AI Info
+
+When choosing a companion entry for `Globals`, consider [TvxVariable](../../Classes/Config/TvxVariable.md) — stores a named Variant with optional encryption, typed conversion aliases and a lazily owned client dataset.
+
 <small>Created 2026-07-15</small>

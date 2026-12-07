@@ -51,4 +51,8 @@ The scripting setter directly replaces the cache. A caller can therefore store a
 - [`CurrentFileName`](CurrentFileName.md) — path is not automatically hashed.
 - [`TvxFileCon`](../../TvxFileCon.md) — reset/ownership boundaries.
 
+### Additional AI Info
+
+Use `FileCon.FileHash` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

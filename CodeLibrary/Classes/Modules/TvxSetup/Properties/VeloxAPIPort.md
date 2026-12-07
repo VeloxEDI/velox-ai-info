@@ -43,4 +43,8 @@ Other REST/service objects can copy the raw port during construction. Changing i
 
 Use a valid authorised TCP port and coordinate the change with service restart, certificates, firewall/reverse proxy and [`VeloxAPIDomain`](VeloxAPIDomain.md). Direct script writes are process-global and not automatically persisted.
 
+### Additional AI Info
+
+Use `Setup.VeloxAPIPort` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

@@ -45,4 +45,8 @@ Deployment behavior must therefore be treated as operating-system specific.
 
 OR the value with exactly one existing-file access mode and free the stream promptly. Combining multiple share values is invalid reasoning: bitwise OR can accidentally select a different defined nibble rather than combining independent permissions.
 
+### Additional AI Info
+
+When opening a file with `fmShareDenyRead`, specify whether the task needs to create, read or update existing contents and whether another process needs access. Match both choices to the [stream constructor](../../Classes/Stream/TFileStream/Methods/Create.md).
+
 <small>Created 2026-07-15</small>

@@ -77,4 +77,8 @@ The complete installed implementation is `Result := Frac(AValue)`; it performs n
 - [`SameTime`](SameTime.md) compares absolute rounded time portions.
 - [`HourOf`](HourOf.md) decodes a sign-independent hour component.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `TimeOf`. If a universally non-negative time fraction is required, the caller must account for the pre-epoch sign deliberately; do not silently use raw subtraction.
+
 <small>Created 2026-07-15</small>

@@ -92,4 +92,8 @@ For non-zero error categories, the procedure changes VM control flow, unwinds te
 - [`RaiseLastException`](RaiseLastException.md) propagates the original saved handler error rather than constructing a replacement.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) explains handler transfer and the absence of automatic rollback.
 
+### Additional AI Info
+
+When reviewing an existing call, trace its handler and record any earlier external writes. For a new validation branch, log the failure and exit. If the check is in a helper, return failure to its caller so the event also stops.
+
 <small>Created 2026-07-15</small>

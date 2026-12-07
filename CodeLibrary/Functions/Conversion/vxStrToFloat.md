@@ -85,4 +85,8 @@ The call changes no persistent data and uses local conversion state.
 - [`vxTryStrToFloat`](vxTryStrToFloat.md) returns a Boolean success result.
 - [`vxCurrStrToFloat`](vxCurrStrToFloat.md) first discards most non-numeric characters and therefore has a very different acceptance contract.
 
+### Additional AI Info
+
+When an input can be malformed, decide how the destination should represent it. [vxStrToFloatDef](vxStrToFloatDef.md) lets the script supply a fallback. A fallback that is also a valid result can hide a rejected input.
+
 <small>Created 2026-07-15</small>

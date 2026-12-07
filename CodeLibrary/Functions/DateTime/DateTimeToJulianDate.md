@@ -70,4 +70,8 @@ The terminal decodes the Gregorian year, month and day, applies the integer Greg
 
 - [`DateTimeToModifiedJulianDate`](DateTimeToModifiedJulianDate.md) subtracts the standard `2400000.5` offset and uses a midnight boundary.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `DateTimeToJulianDate`. Invalid raw `TDateTime` values can decode to zero fields or overflow intermediate calendar arithmetic. The script binding performs no validation.
+
 <small>Created 2026-07-15</small>

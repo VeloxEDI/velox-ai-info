@@ -80,4 +80,8 @@ Mutates `M.Position`; it does not mutate or free the stream.
 - [`StringToStreamANSI`](StringToStreamANSI.md) performs the corresponding ANSI encoding.
 - [`StreamToStringUTF8`](StreamToStringUTF8.md) provides a portable Unicode byte contract.
 
+### Additional AI Info
+
+For a worked use of `StreamToStringANSI` inside another operation, see the example for [StringToStreamANSI](StringToStreamANSI.md).
+
 <small>Created 2026-07-15</small>

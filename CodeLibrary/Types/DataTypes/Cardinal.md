@@ -39,4 +39,8 @@ Cardinal's upper half does not fit a signed [`Integer`](Integer.md). Validate be
 
 Hexadecimal notation is useful for bit masks, but bit meanings still require separate constants/documentation. Do not interpret an arbitrary Cardinal as a pointer or handle; use the exact API type and lifetime contract.
 
+### Additional AI Info
+
+For a real script declaration that uses `Cardinal`, start with [Sleep](../../Functions/ProgramControl/Sleep.md), [StuffString](../../Functions/String/StuffString.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

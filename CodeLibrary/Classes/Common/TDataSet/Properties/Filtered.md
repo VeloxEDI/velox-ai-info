@@ -47,4 +47,8 @@ A notable current quirk is that active `TCustomClientDataSet.SetFiltered` calls 
 
 [`Filter`](Filter.md) stores the expression. [`First`](../Methods/First.md) describes the positioning side effects.
 
+### Additional AI Info
+
+Use `Data.Filtered` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

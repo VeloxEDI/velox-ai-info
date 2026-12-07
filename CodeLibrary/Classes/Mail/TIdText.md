@@ -63,4 +63,8 @@ Large bodies reside fully in memory; line operations and assignment allocate pro
 - [Indy upstream: `IdText.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdText.pas) - complete text-part implementation.
 - [RFC 2046 section 4.1](https://www.rfc-editor.org/rfc/rfc2046.html#section-4.1) - MIME text media types.
 
+### Additional AI Info
+
+When choosing a companion entry for `TIdText`, consider [TIdMessagePart](TIdMessagePart.md) — tIdMessagePart provides MIME part metadata shared by text and attachment items, including headers, content type, transfer encoding, filename and related identifiers.
+
 <small>Created 2026-07-15</small>

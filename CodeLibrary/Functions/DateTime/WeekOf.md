@@ -70,4 +70,8 @@ Internally, the first Thursday rule is implemented by shifting the day-of-year c
 - [`DecodeDateWeek`](DecodeDateWeek.md) — also returns the ISO week-year and ISO weekday.
 - [`WeekOfTheMonth`](WeekOfTheMonth.md) — applies the related four-day ownership rule at month boundaries.
 
+### Additional AI Info
+
+Before mapping `WeekOf`, establish which period the receiver counts from. Compare [WeekOfTheYear](WeekOfTheYear.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

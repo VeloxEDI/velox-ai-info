@@ -74,4 +74,8 @@ The friendly suffix communicates intended use only. It does not validate record 
 - [`DATA_ASN`](DATA_ASN.md) is the distinct header working dataset.
 - [`DATA_ASNPackage`](DATA_ASNPackage.md) conventionally relates packages to a consignee.
 
+### Additional AI Info
+
+The worked record uses `Code`, `ShipToName`. Before generating the same field access on `DATA_ASNConsignee`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

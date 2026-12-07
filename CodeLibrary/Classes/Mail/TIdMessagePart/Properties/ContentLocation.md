@@ -46,4 +46,8 @@ Avoid treating this metadata as an authorized filesystem or network destination.
 - [Indy upstream: `TIdMessagePart.GetContentLocation`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - exact raw-header mapping.
 - [RFC 2557 section 4](https://www.rfc-editor.org/rfc/rfc2557.html#section-4) - Content-Location in MIME-related content.
 
+### Additional AI Info
+
+Bind `ContentLocation` to the `TIdMessagePart` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

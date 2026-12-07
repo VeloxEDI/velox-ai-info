@@ -64,4 +64,8 @@ A large number of matches can require a position array and substantial output me
 - [`StringReplaceFirst`](StringReplaceFirst.md) - replaces only the first match.
 - [`RegExReplace`](RegExReplace.md) - currently does not return or apply its computed regex replacement.
 
+### Additional AI Info
+
+Use distinguishable sample values for `S`, `OldPattern`, `NewPattern` when checking `StringReplaceAll`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

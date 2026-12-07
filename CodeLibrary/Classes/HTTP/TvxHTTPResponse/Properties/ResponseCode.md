@@ -49,4 +49,8 @@ The value is live Indy state. Velox clears [`Content`](Content.md) only after pr
 - [RFC 9110 section 15: Status codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
 - [IANA HTTP Status Code Registry](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml)
 
+### Additional AI Info
+
+Use `Response.ResponseCode` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

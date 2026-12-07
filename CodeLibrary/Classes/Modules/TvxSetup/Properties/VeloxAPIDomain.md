@@ -41,4 +41,8 @@ The property does not resolve DNS, validate certificates, test reachability, con
 
 The assignment is immediate in memory but does not call SaveModule. Read the computed URL after any coordinated domain/port change rather than concatenating fields independently.
 
+### Additional AI Info
+
+Use `Setup.VeloxAPIDomain` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

@@ -85,4 +85,8 @@ Large rule sets and many tokens produce proportional repeated comparisons.
 - [`SplitString`](SplitString.md) - the exact tokeniser used internally.
 - [`TitleCase`](TitleCase.md) - calls `ProperCase` with Velox's fixed English-oriented rule arrays.
 
+### Additional AI Info
+
+When choosing a companion entry for `ProperCase`, consider [SplitString](SplitString.md) — splits trimmed text on one separator character, discarding every empty field and replacing the output array.
+
 <small>Created 2026-07-15</small>

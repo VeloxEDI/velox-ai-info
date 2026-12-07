@@ -51,4 +51,8 @@ If SQLDATA is already connected, ConnectDatabase returns success without reapply
 - [`Hostname`](Hostname.md), [`Username`](Username.md) and [`PasswordEncrypted`](PasswordEncrypted.md) — related connection fields.
 - [`DisconnectDatabase`](../Methods/DisconnectDatabase.md) — closes the current session before reviewed reconfiguration.
 
+### Additional AI Info
+
+Use `DBCon.Database` with the `TvxDBCon` receiver illustrated here. The example accesses it through [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

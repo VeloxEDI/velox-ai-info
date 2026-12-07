@@ -92,4 +92,8 @@ Size-limit external input before allocating.
 - [`HexToInt`](HexToInt.md) strictly parses hexadecimal text to an `Int64` and raises on invalid content.
 - [`BytesToStream`](BytesToStream.md) safely copies an already decoded byte array into an existing stream.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `HexToBin`. Empty input returns an empty stream at position zero.
+
 <small>Created 2026-07-15</small>

@@ -59,4 +59,8 @@ All reader behaviors remain: duplicate names are retained, `\uXXXX` is literaliz
 
 - [RFC 8259 section 9: Parsers](https://www.rfc-editor.org/rfc/rfc8259#section-9)
 
+### Additional AI Info
+
+Resolve `TryCreate` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

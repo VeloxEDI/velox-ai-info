@@ -51,4 +51,8 @@ Repeated calls reuse mutable buffer storage but return a separate string. The me
 
 Buffer capacity is retained after a large row, increasing the instance's long-lived memory footprint but reducing later allocations.
 
+### Additional AI Info
+
+Use `DATA1.CheckAll` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

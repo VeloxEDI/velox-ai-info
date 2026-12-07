@@ -43,4 +43,8 @@ The hidden base returns nil. The index is zero-based collection order. field lis
 
 Field order is configured/generated metadata and can be changed through `TField.Index`; it is not a stable database ordinal. The returned object remains owned by the dataset and must not be freed.
 
+### Additional AI Info
+
+Use `View.FieldByIndex` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). The Code Library also has `FieldByIndex` on `TvxClientDataSet`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

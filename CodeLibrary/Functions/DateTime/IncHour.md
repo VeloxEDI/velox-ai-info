@@ -73,4 +73,8 @@ Use this routine when the required rule is an encoded fixed hour offset. For a b
 - [`IncMinute`](IncMinute.md) is the next routine in the implementation chain.
 - [`IncDay`](IncDay.md) provides a related date/time operation.
 
+### Additional AI Info
+
+When choosing a companion entry for `IncHour`, consider [IncMinute](IncMinute.md) — adds a signed count of whole minutes to a `TDateTime` through DateUtils timestamp arithmetic.
+
 <small>Created 2026-07-15</small>

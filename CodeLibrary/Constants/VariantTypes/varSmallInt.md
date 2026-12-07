@@ -41,4 +41,8 @@ Do not confuse the code with unsigned [`varWord`](varWord.md). Values 32,768..65
 
 [`VarType`](../../Functions/Variant/VarType.md) only reads the raw tag. Mask away flags for a base comparison.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varSmallInt`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

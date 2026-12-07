@@ -76,4 +76,8 @@ Only string allocation. Any later SQL parse/conversion failure belongs to the co
 - [`EmptyGuid`](EmptyGuid.md) explains the non-null zero value.
 - [`SafeStringToGuid`](SafeStringToGuid.md) parses external text before formatting.
 
+### Additional AI Info
+
+When choosing a companion entry for `GUIDToSQL`, consider [GUIDToStringNoBraces](GUIDToStringNoBraces.md) — converts a TGuid to uppercase 36-character hyphenated text without braces.
+
 <small>Created 2026-07-15</small>

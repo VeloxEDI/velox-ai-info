@@ -68,4 +68,8 @@ Msg.References := '';
 - [Indy upstream: `EnsureMsgIDBrackets`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdGlobalProtocols.pas) - minimal outer-bracket implementation.
 - [RFC 5322 section 3.6.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.4) - identification fields and reply-thread construction.
 
+### Additional AI Info
+
+Use `Msg.InReplyTo` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

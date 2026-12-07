@@ -46,4 +46,8 @@ A String, number, Boolean, null or object raises `EInvalidCast`; `ValueType` can
 
 Use [`AsText`](AsText.md) when either an object or array is acceptable, or [`AsObject`](AsObject.md) for an object-only checked view.
 
+### Additional AI Info
+
+Read `TJSONValue.AsArray` from the current object. If a script needs to change it, trace the operation that produces the value. Use [TJSONArray](../../TJSONArray.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

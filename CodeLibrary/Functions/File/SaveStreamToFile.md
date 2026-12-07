@@ -94,4 +94,8 @@ Mutates the source position and creates or irreversibly replaces the destination
 
 - [Microsoft `CreateFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) - the exact Windows create/truncate, share and symbolic-link behaviour below `TFileStream`.
 
+### Additional AI Info
+
+When choosing a companion entry for `SaveStreamToFile`, consider [SaveBytesToFile](SaveBytesToFile.md) — creates or replaces a file with a byte array, but suppresses failures after the file opens.
+
 <small>Created 2026-07-15</small>

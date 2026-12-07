@@ -118,4 +118,8 @@ Treat a dynamic format string as executable formatting instructions and validate
 
 - [`vxFormat`](vxFormat.md) is the same implementation under the Velox-prefixed name.
 
+### Additional AI Info
+
+When choosing a companion entry for `Format`, consider [vxFormatCurr](vxFormatCurr.md) — vxFormatCurr formats a fixed-point Currency value with a Velox numeric mask and explicit system-locale settings.
+
 <small>Created 2026-07-15</small>

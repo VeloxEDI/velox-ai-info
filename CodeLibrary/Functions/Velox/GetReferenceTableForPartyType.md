@@ -75,4 +75,8 @@ Its fixed integer `case` returns one string literal per public party constant; t
 - [`GetPartyTypeNum`](GetPartyTypeNum.md) converts an unprefixed party code to its number.
 - [`GetIssueForPartyType`](GetIssueForPartyType.md) selects the corresponding party-not-found issue number and uses a different fallback contract.
 
+### Additional AI Info
+
+For a worked use of `GetReferenceTableForPartyType` inside another operation, see the example for [Party_Agent](../../Constants/Velox/Party_Agent.md).
+
 <small>Created 2026-07-15</small>

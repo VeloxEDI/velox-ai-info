@@ -47,3 +47,7 @@ No failing script example is provided because ordinary script source cannot inte
 - `Unknown identifier` - a script name cannot be resolved.
 - `Unknown type` - a required type name cannot be resolved.
 - `Syntax error` - source tokens match no supported grammar at the current point.
+
+## Additional AI Info
+
+For `Unknown error`, isolate the smallest statement that reproduces the message. Check the complete script in its owning editor against [Scripting](../Scripting.md). Compile the corrected statement in the same event before changing the surrounding mapping.

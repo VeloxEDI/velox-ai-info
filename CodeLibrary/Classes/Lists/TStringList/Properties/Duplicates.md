@@ -52,4 +52,8 @@ Equality uses the current case and hidden locale settings, not exact Unicode cod
 
 When `dupIgnore` finds an existing String, the new `AObject` passed to `AddObject` is not stored or freed. Because parameterless script-created lists have unexposed `OwnsObjects=False`, the caller remains responsible for that object in every duplicate outcome. `dupError` likewise leaves it with the caller.
 
+### Additional AI Info
+
+Bind `Duplicates` to the `TStringList` instance used by the surrounding operation. [Sql](../../../../Variables/Helpers/Sql.md) supplies a `TStringList` in its documented event context.
+
 <small>Created 2026-07-15</small>

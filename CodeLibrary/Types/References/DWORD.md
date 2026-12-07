@@ -54,4 +54,8 @@ The familiar Windows name is descriptive only. A value does not become a handle,
 
 - [Microsoft Windows data types](https://learn.microsoft.com/en-us/windows/win32/winprog/windows-data-types) - Windows `DWORD` context; the exact Velox alias is defined above.
 
+### Additional AI Info
+
+For a real script declaration that uses `DWORD`, start with [ExecCmdLineAndWait](../../Functions/ProgramControl/ExecCmdLineAndWait.md), [ExecShellCmdAndWait](../../Functions/ProgramControl/ExecShellCmdAndWait.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

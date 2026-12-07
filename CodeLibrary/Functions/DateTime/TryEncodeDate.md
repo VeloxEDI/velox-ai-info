@@ -84,4 +84,8 @@ Writes `Date` only on success.
 - [`TryEncodeDateTime`](TryEncodeDateTime.md) combines date and millisecond time validation.
 - [`IsValidDate`](IsValidDate.md) validates without producing an output value.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryEncodeDate` before using the output variable. Compare the failure contract with [EncodeDate](EncodeDate.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

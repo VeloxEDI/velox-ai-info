@@ -61,4 +61,8 @@ It calls `EncodeDate(AYear, AMonth, ADay)` and passes that midnight value to `En
 - [`EndOfTheDay`](EndOfTheDay.md) uses the date contained in an existing value.
 - [`EncodeDate`](EncodeDate.md) returns the corresponding start-of-day midnight.
 
+### Additional AI Info
+
+For a date-range filter, compare `EndOfADay` with [StartOfADay](StartOfADay.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

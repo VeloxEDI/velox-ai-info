@@ -75,4 +75,8 @@ The function and Velox Scripting declaration return `integer`, and the implement
 - Use the result with the issue-creation or issue-reporting API appropriate to the current map and execution context.
 - Party type and issue constants expose the same numbers as named Code Library entries; the function centralizes the correct relationship between them.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `GetIssueForPartyType`. Unknown values, `0`, negative values and future/custom party type numbers all return `1029`; they do not return `Null` and do not raise an exception.
+
 <small>Created 2026-07-15</small>

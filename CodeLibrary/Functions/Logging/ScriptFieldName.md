@@ -62,4 +62,8 @@ An empty result does not necessarily mean a configuration error. It is the desig
 - [`LogError`](LogError.md) automatically attaches the entire current script but does not automatically prepend this field path to the supplied message.
 - [`LogHighlight`](LogHighlight.md) can emphasize context-specific diagnostic detail.
 
+### Additional AI Info
+
+When choosing a companion entry for `ScriptFieldName`, consider [LogInfo](LogInfo.md) — adds a user information item to the current flow log without changing the flow's overall status.
+
 <small>Created 2026-07-15</small>

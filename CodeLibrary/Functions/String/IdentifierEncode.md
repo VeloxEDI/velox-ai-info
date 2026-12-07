@@ -70,4 +70,8 @@ The text is appended as a suffix instead of prepended. Examples of actual behavi
 
 Do not treat this function as a security encoder or inject its result into code/configuration without validation. Until the product defect is corrected, callers that must accept an invalid first character need to apply their own explicit valid prefix before or after mapping, then revalidate. Also check for collisions: distinct values such as `'A-B'` and `'A B'` both become `'A_B'`.
 
+### Additional AI Info
+
+When choosing a companion entry for `IdentifierEncode`, consider [IsValidVxIdent](IsValidVxIdent.md) — tests a narrow ASCII identifier grammar with an optional allowance for ordinary spaces after the required leading letter.
+
 <small>Created 2026-07-15</small>

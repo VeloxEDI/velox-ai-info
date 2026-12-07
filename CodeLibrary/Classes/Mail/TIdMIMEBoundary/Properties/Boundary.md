@@ -49,4 +49,8 @@ The getter reads only the boundary list and does not verify the parallel native 
 
 - [RFC 2046 section 5.1.1](https://www.rfc-editor.org/rfc/rfc2046.html#section-5.1.1) - boundary delimiter construction and matching.
 
+### Additional AI Info
+
+Read `TIdMIMEBoundary.Boundary` from the current object. If a script needs to change it, trace the operation that produces the value. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

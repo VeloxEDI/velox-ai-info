@@ -38,4 +38,8 @@ The setter does **not** apply an empty-text rule. It directly assigns `AsFloat :
 
 Use explicit null/error handling where missing, invalid and zero values have different business meanings.
 
+### Additional AI Info
+
+Use `Field.AsFloat0` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md). The Code Library also has `AsFloat0` on `TJSONValue`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

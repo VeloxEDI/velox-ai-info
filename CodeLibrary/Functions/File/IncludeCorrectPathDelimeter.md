@@ -76,4 +76,8 @@ The Velox function selects `/` when `S.StartsWith('/')` or `S.StartsWith('http',
 - [`IncludeWebPathDelimeter`](IncludeWebPathDelimeter.md) additionally enforces a leading `/` for non-HTTP text.
 - [`IncludeTrailingPathDelimiter`](IncludeTrailingPathDelimiter.md) uses only the current platform delimiter.
 
+### Additional AI Info
+
+When choosing a companion entry for `IncludeCorrectPathDelimeter`, consider [EnsureCorrectPathDelimiter](EnsureCorrectPathDelimiter.md) — normalises slash direction from a leading web-path heuristic and ensures a trailing delimiter.
+
 <small>Created 2026-07-15</small>

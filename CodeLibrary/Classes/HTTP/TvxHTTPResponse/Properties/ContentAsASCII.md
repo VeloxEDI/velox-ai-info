@@ -44,4 +44,8 @@ Non-ASCII characters cannot round-trip through this property and are subject to 
 
 - [RFC 9110 section 8.3: Content-Type](https://www.rfc-editor.org/rfc/rfc9110#section-8.3)
 
+### Additional AI Info
+
+Use `Response.ContentAsASCII` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). The Code Library also has `ContentAsASCII` on `TvxHTTP`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

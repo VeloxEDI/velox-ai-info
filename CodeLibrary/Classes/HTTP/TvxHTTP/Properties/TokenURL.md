@@ -56,4 +56,8 @@ Select the fixed HTTPS endpoint supplied by the identity provider. Verify certif
 - [RFC 6749 section 10.9: Ensuring endpoint authenticity](https://www.rfc-editor.org/rfc/rfc6749#section-10.9)
 - [Oracle NetSuite access-token request example](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0907012935.html)
 
+### Additional AI Info
+
+Use `Http.TokenURL` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

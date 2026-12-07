@@ -105,4 +105,8 @@ The function body only compares and copies. Both inputs are eager, and custom Va
 - [`Coalesce`](Coalesce.md) uses the same Null equality idea but always returns text.
 - [`CoalesceFloat`](CoalesceFloat.md) and [`CoalesceInteger`](CoalesceInteger.md) force numeric conversion.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aValue1`, `aValue2` when checking `IfNull`. They share the `Variant` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

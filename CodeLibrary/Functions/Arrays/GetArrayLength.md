@@ -73,4 +73,8 @@ The function only reads array metadata. It does not allocate, copy, resize or in
 
 - [`SetArrayLength`](SetArrayLength.md) — changes the length of a dynamic array.
 
+### Additional AI Info
+
+For a worked use of `GetArrayLength` inside another operation, see the example for [SetArrayLength](SetArrayLength.md).
+
 <small>Created 2026-07-15</small>

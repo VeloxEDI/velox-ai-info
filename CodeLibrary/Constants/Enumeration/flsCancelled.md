@@ -41,4 +41,8 @@ The normal status setter retains only a numerically greater ordinal. Cancelled c
 
 Use cancellation for control-flow intent, and preserve the reason in a log item. Do not infer rollback: files, database updates, messages or external requests completed before cancellation remain governed by their own transaction/idempotency contracts.
 
+### Additional AI Info
+
+Choose `flsCancelled` by the meaning of its [TvxLogStatusType](../../Types/Enumerations/TvxLogStatusType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxLog.StatusType](../../Classes/Modules/TvxLog/Properties/StatusType.md), [TvxLog.RowStatusType](../../Classes/Modules/TvxLog/Properties/RowStatusType.md).
+
 <small>Created 2026-07-15</small>

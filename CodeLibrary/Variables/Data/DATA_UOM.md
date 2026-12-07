@@ -73,4 +73,8 @@ Use an explicit product/UOM mapping or configured conversion contract when quant
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_ProductUom`](DATA_ProductUom.md) documents the independent product-specific conversion/packaging workspace.
 
+### Additional AI Info
+
+The worked record uses `Num`, `Code`, `UomCode`. Before generating the same field access on `DATA_UOM`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

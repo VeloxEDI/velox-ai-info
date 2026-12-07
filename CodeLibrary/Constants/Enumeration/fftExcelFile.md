@@ -50,4 +50,8 @@ The member selects the Excel engine family but does not specify workbook contain
 
 - [IANA `application/vnd.ms-excel`](https://www.iana.org/assignments/media-types/application/vnd.ms-excel) - media-type registration referenced by the product default.
 
+### Additional AI Info
+
+Choose `fftExcelFile` by the meaning of its [TvxFileType](../../Types/Enumerations/TvxFileType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxFileDef.FileType](../../Classes/Modules/TvxFileDef/Properties/FileType.md).
+
 <small>Created 2026-07-15</small>

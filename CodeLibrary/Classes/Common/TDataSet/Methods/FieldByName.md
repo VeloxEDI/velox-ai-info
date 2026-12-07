@@ -55,4 +55,8 @@ The method calls [`FindField`](FindField.md) and raises `EDatabaseError` with th
 
 [`FindField`](FindField.md) returns nil for optional fields. [`Fields`](../Properties/Fields.md) provides indexed access and [`GetFieldNames`](GetFieldNames.md) enumerates names.
 
+### Additional AI Info
+
+Use `Data.FieldByName` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). The Code Library also has `FieldByName` on `TFields`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

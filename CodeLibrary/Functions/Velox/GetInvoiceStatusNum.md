@@ -67,4 +67,8 @@ The implementation tests the input against each literal code with `SameText`, in
 
 - [`GetInvoiceStatusCode`](GetInvoiceStatusCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetInvoiceStatusNum` inside another operation, see the example for [Invoice_Updated_String](../../Constants/Velox/Invoice_Updated_String.md).
+
 <small>Created 2026-07-15</small>

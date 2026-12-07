@@ -57,4 +57,8 @@ Formatting uses repeated String concatenation and materializes the complete resu
 - [RFC 8259 section 2: Insignificant whitespace](https://www.rfc-editor.org/rfc/rfc8259#section-2)
 - [RFC 8259 section 7: String escaping](https://www.rfc-editor.org/rfc/rfc8259#section-7)
 
+### Additional AI Info
+
+Read `TJSONText.AsDisplayText` from the current object. If a script needs to change it, trace the operation that produces the value. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

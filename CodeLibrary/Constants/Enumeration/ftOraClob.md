@@ -41,4 +41,8 @@ Prefer string access for bounded values and provider blob streams for large valu
 
 Oracle locator lifetime, transaction visibility and maximum-size behavior are driver/session contracts. Do not persist the ordinal as an Oracle type code or assume it remains valid after dataset movement or commit.
 
+### Additional AI Info
+
+When generating a field definition, select `ftOraClob` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

@@ -55,4 +55,8 @@ Each native [`RecordFileForTransport`](../Methods/RecordFileForTransport.md) ent
 - [`FileEvent`](FileEvent.md) — write-event branch selecting list iteration.
 - [`CurrentFileName`](CurrentFileName.md) and [`DoMoveToTransport`](DoMoveToTransport.md) — separate current/staging state.
 
+### Additional AI Info
+
+Use `FileCon.TransportFiles` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

@@ -72,4 +72,8 @@ That helper compares the two raw `Double` values, subtracts the smaller numeric 
 - [`DaySpan`](DaySpan.md) — supplies the raw day span used here.
 - [`YearSpan`](YearSpan.md) — applies the same raw subtraction with a 365.25-day divisor.
 
+### Additional AI Info
+
+When the destination expects a whole-unit count, compare `WeekSpan` with [WeeksBetween](WeeksBetween.md). Use a partial-unit interval to expose the difference.
+
 <small>Created 2026-07-15</small>

@@ -61,4 +61,8 @@ No side effect and no ownership transfer.
 - [`Delete`](../Methods/Delete.md) and [`Insert`](../Methods/Insert.md) use zero-based positions.
 - [`FindItemID`](../Methods/FindItemID.md) searches a separate item-ID domain.
 
+### Additional AI Info
+
+Read `TCollection.Count` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `Count` on `TFields`, `TIdMIMEBoundary`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

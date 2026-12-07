@@ -45,4 +45,8 @@ The payload is reference-counted UTF-16 text and is explicitly not an OLE base t
 
 [`VarAsType`](../../Functions/Variant/VarAsType.md) can request `varUString` for supported values. [`VarType`](../../Functions/Variant/VarType.md) inspects without formatting or allocation.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varUString`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

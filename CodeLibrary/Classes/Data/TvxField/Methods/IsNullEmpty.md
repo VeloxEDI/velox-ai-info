@@ -50,4 +50,8 @@ Numeric zero, Boolean false and date/time zero normally format as nonempty text 
 
 Concrete-field conversion or custom `OnGetText` behavior can affect the result and can raise. The method has no write side effect, but calculated/lookup/display conversion work can add cost. The current cursor determines the value.
 
+### Additional AI Info
+
+Use `Field.IsNullEmpty` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

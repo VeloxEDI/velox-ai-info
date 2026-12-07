@@ -81,4 +81,8 @@ Apply independent length, format or cryptographic-integrity checks when the deco
 - [`Base64EncodeBytes`](Base64EncodeBytes.md) performs the reverse byte-array encoding.
 - [`Base64DecodeFile`](Base64DecodeFile.md) writes decoded bytes directly to a named file.
 
+### Additional AI Info
+
+For a worked use of `Base64DecodeBytes` inside another operation, see the example for [GZipCompress](../Compression/GZipCompress.md).
+
 <small>Created 2026-07-15</small>

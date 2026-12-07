@@ -41,4 +41,8 @@ Automation compatibility settings can remap unsigned arguments to signed represe
 
 [`VarType`](../../Functions/Variant/VarType.md) performs no conversion. Mask flags before a base comparison.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varShortInt`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

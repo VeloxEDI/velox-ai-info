@@ -71,4 +71,8 @@ Because forcing/suppressing processed-state updates changes replay and duplicate
 - [`CustomIDField`](CustomIDField.md) and [`CustomIDValue`](CustomIDValue.md) — generated assignment.
 - [`TvxDBDef`](../../TvxDBDef.md) — source-processing and transaction context.
 
+### Additional AI Info
+
+Use `Source.DoUpdateIDFields` with the `TvxDBDef` receiver illustrated here. The example accesses it through [Source](../../../../Variables/Modules/Source.md).
+
 <small>Created 2026-07-15</small>

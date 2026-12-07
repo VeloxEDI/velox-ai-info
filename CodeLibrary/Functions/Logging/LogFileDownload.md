@@ -76,4 +76,8 @@ Later log-save errors are handled in the log subsystem and can create further Er
 - [`LogFileEvent`](LogFileEvent.md) exposes a general event selector but has a critical enum-ordinal defect after `fetWrite`.
 - [`TvxFileEventType`](../../Types/Enumerations/TvxFileEventType.md) documents the enumeration.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogFileDownload`, consider [LogFileEvent](LogFileEvent.md) — record a file read or write in the flow log.
+
 <small>Created 2026-07-15</small>

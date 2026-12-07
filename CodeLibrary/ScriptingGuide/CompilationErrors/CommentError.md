@@ -73,3 +73,7 @@ Because the failure is known only at end of input, the displayed row and column 
 - `Comments` — supported forms and recommended use.
 - `Unexpected end of file` — incomplete source structures not classified as comments.
 - `String error` — unterminated quoted text.
+
+## Additional AI Info
+
+When diagnosing `Comment error`, start at the first reported location. Search for every `{` and `(*` before the reported end position. Compile again in the original event to see which later messages remain.

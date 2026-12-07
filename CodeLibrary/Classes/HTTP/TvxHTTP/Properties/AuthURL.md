@@ -56,4 +56,8 @@ The endpoint is an unrestricted outbound destination reached with the Velox proc
 - [RFC 6749 section 4.1: Authorization code grant](https://www.rfc-editor.org/rfc/rfc6749#section-4.1)
 - [Oracle NetSuite OAuth 2.0 authorization-code flow](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158074210415.html)
 
+### Additional AI Info
+
+Use `Http.AuthURL` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

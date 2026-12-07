@@ -65,4 +65,8 @@ No file is opened and the supplied string is not modified. The locals reference 
 - [`FilePattern`](../Properties/FilePattern.md) — stored pattern configuration.
 - [`TvxFileCon`](../../TvxFileCon.md) — state and ownership model.
 
+### Additional AI Info
+
+Use `FileCon.MatchesSearchPattern` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

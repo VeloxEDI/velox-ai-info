@@ -40,3 +40,7 @@ When an independent copy is required, allocate the destination to the same lengt
 - A `var` parameter can replace or resize the caller's array. Review the called function's contract before assuming existing elements survive.
 - Serialize with an explicit representation. A `TBytes` value needs a binary encoding such as Base64 for text-only formats; string, integer and Variant arrays need element-level null/type rules.
 - Do not persist implementation pointers or rely on reference counts. They are runtime internals, not a data contract.
+
+## Additional AI Info
+
+Choose the element type from the consumer’s parameter. For an array passed by reference, check its bounds after the producer fills it before indexing the first element.

@@ -33,4 +33,8 @@ The getter returns `Trim(AsString)` and therefore decrypts/Variant-converts firs
 
 Velox Trim removes leading/trailing spaces and control characters; internal whitespace is unchanged. Null normally converts to empty before trimming. Trimming is performed on every read and write but does not mutate Value on read.
 
+### Additional AI Info
+
+Bind `AsStringTrim` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsStringTrim` on `TJSONValue`, `TvxField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

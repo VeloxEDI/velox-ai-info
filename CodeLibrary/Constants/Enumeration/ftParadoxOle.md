@@ -41,4 +41,8 @@ Legacy embedded objects can depend on unavailable applications, proprietary seri
 
 New designs should use an explicit content type and a documented portable payload. Use [`ftBlob`](ftBlob.md) for generic binary LOB semantics; retain this member only for genuine provider compatibility.
 
+### Additional AI Info
+
+When generating a field definition, select `ftParadoxOle` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ None beyond reading the operating-system clock.
 - [`Now`](Now.md) returns local date and time.
 - [`StartOfTheDay`](StartOfTheDay.md) removes time from an existing value.
 
+### Additional AI Info
+
+When choosing a companion entry for `Today`, consider [Now](Now.md) — returns the Windows host's current local date and time as an untagged `TDateTime`.
+
 <small>Created 2026-07-15</small>

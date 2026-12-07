@@ -67,4 +67,8 @@ The statement can change destination data and hold locks until the map's owning 
 - [`ExecSQLDestCommit`](ExecSQLDestCommit.md) commits immediately outside Test mode.
 - [`ExecSQLSource`](ExecSQLSource.md) targets the primary source but does not explicitly start a transaction.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExecSQLDest`, consider [ExecSQLDestCommit](ExecSQLDestCommit.md) — executes SQL on the primary destination and requests immediate commit or Test rollback when transactions are enabled.
+
 <small>Created 2026-07-15</small>

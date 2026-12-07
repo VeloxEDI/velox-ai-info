@@ -51,4 +51,8 @@ Collection change notifications can run synchronously and propagate exceptions a
 
 - [Indy upstream: `TIdEMailAddressList.Add`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - typed wrapper over owned-collection insertion.
 
+### Additional AI Info
+
+Resolve `Add` on `TIdEMailAddressList` before selecting the arguments and return type. The Code Library also has `Add` on `TIdMessageParts`, `TvxMappingItem`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -49,4 +49,8 @@ A `THandleStream` constructed around an external handle does not itself add a cl
 
 Use [`TFileStream.Create`](../../../Stream/TFileStream/Methods/Create.md) to establish the file access/share mode and keep the stream alive for all operations that depend on this handle.
 
+### Additional AI Info
+
+Read `THandleStream.Handle` from the current object. If a script needs to change it, trace the operation that produces the value. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

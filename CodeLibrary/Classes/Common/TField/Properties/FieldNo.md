@@ -44,4 +44,8 @@ For ordinary top-level, blob or non-data fields it returns that value. For a chi
 
 Client-dataset code passes this number to DSBase operations such as `GetField`, `PutField` and `VerifyField`; positive values are normally native stored-field ordinals. Reordering the public field collection with `Index` does not necessarily change `FieldNo`.
 
+### Additional AI Info
+
+Read `TField.FieldNo` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

@@ -75,4 +75,8 @@ It is deterministic for the supplied fields.
 - [`IsToday`](IsToday.md) uses this function with the host's current local `Date`.
 - [`DateOf`](DateOf.md) removes the encoded time component with DateUtils semantics.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AValue`, `ABasis` when checking `IsSameDay`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

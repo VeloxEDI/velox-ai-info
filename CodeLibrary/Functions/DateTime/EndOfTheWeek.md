@@ -70,4 +70,8 @@ The terminal truncates `AValue` to its date, subtracts `DayOfTheWeek(AValue) - 1
 - [`EndOfAWeek`](EndOfAWeek.md) accepts explicit ISO week fields and a required selected weekday.
 - [`DayOfTheWeek`](DayOfTheWeek.md) supplies the Monday-based weekday number used internally.
 
+### Additional AI Info
+
+For a date-range filter, compare `EndOfTheWeek` with [StartOfTheWeek](StartOfTheWeek.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ Passing that value to `Stack.SetInt` narrows it to `LongInt` with checks explici
 - [`Trunc`](Trunc.md) discards the fraction toward zero and has the same unchecked 32-bit narrowing.
 - [`Round2Up`](Round2Up.md) implements midpoint-away-from-zero behavior through text for supported inputs.
 
+### Additional AI Info
+
+When choosing a companion entry for `Round`, consider [Trunc](Trunc.md) — discards an Extended value's fraction toward zero and narrows the result to a 32-bit LongInt.
+
 <small>Created 2026-07-15</small>

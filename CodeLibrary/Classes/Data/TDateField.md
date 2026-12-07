@@ -74,4 +74,8 @@ Inherited string assignment calls `StrToDate` for this `ftDate` subtype. Parsing
 - Field references and their current values follow the dataset cursor. Navigation changes the record they expose; schema recreation invalidates the objects.
 - Date range and invalid-value behaviour ultimately depend on conversion plus the dataset/provider/database column.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `TDateField`. Null and the real date 30 December 1899 both produce numeric zero through `Value`/`AsDateTime`; always preserve `IsNull` when the distinction matters.
+
 <small>Created 2026-07-15</small>

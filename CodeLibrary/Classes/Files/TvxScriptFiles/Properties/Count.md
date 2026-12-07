@@ -75,4 +75,8 @@ The current enumeration is exhausted and replaced by a fresh search. No files ar
 - [`Search`](../Methods/Search.md) establishes the values used by the automatic restart.
 - [`Exists`](Exists.md) exposes the new first-result state after the getter returns.
 
+### Additional AI Info
+
+Use `Files.Count` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

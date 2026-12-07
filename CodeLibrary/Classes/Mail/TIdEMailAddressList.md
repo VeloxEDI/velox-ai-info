@@ -74,4 +74,8 @@ Validate/copy into a separately owned staging structure when replacement must be
 - [Indy upstream: `IdEMailAddress.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - complete list implementation used by Velox.
 - [RFC 5322 section 3.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4) - normative address-list and group syntax; this implementation is permissive rather than validating.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TIdEMailAddressList` value, check the declarations for [TIdMessage.CCList](TIdMessage/Properties/CCList.md), [TIdMessage.BccList](TIdMessage/Properties/BccList.md).
+
 <small>Created 2026-07-15</small>

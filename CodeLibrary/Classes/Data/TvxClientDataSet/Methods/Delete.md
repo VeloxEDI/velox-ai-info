@@ -54,4 +54,8 @@ MoveBy enters browse mode and can post a pending edit before moving. Inherited D
 
 The method mutates the in-memory client dataset. Normal Velox non-edit activation disables `LogChanges`, so a delta for ApplyUpdates may not exist. Even when edit-mode change logging is enabled by the host, this call does not itself apply updates or commit an external transaction.
 
+### Additional AI Info
+
+Use `DATA1.Delete` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

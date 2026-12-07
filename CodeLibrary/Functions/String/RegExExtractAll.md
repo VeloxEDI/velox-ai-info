@@ -74,4 +74,8 @@ Pathological expressions can consume excessive CPU or memory; do not apply untru
 - [`RegExExtract`](RegExExtract.md) - returns only the complete first match.
 - [`RegExMatch`](RegExMatch.md) - Boolean existence test.
 
+### Additional AI Info
+
+Pass writable script variables for `aStrings` (`TStringArray`) when calling `RegExExtractAll`. Branch on the returned Boolean before consuming the output.
+
 <small>Created 2026-07-15</small>

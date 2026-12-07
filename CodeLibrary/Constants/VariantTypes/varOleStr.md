@@ -44,4 +44,8 @@ Use this element type for Automation-compatible Variant string arrays; `VarArray
 
 [`VarAsType`](../../Functions/Variant/VarAsType.md) with `varOleStr` formats/converts the source and can invoke locale-sensitive rules or raise. [`VarType`](../../Functions/Variant/VarType.md) only inspects the tag; mask away flags when classifying.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varOleStr`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

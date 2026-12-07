@@ -37,4 +37,8 @@ end;
 
 Inspect field/provider precision and scale rather than assuming that every database DECIMAL maps losslessly. Values outside Currency-compatible range/scale may require [`ftFMTBcd`](ftFMTBcd.md) or provider-specific handling. Conversion through Float/String can round or become locale-dependent; Null remains a separate field state.
 
+### Additional AI Info
+
+When generating a field definition, select `ftBCD` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

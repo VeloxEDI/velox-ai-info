@@ -45,4 +45,8 @@ The hidden base returns false. A match positions the dataset on the found record
 
 `Locate` supports semicolon-separated multiple key fields only when `KeyValues` is a matching Variant array.
 
+### Additional AI Info
+
+Use `View.Find` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). The Code Library also has `Find` on `TStringList`, `TvxClientDataSet`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

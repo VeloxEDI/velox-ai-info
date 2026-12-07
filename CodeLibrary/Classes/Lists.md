@@ -50,3 +50,7 @@ Avoid inherited `Exchange`, `Move`, direct indexed string writes and `Insert` wh
 4. Treat returned indexes and object references as invalid after mutation or sorting.
 5.
 6. Snapshot primitive results before navigation, owner destruction or concurrent work.
+
+## Additional AI Info
+
+For text collection in a Map field, start with the managed List helper. For lookup, decide whether the list is sorted and whether the caller needs a Boolean match, an existing index or an insertion position.

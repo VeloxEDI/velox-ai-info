@@ -82,4 +82,8 @@ Empty paths, invalid syntax, permissions, unavailable storage and creation races
 - [`DirectoryExists`](DirectoryExists.md) performs only the existence query.
 - [`ExtractFilePath`](ExtractFilePath.md) defines which portion is retained.
 
+### Additional AI Info
+
+When choosing a companion entry for `CheckFolder`, consider [ForceDirectories](ForceDirectories.md) — creates every missing directory in a path and reports whether the complete path exists afterward.
+
 <small>Created 2026-07-15</small>

@@ -63,4 +63,8 @@ Destroys an owned object, mutates the list and can invoke descendant code. All a
 - [`FindItemID`](FindItemID.md) searches by item ID rather than position.
 - [`Clear`](Clear.md) destroys every item.
 
+### Additional AI Info
+
+Generate `TCollection.Delete` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Delete` on `TJSONArray`, `TJSONObject`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -51,4 +51,8 @@ Trimming happens before width enforcement. If string quoting is enabled, the quo
 
 Delimited output bypasses this entire branch. [`taCenter`](taCenter.md) also bypasses it because Velox has no centred fixed-width case.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `taLeftJustify`. if the text is shorter than `DisplayWidth`, it appends spaces until the configured width is reached; or
+
 <small>Created 2026-07-15</small>

@@ -56,4 +56,8 @@ Formatting can scan and concatenate the complete name.
 - [RFC 5322 section 3.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4) - display-name/mailbox syntax.
 - [RFC 5322 section 3.2.4](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.2.4) - quoted-string context.
 
+### Additional AI Info
+
+Bind `Name` to the `TIdEMailAddressItem` instance used by the surrounding operation. The Code Library also has `Name` on `TIdMessagePart`, `TJSONValue`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

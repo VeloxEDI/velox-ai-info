@@ -55,4 +55,8 @@ Normal finalisation uses this directory for ordinary audit outcomes (including t
 - [`ProcessFileDir`](ProcessFileDir.md) — primary/source directory.
 - [`TvxFileCon`](../../TvxFileCon.md) — routing and ownership model.
 
+### Additional AI Info
+
+Use `FileCon.ProcessAuditDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

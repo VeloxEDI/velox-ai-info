@@ -53,4 +53,8 @@ If an immediately adjacent period is not followed immediately by a valid identif
 
 Identifier rules match [`NextToken`](NextToken.md): ASCII letters and underscore are valid starts, digits are continuation-only, and supported UTF-8 Unicode letter categories can participate. Case is preserved; no component lookup or existence check occurs.
 
+### Additional AI Info
+
+Resolve `TokenComponentIdent` on `TParser` before selecting the arguments and return type. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

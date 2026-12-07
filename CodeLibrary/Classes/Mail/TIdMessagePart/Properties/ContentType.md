@@ -50,4 +50,8 @@ Coordinate content bytes, runtime part type, media type, charset and transfer en
 - [Indy upstream: `TIdMessagePart.SetContentType`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - exact parameter extraction.
 - [RFC 2045 section 5](https://www.rfc-editor.org/rfc/rfc2045.html#section-5) - MIME Content-Type syntax.
 
+### Additional AI Info
+
+Bind `ContentType` to the `TIdMessagePart` instance used by the surrounding operation. The Code Library also has `ContentType` on `TIdMessage`, `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

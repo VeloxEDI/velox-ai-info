@@ -71,4 +71,8 @@ The choice of index zero is configuration order.
 - [`DBConCount`](DBConCount.md) and [`DBCons`](DBCons.md) expose the underlying link list.
 - [`TvxDBCon`](../../../Modules/TvxDBCon.md) and [`TvxDBLink`](../../../Modules/TvxDBLink.md) describe the returned connection and its lazy link.
 
+### Additional AI Info
+
+Use `Data.DBCon` with the `TvxDataDef` receiver illustrated here. The example obtains `Data` from [Source](../../../../Variables/Modules/Source.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

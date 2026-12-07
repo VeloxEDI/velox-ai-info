@@ -60,4 +60,8 @@ The returned list is newly allocated even when `S` is empty. Ownership transfers
 - [`StringToToken2`](StringToToken2.md) - applies Velox's `[*]` and `@` marker rules.
 - [`SplitString`](SplitString.md) - writes tokens into a caller-supplied dynamic array instead of returning an object.
 
+### Additional AI Info
+
+When choosing a companion entry for `StringToToken`, consider [StringToTokenAllowBlank](StringToTokenAllowBlank.md) — creates a caller-owned TStringList that preserves leading, trailing and consecutive blank fields for non-empty input.
+
 <small>Created 2026-07-15</small>

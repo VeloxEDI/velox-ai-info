@@ -54,4 +54,8 @@ When [`StatusType`](StatusType.md) successfully escalates to a greater ordinal, 
 - [`StatusType`](StatusType.md) — overall monotonic status.
 - [`TvxLogStatusType`](../../../../Types/Enumerations/TvxLogStatusType.md) — enum values.
 
+### Additional AI Info
+
+Bind `HeaderStatusType` to the `TvxLog` instance used by the surrounding operation. Use [TvxLogStatusType](../../../../Types/Enumerations/TvxLogStatusType.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

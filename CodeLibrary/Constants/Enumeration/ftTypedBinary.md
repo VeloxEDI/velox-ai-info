@@ -41,4 +41,8 @@ Do not infer an image, OLE object or other format from this enum. Establish the 
 
 For portable integrations, prefer an explicit schema/content-type marker plus [`ftBlob`](ftBlob.md). Treat unknown typed binary as untrusted opaque content.
 
+### Additional AI Info
+
+When generating a field definition, select `ftTypedBinary` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

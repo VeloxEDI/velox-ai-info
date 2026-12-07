@@ -39,4 +39,8 @@ This is a live COM interface, not serialized business data. Reference counting g
 
 Do not retain the reference beyond its dataset/host context, marshal it across threads without COM support, or invoke untrusted automation objects. Null/nil remains distinct from an object whose method returns Empty or Null.
 
+### Additional AI Info
+
+When generating a field definition, select `ftIDispatch` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

@@ -85,4 +85,8 @@ Can create the configured `Temp\` directory chain and always creates one empty t
 
 - [Microsoft `GetTempFileNameW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettempfilenamew) - exact operating-system terminal and its creation, naming, length, namespace and cleanup rules.
 
+### Additional AI Info
+
+When choosing a companion entry for `TempFileName`, consider [ForceDirectories](ForceDirectories.md) — creates every missing directory in a path and reports whether the complete path exists afterward.
+
 <small>Created 2026-07-15</small>

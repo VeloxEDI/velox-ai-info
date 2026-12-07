@@ -76,4 +76,8 @@ The stream reader is BOM-aware and otherwise defaults to UTF-8. Object syntax re
 
 - [RFC 8259: The JavaScript Object Notation data interchange format](https://www.rfc-editor.org/rfc/rfc8259)
 
+### Additional AI Info
+
+When generating an event that needs one working object, use the managed Json helper. If it must coexist with a second document, use Json2 and establish which event may replace each document. To find where a script receives or passes a `TJSONObject` value, check the declarations for [Json](../../Variables/Helpers/Json.md), [Json2](../../Variables/Helpers/Json2.md).
+
 <small>Created 2026-07-20</small>

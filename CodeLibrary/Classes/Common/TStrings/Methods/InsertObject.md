@@ -64,4 +64,8 @@ For `TStringList`, the index range is `0..Count`, and `Sorted=True` raises inste
 
 [`AddObject`](AddObject.md) lets the descendant choose the index. [`IndexOfObject`](IndexOfObject.md) searches associations by identity.
 
+### Additional AI Info
+
+Generate `TStrings.InsertObject` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

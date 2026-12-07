@@ -52,4 +52,8 @@ The result is computed from the object's runtime class and has no side effect. I
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - concrete node classes and `TsdElementType` mapping.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - XML information-item categories.
 
+### Additional AI Info
+
+Resolve `ElementType` on `TXMLNode` before selecting the arguments and return type. Use [TsdElementType](../../../../Types/Enumerations/TsdElementType.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

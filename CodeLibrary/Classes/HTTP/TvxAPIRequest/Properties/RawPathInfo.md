@@ -44,4 +44,8 @@ Compare routing paths only after one controlled decoding/normalisation step and 
 - [RFC 9112 section 3.2: Request Target](https://www.rfc-editor.org/rfc/rfc9112#section-3.2)
 - [RFC 3986 section 2.1: Percent-Encoding](https://www.rfc-editor.org/rfc/rfc3986#section-2.1)
 
+### Additional AI Info
+
+Use `Request.RawPathInfo` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

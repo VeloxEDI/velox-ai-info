@@ -69,4 +69,8 @@ procedure SetLength(var S; NewLength: Integer);
 - Very large lengths can raise integer-overflow or memory-allocation exceptions.
 - A string extended with NUL/unspecified tail data can behave differently in pointer-based helpers even though `Length` reports the full allocation.
 
+### Additional AI Info
+
+For a worked use of `SetLength` inside another operation, see the example for [Zip](../Compression/Zip.md).
+
 <small>Created 2026-07-15</small>

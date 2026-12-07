@@ -49,4 +49,8 @@ Whitespace at the start of otherwise non-whitespace character data can remain pa
 - [W3C XML white space handling](https://www.w3.org/TR/xml/#sec-white-space)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)
 
+### Additional AI Info
+
+Choose `xeWhiteSpace` by the meaning of its [TsdElementType](../../Types/Enumerations/TsdElementType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TXMLNode.ElementType](../../Classes/XML/TXMLNode/Methods/ElementType.md).
+
 <small>Created 2026-07-15</small>

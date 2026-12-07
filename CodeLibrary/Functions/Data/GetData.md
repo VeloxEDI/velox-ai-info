@@ -67,4 +67,8 @@ Large results can delay the map and consume client-dataset memory; later cursor 
 - [`ExecSQLData`](ExecSQLData.md) explicitly starts/reuses an SQLD transaction before opening.
 - [`ExecSQL`](ExecSQL.md) executes non-query SQLD statements.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetData`, consider [GetConfig](GetConfig.md) — opens SQL into a client dataset using the Velox configuration database connection.
+
 <small>Created 2026-07-15</small>

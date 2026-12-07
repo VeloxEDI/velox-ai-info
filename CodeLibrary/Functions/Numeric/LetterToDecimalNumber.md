@@ -62,4 +62,8 @@ The function does not validate or normalize the character. Its name can be misle
 
 - Passing a multi-character string is not allowed by the `Char` declaration; explicitly select/validate one character.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `LetterToDecimalNumber`. Passing a multi-character string is not allowed by the `Char` declaration; explicitly select/validate one character.
+
 <small>Created 2026-07-15</small>

@@ -61,4 +61,8 @@ The comparison is ordinary case-sensitive string inequality. A lowercase represe
 
 - [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) defines SHA-384; Velox's exact-case comparison and empty-input state bug are product/vendor behavior.
 
+### Additional AI Info
+
+Use `Hash.HasChanged` with the `TvxHash` receiver illustrated here. The example accesses it through [Hash](../../../../Variables/Helpers/Hash.md).
+
 <small>Created 2026-07-15</small>

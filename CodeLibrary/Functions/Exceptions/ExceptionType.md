@@ -121,4 +121,8 @@ Branch only on categories your script can handle meaningfully. For unexpected ca
 - [`RaiseException`](RaiseException.md) accepts a `TIFException` value to create VM error state.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) explains availability and propagation of the handler state.
 
+### Additional AI Info
+
+For a worked use of `ExceptionType` inside another operation, see the example for [OleCheck](../COM/OleCheck.md).
+
 <small>Created 2026-07-15</small>

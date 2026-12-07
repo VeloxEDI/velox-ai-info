@@ -68,4 +68,8 @@ Metadata setters do not validate MIME tokens, media types, identifiers, URIs, fi
 - [Indy upstream: `IdMessageParts.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - complete base-part implementation.
 - [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045.html) - MIME content-header framework represented by these properties.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TIdMessagePart` value, check the declarations for [TIdText](TIdText.md), [TIdAttachment](TIdAttachment.md).
+
 <small>Created 2026-07-15</small>

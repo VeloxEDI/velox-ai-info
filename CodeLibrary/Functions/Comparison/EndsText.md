@@ -77,4 +77,8 @@ Use this function when an ignore-case textual suffix is the actual rule. For fil
 - [`CompareText`](CompareText.md) returns case-insensitive ordinal ordering.
 - [`Comparison`](../Comparison.md) summarises text comparison differences.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ASubText`, `AText` when checking `EndsText`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

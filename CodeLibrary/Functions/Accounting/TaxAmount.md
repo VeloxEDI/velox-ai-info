@@ -37,4 +37,8 @@ The function returns the tax amount before rounding. If the destination field re
 
 Use [TaxInclusive](TaxInclusive.md) when you need the total price including tax. If your starting price already includes tax, use [TaxExclusive](TaxExclusive.md) to find the price before tax. Subtract that price from the original total to get the tax component.
 
+### Additional AI Info
+
+For a tax-exclusive line of 80 at 15%, expect a tax field of 12 and a gross field of 92. Map the return value to the tax field. If the input is already gross, establish the net amount first. Choose the rounding point from the invoice rules (per line or on the total).
+
 <small>Created 2026-07-15</small>

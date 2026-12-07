@@ -77,4 +77,8 @@ Writes `AValue` on success only.
 - [`DecodeDateMonthWeek`](DecodeDateMonthWeek.md) returns the ISO month-week fields.
 - [`TryEncodeDayOfWeekInMonth`](TryEncodeDayOfWeekInMonth.md) selects a literal ordinal occurrence.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryEncodeDateMonthWeek` before using the output variable. Compare the failure contract with [EncodeDateMonthWeek](EncodeDateMonthWeek.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

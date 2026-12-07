@@ -60,4 +60,8 @@ If its private cache is empty, the getter reads `SQL.SelectTables[0].DataName` a
 
 The first non-empty read populates a cache. It does not open Query, navigate records or execute SQL. Later processed-flag operations can use the cached text as their target.
 
+### Additional AI Info
+
+Use `Dataview.TableName` with the `TdaSQLQueryDataView` receiver illustrated here. The example accesses it through [Dataview](../../../../Variables/Data/Dataview.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

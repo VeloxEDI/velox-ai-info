@@ -47,4 +47,8 @@ Writing maps `True` to lowercase `true` and `False` to lowercase `false`, then a
 
 - [RFC 8259 section 3: JSON values](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+Bind `AsBoolean` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsBoolean` on `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

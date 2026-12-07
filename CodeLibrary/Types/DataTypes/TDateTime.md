@@ -46,4 +46,8 @@ Text parsing/formatting can be locale-dependent unless a format-aware/invariant 
 
 See the [`Date & Time functions`](../../Functions/DateTime.md) for supported construction, extraction, comparison and conversion operations.
 
+### Additional AI Info
+
+For a real script declaration that uses `TDateTime`, start with [Now](../../Functions/DateTime/Now.md), [Date](../../Functions/DateTime/Date.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

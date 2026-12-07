@@ -43,4 +43,8 @@ Find files that match a folder and filename pattern. Call `Search` with the fold
 
 Call `Close` when you finish searching. Starting another search replaces the current search results. See [TvxScriptFiles](../../Classes/Files/TvxScriptFiles.md) for the available methods and properties.
 
+### Additional AI Info
+
+Complete or close the active search before reusing Files for another mask. Test a folder with zero matches as well as one with several matches.
+
 <small>Created 2026-07-15</small>

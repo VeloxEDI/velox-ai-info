@@ -47,4 +47,8 @@ The getter performs no escaping, DNS lookup, certificate validation, reachabilit
 
 Use this as a base URL only after validating trusted setup. Its trailing slash matters when appending a relative path; avoid creating double separators or allowing untrusted absolute URL replacement.
 
+### Additional AI Info
+
+Use `Setup.VeloxWebUrl` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

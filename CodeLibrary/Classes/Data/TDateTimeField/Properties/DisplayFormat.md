@@ -71,4 +71,8 @@ The `c` pattern uses the current short date plus long time and can omit the time
 
 Reading the raw property has none. Assignment mutates field metadata and can notify active dataset listeners; reading DisplayText can run a custom `OnGetText` handler.
 
+### Additional AI Info
+
+Bind `DisplayFormat` to the `TDateTimeField` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

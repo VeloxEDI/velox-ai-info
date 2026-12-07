@@ -41,4 +41,8 @@ An ordinary `Variant` created from Int64 uses `varInt64`. The separate `OleVaria
 
 Mask [`VarType`](../../Functions/Variant/VarType.md) when flags may be present. Validate range before assigning to a narrower script, database or partner field.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varInt64`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

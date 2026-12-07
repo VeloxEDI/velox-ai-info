@@ -54,4 +54,8 @@ It also clamps an unused false padding bit in the last allocated word to `Size`.
 
 The scan is O(`Size`) in the worst case with word-level skipping. It allocates nothing and normally raises no exception for a valid object, but calling through a nil or stale reference remains invalid.
 
+### Additional AI Info
+
+Resolve `OpenBit` on `TBits` before selecting the arguments and return type. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

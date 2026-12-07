@@ -52,4 +52,8 @@ Failure is not atomic. Earlier iterations can already have overwritten the prefi
 
 Use [`Read`](Read.md) for optional/streaming data where a short read is normal. `Count = 0` performs no meaningful transfer; negative values are invalid input.
 
+### Additional AI Info
+
+Generate `TStream.ReadBuffer` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

@@ -82,3 +82,7 @@ Ordinary variable declarations can also contain comma-separated names, but their
 - `Closing parenthesis expected` — balancing a call or expression before interpreting its commas.
 - `Colon (':') expected` — the likely diagnostic for a malformed ordinary declaration name list.
 - `Semicolon (';') expected` — statement and formal parameter-group separation.
+
+## Additional AI Info
+
+When diagnosing `Comma (',') expected`, start at the first reported location. Identify whether the location belongs to a call/property argument list or a `label` declaration. Compile again in the original event to see which later messages remain.

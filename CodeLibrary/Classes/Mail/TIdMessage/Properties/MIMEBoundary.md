@@ -56,4 +56,8 @@ Manual stack edits do not update `ContentType`, raw [`Headers`](../Methods/Proce
 - [Indy upstream: `IdMessageClient.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - nested generation and pop behavior.
 - [RFC 2046, multipart boundary grammar](https://www.rfc-editor.org/rfc/rfc2046#section-5.1.1) - boundary syntax and framing rules.
 
+### Additional AI Info
+
+Use `Msg.MIMEBoundary` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

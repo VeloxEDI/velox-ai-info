@@ -84,4 +84,8 @@ No persistent change. The function performs file-system metadata queries and wri
 - [`vxFileSize`](vxFileSize.md) returns file size through a separate implementation.
 - [`PurgeFiles`](PurgeFiles.md) performs age-based file deletion and has its own rules and side effects.
 
+### Additional AI Info
+
+Pass writable script variables for `FileDateTime` (`TDateTime`) when calling `FileAge`. Branch on the returned Boolean before consuming the output.
+
 <small>Created 2026-07-15</small>

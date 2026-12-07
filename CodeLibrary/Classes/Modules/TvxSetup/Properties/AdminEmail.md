@@ -51,4 +51,8 @@ The getter and setter lock [`TvxSetup`](../../TvxSetup.md) for one field operati
 
 An already-created email helper retains the address copied at construction. A script assignment therefore affects later consumers and live default lookups, not every message already being composed.
 
+### Additional AI Info
+
+Use `Setup.AdminEmail` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md). The Code Library also has `AdminEmail` on `TvxActionMan`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

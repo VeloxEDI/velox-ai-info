@@ -60,4 +60,8 @@ For large bodies, repeated `Text` reads allocate combined strings; prefer bounde
 - [Indy upstream: `IdMessageClient.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - receive/send interpretation of Body.
 - [RFC 2046, multipart preamble](https://www.rfc-editor.org/rfc/rfc2046#section-5.1.1) - MIME preamble and boundary model.
 
+### Additional AI Info
+
+Use `Msg.Body` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md). The Code Library also has `Body` on `TIdText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

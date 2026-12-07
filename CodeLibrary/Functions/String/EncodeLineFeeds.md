@@ -48,4 +48,8 @@ Use [`EncodeLineBreaks`](EncodeLineBreaks.md) when both CRLF and lone LF must be
 
 `EncodeLineFeeds` replaces every Windows CRLF pair (`#13#10`) with `aReplace`. Contrary to the broad function name, it does **not** replace a lone line-feed character and does not replace a lone carriage return.
 
+### Additional AI Info
+
+Check the result of `EncodeLineFeeds` with [DecodeLineFeeds](DecodeLineFeeds.md) using the same calendar convention. Choose a case near a day, month or year boundary.
+
 <small>Created 2026-07-15</small>

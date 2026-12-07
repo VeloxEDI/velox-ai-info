@@ -77,3 +77,7 @@ Velox compiles with Boolean short-circuit evaluation enabled. Consequently, an o
 - `Boolean` — Boolean operators and short-circuit behaviour.
 - `if` and `if..else` — branch selection from Boolean conditions.
 - `Is not needed` — the companion warning for a redundant Boolean operand.
+
+## Additional AI Info
+
+For `Calculation always evaluates to`, isolate the smallest statement that reproduces the message. Check the operand types and the expression surrounding the reported position against [Operators](../Operators.md). Compile the corrected statement in the same event before changing the surrounding mapping.

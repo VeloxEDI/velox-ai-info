@@ -63,4 +63,8 @@ This is a Velox Scripting runtime helper, not full intrinsic contract. It has no
 The compiler adds the synthetic in/out parameter to the nominally parameterless declaration.
 An unsupported base type returns failure, which Velox reports as a call/type error.
 
+### Additional AI Info
+
+When choosing a companion entry for `Dec`, consider [GetAndInc](GetAndInc.md) — returns a Variant variable's current Integer value and then replaces the variable with that value plus one.
+
 <small>Created 2026-07-15</small>

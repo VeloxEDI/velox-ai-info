@@ -75,4 +75,8 @@ Referencing the constant does not raise. Dynamic input conversion can fail befor
 - [`MoreThanValue`](../../Functions/Comparison/MoreThanValue.md) exposes this branch as a Boolean.
 - [`MoreThanValueEpsilon`](../../Functions/Comparison/MoreThanValueEpsilon.md) exposes it with an explicit tolerance.
 
+### Additional AI Info
+
+When choosing a companion entry for `MoreThan`, consider [Same](Same.md) — identifies the zero ordering result returned when a Velox numeric comparison treats two values as equal within tolerance.
+
 <small>Created 2026-07-15</small>

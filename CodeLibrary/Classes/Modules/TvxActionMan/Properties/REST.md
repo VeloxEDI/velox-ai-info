@@ -60,4 +60,8 @@ Assignment changes execution mode used by later flow logic. It does not immediat
 - [`RESTEndpoint`](RESTEndpoint.md) — configured route path.
 - [`TvxActionMan`](../../TvxActionMan.md) — owning action manager.
 
+### Additional AI Info
+
+Use `Action.REST` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md).
+
 <small>Created 2026-07-15</small>

@@ -54,4 +54,8 @@ The enum chooses an engine family; it does not identify the EDI syntax/version, 
 
 - [RFC 1767: EDI content](https://www.rfc-editor.org/rfc/rfc1767) - EDIFACT-related Internet media-type context.
 
+### Additional AI Info
+
+Choose `fftEDIFile` by the meaning of its [TvxFileType](../../Types/Enumerations/TvxFileType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxFileDef.FileType](../../Classes/Modules/TvxFileDef/Properties/FileType.md).
+
 <small>Created 2026-07-15</small>

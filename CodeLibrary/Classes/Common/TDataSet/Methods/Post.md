@@ -52,4 +52,8 @@ The method first calls `UpdateRecord`, which raises unless state is an edit mode
 
 [`Cancel`](Cancel.md) abandons the pending buffer. [`Modified`](../Properties/Modified.md) reports current edit-buffer changes.
 
+### Additional AI Info
+
+Use `Data.Post` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

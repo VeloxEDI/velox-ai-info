@@ -47,4 +47,8 @@ If already inactive, the property setter does nothing. Otherwise it runs before-
 
 [`Open`](Open.md) activates again. [`Active`](../Properties/Active.md) exposes the same lifecycle control.
 
+### Additional AI Info
+
+Use `Data.Close` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

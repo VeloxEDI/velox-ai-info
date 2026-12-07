@@ -56,3 +56,7 @@ Value := 'Cameron''s mapping';
 - `Syntax error` - adjacent complete quoted-string tokens without an operator.
 - `Char error` - malformed `#` numeric character-code syntax.
 - `String Expected` - a grammar position requires a string token but receives another valid token.
+
+## Additional AI Info
+
+When diagnosing `String error`, start at the first reported location. Start at the reported line and find the unmatched opening apostrophe. Compile again in the original event to see which later messages remain.

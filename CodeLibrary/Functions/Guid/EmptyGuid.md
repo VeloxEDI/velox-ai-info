@@ -63,4 +63,8 @@ None.
 - [`EmptyGuidString`](EmptyGuidString.md) returns its standard 38-character text.
 - [`SafeStringToGuid`](SafeStringToGuid.md) maps exact empty input to this value.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `EmptyGuid`. An empty GUID is still a syntactically valid GUID value and can be stored or formatted.
+
 <small>Created 2026-07-15</small>

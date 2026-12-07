@@ -61,3 +61,7 @@ Velox enables `icAllowNoBegin` and `icAllowNoEnd`, so ordinary event scripts mad
 - `Not an array property` - a host import nominated a scalar property as the default.
 - `Unknown Property` - the host default-property name is not registered.
 - `Closing square bracket (']') expected` - an array range was opened but not closed.
+
+## Additional AI Info
+
+When diagnosing `Period ('.') expected`, start at the first reported location. Determine whether the parser is reading a range, class/member expression, default property or final `end`. Compile again in the original event to see which later messages remain.

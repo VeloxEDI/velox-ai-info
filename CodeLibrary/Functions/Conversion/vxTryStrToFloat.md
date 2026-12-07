@@ -87,4 +87,8 @@ The caller's output variable is written on success. No persistent Velox state is
 - [`vxTryStrToCurr`](vxTryStrToCurr.md) targets fixed-point Currency and rejects floating special values.
 - [`vxCurrStrToFloat`](vxCurrStrToFloat.md) filters characters before calling the raising floating parser.
 
+### Additional AI Info
+
+Pass writable script variables for `Value` (`Extended`) when calling `vxTryStrToFloat`. Branch on the returned Boolean before consuming the output.
+
 <small>Created 2026-07-15</small>

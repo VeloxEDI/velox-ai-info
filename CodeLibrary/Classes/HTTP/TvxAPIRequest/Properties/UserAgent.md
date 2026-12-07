@@ -43,4 +43,8 @@ The property is read-only live request metadata with no behavior side effect. Te
 
 - [RFC 9110 section 10.1.5: User-Agent](https://www.rfc-editor.org/rfc/rfc9110#section-10.1.5)
 
+### Additional AI Info
+
+Use `Request.UserAgent` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

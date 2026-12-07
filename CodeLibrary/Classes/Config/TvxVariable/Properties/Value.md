@@ -43,4 +43,8 @@ On read, non-encrypted values are returned directly. Encrypted values normally d
 
 - Shared Globals/Settings/Azure-derived variables can contain sensitive data. Never log Value/AsInfo and understand the owning list's persistence/cache lifetime.
 
+### Additional AI Info
+
+Bind `Value` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `Value` on `TBlobField`, `TBooleanField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

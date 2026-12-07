@@ -43,4 +43,8 @@ SQL/CDS descendants return `FQuery.RecordCount`/`Query.RecordCount`. `TCustomCli
 
 It cannot represent negative sentinel values faithfully; under different range-check contexts such a value can raise or appear as a very large Cardinal. The concrete active client getter normally returns a non-negative count, but inactive access raises before a useful value is produced.
 
+### Additional AI Info
+
+Use `View.RecordCount` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

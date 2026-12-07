@@ -85,4 +85,8 @@ None. The operation reads the supplied value and does not acquire, release or mu
 - [`IsNullorEmpty`](IsNullorEmpty.md) distinguishes Null, Empty, clear, string, numeric and conversion paths for a `Variant`.
 - [`Testing values`](../../ScriptingGuide/TestingValues.md) explains common Velox value states.
 
+### Additional AI Info
+
+For a worked use of `Assigned` inside another operation, see the example for [LinkedData](../Data/LinkedData.md).
+
 <small>Created 2026-07-15</small>

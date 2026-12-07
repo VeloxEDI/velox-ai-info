@@ -46,4 +46,8 @@ Names and lines are remote input. Compare against an allowlist for machine behav
 
 - [RFC 9110 section 5.1: Field names](https://www.rfc-editor.org/rfc/rfc9110#section-5.1)
 
+### Additional AI Info
+
+Use `Response.HeaderName` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

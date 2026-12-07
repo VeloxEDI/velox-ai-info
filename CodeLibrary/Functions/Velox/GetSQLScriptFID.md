@@ -75,4 +75,8 @@ The query is read-only but allocates a database resource and uses the shared sys
 - [`GUIDToStringNoBraces`](../Guid/GUIDToStringNoBraces.md) renders the binary result.
 - [`SQLString`](../String/SQLString.md) documents the lossy name escaping.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetSQLScriptFID`, consider [IsEmptyGuid](../Guid/IsEmptyGuid.md) — tests whether all fields of a TGuid equal GUID_NULL.
+
 <small>Created 2026-07-15</small>

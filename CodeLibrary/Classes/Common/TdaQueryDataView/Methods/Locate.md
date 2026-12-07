@@ -45,4 +45,8 @@ The hidden base returns false. A match returns true and positions the cursor on 
 
 It can resolve pending edit state through cursor movement, and it respects the current client data/filter/range rather than fetching absent rows.
 
+### Additional AI Info
+
+Use `View.Locate` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

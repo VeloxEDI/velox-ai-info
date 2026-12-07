@@ -75,4 +75,8 @@ A `True` result from those validators is therefore not sufficient proof that `En
 - [`EncodeDate`](EncodeDate.md) constructs a date-only midnight value.
 - [`EncodeTime`](EncodeTime.md) constructs a time-only fraction.
 
+### Additional AI Info
+
+When invalid input is expected, look at [TryEncodeDateTime](TryEncodeDateTime.md) before choosing `EncodeDateTime`. The Try form lets the caller branch on success.
+
 <small>Created 2026-07-15</small>

@@ -65,4 +65,8 @@ Nonblank AuthURL, TokenURL and Scope override the table. After acquisition Velox
 - [Google OAuth 2.0 for web-server applications](https://developers.google.com/identity/protocols/oauth2/web-server) - provider flow and consent requirements.
 - [RFC 6749: OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) - protocol framework.
 
+### Additional AI Info
+
+Choose `fatGoogleOAuth` by the meaning of its [TvxAuthType](../../Types/Enumerations/TvxAuthType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md).
+
 <small>Created 2026-07-15</small>

@@ -62,4 +62,8 @@ When normalized into `VX_LOG_ITEM`, only the first 448 or 840 characters of `Des
 - [`LogTest`](LogTest.md) is emitted only in test mode.
 - [`LogWarning`](LogWarning.md), [`LogIssue`](LogIssue.md) and [`LogError`](LogError.md) affect overall status.
 
+### Additional AI Info
+
+For a worked use of `LogInfo` inside another operation, see the example for [ScriptFieldName](ScriptFieldName.md).
+
 <small>Created 2026-07-15</small>

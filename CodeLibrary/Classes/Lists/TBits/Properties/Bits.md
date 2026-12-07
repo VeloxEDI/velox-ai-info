@@ -48,4 +48,8 @@ Shrinking `Size` does not necessarily clear bits outside the new logical range. 
 
 The property is mutable and unsynchronised. A simultaneous resize and access is unsafe. Do not retain or share the object across concurrent Velox executions.
 
+### Additional AI Info
+
+Bind `Bits` to the `TBits` instance used by the surrounding operation. Capture the starting value and read the same member after the change.
+
 <small>Created 2026-07-15</small>

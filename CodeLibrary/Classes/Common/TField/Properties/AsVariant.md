@@ -48,4 +48,8 @@ Base `TField.GetAsVariant` raises; concrete descendants return a Variant appropr
 
 The write requires a client-dataset write state and can trigger `OnValidate`, DSBase constraints and field-change events. Blob or interface-valued descendants may use specialised Variant representations.
 
+### Additional AI Info
+
+Bind `AsVariant` to the `TField` instance used by the surrounding operation. Use [Variant](../../../../Types/DataTypes/Variant.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

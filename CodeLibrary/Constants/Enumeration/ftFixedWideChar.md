@@ -41,4 +41,8 @@ Fixed-width providers can return or suppress trailing padding, and comparison be
 
 Use [`ftFixedChar`](ftFixedChar.md) only for a genuinely narrow encoded field, [`ftWideString`](ftWideString.md) for variable Unicode text, and [`ftWideMemo`](ftWideMemo.md) for large Unicode text. Null is independent of an empty or space-filled string.
 
+### Additional AI Info
+
+When generating a field definition, select `ftFixedWideChar` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

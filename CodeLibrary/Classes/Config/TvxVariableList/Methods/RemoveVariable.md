@@ -37,4 +37,8 @@ Freeing also destroys the variable's lazy dataset. Any previously returned varia
 
 Use this to make later source changes visible or retry a negatively cached value, subject to descendant-specific caches: AzureSecrets' separate nonempty default-vault cache is not reset by removing an entry.
 
+### Additional AI Info
+
+Trace outstanding references to the cached variable before calling this method. Reacquire it by code after removal. To verify a Settings change, read the newly acquired value rather than a reference captured before removal.
+
 <small>Created 2026-07-15</small>

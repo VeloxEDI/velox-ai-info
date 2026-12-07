@@ -99,4 +99,8 @@ Reads Windows locale data and allocates a result. It performs no database call a
 - [`FormatDateTime`](FormatDateTime.md) accepts a caller-supplied date/time pattern.
 - [`EncodeDateTime`](../DateTime/EncodeDateTime.md) constructs the value shown in the example.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `SQLDateTime`. Negative or out-of-normal-range serials follow date decoding rules and may fail.
+
 <small>Created 2026-07-15</small>

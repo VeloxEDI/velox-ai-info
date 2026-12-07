@@ -73,4 +73,8 @@ Empty input is normalised to a platform delimiter by the routine. On Windows thi
 - [`AuditDir`](AuditDir.md) and [`IssueDir`](IssueDir.md) — other audit-status destinations.
 - [`DoMoveToAudit`](DoMoveToAudit.md) — enables the shared audit finaliser.
 
+### Additional AI Info
+
+Use `FileCon.DuplicateDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

@@ -39,4 +39,8 @@ This is database structured data, not a Velox Scripting record declaration. Chil
 
 Do not cache child field objects beyond their dataset/parent lifetime. Validate required children and preserve nested Nulls separately from a Null parent.
 
+### Additional AI Info
+
+When generating a field definition, select `ftADT` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

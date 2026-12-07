@@ -54,4 +54,8 @@ The compiler accepts the property and no exception warns about the misbinding, m
 
 The result remains invalid as a non-null predicate until the runtime importer is corrected; documentation cannot repair existing compiled behavior.
 
+### Additional AI Info
+
+For JSON presence checks, generate `not Item.IsNull`. Compare a JSON null with a real string in the same test. Other classes have similarly named predicates with different behaviour.
+
 <small>Created 2026-07-15</small>

@@ -49,3 +49,7 @@ If the log reports a duplicate key, inspect rows under the same parent. The writ
 ## Validation and failure policy
 
 Use independent contract tests when the interface specifies JSON Schema; Velox's current JSON setup is sample-driven rather than a runtime JSON Schema enforcement point. Do not enable shared options that ignore extra fields, invalid numbers or truncation merely to accept an unexpected producer change. Use [Check Usage](../../../administer-velox/modules-and-folders/index.md) before changing paths or types referenced by other modules.
+
+## Additional AI Info
+
+When a sample contains several records, record whether the record root is an array or an object with named child entries. Test with two distinct entries. Compare their keys, values and resulting row count. A path that selects one sample child can appear correct until the second record is checked.

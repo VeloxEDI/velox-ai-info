@@ -73,4 +73,8 @@ That function returns `MilliSecondOf(AValue)` without applying further arithmeti
 - [`MilliSecondOf`](MilliSecondOf.md) is the exact implementation target.
 - [`MilliSecondOfTheMinute`](MilliSecondOfTheMinute.md) includes the whole-second position within the minute.
 
+### Additional AI Info
+
+Before mapping `MilliSecondOfTheSecond`, establish which period the receiver counts from. Compare [MilliSecondOf](MilliSecondOf.md) with this entry using a timestamp just after a second boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

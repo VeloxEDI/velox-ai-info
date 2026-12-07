@@ -55,4 +55,8 @@ The traversal is recursive in data shape but implemented iteratively per call. R
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream depth-first traversal implementation lineage.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - XML information-item kinds and document organization.
 
+### Additional AI Info
+
+Use `SampleXml.FindNext` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
+
 <small>Created 2026-07-15</small>

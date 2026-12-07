@@ -78,4 +78,8 @@ Reads two host clock snapshots and current timezone-derived local time. It does 
 - [`UTCOffsetString`](UTCOffsetString.md) formats a current offset through different sampling code.
 - [`UnixToDateTime`](UnixToDateTime.md) returns an untagged epoch-arithmetic value.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `UTCtoLocal`. Passing a value that is already local applies the offset again. The numeric type cannot verify provenance.
+
 <small>Created 2026-07-15</small>

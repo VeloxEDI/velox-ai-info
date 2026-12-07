@@ -91,4 +91,8 @@ None beyond per-call alphabet/blocklist preparation and temporary arrays.
 
 - [Sqids FAQ](https://sqids.org/faq) - official guidance on custom alphabets, reversibility, limitations and canonical-token checks.
 
+### Additional AI Info
+
+When choosing a companion entry for `SqidDecodeCustom`, consider [SqidEncodeCustom](SqidEncodeCustom.md) — encodes a non-negative Int64 as a Sqid using a caller-supplied alphabet and minimum length.
+
 <small>Created 2026-07-15</small>

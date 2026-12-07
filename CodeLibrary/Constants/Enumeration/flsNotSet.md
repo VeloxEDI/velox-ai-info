@@ -39,4 +39,8 @@ NotSet is excluded from default save/send status sets. Static mapping labels it 
 
 Do not use this constant as a general “clear status” operation. Use the owning reset API/lifecycle, which also resets Boolean Status, header/row snapshots and other log state as designed. Persisting NotSet should prompt provenance review rather than being treated as successful completion.
 
+### Additional AI Info
+
+Choose `flsNotSet` by the meaning of its [TvxLogStatusType](../../Types/Enumerations/TvxLogStatusType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxLog.StatusType](../../Classes/Modules/TvxLog/Properties/StatusType.md), [TvxLog.RowStatusType](../../Classes/Modules/TvxLog/Properties/RowStatusType.md).
+
 <small>Created 2026-07-15</small>

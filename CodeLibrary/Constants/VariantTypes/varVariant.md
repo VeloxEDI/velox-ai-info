@@ -41,4 +41,8 @@ end;
 
 Pass `varVariant` as a base element type, never combined manually with `varArray`/`varByRef` in `VarArrayCreate`. Use [`varTypeMask`](varTypeMask.md) and separate flag tests when inspecting.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varVariant`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

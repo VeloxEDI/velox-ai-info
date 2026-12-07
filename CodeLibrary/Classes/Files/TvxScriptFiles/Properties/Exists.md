@@ -60,4 +60,8 @@ The getter simply returns the object's `FExists` field. `Search` and `Next` set 
 - [`Next`](../Methods/Next.md) advances and can make the state false.
 - [`FileName`](FileName.md) returns the current base name only while this property is true.
 
+### Additional AI Info
+
+Use `Files.Exists` with the `TvxScriptFiles` receiver illustrated here. The example accesses it through [Files](../../../../Variables/Helpers/Files.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

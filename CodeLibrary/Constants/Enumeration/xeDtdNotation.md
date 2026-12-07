@@ -47,4 +47,8 @@ This is a borrowed node owned by its document and becomes invalid after clear, r
 - [W3C XML notation declarations](https://www.w3.org/TR/xml/#Notations)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)
 
+### Additional AI Info
+
+Choose `xeDtdNotation` by the meaning of its [TsdElementType](../../Types/Enumerations/TsdElementType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TXMLNode.ElementType](../../Classes/XML/TXMLNode/Methods/ElementType.md).
+
 <small>Created 2026-07-15</small>

@@ -77,4 +77,8 @@ A supplied `Epsilon` of zero is not an exact-zero request: Velox replaces it wit
 - [`CompareValueEpsilon`](CompareValueEpsilon.md) compares two values with an explicit tolerance.
 - [`LessThanValueEpsilon`](LessThanValueEpsilon.md) applies the same comparison family to ordering.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsZeroEpsilon`, consider [IsZero](IsZero.md) — isZero tests whether an Extended value is within Velox's calculated default tolerance of zero.
+
 <small>Created 2026-07-15</small>

@@ -66,4 +66,8 @@ Adopt this function only where both endpoints explicitly agree on Velox UTF-16LE
 - [`ZLibCompress`](ZLibCompress.md) accepts an arbitrary byte representation.
 - [`GZipCompressString`](GZipCompressString.md) uses gzip framing with the same text encoding.
 
+### Additional AI Info
+
+For a worked use of `ZLibCompressString` inside another operation, see the example for [ZLibDecompress](ZLibDecompress.md).
+
 <small>Created 2026-07-15</small>

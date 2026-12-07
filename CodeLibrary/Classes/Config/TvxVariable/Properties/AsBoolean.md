@@ -39,4 +39,8 @@ The setter directly assigns the Boolean to the raw Variant under lock. It bypass
 
 These describe upstream type tests; Velox's exact truth rules and missing fallback are product-specific.
 
+### Additional AI Info
+
+Bind `AsBoolean` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsBoolean` on `TJSONValue`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

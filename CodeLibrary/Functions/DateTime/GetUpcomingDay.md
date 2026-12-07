@@ -74,4 +74,8 @@ If that delta is zero or negative it adds 7 once, then returns `aNow + delta`.
 
 - [`DayOfTheWeek`](DayOfTheWeek.md) returns the weekday number used by the algorithm.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetUpcomingDay`, consider [DayOfTheWeek](DayOfTheWeek.md) — returns the ISO weekday number for a TDateTime value, with Monday 1 and Sunday 7.
+
 <small>Created 2026-07-15</small>

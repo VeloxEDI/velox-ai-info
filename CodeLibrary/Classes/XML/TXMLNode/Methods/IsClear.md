@@ -48,4 +48,8 @@ The call has no side effect. Use it for the freshly created unnamed-root state, 
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - exact `IsClear` implementation.
 - [W3C XML document element](https://www.w3.org/TR/xml/#sec-documents) - document-element naming and structure requirements.
 
+### Additional AI Info
+
+Resolve `IsClear` on `TXMLNode` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

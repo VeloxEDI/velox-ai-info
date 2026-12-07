@@ -71,4 +71,8 @@ No side effects. Empty and short strings are handled by the condition/`Copy`; no
 - [`NewGuidStringNoBraces`](NewGuidStringNoBraces.md) uses it through the same safe generated path.
 - [`SafeStringToGuid`](SafeStringToGuid.md) performs actual GUID parsing after limited normalization.
 
+### Additional AI Info
+
+When choosing a companion entry for `NoBraces`, consider [SafeStringToGuid](SafeStringToGuid.md) — parses an exact GUID, treating empty text as GUID_NULL and adding braces only when no opening brace occurs anywhere.
+
 <small>Created 2026-07-15</small>

@@ -57,4 +57,8 @@ Existing trailing bytes remain if the destination is longer and is not separatel
 
 [`SaveToFile`](SaveToFile.md) creates/truncates a destination file first. [`LoadFromStream`](LoadFromStream.md) detects BOMs and retains encoding.
 
+### Additional AI Info
+
+Generate `TStrings.SaveToStream` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `SaveToStream` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

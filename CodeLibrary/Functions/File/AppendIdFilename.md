@@ -86,4 +86,8 @@ A script fails during executable loading before the function body or its GUID re
 - [`NewGuidFileName`](NewGuidFileName.md) returns only a brace-free GUID component.
 - [`MakeSafeFilename`](MakeSafeFilename.md) performs a separate lossy filename transformation.
 
+### Additional AI Info
+
+For collision handling, check [MakeUniqueFilename](MakeUniqueFilename.md) against the requirement. It can retain the original name when it is unused. If every output needs a new identifier, specify that as a separate naming requirement.
+
 <small>Created 2026-07-15</small>

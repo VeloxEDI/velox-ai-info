@@ -26,3 +26,7 @@ Assigning `Unassigned` clears a destination Variant and releases any managed str
 When passing optional COM/Automation arguments, do not assume either value is the missing-parameter sentinel. That convention normally uses a [`varError`](VariantTypes/varError.md) value carrying `DISP_E_PARAMNOTFOUND`; the exact imported API must document support.
 
 For dataset fields, prefer the field's null APIs and inspect its concrete type. For JSON, create/inspect the JSON node kind rather than treating a Variant Null as a serialized JSON token automatically.
+
+## Additional AI Info
+
+Use VarIsEmpty when testing an unassigned Variant and VarIsNull when testing a database-style null. Test an empty text value separately when the mapping distinguishes these states.

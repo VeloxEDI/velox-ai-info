@@ -82,4 +82,8 @@ An epsilon should express a real domain allowance, not merely hide floating-poin
 - [`IsZeroEpsilon`](IsZeroEpsilon.md) applies an explicit tolerance around zero.
 - [`LessThanValueEpsilon`](LessThanValueEpsilon.md) reduces this result to a Boolean less-than test.
 
+### Additional AI Info
+
+For a worked use of `CompareValueEpsilon` inside another operation, see the example for [Same](../../Constants/Enumeration/Same.md).
+
 <small>Created 2026-07-15</small>

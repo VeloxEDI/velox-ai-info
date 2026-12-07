@@ -65,4 +65,8 @@ The constant only selects the handler; success/failure occurs during the protoco
 
 - [Microsoft NTLM overview](https://learn.microsoft.com/en-us/windows/win32/secauthn/microsoft-ntlm) - Windows authentication protocol context and security guidance.
 
+### Additional AI Info
+
+Choose `fatWindows` by the meaning of its [TvxAuthType](../../Types/Enumerations/TvxAuthType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md).
+
 <small>Created 2026-07-15</small>

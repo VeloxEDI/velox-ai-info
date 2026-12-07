@@ -85,4 +85,8 @@ The first non-numeric call can initialise the process-wide Boolean string arrays
 - [`StrToBoolDef`](StrToBoolDef.md) replaces failure with a supplied Boolean.
 - [`StrToFloat`](StrToFloat.md) documents Velox's separate system-locale floating conversion.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryStrToBool` before using the output variable. Compare the failure contract with [StrToBool](StrToBool.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

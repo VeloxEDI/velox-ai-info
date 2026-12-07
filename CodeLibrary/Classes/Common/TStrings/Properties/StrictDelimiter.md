@@ -52,4 +52,8 @@ The default is false. In non-strict mode the setter skips characters `#1..space`
 
 [`DelimitedText`](DelimitedText.md) applies the rule. [`Delimiter`](Delimiter.md) and [`QuoteChar`](QuoteChar.md) complete the format settings.
 
+### Additional AI Info
+
+Bind `StrictDelimiter` to the `TStrings` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

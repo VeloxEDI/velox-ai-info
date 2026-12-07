@@ -38,4 +38,8 @@ The monitor is released before caller use. Dataset operations are not automatica
 
 Merely reading Data allocates mutable state. Opening, SQL connection assignment, fields, rows and close/reset behaviour belong to `TvxClientDataSet` and its connection consumers, not to this getter.
 
+### Additional AI Info
+
+Read `TvxVariable.Data` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `Data` on `TvxActionMan`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

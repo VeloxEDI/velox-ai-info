@@ -58,4 +58,8 @@ The result is `FSource.DBCons[0].DBCon` when `FSource` is assigned and `DBConCou
 - [`Source`](Source.md) is the data definition inspected by this accessor.
 - [`FileCon`](FileCon.md) returns a separately injected file connection and does not inspect `Source`.
 
+### Additional AI Info
+
+When choosing a companion entry for `DBCon`, consider [Source](Source.md) — provides the current source file or database definition for the script context.
+
 <small>Created 2026-07-15</small>

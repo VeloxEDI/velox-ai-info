@@ -61,4 +61,8 @@ Restrict `aSep` to one character. To split around the first exact multi-characte
 - Matching is case-sensitive and delimiter-character based; it does not honour escaping or quoting.
 - terminal ignores the NUL character as a delimiter, so `#0` is not a reliable separator here.
 
+### Additional AI Info
+
+Pass writable script variables for `Head` (`string`), `Tail` (`string`) when calling `BreakStringLast`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

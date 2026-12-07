@@ -45,4 +45,8 @@ Share flags are evaluated against other handles' requested access and sharing. T
 
 OR this value with exactly one existing-file access mode. It cannot make [`fmCreate`](fmCreate.md) permissive in Velox because the script's legacy `$FFFF` create value already has every share bit set and is remapped to exclusive.
 
+### Additional AI Info
+
+When opening a file with `fmShareDenyNone`, specify whether the task needs to create, read or update existing contents and whether another process needs access. Match both choices to the [stream constructor](../../Classes/Stream/TFileStream/Methods/Create.md).
+
 <small>Created 2026-07-15</small>

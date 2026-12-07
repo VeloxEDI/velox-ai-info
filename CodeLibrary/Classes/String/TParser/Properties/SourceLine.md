@@ -52,4 +52,8 @@ Reading SourceLine does not advance or perform I/O. [`ErrorStr`](../Methods/Erro
 
 It remains unchanged until scanning crosses another LF.
 
+### Additional AI Info
+
+Read `TParser.SourceLine` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

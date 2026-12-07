@@ -37,4 +37,8 @@ end;
 
 Values above signed Integer maximum require a compatible Variant/provider/destination type; casting through signed 32-bit can appear negative. Validate negative inputs and narrowing rather than wrapping.
 
+### Additional AI Info
+
+When generating a field definition, select `ftLongWord` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

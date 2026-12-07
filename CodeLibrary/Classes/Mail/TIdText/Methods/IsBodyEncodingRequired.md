@@ -50,4 +50,8 @@ Worst-case time is O(total UTF-16 code units), extra memory is one copied line S
 - [Indy upstream: `TIdText.IsBodyEncodingRequired`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdText.pas) - exact nested scan.
 - [RFC 2045 section 6](https://www.rfc-editor.org/rfc/rfc2045.html#section-6) - complete transfer-encoding context beyond this Boolean.
 
+### Additional AI Info
+
+Resolve `IsBodyEncodingRequired` on `TIdText` before selecting the arguments and return type. The Code Library also has `IsBodyEncodingRequired` on `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

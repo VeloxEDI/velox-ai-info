@@ -100,4 +100,8 @@ There is no timeout.
 - [Microsoft: `CLSIDFromProgID`](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-clsidfromprogid)
 - [Microsoft: `CoCreateInstance`](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance)
 
+### Additional AI Info
+
+For a worked use of `CreateOleObject` inside another operation, see the example for [IdispatchInvoke](IdispatchInvoke.md).
+
 <small>Created 2026-07-15</small>

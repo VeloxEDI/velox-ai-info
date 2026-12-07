@@ -74,4 +74,8 @@ The source compares the input with each literal using `SameText`, in table order
 
 - [`GetPartyTypeCode`](GetPartyTypeCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetPartyTypeNum` inside another operation, see the example for [Type_Agent_String](../../Constants/Velox/Type_Agent_String.md).
+
 <small>Created 2026-07-15</small>

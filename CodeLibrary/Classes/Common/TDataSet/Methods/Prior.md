@@ -56,4 +56,8 @@ If already at BOF, the relative move performs no backward work, but it still res
 
 [`Next`](Next.md) moves forward. [`BOF`](../Properties/BOF.md) is the backward boundary flag.
 
+### Additional AI Info
+
+Use `Data.Prior` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

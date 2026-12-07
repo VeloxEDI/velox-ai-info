@@ -51,4 +51,8 @@ Reading the constant is cheap and has no I/O or error path. It cannot be assigne
 - [`Setup`](Setup.md) is the live General Setup module but does not expose system mode directly.
 - [`DefaultDir`](DefaultDir.md) and [`VeloxWebAdmin`](VeloxWebAdmin.md) share the compile-time snapshot lifecycle.
 
+### Additional AI Info
+
+When choosing a companion entry for `TestMode`, consider [Setup](Setup.md) — exposes the live host-owned General Setup module and its script-registered property subset.
+
 <small>Created 2026-07-19</small>

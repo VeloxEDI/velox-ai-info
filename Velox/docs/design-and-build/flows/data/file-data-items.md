@@ -27,7 +27,7 @@ For an inbound monitor, the manager supplies the dequeued monitor file path to t
 
 In live execution, a successful file-source Flow moves eligible source files to Audit or Transport; setting transport movement suppresses normal audit movement so only the intended path should act. A failed Flow moves eligible sources to Error. A cancelled deadlock path can leave the file in place for later processing. Transport-owned files are audited by Transport processing rather than the normal source-file loop.
 
-In test mode, normal source-file movement and outbound Transport sending are suppressed, and database work is rolled back. Other steps—scripts, command-line programs, reports and external calls—can still have effects.
+In a Flow Test Run, Velox skips normal source-file movement and outbound sending. It requests rollback for the database transactions managed by the Flow. Other steps—scripts, command-line programs, reports and external calls—can still have effects.
 
 ## Configure and test
 

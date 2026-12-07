@@ -131,4 +131,8 @@ Multiple full pixel representations coexist, with no compressed-size, dimension 
 - [`ResizeImageFileToFile`](ResizeImageFileToFile.md) chooses source type from filename extension.
 - [`CompressImageStreamToFile`](CompressImageStreamToFile.md) re-encodes without resizing and ignores output suffix for format.
 
+### Additional AI Info
+
+Use distinguishable sample values for `NewWidth`, `NewHeight`, `aQuality` when checking `ResizeImageStreamToFile`. They share the `integer` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

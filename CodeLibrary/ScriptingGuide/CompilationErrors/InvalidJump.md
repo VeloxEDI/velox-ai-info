@@ -63,3 +63,7 @@ end;
 - `Label '%s' not set` - a declared label that has no definition.
 - `Not in a loop` - using `break` or `continue` without an active loop.
 - `try..finally` - cleanup semantics that a jump must not bypass.
+
+## Additional AI Info
+
+When diagnosing `Invalid jump`, start at the first reported location. Locate both the `goto` and its target label. Compile again in the original event to see which later messages remain.

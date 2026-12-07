@@ -71,4 +71,8 @@ Opens and reads the file without deliberately altering it.
 - [`LoadFileToStringUTF8`](LoadFileToStringUTF8.md) decodes UTF-8.
 - [`LoadFileToBytes`](LoadFileToBytes.md) returns uninterpreted bytes.
 
+### Additional AI Info
+
+When choosing a companion entry for `LoadFileToStringASCII`, consider [LoadFileToStringUTF8](LoadFileToStringUTF8.md) — reads an entire file as UTF-8 text without removing a leading BOM.
+
 <small>Created 2026-07-15</small>

@@ -74,4 +74,8 @@ Property reads and writes allocate only the managed String and perform no direct
 
 - [Indy upstream: `IdAttachmentFile.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachmentFile.pas) - upstream stored-path and temporary-file design; the documented Velox hazards are confirmed against its modified descendant.
 
+### Additional AI Info
+
+Bind `StoredPathName` to the `TIdAttachmentFile` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

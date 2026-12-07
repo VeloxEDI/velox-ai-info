@@ -123,4 +123,8 @@ Reads/decodes a source file and mutates the destination stream from its current 
 - [`ResizeImageFileToStream`](ResizeImageFileToStream.md) proportionally resizes before same-format stream output.
 - [`SaveStreamToFile`](../File/SaveStreamToFile.md) can persist a completed caller-owned stream under its separate contract.
 
+### Additional AI Info
+
+Pass writable script variables for `aNewImageStream` (`TStream`) when calling `CompressImageFileToStream`. Branch on the returned Boolean before consuming the output.
+
 <small>Created 2026-07-15</small>

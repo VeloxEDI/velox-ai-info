@@ -73,4 +73,8 @@ Preserve source and event-time semantics, define time-zone handling, validate co
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Shipment`](DATA_Shipment.md) is the independent shipment-header workspace.
 
+### Additional AI Info
+
+The worked record uses `ShipmentHdrNum`, `EventCode`, `EventDate`. Before generating the same field access on `DATA_Tracking`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

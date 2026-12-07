@@ -55,4 +55,8 @@ Calling `EndUpdate` at zero makes the count `-1`; later `BeginUpdate` sees a non
 
 [`BeginUpdate`](BeginUpdate.md) starts the nesting level. [`AddStrings`](AddStrings.md), [`Exchange`](Exchange.md) and [`Move`](Move.md) already balance their own internal batches.
 
+### Additional AI Info
+
+Generate `TStrings.EndUpdate` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

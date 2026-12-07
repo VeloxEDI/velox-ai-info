@@ -89,4 +89,8 @@ This is the preferred locale-date entry when invalid optional input is expected 
 - [`vxStrToDateDef`](vxStrToDateDef.md) replaces failure with a caller-supplied value.
 - [`vxStringtoDateTimeValid`](vxStringtoDateTimeValid.md) applies a caller-supplied Velox mask with more permissive separator/suffix handling.
 
+### Additional AI Info
+
+Pass writable script variables for `Value` (`TDateTime`) when calling `vxTryStrToDate`. Branch on the returned Boolean before consuming the output.
+
 <small>Created 2026-07-15</small>

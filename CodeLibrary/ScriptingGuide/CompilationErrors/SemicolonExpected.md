@@ -74,3 +74,7 @@ An inner procedure or function declaration is different: its completed body is a
 - `END expected` - a block terminator is missing rather than its separator.
 - `Closing parenthesis expected` - an expression remains open before the apparent boundary.
 - `'THEN' expected` - the conditional header is incomplete.
+
+## Additional AI Info
+
+When diagnosing `Semicolon (';') expected`, start at the first reported location. Inspect the complete statement or declaration immediately before the reported token. Compile again in the original event to see which later messages remain.

@@ -81,4 +81,8 @@ The function does not mutate `X`, but ordinary argument expressions are evaluate
 - [`Low`](Low.md) returns the corresponding lower index/type limit.
 - [`MaxIntValue`](MaxIntValue.md) examines actual values in an Integer array rather than a type boundary.
 
+### Additional AI Info
+
+For a worked use of `High` inside another operation, see the example for [TIntegerArray](../../Types/Arrays/TIntegerArray.md).
+
 <small>Created 2026-07-15</small>

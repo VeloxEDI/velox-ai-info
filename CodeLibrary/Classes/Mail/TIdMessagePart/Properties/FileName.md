@@ -50,4 +50,8 @@ Native Assign copies the field.
 - [Indy upstream: `TIdMessagePart`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - field and disposition extraction.
 - [RFC 2183 section 2.3](https://www.rfc-editor.org/rfc/rfc2183.html#section-2.3) - filename parameter and receiver cautions.
 
+### Additional AI Info
+
+Bind `FileName` to the `TIdMessagePart` instance used by the surrounding operation. The Code Library also has `FileName` on `TvxFileCon`, `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

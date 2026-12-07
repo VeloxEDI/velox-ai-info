@@ -50,4 +50,8 @@ It then removes every literal `?`. If any `*` exists, it creates one GUID string
 - [`FilePattern`](FilePattern.md) and [`MatchesSearchPattern`](../Methods/MatchesSearchPattern.md) — source pattern and matching semantics.
 - [`ProcessFileName`](../Methods/ProcessFileName.md) — separate name pipeline.
 
+### Additional AI Info
+
+Use `FileCon.FileSaveName` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

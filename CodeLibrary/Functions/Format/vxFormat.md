@@ -108,4 +108,8 @@ Reads locale data and allocates the result only. The input array and global sett
 - [`vxFormatFloat`](vxFormatFloat.md) formats one number with numeric-mask syntax.
 - [`SQLDateTimeString`](SQLDateTimeString.md) provides Velox's legacy quoted Microsoft SQL date/time text.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `vxFormat`. An empty format returns an empty string even when unused arguments are supplied.
+
 <small>Created 2026-07-15</small>

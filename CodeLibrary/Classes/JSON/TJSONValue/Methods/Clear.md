@@ -51,4 +51,8 @@ No exception is expected for a live scalar. Container destruction/finalization f
 - [`TJSONArray.Erase`](../../TJSONArray/Methods/Erase.md)
 - [`TJSONObject.Erase`](../../TJSONObject/Methods/Erase.md)
 
+### Additional AI Info
+
+Generate `TJSONValue.Clear` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Clear` on `TIdMIMEBoundary`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

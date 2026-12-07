@@ -44,4 +44,8 @@ The method does not change `Name` or the inherited private null-storage bit. The
 
 Inherited virtual `Clear` dispatches to the array override, which simply calls this same `Erase` implementation rather than the ancestor behavior that marks a scalar null. `Clear` and `Erase` are therefore equivalent for arrays in this product version.
 
+### Additional AI Info
+
+Generate `TJSONArray.Erase` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Erase` on `TJSONObject`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

@@ -49,4 +49,8 @@ The allocated child is mutable and borrowed. Parent deletion, erase/reload or de
 
 - [RFC 8259 section 6: Numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6)
 
+### Additional AI Info
+
+Resolve `AddDouble` on `TJSONText` before selecting the arguments and return type. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

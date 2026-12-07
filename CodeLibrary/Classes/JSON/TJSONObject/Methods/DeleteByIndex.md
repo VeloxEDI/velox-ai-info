@@ -45,4 +45,8 @@ Deletion shifts all later physical indexes down by one. It does not reorder rema
 
 Every reference to the deleted node or its descendants becomes invalid immediately. The object remains usable and retains its own name. Its container state remains fixed non-null: `IsNull` reads false and serialization processes the remaining fields even if the inherited private null-storage bit was previously set.
 
+### Additional AI Info
+
+Generate `TJSONObject.DeleteByIndex` as a procedure call. Check its effect on the object or destination before using it as evidence of success. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

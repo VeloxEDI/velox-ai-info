@@ -61,4 +61,8 @@ While the cache is empty, it scans the view's primary-key descriptor list in ord
 
 Reading scans current key metadata only when the cache is empty. It does not move Query, resolve the master field or update the database.
 
+### Additional AI Info
+
+Use `Dataview.FKFieldName` with the `TdaSQLQueryDataView` receiver illustrated here. The example accesses it through [Dataview](../../../../Variables/Data/Dataview.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

@@ -61,4 +61,8 @@ An out-of-range year raises `EConvertError` through [`EncodeDate`](EncodeDate.md
 - [`EndOfTheYear`](EndOfTheYear.md) derives the year from an existing value.
 - [`EndOfAMonth`](EndOfAMonth.md) returns a month boundary.
 
+### Additional AI Info
+
+For a date-range filter, compare `EndOfAYear` with [StartOfAYear](StartOfAYear.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+
 <small>Created 2026-07-15</small>

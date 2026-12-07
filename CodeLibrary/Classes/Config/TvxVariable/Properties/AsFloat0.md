@@ -35,4 +35,8 @@ Nonempty invalid text still becomes zero because AsFloat catches failed coercion
 
 The setter simply delegates to AsFloat and therefore writes the raw Variant directly, bypassing Value validation and encryption. For encrypted variables, the initial string test decrypts but AsFloat then reads ciphertext, another reason not to use this alias there.
 
+### Additional AI Info
+
+Bind `AsFloat0` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsFloat0` on `TJSONValue`, `TvxField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -47,4 +47,8 @@ For civil dates, use `IncWeek`/`IncDay` rather than assuming a fixed number of e
 - [DaysPerWeek](DaysPerWeek.md) - exact seven-day week size.
 - [FortnightPerYear](FortnightPerYear.md) - approximate annual count and its remainder.
 
+### Additional AI Info
+
+For a worked use of `WeeksPerFortnight` inside another operation, see the example for [FortnightPerYear](FortnightPerYear.md).
+
 <small>Created 2026-07-15</small>

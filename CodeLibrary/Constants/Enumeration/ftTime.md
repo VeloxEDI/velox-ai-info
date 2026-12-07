@@ -41,4 +41,8 @@ The installed string setter accepts a leading minus and stores the negative resu
 
 Text parsing uses current host `FormatSettings`; display defaults to the long-time format. Empty text clears the field. Null and midnight both produce `AsDateTime = 0`, so test `IsNull` or use `AsVariant` when that distinction matters. Provider precision may round fractional seconds.
 
+### Additional AI Info
+
+When generating a field definition, select `ftTime` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

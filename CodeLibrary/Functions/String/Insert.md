@@ -60,4 +60,8 @@ Positions count string code units. Do not insert between the code units that for
 
 `Insert` mutates destination variable `s2` by placing all of `S` immediately before the existing character at one-based position `iPos`. Existing content from that position shifts right. The procedure returns no value.
 
+### Additional AI Info
+
+Pass writable script variables for `s2` (`String`) when calling `Insert`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

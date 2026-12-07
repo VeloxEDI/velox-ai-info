@@ -62,4 +62,8 @@ No match returns empty. Every getter branch assigns its result to CurrentFileNam
 - [`ProcessFileDir`](../Methods/ProcessFileDir.md) and [`MatchesSearchPattern`](../Methods/MatchesSearchPattern.md) — discovery context.
 - [`FileSavePath`](FileSavePath.md) — separate output path generator.
 
+### Additional AI Info
+
+Use `FileCon.FilePath` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

@@ -54,4 +54,8 @@ The getter returns the stored string. The setter stores the supplied string and,
 - [`CurrentFileName`](CurrentFileName.md) and [`FileEvent`](FileEvent.md) — separate path/event state.
 - [`TvxFileCon`](../../TvxFileCon.md) — reset/lifetime model.
 
+### Additional AI Info
+
+Use `FileCon.FileData` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

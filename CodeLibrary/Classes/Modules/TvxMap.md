@@ -66,4 +66,8 @@ The properties are direct read/write fields. Script assignments bypass the nativ
 - [`TvxViewMap`](TvxViewMap.md) represents each mapped destination view and maintains its own record count and line number.
 - [`OnStartMap`](../../ScriptingGuide/Events/OnStartMap.md) and [`OnEndMap`](../../ScriptingGuide/Events/OnEndMap.md) describe view-level event boundaries.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxMap` value, check the declarations for [Map](../../Variables/Modules/Map.md).
+
 <small>Created 2026-07-15</small>

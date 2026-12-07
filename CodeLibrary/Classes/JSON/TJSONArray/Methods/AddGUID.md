@@ -46,4 +46,8 @@ The returned node is borrowed from the owning array. Do not free it; deletion, e
 
 - [RFC 9562: Universally Unique IDentifiers](https://www.rfc-editor.org/rfc/rfc9562)
 
+### Additional AI Info
+
+Resolve `AddGUID` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddGUID` on `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

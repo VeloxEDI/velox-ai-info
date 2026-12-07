@@ -83,4 +83,8 @@ The named file-system entry can be permanently removed. Open handles, directory 
 - [`vxDeleteFile`](vxDeleteFile.md) is Velox's other exposed delete helper and has its own contract.
 - [`WaitForFileLockRelease`](WaitForFileLockRelease.md) waits for a specific lock condition before a later operation.
 
+### Additional AI Info
+
+When choosing a companion entry for `DeleteFile`, consider [FileExists](FileExists.md) — use FileExists to make a simple decision based on whether a path currently identifies a file, such as choosing whether to process an optional inbound file.
+
 <small>Created 2026-07-15</small>

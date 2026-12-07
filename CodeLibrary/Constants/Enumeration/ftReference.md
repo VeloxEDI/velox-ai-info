@@ -39,4 +39,8 @@ It is a database object/reference concept, not a Pascal pointer, URL or foreign-
 
 Use schema-supported identity values for cross-system mappings. Keep a Null reference distinct from a referenced row whose fields are Null.
 
+### Additional AI Info
+
+When generating a field definition, select `ftReference` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

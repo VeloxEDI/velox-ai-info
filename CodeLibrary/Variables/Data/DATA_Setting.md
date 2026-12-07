@@ -77,4 +77,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`Settings`](../Config/Settings.md) is the separate shared configuration accessor.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Description`, `Value`. Before generating the same field access on `DATA_Setting`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

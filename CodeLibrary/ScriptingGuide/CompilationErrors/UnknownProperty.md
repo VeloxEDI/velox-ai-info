@@ -46,3 +46,7 @@ The short catalogue title omits the member parameter. Preserve the complete mess
 - `Not an array property` - the property exists but has no index parameters.
 - `Unknown identifier` - an ordinary script name or member cannot be resolved.
 - `Write-only property` - the property is registered but exposes no getter.
+
+## Additional AI Info
+
+Check the declared type of the expression to the left of the dot, then find the member on that class. The same spelling on another object does not make it available here.

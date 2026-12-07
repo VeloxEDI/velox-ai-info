@@ -45,4 +45,8 @@ The name is useful for auditing and diagnostics, but a string comparison is not 
 
 - [Microsoft: GetUserNameExW](https://learn.microsoft.com/en-us/windows/win32/api/secext/nf-secext-getusernameexw)
 
+### Additional AI Info
+
+Check the Windows identity in the same execution context as the failing operation. A Designer user and a service account can produce different names on the same computer.
+
 <small>Created 2026-07-19</small>

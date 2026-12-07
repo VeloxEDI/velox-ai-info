@@ -42,4 +42,8 @@ The current installed DateUtils source no longer declares this `WeeksPerYear` co
 - [DaysPerWeek](DaysPerWeek.md) - exact week size.
 - [FortnightPerYear](FortnightPerYear.md) - corresponding 26-fortnight approximation.
 
+### Additional AI Info
+
+When choosing a companion entry for `WeeksPerYear`, consider [WeeksInAYear](../../Functions/DateTime/WeeksInAYear.md) — returns whether a supplied ISO week-year contains 52 or 53 weeks.
+
 <small>Created 2026-07-15</small>

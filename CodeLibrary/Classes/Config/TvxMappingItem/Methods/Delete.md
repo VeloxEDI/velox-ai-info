@@ -60,4 +60,8 @@ The mapping definition in `[Mapping]`, cached Code/metadata and other inputs are
 
 `Delete` does not invalidate the process-global mapping item because value pairs are queried live rather than cached. Use [`TvxMappingList.RemoveMap`](../../TvxMappingList/Methods/RemoveMap.md) only when definition metadata itself must be reloaded.
 
+### Additional AI Info
+
+Resolve `Delete` on `TvxMappingItem` before selecting the arguments and return type. The Code Library also has `Delete` on `TJSONArray`, `TJSONObject`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

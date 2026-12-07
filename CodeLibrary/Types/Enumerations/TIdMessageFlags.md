@@ -68,4 +68,8 @@ The meanings follow IMAP system flags. They describe mailbox state, not MIME con
 
 - [RFC 9051 message flags](https://www.rfc-editor.org/rfc/rfc9051.html#name-flags-message-attribute) - current IMAP flag semantics.
 
+### Additional AI Info
+
+When choosing a companion entry for `TIdMessageFlags`, consider [mfAnswered](../../Constants/Enumeration/mfAnswered.md) — represents the IMAP Answered system flag in an Indy message's local mailbox-state snapshot.
+
 <small>Created 2026-07-15</small>

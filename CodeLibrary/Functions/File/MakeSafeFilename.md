@@ -78,4 +78,8 @@ One trim plus one full scan makes work linear in input length.
 - [`MakeUniqueFilename`](MakeUniqueFilename.md) addresses a currently existing path but does not sanitise text.
 - [`ExtractFileName`](ExtractFileName.md) isolates a name component before sanitisation.
 
+### Additional AI Info
+
+When choosing a companion entry for `MakeSafeFilename`, consider [MakeSafeCleanFilename](MakeSafeCleanFilename.md) — applies Velox's ASCII filename replacement and one-pass whitespace/hyphen cleanup.
+
 <small>Created 2026-07-15</small>

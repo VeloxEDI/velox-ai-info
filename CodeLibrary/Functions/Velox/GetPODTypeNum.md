@@ -66,4 +66,8 @@ The source compares the input with each literal using `SameText`, in table order
 
 - [`GetPODTypeCode`](GetPODTypeCode.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetPODTypeNum` inside another operation, see the example for [Type_CustomerPOD_String](../../Constants/Velox/Type_CustomerPOD_String.md).
+
 <small>Created 2026-07-15</small>

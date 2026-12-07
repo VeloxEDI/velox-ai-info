@@ -51,4 +51,8 @@ Assigning text containing [`NameValueSeparator`](NameValueSeparator.md) makes it
 
 [`Objects`](Objects.md) is the paired association. [`Add`](../Methods/Add.md), [`Insert`](../Methods/Insert.md) and [`Delete`](../Methods/Delete.md) change the indexed set.
 
+### Additional AI Info
+
+Bind `Strings` to the `TStrings` instance used by the surrounding operation. Capture the starting value and read the same member after the change.
+
 <small>Created 2026-07-15</small>

@@ -65,4 +65,8 @@ Treat the value as a snapshot. Another client, server rule or subsequent operati
 - [Indy upstream: `TIdIMAP4`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdIMAP4.pas) - flag parsing, retrieval and store mapping.
 - [RFC 3501 section 2.3.2](https://www.rfc-editor.org/rfc/rfc3501.html#section-2.3.2) - IMAP message flags and the special `\Recent` rules implemented by this Indy generation.
 
+### Additional AI Info
+
+Use `Msg.Flags` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

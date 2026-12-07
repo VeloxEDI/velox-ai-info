@@ -50,4 +50,8 @@ This property is wider than native/base-typed `AsInteger` and the argument accep
 
 - [RFC 8259 section 6: Numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6)
 
+### Additional AI Info
+
+Bind `Value` to the `TJSONInteger` instance used by the surrounding operation. The Code Library also has `Value` on `TBlobField`, `TBooleanField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

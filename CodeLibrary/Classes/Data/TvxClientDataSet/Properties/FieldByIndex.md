@@ -50,4 +50,8 @@ This is an intentional facade: it does not change the runtime object class or ow
 
 The object follows current-record navigation and becomes invalid after schema destruction/rebuild.
 
+### Additional AI Info
+
+Use `DATA1.FieldByIndex` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

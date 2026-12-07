@@ -77,4 +77,8 @@ Unencodable calendar fields normally return `False`.
 - [`TryModifiedJulianDateToDateTime`](TryModifiedJulianDateToDateTime.md) applies the Modified Julian offset first.
 - [`DateTimeToJulianDate`](DateTimeToJulianDate.md) performs the inverse conversion.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryJulianDateToDateTime` before using the output variable. Compare the failure contract with [JulianDateToDateTime](JulianDateToDateTime.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

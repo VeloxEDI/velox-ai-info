@@ -55,4 +55,8 @@ The runtime getter returns the manager's current child count directly.
 - [`TvxActionMan`](../../TvxActionMan.md) — owns the collection.
 - [`TvxActionItem`](../../TvxActionItem.md) — returned item type.
 
+### Additional AI Info
+
+Use `Action.ActionCount` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

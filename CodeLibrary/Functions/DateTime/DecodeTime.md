@@ -78,4 +78,8 @@ Only the four output variables are changed.
 - [`DecodeDateTime`](DecodeDateTime.md) writes all seven date/time outputs.
 - [`CompareTime`](CompareTime.md) compares times through the same millisecond-scale model.
 
+### Additional AI Info
+
+For a round-trip check, feed the components from `DecodeTime` into [EncodeTime](EncodeTime.md). Compare the portion of the original timestamp represented by those components.
+
 <small>Created 2026-07-15</small>

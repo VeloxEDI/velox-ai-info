@@ -72,3 +72,7 @@ The change is ready for wider testing only when:
 - [Follow the worked examples](worked-examples.md)
 - [Use the Velox Code Library](code-library.md)
 - [Troubleshoot the Code Library](../../operate-and-troubleshoot/code-library-troubleshooting.md)
+
+## Additional AI Info
+
+Record the installed release, the owning event, the exact declaration and one input with its expected result. A successful compile checks the expression in that editor. Run the event on the representative input to check the selected row, returned value and any resulting write. For a managed helper that persists across calls, run a second record with different input to check the reset point.

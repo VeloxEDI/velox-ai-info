@@ -65,4 +65,8 @@ end;
 
 - [RFC 2045 MIME format](https://www.rfc-editor.org/rfc/rfc2045) - MIME message and content-transfer framework.
 
+### Additional AI Info
+
+For a real script declaration that uses `TIdMessageEncoding`, start with [TIdMessage.Encoding](../../Classes/Mail/TIdMessage/Properties/Encoding.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

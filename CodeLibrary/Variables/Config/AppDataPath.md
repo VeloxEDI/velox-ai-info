@@ -42,5 +42,9 @@ The result is cached for the life of the process. Returning it does not verify w
 - [Microsoft: SHGetFolderPath](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpatha)
 - [Microsoft: CSIDL_COMMON_APPDATA](https://learn.microsoft.com/en-us/windows/win32/shell/csidl)
 
+### Additional AI Info
+
+Resolve `AppDataPath` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

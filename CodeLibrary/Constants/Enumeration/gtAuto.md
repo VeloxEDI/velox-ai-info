@@ -57,4 +57,8 @@ An empty explicit Secret is replaced with Password during authenticator configur
 
 - [RFC 6749 OAuth grant model](https://www.rfc-editor.org/rfc/rfc6749#section-1.3).
 
+### Additional AI Info
+
+Choose `gtAuto` by the meaning of its [TvxGrantType](../../Types/Enumerations/TvxGrantType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.GrantType](../../Classes/HTTP/TvxHTTP/Properties/GrantType.md).
+
 <small>Created 2026-07-15</small>

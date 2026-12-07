@@ -29,3 +29,7 @@ Use [`TDateTime`](DataTypes/TDateTime.md) for script-facing date/time functions 
 **Further reading**
 
 - [Microsoft FILETIME](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime) - authoritative Windows layout, epoch and conversion cautions.
+
+## Additional AI Info
+
+Use the field declarations when populating a record or reconstructing it from external data. Check width and field order at the interface that consumes the record.

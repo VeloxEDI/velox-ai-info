@@ -72,4 +72,8 @@ Ordinary out-of-range `Word` fields return `False` rather than raising.
 - [`IsInLeapYear`](IsInLeapYear.md) tests the year encoded in a `TDateTime`.
 - [`InvalidDateDayError`](InvalidDateDayError.md) unconditionally raises the associated conversion error.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AYear`, `ADayOfYear` when checking `IsValidDateDay`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

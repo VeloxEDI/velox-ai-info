@@ -35,4 +35,8 @@ Nonempty invalid/overflowing content also returns zero because AsInteger catches
 
 The setter delegates to AsInteger, storing a raw Integer while bypassing Value validation and encryption. On encrypted variables the precheck can decrypt while the following raw conversion sees ciphertext.
 
+### Additional AI Info
+
+Bind `AsInteger0` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsInteger0` on `TJSONValue`, `TvxField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

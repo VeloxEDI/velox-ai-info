@@ -43,4 +43,8 @@ Because underscore-bearing headers can be handled inconsistently by proxies, con
 
 - [RFC 9110 section 5.1: Field Names](https://www.rfc-editor.org/rfc/rfc9110#section-5.1)
 
+### Additional AI Info
+
+Use `Request.RemoteHost` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

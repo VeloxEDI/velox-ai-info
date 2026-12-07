@@ -71,4 +71,8 @@ It returns the literal `Type_SalesOrder_String` or `Type_PurchaseOrder_String` v
 - [`GetInvoiceTypeCode`](GetInvoiceTypeCode.md) documents the reciprocal invoice type number/code domain accepted here.
 - [`GetOrderTypeCode`](GetOrderTypeCode.md) and [`GetOrderTypeNum`](GetOrderTypeNum.md) convert within the output order-type domain.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetOrderTypeForInvoiceType`, consider [VarIsNull](../Variant/VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
+
 <small>Created 2026-07-15</small>

@@ -84,4 +84,8 @@ The saved packet includes client-dataset schema and row representation rather th
 - [`LoadFromFile`](LoadFromFile.md) loads a compatible packet and replaces the dataset.
 - [`TDataPacketFormat`](../../../../Types/Enumerations/TDataPacketFormat.md) defines the three script enum values.
 
+### Additional AI Info
+
+Use `DATA1.SaveToFile` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

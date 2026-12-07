@@ -69,4 +69,8 @@ The implementation encodes the first of `AMonth`, finds its Monday-based weekday
 - [`DecodeDateMonthWeek`](DecodeDateMonthWeek.md) returns the ISO month-week fields for a date.
 - [`EncodeDayOfWeekInMonth`](EncodeDayOfWeekInMonth.md) selects the nth literal weekday occurrence inside a month.
 
+### Additional AI Info
+
+When invalid input is expected, look at [TryEncodeDateMonthWeek](TryEncodeDateMonthWeek.md) before choosing `EncodeDateMonthWeek`. The Try form lets the caller branch on success.
+
 <small>Created 2026-07-15</small>

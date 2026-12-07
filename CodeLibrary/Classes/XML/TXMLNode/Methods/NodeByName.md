@@ -56,4 +56,8 @@ The result is a borrowed document-owned reference. Do not Free it, and do not re
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - immediate child lookup and comparison implementation.
 - [W3C XML names](https://www.w3.org/TR/xml/#NT-Name) - XML name syntax and case significance.
 
+### Additional AI Info
+
+Resolve `NodeByName` on `TXMLNode` before selecting the arguments and return type. Use [TXMLNode](../../TXMLNode.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

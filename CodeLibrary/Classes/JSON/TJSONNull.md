@@ -53,4 +53,8 @@ The native class overrides `NotNull` to return `False`, but Velox Scripting does
 
 - [RFC 8259 section 3: JSON values and the null literal](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+When choosing a companion entry for `TJSONNull`, consider [Create](TJSONValue/Methods/Create.md) — initializes a supported concrete JSON descendant and rejects construction of the abstract TJSONValue ancestor.
+
 <small>Created 2026-07-20</small>

@@ -51,4 +51,8 @@ Native directory checking includes this result, but the method itself does not c
 - [`ProcessFileName`](ProcessFileName.md) — naming/collision limitations.
 - [`TvxFileCon`](../../TvxFileCon.md) — state and ownership.
 
+### Additional AI Info
+
+Use `FileCon.ProcessTempDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

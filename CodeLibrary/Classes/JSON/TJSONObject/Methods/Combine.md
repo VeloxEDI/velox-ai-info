@@ -51,4 +51,8 @@ The method writes clones through the object's protected `Add`, which appends dir
 
 - [RFC 8259 section 4: Objects](https://www.rfc-editor.org/rfc/rfc8259#section-4)
 
+### Additional AI Info
+
+Generate `TJSONObject.Combine` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Combine` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

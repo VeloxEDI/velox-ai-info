@@ -67,4 +67,8 @@ This convention guides queries and field names; it is not a runtime schema contr
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA1`](DATA1.md) is a better general-purpose workspace when nested helper reuse would be unsafe.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Value`. Before generating the same field access on `DATA_Temp`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

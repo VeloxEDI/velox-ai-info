@@ -44,4 +44,8 @@ Test [`Request`](../../../../Variables/Helpers/Request.md) for `nil`. This prope
 - [RFC 9110 section 13.1.3: If-Modified-Since](https://www.rfc-editor.org/rfc/rfc9110#section-13.1.3)
 - [RFC 9110 section 13.2.2: Precedence of preconditions](https://www.rfc-editor.org/rfc/rfc9110#section-13.2.2)
 
+### Additional AI Info
+
+Use `Request.IfModifiedSince` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

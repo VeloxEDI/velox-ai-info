@@ -38,4 +38,8 @@ Build a second JSON array while keeping the first array available. Call `Erase` 
 
 The action owns `JsonArray2`. Scripts in the same action can read the entries added by an earlier script. Indexes start at zero. See [TJSONArray](../../Classes/JSON/TJSONArray.md) for the available methods and properties.
 
+### Additional AI Info
+
+Use the second array when the script needs both an input array and a separate result. Decide which helper holds each one before erasing or populating either array.
+
 <small>Created 2026-07-15</small>

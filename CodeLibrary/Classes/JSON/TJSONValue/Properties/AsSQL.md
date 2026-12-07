@@ -45,4 +45,8 @@ The setter is defective and must not be used as a round-trip decoder. It execute
 
 Short or unquoted input can become blank or arbitrarily truncated. Type-specific conversion/parsing can then raise after changing null state or destructively replace a container. Errors propagate; no original-value rollback occurs. The getter is linear in input length and allocates replacement Strings; neither access is synchronized.
 
+### Additional AI Info
+
+Bind `AsSQL` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsSQL` on `TvxField`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

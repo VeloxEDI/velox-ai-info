@@ -82,4 +82,8 @@ Customer/supplier and sales/purchase naming expresses Velox's transaction vocabu
 
 - [`Type_CustomerRemittance_String`](./Type_CustomerRemittance_String.md) is the paired canonical text.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use `Type_CustomerRemittance` for the numeric key and [Type_CustomerRemittance_String](Type_CustomerRemittance_String.md) for the text value. Match the field to `Remittance_Type.Num; Remittance_Hdr.TypeNum`.
+
 <small>Created 2026-07-15</small>

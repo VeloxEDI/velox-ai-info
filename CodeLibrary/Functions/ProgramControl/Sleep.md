@@ -73,4 +73,8 @@ Sleeping does not create a transaction timeout boundary or release resources hel
 
 - [Microsoft Learn: `Sleep`](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-sleep)
 
+### Additional AI Info
+
+Estimate the delay across the whole input. A call inside a record loop waits once per record. Check the unit in the declaration and surrounding script before using the delay to explain a slow Flow.
+
 <small>Created 2026-07-15</small>

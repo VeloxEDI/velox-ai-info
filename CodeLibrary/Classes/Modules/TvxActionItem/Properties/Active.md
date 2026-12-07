@@ -81,4 +81,8 @@ Avoid concurrent mutation of the same loaded step; the action manager uses which
 - [`TvxActionMan`](../../TvxActionMan.md) — checks the flag while iterating configured steps.
 - [`Action`](../../../../Variables/Modules/Action.md) — supplies the current action manager.
 
+### Additional AI Info
+
+Bind `Active` to the `TvxActionItem` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

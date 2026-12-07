@@ -50,4 +50,8 @@ Assignment changes neither `Name` nor ownership. Parent-owned nodes remain borro
 
 - [RFC 8259 section 7: Strings](https://www.rfc-editor.org/rfc/rfc8259#section-7)
 
+### Additional AI Info
+
+Bind `Value` to the `TJSONString` instance used by the surrounding operation. The Code Library also has `Value` on `TBlobField`, `TBooleanField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

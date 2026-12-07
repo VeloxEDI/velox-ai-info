@@ -62,4 +62,8 @@ end;
 
 Velox scans from index 1 only while `i <= Length(Result) - 1` and the current character is `'0'`. It then deletes positions `1..i-1` in one operation.
 
+### Additional AI Info
+
+When binding `RemoveLeadingZero` to a destination, preserve its `string` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

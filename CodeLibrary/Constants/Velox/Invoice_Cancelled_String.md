@@ -76,4 +76,8 @@ Use the exact constant when constructing canonical output even though the revers
 - [`GetInvoiceStatusNum`](../../Functions/Velox/GetInvoiceStatusNum.md) performs case-insensitive text-to-number conversion.
 - [`GetInvoiceStatusCode`](../../Functions/Velox/GetInvoiceStatusCode.md) returns the canonical text for a supported number.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use [Invoice_Cancelled](Invoice_Cancelled.md) for the numeric key and `Invoice_Cancelled_String` for the text value. Match the field to `Invoice_Status.Description` for row `3`.
+
 <small>Created 2026-07-15</small>

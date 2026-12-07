@@ -43,4 +43,8 @@ The getter returns the stored width only when it is greater than zero; otherwise
 
 Because zero and negative values both select the default on read, assigning `-1` does not round-trip as `-1`. The stored/default distinction is internal.
 
+### Additional AI Info
+
+Bind `DisplayWidth` to the `TField` instance used by the surrounding operation. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

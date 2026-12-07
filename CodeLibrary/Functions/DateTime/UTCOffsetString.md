@@ -66,4 +66,8 @@ Reads the host clock and local timezone rules. It does not change either one.
 - [`LocalToUTC`](LocalToUTC.md) subtracts a separately sampled current offset.
 - [`NowUTC`](NowUTC.md) returns current UTC fields rather than an offset string.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `UTCOffsetString`. Zero offset is explicitly formatted as `+00:00`, not `Z`, `UTC` or `GMT`.
+
 <small>Created 2026-07-15</small>

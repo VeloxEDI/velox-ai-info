@@ -76,4 +76,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_CustomerShip`](DATA_CustomerShip.md) is the exact compatibility alias for this object.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_Consignor`, include [DATA_CustomerShip](DATA_CustomerShip.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

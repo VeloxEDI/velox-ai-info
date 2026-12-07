@@ -65,4 +65,8 @@ Velox preserves field whitespace, disables auto-calculated fields/fetch-on-deman
 - [`GetDataFromSource`](../../Functions/Data/GetDataFromSource.md)
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md)
 
+### Additional AI Info
+
+The worked record uses `Code`, `Quantity`. Before generating the same field access on `DATA3`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

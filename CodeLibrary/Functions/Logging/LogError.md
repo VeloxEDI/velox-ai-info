@@ -87,4 +87,8 @@ There is no immediate database write, message formatting or redaction. Later log
 - [`LogIssue`](LogIssue.md) and [`LogDuplicate`](LogDuplicate.md) record nonfatal business states.
 - [`LogInfo`](LogInfo.md) and [`LogHighlight`](LogHighlight.md) add items without changing overall status.
 
+### Additional AI Info
+
+For a validation check inside a helper, report the error and return a failure that the event checks. Walk the failing path to confirm that no later append, write or send can still run.
+
 <small>Created 2026-07-15</small>

@@ -45,4 +45,8 @@ The same script can therefore round differently between 32-bit Designer/service 
 
 Like every binary floating type, Extended cannot represent most decimal fractions exactly. Avoid direct equality after arithmetic and define tolerance/rounding. Text conversion can depend on locale, and non-finite values may not be accepted by external systems.
 
+### Additional AI Info
+
+For a real script declaration that uses `Extended`, start with [Pi](../../Functions/Math/Pi.md), [Max](../../Functions/Comparison/Max.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

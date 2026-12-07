@@ -90,4 +90,8 @@ Creates or irreversibly replaces file content. Velox supplies no explicit securi
 
 - [Microsoft `CreateFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) - the Windows `CREATE_ALWAYS`, exclusive-share, security and symbolic-link terminal beneath `FileCreate`.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `SaveBytesToFile`. Missing parent directories, invalid paths, access denial and an initial sharing conflict normally raise because they occur in the constructor before exception suppression begins.
+
 <small>Created 2026-07-15</small>

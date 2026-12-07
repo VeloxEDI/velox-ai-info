@@ -60,4 +60,8 @@ Velox starts with `Result := s`. For each one-based position in `aCharsToRemove`
 
 For a long source or large removal list, a set-based single pass can be substantially cheaper.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `RemoveChars`. An empty removal list returns the original text.
+
 <small>Created 2026-07-15</small>

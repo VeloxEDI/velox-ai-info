@@ -61,4 +61,8 @@ The body resides fully in memory.
 
 - [Indy upstream: `TIdText.SetBody`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdText.pas) - owned-list assignment.
 
+### Additional AI Info
+
+Bind `Body` to the `TIdText` instance used by the surrounding operation. The Code Library also has `Body` on `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

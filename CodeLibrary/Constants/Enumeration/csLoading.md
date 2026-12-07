@@ -39,4 +39,8 @@ Properties, child collections and cross-component references can be incomplete w
 
 The state is read-only and instantaneous; it is not a lock.
 
+### Additional AI Info
+
+For a worked use of `csLoading` inside another operation, see the example for [TComponentState](../../Types/Sets/TComponentState.md).
+
 <small>Created 2026-07-15</small>

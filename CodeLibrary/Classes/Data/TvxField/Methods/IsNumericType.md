@@ -45,4 +45,8 @@ This is not a general conversion-capability test. Unlisted field types return fa
 
 The Velox Scripting compiler registration string contains an extra final `)` after `boolean`. Its method parser completes the return type before that trailing token, while the runtime importer binds `TvxField.IsNumericType` under the expected name.
 
+### Additional AI Info
+
+Use `Field.IsNumericType` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

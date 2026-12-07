@@ -55,4 +55,8 @@ A leading separator produces an empty name.
 
 [`ValueFromIndex`](ValueFromIndex.md) extracts the corresponding value. [`NameValueSeparator`](NameValueSeparator.md) controls the split.
 
+### Additional AI Info
+
+Read `TStrings.Names` from the current object. If a script needs to change it, trace the operation that produces the value. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

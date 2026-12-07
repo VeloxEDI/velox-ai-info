@@ -48,4 +48,8 @@ Leave the default true for normal script-created/Velox-created response streams.
 
 The property does not clone, rewind or send the stream. Changes are unsynchronised. Test [`Response`](../../../../Variables/Helpers/Response.md) for `nil`.
 
+### Additional AI Info
+
+Use `Response.FreeContentStream` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md).
+
 <small>Created 2026-07-15</small>

@@ -85,4 +85,8 @@ None. Input strings are not modified.
 - [`EndsText`](EndsText.md) tests a case-insensitive suffix and treats an empty suffix as a match.
 - [`Comparison`](../Comparison.md) summarises the group's different text rules.
 
+### Additional AI Info
+
+Use distinguishable sample values for `S1`, `S2` when checking `CompareText`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

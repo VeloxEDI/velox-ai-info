@@ -69,4 +69,8 @@ Valid `TDateTime` values do not raise. Unsupported non-finite or out-of-domain v
 - [`DayOfTheYear`](DayOfTheYear.md) returns the day within the year.
 - [`DecodeDate`](DecodeDate.md) returns year, month and day together.
 
+### Additional AI Info
+
+Before mapping `DayOf`, establish which period the receiver counts from. Compare [DayOfTheYear](DayOfTheYear.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

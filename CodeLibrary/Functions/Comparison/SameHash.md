@@ -78,4 +78,8 @@ Do not use this helper as a timing-resistant credential or message-authenticatio
 - [`SameText`](SameText.md) performs case-insensitive text equality and is not suitable for normal hash encodings.
 - [`IsNullorEmpty`](IsNullorEmpty.md) tests absence without implying a valid comparison.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aHash1`, `aHash2` when checking `SameHash`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

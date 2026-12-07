@@ -62,4 +62,8 @@ The setter stores any Integer without HTTP-range or semantics validation.
 
 - [IANA: HTTP Status Code Registry](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml)
 
+### Additional AI Info
+
+Use `Action.RESTServerErrorResult` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md).
+
 <small>Created 2026-07-15</small>

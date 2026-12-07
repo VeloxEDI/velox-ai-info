@@ -48,3 +48,9 @@ A user asks why **Example Import** processes one line when an order contains two
 4. Report the last stage you observed. For example, “The Test Definition read keys 01 and 02. The destination write still needs a Flow run.” If the destination was written, identify the two resulting rows and the matching run instead.
 
 The public Velox AI knowledge repository contains configuration authoring rules, managed database profiles, scripting references and Designer accessibility guidance. Use the installed tool schema and live Designer state for the target release. [Find the right reference](https://github.com/VeloxEDI/velox-ai-info#find-the-right-reference) · [Choose an MCP tool](velox-mcp-tools.md)
+
+## Additional AI Info
+
+If an agent finds a member by name alone, follow it back to its object and event. For example, [List](https://github.com/VeloxEDI/velox-ai-info/blob/main/CodeLibrary/Variables/Helpers/List.md) supplies a list owned by one script. Two Map field events each have their own list. If both fields need the same accumulated data, identify where it will be populated and which events can read that state before generating either expression.
+
+Use **Additional AI Info** on the matching Code Library entry to check the choice of call. Keep the result of the installed editor’s **Test Compile** and the result of running the event as separate evidence.

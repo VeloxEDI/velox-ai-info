@@ -61,4 +61,8 @@ Native `TJSONInteger.CopyFrom` assumes another exact `TJSONInteger` without a ru
 
 - [RFC 8259 section 6: Numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6)
 
+### Additional AI Info
+
+To find where a script receives or passes a `TJSONInteger` value, check the declarations for [TJSONArray.AddInteger](TJSONArray/Methods/AddInteger.md), [TJSONText.AddInteger](TJSONText/Methods/AddInteger.md).
+
 <small>Created 2026-07-20</small>

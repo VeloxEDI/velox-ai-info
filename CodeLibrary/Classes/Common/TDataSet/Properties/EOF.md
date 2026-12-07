@@ -52,4 +52,8 @@ A nonempty dataset can have EOF true at its last/beyond-last boundary depending 
 
 [`BOF`](BOF.md) is the reverse boundary. [`Next`](../Methods/Next.md) and [`Last`](../Methods/Last.md) update EOF.
 
+### Additional AI Info
+
+Use `Data.EOF` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

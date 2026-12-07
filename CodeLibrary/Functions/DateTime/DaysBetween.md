@@ -77,4 +77,8 @@ The routine converts each value to an integer millisecond count, subtracts them,
 - [`DaySpan`](DaySpan.md) preserves fractional days.
 - [`CompareDate`](CompareDate.md) compares calendar dates while ignoring time.
 
+### Additional AI Info
+
+For a partial unit, compare `DaysBetween` with [DaySpan](DaySpan.md) before mapping the result. Check a pair of timestamps less than one unit apart.
+
 <small>Created 2026-07-15</small>

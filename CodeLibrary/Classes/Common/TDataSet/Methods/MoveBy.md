@@ -51,4 +51,8 @@ Forward boundary sets EOF; backward boundary sets BOF. Negative movement invokes
 
 [`Next`](Next.md) calls a one-step forward path and [`Prior`](Prior.md) a one-step backward path. [`RecNo`](../Properties/RecNo.md) is descendant sequence metadata, not equivalent movement.
 
+### Additional AI Info
+
+Near the last row, request a move of two records when only one remains. Use the signed distance returned by MoveBy to decide whether the intended row was reached.
+
 <small>Created 2026-07-15</small>

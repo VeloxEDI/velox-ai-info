@@ -47,4 +47,8 @@ Null participates in Variant expressions with propagation/error rules that diffe
 
 Variant arrays have their own bounds and element tags. Use VarArrayCreate/Get/Set and validate dimensions/bounds. A Variant assignment manages/copies its dynamic value; object/interface lifetime still follows the contained type and host boundary.
 
+### Additional AI Info
+
+For a real script declaration that uses `Variant`, start with [IfNull](../../Functions/IfElse/IfNull.md), [IfEmpty](../../Functions/IfElse/IfEmpty.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

@@ -82,4 +82,8 @@ Each recognized number assigns its literal code; the `else` branch assigns `Null
 
 - [`GetEventTypeNum`](GetEventTypeNum.md) performs the reverse code lookup.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `GetEventTypeCode`. With default loose `NullEqualityRule`, `Null` follows the explicit null branch and returns `Null`. The rule is process-global; strict or error semantics can alter or break that comparison.
+
 <small>Created 2026-07-15</small>

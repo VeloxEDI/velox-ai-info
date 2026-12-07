@@ -83,4 +83,8 @@ It offers no cross-thread/process serialisation; callers must tolerate another a
 - [`DirectoryExists`](DirectoryExists.md) performs the underlying existence query without creation.
 - [`CheckFolder`](CheckFolder.md) is a Velox-owned folder helper with a separate implementation and contract.
 
+### Additional AI Info
+
+For a worked use of `ForceDirectories` inside another operation, see the example for [SaveStringToFile](SaveStringToFile.md).
+
 <small>Created 2026-07-15</small>

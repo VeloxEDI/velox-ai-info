@@ -42,4 +42,8 @@ The getter applies `Trim` to `DisplayText`, removes NUL characters, doubles embe
 
 Display formatting and `OnGetText` can influence the result. This is not raw field serialization and not parameter binding. Prefer parameters for database commands.
 
+### Additional AI Info
+
+Use `Field.AsSQLTrim` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md). The Code Library also has `AsSQLTrim` on `TJSONValue`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

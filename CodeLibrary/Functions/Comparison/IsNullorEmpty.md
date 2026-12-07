@@ -87,4 +87,8 @@ This function is safer for absence testing than direct `Variant = Null`, but its
 - [`CheckBoolean`](CheckBoolean.md) converts a present Variant to Boolean.
 - [`Testing values`](../../ScriptingGuide/TestingValues.md) distinguishes common Variant states.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsNullorEmpty`, consider [VarIsNull](../Variant/VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
+
 <small>Created 2026-07-15</small>

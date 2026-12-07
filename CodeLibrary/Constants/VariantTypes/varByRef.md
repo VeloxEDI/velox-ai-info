@@ -46,4 +46,8 @@ Velox does not expose a general pointer constructor for scripts. Do not synthesi
 
 Invalid or expired references can cause more than a normal Variant conversion error, which is why technical flows should copy required values into owned script types promptly.
 
+### Additional AI Info
+
+Use `varByRef` when interpreting the value returned by [VarType](../../Functions/Variant/VarType.md). Separate the base type and modifier bits before selecting a conversion or array operation.
+
 <small>Created 2026-07-15</small>

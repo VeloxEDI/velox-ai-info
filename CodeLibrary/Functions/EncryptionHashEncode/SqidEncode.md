@@ -83,4 +83,8 @@ Velox converts the signed value to the shipped Sqids `UInt64` input and the mini
 
 - [Sqids FAQ](https://sqids.org/faq) - official guidance on intended uses, reversibility, non-negative values, padding and blocklists.
 
+### Additional AI Info
+
+For a worked use of `SqidEncode` inside another operation, see the example for [SqidDecode](SqidDecode.md).
+
 <small>Created 2026-07-15</small>

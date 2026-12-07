@@ -41,4 +41,8 @@ String or Variant access materialises the full memo. Use provider blob streams f
 
 Null is distinct from empty text. Display text may be clipped or replaced according to blob-display settings and is not a lossless export. Prefer [`ftMemo`](ftMemo.md) only for a genuinely narrow/code-page field and [`ftWideString`](ftWideString.md) for bounded Unicode text.
 
+### Additional AI Info
+
+When generating a field definition, select `ftWideMemo` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

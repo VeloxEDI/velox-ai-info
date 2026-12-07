@@ -66,4 +66,8 @@ A recognized branch returns its fixed counterpart; the fallback returns `Null`.
 
 - [`GetShipmentStatusNum`](GetShipmentStatusNum.md) performs the reverse conversion.
 
+### Additional AI Info
+
+For a worked use of `GetShipmentStatusCode` inside another operation, see the example for [Shipment_Draft](../../Constants/Velox/Shipment_Draft.md).
+
 <small>Created 2026-07-15</small>

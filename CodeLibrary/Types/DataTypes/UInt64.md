@@ -42,4 +42,8 @@ JavaScript binary64 numbers preserve consecutive integers only through `2^53 - 1
 
 Use UInt64 only for explicitly unsigned 64-bit contracts. Do not substitute [`NativeUInt`](NativeUInt.md), whose width changes with executable architecture. Validate before arithmetic because underflow below zero and overflow above the maximum are outside the contract.
 
+### Additional AI Info
+
+For a real script declaration that uses `UInt64`, start with [UIntToStr](../../Functions/Conversion/UIntToStr.md), [StrToUInt64](../../Functions/Conversion/StrToUInt64.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

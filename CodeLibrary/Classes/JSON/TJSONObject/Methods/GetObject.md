@@ -49,4 +49,8 @@ A present non-null value of any other type raises a checked-cast exception. Dupl
 
 The initial `Contains` check is side-effect-free and short-circuits, so a missing name does not trigger the mutating default `Values` getter. The defect is the unassigned result, not a hidden insertion.
 
+### Additional AI Info
+
+Resolve `GetObject` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

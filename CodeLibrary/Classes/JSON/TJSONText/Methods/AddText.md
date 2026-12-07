@@ -51,4 +51,8 @@ Passing nil dereferences nil and raises. Clone construction has no `try/finally`
 
 Adding the receiver to itself does not create an object cycle because cloning completes before insertion. It inserts a deep snapshot of the receiver's pre-add state as a new child; repeated self-snapshots can grow memory and output exponentially.
 
+### Additional AI Info
+
+Resolve `AddText` on `TJSONText` before selecting the arguments and return type. The Code Library also has `AddText` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

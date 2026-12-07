@@ -91,4 +91,8 @@ Use [`VarIsNull`](../Variant/VarIsNull.md) before conversion when Null must dete
 - [`IsNullorZero`](IsNullorZero.md) is another Velox wrapper that uses direct Variant equality.
 - [`Testing values`](../../ScriptingGuide/TestingValues.md) explains safe Variant-state checks.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `CheckBoolean`. If the equality result does not select the intended branch, assigning a Null Variant to Boolean can raise an invalid-null or type-conversion exception depending on runtime configuration.
+
 <small>Created 2026-07-15</small>

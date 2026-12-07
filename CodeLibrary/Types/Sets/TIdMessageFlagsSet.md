@@ -66,4 +66,8 @@ Message-file/MIME serialization does not provide a portable contract for this ma
 
 - [RFC 9051 message flags](https://www.rfc-editor.org/rfc/rfc9051.html#name-flags-message-attribute) - IMAP system flag semantics.
 
+### Additional AI Info
+
+For a real script declaration that uses `TIdMessageFlagsSet`, start with [TIdMessage.Flags](../../Classes/Mail/TIdMessage/Properties/Flags.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

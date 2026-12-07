@@ -52,4 +52,8 @@ Repeated `Content-Disposition` fields use the first named value. The result can 
 - [RFC 8187: Character encoding and language for HTTP field parameters](https://www.rfc-editor.org/rfc/rfc8187)
 - [Microsoft file and path naming rules](https://learn.microsoft.com/windows/win32/fileio/naming-a-file)
 
+### Additional AI Info
+
+Use `Response.Filename` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

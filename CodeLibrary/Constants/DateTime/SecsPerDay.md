@@ -44,4 +44,8 @@ Signed LongInt can hold 24,855 complete 86,400-second days but the next multipli
 - [MSecPerDay](MSecPerDay.md) - nominal milliseconds per day and its 25-day LongInt limit.
 - [IncDay](../../Functions/DateTime/IncDay.md) - calendar-day increment.
 
+### Additional AI Info
+
+When choosing a companion entry for `SecsPerDay`, consider [MSecPerDay](MSecPerDay.md) — defines a nominal 24-hour day as 86,400,000 milliseconds, with important signed 32-bit scaling limits.
+
 <small>Created 2026-07-15</small>

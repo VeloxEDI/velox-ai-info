@@ -54,4 +54,8 @@ To find successive non-overlapping matches, begin the next search at `PreviousPo
 
 `PosEx` searches `S` for the first exact occurrence of `SubStr` whose start is at or after the one-based `Offset`. It returns the one-based position or `0` when no qualifying match exists.
 
+### Additional AI Info
+
+Use distinguishable sample values for `SubStr`, `S` when checking `PosEx`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

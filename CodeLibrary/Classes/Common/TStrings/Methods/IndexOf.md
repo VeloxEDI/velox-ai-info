@@ -52,4 +52,8 @@ A sorted list returns a matching position according to the binary-search path; w
 
 [`IndexOfName`](IndexOfName.md) searches name/value keys and [`IndexOfObject`](IndexOfObject.md) uses object identity. [`Equals`](Equals.md) always performs ordered case-sensitive text equality.
 
+### Additional AI Info
+
+Resolve `IndexOf` on `TStrings` before selecting the arguments and return type. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

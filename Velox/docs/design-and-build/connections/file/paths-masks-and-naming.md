@@ -33,3 +33,7 @@ Set the directory and filename mask on the File Connection used by the Flow. Tes
 5. Run a controlled File Definition/Flow and inspect the actual processed path plus file log events.
 
 Continue with [post-processing behaviour](read-write-and-post-processing.md) and [locking/failure](locking-retries-and-failure.md).
+
+## Additional AI Info
+
+When investigating a missing file, record the processed folder, filename or mask and the account performing the lookup. Check the actual name for the affected run. A file visible to the Designer user can still be inaccessible to the service.

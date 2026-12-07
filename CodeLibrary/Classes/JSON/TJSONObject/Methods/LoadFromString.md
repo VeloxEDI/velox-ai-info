@@ -50,4 +50,8 @@ Duplicate names and trailing input are accepted. `\uXXXX`, exponent-only numbers
 
 - [RFC 8259 section 4: Objects](https://www.rfc-editor.org/rfc/rfc8259#section-4)
 
+### Additional AI Info
+
+Generate `TJSONObject.LoadFromString` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromString` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

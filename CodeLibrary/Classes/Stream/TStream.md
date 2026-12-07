@@ -56,4 +56,8 @@ The runtime importer uses TMemoryStream's Read/Write/Seek virtual slots to bind 
 
 A stream created explicitly by the script is normally script-owned and must be freed.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TStream` value, check the declarations for [StreamToHex](../../Functions/Conversion/StreamToHex.md), [MD5HashStream](../../Functions/EncryptionHashEncode/MD5HashStream.md).
+
 <small>Created 2026-07-15</small>

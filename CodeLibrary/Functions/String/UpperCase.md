@@ -62,4 +62,8 @@ Case conversion alone is not safe canonicalisation for security identifiers or l
 - [`LowerCase`](LowerCase.md) - corresponding lowercasing behavior and the same actual-type distinction.
 - [`AnsiUpperCase`](AnsiUpperCase.md) - locale-aware ANSI conversion.
 
+### Additional AI Info
+
+For a worked use of `UpperCase` inside another operation, see the example for [CancelExecution](../ProgramControl/CancelExecution.md).
+
 <small>Created 2026-07-15</small>

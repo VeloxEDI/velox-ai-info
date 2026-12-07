@@ -68,4 +68,8 @@ The method mutates shared binding state and has no exception handler. It does no
 - [`GetLinkedData`](GetLinkedData.md) is another exact wrapper.
 - [`LinkedData`](LinkedData.md) obtains a view from current map context instead.
 
+### Additional AI Info
+
+When choosing a companion entry for `LinkDataView`, consider [GetDataViewforDataSet](GetDataViewforDataSet.md) — getDataViewforDataSet returns the script execution-owned query data view rebound to a supplied client dataset.
+
 <small>Created 2026-07-15</small>

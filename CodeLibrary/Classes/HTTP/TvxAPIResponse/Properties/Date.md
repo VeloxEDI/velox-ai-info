@@ -46,4 +46,8 @@ The property does not set caching, expiry or [`LastModified`](LastModified.md), 
 
 - [RFC 9110 section 6.6.1: Date](https://www.rfc-editor.org/rfc/rfc9110#section-6.6.1)
 
+### Additional AI Info
+
+Use `Response.Date` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). The Code Library also has `Date` on `TIdMessage`, `TvxAPIRequest`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

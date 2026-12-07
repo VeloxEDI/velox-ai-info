@@ -54,4 +54,8 @@ The function does not apply Null comparison or conversion policies, so it is the
 - [`VarIsClear`](VarIsClear.md) provides the broader no-usable-value test.
 - [`VarToStrDef`](VarToStrDef.md) substitutes caller text only when this predicate is true.
 
+### Additional AI Info
+
+For a worked use of `VarIsNull` inside another operation, see the example for [Null](../../Constants/Variant/Null.md).
+
 <small>Created 2026-07-15</small>

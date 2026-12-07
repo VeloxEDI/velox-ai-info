@@ -75,4 +75,8 @@ The action manager commits or rolls back the definition's main database work **b
 - [`Source`](../../Variables/Modules/Source.md) and [`Dest`](../../Variables/Modules/Dest.md) — context-dependent definition references.
 - [`TvxDBCon`](TvxDBCon.md) — live database connection and transaction controls.
 
+### Additional AI Info
+
+When choosing a companion entry for `TvxDBDef`, consider [UpdateIDFields](TvxDBDef/Properties/UpdateIDFields.md) — gets or sets persisted enablement for flagging successfully processed database source records.
+
 <small>Created 2026-07-15</small>

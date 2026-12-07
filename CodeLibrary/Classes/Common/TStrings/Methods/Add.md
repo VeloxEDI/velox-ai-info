@@ -56,4 +56,8 @@ Concrete descendants can override `Add`; `TStringList` does so to honour `Sorted
 
 [`Append`](Append.md) calls `Add` and discards the index. [`AddObject`](AddObject.md) also associates an object. [`Count`](../Properties/Count.md) reports the live entry count.
 
+### Additional AI Info
+
+Resolve `Add` on `TStrings` before selecting the arguments and return type. The Code Library also has `Add` on `TIdEMailAddressList`, `TIdMessageParts`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

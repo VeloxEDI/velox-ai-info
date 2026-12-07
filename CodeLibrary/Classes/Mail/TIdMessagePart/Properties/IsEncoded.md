@@ -47,4 +47,8 @@ Native `Assign` does not copy the field.
 
 - [Indy upstream: `TIdMessagePart`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - declaration and sole initialization in the traced source.
 
+### Additional AI Info
+
+Read `TIdMessagePart.IsEncoded` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `IsEncoded` on `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

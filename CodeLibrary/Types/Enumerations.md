@@ -42,3 +42,7 @@ Velox script enumerations are named ordinal types. Unless stated otherwise, the 
 - Validate values entering through configuration, JSON, databases, Variants or numeric casts before assigning them to an enumeration.
 - Treat importer/host mismatches as type-boundary defects. `TvxFileEventType` has a shifted ordinal after omitted `fetDownload`; `TvxAuthType` omits trailing `fatNTLM`; `TFieldType` omits trailing `ftLargeUint`.
 - `Low`, `High`, `Ord`, `Pred` and `Succ` express ordinal mechanics but do not provide business meaning. Prefer explicit named mapping tables.
+
+## Additional AI Info
+
+Read the type declared on the property or parameter, then select its named member. If the parameter takes a set, check the separate set declaration before passing a single member.

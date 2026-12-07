@@ -78,4 +78,8 @@ The flow action's `LogSQL` setting is copied into the execution log. When disabl
 - [`LogInfo`](LogInfo.md) creates an ordinary searchable/captioned log item.
 - [`LogTest`](LogTest.md) is controlled by test mode rather than the SQL-logging switch.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogSQLComment`, consider [LogSQL](LogSQL.md) — appends raw text to the current flow's SQL trace when SQL logging is enabled; it does not execute the statement.
+
 <small>Created 2026-07-15</small>

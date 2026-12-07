@@ -41,4 +41,8 @@ Number 2 and token Updated recur in other Velox vocabularies. Keep the ASN famil
 
 Test Null explicitly before comparison. Reading the constant causes no I/O or mutation.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use `ASN_Updated` for the numeric key and [ASN_Updated_String](ASN_Updated_String.md) for the text value.
+
 <small>Created 2026-07-15</small>

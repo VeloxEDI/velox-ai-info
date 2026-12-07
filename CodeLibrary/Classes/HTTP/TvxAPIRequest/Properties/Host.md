@@ -44,4 +44,8 @@ Empty or malformed values remain possible. The property describes the bridge's s
 - [RFC 9110 section 7.2: Host and :authority](https://www.rfc-editor.org/rfc/rfc9110#section-7.2)
 - [RFC 3986 section 3.2.2: Host](https://www.rfc-editor.org/rfc/rfc3986#section-3.2.2)
 
+### Additional AI Info
+
+Use `Request.Host` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

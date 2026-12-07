@@ -50,4 +50,8 @@ If an owned object's destructor raises, the list is already empty and storage re
 
 [`Delete`](Delete.md) removes one entry. [`Objects`](../Properties/Objects.md) explains reference ownership. [`Count`](../Properties/Count.md) becomes zero after a successful clear.
 
+### Additional AI Info
+
+Generate `TStrings.Clear` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Clear` on `TIdMIMEBoundary`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

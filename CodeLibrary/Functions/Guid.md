@@ -35,3 +35,7 @@ Creation delegates to Windows, but the current helper family does not uniformly 
 `NoBraces` is a text helper with deliberately weak validation: an opening brace can cause first/last-character removal without proving the content is a GUID or even has a closing brace. `SafeStringToGuid` also has exact brace-detection and empty-input rules described on its page; malformed non-empty input can still raise.
 
 [`GUIDToSQL`](Guid/GUIDToSQL.md) produces a quoted literal fragment. It does not bind a parameter, escape arbitrary surrounding SQL or implement database null semantics. Prefer typed parameters when possible.
+
+## Additional AI Info
+
+Check whether the destination expects a GUID value or its text representation. Preserve the same identifier across related module references and format it at the receiving boundary.

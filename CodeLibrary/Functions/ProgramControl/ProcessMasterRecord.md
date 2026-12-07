@@ -83,4 +83,8 @@ Use [`ProcessGrandMasterRecord`](ProcessGrandMasterRecord.md) when the intended 
 - [`ProcessGrandMasterRecord`](ProcessGrandMasterRecord.md) walks the entire master chain and reprocesses its root.
 - [`CancelExecution`](CancelExecution.md) cancels a view without requesting master reprocessing.
 
+### Additional AI Info
+
+When choosing a companion entry for `ProcessMasterRecord`, consider [ProcessGrandMasterRecord](ProcessGrandMasterRecord.md) — cancels the current linked view and requests reprocessing of the root-most available master record.
+
 <small>Created 2026-07-15</small>

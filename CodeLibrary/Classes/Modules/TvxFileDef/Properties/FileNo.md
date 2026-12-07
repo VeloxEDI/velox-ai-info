@@ -48,4 +48,8 @@ The getter returns the current backing value and immediately increments it. Rese
 - [`TvxFileDef`](../../TvxFileDef.md) — object ownership and reset lifecycle.
 - [`TvxFileCon.FileNo`](../../TvxFileCon/Properties/FileNo.md) — distinct filename-template sequence.
 
+### Additional AI Info
+
+Use `Source.FileNo` with the `TvxFileDef` receiver illustrated here. The example accesses it through [Source](../../../../Variables/Modules/Source.md). The Code Library also has `FileNo` on `TvxFileCon`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

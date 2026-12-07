@@ -44,4 +44,8 @@ No token/comment syntax or control-character validation occurs. Avoid detailed b
 
 - [RFC 9110 section 10.2.4: Server](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.4)
 
+### Additional AI Info
+
+Use `Response.Server` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md).
+
 <small>Created 2026-07-15</small>

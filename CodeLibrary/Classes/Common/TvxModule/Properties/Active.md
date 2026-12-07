@@ -48,4 +48,8 @@ New modules default to true. `LoadModule` replaces the value from the module tab
 - [`ModuleLoaded`](ModuleLoaded.md) is a separate lifecycle-success flag.
 - [`ModuleName`](ModuleName.md) has the same live-object-versus-persistence boundary.
 
+### Additional AI Info
+
+Use `Module.Active` with the `TvxModule` receiver illustrated here. The example obtains `Module` from [DBCon](../../../../Variables/Modules/DBCon.md). The Code Library also has `Active` on `TvxActionItem`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

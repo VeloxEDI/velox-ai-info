@@ -73,4 +73,8 @@ None outside result assignment and exception allocation.
 
 - [`GUIDToString`](GUIDToString.md) returns the matching canonical braced representation.
 
+### Additional AI Info
+
+For a worked use of `StringToGUID` inside another operation, see the example for [GUIDToString](GUIDToString.md).
+
 <small>Created 2026-07-15</small>

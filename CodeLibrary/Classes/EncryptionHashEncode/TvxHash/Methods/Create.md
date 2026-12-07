@@ -51,4 +51,8 @@ Allocation or algorithm registration failures can raise. Construction performs n
 
 - [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) defines the selected SHA-384 algorithm.
 
+### Additional AI Info
+
+Use the constructor declared for `TvxHash` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+
 <small>Created 2026-07-15</small>

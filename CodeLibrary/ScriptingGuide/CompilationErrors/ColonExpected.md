@@ -72,3 +72,7 @@ A `case` branch has the same requirement:
 - `Comma (',') expected` — separating names and values within lists.
 - `Equals ('=') expected` — declaration forms that use equality instead.
 - `case..of` — selector and branch syntax.
+
+## Additional AI Info
+
+When diagnosing `Colon (':') expected`, start at the first reported location. Determine whether the surrounding construct is a declaration, formal parameter, label or `case` branch. Compile again in the original event to see which later messages remain.

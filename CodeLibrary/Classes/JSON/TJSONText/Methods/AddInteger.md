@@ -51,4 +51,8 @@ Removing, replacing or freeing the parent invalidates the result. Allocation/ass
 
 - [RFC 8259 section 6: Numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6)
 
+### Additional AI Info
+
+Resolve `AddInteger` on `TJSONText` before selecting the arguments and return type. The Code Library also has `AddInteger` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

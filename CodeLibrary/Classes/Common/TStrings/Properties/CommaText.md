@@ -50,4 +50,8 @@ The getter quotes fields containing delimiter, quote or—when strict mode is fa
 
 [`DelimitedText`](DelimitedText.md) uses configurable characters. [`Text`](Text.md) is line-oriented. [`Strings`](Strings.md) accesses the parsed fields.
 
+### Additional AI Info
+
+Bind `CommaText` to the `TStrings` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

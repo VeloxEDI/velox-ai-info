@@ -61,4 +61,8 @@ Network/large file copies block synchronously.
 
 - [Microsoft Learn: `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw)
 
+### Additional AI Info
+
+Use `FileCon.CopyFileFrom` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

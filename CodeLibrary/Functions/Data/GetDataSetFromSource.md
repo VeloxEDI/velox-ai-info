@@ -66,4 +66,8 @@ The caller's existing cursor/schema/edit state is destroyed before connection lo
 - [`GetDataSetFromDest`](GetDataSetFromDest.md) selects from destinations.
 - [`ExecSQLStatementSource`](ExecSQLStatementSource.md) runs non-query SQL without an explicit transaction start.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetDataSetFromSource`, consider [GetDataFromSource](GetDataFromSource.md) — opens SQL into a client dataset using the primary source database connection.
+
 <small>Created 2026-07-15</small>

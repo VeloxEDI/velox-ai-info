@@ -88,4 +88,8 @@ Prefer this named constant over the literal `12`. It preserves the business mean
 - [`DATA_Interface`](../../Variables/Data/DATA_Interface.md) — reusable dataset commonly used to load interface row data.
 - [`ProcessTags`](../../Functions/String/ProcessTags.md) — expands supported `<!...!>` numeric tags in configuration text.
 
+### Additional AI Info
+
+When binding the selected interface, check whether the destination expects a number or text. Use `Intf_Booking` for the numeric key and [Intf_Booking_String](Intf_Booking_String.md) for the text value. Match the field to `Interface.Num = 12`.
+
 <small>Created 2026-07-15</small>

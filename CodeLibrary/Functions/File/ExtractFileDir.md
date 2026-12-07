@@ -80,4 +80,8 @@ When the final delimiter is a backslash whose preceding character is neither a b
 - [`ExtractFileName`](ExtractFileName.md) returns the complementary name-and-extension suffix.
 - [`IncludeTrailingPathDelimiter`](IncludeTrailingPathDelimiter.md) can prepare the result for safe lexical concatenation.
 
+### Additional AI Info
+
+For a worked use of `ExtractFileDir` inside another operation, see the example for [SaveStringToFile](SaveStringToFile.md).
+
 <small>Created 2026-07-15</small>

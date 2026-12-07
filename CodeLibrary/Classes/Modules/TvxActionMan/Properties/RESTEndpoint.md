@@ -58,4 +58,8 @@ A new unsaved action starts with an empty endpoint. Before the action is first a
 - [`Request`](Request.md) and [`Response`](Response.md) — live request/response objects.
 - [`TvxActionMan`](../../TvxActionMan.md) — owning configured flow.
 
+### Additional AI Info
+
+Use `Action.RESTEndpoint` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

@@ -65,3 +65,7 @@ Included declarations behave as if their text appeared at the directive. Declara
 - **Scripting** — complete compilation pipeline.
 - **Comments** — distinction between brace comments and directives.
 - **Compilation errors** — module names and duplicate/unknown identifier failures.
+
+## Additional AI Info
+
+Resolve the named include in the target configuration and inspect its declarations before emitting code that calls them. Match include order when reproducing a compile error.

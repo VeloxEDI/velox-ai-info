@@ -71,4 +71,8 @@ That routine returns `MinuteOf(AValue)` without further calculation; `MinuteOf` 
 - [`MinuteOf`](MinuteOf.md) is the exact implementation target.
 - [`MinuteOfTheDay`](MinuteOfTheDay.md) includes the hour position within the day.
 
+### Additional AI Info
+
+Before mapping `MinuteOfTheHour`, establish which period the receiver counts from. Compare [MinuteOf](MinuteOf.md) with this entry using a timestamp just after a hour boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

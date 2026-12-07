@@ -85,4 +85,8 @@ No application data is changed. Current date and Windows locale are observable i
 - [`vxStrToDateTime`](vxStrToDateTime.md) accepts locale date/time or time-only text.
 - [`vxStringtoDateTimeValid`](vxStringtoDateTimeValid.md) uses a caller-supplied Velox mask and a different permissive scanner.
 
+### Additional AI Info
+
+When an input can be malformed, decide how the destination should represent it. [vxStrToDateDef](vxStrToDateDef.md) lets the script supply a fallback. A fallback that is also a valid result can hide a rejected input.
+
 <small>Created 2026-07-15</small>

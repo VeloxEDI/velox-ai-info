@@ -63,4 +63,8 @@ Indy preserves `mpHigh` only when the first recognized priority header supplies 
 - [RFC 5322 optional fields](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.8)
 - [RFC 6648 on X- prefixes](https://www.rfc-editor.org/rfc/rfc6648.html)
 
+### Additional AI Info
+
+Choose `mpHigh` by the meaning of its [TIdMessagePriority](../../Types/Enumerations/TIdMessagePriority.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TIdMessage.Priority](../../Classes/Mail/TIdMessage/Properties/Priority.md).
+
 <small>Created 2026-07-15</small>

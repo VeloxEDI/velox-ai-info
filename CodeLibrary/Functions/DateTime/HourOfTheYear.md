@@ -67,4 +67,8 @@ Unsupported raw values can fail during date/time decoding. No function catches t
 - [`DayOfTheYear`](DayOfTheYear.md) supplies the calendar ordinal.
 - [`HourOfTheMonth`](HourOfTheMonth.md) restarts the same style of index each month.
 
+### Additional AI Info
+
+Before mapping `HourOfTheYear`, establish which period the receiver counts from. Compare [HourOf](HourOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

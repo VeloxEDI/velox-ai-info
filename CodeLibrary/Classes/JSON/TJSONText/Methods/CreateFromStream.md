@@ -60,4 +60,8 @@ The method constructs the complete tree in memory. Do not use unbounded hostile 
 
 - [RFC 8259 section 9: Parsers](https://www.rfc-editor.org/rfc/rfc8259#section-9)
 
+### Additional AI Info
+
+Resolve `CreateFromStream` on `TJSONText` before selecting the arguments and return type. Use [TJSONText](../../TJSONText.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

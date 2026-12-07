@@ -66,4 +66,8 @@ Velox follows the installed conversion and rounding implementation.
 - [`WithinPastWeeks`](WithinPastWeeks.md) — compares this complete-week result with an inclusive limit.
 - [`DaysBetween`](DaysBetween.md) — returns the equivalent complete-day distance.
 
+### Additional AI Info
+
+For a partial unit, compare `WeeksBetween` with [WeekSpan](WeekSpan.md) before mapping the result. Check a pair of timestamps less than one unit apart.
+
 <small>Created 2026-07-15</small>

@@ -73,4 +73,8 @@ The routine obtains the zero-based whole-second index within the month, multipli
 - [`MilliSecondOfTheYear`](MilliSecondOfTheYear.md) uses the start of the calendar year as its boundary.
 - [`MilliSecondsBetween`](MilliSecondsBetween.md) calculates an absolute interval between two encoded values.
 
+### Additional AI Info
+
+Before mapping `MilliSecondOfTheMonth`, establish which period the receiver counts from. Compare [MilliSecondOf](MilliSecondOf.md) with this entry using a timestamp just after a month boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

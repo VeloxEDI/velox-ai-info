@@ -61,4 +61,8 @@ The returned value is not retained in the `TvxMappingItem` cache.
 
 Avoid repeated calls for the same value within one event when a local variable can hold the result. For bulk conversion, account for one database round trip/query per call.
 
+### Additional AI Info
+
+Resolve `GetOutValue` on `TvxMappingItem` before selecting the arguments and return type. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

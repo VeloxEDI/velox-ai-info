@@ -88,4 +88,8 @@ For success there is no side effect. For failure the procedure constructs and ra
 
 - [Microsoft: `SUCCEEDED` macro](https://learn.microsoft.com/en-us/windows/win32/api/winerror/nf-winerror-succeeded)
 
+### Additional AI Info
+
+When choosing a companion entry for `OleCheck`, consider [GetActiveOleObject](GetActiveOleObject.md) — retrieves a running Windows Automation object from the Running Object Table by ProgID.
+
 <small>Created 2026-07-15</small>

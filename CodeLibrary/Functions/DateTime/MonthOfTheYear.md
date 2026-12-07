@@ -69,4 +69,8 @@ Use either alias according to the naming pattern that best communicates the surr
 - [`MonthOf`](MonthOf.md) is the exact implementation target.
 - [`MinuteOfTheYear`](MinuteOfTheYear.md) is a zero-based position within the year, unlike this one-based component.
 
+### Additional AI Info
+
+Before mapping `MonthOfTheYear`, establish which period the receiver counts from. Compare [MonthOf](MonthOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

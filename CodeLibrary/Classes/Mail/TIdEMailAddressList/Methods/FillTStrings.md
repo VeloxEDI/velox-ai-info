@@ -60,4 +60,8 @@ The operation is non-transactional. Formatting, allocation, duplicate-policy or 
 
 - [Indy upstream: `TIdEMailAddressList.FillTStrings`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - exact append loop.
 
+### Additional AI Info
+
+Generate `TIdEMailAddressList.FillTStrings` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

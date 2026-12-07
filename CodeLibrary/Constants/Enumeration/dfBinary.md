@@ -39,4 +39,8 @@ The bytes are not ordinary rows, CSV or a documented cross-product schema. Treat
 
 Persist the name `dfBinary`, not ordinal 0, if configuration must record the choice.
 
+### Additional AI Info
+
+Choose `dfBinary` by the meaning of its [TDataPacketFormat](../../Types/Enumerations/TDataPacketFormat.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxClientDataSet.SaveToFile](../../Classes/Data/TvxClientDataSet/Methods/SaveToFile.md), [TvxClientDataSet.SaveToStream](../../Classes/Data/TvxClientDataSet/Methods/SaveToStream.md).
+
 <small>Created 2026-07-15</small>

@@ -81,4 +81,8 @@ Where possible, attempt the real open/read/move operation and handle its result 
 - [`FileLocked`](FileLocked.md) tests a specific access/lock condition through Velox code.
 - [`MatchesMask`](MatchesMask.md) performs lexical wildcard matching; it does not query storage.
 
+### Additional AI Info
+
+When choosing a companion entry for `FileExists`, consider [ProcessPath](ProcessPath.md) — parses an existing Windows file or directory path into drive, directory and file components using the legacy VCL routine.
+
 <small>Created 2026-07-15</small>

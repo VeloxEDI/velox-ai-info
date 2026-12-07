@@ -12,7 +12,7 @@ public_export: velox-uia
 
 This reference gives computer-use agents a map of Velox Designer forms before they inspect the application. Start with the [form index](forms.md), search by form caption or task, then read the relevant form page. Do not load the entire folder into context for every task.
 
-The authority is the Delphi source in the `velox` repository. The form tables extract text DFM controls and explicit Pascal automation assignments, including inherited controls, adapter attachments and tab metadata. [Runtime checks](runtime-checks.md) now record selected states in ten forms against Designer 310.9826.35233 (Nov 26), 64-bit, inspected on 26 November 2026. Other forms and uninspected states remain source-only. Source fingerprints on each page identify the working-tree files used; the installed version may differ. No Velox executable was built to produce or check this reference.
+The form definitions in the `velox` repository are the source of the control tables. The form tables extract text DFM controls and explicit Pascal automation assignments, including inherited controls, adapter attachments and tab metadata. [Runtime checks](runtime-checks.md) now record selected states in ten forms against Designer 310.9826.35233 (Nov 26), 64-bit, inspected on 26 November 2026. Other forms and uninspected states remain source-only. Source fingerprints on each page identify the working-tree files used; the installed version may differ. No Velox executable was built to produce or check this reference.
 
 ## Before each task
 
@@ -23,6 +23,16 @@ The authority is the Delphi source in the `velox` repository. The form tables ex
 5. Perform the intended action and observe the result. Refresh accessibility information whenever the visible element tree may have changed.
 
 An AutomationId identifies a source-configured element; it is not a computer-use element index. Never reuse saved indexes, fabricate runtime handles, or assume that a documented control is currently present. This reference does not grant authorisation to run flows, delete modules, change configuration, send messages or start services; follow the user's task scope and the computer-use tool's action rules.
+
+## Additional AI Info
+
+| Agent task | Form to inspect | Evidence to retain |
+| --- | --- | --- |
+| Identify the Flow and its data bindings | [Main navigation](frmmain.md), then [Setup Flow](frmsetupactions.md) | The active database, Test or Production, the open Flow and the selected step. Read the selected data item after opening the step. |
+| Find a script member | [Code Library](frmcodelibrary.md) | The installed declaration and declaring class. Open the original event editor to check availability and compilation. |
+| Investigate a run or a queued send | [Manage Logs](frmmanagelogs.md) or [Manage Transport Logs](frmmanagetransportlogs.md) | Match the selected record to the requested Flow or Transport. Read the attempt and outcome before deciding whether a retry is appropriate. |
+
+An agent can use a form page to choose where to look. If an edit opens a modal, take a fresh observation and identify the active window before continuing. After applying a change, return to the relevant record and read the saved value. Report the last state you actually saw, such as “selected in the editor” or “reopened and confirmed”. See the [runtime recovery examples](runtime-checks.md#computer-use-tool-recovery).
 
 ## Main navigation
 
@@ -46,7 +56,7 @@ Navigation row IDs are built at runtime from the tree prefix and node identity. 
 - **Explicit automation metadata** comes from `InitialiseAutomation`, adapter configuration, tab assignments and DFM automation properties. Descendant assignments override inherited assignments for the same component.
 - **Source AutomationId** is the configured base ID. The live editable child may carry an `.Input` suffix, and list adapters may appear as a group containing a native list. See [common runtime differences](runtime-checks.md#common-runtime-differences). Do not append the suffix to every control.
 - **Name** is an explicit automation name. **NamedBy** identifies a label used for naming. **Caption** is a design-time caption that may inform the runtime name. They are intentionally distinguished.
-- **Other controls and commands** lists DFM clues where no explicit metadata was extracted. A Delphi component name is not evidence of an AutomationId.
+- **Other controls and commands** lists DFM clues where no explicit metadata was extracted. Use the observed AutomationId when selecting an actionable control.
 - **Container / DFM state** helps locate tabs and groups. A parent can hide or disable a child even when the child has no such flag in the table.
 - **Source evidence** uses repository-relative file paths and line numbers. Source files are not included in the public export. Line numbers can move; use the component and method names when investigating a newer source revision.
 

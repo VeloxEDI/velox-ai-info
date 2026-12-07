@@ -39,3 +39,7 @@ Use [`ErrorStr`](String/TParser/Methods/ErrorStr.md) for an explicit message. Ex
 [`HexToBinary`](String/TParser/Methods/HexToBinary.md) writes decoded brace-body bytes into a borrowed destination stream in chunks. Invalid input or write failure can leave partial output. Apply input/output limits before decoding untrusted content.
 
 The parser, its stream and its locale-dependent conversion paths are unsynchronized. Use one parser/stream per execution and do not assume server locale when interchange text requires invariant numeric syntax.
+
+## Additional AI Info
+
+For a parser task, identify the stream and its current position before reading a token. Check a token at the start and end of a representative input to see where the next read begins.

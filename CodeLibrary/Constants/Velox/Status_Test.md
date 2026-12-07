@@ -85,4 +85,8 @@ It returns the fixed value only; it does not test a live action or modify a stat
 - [`Status_Test_String`](./Status_Test_String.md) is the paired database code.
 - [`GetIssueLevel`](../../Functions/Logging/GetIssueLevel.md) returns the numeric status configured for an Issue row.
 
+### Additional AI Info
+
+When binding the general processing status, check whether the destination expects a number or text. Use `Status_Test` for the numeric key and [Status_Test_String](Status_Test_String.md) for the text value. Match the field to `Status.Num` / `Status.Code`; `Issue.Status`; general record/event `Status` fields.
+
 <small>Created 2026-07-15</small>

@@ -52,4 +52,8 @@ This property is therefore primarily useful for inspecting parsed state and for 
 - [Indy upstream: part disposition output](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - the active output paths for text and attachment parts.
 - [RFC 2183](https://www.rfc-editor.org/rfc/rfc2183) - Content-Disposition syntax and security considerations.
 
+### Additional AI Info
+
+Use `Msg.ContentDisposition` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md). The Code Library also has `ContentDisposition` on `TIdMessagePart`, `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

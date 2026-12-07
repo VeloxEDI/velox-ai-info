@@ -69,3 +69,7 @@ end;
 - `Forward Parameter Mismatch` - an implementation was found but its signature differs.
 - `Procedure header for 'XXX' does not match.` - a Velox reserved event has the wrong host-required signature.
 - `Function never used` - a defined but currently un-emitted unused-routine hint.
+
+## Additional AI Info
+
+When diagnosing `Unsatisfied Forward`, start at the first reported location. Find the named forward declaration at the reported declaration position. Compile again in the original event to see which later messages remain.

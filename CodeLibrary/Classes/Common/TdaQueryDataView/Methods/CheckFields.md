@@ -43,4 +43,8 @@ The method reuses the view's cached `TvxStringAppend`, resets it, tokenizes `aFi
 
 Composite collisions and null/empty collapse remain. This method uses physical dataset names through `FieldByName`, not the DataPipeline aliases accepted by the default [`Fields`](../Properties/Fields.md) property.
 
+### Additional AI Info
+
+Use `View.CheckFields` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). The Code Library also has `CheckFields` on `TvxClientDataSet`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

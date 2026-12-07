@@ -64,4 +64,8 @@ Read-only and no reference counting/lifetime extension. The returned pointer can
 - [`DestroyComponents`](../Methods/DestroyComponents.md) enforces owner-managed cleanup.
 - [`Components`](Components.md) exposes an owner's child list.
 
+### Additional AI Info
+
+Read `TComponent.Owner` from the current object. If a script needs to change it, trace the operation that produces the value. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

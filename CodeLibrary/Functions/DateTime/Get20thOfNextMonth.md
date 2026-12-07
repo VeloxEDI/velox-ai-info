@@ -66,4 +66,8 @@ An unsupported input or a month increment beyond Velox's supported date range ca
 
 - [`Get20thOfMonth`](Get20thOfMonth.md) keeps the current month.
 
+### Additional AI Info
+
+When choosing a companion entry for `Get20thOfNextMonth`, consider [Get20thOfMonth](Get20thOfMonth.md) — replaces a TDateTime value's day with 20 in the same month while preserving its time of day.
+
 <small>Created 2026-07-15</small>

@@ -37,4 +37,8 @@ Treat it as a warning to avoid starting callbacks, I/O or access through the com
 
 Scripts cannot set the read-only state. Never free a host-owned component merely because this flag appears.
 
+### Additional AI Info
+
+For a worked use of `csDestroying` inside another operation, see the example for [TComponentState](../../Types/Sets/TComponentState.md).
+
 <small>Created 2026-07-15</small>

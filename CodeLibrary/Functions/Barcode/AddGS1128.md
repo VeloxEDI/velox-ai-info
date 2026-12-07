@@ -72,4 +72,8 @@ Velox does not deliberately raise, catch, log or translate an error.
 - [GS1 Application Identifiers](https://ref.gs1.org/ai/?lang=en)
 - [GS1 General Specifications, release 26.0](https://ref.gs1.org/standards/genspecs/26.0.0/)
 
+### Additional AI Info
+
+For a worked use of `AddGS1128` inside another operation, see the example for [StartGS1128C](StartGS1128C.md).
+
 <small>Created 2026-07-15</small>

@@ -64,4 +64,8 @@ Allocates an item, mutates order and invokes item construction/collection notifi
 - [`Count`](../Properties/Count.md) helps calculate a valid destination.
 - [`Delete`](Delete.md) destroys a current indexed item.
 
+### Additional AI Info
+
+Resolve `Insert` on `TCollection` before selecting the arguments and return type. Use [TCollectionItem](../../../Lists/TCollectionItem.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

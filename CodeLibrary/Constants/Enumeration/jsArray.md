@@ -57,4 +57,8 @@ Compact `AsString` serializes children in order. String children are escaped/quo
 
 - [RFC 8259 arrays](https://www.rfc-editor.org/rfc/rfc8259#section-5).
 
+### Additional AI Info
+
+Choose `jsArray` by the meaning of its [TJSONValueType](../../Types/Enumerations/TJSONValueType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TJSONValue.ValueType](../../Classes/JSON/TJSONValue/Properties/ValueType.md).
+
 <small>Created 2026-07-15</small>

@@ -40,4 +40,8 @@ When [`TvxMappingList`](../../TvxMappingList.md) first loads an existing definit
 
 When [`CreateMap`](../Methods/CreateMap.md) successfully reads the inserted identity, it copies that call's `aDescription` argument into this property. Calling CreateMap on an already nonzero item is a no-op and does not change Description.
 
+### Additional AI Info
+
+Read `TvxMappingItem.Description` from the current object. If a script needs to change it, trace the operation that produces the value. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

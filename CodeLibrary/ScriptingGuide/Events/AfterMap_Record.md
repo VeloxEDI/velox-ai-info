@@ -54,3 +54,7 @@ Compilation and signature failures are logged against AfterMap. Runtime exceptio
 - **BeforeMap** — initialises the shared record-control value.
 - **AfterMap (Field)** — completes each field before this record event.
 - **AfterDetailMap** — runs after any allowed child maps.
+
+## Additional AI Info
+
+For a record filter, inspect the incoming Boolean and the final Boolean after this event. Use the field event for a field value and this event for the decision about the record.

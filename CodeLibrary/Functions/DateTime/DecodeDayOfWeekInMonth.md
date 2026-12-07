@@ -74,4 +74,8 @@ Only the four output variables are changed.
 - [`DayOfTheWeek`](DayOfTheWeek.md) returns the weekday only.
 - [`DayOfTheMonth`](DayOfTheMonth.md) returns the calendar day used in the occurrence formula.
 
+### Additional AI Info
+
+For a round-trip check, feed the components from `DecodeDayOfWeekInMonth` into [EncodeDayOfWeekInMonth](EncodeDayOfWeekInMonth.md). Compare the portion of the original timestamp represented by those components.
+
 <small>Created 2026-07-15</small>

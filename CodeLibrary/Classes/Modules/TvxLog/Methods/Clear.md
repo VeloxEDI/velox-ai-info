@@ -60,4 +60,8 @@ The method has no confirmation, return value, transaction or script-level rollba
 - [`StatusType`](../Properties/StatusType.md) — overall status without clearing content.
 - [`IsCancelled`](../Properties/IsCancelled.md) — dedicated compatibility reset behaviour.
 
+### Additional AI Info
+
+Generate `TvxLog.Clear` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Clear` on `TIdMIMEBoundary`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

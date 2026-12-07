@@ -74,4 +74,8 @@ Writes `Time` on success only. No I/O or shared state.
 - [`EncodeTime`](EncodeTime.md) propagates the conversion exception.
 - [`DecodeTime`](DecodeTime.md) decomposes an encoded value.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryEncodeTime` before using the output variable. Compare the failure contract with [EncodeTime](EncodeTime.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

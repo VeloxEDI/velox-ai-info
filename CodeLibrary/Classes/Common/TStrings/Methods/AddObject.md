@@ -63,4 +63,8 @@ The current parameterless `TStringList.Create` produces a non-owning list, so it
 
 [`Objects`](../Properties/Objects.md) reads or replaces associations. [`IndexOfObject`](IndexOfObject.md) searches by reference identity. [`AddStrings`](AddStrings.md) shallow-copies associations.
 
+### Additional AI Info
+
+Resolve `AddObject` on `TStrings` before selecting the arguments and return type. The Code Library also has `AddObject` on `TJSONArray`, `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

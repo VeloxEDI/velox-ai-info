@@ -44,4 +44,8 @@ The array owns a matching node and frees it during deletion. Set any caller vari
 
 If `aValue` is `nil`, belongs to another array, was already removed or is merely an equal clone, `IndexOf` returns `-1`; indexed deletion then raises a list-range error. The method has no harmless not-found path. Confirm identity by iterating `Items` before calling when absence is possible.
 
+### Additional AI Info
+
+Generate `TJSONArray.DeleteValue` as a procedure call. Check its effect on the object or destination before using it as evidence of success. [JsonArray](../../../../Variables/Helpers/JsonArray.md) supplies a `TJSONArray` in its documented event context.
+
 <small>Created 2026-07-20</small>

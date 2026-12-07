@@ -75,4 +75,8 @@ Reads a file and consumes a file handle temporarily. Access is performed as the 
 - [`Base64EncodeBytes`](Base64EncodeBytes.md) encodes an in-memory byte array.
 - [`HashString`](HashString.md) computes a SHA-384 digest of text, not file bytes.
 
+### Additional AI Info
+
+When choosing a companion entry for `Base64EncodeFile`, consider [Base64DecodeFile](Base64DecodeFile.md) — decodes standard Base64 text and writes the resulting bytes to a file.
+
 <small>Created 2026-07-15</small>

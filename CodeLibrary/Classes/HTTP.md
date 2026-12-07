@@ -33,3 +33,7 @@ The `HTTP` helper and manually constructed HTTP objects initiate outbound reques
 
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 - [RFC 9112: HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112)
+
+## Additional AI Info
+
+Identify the direction of the call. Http sends requests to an external service. Request and Response describe the inbound API event. A response from the outbound client belongs to the client that made that call.

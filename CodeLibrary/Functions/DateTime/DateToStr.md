@@ -78,4 +78,8 @@ No state is changed. The function reads process-wide mutable format state.
 - [`Date`](Date.md) obtains the current local date before formatting.
 - [`DateOf`](DateOf.md) removes time without converting the value to text.
 
+### Additional AI Info
+
+For a worked use of `DateToStr` inside another operation, see the example for [Date](Date.md).
+
 <small>Created 2026-07-15</small>

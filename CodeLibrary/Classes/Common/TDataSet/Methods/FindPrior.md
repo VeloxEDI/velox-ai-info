@@ -49,4 +49,8 @@ Pending edits are resolved first.
 
 [`FindLast`](FindLast.md) restarts backward. [`Prior`](Prior.md) moves one physical visible record without a separate find criterion.
 
+### Additional AI Info
+
+Use `Data.FindPrior` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

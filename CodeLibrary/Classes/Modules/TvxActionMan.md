@@ -62,4 +62,8 @@ An action normally owns its definition manager and action items. API request and
 - [`TvxActionItem`](TvxActionItem.md) — base type returned by `Actions[Index]`.
 - [`Action`](../../Variables/Modules/Action.md) — current host-provided manager reference.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxActionMan` value, check the declarations for [Flow](../../Variables/Modules/Flow.md), [Action](../../Variables/Modules/Action.md).
+
 <small>Created 2026-07-15</small>

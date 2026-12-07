@@ -43,4 +43,8 @@ Therefore it is true for an actually empty view and for any non-empty view posit
 
 It dereferences pipeline index zero with no guard, so an uninitialized view can raise. It can also differ momentarily from the descendant [`EOF`](EOF.md) property if the ReportBuilder pipeline and dataset cursor are not synchronized.
 
+### Additional AI Info
+
+Use `View.Empty` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

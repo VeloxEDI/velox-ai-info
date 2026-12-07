@@ -70,4 +70,8 @@ It does not transfer objects or send mail.
 
 - [Indy upstream: `TIdEMailAddressList.Items`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - typed getter/setter and item Assign override.
 
+### Additional AI Info
+
+Bind `Items` to the `TIdEMailAddressList` instance used by the surrounding operation. The Code Library also has `Items` on `TIdMessageParts`, `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

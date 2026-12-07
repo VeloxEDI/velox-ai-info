@@ -65,4 +65,8 @@ The first and last token are always capitalised unless the token is in the all-u
 - [`ProperCase`](ProperCase.md) - the configurable implementation used by this function.
 - [`SplitString`](SplitString.md) - the exact space tokeniser used by `ProperCase`.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `TitleCase`. Empty or whitespace-only input returns empty.
+
 <small>Created 2026-07-15</small>

@@ -74,4 +74,8 @@ Check for empty and drive-relative input before calling when those forms are not
 - [`IsPathDelimiter`](IsPathDelimiter.md) provides the terminal delimiter test.
 - [`IncludeCorrectPathDelimeter`](IncludeCorrectPathDelimeter.md) and [`EnsureCorrectPathDelimiter`](EnsureCorrectPathDelimiter.md) are Velox-owned alternatives with separate contracts.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `IncludeTrailingPathDelimiter`. Empty input becomes the current-drive root syntax `'\'`, not an empty value and not a configured working directory.
+
 <small>Created 2026-07-15</small>

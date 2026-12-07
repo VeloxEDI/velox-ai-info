@@ -75,4 +75,8 @@ Zero or more directories can be created. Partial directory chains remain after l
 - [`FolderExists`](FolderExists.md) is the corresponding query alias.
 - [`CheckFolder`](CheckFolder.md) is a separate Velox-owned function.
 
+### Additional AI Info
+
+When choosing a companion entry for `ForceFolders`, consider [ForceDirectories](ForceDirectories.md) — creates every missing directory in a path and reports whether the complete path exists afterward.
+
 <small>Created 2026-07-15</small>

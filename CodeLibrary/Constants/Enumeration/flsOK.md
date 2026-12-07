@@ -39,4 +39,8 @@ The normal setter can promote only NotSet to OK; it cannot lower Warning or any 
 
 Successful status does not guarantee external delivery, acknowledgement, transaction commit or absence of warnings outside the current log scope. Check the relevant module/transport result and durable evidence. Do not compare ordinals to decide that a value above OK is “more successful” or “more severe.”
 
+### Additional AI Info
+
+Choose `flsOK` by the meaning of its [TvxLogStatusType](../../Types/Enumerations/TvxLogStatusType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxLog.StatusType](../../Classes/Modules/TvxLog/Properties/StatusType.md), [TvxLog.RowStatusType](../../Classes/Modules/TvxLog/Properties/RowStatusType.md).
+
 <small>Created 2026-07-15</small>

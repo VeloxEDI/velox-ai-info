@@ -73,4 +73,8 @@ The routine calculates the ISO weekday-based whole-second index, multiplies it b
 - [`MinuteOfTheWeek`](MinuteOfTheWeek.md) returns the corresponding whole-minute index.
 - [`MilliSecondOfTheMonth`](MilliSecondOfTheMonth.md) uses the first day of the calendar month as its boundary.
 
+### Additional AI Info
+
+Before mapping `MilliSecondOfTheWeek`, establish which period the receiver counts from. Compare [MilliSecondOf](MilliSecondOf.md) with this entry using a timestamp just after a week boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

@@ -83,4 +83,8 @@ None. Two temporary code strings are allocated.
 - [`SoundexSimilar`](SoundexSimilar.md) returns code equality directly.
 - [`ResemblesText`](ResemblesText.md) uses the process-wide configurable resemblance procedure.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AText`, `AOther` when checking `SoundexCompare`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

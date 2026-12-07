@@ -74,4 +74,8 @@ Changing this object can redirect notification email, change sender identity, al
 
 Concurrent scripts can observe mixed configurations between separate property calls. Prefer read-only access during execution and perform persistent global changes through controlled administration and change management.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TvxSetup` value, check the declarations for [Setup](../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

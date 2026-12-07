@@ -68,4 +68,8 @@ Currency and date formatting can use the Windows user-default locale; floating/B
 - [`VarToStr`](VarToStr.md) returns the native `string` type.
 - [`VarIsNull`](VarIsNull.md) preserves the Null distinction before conversion.
 
+### Additional AI Info
+
+When an input can be malformed, decide how the destination should represent it. [VarToWideStrDef](VarToWideStrDef.md) lets the script supply a fallback. A fallback that is also a valid result can hide a rejected input.
+
 <small>Created 2026-07-15</small>

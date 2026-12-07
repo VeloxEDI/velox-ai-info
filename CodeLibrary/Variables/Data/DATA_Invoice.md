@@ -77,4 +77,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_InvoiceLine`](DATA_InvoiceLine.md) is the independent line working dataset.
 
+### Additional AI Info
+
+The worked record uses `Code`, `InvoiceNo`, `CurrencyCode`. Before generating the same field access on `DATA_Invoice`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

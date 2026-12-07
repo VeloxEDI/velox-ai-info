@@ -51,4 +51,8 @@ Addition increases the value; delete decreases it; erase sets it to zero; succes
 
 - [RFC 8259 section 5: Arrays](https://www.rfc-editor.org/rfc/rfc8259#section-5)
 
+### Additional AI Info
+
+Read `TJSONArray.Count` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `Count` on `TFields`, `TIdMIMEBoundary`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

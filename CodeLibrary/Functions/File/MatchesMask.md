@@ -97,4 +97,8 @@ Invalid mask syntax or more than 30 skip-to cards raises `EMaskException`.
 - [`ExtractFileName`](ExtractFileName.md) can isolate a path's name before matching.
 - [`MatchPattern`](../Comparison/MatchPattern.md) is a different Velox wildcard algorithm with different syntax and limits.
 
+### Additional AI Info
+
+Use distinguishable sample values for `Filename`, `Mask` when checking `MatchesMask`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

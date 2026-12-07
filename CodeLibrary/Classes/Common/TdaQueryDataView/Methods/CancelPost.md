@@ -41,4 +41,8 @@ end;
 
 `TDataSet.Cancel` abandons only the current `dsEdit` or `dsInsert` buffer and returns the dataset to browse state; calling it outside an active edit is harmless descendant behaviour.
 
+### Additional AI Info
+
+Use `View.CancelPost` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

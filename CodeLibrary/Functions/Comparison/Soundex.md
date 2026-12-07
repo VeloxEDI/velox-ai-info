@@ -89,4 +89,8 @@ None. The function allocates only the result and temporary padding.
 - [`SoundexInt`](SoundexInt.md) packs a code and its length into an `Integer`.
 - [`SoundexWord`](SoundexWord.md) packs the fixed four-character code into a `Word`.
 
+### Additional AI Info
+
+For a worked use of `Soundex` inside another operation, see the example for [TSoundexLength](../../Types/References/TSoundexLength.md).
+
 <small>Created 2026-07-15</small>

@@ -45,4 +45,8 @@ Named lookup uses the first matching field. Raw fields and trailers remain avail
 - [RFC 9110 section 8.4: Content-Encoding](https://www.rfc-editor.org/rfc/rfc9110#section-8.4)
 - [IANA HTTP Content Coding Registry](https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#content-coding)
 
+### Additional AI Info
+
+Use `Response.ContentEncoding` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

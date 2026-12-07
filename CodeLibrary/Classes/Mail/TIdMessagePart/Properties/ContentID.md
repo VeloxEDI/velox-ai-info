@@ -48,4 +48,8 @@ The operation modifies metadata only and issues no network/body action.
 - [Indy upstream: `TIdMessagePart.GetContentID`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - header mapping and count consumer.
 - [RFC 2392](https://www.rfc-editor.org/rfc/rfc2392.html) - Content-ID and `cid:` URL syntax.
 
+### Additional AI Info
+
+Bind `ContentID` to the `TIdMessagePart` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

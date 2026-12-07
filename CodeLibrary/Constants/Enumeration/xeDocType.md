@@ -50,4 +50,8 @@ The node records the declared document name, an optional `SYSTEM` or `PUBLIC` ex
 - [W3C XML document-type declaration](https://www.w3.org/TR/xml/#NT-doctypedecl)
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/)
 
+### Additional AI Info
+
+Choose `xeDocType` by the meaning of its [TsdElementType](../../Types/Enumerations/TsdElementType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TXMLNode.ElementType](../../Classes/XML/TXMLNode/Methods/ElementType.md).
+
 <small>Created 2026-07-15</small>

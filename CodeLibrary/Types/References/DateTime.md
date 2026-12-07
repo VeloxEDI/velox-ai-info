@@ -49,4 +49,8 @@ The target is stored as a Velox `Double`: its integral portion represents days r
 - [TDateTime](../DataTypes/TDateTime.md) - full representation, epoch, precision and boundary guidance.
 - [Date & Time functions](../../Functions/DateTime.md) - supported construction, extraction, comparison and arithmetic.
 
+### Additional AI Info
+
+For a real script declaration that uses `DateTime`, start with [IncMonth](../../Functions/DateTime/IncMonth.md), [DayOfWeek](../../Functions/DateTime/DayOfWeek.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

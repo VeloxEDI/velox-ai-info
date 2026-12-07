@@ -52,4 +52,8 @@ The installed native return type is `NativeInt`, but Velox registers `LongInt`. 
 
 The method only reads parser state and does not seek or advance. The state is nevertheless mutable and unsynchronized, so another consumer must not call NextToken concurrently.
 
+### Additional AI Info
+
+Resolve `SourcePos` on `TParser` before selecting the arguments and return type. The Code Library also has `SourcePos` on `TXMLNode`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

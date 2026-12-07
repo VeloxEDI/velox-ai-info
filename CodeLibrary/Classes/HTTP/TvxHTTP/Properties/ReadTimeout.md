@@ -41,4 +41,8 @@ Negative script values have no governed Velox meaning. The unvalidated 32-bit mu
 
 An expired read wait raises an Indy operational exception rather than producing an HTTP status. Normal request finalisation disconnects, clears pending content and flushes interception before the exception reaches the caller. Response headers/status may be from a partially received or previous response and should not be trusted after an exception.
 
+### Additional AI Info
+
+Use `Http.ReadTimeout` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

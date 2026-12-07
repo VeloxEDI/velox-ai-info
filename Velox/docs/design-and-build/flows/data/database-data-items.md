@@ -41,3 +41,7 @@ This boundary does not roll back files, commands, remote APIs or already registe
 7. Verify commit/rollback in the database and inspect the Flow log.
 
 Do not put credentials in criteria values. Before changing a shared Definition or Connection, use [Check Usage](../../../administer-velox/modules-and-folders/index.md) and retest all dependent Flows.
+
+## Additional AI Info
+
+Trace the Flow data item to its Definition, then to the connection and database selected in the target environment. For a question about a stored row, distinguish a row visible in the working dataset from one seen through an independent database read after the Flow completed.

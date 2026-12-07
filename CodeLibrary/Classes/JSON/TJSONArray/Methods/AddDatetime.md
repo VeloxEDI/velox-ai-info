@@ -46,4 +46,8 @@ The returned string node is owned by the array and becomes invalid when its entr
 
 - [RFC 3339: Date and time on the Internet](https://www.rfc-editor.org/rfc/rfc3339)
 
+### Additional AI Info
+
+Resolve `AddDatetime` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddDatetime` on `TJSONText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

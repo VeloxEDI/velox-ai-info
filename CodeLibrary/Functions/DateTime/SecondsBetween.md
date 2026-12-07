@@ -80,4 +80,8 @@ Each value passes through `DateTimeToMilliseconds`, which uses `DateTimeToTimeSt
 - [`SecondSpan`](SecondSpan.md) returns a fractional raw span.
 - [`MilliSecondsBetween`](MilliSecondsBetween.md) retains millisecond resolution.
 
+### Additional AI Info
+
+For a partial unit, compare `SecondsBetween` with [SecondSpan](SecondSpan.md) before mapping the result. Check a pair of timestamps less than one unit apart.
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ Velox treats the signed value as its 64-bit ordinal bit pattern and formats it u
 - [`BinToHex`](BinToHex.md) invokes this formatting rule for each Variant-array element with a minimum width of two.
 - [`IntToStr`](IntToStr.md) returns decimal rather than hexadecimal text.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `IntToHex`. Zero has a natural representation of `0`; a larger positive width adds leading zeroes.
+
 <small>Created 2026-07-15</small>

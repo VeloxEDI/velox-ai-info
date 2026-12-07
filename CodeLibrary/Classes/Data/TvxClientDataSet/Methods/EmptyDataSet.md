@@ -51,4 +51,8 @@ The reset removes the current record store and its prior pending change history.
 
 No provider ApplyUpdates, SQL DELETE or transaction commit is performed here. An external database remains unchanged unless the owning workflow performs a separate supported persistence operation.
 
+### Additional AI Info
+
+Use `DATA1.EmptyDataSet` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

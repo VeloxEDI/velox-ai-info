@@ -112,4 +112,8 @@ The fixed internal format templates and matching single string arguments do not 
 - [`RaiseException`](RaiseException.md) creates an explicit type/parameter pair.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) explains the handler in which current exception state is available.
 
+### Additional AI Info
+
+For a worked use of `ExceptionToString` inside another operation, see the example for [OleCheck](../COM/OleCheck.md).
+
 <small>Created 2026-07-15</small>

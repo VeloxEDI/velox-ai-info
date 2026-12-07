@@ -43,4 +43,8 @@ Moves by a signed offset from the current client record and deletes the record a
 
 If the requested move crosses BOF/EOF, `MoveBy` can stop at a boundary and the method still deletes the boundary record actually reached. Navigation first resolves a pending edit through browse-mode rules. Deletion changes the client dataset; it does not generate database `DELETE` SQL here.
 
+### Additional AI Info
+
+Use `View.Delete` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

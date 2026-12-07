@@ -66,4 +66,8 @@ Both can represent these ordinal values, but storage and string encoding differ.
 - [ReportBuilder: Manual Encode 128](https://rbwiki.digital-metaphors.com/rcl/barcode/manual-encode-128/)
 - [GS1 General Specifications, release 26.0](https://ref.gs1.org/standards/genspecs/26.0.0/)
 
+### Additional AI Info
+
+When choosing a companion entry for `StartGS1128A`, consider [StartGS1128B](StartGS1128B.md) — returns ReportBuilder's Code 128 start-set B character followed by its FNC1 character.
+
 <small>Created 2026-07-15</small>

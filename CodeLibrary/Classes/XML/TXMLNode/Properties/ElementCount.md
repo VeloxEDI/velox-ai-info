@@ -53,4 +53,8 @@ The property has no side effect and returns no owned object.
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - native `TsdElement` filtering implementation.
 - [W3C XML element structure](https://www.w3.org/TR/xml/#sec-starttags) - ordinary XML elements and content.
 
+### Additional AI Info
+
+Read `TXMLNode.ElementCount` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

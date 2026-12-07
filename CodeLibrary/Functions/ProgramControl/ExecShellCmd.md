@@ -76,4 +76,8 @@ This function is most predictable in interactive Designer use. A Velox service n
 
 - [Microsoft Learn: `ShellExecuteW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecutew)
 
+### Additional AI Info
+
+Use distinguishable sample values for `aCommand`, `aParams` when checking `ExecShellCmd`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

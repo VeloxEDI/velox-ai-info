@@ -70,4 +70,8 @@ Its implementation is `Result := DayOf(AValue)`, which in turn calls `DecodeDate
 - [`DayOfTheYear`](DayOfTheYear.md) counts from 1 January.
 - [`DecodeDayOfWeekInMonth`](DecodeDayOfWeekInMonth.md) returns which occurrence of a weekday this date is.
 
+### Additional AI Info
+
+Before mapping `DayOfTheMonth`, establish which period the receiver counts from. Compare [DayOf](DayOf.md) with this entry using a timestamp just after a month boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

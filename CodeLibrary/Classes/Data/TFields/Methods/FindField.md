@@ -56,4 +56,8 @@ Always test the result before dereferencing it. A nil result means only that the
 
 The returned object follows cursor navigation and belongs to the schema. A close/schema rebuild/destruction can invalidate it. Re-run lookup after lifecycle changes rather than caching references across them.
 
+### Additional AI Info
+
+Resolve `FindField` on `TFields` before selecting the arguments and return type. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

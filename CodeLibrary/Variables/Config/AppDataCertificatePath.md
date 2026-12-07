@@ -41,5 +41,9 @@ Reading this value can therefore touch the filesystem and attempt to create dire
 
 Do not put private keys directly in this parent merely because its name mentions certificates; use [`AppDataPrivateCertPath`](AppDataPrivateCertPath.md) and apply operating-system permissions appropriate to secrets.
 
+### Additional AI Info
+
+Resolve `AppDataCertificatePath` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

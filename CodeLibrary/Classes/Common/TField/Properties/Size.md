@@ -45,4 +45,8 @@ The base getter returns `FSize`. The setter calls `CheckInactive`, calls virtual
 
 The value is not [`DataSize`](DataSize.md), which reports native buffer bytes, and not [`DisplayWidth`](DisplayWidth.md). A value acceptable to the class can still disagree with provider/database metadata and fail when the dataset opens or persists data.
 
+### Additional AI Info
+
+Bind `Size` to the `TField` instance used by the surrounding operation. The Code Library also has `Size` on `TBits`, `TStream`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

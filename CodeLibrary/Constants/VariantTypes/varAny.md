@@ -44,4 +44,8 @@ Velox registers the numeric constant because it imports standard Variant codes. 
 
 Inspection performs no I/O. Copying or destroying an actual `varAny` value can invoke host callbacks and change reference counts; concurrent use is safe only under that provider's contract.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varAny`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

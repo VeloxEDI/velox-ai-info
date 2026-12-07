@@ -44,4 +44,8 @@ Only `fetNone`, `fetRead` and `fetWrite` match their event labels. Other [TvxFil
 
 When a saved Test log is deleted, Velox can also delete files recorded as writes. Record only files created for that test as `fetWrite`. The flow log settings determine whether Velox saves the log.
 
+### Additional AI Info
+
+When choosing a companion entry for `LogFileEvent`, consider [LogFileRead](LogFileRead.md) — queues a Read file-audit record for a path in the current flow log without opening or verifying the file.
+
 <small>Created 2026-07-15</small>

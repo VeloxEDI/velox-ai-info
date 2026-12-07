@@ -83,3 +83,7 @@ Velox records the token found where a name was required. The true cause may be a
 - `Unknown identifier` — a valid name that cannot be resolved.
 - `Duplicate identifier` — a name already declared in the relevant scope.
 - `Colon (':') expected` — the separator after declaration names.
+
+## Additional AI Info
+
+When diagnosing `Identifier expected`, start at the first reported location. Identify which construct owns the reported position. Compile again in the original event to see which later messages remain.

@@ -57,4 +57,8 @@ The native `OwnsObjects` and `UseLocale` controls are not exposed by the current
 
 Later allocation and event failures propagate from the operation that triggers them.
 
+### Additional AI Info
+
+Use the constructor declared for `TStringList` when the script needs its own instance. For event-local text work, the List helper supplies a TStringList. Clear it at the start of a new collection and leave its lifetime to the owning script.
+
 <small>Created 2026-07-15</small>

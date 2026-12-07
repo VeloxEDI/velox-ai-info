@@ -55,4 +55,8 @@ Setting true directly stores the value and also clears `DoMoveToAudit`; setting 
 - [`ProcessTransportDir`](../Methods/ProcessTransportDir.md) — staging destination.
 - [`RecordFileForTransport`](../Methods/RecordFileForTransport.md) — separate outbound registration.
 
+### Additional AI Info
+
+Use `FileCon.DoMoveToTransport` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

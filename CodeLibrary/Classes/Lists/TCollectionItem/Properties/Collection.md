@@ -47,4 +47,8 @@ Retained indexes and collection enumerations can become invalid.
 
 Real host-owned descendants should normally remain with their supplied owner.
 
+### Additional AI Info
+
+Bind `Collection` to the `TCollectionItem` instance used by the surrounding operation. Capture the starting value and read the same member after the change.
+
 <small>Created 2026-07-15</small>

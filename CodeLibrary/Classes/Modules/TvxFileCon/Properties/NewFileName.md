@@ -55,4 +55,8 @@ The native action file-router uses a separate `GetNewFileName` helper that retur
 - [`CopyFile`](../Methods/CopyFile.md), [`CopyFileFrom`](../Methods/CopyFileFrom.md) and [`MoveFile`](../Methods/MoveFile.md) — precedence/consumption/failure contracts.
 - [`ProcessFileName`](../Methods/ProcessFileName.md) — different safe/counter/data-aware pipeline.
 
+### Additional AI Info
+
+Use `FileCon.NewFileName` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

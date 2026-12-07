@@ -67,4 +67,8 @@ Reports whether two encoded date/time values are no more than `ASeconds` complet
 - [`WithinPastMilliSeconds`](WithinPastMilliSeconds.md) — compares at encoded millisecond resolution.
 - [`WithinPastMinutes`](WithinPastMinutes.md) — floors the distance to complete minutes.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastSeconds`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

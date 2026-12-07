@@ -43,4 +43,8 @@ When a physical name is returned, it calls `FieldByName` and casts the live nati
 
 Alias mapping can differ from `SQLFieldName`/physical field name and can change with DataView configuration.
 
+### Additional AI Info
+
+Read `TdaQueryDataView.Fields` from the current object. If a script needs to change it, trace the operation that produces the value. The Code Library also has `Fields` on `TFields`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

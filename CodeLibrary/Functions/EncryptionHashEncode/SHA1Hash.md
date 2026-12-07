@@ -76,4 +76,8 @@ The Velox wrapper initialises an empty result and exits when `Input = ''`. Velox
 - [`HashString`](HashString.md) returns a SHA-384 text fingerprint.
 - [`HMACSHA256`](HMACSHA256.md) calculates a keyed SHA-256 MAC.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `SHA1Hash`. Empty input returns `''` because Velox bypasses the terminal. That differs from normal SHA-1 of an empty byte sequence.
+
 <small>Created 2026-07-15</small>

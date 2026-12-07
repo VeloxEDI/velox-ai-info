@@ -71,4 +71,8 @@ An empty assignment is not a safe clear: the routine returns a platform delimite
 - [`FileDir`](FileDir.md) — controls simple standard-path relocation.
 - [`CurrentFileName`](CurrentFileName.md) — source path used by finalisation.
 
+### Additional AI Info
+
+Use `FileCon.ErrorDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

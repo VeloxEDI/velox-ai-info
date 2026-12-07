@@ -54,4 +54,8 @@ This key signs OAuth assertions. Configure HTTPS trust separately for the token 
 - [Oracle NetSuite OAuth 2.0 client-credentials flow](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_162730264820.html)
 - [Oracle NetSuite example for creating and exchanging the signed JWT](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0907012935.html)
 
+### Additional AI Info
+
+Use `Http.Certificate` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

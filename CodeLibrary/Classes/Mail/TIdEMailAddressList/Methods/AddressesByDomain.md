@@ -62,4 +62,8 @@ It did not execute SMTP or runtime mail code.
 
 - [Indy upstream: `TIdEMailAddressList.AddressesByDomain`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - clear-first filtering and Text-copy implementation.
 
+### Additional AI Info
+
+Generate `TIdEMailAddressList.AddressesByDomain` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use [TIdEMailAddressList](../../TIdEMailAddressList.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

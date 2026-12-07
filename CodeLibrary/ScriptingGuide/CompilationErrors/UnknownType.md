@@ -75,3 +75,7 @@ Current Velox registrations remain authoritative.
 - `Unknown identifier` - a value, routine, member or other name cannot be resolved.
 - `Type mismatch` - known types are incompatible.
 - `Identifier expected` - the declaration does not contain a valid name token.
+
+## Additional AI Info
+
+Look up the type in the installed Code Library before declaring a replacement. Check for a missing local type declaration earlier in the same script.

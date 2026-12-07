@@ -52,4 +52,8 @@ The reviewed product uses the Windows implementation. Performance-counter failur
 - [`RandomInt`](RandomInt.md) consumes the same state with biased rounding.
 - [`RandomizeSeed`](RandomizeSeed.md) directly sets a repeatable signed 32-bit seed, subject to shared-state interference.
 
+### Additional AI Info
+
+When choosing a companion entry for `Randomize`, consider [Random](Random.md) — random advances Velox's shared across the Velox process linear-congruential generator and returns an Extended value in [0,1).
+
 <small>Created 2026-07-15</small>

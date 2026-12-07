@@ -94,4 +94,8 @@ Many Win32 failures are collapsed into `False` or a silent per-file skip; `GetLa
 - [Library of Congress: ZIP File Format (PKWARE)](https://www.loc.gov/preservation/digital/formats/fdd/fdd000354.shtml)
 - [Microsoft `CreateFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) - documents the `CREATE_ALWAYS` truncation semantics used for the destination.
 
+### Additional AI Info
+
+When choosing a companion entry for `Zip`, consider [GZipCompressFile](GZipCompressFile.md) — reads a file and returns its contents as gzip-compressed bytes.
+
 <small>Created 2026-07-15</small>

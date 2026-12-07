@@ -39,3 +39,7 @@ Do not call one instance concurrently.
 
 - [NIST SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final) defines CBC as a confidentiality mode; the Velox format and absence of an authentication tag are implementation-specific.
 - [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) defines SHA-384 and the other Secure Hash Standard algorithms.
+
+## Additional AI Info
+
+For digest comparison, match the algorithm and the bytes actually read. If the source was text, record its encoding. Compare the resulting digest in the format expected by the receiving system.

@@ -89,4 +89,8 @@ The table is normally small enough for diagnostics, but avoid using this functio
 - [`ExceptionParam`](ExceptionParam.md) returns the saved parameter text.
 - [`try..except`](../../ScriptingGuide/Statements/tryexcept.md) describes the handler-frame lifecycle.
 
+### Additional AI Info
+
+When binding `ExceptionProc` to a destination, preserve its `Cardinal` type until the final assignment. Check the destination field’s type before introducing a conversion.
+
 <small>Created 2026-07-15</small>

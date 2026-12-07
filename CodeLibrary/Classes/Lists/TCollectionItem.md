@@ -50,4 +50,8 @@ The base display name is the runtime class name. Assigning it on the base class 
 
 Collection operations are mutable, synchronous and unsynchronised. Looking up `Index` searches the collection linearly; reordering/removal also shifts array elements. Do not cache indexes across edits, retain an item after owner destruction, or share collection state across concurrent Velox flows.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TCollectionItem` value, check the declarations for [TIdMessagePart](../Mail/TIdMessagePart.md), [TIdEMailAddressItem](../Mail/TIdEMailAddressItem.md).
+
 <small>Created 2026-07-15</small>

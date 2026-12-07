@@ -53,4 +53,8 @@ The current Velox API Service executes inbound GET at a matched endpoint and `Tv
 - [RFC 9110 GET](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.1).
 - [RFC 9110 safe methods](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1).
 
+### Additional AI Info
+
+Choose `hmGet` by the meaning of its [TvxHTTPMethod](../../Types/Enumerations/TvxHTTPMethod.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxAPIRequest.HTTPMethod](../../Classes/HTTP/TvxAPIRequest/Properties/HTTPMethod.md).
+
 <small>Created 2026-07-15</small>

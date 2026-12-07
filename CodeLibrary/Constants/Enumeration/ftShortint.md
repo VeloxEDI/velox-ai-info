@@ -37,4 +37,8 @@ end;
 
 Check range before assignment and preserve Null separately. Database/provider support may expose a wider physical type while the field enforces this logical domain; do not depend on wraparound.
 
+### Additional AI Info
+
+When generating a field definition, select `ftShortint` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

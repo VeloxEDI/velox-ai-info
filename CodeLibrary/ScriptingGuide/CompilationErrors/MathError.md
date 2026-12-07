@@ -52,3 +52,7 @@ Choose limits from the actual business domain rather than treating this sample v
 - `Divide by Zero` - the two zero-divisor exception paths handled before `EMathError`.
 - `Internal error` - unexpected non-mathematical exceptions during constant folding.
 - `Arithmetic (Math)` - Velox numeric operators and result-type quirks.
+
+## Additional AI Info
+
+When diagnosing `Math Error`, start at the first reported location. Inspect constant arithmetic near the reported position, including constants hidden by aliases and parentheses. Compile again in the original event to see which later messages remain.

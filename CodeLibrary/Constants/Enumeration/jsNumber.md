@@ -64,4 +64,8 @@ A newly constructed numeric object is non-null zero. `Clear` marks it null witho
 
 - [RFC 8259 numbers](https://www.rfc-editor.org/rfc/rfc8259#section-6).
 
+### Additional AI Info
+
+Choose `jsNumber` by the meaning of its [TJSONValueType](../../Types/Enumerations/TJSONValueType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TJSONValue.ValueType](../../Classes/JSON/TJSONValue/Properties/ValueType.md).
+
 <small>Created 2026-07-15</small>

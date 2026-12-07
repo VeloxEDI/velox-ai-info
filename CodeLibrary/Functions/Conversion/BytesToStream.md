@@ -83,4 +83,8 @@ Mutates the supplied stream object. No file, dataset or Velox configuration is a
 - [`HexToBin`](HexToBin.md) allocates and returns a memory stream from hexadecimal text.
 - [`Base64DecodeBytes`](../EncryptionHashEncode/Base64DecodeBytes.md) creates bytes from Base64 text.
 
+### Additional AI Info
+
+Pass writable script variables for `aStream` (`TMemoryStream`) when calling `BytesToStream`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

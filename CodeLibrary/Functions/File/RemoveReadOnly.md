@@ -87,4 +87,8 @@ Can replace the target's supported Windows attribute set with `FILE_ATTRIBUTE_NO
 - [Microsoft `SetFileAttributesW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileattributesw) - exact operating-system terminal.
 - [Microsoft file attribute constants](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants) - defines `FILE_ATTRIBUTE_NORMAL` and its standalone requirement.
 
+### Additional AI Info
+
+When choosing a companion entry for `RemoveReadOnly`, consider [FileIsReadOnly](FileIsReadOnly.md) — reports the read-only attribute of the first file-system entry matching a path or wildcard mask.
+
 <small>Created 2026-07-15</small>

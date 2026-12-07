@@ -91,4 +91,8 @@ The intended result is an `EConvertError`. Decoding an unsuitable base value can
 - [`IsValidDateTime`](IsValidDateTime.md) validates date/time fields without raising.
 - [`InvalidDateDayError`](InvalidDateDayError.md) and [`InvalidDateWeekError`](InvalidDateWeekError.md) build more specialised DateUtils conversion errors.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AYear`, `AMonth`, `ADay`, `AHour`, `AMinute`, `ASecond`, `AMilliSecond` when checking `InvalidDateTimeError`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

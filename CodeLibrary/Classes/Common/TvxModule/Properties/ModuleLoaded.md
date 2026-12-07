@@ -60,4 +60,8 @@ The script setter changes only `FModuleLoaded`.
 - [`Active`](Active.md) is the separate enabled flag.
 - [`FileCon`](../../TvxDataDef/Properties/FileCon.md) is an example where a non-nil object can still be unloaded.
 
+### Additional AI Info
+
+Use `Data.ModuleLoaded` with the `TvxModule` receiver illustrated here. The example obtains `Data` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

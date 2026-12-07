@@ -45,4 +45,8 @@ The tag contains no timezone, UTC offset, calendar-format text, precision guaran
 
 [`VarAsType`](../../Functions/Variant/VarAsType.md) can request this representation and may raise for invalid or out-of-range input. [`VarType`](../../Functions/Variant/VarType.md) only reports the raw tag; mask away array/reference flags before a base-type comparison.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varDate`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

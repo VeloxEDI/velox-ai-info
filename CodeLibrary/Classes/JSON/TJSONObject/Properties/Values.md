@@ -50,4 +50,8 @@ Names are later serialized without escaping. Validate `aName` before using this 
 
 - [RFC 8259 section 4: Objects and name uniqueness](https://www.rfc-editor.org/rfc/rfc8259#section-4)
 
+### Additional AI Info
+
+Read `TJSONObject.Values` from the current object. If a script needs to change it, trace the operation that produces the value. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+
 <small>Created 2026-07-20</small>

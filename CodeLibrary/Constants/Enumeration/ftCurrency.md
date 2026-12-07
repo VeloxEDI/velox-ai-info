@@ -37,4 +37,8 @@ end;
 
 It provides exact four-decimal arithmetic within range, but does not carry an ISO currency code. Values with more than four fractional digits require an explicit rounding rule; wider precision requires formatted BCD/provider decimal handling. Avoid routing amounts through binary Float or locale-formatted text.
 
+### Additional AI Info
+
+When generating a field definition, select `ftCurrency` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

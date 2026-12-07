@@ -112,4 +112,8 @@ Use one client per concurrent script. Headers, cookies, authentication settings,
 - [RFC 9110 section 15: Status Codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)
 
+### Additional AI Info
+
+For an outbound call, configure the Http client before sending and read the response for that call before issuing another request. To find where a script receives or passes a `TvxHTTP` value, check the declarations for [Http](../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ If already in edit/insert state, the method does nothing. If the active buffer h
 
 [`Modified`](../Properties/Modified.md) reports whether the current edit buffer changed. [`Post`](Post.md) accepts and [`Cancel`](Cancel.md) abandons it.
 
+### Additional AI Info
+
+Use `Data.Edit` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

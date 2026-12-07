@@ -81,4 +81,8 @@ The function does not mutate `X`, though the argument expression itself is evalu
 - [`High`](High.md) returns the corresponding upper index/type boundary.
 - [`MinIntValue`](MinIntValue.md) examines actual elements rather than a type minimum.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `Low`. An empty dynamic array has `Low=0` and `High=-1`; an empty string has `Low=1` and `High=0`. A loop guarded only by `Low` is therefore unsafe for empties.
+
 <small>Created 2026-07-15</small>

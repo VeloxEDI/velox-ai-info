@@ -81,4 +81,8 @@ Coordinate writers and impose an input-size limit where files are not already go
 - [`LoadFileToBytes`](LoadFileToBytes.md) avoids text interpretation.
 - [`StreamToString`](../Conversion/StreamToString.md) has similar BOM handling but a different no-BOM fallback.
 
+### Additional AI Info
+
+For a worked use of `LoadFileToString` inside another operation, see the example for [LogFileEvent](../Logging/LogFileEvent.md).
+
 <small>Created 2026-07-15</small>

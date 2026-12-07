@@ -44,4 +44,8 @@ The setter calls `StringToGUID(Value)` and assigns the result through `FID`.
 
 Assignment changes the live object only and bypasses cache, relationship and database identity-management workflows. The value is not a friendly module name.
 
+### Additional AI Info
+
+Use `Module.FIDS` with the `TvxModule` receiver illustrated here. The example obtains `Module` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

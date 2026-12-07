@@ -47,3 +47,7 @@ Testing `VarType(Value) = varByte` rejects a byte array because its raw code als
 - Variant arrays can have non-zero and multidimensional bounds. Inspect bounds rather than assuming a zero-based one-dimensional list.
 - Interface and managed-string Variants participate in reference counting. Assignment and clearing can execute lifetime management; `varDispatch` member access can invoke arbitrary provider code.
 - Raw codes are runtime representation details. Do not persist them as business type identifiers or use them in place of dataset [`TFieldType`](../Types/Enumerations/TFieldType.md).
+
+## Additional AI Info
+
+Inspect a Variant using VarType. Separate the base type from array and by-reference flags before selecting a conversion. Use the VarIsNull and VarIsEmpty predicates when the question is about a missing value.

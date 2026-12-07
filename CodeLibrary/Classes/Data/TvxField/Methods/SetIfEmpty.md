@@ -39,4 +39,8 @@ If the condition is false, it is a no-op and does not evaluate a different fallb
 
 Use [`SetIfNull`](SetIfNull.md) when only Variant Null/Empty/Clear should qualify, or [`SetIfZero`](SetIfZero.md) for Velox's numeric/date zero sentinel rule.
 
+### Additional AI Info
+
+Use `Field.SetIfEmpty` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
+
 <small>Created 2026-07-15</small>

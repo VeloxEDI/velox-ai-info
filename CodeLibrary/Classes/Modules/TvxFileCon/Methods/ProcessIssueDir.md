@@ -50,4 +50,8 @@ Native audit routing selects this directory when the log status type is issue. T
 - [`ProcessAuditDir`](ProcessAuditDir.md), [`ProcessDuplicateDir`](ProcessDuplicateDir.md) and [`ProcessErrorDir`](ProcessErrorDir.md) — other outcome destinations.
 - [`TvxFileCon`](../../TvxFileCon.md) — routing/lifetime model.
 
+### Additional AI Info
+
+Use `FileCon.ProcessIssueDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

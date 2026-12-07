@@ -99,4 +99,8 @@ In particular, the name does not promise that every Variant can safely become te
 - [`IfNull`](IfNull.md) returns the selected Variant rather than text.
 - [`IfEmpty`](IfEmpty.md) selects by the first value's exact `VarToStr` result.
 
+### Additional AI Info
+
+Use distinguishable sample values for `v1`, `v2` when checking `Coalesce`. They share the `variant` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

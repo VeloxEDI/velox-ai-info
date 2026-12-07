@@ -51,4 +51,8 @@ The method does not check schema validity or require a nonempty legal root in th
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream file-save implementation lineage.
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - serialized XML document requirements.
 
+### Additional AI Info
+
+Use `SampleXml.SaveToFile` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
+
 <small>Created 2026-07-15</small>

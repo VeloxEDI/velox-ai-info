@@ -36,4 +36,8 @@ Changing Code does not re-key/reorder an owning list and can create duplicate or
 
 Do not casually rename list/group-owned variables. Use owner configuration/lifecycle operations where available, and treat Code plus Value reads as separate non-atomic snapshots.
 
+### Additional AI Info
+
+Bind `Code` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `Code` on `TvxMappingItem`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

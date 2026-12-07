@@ -58,4 +58,8 @@ During instance binding, Velox calls `SetVarToInstance('Map', TvxCustomMapItem(M
 - [`Action`](Action.md) and [`Flow`](Flow.md) expose the action that owns the current execution.
 - [`Source`](Source.md) and [`Dest`](Dest.md) expose the surrounding data definitions.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `Map`. When assigned, it is the underlying map shared by the current map item, not a copy of configuration.
+
 <small>Created 2026-07-15</small>

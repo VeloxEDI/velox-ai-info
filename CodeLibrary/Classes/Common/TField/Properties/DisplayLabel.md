@@ -43,4 +43,8 @@ The getter returns `DisplayName`: an explicit stored label when non-empty, other
 
 The property affects diagnostic wording too: native field conversion and required-value errors commonly insert `DisplayName` into their messages. It does not change serialization keys, SQL names or `FieldByName` lookup.
 
+### Additional AI Info
+
+Bind `DisplayLabel` to the `TField` instance used by the surrounding operation. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

@@ -60,4 +60,8 @@ The acquired access token is assigned to an HTTP bearer authentication object. T
 
 - [RFC 6749: OAuth 2.0 Authorization Framework](https://www.rfc-editor.org/rfc/rfc6749) - grant, endpoint and token-response contracts.
 
+### Additional AI Info
+
+Choose `fatCustomOAuth` by the meaning of its [TvxAuthType](../../Types/Enumerations/TvxAuthType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md).
+
 <small>Created 2026-07-15</small>

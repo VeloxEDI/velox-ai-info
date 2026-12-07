@@ -65,4 +65,8 @@ Unsupported raw values can fail in `DecodeTime`; no handler is present.
 - [`HourOf`](HourOf.md) is the exact terminal alias target.
 - [`HourOfTheMonth`](HourOfTheMonth.md) adds complete prior days in the month.
 
+### Additional AI Info
+
+Before mapping `HourOfTheDay`, establish which period the receiver counts from. Compare [HourOf](HourOf.md) with this entry using a timestamp just after a day boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

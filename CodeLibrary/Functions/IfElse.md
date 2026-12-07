@@ -46,3 +46,7 @@ end;
 ```
 
 See [Testing values](../ScriptingGuide/TestingValues.md) for the differences among Variant states and safe guard patterns.
+
+## Additional AI Info
+
+Try Null, empty text, whitespace and a valid zero before choosing a fallback function. Check both the selected value and its type. Some helpers convert the fallback to text.

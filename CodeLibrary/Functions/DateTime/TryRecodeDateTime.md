@@ -86,4 +86,8 @@ May write a complete or partial value to `AResult`; no external state changes.
 - [`RecodeDate`](RecodeDate.md) changes only date fields and raises on failure.
 - [`TryEncodeDateTime`](TryEncodeDateTime.md) supplies the final encoding semantics.
 
+### Additional AI Info
+
+Branch on the Boolean from `TryRecodeDateTime` before using the output variable. Compare the failure contract with [RecodeDateTime](RecodeDateTime.md) when choosing how invalid input should be handled.
+
 <small>Created 2026-07-15</small>

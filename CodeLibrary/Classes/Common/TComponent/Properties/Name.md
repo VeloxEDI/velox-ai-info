@@ -67,4 +67,8 @@ Writing can mutate owner lookup caches and native references. It does not rename
 - [`FindComponent`](../Methods/FindComponent.md) performs the immediate case-insensitive lookup.
 - [`Owner`](Owner.md) defines uniqueness scope.
 
+### Additional AI Info
+
+Bind `Name` to the `TComponent` instance used by the surrounding operation. The Code Library also has `Name` on `TIdEMailAddressItem`, `TIdMessagePart`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

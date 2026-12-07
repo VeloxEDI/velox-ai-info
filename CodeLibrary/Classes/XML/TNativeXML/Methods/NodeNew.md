@@ -54,4 +54,8 @@ If Name assignment raises, the factory has no exception cleanup around the newly
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream node factory and ownership implementation lineage.
 - [W3C XML names](https://www.w3.org/TR/xml/#NT-Name) - XML Name grammar.
 
+### Additional AI Info
+
+Use `SampleXml.NodeNew` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
+
 <small>Created 2026-07-15</small>

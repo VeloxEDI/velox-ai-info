@@ -60,3 +60,7 @@ Each event has its own scripter and owner-level compiled flag. The first use aft
 - **Map processing flow** — the complete record, field and detail call sequence.
 - **Testing values** — safe handling of mutable Variant parameters.
 - **Datasets** — linked views and current-record state.
+
+## Additional AI Info
+
+Name the destination view, field and event before interpreting Value. Field mapping returns field data. Record mapping can use a Boolean to decide whether to keep a record.

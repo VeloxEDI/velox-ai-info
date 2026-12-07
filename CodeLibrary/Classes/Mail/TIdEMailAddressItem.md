@@ -70,4 +70,8 @@ Impose sensible length limits before accepting external header data.
 - [Indy upstream: `IdEMailAddress.pas`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdEMailAddress.pas) - implementation source for the item parser and formatter used by Velox.
 - [RFC 5322 section 3.4: Address Specification](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4) - normative mailbox/address-list syntax; the Indy parser is deliberately more permissive in places.
 
+### Additional AI Info
+
+To find where a script receives or passes a `TIdEMailAddressItem` value, check the declarations for [TIdEMailAddressList.Add](TIdEMailAddressList/Methods/Add.md), [TIdMessage.From](TIdMessage/Properties/From.md).
+
 <small>Created 2026-07-15</small>

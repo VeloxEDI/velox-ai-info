@@ -75,4 +75,8 @@ The function first appends `/` if `S[Length(S)] <> '/'`.
 - [`EnsureWebPathDelimiter`](EnsureWebPathDelimiter.md) converts internal backslashes before using these boundary rules.
 - [`IncludeCorrectPathDelimeter`](IncludeCorrectPathDelimeter.md) selects web or Windows trailing style but does not add a leading delimiter.
 
+### Additional AI Info
+
+When choosing a companion entry for `IncludeWebPathDelimeter`, consider [EnsureWebPathDelimiter](EnsureWebPathDelimiter.md) — converts backslashes to forward slashes and ensures leading and trailing web delimiters.
+
 <small>Created 2026-07-15</small>

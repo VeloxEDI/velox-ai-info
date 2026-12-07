@@ -41,4 +41,8 @@ Use opaque byte or stream operations unless the column contract defines a payloa
 
 When moving values across providers, preserve Null separately from a zero-length LOB and verify whether a live locator remains valid after scrolling, closing or committing. Do not retain the ordinal as an external database type code.
 
+### Additional AI Info
+
+When generating a field definition, select `ftOraBlob` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

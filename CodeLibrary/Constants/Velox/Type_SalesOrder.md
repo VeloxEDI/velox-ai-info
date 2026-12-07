@@ -88,4 +88,8 @@ Customer/supplier and sales/purchase naming expresses Velox's transaction vocabu
 - [`GetOrderTypeNumForInvoiceType`](../../Functions/Velox/GetOrderTypeNumForInvoiceType.md) and [`GetOrderTypeForInvoiceType`](../../Functions/Velox/GetOrderTypeForInvoiceType.md) bridge supported invoice tokens.
 - [`GetOrderTypeNumForASNType`](../../Functions/Velox/GetOrderTypeNumForASNType.md) and [`GetOrderTypeForASNType`](../../Functions/Velox/GetOrderTypeForASNType.md) bridge supported ASN tokens.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use `Type_SalesOrder` for the numeric key and [Type_SalesOrder_String](Type_SalesOrder_String.md) for the text value. Match the field to `Order_Type.Num; Order_Hdr.TypeNum`.
+
 <small>Created 2026-07-15</small>

@@ -35,4 +35,8 @@ The setter uses `Copy(Input, 2, Length(Input)-3)`, unescapes doubled apostrophes
 
 Avoid the setter and do not treat the getter as parameter binding. Trimming can also be semantically significant for fixed business identifiers.
 
+### Additional AI Info
+
+Bind `AsSQLTrim` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsSQLTrim` on `TJSONValue`, `TvxField`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

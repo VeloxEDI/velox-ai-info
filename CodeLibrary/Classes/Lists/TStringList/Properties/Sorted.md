@@ -64,4 +64,8 @@ Order uses [`CaseSensitive`](CaseSensitive.md) and hidden locale-aware compariso
 
 Enabling sorting is O(n log n) on average. All state and callbacks are unsynchronised.
 
+### Additional AI Info
+
+For a list that receives entries over time, set this property before adding a deliberately out-of-order pair. Check the order again after a third insertion to distinguish maintained ordering from a one-time sort.
+
 <small>Created 2026-07-15</small>

@@ -63,3 +63,7 @@ Attributes use the same punctuation but have a separate `Attributes not closed` 
 - `Opening square bracket ('[') expected` — constructs that require an opening bracket.
 - `Arrays` — registered and script-declared array types.
 - `Sets` — set values and membership operations.
+
+## Additional AI Info
+
+When diagnosing `Closing square bracket (']') expected`, start at the first reported location. Find the closest unmatched `[` before the reported location. Compile again in the original event to see which later messages remain.

@@ -41,5 +41,9 @@ It delegates to `GetAppDataPath('Config\')`, which concatenates the cached [`App
 
 A Manager installation can use a shared `Connections.json` catalogue outside it. The catalogue resolver checks the shared Manager location first and falls back to `Config\Connections.json` when the shared file is absent. Use [UserDataConfigPath](UserDataConfigPath.md) for per-user Designer state.
 
+### Additional AI Info
+
+Resolve `AppDataConfigPath` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

@@ -55,4 +55,8 @@ Treat the password as a secret held in memory. Use the deployment’s credential
 - [RFC 6749 section 4.3: Resource-owner password credentials](https://www.rfc-editor.org/rfc/rfc6749#section-4.3)
 - [RFC 9700 section 2.4: Resource-owner password credentials grant](https://www.rfc-editor.org/rfc/rfc9700#section-2.4)
 
+### Additional AI Info
+
+Use `Http.Password` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+
 <small>Created 2026-07-15</small>

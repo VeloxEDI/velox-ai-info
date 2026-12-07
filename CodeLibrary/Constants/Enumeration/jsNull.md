@@ -56,4 +56,8 @@ The parser accepts `null` case-insensitively, although RFC 8259 requires lowerca
 
 - [RFC 8259 values and null](https://www.rfc-editor.org/rfc/rfc8259#section-3).
 
+### Additional AI Info
+
+Choose `jsNull` by the meaning of its [TJSONValueType](../../Types/Enumerations/TJSONValueType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TJSONValue.ValueType](../../Classes/JSON/TJSONValue/Properties/ValueType.md).
+
 <small>Created 2026-07-15</small>

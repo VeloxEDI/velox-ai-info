@@ -53,4 +53,8 @@ Use `Node.Parent.NextSibling(Node)` for a normal attached child after nil checks
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - parent-pointer assignment and owning-list model.
 - [W3C XML Information Set](https://www.w3.org/TR/xml-infoset/) - parent/children relationships in an XML information set.
 
+### Additional AI Info
+
+Read `TXMLNode.Parent` from the current object. If a script needs to change it, trace the operation that produces the value. Use [TXMLNode](../../TXMLNode.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

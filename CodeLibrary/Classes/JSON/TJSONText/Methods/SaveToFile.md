@@ -52,4 +52,8 @@ The write is not atomic: it does not create a temporary file and rename it. A se
 
 - [RFC 8259 section 8.1: Character encoding](https://www.rfc-editor.org/rfc/rfc8259#section-8.1)
 
+### Additional AI Info
+
+Generate `TJSONText.SaveToFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `SaveToFile` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

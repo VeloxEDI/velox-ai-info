@@ -82,4 +82,8 @@ Changes `M.Position`; does not modify or free the stream.
 - [`StreamToStringUTF16BE`](StreamToStringUTF16BE.md) selects the opposite byte order.
 - [`StreamToString`](StreamToString.md) recognises and removes a UTF-16 BOM.
 
+### Additional AI Info
+
+When choosing a companion entry for `StreamToStringUTF16`, consider [StreamToString](StreamToString.md) — reads an entire stream and decodes a recognised BOM, falling back to the system ANSI encoding.
+
 <small>Created 2026-07-15</small>

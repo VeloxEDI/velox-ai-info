@@ -59,3 +59,7 @@ Result := Copy(Value, 1, 3);  // Correct
 - `Opening parenthesis expected` — constructs that require `(`.
 - `Comma (',') expected` — separating call arguments and list items.
 - `Syntax error` — punctuation that does not fit any current construct.
+
+## Additional AI Info
+
+When diagnosing `Closing parenthesis expected`, start at the first reported location. Start at the reported token and scan left to the nearest unmatched `(`. Compile again in the original event to see which later messages remain.

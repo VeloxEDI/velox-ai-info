@@ -77,4 +77,8 @@ It returns fixed category metadata only and does not test refrigeration or live 
 
 - [`Temperature_Chilled`](./Temperature_Chilled.md) is the paired numeric identifier.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use [Temperature_Chilled](Temperature_Chilled.md) for the numeric key and `Temperature_Chilled_String` for the text value. Match the field to `Temperature.Num` / `Temperature.Description`.
+
 <small>Created 2026-07-15</small>

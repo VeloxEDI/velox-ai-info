@@ -83,4 +83,8 @@ The call only creates local formatting state and returns a new string.
 - [`vxFloatToStr`](vxFloatToStr.md) formats an `Extended` value with 15 significant digits.
 - [`FloatToStr`](FloatToStr.md) is registered to the same Velox floating formatter as `vxFloatToStr`.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `vxCurrToStr`. Zero is returned as `0`. An integral amount has no decimal separator; `125.5000` is represented as the locale equivalent of `125.5`.
+
 <small>Created 2026-07-15</small>

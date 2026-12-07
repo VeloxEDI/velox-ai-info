@@ -68,4 +68,8 @@ Any unhandled base type returns failure, which Velox Scripting reports as a call
 - [`Dec`](Dec.md) subtracts one using the corresponding runtime helper.
 - [`GetAndInc`](GetAndInc.md) returns a Variant's previous Integer value and then mutates it, also without atomicity.
 
+### Additional AI Info
+
+When choosing a companion entry for `Inc`, consider [Dec](Dec.md) — decrements a supported integer variable by exactly one through Velox scripting's synthetic var parameter.
+
 <small>Created 2026-07-15</small>

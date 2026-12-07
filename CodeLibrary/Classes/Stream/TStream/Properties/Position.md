@@ -48,4 +48,8 @@ Support is descendant-specific. Seekable file/memory streams accept normal nonne
 
 One stream has one shared cursor. Concurrent consumers or helper functions can change it unexpectedly. Save and restore only when the stream is seekable and both operations can be handled safely.
 
+### Additional AI Info
+
+Bind `Position` to the `TStream` instance used by the surrounding operation. Capture the starting value and read the same member after the change.
+
 <small>Created 2026-07-15</small>

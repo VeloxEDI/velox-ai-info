@@ -69,4 +69,8 @@ Positions and lengths are Velox string elements rather than user-perceived Unico
 
 `StuffString` returns a new string formed from the part of `AText` before `AStart`, followed by `ASubText`, followed by the part after the replaced range. `AStart` is one-based and `ALength` is the number of characters to replace.
 
+### Additional AI Info
+
+Use distinguishable sample values for `AStart`, `ALength` when checking `StuffString`. They share the `Cardinal` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

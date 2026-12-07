@@ -53,4 +53,8 @@ Changing to this member can still trigger receiver-specific configuration effect
 - [`fftExcelFile`](fftExcelFile.md) - the only current Excel selection for new work.
 - [`TvxFileType`](../../Types/Enumerations/TvxFileType.md) - complete engine and normalization contract.
 
+### Additional AI Info
+
+Choose `fftExcel` by the meaning of its [TvxFileType](../../Types/Enumerations/TvxFileType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxFileDef.FileType](../../Classes/Modules/TvxFileDef/Properties/FileType.md).
+
 <small>Created 2026-07-15</small>

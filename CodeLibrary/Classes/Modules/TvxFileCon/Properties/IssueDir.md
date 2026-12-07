@@ -66,4 +66,8 @@ Empty input is normalised to the platform delimiter by the helper. Treat an empt
 - [`DoMoveToAudit`](DoMoveToAudit.md) — shared audit-move latch.
 - [`AuditDir`](AuditDir.md) and [`DuplicateDir`](DuplicateDir.md) — other status destinations.
 
+### Additional AI Info
+
+Use `FileCon.IssueDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

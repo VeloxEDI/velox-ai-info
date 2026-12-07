@@ -49,4 +49,8 @@ Registry lookup uses Indy's global string-list-backed encoder registry.
 - [Indy upstream: `TIdMessageParts.SetAttachmentEncoding`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageParts.pas) - lookup-before-store setter and constructor default.
 - [Indy upstream: `TIdMessageEncoderList`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageCoder.pas) - encoder registry and `ByName` failure contract.
 
+### Additional AI Info
+
+Bind `AttachmentEncoding` to the `TIdMessageParts` instance used by the surrounding operation. The Code Library also has `AttachmentEncoding` on `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

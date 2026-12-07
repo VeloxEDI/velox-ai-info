@@ -54,4 +54,8 @@ The property returns a string copy and has no direct write/post/I/O side effect.
 
 - [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) defines the underlying 384-bit digest. RowHash lifetime and empty behavior are Velox/LockBox-specific.
 
+### Additional AI Info
+
+Use `Hash.RowHash` with the `TvxHash` receiver illustrated here. The example accesses it through [Hash](../../../../Variables/Helpers/Hash.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

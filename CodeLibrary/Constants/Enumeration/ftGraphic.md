@@ -41,4 +41,8 @@ Large images should be streamed; byte-array/string access materialises the paylo
 
 Use [`ftBlob`](ftBlob.md) for opaque binary content. The image manipulation functions are a separate future test-bed stream and were deliberately not exercised here.
 
+### Additional AI Info
+
+When generating a field definition, select `ftGraphic` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

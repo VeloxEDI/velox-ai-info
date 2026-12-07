@@ -68,4 +68,8 @@ When no recognized word occurs, only the first space-delimited token is parsed a
 - [Indy upstream: `TIdMessage`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - exact generation table, parse precedence and textual/numeric mapping.
 - [RFC 5322 section 3.6.8](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.8) - extension-field syntax; the generated priority fields are interoperability conventions rather than core RFC 5322 fields.
 
+### Additional AI Info
+
+Use `Msg.Priority` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

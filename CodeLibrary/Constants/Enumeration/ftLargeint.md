@@ -37,4 +37,8 @@ end;
 
 The full domain is not exactly representable by IEEE-754 Double/JavaScript Number (exact integers end at 2^53-1). When crossing Variant/JSON/Excel/JavaScript boundaries, preserve large identifiers as decimal strings or another agreed 64-bit representation. Validate narrowing and Null separately.
 
+### Additional AI Info
+
+When generating a field definition, select `ftLargeint` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

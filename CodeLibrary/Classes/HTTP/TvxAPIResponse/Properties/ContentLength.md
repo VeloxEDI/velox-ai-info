@@ -50,4 +50,8 @@ Do not add a separate `Content-Length` custom header: duplicate or conflicting f
 - [RFC 9110 section 8.6: Content-Length](https://www.rfc-editor.org/rfc/rfc9110#section-8.6)
 - [RFC 9112 section 6.3: Message Body Length](https://www.rfc-editor.org/rfc/rfc9112#section-6.3)
 
+### Additional AI Info
+
+Use `Response.ContentLength` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). The Code Library also has `ContentLength` on `TvxAPIRequest`, `TvxHTTPResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

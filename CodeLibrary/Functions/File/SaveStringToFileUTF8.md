@@ -48,4 +48,8 @@ Use `SaveStringToFileUTF8` when the receiving system expects UTF-8. Pass the com
 
 The folder must exist and the account running the script must have write access. Use [ExtractFileDir](ExtractFileDir.md) to get the folder name and [ForceDirectories](ForceDirectories.md) to create missing folders. The output has no byte-order mark.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aContents`, `aFileName` when checking `SaveStringToFileUTF8`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

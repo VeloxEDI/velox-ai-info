@@ -69,4 +69,8 @@ Reading the reference has no I/O. Reading members can consume/advance streams; w
 - [`REST`](REST.md) — API-execution context flag.
 - [`TvxActionMan`](../../TvxActionMan.md) — borrowed-reference holder.
 
+### Additional AI Info
+
+Use `Action.Request` with the `TvxActionMan` receiver illustrated here. The example accesses it through [Action](../../../../Variables/Modules/Action.md).
+
 <small>Created 2026-07-15</small>

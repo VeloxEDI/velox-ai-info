@@ -64,4 +64,8 @@ With transactions enabled, it obtains SQLDATA and calls `VxRollbackTran`, which 
 - [`StartTransaction`](StartTransaction.md) and [`CommitTran`](CommitTran.md) — begin/commit paths.
 - [`DisconnectDatabase`](DisconnectDatabase.md) — implicit rollback plus disconnect.
 
+### Additional AI Info
+
+Use `Con.RollbackTran` with the `TvxDBCon` receiver illustrated here. The example obtains `Con` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

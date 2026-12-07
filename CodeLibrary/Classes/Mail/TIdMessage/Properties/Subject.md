@@ -57,4 +57,8 @@ Indy does not automatically add or remove `Re:`. Reply composition owns that pol
 - [RFC 5322 section 3.6.5](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.5) - informational fields and reply-subject guidance.
 - [RFC 2047](https://www.rfc-editor.org/rfc/rfc2047.html) - encoded-word representation used for non-ASCII header text.
 
+### Additional AI Info
+
+Use `Msg.Subject` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

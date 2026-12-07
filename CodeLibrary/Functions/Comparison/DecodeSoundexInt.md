@@ -80,4 +80,8 @@ None. The function allocates only its result string.
 - [`DecodeSoundexWord`](DecodeSoundexWord.md) decodes the fixed four-character Word representation.
 - [`SoundexWord`](SoundexWord.md) creates that fixed Word representation.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `DecodeSoundexInt`. Negative values can produce negative remainders and an invalid `Chr` input. The exact failure or output can depend on Velox range-check configuration. Do not pass them.
+
 <small>Created 2026-07-15</small>

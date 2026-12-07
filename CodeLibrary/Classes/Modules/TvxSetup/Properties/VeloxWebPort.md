@@ -39,4 +39,8 @@ There is no range, availability or compatibility validation. Assigning zero, a n
 
 Coordinate an authorised port change with [`VeloxWebDomain`](VeloxWebDomain.md), hosting and TLS infrastructure. A script assignment affects later computed URLs in the current process, is not automatically persisted and should not be used as action-local state.
 
+### Additional AI Info
+
+Use `Setup.VeloxWebPort` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+
 <small>Created 2026-07-15</small>

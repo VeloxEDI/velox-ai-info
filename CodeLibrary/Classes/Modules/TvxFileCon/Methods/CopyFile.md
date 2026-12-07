@@ -68,4 +68,8 @@ The method catches copy errors, marks/logs failure and returns the shared `Log.S
 
 - [Microsoft Learn: `CopyFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw)
 
+### Additional AI Info
+
+Use `FileCon.CopyFile` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md). The Code Library also has `CopyFile` on `TvxScriptFiles`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

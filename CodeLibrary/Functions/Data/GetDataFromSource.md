@@ -62,4 +62,8 @@ The terminal method closes and clears the caller dataset, disables parameters, a
 - [`GetDataSetFromSource`](GetDataSetFromSource.md) selects a source by index.
 - [`GetDataFromDest`](GetDataFromDest.md) targets destination index `0`.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetDataFromSource`, consider [GetDataSetFromSource](GetDataSetFromSource.md) — opens SQL into a client dataset using a selected source database connection.
+
 <small>Created 2026-07-15</small>

@@ -88,4 +88,8 @@ Irreversibly deletes or schedules deletion of one file-system entry.
 
 - [Microsoft `DeleteFileW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew) - exact operating-system terminal and deletion/link/sharing constraints.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `vxDeleteFile`. Missing paths, read-only attributes, denied delete permission and handles opened without delete sharing cause an exception; the attached last-error detail has the capture caveat above.
+
 <small>Created 2026-07-15</small>

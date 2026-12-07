@@ -80,4 +80,8 @@ Use the narrower [`ProcessMasterRecord`](ProcessMasterRecord.md) when only the i
 - [`ProcessMasterRecord`](ProcessMasterRecord.md) targets the immediate master only.
 - [`CancelExecution`](CancelExecution.md) cancels the current view without setting an ancestor reprocess flag.
 
+### Additional AI Info
+
+When choosing a companion entry for `ProcessGrandMasterRecord`, consider [ProcessMasterRecord](ProcessMasterRecord.md) — cancels the current linked view and requests reprocessing of its immediate master record.
+
 <small>Created 2026-07-15</small>

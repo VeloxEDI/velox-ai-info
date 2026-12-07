@@ -43,4 +43,8 @@ HTTP method tokens are case-sensitive by specification even though Indy normalis
 
 - [RFC 9110 section 9.1: Methods](https://www.rfc-editor.org/rfc/rfc9110#section-9.1)
 
+### Additional AI Info
+
+Use `Request.Method` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

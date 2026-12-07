@@ -83,3 +83,7 @@ The comparison uses the compiler's resolved type objects, not a broad “convert
 - `Forward declarations` — declaring routines before their bodies.
 - `Unsatisfied forward` — a forward declaration with no implementation.
 - `Invalid number of parameters` — a call-site argument-count failure.
+
+## Additional AI Info
+
+When diagnosing `Forward Parameter Mismatch`, start at the first reported location. Locate the preceding `forward` declaration for the routine. Compile again in the original event to see which later messages remain.

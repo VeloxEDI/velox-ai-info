@@ -80,4 +80,8 @@ Mutates `aStream.Position`. It does not change stream bytes, size or ownership.
 - [`BytesToStream`](BytesToStream.md) clears a memory stream and copies bytes into it.
 - [`StreamToHex`](StreamToHex.md) returns a hexadecimal representation without exposing a byte array.
 
+### Additional AI Info
+
+When choosing a companion entry for `StreamToBytes`, consider [BytesToStream](BytesToStream.md) — clears a supplied memory stream and writes the complete byte array into that caller-owned stream.
+
 <small>Created 2026-07-15</small>

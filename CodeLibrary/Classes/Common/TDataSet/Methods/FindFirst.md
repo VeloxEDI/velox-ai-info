@@ -50,4 +50,8 @@ Success returns true and moves to the match.
 
 [`FindNext`](FindNext.md) continues forward, while [`FindLast`](FindLast.md) restarts backward. [`Filtered`](../Properties/Filtered.md) controls whether the filter also restricts the live dataset view.
 
+### Additional AI Info
+
+Use `Data.FindFirst` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). The Code Library also has `FindFirst` on `TNativeXML`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

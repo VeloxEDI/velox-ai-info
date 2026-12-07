@@ -62,4 +62,8 @@ The implementation calls Velox formatting with `'%s, %s'`. It does not quote or 
 
 Each call recreates the accumulated string. Building a very large list one value at a time therefore copies progressively more text and can have quadratic aggregate allocation/copy cost.
 
+### Additional AI Info
+
+Pass writable script variables for `Result` (`string`) when calling `CommaSeperate`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

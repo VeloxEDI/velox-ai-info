@@ -35,4 +35,8 @@ Use `TaxExclusive` when the price already includes tax and you need the price be
 
 Subtract the returned price from the original total to find the tax component. If you already have the price before tax, use [TaxAmount](TaxAmount.md). The result is unrounded. Apply the rounding rule required by the destination field.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aValue`, `aTaxRate` when checking `TaxExclusive`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

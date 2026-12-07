@@ -60,4 +60,8 @@ Raw headers and bodies are unvalidated external content. Do not concatenate untr
 - [RFC 5322, Internet message format](https://www.rfc-editor.org/rfc/rfc5322) - header/body syntax the caller must preserve.
 - [RFC 5321, transparency and termination](https://www.rfc-editor.org/rfc/rfc5321#section-4.5.2) - dot transparency and final marker context.
 
+### Additional AI Info
+
+Use `Msg.NoEncode` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

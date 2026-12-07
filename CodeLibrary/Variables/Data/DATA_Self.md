@@ -75,4 +75,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Self2`](DATA_Self2.md), [`DATA_SelfLine`](DATA_SelfLine.md) and [`DATA_SelfLine2`](DATA_SelfLine2.md) are independent workspaces.
 
+### Additional AI Info
+
+The worked record uses `Code`, `Description`. Before generating the same field access on `DATA_Self`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

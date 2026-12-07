@@ -72,4 +72,8 @@ Status mutation can affect continuation, routing, audit, retry, notification and
 - [`HeaderStatusType`](HeaderStatusType.md) and [`RowStatusType`](RowStatusType.md) — temporary mirrors.
 - [`IsSuccess`](IsSuccess.md), [`IsCancelled`](IsCancelled.md) and [`IsError`](IsError.md) — computed convenience properties.
 
+### Additional AI Info
+
+Bind `StatusType` to the `TvxLog` instance used by the surrounding operation. Use [TvxLogStatusType](../../../../Types/Enumerations/TvxLogStatusType.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

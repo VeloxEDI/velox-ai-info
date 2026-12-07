@@ -58,4 +58,8 @@ The only direct side effect is mutation of process-global pseudo-random state. T
 - [`Randomize`](Randomize.md) timing-seeds the shared generator.
 - [`RandomizeSeed`](RandomizeSeed.md) establishes a repeatable sequence only when no other shared random call intervenes.
 
+### Additional AI Info
+
+For a worked use of `Random` inside another operation, see the example for [Randomize](Randomize.md).
+
 <small>Created 2026-07-15</small>

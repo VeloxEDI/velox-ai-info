@@ -48,4 +48,8 @@ The returned node is borrowed and owned by its parent. Writing `AsString` to it 
 
 - [RFC 8259 section 3: JSON null](https://www.rfc-editor.org/rfc/rfc8259#section-3)
 
+### Additional AI Info
+
+Resolve `AddNull` on `TJSONText` before selecting the arguments and return type. The Code Library also has `AddNull` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -40,4 +40,8 @@ Validate array/list indexes before use: the type can represent negative values e
 
 Converting from Cardinal, Int64, UInt64, NativeInt, TDateTime serials or Variant can exceed the range. Do not assume an implicit conversion will safely clamp or reject it; validate first.
 
+### Additional AI Info
+
+For a real script declaration that uses `Integer`, start with [Power](../../Functions/Math/Power.md), [PosEx](../../Functions/String/PosEx.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

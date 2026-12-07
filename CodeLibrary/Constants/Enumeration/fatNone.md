@@ -53,4 +53,8 @@ The constant is safe to read/compare and has no effect until assigned/consumed.
 - [`fatBasic`](fatBasic.md), [`fatBearer`](fatBearer.md) and [`fatWindows`](fatWindows.md) - explicit authentication selections.
 - [`TvxHTTP.ClearAuthentication`](../../Classes/HTTP/TvxHTTP/Methods/ClearAuthentication.md) - release current HTTP authentication state.
 
+### Additional AI Info
+
+Choose `fatNone` by the meaning of its [TvxAuthType](../../Types/Enumerations/TvxAuthType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md).
+
 <small>Created 2026-07-15</small>

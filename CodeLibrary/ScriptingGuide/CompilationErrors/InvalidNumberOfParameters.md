@@ -60,3 +60,7 @@ An additional argument produces the same diagnostic.
 - `Comma (',') expected` - missing separation between peer arguments.
 - `Variable Expected` - a `var`-style parameter received a non-variable expression.
 - `Type mismatch` - the count matches but an argument type does not.
+
+## Additional AI Info
+
+Check the receiver and count the arguments against its declaration, including arguments grouped under the same type. For an indexed property, count its indexes separately from the value assigned.

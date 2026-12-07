@@ -47,4 +47,8 @@ Time is O(total characters until the first match), with one line copied into a l
 - [Indy upstream: `TIdMessage.IsBodyEncodingRequired`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - exact greater-than-127 scan.
 - [RFC 2045 section 6](https://www.rfc-editor.org/rfc/rfc2045.html#section-6) - MIME Content-Transfer-Encoding rules that extend beyond this helper.
 
+### Additional AI Info
+
+Use `Message.IsBodyEncodingRequired` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md). The Code Library also has `IsBodyEncodingRequired` on `TIdText`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

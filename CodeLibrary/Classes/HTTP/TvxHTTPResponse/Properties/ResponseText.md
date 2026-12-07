@@ -42,4 +42,8 @@ Velox does not clear this Indy field before starting an attempt. If failure occu
 - [RFC 9112 section 4: Status line](https://www.rfc-editor.org/rfc/rfc9112#section-4)
 - [RFC 9110 section 15: Status codes](https://www.rfc-editor.org/rfc/rfc9110#section-15)
 
+### Additional AI Info
+
+Use `Response.ResponseText` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-20</small>

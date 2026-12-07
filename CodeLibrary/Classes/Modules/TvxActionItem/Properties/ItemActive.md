@@ -77,4 +77,8 @@ Writing the field changes a shared in-memory execution decision. It does not dir
 - [`TvxActionMan`](../../TvxActionMan.md) — consumes this field before executing each step.
 - [`Action`](../../../../Variables/Modules/Action.md) — supplies the current action manager.
 
+### Additional AI Info
+
+Bind `ItemActive` to the `TvxActionItem` instance used by the surrounding operation. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

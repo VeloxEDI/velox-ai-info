@@ -74,4 +74,8 @@ Opens and reads the file without deliberately altering it.
 - [`SaveStringToFileUTF16BE`](SaveStringToFileUTF16BE.md) writes BOM-free UTF-16BE.
 - [`LoadFileToString`](LoadFileToString.md) detects and consumes supported BOMs.
 
+### Additional AI Info
+
+When choosing a companion entry for `LoadFileToStringUTF16BE`, consider [LoadFileToStringUTF16](LoadFileToStringUTF16.md) — reads an entire file as little-endian UTF-16 text without BOM detection.
+
 <small>Created 2026-07-15</small>

@@ -91,4 +91,8 @@ Explicit local settings avoid races on Velox global formatting state; a later Wi
 - [`vxStrToFloat`](vxStrToFloat.md) raises on failure.
 - [`vxTryStrToFloat`](vxTryStrToFloat.md) reports success separately.
 
+### Additional AI Info
+
+Choose a fallback that the destination can distinguish from a valid result. Use [vxStrToFloat](vxStrToFloat.md) when invalid input should follow the conversion-error path.
+
 <small>Created 2026-07-15</small>

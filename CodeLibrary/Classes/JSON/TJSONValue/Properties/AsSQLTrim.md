@@ -43,4 +43,8 @@ The setter is not the inverse. Like [`AsSQL`](AsSQL.md), it applies `Copy(Value,
 
 Do not use the property where boundary whitespace is data, and do not use either SQL helper as a substitute for query parameters. A concrete scalar parse or container replacement can raise; no rollback restores the old value/null state.
 
+### Additional AI Info
+
+Bind `AsSQLTrim` to the `TJSONValue` instance used by the surrounding operation. The Code Library also has `AsSQLTrim` on `TvxField`, `TvxVariable`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

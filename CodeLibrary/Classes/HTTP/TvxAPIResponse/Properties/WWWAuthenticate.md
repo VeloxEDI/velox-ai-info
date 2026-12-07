@@ -49,4 +49,8 @@ The field advertises how a client can authenticate; it does not authenticate or 
 - [RFC 9110 section 11.3: Challenge and Response](https://www.rfc-editor.org/rfc/rfc9110#section-11.3)
 - [RFC 6750 section 3: Bearer Challenge](https://www.rfc-editor.org/rfc/rfc6750#section-3)
 
+### Additional AI Info
+
+Use `Response.WWWAuthenticate` with the `TvxAPIResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md).
+
 <small>Created 2026-07-15</small>

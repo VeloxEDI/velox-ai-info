@@ -67,4 +67,8 @@ The finaliser is not rollback. If reading or writing fails partway through and t
 
 - [Indy upstream: `TIdAttachment.LoadFromStream`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdAttachment.pas) - upstream implementation, including its own zero-count warning comment.
 
+### Additional AI Info
+
+Generate `TIdAttachment.LoadFromStream` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromStream` on `TBlobField`, `TIdMessage`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

@@ -74,4 +74,8 @@ Do not pass `''` as `aNotLike` to mean “no exclusion.” `StartsWith('', True)
 
 The same heuristic limitations as `ExtractHttpLink` apply: valid URIs can be truncated or missed; invalid candidates can be returned; and no URI, host, reachability or security validation occurs. If `aLike` is empty and the exclusion is non-empty, the first non-excluded match may be bare or FTP because the regular expression itself allows those forms.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aLike`, `aNotLike`, `aText` when checking `ExtractHttpLinkLike`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

@@ -62,4 +62,8 @@ This is the indexed form of [`ExecSQLDest`](ExecSQLDest.md). It is normally pref
 - [`ExecSQLDest`](ExecSQLDest.md) selects index `0`.
 - [`ExecSQLStatementAndCommit`](ExecSQLStatementAndCommit.md) requests immediate completion when module transactions are enabled.
 
+### Additional AI Info
+
+When choosing a companion entry for `ExecSQLStatementDest`, consider [ExecSQLDest](ExecSQLDest.md) — executes SQL on the primary destination database and leaves transaction completion to the owning flow.
+
 <small>Created 2026-07-15</small>

@@ -44,4 +44,8 @@ Script code should use Boolean expressions and conversions rather than reading o
 
 The code can be combined with [`varArray`](varArray.md) or [`varByRef`](varByRef.md). Mask to test the base type, then handle the flag and lifetime separately.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varBoolean`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

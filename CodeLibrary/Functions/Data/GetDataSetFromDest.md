@@ -66,4 +66,8 @@ The previous dataset schema, cursor and edit state are discarded before index se
 - [`GetDataSetFromSource`](GetDataSetFromSource.md) uses the source list.
 - [`ExecSQLStatementDest`](ExecSQLStatementDest.md) executes a non-query and starts/reuses a transaction.
 
+### Additional AI Info
+
+When choosing a companion entry for `GetDataSetFromDest`, consider [GetDataFromDest](GetDataFromDest.md) — opens SQL into a client dataset using the primary destination database connection.
+
 <small>Created 2026-07-15</small>

@@ -62,4 +62,8 @@ Velox always declares the variable, then binds it to `gSetup` only when that glo
 
 Do not access `VeloxWebInstallPath` from Velox Scripting until both the compile-time type and missing runtime registration are corrected in the product.
 
+### Additional AI Info
+
+When choosing a companion entry for `Setup`, consider [TvxSetup](../../Classes/Modules/TvxSetup.md) — represents the host-owned process-global Velox setup used by scripts, email, files and API/web integrations.
+
 <small>Created 2026-07-19</small>

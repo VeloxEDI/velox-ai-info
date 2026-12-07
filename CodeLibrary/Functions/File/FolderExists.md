@@ -71,4 +71,8 @@ No persistent change. The terminal Windows routine can briefly open a reparse ta
 - [`ForceFolders`](ForceFolders.md) is the naming alias for recursive directory creation.
 - [`CheckFolder`](CheckFolder.md) is a separate Velox-owned function.
 
+### Additional AI Info
+
+When choosing a companion entry for `FolderExists`, consider [DirectoryExists](DirectoryExists.md) — directoryExists reports whether a path resolves to an existing directory using Velox's default link-following behaviour.
+
 <small>Created 2026-07-15</small>

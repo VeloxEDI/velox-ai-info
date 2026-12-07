@@ -40,3 +40,7 @@ The wait variants and [`Sleep`](ProgramControl/Sleep.md) block the current Velox
 ## Operational safety
 
 All effects can outlive a later script or map failure. Design idempotent retries, restrict executable/flow identifiers to configuration-owned values, bound wait durations and log only non-sensitive operational context.
+
+## Additional AI Info
+
+For a nested Flow, decide whether it should use the caller’s locals and log context. For a timed-out execution, check the existing run and its effects before considering another call.

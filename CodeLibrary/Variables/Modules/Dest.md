@@ -72,4 +72,8 @@ Before compilation, if no destination has been supplied, `SetScript` assigns `FD
 - [`DBCon`](DBCon.md) derives the first current database connection from `Source`.
 - [`FileCon`](FileCon.md) is a separately injected file-connection accessor.
 
+### Additional AI Info
+
+Check which destination the host supplied before changing a property. An omitted destination can resolve to the source, so two different variable names can refer to the same Definition.
+
 <small>Created 2026-07-15</small>

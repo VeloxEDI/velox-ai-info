@@ -72,4 +72,8 @@ It calculates the hour position from the zero-based calendar day ordinal, multip
 - [`MilliSecondOfTheYear`](MilliSecondOfTheYear.md) provides millisecond resolution and returns `Int64`.
 - [`MinuteOfTheMonth`](MinuteOfTheMonth.md) resets at each calendar month.
 
+### Additional AI Info
+
+Before mapping `MinuteOfTheYear`, establish which period the receiver counts from. Compare [MinuteOf](MinuteOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+
 <small>Created 2026-07-15</small>

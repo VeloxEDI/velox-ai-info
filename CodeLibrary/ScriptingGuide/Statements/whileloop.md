@@ -80,3 +80,7 @@ Missing `do`, an incompatible condition or malformed body causes compilation to 
 - `for loop` — counted iteration.
 - `repeat loop` — post-test iteration that always executes once.
 - `Boolean` and `Relational (Comparison)` — condition construction and short-circuit rules.
+
+## Additional AI Info
+
+Identify the operation that changes the loop condition. For a dataset cursor, trace each path through the loop to the next record or an exit.

@@ -37,4 +37,8 @@ The setter assigns a Double directly to raw `FValue`. It bypasses Value validati
 
 [`AsFloat0`](AsFloat0.md) adds only an initial trimmed-string empty check; it does not improve nonempty conversion diagnostics.
 
+### Additional AI Info
+
+Bind `AsFloat` to the `TvxVariable` instance used by the surrounding operation. The Code Library also has `AsFloat` on `TJSONValue`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

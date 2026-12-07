@@ -64,4 +64,8 @@ The Velox Scripting compiler also lowers a direct Variant index read such as `Va
 - [`VarArraySet`](VarArraySet.md) assigns an element through the matching one-index wrapper.
 - [`VarType`](VarType.md) can distinguish an array Variant and inspect an element result.
 
+### Additional AI Info
+
+Pass writable script variables for `S` (`Variant`) when calling `VarArrayGet`. Read their values after the call when mapping the result.
+
 <small>Created 2026-07-15</small>

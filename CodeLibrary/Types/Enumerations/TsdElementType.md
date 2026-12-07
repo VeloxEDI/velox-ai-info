@@ -92,4 +92,8 @@ The name `ElementType` is historical: most members are not XML elements. Element
 - [W3C XML 1.0](https://www.w3.org/TR/xml/) - standard XML constructs represented by these node kinds.
 - [SimDesign NativeXML source archive](https://sourceforge.net/projects/simdesign/files/trunk/nativexml/) - upstream NativeXML source distribution represented by the vendored implementation.
 
+### Additional AI Info
+
+For a real script declaration that uses `TsdElementType`, start with [TXMLNode.ElementType](../../Classes/XML/TXMLNode/Methods/ElementType.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

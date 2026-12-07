@@ -53,4 +53,8 @@ Empty output depends on context and format. The child array compact form is `[]`
 
 - [RFC 8259 section 5: Arrays](https://www.rfc-editor.org/rfc/rfc8259#section-5)
 
+### Additional AI Info
+
+Resolve `AddArray` on `TJSONText` before selecting the arguments and return type. The Code Library also has `AddArray` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

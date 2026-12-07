@@ -50,4 +50,8 @@ Assignment neither authenticates nor changes an existing connected session. It d
 - [`Hostname`](Hostname.md) and [`Database`](Database.md) — target endpoint.
 - [`DisconnectDatabase`](../Methods/DisconnectDatabase.md) — closes an existing authenticated session.
 
+### Additional AI Info
+
+Use `DBCon.Username` with the `TvxDBCon` receiver illustrated here. The example accesses it through [DBCon](../../../../Variables/Modules/DBCon.md). The Code Library also has `Username` on `TvxHTTP`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

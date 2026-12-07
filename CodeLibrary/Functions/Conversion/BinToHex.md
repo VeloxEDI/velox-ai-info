@@ -82,4 +82,8 @@ Large arrays can therefore cause repeated allocation and copying in addition to 
 - [`IntToHex`](IntToHex.md) defines the per-element formatting rule.
 - [`Base64EncodeBytes`](../EncryptionHashEncode/Base64EncodeBytes.md) is generally more compact for transporting arbitrary bytes as text.
 
+### Additional AI Info
+
+When choosing a companion entry for `BinToHex`, consider [HexToBin](HexToBin.md) — creates a memory stream sized from hexadecimal text and decodes complete byte pairs into it.
+
 <small>Created 2026-07-15</small>

@@ -81,4 +81,8 @@ None on success. Global locale separators are read only on the exception path.
 - [`IncHour`](IncHour.md) performs fixed-duration arithmetic.
 - [`IsValidTime`](IsValidTime.md) has the documented 24:00 validation mismatch.
 
+### Additional AI Info
+
+When choosing a companion entry for `RecodeHour`, consider [RecodeDateTime](RecodeDateTime.md) — replaces supplied date/time fields, resolving the DateUtils leave-as-is sentinel and raising on an invalid result.
+
 <small>Created 2026-07-15</small>

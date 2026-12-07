@@ -39,4 +39,8 @@ Emit the constant instead of retyping the token so configuration and scripts sta
 
 Other status families also use the word `Cancelled`; matching text alone does not make their numeric values or business transitions interchangeable. Keep the ASN field context explicit.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use [ASN_Cancelled](ASN_Cancelled.md) for the numeric key and `ASN_Cancelled_String` for the text value.
+
 <small>Created 2026-07-15</small>

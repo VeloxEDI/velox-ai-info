@@ -53,4 +53,8 @@ With [`NoEncode`](NoEncode.md), normal layout processing is bypassed and this pr
 - [Indy upstream: `TIdMessageClient.SendBody`](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessageClient.pas) - MIME versus plain-text layout branches.
 - [RFC 2045 section 4](https://www.rfc-editor.org/rfc/rfc2045#section-4) - MIME-Version and MIME message structure.
 
+### Additional AI Info
+
+Use `Msg.Encoding` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md).
+
 <small>Created 2026-07-15</small>

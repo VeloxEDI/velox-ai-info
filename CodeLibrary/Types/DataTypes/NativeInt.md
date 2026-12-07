@@ -41,4 +41,8 @@ When data crosses Designer, Service, API Service or another process, do not assu
 
 NativeInt is an integer, not an owning pointer. A numeric value that originated from a pointer/handle remains subject to the producing API's lifetime and must not be guessed, serialized or dereferenced through ordinary script operations.
 
+### Additional AI Info
+
+When choosing a companion entry for `NativeInt`, consider [Integer](Integer.md) — stores Velox scripting's fixed signed 32-bit LongInt-compatible value rather than a platform-sized integer.
+
 <small>Created 2026-07-15</small>

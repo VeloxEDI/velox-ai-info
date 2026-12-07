@@ -78,4 +78,8 @@ The friendly suffix never validates record type, authenticates a party or applic
 - [`DATA_OrderConsignee`](DATA_OrderConsignee.md) holds order-level consignee rows.
 - [`DATA_OrderLine`](DATA_OrderLine.md) is the independent line dataset.
 
+### Additional AI Info
+
+The worked record uses `OrderHdrNum`, `OrderLineNum`, `Code`. Before generating the same field access on `DATA_OrderLineConsignee`, find the query or Definition that populated it and confirm those columns exist. Check whether it returned a row.
+
 <small>Created 2026-07-15</small>

@@ -75,4 +75,8 @@ It does not create or process a container movement.
 
 - [`Type_GateOut_String`](./Type_GateOut_String.md) is the paired movement code.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use `Type_GateOut` for the numeric key and [Type_GateOut_String](Type_GateOut_String.md) for the text value. Match the field to `ContainerMove_Type.Num` / `.Code`.
+
 <small>Created 2026-07-15</small>

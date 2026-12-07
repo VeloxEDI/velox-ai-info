@@ -68,4 +68,8 @@ Treat Locate as a state-changing search, not a pure predicate. Do not use it con
 - [TLocateOption](../Enumerations/TLocateOption.md) - member-level implementation details.
 - [Sets](../Sets.md) - set constructors and membership rules.
 
+### Additional AI Info
+
+For a worked use of `TLocateOptions` inside another operation, see the example for [Exclude](../../Functions/Sets/Exclude.md).
+
 <small>Created 2026-07-15</small>

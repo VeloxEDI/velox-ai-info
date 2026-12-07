@@ -37,4 +37,8 @@ Use `TSoundexLength` for the number of characters in the code returned by [Sound
 
 Choose a small positive number of at least two. Short codes can group many names together. Long codes can contain extra zero padding. For a packed integer code, use [TSoundexIntLength](TSoundexIntLength.md).
 
+### Additional AI Info
+
+For a real script declaration that uses `TSoundexLength`, start with [Soundex](../../Functions/Comparison/Soundex.md), [SoundexCompare](../../Functions/Comparison/SoundexCompare.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

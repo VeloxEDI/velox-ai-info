@@ -46,4 +46,8 @@ Velox exposes the tag but not a safe general-purpose constructor for arbitrary H
 
 [`VarType`](../../Functions/Variant/VarType.md) reads the tag without raising the stored error. Later conversion or dispatch may translate the HRESULT into a Variant/Automation exception.
 
+### Additional AI Info
+
+For a Variant that can carry modifiers, compare its masked base type with `varError`. Check the array or reference flags separately before reading the value. See [varTypeMask](varTypeMask.md).
+
 <small>Created 2026-07-15</small>

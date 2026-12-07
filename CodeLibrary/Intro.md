@@ -25,3 +25,7 @@ Use the Code Library to find what a Velox script can call in a particular event.
 Each symbol page starts with its scripting declaration. Use the example in the matching event context. **Usage** describes caller-visible behavior. **Additional Technical Info** covers details such as lifetime, cleanup and release differences.
 
 The online and installed references share a source, but your installed copy follows your release. For a packaged instance, Help is updated with the instance through Velox Manager. If a reference entry is missing, follow [Update your local Velox documentation](https://docs.veloxedi.com/docs/technical-reference/update-local-documentation) for the procedure that matches your installation.
+
+## Additional AI Info
+
+Start with the event in Designer, then look up the symbol on its declaring object. For example, [List](Variables/Helpers/List.md) supplies storage and [Find](Classes/Lists/TStringList/Methods/Find.md) consumes a sorted list. A matching member name on another class can have a different contract.

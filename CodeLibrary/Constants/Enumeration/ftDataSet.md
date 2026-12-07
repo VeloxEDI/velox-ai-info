@@ -39,4 +39,8 @@ This is a nested rowset, not a connection or an independent top-level dataset. I
 
 When mapping, define whether a Null parent, empty nested dataset and one row of Null children are distinct. Preserve row order only when the provider/schema defines it. Repeated navigation can trigger provider work; process each nested dataset in a bounded pass.
 
+### Additional AI Info
+
+When generating a field definition, select `ftDataSet` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

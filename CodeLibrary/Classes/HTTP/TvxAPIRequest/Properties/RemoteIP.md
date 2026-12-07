@@ -43,4 +43,8 @@ Treat addresses as potentially personal data when logging or retaining them. Tes
 
 - [RFC 7239: Forwarded HTTP Extension](https://www.rfc-editor.org/rfc/rfc7239)
 
+### Additional AI Info
+
+Use `Request.RemoteIP` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

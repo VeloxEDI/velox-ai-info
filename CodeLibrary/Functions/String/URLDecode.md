@@ -61,4 +61,8 @@ Because plus means space, this is HTML-form/query-component style decoding rathe
 - [`URLEncode`](URLEncode.md) - matching Velox form-style encoder.
 - [`URLEncode2`](URLEncode2.md) and [`URLEncode3`](URLEncode3.md) - legacy Velox byte-oriented alternatives with different safe-character sets.
 
+### Additional AI Info
+
+When choosing a companion entry for `URLDecode`, consider [URLEncode](URLEncode.md) — uRLEncode encodes Unicode text as Velox form-style URL data using UTF-8 percent escapes and plus signs for spaces.
+
 <small>Created 2026-07-15</small>

@@ -64,4 +64,8 @@ end;
 - [`IsSourcePartner`](IsSourcePartner.md) negates this result.
 - [`GetSourceCode`](GetSourceCode.md) and [`GetSourceNum`](GetSourceNum.md) provide the validated four-value mapping.
 
+### Additional AI Info
+
+When choosing a companion entry for `IsSourceInternal`, consider [GetSourceCode](GetSourceCode.md) — converts a Velox source number to its canonical code.
+
 <small>Created 2026-07-15</small>

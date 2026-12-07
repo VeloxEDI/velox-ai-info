@@ -95,4 +95,8 @@ None. The function allocates at most a normalized string and returns a value rec
 - [`GUIDToStringNoBraces`](GUIDToStringNoBraces.md) emits a form this function can wrap and parse.
 - [`NoBraces`](NoBraces.md) is lexical only and does not validate input.
 
+### Additional AI Info
+
+For a worked use of `SafeStringToGuid` inside another operation, see the example for [GUIDToSQL](GUIDToSQL.md).
+
 <small>Created 2026-07-15</small>

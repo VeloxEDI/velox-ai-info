@@ -54,4 +54,8 @@ The runtime helper returns the native `TField.DataType` without transformation. 
 
 The value is the primary discriminator for which typed `As...` conversions and serialization rules are safe, but it does not contain string encoding, numeric precision/scale, nullability, display format or database-provider type details. A concrete class may support extra conversions beyond its nominal type, and the Velox `TvxField` overlay groups several types for convenience without changing this native value.
 
+### Additional AI Info
+
+Read `TField.DataType` from the current object. If a script needs to change it, trace the operation that produces the value. Use [TFieldType](../../../../Types/Enumerations/TFieldType.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

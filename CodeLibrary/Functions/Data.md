@@ -53,3 +53,7 @@ The Boolean execution functions report whether their immediate implementation re
 Destination DB Connection modules can also have transactions disabled. In that configuration their Velox start, commit and rollback wrappers are no-ops. Test mode therefore cannot be assumed to roll back SQL executed through an immediate-completion helper when transactions are disabled.
 
 These are live, mutable objects, not snapshots, and must not be freed by scripts.
+
+## Additional AI Info
+
+Trace the dataset, connection role and write boundary. A call can populate an in-memory dataset, run a database statement or commit a transaction. Choose the operation that produces the required result.

@@ -41,5 +41,9 @@ The parent call checks and may create `Certificate\`; the resulting `Public\` ch
 
 Public certificates are less sensitive than private keys, but their replacement can still change encryption or trust behaviour.
 
+### Additional AI Info
+
+Resolve `AppDataPublicCertPath` in the execution context that will use the path. For a file operation, combine it with the intended filename and check that location under the service account. A path observed in Designer may belong to a different computer or user.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

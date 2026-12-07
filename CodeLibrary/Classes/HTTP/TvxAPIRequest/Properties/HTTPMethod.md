@@ -53,4 +53,8 @@ The property is read-only and has no dispatch side effect. Test [`Request`](../.
 
 - [RFC 9110 section 9.1: Methods](https://www.rfc-editor.org/rfc/rfc9110#section-9.1)
 
+### Additional AI Info
+
+Use `Request.HTTPMethod` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

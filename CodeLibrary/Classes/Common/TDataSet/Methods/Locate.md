@@ -51,4 +51,8 @@ Null keys use `IS NULL`; unsupported field types, missing fields or mismatched V
 
 [`Lookup`](Lookup.md) returns values without intentionally moving the current record. [`FindField`](FindField.md) validates optional keys.
 
+### Additional AI Info
+
+Use `Data.Locate` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ The direct getter/setter performs no tag processing, syntax validation, search, 
 - [`FileSaveName`](FileSaveName.md) — wildcard-to-name transformation.
 - [`FileName`](FileName.md) — separate outbound save template.
 
+### Additional AI Info
+
+Use `FileCon.FilePattern` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

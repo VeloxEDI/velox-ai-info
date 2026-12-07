@@ -73,4 +73,8 @@ Reading one of these constants is side-effect free and does not access VxData. T
 
 For configuration design, use named constants in scripts, the exact receiving module/field documentation and the corresponding child page. When changing governed database vocabulary, update source, seed/migration data and dependent configurations together; a local database edit alone does not change compiled script constants.
 
+## Additional AI Info
+
+For transaction mappings, identify the business field and whether it holds a numeric key or a text code. A status, an interface, an event and a document type use different families even when their values look alike.
+
 <small>Created 2026-07-15</small>

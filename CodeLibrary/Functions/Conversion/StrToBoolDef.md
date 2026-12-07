@@ -78,4 +78,8 @@ The first non-numeric call can lazily initialise the process-wide Boolean string
 - [`TryStrToBool`](TryStrToBool.md) returns an explicit success flag.
 - [`StrToFloatDef`](StrToFloatDef.md) provides an analogous fallback for locale-aware floating text.
 
+### Additional AI Info
+
+Choose a fallback that the destination can distinguish from a valid result. Use [StrToBool](StrToBool.md) when invalid input should follow the conversion-error path.
+
 <small>Created 2026-07-15</small>

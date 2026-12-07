@@ -100,4 +100,8 @@ The function changes no Velox state. Both argument expressions are eager, and au
 - [`IfBlank`](IfBlank.md) accepts typed strings and tests only exact empty text.
 - [`Coalesce`](Coalesce.md) selects Null and converts the selected value to text.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aValue1`, `aValue2` when checking `IfEmpty`. They share the `Variant` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

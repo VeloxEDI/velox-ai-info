@@ -40,4 +40,8 @@ Flags are direct pointers into scripter, action, view-map or map state. Assignme
 
 Flags are mutable and not safe for asynchronous/concurrent use. Log important control decisions without exposing sensitive values, and keep business-critical effects in explicit, observable workflows.
 
+## Additional AI Info
+
+Before assigning a flag, identify the event that reads it. For example, SaveData controls the Map’s final destination save. Check explicit writes inside event scripts separately.
+
 <small>Created 2026-07-19</small>

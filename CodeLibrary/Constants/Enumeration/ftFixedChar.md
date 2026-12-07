@@ -41,4 +41,8 @@ Fixed-width sources may right-pad values, normally with spaces. Providers differ
 
 Assigning Unicode characters through a narrow field can replace or lose characters that are not representable in the active encoding. Prefer [`ftFixedWideChar`](ftFixedWideChar.md) for fixed-width Unicode metadata and [`ftString`](ftString.md) when length is variable.
 
+### Additional AI Info
+
+When generating a field definition, select `ftFixedChar` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

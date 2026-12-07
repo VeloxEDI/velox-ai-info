@@ -73,4 +73,8 @@ Because `DATA_Basket` and `DATA_Category` share object identity, a query, `Creat
 - [`TvxClientDataSet`](../../Classes/Data/TvxClientDataSet.md) is the exposed class.
 - [`DATA_Category`](DATA_Category.md) is the primary friendly name for this object.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_Basket`, include [DATA_Category](DATA_Category.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

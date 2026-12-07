@@ -59,4 +59,8 @@ The backing `GetAction` resolver first uses the action associated with the curre
 - [`Map`](Map.md) exposes the active custom map when available.
 - [`Source`](Source.md) and [`Dest`](Dest.md) expose the current data-definition context.
 
+### Additional AI Info
+
+Search for assignments through both Flow and Action when tracing a changed property. Both names can refer to the same action manager.
+
 <small>Created 2026-07-15</small>

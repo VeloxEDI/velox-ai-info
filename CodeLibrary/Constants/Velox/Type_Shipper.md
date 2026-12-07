@@ -87,4 +87,8 @@ A returned table name is metadata, not SQL authorisation or proof that a matchin
 - [`GetPartyTypeNum`](../../Functions/Velox/GetPartyTypeNum.md) converts recognised role text to a number.
 - [`GetReferenceTableForPartyType`](../../Functions/Velox/GetReferenceTableForPartyType.md) and [`GetIssueForPartyType`](../../Functions/Velox/GetIssueForPartyType.md) expose fixed role metadata.
 
+### Additional AI Info
+
+When binding the transaction type, check whether the destination expects a number or text. Use `Type_Shipper` for the numeric key and [Type_Shipper_String](Type_Shipper_String.md) for the text value. Match the field to `Party_Type.Num`; `Party.TypeNum`.
+
 <small>Created 2026-07-15</small>

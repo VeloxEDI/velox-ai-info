@@ -37,4 +37,8 @@ end;
 
 The enum does not define database encodings such as 0/1, Y/N or BIT, nor text serialization. Use the field/provider conversion and define outbound representation explicitly. Never coerce Null to False unless the business contract requires that loss of distinction.
 
+### Additional AI Info
+
+When generating a field definition, select `ftBoolean` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

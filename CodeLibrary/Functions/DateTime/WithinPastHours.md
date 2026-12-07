@@ -71,4 +71,8 @@ Reports whether two encoded date/time values are no more than `AHours` complete 
 - [`WithinPastMinutes`](WithinPastMinutes.md) — applies the same comparison in complete minutes.
 - [`HourSpan`](HourSpan.md) — returns a fractional raw span rather than a floored timestamp distance.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastHours`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

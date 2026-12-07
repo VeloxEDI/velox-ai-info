@@ -57,4 +57,8 @@ The field is unsynchronised and must not be shared across concurrent file operat
 - [`CopyFile`](../Methods/CopyFile.md), [`CopyFileFrom`](../Methods/CopyFileFrom.md) and [`MoveFile`](../Methods/MoveFile.md) — exact state effects.
 - [`TransportFiles`](TransportFiles.md) — queued paths assigned here during transport creation.
 
+### Additional AI Info
+
+Use `FileCon.CurrentFileName` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

@@ -41,4 +41,8 @@ Oracle distinguishes year-to-month intervals from day-to-second intervals. Month
 
 Parse only against the exact column/provider contract, preserve sign and fractional precision, and define overflow/range handling. When moving the value to another system, transmit structured components or a mutually agreed standard representation rather than field display text. Null remains distinct from a textual zero interval.
 
+### Additional AI Info
+
+When generating a field definition, select `ftOraInterval` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

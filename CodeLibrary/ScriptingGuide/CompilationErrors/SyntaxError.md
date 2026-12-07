@@ -64,3 +64,7 @@ More specific lexer failures are mapped separately: unterminated comments become
 - `Identifier expected` - the grammar knows specifically that a name is required.
 - `Internal error` - an implementation failure, not an ordinary unsupported token sequence.
 - `Scripting` - supported language scope and compilation pipeline.
+
+## Additional AI Info
+
+For `Syntax error`, isolate the smallest statement that reproduces the message. Check the complete script in its owning editor against [Scripting](../Scripting.md). Compile the corrected statement in the same event before changing the surrounding mapping.

@@ -63,4 +63,8 @@ The formatter expects a local value. It writes the local clock fields and append
 - [Indy upstream: `TIdMessage` date parsing and generation](https://github.com/IndySockets/Indy/blob/master/Lib/Protocols/IdMessage.pas) - implementation used by the Velox-modified class.
 - [RFC 5322 section 3.6.1](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.1) - origination date semantics and syntax.
 
+### Additional AI Info
+
+Use `Msg.Date` with the `TIdMessage` receiver illustrated here. The example obtains `Msg` from [Email](../../../../Variables/Helpers/Email.md). The Code Library also has `Date` on `TvxAPIRequest`, `TvxAPIResponse`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

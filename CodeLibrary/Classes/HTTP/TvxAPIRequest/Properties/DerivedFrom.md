@@ -44,4 +44,8 @@ Multiple physical fields are not combined by this getter. Test [`Request`](../..
 - [RFC 2068 section 19.6.2.3: Derived-From (obsolete)](https://www.rfc-editor.org/rfc/rfc2068#section-19.6.2.3)
 - [RFC 9110 section 13.1.1: If-Match](https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1)
 
+### Additional AI Info
+
+Use `Request.DerivedFrom` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

@@ -99,4 +99,8 @@ Can rename, replace, copy/delete or schedule a reboot-time move. There is no tra
 
 - [Microsoft `MoveFileExW`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw) - exact terminal, flag values and cross-volume/reboot/security behavior.
 
+### Additional AI Info
+
+Use distinguishable sample values for `aSourceFile`, `aDestFile` when checking `vxMoveFile`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

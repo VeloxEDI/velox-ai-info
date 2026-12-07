@@ -61,4 +61,8 @@ Several generic accessors parse strings as Boolean, number, date/time, GUID or e
 - [RFC 8259 strings and escaping](https://www.rfc-editor.org/rfc/rfc8259#section-7).
 - [RFC 8259 Unicode considerations](https://www.rfc-editor.org/rfc/rfc8259#section-8).
 
+### Additional AI Info
+
+Choose `jsString` by the meaning of its [TJSONValueType](../../Types/Enumerations/TJSONValueType.md) member. Keep the name in generated scripts so a reviewer can check the selected option. Look up the parameter or property type in [TJSONValue.ValueType](../../Classes/JSON/TJSONValue/Properties/ValueType.md).
+
 <small>Created 2026-07-15</small>

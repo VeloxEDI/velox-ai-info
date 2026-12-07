@@ -71,4 +71,8 @@ An invalid hex character or an incomplete final pair makes the chunk decoder ret
 
 The method works on raw encoded source bytes and recognizes only ASCII hexadecimal characters. It does not accept prefixes such as `$`, `0x`, separators such as commas, or an absent closing brace.
 
+### Additional AI Info
+
+Generate `TParser.HexToBinary` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

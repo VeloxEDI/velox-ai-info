@@ -53,4 +53,8 @@ Do not compare `Code and varTypeMask` to `varArray` or `varByRef`: the mask deli
 
 It cannot make concurrent mutation or an expired reference safe.
 
+### Additional AI Info
+
+Use `varTypeMask` when interpreting the value returned by [VarType](../../Functions/Variant/VarType.md). Separate the base type and modifier bits before selecting a conversion or array operation.
+
 <small>Created 2026-07-15</small>

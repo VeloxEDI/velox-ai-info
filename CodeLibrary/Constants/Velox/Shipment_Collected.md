@@ -81,4 +81,8 @@ It performs only fixed in-process conversion; it does not test or change a live 
 - [`GetShipmentStatusCode`](../../Functions/Velox/GetShipmentStatusCode.md) converts a supported number to text.
 - [`GetShipmentStatusNum`](../../Functions/Velox/GetShipmentStatusNum.md) converts recognised text to a number.
 
+### Additional AI Info
+
+When binding the business field, check whether the destination expects a number or text. Use `Shipment_Collected` for the numeric key and [Shipment_Collected_String](Shipment_Collected_String.md) for the text value. Match the field to `Shipment_Status.Num`.
+
 <small>Created 2026-07-15</small>

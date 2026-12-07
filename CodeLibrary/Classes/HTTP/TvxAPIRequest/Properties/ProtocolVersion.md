@@ -43,4 +43,8 @@ The value belongs to the live request and is read-only. Test [`Request`](../../.
 
 - [RFC 9112 section 2.3: HTTP Version](https://www.rfc-editor.org/rfc/rfc9112#section-2.3)
 
+### Additional AI Info
+
+Use `Request.ProtocolVersion` with the `TvxAPIRequest` receiver illustrated here. The example accesses it through [Request](../../../../Variables/Helpers/Request.md). Read the property when tracing the current value.
+
 <small>Created 2026-07-15</small>

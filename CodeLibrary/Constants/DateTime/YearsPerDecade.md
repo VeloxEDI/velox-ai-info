@@ -42,4 +42,8 @@ Use calendar-year arithmetic for actual dates and define the boundary convention
 - [YearsPerCentury](YearsPerCentury.md) - 100-year unit ratio.
 - [YearsPerMillennium](YearsPerMillennium.md) - 1,000-year unit ratio.
 
+### Additional AI Info
+
+When choosing a companion entry for `YearsPerDecade`, consider [YearsPerCentury](YearsPerCentury.md) — defines the exact unit ratio of 100 years per century without imposing century numbering or boundary conventions.
+
 <small>Created 2026-07-15</small>

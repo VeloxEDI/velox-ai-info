@@ -57,4 +57,8 @@ On completion it returns True.
 
 Caught exceptions are logged as a generic Mapping_Data creation warning and are not re-raised. Do not interpret False as proof that no row exists: automatic map creation or another concurrent caller may already have committed changes.
 
+### Additional AI Info
+
+Resolve `Add` on `TvxMappingItem` before selecting the arguments and return type. The Code Library also has `Add` on `TIdEMailAddressList`, `TIdMessageParts`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-15</small>

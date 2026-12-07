@@ -75,4 +75,8 @@ It converts `AValue` to a `TTimeStamp`, converts that timestamp to a millisecond
 - [`MilliSecondOf`](MilliSecondOf.md) extracts the millisecond field from a value.
 - [`MilliSecondOf`](MilliSecondOf.md) provides a related date/time operation.
 
+### Additional AI Info
+
+When choosing a companion entry for `IncMilliSecond`, consider [MilliSecondOf](MilliSecondOf.md) — returns the encoded millisecond-within-second component from 0 through 999.
+
 <small>Created 2026-07-15</small>

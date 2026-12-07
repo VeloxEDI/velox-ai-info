@@ -66,4 +66,8 @@ When `Sorted=True`, `Insert` and indexed string assignment raise `EStringListErr
 
 Inherited `Move` is more hazardous: it saves the source pair, clears the object slot, deletes the entry, then calls `InsertObject`. On a sorted list that final call raises before insertion. The list has already lost the string and no longer retains the object reference. Set `Sorted=False` before manual movement and restore it afterwards, or rebuild a separate list.
 
+### Additional AI Info
+
+When generating a Map that needs a scratch list, start with the managed [List](../../Variables/Helpers/List.md). Its entries survive another execution of the same event. Reserve the constructor example for a separately owned list and keep its cleanup with its creator.
+
 <small>Created 2026-07-15</small>

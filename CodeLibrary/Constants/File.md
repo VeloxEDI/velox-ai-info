@@ -42,3 +42,7 @@ end;
 ## `fmCreate` compatibility quirk
 
 The compiled `TFileStream` recognizes the legacy all-bits-set value and creates/truncates with exclusive sharing. Because every bit is already set, `fmCreate or fmShareDenyNone` is still `$FFFF`; the requested share mode is not honored. Use `fmCreate` alone and treat successful construction as an immediate destructive operation.
+
+## Additional AI Info
+
+Choose the open mode from the required effect on existing bytes. Choose the sharing mode separately from the access other processes require while the stream is open.

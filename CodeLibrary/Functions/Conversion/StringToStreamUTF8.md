@@ -78,4 +78,8 @@ Overwrites from offset zero, can extend and repositions `M`; never truncates or 
 - [`StringToStream`](StringToStream.md) is the current alias-equivalent writer.
 - [`BytesToStream`](BytesToStream.md) clears a memory stream before copying bytes.
 
+### Additional AI Info
+
+For a worked use of `StringToStreamUTF8` inside another operation, see the example for [StreamToBytes](StreamToBytes.md).
+
 <small>Created 2026-07-15</small>

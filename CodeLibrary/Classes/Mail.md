@@ -48,3 +48,7 @@ Apply size/count limits before expensive parsing or copying, sanitize filenames,
 - [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322.html) - Internet message syntax.
 - [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045.html) and [RFC 2046](https://www.rfc-editor.org/rfc/rfc2046.html) - MIME content and media types.
 - [RFC 6532](https://www.rfc-editor.org/rfc/rfc6532.html) - internationalized message headers; support still depends on the exact Velox/Indy encoding path.
+
+## Additional AI Info
+
+Start with the email supplied by the event. Resolve each recipient or attachment through the corresponding message collection. If the task asks whether a message arrived, check the received message separately.

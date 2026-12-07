@@ -77,4 +77,8 @@ Enforce request limits outside or before script-level materialisation.
 
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 
+### Additional AI Info
+
+Read this member from the request supplied to the current API event. Match inputs to the request that triggered the event before using its values in another operation. To find where a script receives or passes a `TvxAPIRequest` value, check the declarations for [Request](../../Variables/Helpers/Request.md), [TvxActionMan.Request](../Modules/TvxActionMan/Properties/Request.md).
+
 <small>Created 2026-07-15</small>

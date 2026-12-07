@@ -33,3 +33,7 @@ Keep automated triggers disabled. Preserve logs and configuration, identify whet
 
 - [Designer orientation](../../getting-started/designer-orientation.md)
 - [Operate Velox](../../operate-and-troubleshoot/index.md)
+
+## Additional AI Info
+
+For an agent connection, record the selected instance and environment, the response to tool discovery and the outcome of a read from that instance. Report service start, processing enablement and a completed Flow as separate observations. [Connect to Velox MCP](../../technical-reference/velox-mcp.md)

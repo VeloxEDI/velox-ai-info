@@ -46,4 +46,8 @@ Changing the value does not rename database rows, update relation references, re
 
 The default base export filename embeds this value without making it filesystem-safe.
 
+### Additional AI Info
+
+Use `Module.ModuleName` with the `TvxModule` receiver illustrated here. The example obtains `Module` from [DBCon](../../../../Variables/Modules/DBCon.md).
+
 <small>Created 2026-07-15</small>

@@ -70,4 +70,8 @@ The installed function delegates to `WeeksBetween`, which converts both endpoint
 - [`WeekSpan`](WeekSpan.md) — returns a fractional raw week span.
 - [`WeekOfTheYear`](WeekOfTheYear.md) — returns an ISO week number rather than a duration.
 
+### Additional AI Info
+
+Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastWeeks`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+
 <small>Created 2026-07-15</small>

@@ -86,4 +86,8 @@ Treat the returned table name as reference metadata; it does not authorise arbit
 - [`GetIssueForPartyType`](../../Functions/Velox/GetIssueForPartyType.md) returns the role-specific issue number.
 - [`GetPartyTypeNum`](../../Functions/Velox/GetPartyTypeNum.md) and [`GetPartyTypeCode`](../../Functions/Velox/GetPartyTypeCode.md) use preferred identifiers.
 
+### Additional AI Info
+
+When updating an existing mapping that uses `Party_Location`, use [`Type_Location`](./Type_Location.md) for a new numeric reference. Check the destination field before using the corresponding text code.
+
 <small>Created 2026-07-15</small>

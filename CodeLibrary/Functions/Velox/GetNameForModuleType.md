@@ -83,4 +83,8 @@ That function evaluates an `if`/`else if` chain of exact string equalities in th
 - This helper accepts internal class names. The FID functions instead resolve configured `MODULENAME` values to persistent identifiers.
 - Treat the returned value as a label only; use the actual module metadata and APIs for type-sensitive behavior.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `GetNameForModuleType`. Empty input returns an empty string.
+
 <small>Created 2026-07-15</small>

@@ -81,4 +81,8 @@ Failure-message punctuation depends on global `FormatSettings`.
 - [`RecodeDateTime`](RecodeDateTime.md) documents the shared sentinel and encoder path.
 - [`IncDay`](IncDay.md) performs interval arithmetic instead of field replacement.
 
+### Additional AI Info
+
+Check a normal input and this documented boundary before mapping the result of `RecodeDay`. Zero is not a valid day and does not mean preserve.
+
 <small>Created 2026-07-15</small>

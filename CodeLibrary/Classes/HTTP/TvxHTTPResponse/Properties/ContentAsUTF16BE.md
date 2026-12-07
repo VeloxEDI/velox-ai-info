@@ -42,4 +42,8 @@ Do not confuse this property with `ContentAsUTF16`, which uses little-endian byt
 
 - [RFC 2781: UTF-16](https://www.rfc-editor.org/rfc/rfc2781)
 
+### Additional AI Info
+
+Use `Response.ContentAsUTF16BE` with the `TvxHTTPResponse` receiver illustrated here. The example accesses it through [Response](../../../../Variables/Helpers/Response.md). The Code Library also has `ContentAsUTF16BE` on `TvxHTTP`. Use the receiver’s declaration to choose the call.
+
 <small>Created 2026-07-20</small>

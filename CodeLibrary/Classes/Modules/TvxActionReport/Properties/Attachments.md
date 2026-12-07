@@ -83,4 +83,8 @@ List mutation changes later email composition for the shared loaded action. Repl
 - [`TStringList`](../../../Lists/TStringList.md) — list operations and inherited string-list behaviour.
 - [`Locals`](../../../../Variables/Locals/Locals.md) — values used for path tag expansion.
 
+### Additional AI Info
+
+Bind `Attachments` to the `TvxActionReport` instance used by the surrounding operation. Use [TStringList](../../../Lists/TStringList.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

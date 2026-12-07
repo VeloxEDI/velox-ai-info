@@ -78,4 +78,8 @@ The object is constructed once with diagnostic dataset name `DATA_Order`; lower-
 - [`DATA_Order`](DATA_Order.md) is the primary name for this exact object.
 - [`DATA_POL`](DATA_POL.md) is the corresponding line alias, but its object is separate from the header.
 
+### Additional AI Info
+
+When tracing a changed row or cursor in `DATA_PO`, include [DATA_Order](DATA_Order.md) and [DATA_SO](DATA_SO.md) in the search. These names resolve to the same working dataset. Loading new records or moving the cursor through one name changes what the other scripts see.
+
 <small>Created 2026-07-15</small>

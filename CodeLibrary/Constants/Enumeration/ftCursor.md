@@ -39,4 +39,8 @@ The value is a result-set handle contract, not a numeric cursor position or a da
 
 Do not persist the ordinal as an external type code or assume the output can be read after closing its command/connection. Validate direction and provider support before execution, and fully process/close the cursor according to the calling API.
 
+### Additional AI Info
+
+When generating a field definition, select `ftCursor` only after matching the external field to the required Velox type. To inspect an existing field, compare its DataType with this named member of [TFieldType](../../Types/Enumerations/TFieldType.md).
+
 <small>Created 2026-07-15</small>

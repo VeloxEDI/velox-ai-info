@@ -52,4 +52,8 @@ Use [`Write`](Write.md) when the caller can handle partial progress. Use CopyFro
 
 The method cannot make a read-only stream writable and cannot guarantee persistence beyond the concrete descendant's buffering/flush semantics.
 
+### Additional AI Info
+
+Generate `TStream.WriteBuffer` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
+
 <small>Created 2026-07-15</small>

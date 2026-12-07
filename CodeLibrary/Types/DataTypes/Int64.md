@@ -44,4 +44,8 @@ Many JavaScript/JSON consumers preserve integers exactly only through `2^53 - 1`
 
 Arithmetic can exceed the range. Do not depend on overflow checks or wrapping; test bounds before operations involving untrusted values.
 
+### Additional AI Info
+
+For a real script declaration that uses `Int64`, start with [Low](../../Functions/Numeric/Low.md), [High](../../Functions/Numeric/High.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+
 <small>Created 2026-07-15</small>

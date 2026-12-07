@@ -57,4 +57,8 @@ This procedure queues only in memory; it does not move/upload/send or confirm de
 - [`CurrentFileName`](../Properties/CurrentFileName.md) and [`FileEvent`](../Properties/FileEvent.md) — path and write/read routing state.
 - [`DoMoveToTransport`](../Properties/DoMoveToTransport.md) — separate staging-move latch, not queue registration.
 
+### Additional AI Info
+
+Use `FileCon.RecordFileForTransport` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+
 <small>Created 2026-07-15</small>

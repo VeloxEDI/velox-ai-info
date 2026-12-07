@@ -44,4 +44,8 @@ The hidden base is empty. Moving before the first record sets BOF.
 
 It does not rerun the query or change sorting/filter rules.
 
+### Additional AI Info
+
+Use `View.Prior` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
+
 <small>Created 2026-07-15</small>

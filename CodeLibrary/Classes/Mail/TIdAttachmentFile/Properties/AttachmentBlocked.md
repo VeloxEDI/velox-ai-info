@@ -66,4 +66,8 @@ The constructor initializes the field to false. It is not recomputed whenever th
 
 Use the property to follow the decoder's recorded block path, not as the only existence, integrity or malware check. Even after a false result, handle save/open exceptions and verify required output.
 
+### Additional AI Info
+
+Read `TIdAttachmentFile.AttachmentBlocked` from the current object. If a script needs to change it, trace the operation that produces the value. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
+
 <small>Created 2026-07-15</small>

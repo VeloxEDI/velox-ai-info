@@ -65,4 +65,8 @@ The compiler-injected parameter is untyped so one public entry can serve these c
 
 `Length` does not count user-perceived characters, words, encoded display width, collection capacity or the highest array index. For a zero-based dynamic array, the highest valid index is `Length(A) - 1`; when the array is empty that expression is `-1`. For a static array with a nonzero lower bound, use `Low`/`High` rather than assuming zero-based indexes.
 
+### Additional AI Info
+
+For a worked use of `Length` inside another operation, see the example for [TBytes](../../Types/Arrays/TBytes.md).
+
 <small>Created 2026-07-15</small>
