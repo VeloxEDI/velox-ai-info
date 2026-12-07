@@ -4,8 +4,8 @@ description: Routes agents to instructions and documentation for flows.
 classification: public
 status: review-required
 owner: Kevin Tobias
-last_updated_by: Kevin Tobias
-last_updated: "2026-11-17T23:28:09Z"
+last_updated_by: Codex
+last_updated: "2026-12-07T04:56:07Z"
 ---
 
 # Flows authoring entry point
@@ -21,6 +21,8 @@ Read and follow [CFG child-data bindings](child-data-bindings.md) for native-sty
 For Process-led CFG packages, follow [CFG import packaging](../cfg-packaging.md). Preserve native `TvxActionMan` naming, put the primary Process first, keep requested Processes disabled and distinguish their state from the active wrapper and supporting modules. Follow the verified native layout and report import separately from native Test Compile.
 
 Read [actions](../actions/AGENTS.md) for each action/step and all relevant module entry points required by that Flow.
+
+After an interrupted package import, check each FID in the target environment. Reopen the Flow and read the data item selected for each affected step. Record a persisted binding, a successful Test Compile and a completed execution separately. [Import and validate](../../Velox/docs/promote-and-govern/import-and-validate.md)
 
 Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
 

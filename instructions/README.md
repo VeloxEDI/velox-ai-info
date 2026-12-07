@@ -4,8 +4,8 @@ description: Routes agents to shared rules and type-specific authoring instructi
 classification: public
 status: review-required
 owner: Kevin Tobias
-last_updated_by: Kevin Tobias
-last_updated: "2026-11-19T21:20:24Z"
+last_updated_by: Codex
+last_updated: "2026-12-07T04:56:07Z"
 ---
 
 # Configuration authoring instructions
@@ -31,6 +31,10 @@ For importable CFG output, also follow [CFG import packaging](cfg-packaging.md) 
 | APIs | [apis/AGENTS.md](apis/AGENTS.md) | No additional type-specific convention recorded yet |
 
 For a Flow containing a Map action with database source/destination Definitions and connections, read the Flow, action, Map, DB Definition and DB connection entry points. Script changes also require the scripts entry point. Route other tasks according to their actual dependencies.
+
+## Additional AI Info
+
+For a scripting question, go from the owning event to the [Code Library](../CodeLibrary/Intro.md), then read the entry’s **Additional AI Info**. For a connected investigation, use the [agent task guide](../Velox/docs/technical-reference/agent-task-guide.md). For a task in Designer, use the [UI Automation guide](../velox-uia/index.md) and the current window. These starting points also apply when reviewing an existing configuration.
 
 ## Maintaining the framework
 
