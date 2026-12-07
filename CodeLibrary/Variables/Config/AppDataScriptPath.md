@@ -45,7 +45,7 @@ The directory lookup can perform filesystem I/O. Velox ignores the Boolean `Forc
 
 **Related entries and official references**
 
-- [`DefaultDir`](DefaultDir.md) documents the unindexed generated tag entry.
+- [`DefaultDir`](DefaultDir.md) contains the configured default file path captured at script compilation.
 - [`AppDataPath`](AppDataPath.md) defines the root-selection rules.
 - [Embarcadero: ForceDirectories](https://docwiki.embarcadero.com/Libraries/Athens/en/System.SysUtils.ForceDirectories)
 - [Free Pascal: ForceDirectories](https://www.freepascal.org/docs-html/rtl/sysutils/forcedirectories.html) (compatibility reference)

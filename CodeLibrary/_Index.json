@@ -4062,7 +4062,13 @@
    "seemore": "",
    "seealso": "",
    "deprecated": "",
-   "path": "Functions\\DateTime\\FormatDateTime.md"
+   "path": "Functions\\DateTime\\FormatDateTime.md",
+   "alternates": [
+    {
+     "path": "Functions\\Format\\FormatDateTime.md",
+     "declaration": "Function FormatDateTime( const Format : string; DateTime : TDateTime) : string"
+    }
+   ]
   },
   "StreamToStringUTF16": {
    "visible": true,
@@ -5826,7 +5832,14 @@
    "deprecated": "",
    "path": "Variables\\Config\\AppDataLogPath.md"
   },
-  "DefaultDir": null,
+  "DefaultDir": {
+   "visible": true,
+   "declaration": "DefaultDir = <configured string value>",
+   "seemore": "",
+   "seealso": "",
+   "deprecated": "",
+   "path": "Variables\\Config\\DefaultDir.md"
+  },
   "DATA_ASNLine": {
    "visible": true,
    "declaration": "DATA_ASNLine: TvxClientDataSet",

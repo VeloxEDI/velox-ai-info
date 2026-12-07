@@ -1,6 +1,6 @@
 ---
 title: "FormatDateTime"
-description: "Formats a TDateTime with Delphi tokens and a fresh system-locale snapshot from an orphaned generated path."
+description: "Formats a TDateTime using date and time tokens and the host’s Windows system-default locale."
 sidebar_position: 2
 classification: public
 status: review-required
@@ -12,7 +12,7 @@ keywords:
   - date
   - time
   - locale
-  - generator-anomaly
+  - date-time-formatting
 ---
 
 ```Delphi
@@ -52,7 +52,7 @@ Formatted text. Exact names, AM/PM text and unquoted `/` or `:` separators can v
 
 `FormatDateTime` formats a `TDateTime` with Delphi date/time tokens. The effective script symbol is the later Velox formats registration, which delegates to [`vxFormatDateTime`](vxFormatDateTime.md) and captures Windows system-default locale settings for each call.
 
-This physical page is a known generator/index anomaly. `_Index.json` assigns `FormatDateTime` to the already approved [canonical Date & Time page](../DateTime/FormatDateTime.md), but the generator also left this unindexed Format-group page. Both pages describe the same callable; there is not a second Format-group overload. Keeping this page documented makes the Docusaurus route truthful without changing `_Index.json`.
+The Code Library lists `FormatDateTime` under both Date & Time and Format. The [Date & Time entry](../DateTime/FormatDateTime.md) is the primary index path. The Format entry records the declaration of the later registration that handles script calls.
 
 The example is fictional, uses quoted literal punctuation, is source-reviewed and was not executed by the documentation workflow
 
@@ -78,7 +78,7 @@ The modified compiler permits duplicate registrations and searches procedures ne
 - Locale is the machine system default, not necessarily the logged-in account's regional configuration.
 - Delphi generally copies unrecognised pattern characters and treats the remainder after an unmatched quote as literal text. The formatter is not a strict pattern validator.
 - Windows era tokens use current-thread-locale operating-system calls, a specialised dependency that can differ from the local `TFormatSettings` record.
-- The generated route is unindexed and should not be treated as another public overload, registration or ownership source.
+- Both Help paths resolve to the same scripting name. The group you browse has no effect on the formatter used by your script.
 - Free Pascal documents extra option overloads and a stricter invalid-character error. Those differences are compatibility context only.
 
 **Side effects**
@@ -95,7 +95,7 @@ The effective wrapper creates a local settings record per call, avoiding ordinar
 
 **Remarks**
 
-Use the canonical Date & Time page as the index-backed reference. This page exists so direct Docusaurus access to the orphaned generated route does not expose a blank help file.
+For the difference between locale-sensitive separators and quoted literals, see the worked example on the [Date & Time page](../DateTime/FormatDateTime.md).
 
 **Related entries**
 
