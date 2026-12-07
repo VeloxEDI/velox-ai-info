@@ -1,11 +1,11 @@
 ---
 title: fstTLS13
-description: Uses the label TLS v1.3 but currently maps to Indy's TLS 1.2 method, so it does not enable or prove TLS 1.3.
+description: Sets the minimum client version to TLS 1.3.
 sidebar_position: 84
 classification: public
 status: review-required
 owner: Cam Hart
-keywords: [velox, scripting, constant, tls13, tls12, mismatch, security]
+keywords: [velox, scripting, constant, tls13, tls, http]
 ---
 
 ```Delphi
@@ -15,7 +15,7 @@ fstTLS13 = 2
 ### Example
 
 ```Delphi
-function IsMislabelledTLS13(const Value: TvxSSLClientType): Boolean;
+function UsesTLS13Minimum(const Value: TvxSSLClientType): Boolean;
 begin
   Result := Value = fstTLS13;
 end;
@@ -23,14 +23,11 @@ end;
 
 ### Usage
 
-`fstTLS13` uses the label TLS v1.3 but currently maps to Velox's TLS 1.2 method, so it does not enable or prove TLS 1.3.
+Sets the minimum client version to TLS 1.3. Use for a service that requires TLS 1.3. A peer that supports only TLS 1.2 cannot complete this handshake.
 
 ### Additional Technical Info
-`fstTLS13` is ordinal 2 of [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display text is `TLS v1.3`, but `IndySSLTypeArray[fstTLS13]` is `sslvTLSv1_2`. Velox attaches the SSL handler, so the effective configured method is TLS 1.2.
 
-This naming/implementation mismatch is material for security/compliance evidence. Do not claim TLS 1.3 support from the enum, UI or saved configuration. If TLS 1.3 is mandatory, it requires a product/runtime implementation and independent deployed-wire verification. Until then, use [`fstTLS12`](fstTLS12.md) to state the actual current method clearly.
-
-The example only detects the misleading selection and was source-reviewed; no TLS/network/certificate/runtime/image test ran.
+`fstTLS13` is ordinal 2 in [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display label is **TLS v1.3**. See [SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) for local HTTP client settings and certificate checks.
 
 **External references**
 

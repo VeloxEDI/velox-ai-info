@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetReportFID('Daily Exceptions');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required Report was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

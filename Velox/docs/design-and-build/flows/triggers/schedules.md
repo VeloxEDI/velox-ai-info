@@ -26,7 +26,7 @@ Configure VeloxService to run a tested Flow on a daily, weekly or monthly schedu
 | Monthly day | Day `1` |
 | Weekly days | Monday through Friday |
 | Start time | 12:01 am |
-| End/Until time | No explicit value (`0`) |
+| End/Until time | 11:59 pm |
 
 Defaults describe a newly created module; they do not activate a schedule while the trigger remains manual/none.
 

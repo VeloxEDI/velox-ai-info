@@ -77,7 +77,7 @@ That effective entry calls `vxFormats.FormatDateTime`, then `vxFormatDateTime`. 
 - Output can differ between Velox hosts whose Windows system locales differ. It can also change after the host's system-default locale changes.
 - The wrapper captures `LOCALE_SYSTEM_DEFAULT`, not a per-map locale, source-data locale or timezone.
 - `FormatDateTime` formats the fields already present in `D`; it does not convert between UTC and local time and cannot tell which interpretation the value carries.
-- The earlier direct registration remains in source but is shadowed by the later wrapper. The separate unindexed generated page under the Format group is a known generator anomaly; this Date & Time page is the indexed public entry.
+- The later wrapper handles calls to `FormatDateTime`. Its [Format group entry](../Format/FormatDateTime.md) records the later declaration under the same indexed scripting name.
 - Delphi's formatter is permissive: an unrecognised character is generally copied to the result, and an unmatched quote consumes the rest of the pattern as literal text. Free Pascal documents an `EConvertError` for an invalid format character, so its failure contract must not be applied to Velox.
 - On Windows, Delphi's era tokens (`g`/`gg` and `e`/`ee`) call operating-system era formatting through the current thread locale. That specialised path can therefore have a different locale dependency from the wrapper's system-default `TFormatSettings` snapshot.
 - Free Pascal documents additional `Options` arguments and has its own localisation rules. Those overloads are not exposed by this Velox declaration.

@@ -30,6 +30,8 @@ end;
 `LoadFromBytes` replaces the pending HTTP request body with the complete supplied byte array. After the call, the request-content position is at the end; reset it before any operation that reads from the current position.
 
 ### Additional Technical Info
+
+Loading a raw body discards any prepared multipart form first. If you intend to send form fields and a file together, add the file with `Http.Multipart.AddFile`. [Multipart request example](../../TvxHTTP.md#send-multipart-form-data)
 `LoadFromBytes` clears the client's internal pending-request [`Content`](../Properties/Content.md) stream and writes all elements of `aBytes` beginning at position zero. An empty array leaves a genuinely empty body.
 
 The bytes are copied; the caller retains the array and can change or release it afterward. For nonempty input, the internal stream finishes positioned at its end. Indy later rewinds the complete stream when a body-capable request is sent.

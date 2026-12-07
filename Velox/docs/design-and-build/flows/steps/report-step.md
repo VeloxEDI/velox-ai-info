@@ -18,10 +18,10 @@ A Report step opens its source Definition and renders a selected Report to a vie
 | **Source Data** | None | Required Definition-backed source. |
 | **Output destination** / `OutputDest` | Viewer | Viewer, printer, file or email. A service cannot use an interactive viewer as an unattended delivery design. |
 | **Output type** / `OutputType` | PDF | Rendered content/output format. Confirm the exact options in the installed Designer and receiver contract. |
-| **Output details** | Empty | Destination-specific value; may contain tags. Validate evaluated printer, file or email target. |
-| **File details** | Empty | Additional file-output detail. Its exact format is output-path dependent; verify with a generated sample. |
-| **Attachment** | Empty | Attachment configuration for applicable output. |
-| **Miscellaneous** | Empty | Additional report option string. Use only with a source-verified deployment convention. |
+| **Output details** | Empty | For File, enter the complete output path including the filename. Velox creates missing folders and replaces an existing file at that path. For Printer, a blank value uses the current printer. For Email, enter the To recipients. These values can use Flow tags. |
+| **File details** | Empty | For Email, name the rendered attachment, for example `DailySummary.pdf`. Non-HTML email logs an error if this field is blank and still attempts to send. HTML goes in the message body and is also attached if you supply this name. |
+| **Attachment** | Empty | Additional file paths for email. Separate multiple paths in this field with a vertical bar (`&#124;`). Velox expands tags before attaching. Check the received attachments because errors opening these additional files can pass without a log entry. |
+| **Miscellaneous** | Empty | Sets the email subject after Flow tags expand. If blank, the subject starts with `(Velox) Report Attached From` followed by the sender name. |
 | **BCC email** | Empty | Blind-copy recipients for email output. Treat addresses as governed personal/business data. |
 
 ## Test each destination separately
@@ -32,4 +32,4 @@ A Report step opens its source Definition and renders a selected Report to a vie
 4. Verify the physical file, printer job or received message plus its log—not only Flow status.
 5. Repeat after changing output type, template, runtime identity or destination host.
 
-Printer availability, filesystem permissions and SMTP delivery depend on the service host/account. Test mode does not guarantee suppression of Report output. For REST execution, report handling can write to the API response stream, so response content/status must be tested end to end.
+For a REST invocation the step streams the selected format into the API response. This takes precedence over the configured destination. For scheduled or manual delivery, test the actual service identity, output path, printer or mailbox.

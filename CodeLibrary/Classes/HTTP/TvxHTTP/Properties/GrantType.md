@@ -38,7 +38,7 @@ Treat `gtPassword` as legacy provider compatibility only. Do not use `gtAuthCode
 | Value | Current behavior |
 |---|---|
 | `gtAuto` | Replaced during configuration with the provider table's default. Microsoft, Google and NetSuite select client credentials. Custom OAuth remains `gtAuto`, then `Authorize` falls through to client credentials. |
-| `gtClientCredentials` | Posts a client-credentials request to [`TokenURL`](TokenURL.md). NetSuite instead creates an ES512 JWT client assertion. |
+| `gtClientCredentials` | Posts to the [token endpoint](TokenURL.md). NetSuite uses a signed client assertion. Microsoft also uses an assertion when a [signing key](Certificate.md) is configured. |
 | `gtPassword` | Posts client ID, client secret, resource-owner username/password and scope to the token endpoint. |
 | `gtAuthCode` | Calls the configured authorization URL synchronously and expects token JSON directly; it does not implement the normal browser, callback and code-exchange sequence. |
 
@@ -52,7 +52,7 @@ The authenticator persists across requests. Every configuration clears `RefreshT
 
 OAuth acquisition exceptions are logged and re-raised inside `DoOAuthAuthorisation`, but `HTTPAuthorization` catches them and reports authentication as unhandled. With default pre-emptive setup, the outer request commonly returns before contacting the resource rather than delivering that exception to the script. Inspect Velox errors as well as the response state when diagnosing authentication.
 
-OAuth endpoints and credentials require TLS with server authentication. The nested `TvxHTTP` used by client-credentials and password grants has the same reviewed certificate-validation gap as the outer helper; do not assume the acquisition channel is authenticated merely because `TokenURL` uses `https`.
+Check TLS trust for the token endpoint as well as for the protected resource. The client-credentials and password grants create a separate HTTP client for token acquisition.
 
 **External references**
 

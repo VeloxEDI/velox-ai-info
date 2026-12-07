@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [api-deployment, tls, authentication]
 ---
 
-Deploy Velox API Service only behind a reviewed gateway/front-end boundary. The core service executes configured GET/POST Flows but is not the complete untrusted-network security boundary. Reviewed source did not establish central authentication or `Allow anonymous` enforcement in the dispatcher; TLS/certificate behaviour must also be proven for the exact service build rather than assumed from a configured port.
+For a gateway deployment, configure access at both hops. The gateway authenticates the caller against VxData. It uses its own gateway token over HTTPS to pass the resolved user number to Velox API Service. Configure the matching token for the intended environment and restart that API service after changing credentials.
 
 ## Required boundary
 
@@ -23,7 +23,7 @@ The gateway authenticates the caller, authorises the exact operation, validates 
 
 1. Approve the network diagram, trust boundaries, DNS, certificates and allowed callers.
 2. Configure TLS termination and TLS-protected upstream traffic where required; do not silently downgrade HTTPS.
-3. Implement managed, revocable authentication and endpoint-level authorisation at the gateway. Strip caller-supplied identity headers and inject trusted identity only on a protected upstream connection.
+3. Configure the gateway's upstream token and the matching **Gateway token** in General Setup. Keep gateway and direct API tokens distinct. Apply the deployment’s operation-level authorisation and traffic limits.
 4. Restrict direct network access to Velox API Service.
 5. Define payload, timeout, concurrency and rate limits from measured Flow/downstream capacity. Do not rely on the normal scheduled-Flow semaphore for REST execution.
 6. Deploy matching configuration, REST Flows and validated OpenAPI JSON.

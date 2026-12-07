@@ -16,7 +16,7 @@ The current portal contains authenticated transaction workflows including config
 2. Open the intended record and confirm its manifest/header/consignment identity, party, current status, revision and related lines/events before editing.
 3. Understand displayed defaults. New shipments can inherit application/party defaults for billing, consignor/consignee, service/type, dates and temperature; confirm them for the real transaction.
 4. Change only fields your business process owns and enter required reason/evidence where the deployment provides it.
-5. Save once, follow any configured next/book/price workflow, then reopen or return to the list and confirm the stored result.
+5. Save once, follow the applicable booking or pricing action, then reopen the record and confirm the stored result. The current portal shipment-pricing action requires the `GetShipmentPrice` procedure supplied in SQL Server VxData 1.20. Check compatibility with your administrator before relying on it after a [VxData 1.21 upgrade](../install-and-upgrade/install/configure-databases.md).
 6. If a configured print/book/Flow action is required, run it separately and verify its result.
 
 Non-administrator editability can depend on an ownership check for the transaction's party. Do not ask an administrator to bypass ownership merely to force a correction; resolve the party/user assignment or use the governed data-correction process.

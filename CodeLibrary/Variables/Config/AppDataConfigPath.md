@@ -38,7 +38,7 @@ The normal default is `C:\ProgramData\Velox\Config\`; the exact root can be chan
 
 The script registration directly invokes `vxConfigPath.AppDataConfigPath`. It delegates to `GetAppDataPath('Config\')`, which concatenates the cached [`AppDataPath`](AppDataPath.md), checks the directory, and invokes `ForceDirectories` if it is absent. The path critical section serializes those operations within the current process.
 
-This is shared configuration storage, not the signed-in user's configuration folder. Use [`UserDataConfigPath`](UserDataConfigPath.md) for per-user Designer state. A service normally runs under a different account but can resolve the same machine-wide path; actual access remains subject to Windows ACLs and service identity.
+This is the instance configuration directory. A Manager installation can use a shared `Connections.json` catalogue outside it. The catalogue resolver checks the shared Manager location first and falls back to `Config\Connections.json` when the shared file is absent. An isolated Test candidate keeps this configuration root. Use [UserDataConfigPath](UserDataConfigPath.md) for per-user Designer state.
 
 Reading the function can perform filesystem I/O. The implementation ignores `ForceDirectories`' Boolean result, so callers that intend to write should handle the write failure rather than treating this string as proof of availability. The function does not validate a filename appended by the script, prevent traversal, or open any file.
 

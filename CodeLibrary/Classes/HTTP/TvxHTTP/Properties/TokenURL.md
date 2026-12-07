@@ -39,13 +39,13 @@ end;
 | `fatNetsuiteOAuth` | `https://<Tenant>.suitetalk.api.netsuite.com/services/rest/auth/oauth2/v1/token` |
 | `fatCustomOAuth` | Empty; supply a usable endpoint. |
 
-[`gtClientCredentials`](GrantType.md) and `gtPassword` post directly to this endpoint using a newly created nested `TvxHTTP`. The ordinary branch concatenates form values without percent-encoding; the NetSuite branch posts a signed JWT assertion. The nested HTTP client performs no automatic authentication but has the same local TLS certificate-validation gap as this class.
+Client credentials and password grants use a separate HTTP client to post to this endpoint. Ordinary form values are concatenated without percent-encoding. For NetSuite and for Microsoft client credentials with a signing key, the effective endpoint is also the signed assertion’s audience. [Grant types](GrantType.md)
 
 The OAuth class also contains refresh-token and authorization-code exchange routines that use Embarcadero `TRESTClient`. In the normal `TvxHTTP` path, every call to `Configure` clears `RefreshToken`, and the selected authorization-code routine never calls the exchange method. Those branches therefore do not provide a working refresh/code-exchange lifecycle here. Token responses without a valid `expires_in` are assigned expiry zero and trigger another original-grant acquisition next time; a future expiry paired with a blank token instead suppresses another attempt until the expiry passes.
 
 Changing `TokenURL` does not clear the cached `AccessToken` or expiry. A still-valid token can continue to be sent after the endpoint changes. Use a new `TvxHTTP` object when changing provider, tenant, token endpoint or client identity.
 
-This is an unrestricted outbound destination reached with the Velox process's network authority and supplied with high-value credentials. Require a fixed allowlisted HTTPS endpoint under the expected provider authority. OAuth explicitly requires TLS with authenticated server identity; the reviewed nested Velox helper does not currently meet that verification requirement.
+Select the fixed HTTPS endpoint supplied by the identity provider. Verify certificate trust for the token request from the executing account.
 
 **External references**
 

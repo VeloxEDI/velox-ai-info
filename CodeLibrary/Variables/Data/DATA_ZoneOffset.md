@@ -22,6 +22,11 @@ DATA_ZoneOffset: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_ZoneOffset, ['ZoneCode,string,50', 'OffsetMinutes,integer', 'Description,string,100']);
+  if not DATA_ZoneOffset.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_ZoneOffset.Append;
   DATA_ZoneOffset['ZoneCode'].AsString := 'EXAMPLE';
   DATA_ZoneOffset['OffsetMinutes'].AsInteger := 720;

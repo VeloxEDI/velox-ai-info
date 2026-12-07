@@ -39,7 +39,7 @@ Redirects are followed by default, cookies and stored headers persist between ca
 
 GET is defined as safe and idempotent at the protocol level, but the remote service can violate those expectations. Velox performs no caching, retry policy or response media-type validation. Reading a text view can allocate another whole-body copy; inspect length/type and impose endpoint limits for large or untrusted responses.
 
-URLs run with the Velox process's network reach. Allowlist externally influenced destinations. The reviewed local SSL configuration does not enable peer verification, so HTTPS does not currently establish reliable server identity in this helper.
+Requests use the Velox process’s network access. Select a trusted destination and check the [TLS client settings](../Properties/SSLClientType.md) when diagnosing an HTTPS failure.
 
 **External references**
 

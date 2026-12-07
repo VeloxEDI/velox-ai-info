@@ -12,7 +12,7 @@ keywords: [POP3 input, POP, SASL, after receiving]
 | --- | --- | --- |
 | Host / port | Empty / `110` | POP3 endpoint. Configure the approved TLS/port combination rather than assuming port 110 is appropriate. |
 | Use SASL | Cleared | Enables SASL authentication. |
-| After receiving | Delete | Delete or leave the message on the server after retrieval. |
+| After receiving | Delete | Requests deletion after Velox successfully saves a matching named attachment from that message. A message with no match stays available. |
 | Shared authentication/TLS/timeouts | Base defaults | See the shared Transport reference and prove actual peer verification/negotiation. |
 
-POP3 offers fewer mailbox-state controls than IMAP. Leaving messages can retrieve them again; deleting immediately can reduce recovery options if later processing fails. Test unique correlation, attachment extraction, malformed/large mail, network loss after retrieval, delete failure and restart behaviour. Do not enable repeated automatic retrieval without a durable duplicate rule. See [operate Transports](../operate-transports.md).
+Test with one matching attachment and one message that should remain. Check the downloaded filename and log event, then check mailbox state after disconnect. With deletion disabled, a later poll can collect the same attachment again. Verify downstream processing separately before replaying a message. [Operate Transports](../operate-transports.md)

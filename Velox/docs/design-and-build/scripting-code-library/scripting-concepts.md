@@ -28,7 +28,7 @@ Compilation checks syntax and known declarations. It does not prove that sample 
 
 ## Variables and Variable Groups
 
-Variables provide named values that configuration and scripts can reuse. Variable Groups organise those values and are reloaded when Velox changes configuration context or a runtime host loads configuration.
+Variable Groups hold named values shared by scripts and configuration. Designer keeps separate Test and Production caches. Switching back to an environment can restore its existing values. Reopen the saved group in that environment to check a change. [Variables and Scriptlets](variables-and-scriptlets.md)
 
 Treat variables as configuration, not as a safe place to publish secrets. Follow the approved credential mechanism for passwords, tokens and private keys. Check the selected test or production context before changing shared values.
 
@@ -44,7 +44,11 @@ Velox registers scripting objects, functions and event-specific data for support
 
 Use the Code Library as the authority for available signatures in the installed version. The repository reference and the installed Code Library can differ, so verify important functions in the actual target installation before deployment.
 
-Do not copy large sections of generated reference material into a script guide. Link to the [published Code Library](/code-library/ScriptingGuide), and explain only the workflow or decision needed by the reader.
+For an event example or exact call signature, find the symbol in the [Code Library](https://docs.veloxedi.com/code-library/ScriptingGuide). For a reusable model request, use a [configured AI Prompt](../transformations-output/ai-prompts.md).
+
+## Report a script failure
+
+Call `LogError` with a message that identifies the failed check, then use `Exit` to stop the current procedure. When validation runs in a helper, return failure and have the calling event exit too. `LogError` records the error and returns to the next statement. Keep required cleanup on the exit path and check any writes already performed. [Velox script failure-handling standard](https://github.com/VeloxEDI/velox-ai-info/blob/main/instructions/scripts/failure-handling.md)
 
 ## Safe scripting practices
 

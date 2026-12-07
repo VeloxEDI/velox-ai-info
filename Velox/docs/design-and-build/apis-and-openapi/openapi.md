@@ -34,7 +34,7 @@ These declarations describe possible client contracts. They do not configure or 
 
 ## Contract checks
 
-Generated API-key and bearer schemes do not establish authentication in Velox API Service. Ensure the document matches the gateway's real credential, scope and error contract. Also compare each operation with observed runtime behaviour because the current dispatcher supports GET and POST only and does not visibly enforce the configured REST method.
+Compare each generated operation with its saved Flow endpoint, method and gateway route. A security scheme describes what a client should send. Configure accepted credentials separately in [API and web settings](../../administer-velox/general-setup/api-and-web.md), then verify a protected Test request through the gateway.
 
 Check that:
 

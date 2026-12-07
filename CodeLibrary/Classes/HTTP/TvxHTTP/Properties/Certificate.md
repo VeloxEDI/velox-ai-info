@@ -1,6 +1,6 @@
 ---
 title: Certificate
-description: Names the private-key file used to sign NetSuite OAuth client assertions, despite the property's certificate-oriented name.
+description: Select the private-key file for a NetSuite or Microsoft OAuth client assertion.
 sidebar_position: 4
 classification: public
 status: review-required
@@ -25,25 +25,25 @@ end;
 
 ### Usage
 
-Names the private-key file used to sign NetSuite OAuth client assertions, despite the property's certificate-oriented name.
+Set `Certificate` to the protected EC private-key file registered for the application’s client assertion. NetSuite uses this path for client credentials. Microsoft uses it when a certificate path is supplied. The process running the script needs read access.
 
 ### Additional Technical Info
-`Certificate` defaults to an empty string and is consulted only by the NetSuite OAuth client-credentials path. Despite its name, the value is a filename from which Velox loads the private signing key. The matching public certificate is what an administrator uploads to NetSuite.
+The default is empty. On first use, `CreateJWTToken` reads the PEM as ASCII and caches it. The key must contain a supported EC private key.
 
-When the first NetSuite assertion is needed, the authenticator reads the entire file as ASCII and caches the resulting key text. It then creates a JWT with:
+For both supported assertion paths the client builds these JWT values.
 
-- `iss` set to [`ClientId`](ClientId.md);
+- `iss` and `sub` are the configured [client ID](ClientId.md).
 - `scope` set to [`Scope`](Scope.md);
-- `aud` fixed from [`Tenant`](Tenant.md) as the NetSuite token endpoint;
+- `aud` is the effective [token endpoint](TokenURL.md), including an explicitly configured override.
 - issue time `Now` and expiry 59 minutes later;
 - `kid` set from [`Secret`](Secret.md); and
-- an ES512 signature made with the cached file content.
+- The EC curve selects the signature algorithm. P-256 selects ES256, P-384 selects ES384, P-521 selects ES512 and secp256k1 selects ES256K. Confirm provider acceptance for the registered key.
 
 The cache is not keyed by filename. Changing `Certificate` after the first assertion does not clear the cached key, and [`ClearAuthentication`](../Methods/ClearAuthentication.md) does not clear it either. Use a new `TvxHTTP` object after rotating or changing the key file.
 
 The file is opened using the Velox process account and can therefore expose any readable file if the path is untrusted. Keep it outside script/source repositories, restrict its ACL to the service identity and administrators, and obtain the path from approved protected configuration. The key is retained as a managed string and is not explicitly zeroed. Missing, unreadable or malformed key material raises during authentication before the resource request.
 
-This property does not configure the TLS client certificate used for HTTPS, and it does not repair the HTTP helper's absent server-certificate validation. It is solely NetSuite JWT signing material.
+This key signs OAuth assertions. Configure HTTPS trust separately for the token endpoint and the protected resource.
 
 **External references**
 

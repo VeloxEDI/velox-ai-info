@@ -40,7 +40,7 @@ end;
 
 Consequences:
 
-- an empty source returns immediately and preserves all prior pending content;
+- the call clears any prepared multipart form even when the source stream is empty. An empty source leaves prior raw bytes intact.
 - a normally end-positioned destination receives the source as an append;
 - a destination positioned inside existing content is overwritten from that point, but any longer old tail remains;
 - the source is left at its end after a successful copy; and

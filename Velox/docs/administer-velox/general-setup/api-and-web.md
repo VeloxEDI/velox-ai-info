@@ -22,7 +22,13 @@ Use these settings to configure the API listener and the addresses published for
 | Web install path / `VeloxWebInstallPath` | folder / test `c:\inetpub\Velox_Test\`, production `c:\inetpub\Velox\` | Used by API/OpenAPI export to `wwwroot\openapi\`; not the current Aspire deployment contract |
 | Web URL / `VeloxWebUrl` | derived read-only HTTPS URL | Display/persisted address |
 
-:::tip Verify HTTPS and caller access
+## Authorise callers
+
+In **General Setup → API**, configure bearer tokens for direct access to protected Flows. Leave **Allow anonymous** cleared on each protected Flow. A direct token runs the Flow with user number zero. For a gateway deployment, set a distinct **Gateway token** here and configure the same credential on the gateway. The gateway authenticates the caller and supplies their positive user number.
+
+Save and restart the API service for the selected environment. Verify that a harmless protected Flow accepts the intended caller and refuses a request without credentials with HTTP 401. A gateway may reject a request before it reaches the service.
+
+:::tip Verify HTTPS
 Connect using the hostname clients will use and check that the certificate is trusted. Then confirm that an authorised caller can run a harmless test Flow and an unauthorised caller is refused at the approved access boundary.
 :::
 

@@ -1,6 +1,6 @@
 ---
 title: fstNoSSL
-description: Disables the SSL/TLS IO handler and permits plaintext transport even though its otherwise-unused mapping-table entry is TLS 1.2.
+description: Detaches the local HTTP TLS handler.
 sidebar_position: 77
 classification: public
 status: review-required
@@ -23,13 +23,10 @@ end;
 
 ### Usage
 
-`fstNoSSL` disables the SSL/TLS IO handler and permits plaintext transport even though its otherwise-unused mapping-table entry is TLS 1.2.
+Detaches the local HTTP TLS handler. Use only for an endpoint deliberately configured for plain HTTP.
 
 ### Additional Technical Info
-`fstNoSSL` is ordinal 0 of [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). HTTP sets its method-table value first (TLS 1.2) but then detaches the IO handler; transports similarly attach/configure SSL only when the member is not NoSSL. The effective result is no TLS.
 
-Use it only for an explicitly approved plaintext/local protocol contract. Never send Basic credentials, bearer tokens, OAuth tokens, sensitive payloads or personal/business data over an untrusted network with this selection. A URL beginning `https` does not make this contradictory configuration safe; align URL, port, transport and handler settings.
-
-NoSSL does not mean “skip certificate validation while retaining encryption”; it removes the TLS layer. The example was source-reviewed; no plaintext/TLS/network/runtime/image test ran.
+`fstNoSSL` is ordinal 0 in [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display label is **None**. See [SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) for local HTTP client settings and certificate checks.
 
 <small>Created 2026-07-15</small>

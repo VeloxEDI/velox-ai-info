@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetFileDefFID('Inbound Orders');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required File Definition was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

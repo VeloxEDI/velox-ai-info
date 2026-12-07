@@ -16,7 +16,7 @@ Upgrade only with a release-specific runbook that identifies compatible starting
 1. Confirm the supported starting and target releases and review release notes.
 2. Inventory executables, ProgramData assets, system connections, service identities, modules and external dependencies.
 3. Take and test restorable database and required filesystem/configuration backups.
-4. Obtain approved packages, checksums and ordered VxConfig/VxData scripts.
+4. For a Manager-managed instance, use the approved release package and its matching database upgrader. For a manual deployment, obtain the version-matched database scripts and their required order.
 5. Define downtime, verification, rollback decision point and owners.
 
 ## Upgrade

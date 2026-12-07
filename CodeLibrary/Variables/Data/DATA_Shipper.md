@@ -22,6 +22,11 @@ DATA_Shipper: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Shipper, ['Code,string,100', 'Name,string,100', 'TypeNum,integer']);
+  if not DATA_Shipper.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Shipper.Append;
   DATA_Shipper['Code'].AsString := 'SHIPPER-001';
   DATA_Shipper['Name'].AsString := 'Example Shipper';
@@ -39,12 +44,12 @@ end;
 
 Current helpers load `Party` master rows for party type 7. `Party_Shipper` separately maps partner and `TheirCode` to a shipper `PartyNum`; it is a relationship row, not the complete shipper.
 
-That convention is guidance for choosing queries and field names, not a guarantee. A configured source/destination or customer extension may expose a different subset or additional columns. Use `FindField` for optional columns and never assume a named field merely because this page describes the current base schema.
+The active query or field definitions determine which columns are available. Use `FindField` before reading an optional column.
 
 **Behaviour, lifecycle and side effects**
 
 - Velox loads all returned rows into memory and preserves fetched string whitespace. Large results can use substantial memory.
-- Field access, navigation, filtering, indexing, inserts, edits, posts and deletes mutate this shared object. Closing or recreating it invalidates retained fields and record positions.
+- Read fields at the current record. Moving the cursor or changing a filter affects every script using this dataset. After closing or recreating it, look up fields again.
 - `Post` updates the client dataset; it is not proof of an external database write or transaction commit. SQL or file effects belong to the function used to populate or persist it.
 - Data helper functions generally catch and log SQL or creation failures, potentially leaving the object inactive or reset. Direct invalid field, conversion or dataset-state operations can raise.
 - Action cleanup closes every friendly dataset. Velox owns the object; never free it or depend on records surviving another action execution.

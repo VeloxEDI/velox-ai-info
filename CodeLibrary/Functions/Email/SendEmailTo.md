@@ -32,6 +32,11 @@ begin
     '<p>This is fictional example content.</p>',
     Attachments);
 
+  if not Sent then
+  begin
+    LogError('The notification could not be sent. Check the mail settings and log.');
+    Exit;
+  end;
   Value := Sent;
 end;
 ```
@@ -81,7 +86,7 @@ SendEmailCC(aTo, '', '', '', '', aSubject, aMessageHTML, aAttachment)
 - Sender address, display name/organisation and selected SMTP/relay/authentication/TLS settings come from the General Setup snapshot taken at call creation.
 - No CC or BCC list is supplied.
 - If To is empty, the terminal attempts `AdminEmail`. If `OverrideEmail` is non-empty, it subsequently clears the supplied/default recipient lists and sends only to the override list.
-- A non-empty body is treated as HTML and is not sanitised. The wrapper creates an HTML MIME part with `7bit` transfer metadata but does not assign a charset.
+- A non-empty message is treated as HTML. The HTML part uses UTF-8 and quoted-printable transfer encoding. Escape dynamic values that should appear as literal text.
 - An empty body uses configured default-body processing when available; that path changes CRLF sequences to `<br>`.
 
 **Edge cases and quirks**
@@ -90,7 +95,7 @@ SendEmailCC(aTo, '', '', '', '', aSubject, aMessageHTML, aAttachment)
 - An empty `aTo` and empty `AdminEmail` can reach the transport rather than returning a dedicated missing-recipient result.
 - There is no way to override only one sender field through this declaration: both are deliberately omitted and both use configuration. Use `SendEmail` or `SendEmailCC` when explicit sender values are required.
 - Attachment existence/construction failures are caught by `TvxEmail.AttachFile`, and its `nil` result is ignored. A true function result can therefore accompany a message that omitted an expected attachment.
-- The current SSL peer callback returns `True` without using Indy's reported verification result, error, depth or certificate. The client-key password callback supplies an empty string. Direct-relay TLS behaviour also differs from the normal SMTP path.
+- The email TLS handler honours the library’s preverification result and supplies the configured client-key password when requested. Check direct relay and authenticated SMTP separately.
 - Relay status retains only the most recent callback's exception state; it is not a per-recipient delivery ledger.
 - The send wrapper re-raises exceptions rather than converting them into `False`.
 

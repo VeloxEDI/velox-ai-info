@@ -19,9 +19,12 @@ procedure ScriptEvent(var Value: variant);
 begin
   GetDataFromDB(
     SafeStringToGuid('{11111111-2222-3333-4444-555555555555}'),
-    Data,
+    DATA1,
     'select ItemID, ItemText from ExampleItems where Enabled = 1');
-  Value := Data.RecordCount;
+  if Action.ActionStatus and DATA1.Active then
+    Value := DATA1.RecordCount
+  else
+    Value := Null;
 end;
 ```
 

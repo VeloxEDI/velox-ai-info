@@ -17,7 +17,7 @@ keywords: [runtime, service, concurrency]
 | Schedule | Velox Service schedule manager | Active scheduled Flows loaded/synchronised; configured per-Flow concurrency applies | Flow execution completes under service identity |
 | File monitor | Velox Service monitor manager | Directory watcher and pending-file queue; existing files can be scanned at manager start | Flow ends, then file lifecycle/external effects still need verification |
 | Inbound Transport | Velox Service inbound manager | Transport-specific polling/receive plus action thread | Receive, Flow processing and later outbound work have separate checkpoints |
-| REST | Velox API Service REST manager | Active endpoints keyed by configured path; current branch handles GET/POST | HTTP response follows Flow outcome/timeout; normal Flow semaphore is not visibly used and gateway is separate |
+| REST | Velox API Service | Active endpoints keyed by path. Access and method checks precede Flow execution. | Check the HTTP result, Flow log and external outcome. Gateway timeouts and concurrency controls apply separately. |
 | Sub Action | Current parent execution | Loaded child Flow receives parent test/locals/log context | Runs within parent orchestration; external effects remain independent |
 | Linked successor | Current execution host after parent success | Success-link chain | Successors run sequentially and stop when a linked Flow fails |
 | Outbound Transport step | Flow host plus outbound manager | Step registers queue work; manager polls using Transport attempt interval | Flow can finish before delivery completes asynchronously |

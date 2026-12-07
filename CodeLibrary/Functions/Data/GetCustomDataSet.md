@@ -17,8 +17,9 @@ procedure GetCustomDataSet(const aDataSet: TvxClientDataSet;
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
-  GetCustomDataSet(Data,
+  GetCustomDataSet(DATA1,
     ['Key,string,50', 'Amount,double', 'Processed,boolean']);
+  Value := DATA1.Active;
 end;
 ```
 

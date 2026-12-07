@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetSQLScriptFID('Refresh Staging');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required SQL Script was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

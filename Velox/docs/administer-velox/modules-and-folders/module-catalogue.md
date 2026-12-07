@@ -17,6 +17,7 @@ Use this catalogue to select a persisted object. Flow data items and Flow steps 
 | DB Connection | Reusable database connectivity and transaction/pool settings | Driver/provider, endpoint and credentials | [Database Connections](../../design-and-build/connections/database/index.md) |
 | File Connection | Reusable paths, masks, naming and file lifecycle | Filesystem/share rights | [File Connections](../../design-and-build/connections/file/index.md) |
 | DB/File Definition | Structured database or file data | Connection and schema/format | [Data Definitions](../../design-and-build/data-definitions/index.md) |
+| AI Prompt | Reusable AI instructions and response settings | Primary provider and calling script | [AI Prompts](../../design-and-build/transformations-output/ai-prompts.md) |
 | Map | Source-to-destination transformation | Source and destination Definitions | [Maps](../../design-and-build/transformations-output/maps/index.md) |
 | Report | Report layout and output | Source Definition | [Reports](../../design-and-build/transformations-output/reports/index.md) |
 | SQL Script | Reusable SQL text | DB Connection | [SQL Scripts](../../design-and-build/transformations-output/sql-scripts.md) |

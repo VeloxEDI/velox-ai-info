@@ -31,13 +31,13 @@ end;
 
 The method token is passed through without trimming, uppercasing or validation. Supply a valid protocol token such as a registered extension method. Never concatenate untrusted text into the method because whitespace/control characters can corrupt the request line.
 
-If the pending [`Content`](../Properties/Content.md) stream has a nonzero size, the complete stream is supplied as the request body; Indy rewinds it when writing. A zero-size stream is passed as `nil`. Velox does not infer media type, semantics, idempotence or preconditions from the method name.
+A prepared multipart form takes priority and supplies the content type and boundary. Otherwise the method sends the complete nonempty [`Content`](../Properties/Content.md) buffer. Specify the endpoint’s media type for raw content. [Multipart request example](../../TvxHTTP.md#send-multipart-form-data)
 
-The shared request pipeline applies proxy, SSL, authentication and stored headers, clears the previous response body, and captures the new response body. It normally clears pending content and disconnects in `finally`, including after socket/TLS exceptions. An authentication preflight failure can exit earlier and preserve pending content.
+The request applies proxy, TLS, authentication and stored headers, then captures the response body. Normal finalisation clears raw content, retains multipart parts and disconnects. Authentication preflight can exit earlier.
 
 HTTP error statuses normally remain available rather than raising. Operational failures still raise, and stale prior status/header metadata can remain if no new response was received. The call is blocking and the object is not thread-safe.
 
-The current local SSL configuration does not enable peer verification and its assigned callback would accept a failed check. An `https` URL therefore provides encryption without reliable Velox-side server identity validation. Validate/allowlist the destination independently and do not use external input as an unrestricted URL.
+Choose an approved HTTPS destination. For certificate or protocol errors, check the service host’s trust configuration and the [TLS client settings](../Properties/SSLClientType.md).
 
 **External references**
 

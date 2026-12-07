@@ -22,6 +22,11 @@ DATA_Vessel: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Vessel, ['Code,string,50', 'Description,string,100', 'IMONo,string,20', 'CallSign,string,20']);
+  if not DATA_Vessel.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Vessel.Append;
   DATA_Vessel['Code'].AsString := 'VESSEL-001';
   DATA_Vessel['Description'].AsString := 'Example vessel';

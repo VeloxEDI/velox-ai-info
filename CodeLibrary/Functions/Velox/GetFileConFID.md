@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetFileConFID('Partner SFTP');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required File Connection was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

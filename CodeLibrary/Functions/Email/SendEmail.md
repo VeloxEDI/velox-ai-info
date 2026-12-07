@@ -34,6 +34,11 @@ begin
     '<p>This is fictional example content.</p>',
     Attachments);
 
+  if not Sent then
+  begin
+    LogError('The notification could not be sent. Check the mail settings and log.');
+    Exit;
+  end;
   Value := Sent;
 end;
 ```
@@ -85,7 +90,7 @@ SendEmailCC(aTo, '', '', aFrom, aFromName, aSubject, aMessageHTML, aAttachment)
 - No CC or BCC list is created by this wrapper.
 - Blank `aFrom` and `aFromName` values fall back independently to their configured General Setup values.
 - If the parsed To list is empty, `AdminEmail` is attempted. A non-empty `OverrideEmail` then clears the To list and replaces it; the override therefore wins over `aTo` and the administrator fallback.
-- A non-empty body is created as an HTML MIME part with `7bit` transfer metadata and no charset assigned by the Velox wrapper. The HTML is neither escaped nor converted from plain text.
+- Explicit HTML is sent as UTF-8 with quoted-printable transfer encoding. Escape dynamic text before placing it inside HTML markup. The plain-text part, when present, uses a separate transfer setting.
 - An empty body uses configured default-body processing when that text is available; its CRLF sequences are changed to `<br>`.
 
 **Edge cases and quirks**
@@ -93,8 +98,8 @@ SendEmailCC(aTo, '', '', aFrom, aFromName, aSubject, aMessageHTML, aAttachment)
 - `SendEmail` does not call `IsEmailValid`. Recipient and sender strings reach Indy/configuration checks without the Code Library validation pattern.
 - An empty `aTo` with an empty `AdminEmail` is not rejected immediately. The downstream SMTP/relay operation can raise for the missing recipient.
 - Each attachment is included only if `FileExists` succeeds and Indy attachment construction does not raise. The attachment helper swallows its own exceptions, and this wrapper ignores its result, so the message can be sent successfully without an expected file.
-- The current SSL peer-verification callback returns `True` regardless of Indy's `AOk`, error, depth or certificate values. A presented certificate is not rejected by this callback based on the reported verification outcome.
-- The SSL client-key password callback returns an empty string, and direct-relay TLS configuration is not the same as the normal authenticated SMTP path.
+- When peer verification is enabled, a failed library preverification check stops the TLS handshake and is logged with its depth and error.
+- The email client uses the client-key password from General Setup when the TLS library requests it. Direct relay and authenticated SMTP have separate connection paths.
 - Relay status keeps only whether the latest callback action reports an exception, rather than a per-recipient result history.
 - The underlying `try/except` re-raises send exceptions; it does not turn them into `False`.
 

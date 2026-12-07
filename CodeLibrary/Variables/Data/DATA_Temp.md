@@ -22,6 +22,11 @@ DATA_Temp: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Temp, ['Code,string,100', 'Value,string,250']);
+  if not DATA_Temp.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Temp.Append;
   DATA_Temp['Code'].AsString := 'WORK';
   DATA_Temp['Value'].AsString := 'short-lived';

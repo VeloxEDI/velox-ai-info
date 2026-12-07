@@ -22,6 +22,11 @@ DATA8: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA8, ['Code,string,40', 'Quantity,integer']);
+  if not DATA8.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA8.Append;
   DATA8['Code'].AsString := 'SAMPLE-008';
   DATA8['Quantity'].AsInteger := 8;

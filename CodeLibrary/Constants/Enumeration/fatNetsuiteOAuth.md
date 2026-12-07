@@ -1,6 +1,6 @@
 ---
 title: fatNetsuiteOAuth
-description: Selects NetSuite OAuth client credentials using account-formatted endpoints and Velox's ES512 certificate assertion path.
+description: Uses an account-specific token endpoint and a signed OAuth client assertion for NetSuite.
 sidebar_position: 49
 classification: public
 status: review-required
@@ -26,7 +26,7 @@ end;
 
 ### Usage
 
-`fatNetsuiteOAuth` selects NetSuite OAuth client credentials using account-formatted endpoints and Velox's ES512 certificate assertion path.
+Use `fatNetsuiteOAuth` with the registered account, application and signing key to obtain a NetSuite bearer token.
 
 ### Additional Technical Info
 `fatNetsuiteOAuth` is ordinal 5 of [`TvxAuthType`](../../Types/Enumerations/TvxAuthType.md). It selects the product's NetSuite-specific client-credentials implementation.
@@ -39,7 +39,7 @@ end;
 | SMTP/IMAP scope | blank |
 | `gtAuto` provider grant | `gtClientCredentials` |
 
-`Tenant` supplies the `%s` account value. The client-credentials branch does not send a normal client secret body for this member. It loads `Certificate` as ASCII signing material and creates an ES512 compact JWT with Issuer = ClientId, scope claim = Scope, audience = the account-specific token URL, issued-at = current local time, expiration = 59 minutes later, and key ID = ClientSecret. It then posts `client_assertion_type` plus the assertion.
+`Tenant` supplies the account value for the default endpoint. The client sends a signed assertion using the [configured private key](../../Classes/HTTP/TvxHTTP/Properties/Certificate.md). The key curve determines the signature algorithm. The effective token endpoint supplies the audience.
 
 #### Quirks and prerequisites
 
@@ -48,7 +48,7 @@ end;
 - System clock accuracy matters because JWT issue/expiry claims are time based.
 - The default scope is comma-separated source text. Confirm it matches the account's integration record and the exact NetSuite service being called.
 - Tokens, certificate private material, key IDs and account identifiers must be protected. Do not embed a production path/secret in reusable script examples.
-- Nonblank TokenURL/Scope overrides the preset, but the JWT audience is independently constructed from Tenant in `CreateNetsuiteJWTToken`; overriding TokenURL can therefore create an audience/endpoint mismatch. This is a material implementation quirk.
+- Check any TokenURL or Scope override against the provider registration. A TokenURL override changes both where Velox sends the request and the assertion audience.
 
 The example only configures fields and was source-reviewed; no certificate read, JWT signing, NetSuite, network or image-function test was executed.
 

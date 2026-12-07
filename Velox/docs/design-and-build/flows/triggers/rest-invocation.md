@@ -14,14 +14,14 @@ A REST-triggered Flow maps an HTTP request into configured Flow data, executes t
 
 | Setting | Default | Effect and constraint |
 | --- | --- | --- |
-| **REST method** | GET | Metadata used by Designer/OpenAPI and the gateway. Current core dispatch has GET and POST execution branches and does not itself compare the request with this configured value; enforce/test the published method at the deployment boundary. |
+| **REST method** | GET | The service admits the selected method. **ANY** admits GET and POST. Check which methods the gateway publishes for this path. |
 | **REST endpoint** | Empty; new setup can propose `/api/{Flow FID}` | Route; the setter adds a leading `/` when absent. Use a stable, reviewed public route rather than exposing an internal FID route by accident. |
 | **Groups** | Empty | OpenAPI grouping/tags. |
 | **Summary** | Empty | Concise operation summary. |
 | **Description** | Empty list | Detailed OpenAPI/client description. |
 | **Documentation** | Empty | Additional documentation text/reference. |
 | **Parameters** | Empty list | REST/OpenAPI parameter metadata; verify it matches runtime request handling. |
-| **Allow anonymous** | Cleared | Intended access policy metadata. Enforcement was not found in the reviewed core dispatcher, so clearing this box is not an authentication control by itself. |
+| **Allow anonymous** | Cleared | Protected Flows require an accepted bearer credential at the API service. Select this only when the Flow is intended to allow anonymous calls. |
 | **Success / client error / server error result** | `200` / `400` / `500` | HTTP status codes returned for the applicable outcomes. Preserve standard semantics unless the API contract explicitly differs. |
 | **Request Definition** | None | Structured request data item/Definition. |
 | **Response Definition** | None | Structured response data item/Definition. |
@@ -36,4 +36,4 @@ A REST-triggered Flow maps an HTTP request into configured Flow data, executes t
 
 REST execution uses a dedicated thread, assigns request/response context and returns problem-details-style `application/problem+json` log errors on failure. The configured per-Flow maximum thread count is copied into REST manager state, but the reviewed REST thread path does not wait on the ordinary per-Flow semaphore. Apply upstream concurrency/rate limits and load-test this route.
 
-Do not expose the core service directly based only on OpenAPI or **Allow anonymous** metadata. See [API deployment](../../apis-and-openapi/api-deployment.md) and [runtime performance](../runtime/performance-considerations.md).
+For credential setup, route checks and a test through the deployed gateway, see [API deployment](../../apis-and-openapi/api-deployment.md). For capacity planning, see [runtime performance](../runtime/performance-considerations.md).

@@ -18,7 +18,13 @@ keywords:
 
 The Data functions let a Velox script create an in-memory dataset, bind a client dataset to a configured database, execute SQL, obtain a single query value, or expose a dataset through a mapping data view.
 
-These entries are deliberately separate because similarly named functions have materially different contracts. `ExecSQLData`, for example, opens a caller-supplied dataset even though its name starts with `ExecSQL`; `ExecSQLDestCommit` completes a destination transaction immediately, while `ExecSQLDest` leaves transaction completion to the surrounding Velox flow. Read each entry before choosing a helper.
+Choose the helper by connection and result. `ExecSQLData` opens rows in the supplied dataset. `ExecSQLDest` executes on a destination and leaves transaction completion to its owner. `ExecSQLDestCommit` commits the destination transaction immediately.
+
+**Execute SQL for a list of values**
+
+`ExecSQLDestForList(aSQLTemplate, aDataSet, aFieldName)` uses the first destination DB Connection. `ExecSQLForList(aSQLTemplate, aDataSet, aFieldName)` uses the Velox Data connection. Both return a Boolean. Supply an active `TvxClientDataSet`, a field it contains and a reviewed SQL template containing `{List}`. Velox walks that field from the first row, skips Nulls and substitutes each group of values. An empty dataset with a valid template and field is a successful no-op.
+
+The destination version uses the connection’s **Flag records “as processed” in groups of** setting. Zero produces one statement for all included values. The Velox Data version groups up to 1,000. Check the Boolean before continuing. If a later group fails, reconcile the transaction before retrying because earlier groups may already have executed.
 
 **Connection families**
 

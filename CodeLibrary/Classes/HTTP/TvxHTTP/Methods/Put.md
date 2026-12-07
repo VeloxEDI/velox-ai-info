@@ -29,13 +29,13 @@ end;
 Sends a synchronous PUT request with the complete nonempty pending body and captures the resulting response content and metadata.
 
 ### Additional Technical Info
-`Put` selects `hmPut`, stores `aURL`, and synchronously calls Indy's PUT overload. It supplies the complete pending [`Content`](../Properties/Content.md) stream when its size is positive and no stream when empty. Indy rewinds a supplied stream before sending.
+`Put` selects the multipart form when one has been prepared. Otherwise it sends the complete nonempty raw [`Content`](../Properties/Content.md) stream. With neither prepared, it passes no body. [Multipart request example](../../TvxHTTP.md#send-multipart-form-data)
 
 Velox does not define the representation, set `Content-Type`, add preconditions, validate the target or decide whether PUT creates/replaces a resource. The endpoint contract controls those meanings. Although PUT is idempotent by HTTP definition, concurrency and ambiguous failures still require care; use service-supported validators such as `If-Match` to avoid overwriting another change.
 
-The pending body is normally cleared after the attempt, including after operational exceptions. An authentication preflight exit can preserve it. A completed response body is captured and rewound, while status/headers stay on the response facade.
+After a request attempt the raw body is cleared and the multipart builder retains its parts. An early authentication failure can return before either sending or finalising. A completed response body is captured and rewound.
 
-HTTP error statuses normally do not raise. Network, proxy, TLS and stream failures can raise. The method blocks, reuses stored client state, accepts unrestricted URLs and uses the current non-validating local SSL configuration.
+Inspect the response for HTTP errors. Network, proxy, TLS and stream failures can raise. The local TLS callback stops a handshake when the library’s certificate preverification fails. [Client TLS settings](../Properties/SSLClientType.md)
 
 Unlike [`Post`](Post.md), this wrapper calls Indy `DoRequest` directly and does not temporarily force HTTP/1.0; it uses the selected protocol version.
 

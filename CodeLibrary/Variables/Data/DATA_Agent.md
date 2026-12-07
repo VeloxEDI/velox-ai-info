@@ -22,6 +22,11 @@ DATA_Agent: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Agent, ['TheirCode,string,255', 'PartyNum,integer']);
+  if not DATA_Agent.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Agent.Append;
   DATA_Agent['TheirCode'].AsString := 'AGENT-001';
   DATA_Agent['PartyNum'].AsInteger := 101;
@@ -38,14 +43,14 @@ end;
 
 The current VxData role table `Party_Agent` maps a `PartnerNum` and `TheirCode` to a `PartyNum`; it is not the full `Party` master record. A script that needs party name, address or other master attributes must explicitly select/join them and cannot infer their presence from `DATA_Agent`.
 
-That convention is guidance for choosing queries and field names, not a guarantee. A configured source/destination or customer extension may expose a different subset or additional columns. Use `FindField` for optional columns and never assume a named field merely because this page describes the current base schema.
+The active query or field definitions determine which columns are available. Use `FindField` before reading an optional column.
 
 **Behaviour, lifecycle and side effects**
 
 - Velox loads all returned rows into memory and preserves fetched string whitespace. Large results can use substantial memory.
-- Field access, navigation, filtering, indexing, inserts, edits, posts and deletes mutate this shared object. Closing or recreating it invalidates retained fields and record positions.
+- Read fields at the current record. Moving the cursor or changing a filter affects every script using this dataset. After closing or recreating it, look up fields again.
 - `Post` updates the client dataset; it is not proof of an external database write or transaction commit. SQL/file effects belong to the function used to populate or persist it.
-- Data helper functions generally catch and log SQL/creation failures, potentially leaving the object inactive or reset. Direct invalid field, conversion or dataset-state operations can raise.
+- After `CreateData`, check `Active` before appending a row. A definition error is logged and the previous contents may already be gone.
 - Action cleanup closes every friendly dataset. Velox owns the object; never free it or depend on records surviving another action execution.
 - The mutable dataset and cursor are not thread-safe. Do not hand the reference to asynchronous work or let nested code reposition it without an explicit contract.
 

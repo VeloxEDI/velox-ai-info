@@ -46,7 +46,7 @@ Construction allocates:
 
 It selects HTTP/1.1, redirects, a 15-second connection timeout, automatic SSL type, no authentication, automatic OAuth grant selection, a Velox-compatible user agent and disabled header folding. The read timeout remains Indy's default until assigned.
 
-Local proxy, intercept and SSL objects are created lazily on the first request, not by the constructor. That SSL path leaves peer verification mode empty and assigns a callback that would accept failed checks; direct construction does not improve certificate verification.
+The first request initialises the local proxy, intercept and TLS handler as needed. Set the intended [TLS minimum](../Properties/SSLClientType.md) before making that request.
 
 Destruction releases the response and request streams, stored headers, locally created intercept/SSL objects, the per-client cookie manager, the Indy client and any OAuth authenticator. Do not free the log passed in `aLog` as part of the client cleanup.
 

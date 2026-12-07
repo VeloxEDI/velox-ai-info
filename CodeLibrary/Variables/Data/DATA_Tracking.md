@@ -22,6 +22,11 @@ DATA_Tracking: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Tracking, ['ShipmentHdrNum,integer', 'EventCode,string,50', 'EventDate,datetime', 'Location,string,250']);
+  if not DATA_Tracking.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Tracking.Append;
   DATA_Tracking['ShipmentHdrNum'].AsInteger := 1001;
   DATA_Tracking['EventCode'].AsString := 'ARRIVED';

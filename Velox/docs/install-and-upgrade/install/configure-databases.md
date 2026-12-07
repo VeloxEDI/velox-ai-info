@@ -15,7 +15,13 @@ Velox uses system connection roles for configuration, logging and data. Current 
 
 In the instance editor, open **Databases**. Check the Config and Data assignments separately for Production and Test. Config holds Velox definitions. Data holds business records. Test SQL Server access with the intended credentials. For SQLite, check the files in the instance’s Data folder after deployment.
 
-With SQLite, Manager creates an empty Data database for each environment. You can create your own business tables there. With SQL Server, a **Data** connection uses the standard VxData schema and can also hold your own data. Prefix custom table names with `x_`, for example `x_DeliveryZone`. Use the same prefix for custom fields added to a VxData table, for example `x_ExternalReference`.
+Manager uses the database upgrade tool supplied with the selected instance release. It creates the standard VxData business tables on SQL Server or SQLite. When adopting an existing SQLite Data file, review the backup and check that your custom tables and rows remain available. Use the `x_` prefix for custom names, such as the `x_DeliveryZone` table or `x_ExternalReference` field.
+
+Check the release’s target VxData version before choosing a provider for an existing integration. VxData 1.21 removes several SQL Server routines supplied with 1.20, including `GetShipmentPrice`. The current VxData portal shipment-pricing action calls that procedure. If you use it, verify a compatible pricing solution in Test before upgrading Production.
+
+### Provision a new configuration or reuse an existing one
+
+For a fresh Config role, select an empty target. Manager’s release helper can recognise an already-current Velox configuration. An older configuration needs the update workflow. If Manager cannot read a Velox version from an occupied database, check its path or database name before proceeding. An unreadable version does not identify a fresh database. Check Production and Test separately.
 
 ## Before a manual database deployment
 

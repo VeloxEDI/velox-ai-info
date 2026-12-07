@@ -17,9 +17,12 @@ procedure GetDataSetFromDest(const aDataSet: TvxClientDataSet;
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
-  GetDataSetFromDest(Data,
+  GetDataSetFromDest(DATA1,
     'select DocumentNo, Status from ExampleTarget where Status = ''Pending''', 1);
-  Value := Data.RecordCount;
+  if Action.ActionStatus and DATA1.Active then
+    Value := DATA1.RecordCount
+  else
+    Value := Null;
 end;
 ```
 

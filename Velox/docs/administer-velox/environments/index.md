@@ -20,11 +20,11 @@ The selected context determines which configured database references Velox uses 
 
 The references are defined for a connection key in the installed `Connections.json` configuration. Each deployment supplies its own names and database settings. Do not copy example machine names, credentials or connection values from another environment.
 
-## Configuration contexts, not product builds
+## Switching between Test and Production
 
-Test and production are not different Velox executables or editions. They are two sets of database references associated with one system connection.
+Designer normally lets you switch between the two sets of database assignments for one system connection. During a staged instance upgrade you can start the new Designer in Test-only mode. In that session Production is unavailable and its database is excluded from the startup version check.
 
-Switching context causes Designer to use the selected configuration and reload relevant runtime state such as variables. Open editors, connection pools and cached modules can also be affected. Save or close incomplete work before switching, and verify the displayed context immediately afterwards.
+When you switch, Designer selects the other environment’s tree, General Setup and retained caches. Returning to an already opened environment does not force a reload of Variable Groups. If Designer reports **Environment unavailable**, the current workspace stays selected. Read the reason before continuing.
 
 ## Safe working model
 

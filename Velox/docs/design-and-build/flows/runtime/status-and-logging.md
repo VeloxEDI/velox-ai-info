@@ -23,7 +23,7 @@ Velox uses status as an accumulating result. A more severe status is not erased 
 
 New Flows save logs for Ok, Warning, Business Issue, Duplicate and System Error; Cancelled is not selected. Notifications default to Warning, Business Issue, Duplicate and System Error; Ok and Cancelled are clear. The Flow can use default administrator/notification addresses or Flow-specific values.
 
-Selected notification status requests an email; it is not proof of delivery or an incident-response SLA. Test SMTP/recipient configuration in each environment.
+A selected status requests a notification. The Flow notification path can finish even when the sender reports a problem. To verify delivery, match the log number and time to the [notification](../../../operate-and-troubleshoot/execution-logs.md#match-a-notification-to-a-run) and check the destination mailbox or mail-system trace.
 
 ## Detail controls
 

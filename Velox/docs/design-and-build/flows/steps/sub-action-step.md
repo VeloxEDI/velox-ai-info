@@ -17,7 +17,7 @@ A Sub Action step synchronously calls another configured Flow within the parent'
 
 The child inherits the parent's Test flag and borrows its local values while it runs. Child cleanup closes variable datasets but does not null the parent's borrowed local values; the child references are removed when the call finishes. A child failure prevents normal later parent steps. The call does not create an independent guarantee that completed child external effects can be rolled back by the parent.
 
-If a DB Connection used by the child has **Disconnect after use** selected, Velox disconnects it when the temporary child connection module is released. The next use must reconnect, so test both session cleanup and reconnect overhead in the target runtime.
+A parent can reuse a successfully completed child on later calls. A failed child instance is discarded. Use explicit inputs for each call, especially when different parent executions run concurrently. A temporary child DB Connection with **Disconnect after use** selected closes when its module is released. Allow for a new database session on the next use.
 
 ## Design rules
 

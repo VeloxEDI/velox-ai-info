@@ -1,6 +1,6 @@
 ---
 title: fstTLS1_2
-description: Retains a legacy underscore TLS 1.2 alias that maps TLS 1.2 and is normalized to the current fstTLS12 member during transfer.
+description: Preserves a legacy configuration value for TLS 1.2.
 sidebar_position: 81
 classification: public
 status: review-required
@@ -23,13 +23,10 @@ end;
 
 ### Usage
 
-`fstTLS1_2` retains a legacy underscore TLS 1.2 alias that maps TLS 1.2 and is normalised to the current fstTLS12 member during transfer.
+Preserves a legacy configuration value for TLS 1.2. Transport and General Setup transfer convert it to `fstTLS12`. Assign `fstTLS12` directly in new scripts. Directly indexing the protocol table with the old ordinal selects SSL 3.0.
 
 ### Additional Technical Info
-`fstTLS1_2` is legacy ordinal 7 of [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md), displayed as `old`. It maps to TLS 1.2 and Setup/Transport transfer code normalizes it to [`fstTLS12`](fstTLS12.md), which has the same current mapping.
 
-Use `fstTLS12` for all new configuration so names, UI and stored values are clear. Normalization means the legacy ordinal need not round-trip even though protocol behavior remains TLS 1.2. This member still proves only the selected method, not certificate/hostname/cipher correctness.
-
-The example only identifies legacy configuration and was source-reviewed; no TLS/transfer/network/runtime/image test ran.
+`fstTLS1_2` is ordinal 7 in [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display label is **old**. See [SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) for local HTTP client settings and certificate checks.
 
 <small>Created 2026-07-15</small>

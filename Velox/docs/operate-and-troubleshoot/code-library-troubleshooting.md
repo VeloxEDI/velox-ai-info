@@ -32,7 +32,9 @@ Do not edit generated Code Library pages or `_Index.json` manually; the generato
 
 ## Escalation evidence
 
-Provide release/build, Help asset timestamps, affected symbol/page path, owning script context, compiler/runtime error and a minimal sanitised reproduction. Do not include production script secrets or payloads.
+If a script compiles and then fails while binding a property, record the exact class and property along with the Velox build. Two documented examples are [`TvxActionMan.LinkedActionFID`](https://github.com/VeloxEDI/velox-ai-info/blob/main/CodeLibrary/Classes/Modules/TvxActionMan/Properties/LinkedActionFID.md) and [`TvxSetup.VeloxWebInstallPath`](https://github.com/VeloxEDI/velox-ai-info/blob/main/CodeLibrary/Classes/Modules/TvxSetup/Properties/VeloxWebInstallPath.md). Changing the example’s value cannot fix an unavailable binding.
+
+For support, include the release, Help asset timestamps, symbol, owning event, compiler or runtime message, and a minimal synthetic example.
 
 ## Recovery boundary
 

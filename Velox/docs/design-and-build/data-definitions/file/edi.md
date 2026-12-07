@@ -27,7 +27,7 @@ Values are stored as integer character codes. Record the visible character and n
 2. Attach a test [File Connection](../../connections/file/index.md) and set the syntax characters exactly.
 3. In **Design**, create dataview records for the segments Velox must process and stable fields for their elements/components.
 4. Model repetitions, optional segments, loops and envelope/message relationships required by the implementation.
-5. Test escaped separator characters, missing mandatory data, unexpected segments, repeated groups, line breaks and interchange encoding.
+5. Test an escaped separator in the middle of a field. With `?` as release and `+` as delimiter, `A?+B` should produce the single value `A+B`. Verify that the next field still begins at the next unescaped delimiter. Include repeated groups, line endings and non-ASCII text from your interface contract.
 6. Generate output and validate it with the trading partner's validator or agreed test service.
 
 Auto-detection of separators does not define the segment model and does not validate the business message. Ignore-undefined-record and ignore-invalid-line options default to cleared; leave them cleared unless the operational design explicitly reconciles skipped content. Use [Check Usage](../../../administer-velox/modules-and-folders/index.md) before changing shared segment or field identities.

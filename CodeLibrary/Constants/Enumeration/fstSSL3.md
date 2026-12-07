@@ -1,6 +1,6 @@
 ---
 title: fstSSL3
-description: Selects Indy's obsolete SSL 3.0 method and must not be used for new or security-sensitive integrations.
+description: Sets the obsolete SSL 3.0 minimum.
 sidebar_position: 78
 classification: public
 status: review-required
@@ -23,14 +23,11 @@ end;
 
 ### Usage
 
-`fstSSL3` selects Velox's obsolete SSL 3.0 method and must not be used for new or security-sensitive integrations.
+Sets the obsolete SSL 3.0 minimum. Use a modern TLS minimum for new connections.
 
 ### Additional Technical Info
-`fstSSL3` is ordinal 6 of [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md) and maps directly to `sslvSSLv3`. For non-NoSSL selections Velox attaches the SSL IO handler, so this requests the obsolete SSL 3.0 protocol.
 
-Do not use it for new connections or weaken a peer to accommodate it. Migrate/replace the endpoint or place an explicitly governed modern-security gateway in front of an unavoidable legacy system. Availability in the enum does not imply the runtime library/server will permit SSL 3.0.
-
-The example only detects legacy configuration and was source-reviewed; no SSL/network/certificate/runtime/image test ran.
+`fstSSL3` is ordinal 6 in [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display label is **SSL v3**. See [SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) for local HTTP client settings and certificate checks.
 
 **External references**
 

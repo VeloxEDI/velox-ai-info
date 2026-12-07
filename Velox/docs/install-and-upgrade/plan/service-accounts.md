@@ -19,6 +19,12 @@ Use dedicated, managed Windows identities for Velox Service and Velox API Servic
 4. Grant only the required database roles and network/service access.
 5. Store the password through the approved account-management process; do not place it in scripts or documentation.
 
+## Update the stored password for a managed instance
+
+If the Windows password changed for an existing named service account, open the instance in Manager. On **Maintenance**, choose **Save service logon password**. Manager verifies the credentials and the selected service registrations before updating the passwords stored by Windows. The account name and current running or stopped state are preserved. The new password takes effect at the next service logon. When ready, stop and start the affected service and verify its startup log.
+
+Windows manages the credentials for LocalSystem, LocalService and NetworkService. These accounts do not take a supplied password. Changing the identity itself is a separate operation.
+
 ## Assign and test
 
 1. Stop the affected service during the change window.

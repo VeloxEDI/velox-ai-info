@@ -21,4 +21,4 @@ HTTP input retrieves content into the Transport/file runtime context.
 | After receiving | Nothing | The current enum exposes only no post-receive action. |
 | Connect / read timeout | `15` / `0` | Connect seconds are converted to milliseconds in the HTTP wrapper; verify read-timeout zero semantics. |
 
-Configure authentication/TLS on the [shared settings page](../authentication-tls-proxy-timeout-and-retry.md). Test success, 4xx/5xx, redirects to an unapproved host, invalid/untrusted/wrong-host certificates, timeout after server processing, large/invalid content and retry correlation. Peer-verification checkboxes alone are not sufficient evidence because reviewed generic verification callbacks can accept the library result unconditionally.
+Configure authentication and certificate trust using the [shared Transport settings](../authentication-tls-proxy-timeout-and-retry.md). Test a successful download and a remote error response. For a TLS failure, check the certificate chain and host name from the service account. If a request times out, correlate the Transport Log with the receiver before retrying.

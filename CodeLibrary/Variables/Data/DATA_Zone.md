@@ -22,6 +22,11 @@ DATA_Zone: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Zone, ['Code,string,50', 'Zone,string,100', 'CountryNum,integer', 'RegionNum,integer']);
+  if not DATA_Zone.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Zone.Append;
   DATA_Zone['Code'].AsString := 'ZONE-001';
   DATA_Zone['Zone'].AsString := 'Example service zone';

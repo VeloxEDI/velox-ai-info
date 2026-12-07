@@ -16,7 +16,7 @@ A Scriptlet stores reusable PascalScript text for inclusion by Maps, Transports,
 | **Script** | Empty | Persisted PascalScript text. Runtime readers use a thread-safe `ScriptText` accessor. |
 | **Last position** | `1` | Editor cursor/position state; it does not affect script semantics. |
 
-Saving or deleting invalidates/rebuilds the global Scriptlet cache and saves include/Variable Group relations discovered from script use. Running executions may already hold loaded state, so save, reopen/compile every caller and apply the documented runtime refresh/restart boundary.
+Saving or deleting a Scriptlet updates its environment’s cache. Test and Production can each hold a Scriptlet with the same code and different contents. Reopen and compile its callers in the intended environment. A running execution may already hold the code it loaded.
 
 ## Procedure
 

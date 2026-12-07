@@ -33,7 +33,7 @@ Stores the OAuth client secret or NetSuite certificate key identifier used durin
 
 The client-credentials and password branches place the effective client secret in a raw `application/x-www-form-urlencoded` body assembled by string concatenation. Velox does not percent-encode it. A secret containing `&`, `=`, `+`, `%` or similar characters can be misparsed or alter adjacent parameters.
 
-For `fatNetsuiteOAuth`, this property has a different meaning: it is written to the JWT header as `kid`, the certificate identifier assigned by NetSuite. The actual private signing key comes from [`Certificate`](Certificate.md). The client-credentials branch still requires the effective `ClientSecret` to be nonblank before it generates the assertion, so the NetSuite certificate ID is also used to satisfy that check.
+For NetSuite and certificate-based Microsoft client credentials, the effective secret supplies the JWT `kid` key identifier. The signing key comes from [Certificate](Certificate.md). Use the identity provider’s registered key identifier for this configuration.
 
 Writing a new secret does not clear the current authentication object or a still-valid OAuth access token. Even [`ClearAuthentication`](../Methods/ClearAuthentication.md) retains the OAuth token. Create a new `TvxHTTP` object after rotating the client secret, NetSuite certificate ID or OAuth identity.
 

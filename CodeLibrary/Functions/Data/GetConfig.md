@@ -17,9 +17,12 @@ procedure GetConfig(const aDataSet: TvxClientDataSet;
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
-  GetConfig(Data,
+  GetConfig(DATA1,
     'select SettingName, SettingValue from ExampleConfiguration where Enabled = 1');
-  Value := Data.RecordCount;
+  if Action.ActionStatus and DATA1.Active then
+    Value := DATA1.RecordCount
+  else
+    Value := Null;
 end;
 ```
 

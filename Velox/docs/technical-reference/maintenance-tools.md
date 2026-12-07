@@ -31,7 +31,7 @@ Advanced tools can rewrite configuration or data and require backups, test-conte
 4. Capture results/errors, reopen affected modules and run representative runtime tests.
 5. Reconcile queue/files/external state and retain the change evidence.
 
-The visible **Create Transports** utility is customer/scenario-specific and is not a general supported creation workflow. The inactive/unconfirmed Database Upgrade UI is not documented as a normal tool; use the approved upgrade runbook.
+The visible **Create Transports** utility is customer/scenario-specific and is not a general supported creation workflow. For a managed instance, follow the [Manager upgrade procedure](../install-and-upgrade/upgrade/upgrade-procedure.md) for database changes.
 
 - [Manage modules](../administer-velox/modules-and-folders/lifecycle-actions.md)
 - [Maintenance and recovery](../administer-velox/maintenance-and-recovery.md)

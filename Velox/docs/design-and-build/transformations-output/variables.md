@@ -22,6 +22,6 @@ A Variable Group stores named child variables for use by tags and scripts. Share
 | **Parameter type** | String | Delphi field type used to interpret/format the value. Test conversion, nulls, dates and locale-sensitive numbers. |
 | **Encrypted** | Cleared | Marks the value for encrypted persistence/display handling. It remains sensitive configuration; restrict database/export/log access. |
 
-Variable access and the global Variable Group cache are thread-safe. Save/delete invalidates cached group state and module relations record consumers. A running execution may have already evaluated a value, so changes are not a transactional broadcast to work already in progress.
+Saving or deleting a Variable Group updates the cache for its environment. Test and Production retain their own values when you switch workspaces. A running Flow may already have evaluated a value, so verify the change with a fresh run in the intended environment.
 
 Do not use ordinary variables for long-lived credentials when a dedicated credential/key-vault mechanism exists. Avoid embedding secrets in logs or examples. Use **Check Usage**, preserve the prior value/type, test each consumer and verify the runtime refresh boundary before production activation. See [variables and Scriptlets](../scripting-code-library/variables-and-scriptlets.md).

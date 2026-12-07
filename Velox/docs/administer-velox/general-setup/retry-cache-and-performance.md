@@ -15,9 +15,9 @@ General Setup supplies defaults/flags used by runtime managers. Flow re-run/retr
 | `TransportAttemptInterval` | integer seconds / `20` | Outbound manager multiplies by 1,000 for its millisecond timer interval |
 | `TransportMaxAttempts` | integer / `7` | Maximum outbound send attempts before failure |
 | `CacheManualActions` | Boolean / `false` | Controls manual Flow caching behaviour |
-| `ReloadModuleOnError` | Boolean / `true` | Runtime reload flag; exact points vary and must be tested for the affected module |
+| `ReloadModuleOnError` | Boolean / `true` | Discards a failed cached Flow or Transport so a later execution loads it again. The failed run keeps its outcome. Check the retry policy separately before expecting another attempt. |
 | `MaxWaitBeforeTermination` | seconds / `3600` | Maximum wait in termination-related behaviour; avoid forced stop during long work |
-| `SafeReportProcessing` | Boolean / `false` | Copied into Report runtime processing state |
+| **Infinite Loop Protection** | `1000`, configurable from `1` to `100000` | Limits repeated execution under **Reprocess until Error/Cancelled**. A loop-valve error names the Flow. Inspect what each pass consumed before increasing the limit. |
 
 ## Change safely
 

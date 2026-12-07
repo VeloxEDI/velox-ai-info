@@ -38,6 +38,11 @@ begin
     '<p>This is fictional example content.</p>',
     Attachments);
 
+  if not Sent then
+  begin
+    LogError('The notification could not be sent. Check the mail settings and log.');
+    Exit;
+  end;
   Value := Sent;
 end;
 ```
@@ -90,7 +95,7 @@ The script registration binds this identifier to `TvxScripter.SendEmailCC`. The 
 - `aFrom` and `aFromName` fall back independently. You can override the address while retaining the configured display name, or the reverse.
 - A non-empty `OverrideEmail` is an absolute recipient reroute for this path: it removes the supplied To, CC and BCC lists before sending.
 - A non-empty explicit body becomes a multipart message containing an HTML part. The wrapper does not create a plain-text alternative when none already exists.
-- Explicit HTML uses `text/HTML` and `7bit` transfer metadata without assigning a charset in this wrapper. Verify non-ASCII content with the actual receiving systems.
+- Explicit HTML uses a UTF-8 `text/HTML` MIME part with quoted-printable transfer encoding. The sender leaves supplied markup intact. A plain-text alternative, when present, has separate transfer metadata.
 - If `aMessageHTML` is empty, the configured default body is used when available. That default-body path converts CRLF sequences to `<br>` before building the HTML part; the explicit body path does not.
 
 **Edge cases and quirks**
@@ -100,8 +105,8 @@ The script registration binds this identifier to `TvxScripter.SendEmailCC`. The 
 - `AttachFile` first checks `FileExists`, catches every attachment-construction exception and returns `nil`; `SendEmailCC` ignores that result. A missing, inaccessible, raced or otherwise rejected file can therefore be omitted while the overall function still returns `True`.
 - A non-empty attachment can disappear or change between the initial existence check and MIME encoding. The helper does not provide a stable file snapshot or attachment manifest.
 - An empty explicit HTML string does not mark the body as set. If the configured default body is also empty, the wrapper still proceeds with an empty/default Indy message body.
-- The configured certificate-verification flags are copied into the SSL handler, but the current peer-verification callback returns `True` without consulting `AOk`, `AError`, `ADepth` or the certificate. A presented certificate cannot be rejected by that callback based on Indy's verification result. Do not describe this path as enforcing peer identity solely because the General Setup verification flags are selected.
-- The SSL private-key password callback returns an empty string. A password-protected client key is not supplied its configured password by this path.
+- General Setup’s peer-verification settings configure the email TLS handler. Its callback accepts successful library preverification and logs a rejected chain with its depth and error.
+- The TLS password callback supplies the client-key password from the current General Setup. The runtime account also needs access to the configured key file.
 - In direct-relay mode, the `TLS` setter is a no-op; SSL handling and relay behaviour differ from the authenticated `TIdSMTP` path.
 - Relay status handling stores whether the most recent callback action equals `dmWorkEndWithException`; it does not accumulate failures across every callback. Multi-recipient relay status therefore should not be treated as per-recipient delivery evidence.
 - The inner `try/except` around `Send` only re-raises. It does not convert send exceptions to `False`.

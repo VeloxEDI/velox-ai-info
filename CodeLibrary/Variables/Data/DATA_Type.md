@@ -22,6 +22,11 @@ DATA_Type: TvxClientDataSet
 procedure ScriptEvent(var Value: variant);
 begin
   CreateData(DATA_Type, ['Num,integer', 'Code,string,50', 'Description,string,100']);
+  if not DATA_Type.Active then
+  begin
+    Value := Null;
+    Exit;
+  end;
   DATA_Type.Append;
   DATA_Type['Num'].AsInteger := 1;
   DATA_Type['Code'].AsString := 'EXAMPLE';

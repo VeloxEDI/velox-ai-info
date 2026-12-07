@@ -13,11 +13,13 @@ Use this control sequence with the release-specific package instructions. It doe
 ## Before you begin
 
 - Complete [readiness and backup](readiness-and-backup.md).
-- Obtain the exact database and ProgramData update steps for the release.
+- Obtain the database and ProgramData update steps for the selected release. For a VxData 1.20 to 1.21 upgrade, identify integrations that use retired SQL Server routines. Include the portal shipment-pricing action in Test if your team uses it. See [database compatibility](../install/configure-databases.md).
 - Confirm the current and target bitness and all required runtime libraries/drivers.
 - Work in the approved maintenance window with rollback access.
 
 ## Instances managed by Velox Manager
+
+If Designer reports a database compatibility problem, choose **Yes** to open Velox Manager. For an older configuration, review the instance update. For a newer configuration, choose a compatible release. For a missing or unreadable database, check the instance connection settings. Services record the reason in their startup diagnostics.
 
 1. In **Installed Instances**, select the intended instance and check for updates. If Manager reports **Update Manager first**, run the approved Manager installer, reopen Manager and check again.
 2. Review the selected release and prepare the instance update. Where a database upgrade is required, confirm the instance, environment, versions and backup destination before approving that database. The SQL Server backup folder must exist on the server that performs the backup.
@@ -28,7 +30,7 @@ Use this control sequence with the release-specific package instructions. It doe
 
 1. Disable or pause new triggers using the environment's approved method, then let in-flight work reach the recorded safe state.
 2. Stop Velox API Service and Velox Service gracefully. Confirm the processes have exited before replacing files.
-3. Apply the approved VxConfig, VxLog and VxData database update scripts in the required order. Record script/version results; do not rely on service startup to upgrade schemas.
+3. Apply the release’s approved database updates to the actual Config, Data and any separately required database roles. Confirm where the installation stores its `VX_LOG*` tables. Record the schema versions and script results before starting services.
 4. Replace the installed binaries and required runtime dependencies with the approved package. Preserve environment-owned configuration rather than overwriting it with sample defaults.
 5. Apply reviewed ProgramData assets selectively. Compare `Connections.json`, schemas, scripts, certificates, templates and custom assets before replacement.
 6. Confirm service image paths, bitness, accounts and `-c`/`-n`/test parameters still match the intended environment.

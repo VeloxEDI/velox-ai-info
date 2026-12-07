@@ -158,33 +158,13 @@ repository contains no customer configuration package. Capture findings in
 
 ## Build scripts, upgrades and evidence
 
-`1. Database/_Master.sql` orchestrates a SQLCMD fresh build. Its scripts drop/recreate
-objects: they are not an upgrade path for an existing database and must not be run
-against an existing/customer database during discovery or testing. The default setup
-script contains placeholders. `2. Upgrades` is the separate incremental source;
-this profile does not authorise running it. VxXML files in `3. Velox Schema` and
-JSON representations are related contracts, not interchangeable relational storage.
+The SQL Server fresh-build master describes the VxData 1.20 baseline. Its active table scripts feed the [table and column catalogue](schema/index.md). `_MasterDev.sql` adds the test fixture tables separately. A generated table entry describes a declaration. To check a deployed database, read its version and inspect the particular columns, keys or views your query needs.
 
-The reviewed fresh `Table_System_Version.sql` seeds version 1.19. Installed databases
-can differ; earlier notes mentioning 1.18 are not evidence of the present source seed.
-Read the live version and deployment history before choosing an upgrade path.
+Managed instances use the database upgrade tool supplied with their release. A release targeting VxData 1.21 applies its incremental migration after the 1.20 baseline on SQL Server or SQLite. The 1.21 SQL Server migration removes the baseline `GetShipmentPrice` procedure, among other routines. Verify any dependency on those routines before an upgrade. The schema catalogue and SQL Server queries here describe SQL Server. Check SQLite metadata and syntax separately when the selected Data role uses SQLite.
 
-`Upgrade v1.20 - Order Info.sql` is also present and adds fields already visible in
-the fresh table files. Therefore the 1.19 marker alone is insufficient to establish
-fresh/upgrade parity. The upgrade source writes its version near the start; its
-marker is not proof that all later statements succeeded. Review actual columns,
-constraints and deployment outcomes before planning a change.
-
-The current fresh master includes `Table_Test.sql` with `Test_Order`,
-`Test_Order_Line` and `TestNull`. These are fixture/demo-oriented structures, not
-evidence of a customer's business processing. Their inclusion is documented by the
-catalogue; no test-data statements were executed. `Function_Tidy_ForeignKeys.sql`
-is currently empty and does not repair missing logical relationships automatically.
+VxXML and JSON message definitions describe interchange formats. Use the relevant Flow or Map to establish how a particular document populates VxData. The master scripts create fresh databases. Use read-only metadata for investigation.
 
 See [read-only investigation recipes and testing handoff](operations.md) for the
 next review sessions. This profile is the starting point, not a tested workflow.
 
-Reviewed on 30 November 2026: active scripts included by `velox-data/1. Database/_Master.sql`,
-including table, trigger, view, helper and index files; plus core `vxDBCon.pas`,
-`vxCon.pas` and SQL MCP source. No schema, upgrade, demo, cleanup or customer-data
-script was executed for this knowledge work.
+Schema and version guidance checked against the production SQL master at `velox-data` revision `3b4c210` and the 1.21 Delphi migration. This review read declarations and regenerated metadata without executing SQL.

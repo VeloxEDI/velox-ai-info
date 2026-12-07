@@ -18,7 +18,7 @@ procedure ScriptEvent(var Value: variant);
 var
   View: TdaQueryDataView;
 begin
-  View := GetDataViewforDataSet(Data);
+  View := GetDataViewforDataSet(DATA1);
   Value := Assigned(View);
 end;
 ```

@@ -1,6 +1,6 @@
 ---
 title: fstTLS12
-description: Selects Indy's TLS 1.2 method and is the clear current member for an explicit TLS 1.2 Velox client configuration.
+description: Sets the minimum client version to TLS 1.2.
 sidebar_position: 83
 classification: public
 status: review-required
@@ -23,14 +23,11 @@ end;
 
 ### Usage
 
-`fstTLS12` selects Velox's TLS 1.2 method and is the clear current member for an explicit TLS 1.2 Velox client configuration.
+Sets the minimum client version to TLS 1.2. A successful connection can negotiate TLS 1.2 or a later version supported by both peers.
 
 ### Additional Technical Info
-`fstTLS12` is ordinal 3 of [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md) and maps directly to `sslvTLSv1_2`. It is also the normalization target for legacy [`fstTLS1_2`](fstTLS1_2.md). Unlike Auto/TLS13, its name matches the current mapping.
 
-Use it when the integration contract explicitly requires TLS 1.2. It does not enable TLS 1.3 and does not by itself prove certificate-chain/hostname verification, trusted roots, acceptable ciphers or runtime library patch level. Review peer-verification settings and validate the deployed wire connection during the later test-bed stream.
-
-The example only configures the member and was source-reviewed; no TLS/network/certificate/runtime/image test ran.
+`fstTLS12` is ordinal 3 in [`TvxSSLClientType`](../../Types/Enumerations/TvxSSLClientType.md). Its display label is **TLS v1.2**. See [SSLClientType](../../Classes/HTTP/TvxHTTP/Properties/SSLClientType.md) for local HTTP client settings and certificate checks.
 
 **External references**
 

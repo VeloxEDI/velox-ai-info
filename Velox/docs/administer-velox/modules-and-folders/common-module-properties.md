@@ -13,7 +13,7 @@ Concrete Velox modules inherit a common identity and lifecycle. Not every techni
 | Property | Initial/allowed state | Effect and safe-use guidance |
 | --- | --- | --- |
 | Module name | Type-specific new name, such as `New Map` | User-visible identity. Use a stable, descriptive name; changing it does not create an independent object. |
-| Folder | Empty/unassigned or one Folder | Organises the Designer tree and relations. It is not an access-control or runtime-isolation boundary. |
+| Folder | Unassigned or one Folder | Groups the module in Designer. Use **Show in tree** for the saved location. See [Move a saved module](folders-naming-and-organisation.md#move-a-saved-module). |
 | FID | Assigned GUID identity | Relations use identity, not only name. Do not hand-edit or reuse it. |
 | Version / Velox version | Assigned from the running product/schema | Used by load/upgrade logic. Do not treat it as a user release note. |
 | Production/Test revision | Production starts at `1`; test revision initially `0` in reviewed defaults | Supports comparison/promotion history; verify the target context before save. |

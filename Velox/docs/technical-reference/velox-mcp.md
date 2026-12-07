@@ -33,3 +33,21 @@ Velox MCP lets an AI client inspect an instance of Velox, work with its configur
 | “Which database does Velox Data mean?” | `_Data` is the VxData business database. `_Config` holds Velox configuration. The Velox Data Folder is a filesystem location. An ordinary saved DB Connection can point to another system. | Identify the actual target and environment before choosing a file, configuration or SQL tool. |
 
 Keep customer configuration exports, endpoint values, tokens, raw log attachments and business records within the customer's authorised context. A public example can show a field name and synthetic value. A real instance supplies its own identifiers, revisions, destinations and access rights.
+
+## Keep knowledge with the configuration
+
+The MCP server’s default instructions and the Config Git repository’s root `AGENTS.md` contain the same Velox knowledge rules. To add site-specific instructions, use **General Setup → Velox → Config GIT → Agents.md**. Saving General Setup regenerates the file with the built-in rules followed by your text. Clearing the field leaves the built-in rules in place. The file follows the environment’s Config Git mode. Each Velox instance release supplies its own rules through VeloxUpgrade. Deployment refreshes both local configuration mirrors. On update, Test receives the release rules during Test staging and Production receives them after approval. New rules take effect with the instance release even when the Manager version stays the same. VeloxUpgrade preserves customer instructions outside the marked Velox section. For instructions that must also survive a Designer export, keep them in the General Setup field. Share local changes through the configured Git workflow.
+
+Use the `kb/` folder at the root of the selected environment's Config Git repository for customer terminology, business rules, configuration decisions and findings from earlier tasks. For example, ask your agent to update `kb/order-routing.md` with the reason for a routing exception you discussed. Provide the earlier conversation if the agent cannot access it. Update the existing topic page when possible. Include the environment, date and source, and distinguish what the user confirmed from what was observed in Test or Production.
+
+Velox creates the folder when it prepares the configuration mirror folders. Git tracks files, so a fresh clone may first show `kb/` after someone commits a note. Keep credentials, personal details unrelated to the work and raw transcripts out of notes.
+
+When the server advertises `read_config_note` and `save_config_note`, the agent can read and update the local mirror directly. It selects Test or Production explicitly and supplies the revision it read when saving an existing topic. Agents should record durable findings as part of the task. You can edit a topic yourself or tell the agent “remember this for the next routing change”.
+
+Note saves follow that environment’s General Setup Git mode. **Automatic Commit** commits the changed note and queues a push when a remote is configured. **Manual Commit** makes the note available in Review Changes and Commit GIT. **None** and **Externally Managed** save the Markdown locally. A queued push can finish after the MCP call returns. If Git fails after the file is saved, use the returned revision for future edits and inspect the Git status before retrying.
+
+When a finding also helps other customers, keep the local decision in the customer's KB and write a separate explanation using a synthetic example. For directly maintained areas of `VeloxEDI/velox-ai-info`, such as `instructions/` and `DBConKB/`, submit a pull request. Staff can use a repository branch and external customers can use a fork.
+
+The public folders `CodeLibrary/`, `Velox/docs/` and `velox-uia/` mirror the owning repository. Only its documentation publisher may update them. For a correction, give Velox maintainers the page and proposed change so they can update the source.
+
+For an important shared finding, the agent uses its authorised GitHub connection to search the relevant pages and open pull requests. If a matching PR exists, it adds a commit to a branch it may edit or comments with the finding and supporting evidence. Otherwise it opens a focused PR. Ask for the contribution link if you want to follow the review.

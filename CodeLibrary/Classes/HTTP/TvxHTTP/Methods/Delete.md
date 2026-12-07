@@ -33,9 +33,9 @@ The response body is captured in [`Response.Content`](../../TvxHTTPResponse/Prop
 
 DELETE asks the origin server to apply its defined semantics to the target resource; Velox does not confirm deletion, implement retries, add preconditions or make the operation idempotent. Use `If-Match` or another service-defined concurrency control through [`Header`](../Properties/Header.md) when required. Do not automatically retry an ambiguous failed call unless the endpoint contract makes that safe.
 
-The URL is not allowlisted or normalised by this method. Avoid building it from untrusted input, and remember that redirects are enabled by default. The local SSL configuration does not enable peer-certificate verification.
+Use a configured destination and review redirects before deleting a remote resource. Verify the resource’s resulting state before retrying.
 
-The call blocks the script thread. Stored headers, cookies and authentication configuration remain on the client; request content is normally one-shot.
+The call blocks the script thread. It sends no request body. Normal finalisation clears raw bytes. Stored headers, cookies, authentication and multipart form parts remain on the client.
 
 **External references**
 

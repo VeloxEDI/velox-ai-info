@@ -18,7 +18,7 @@ Select **PostgreSQL** for a PostgreSQL endpoint. The current setup form uses the
 | **Other parameters** | Empty | Provider-specific values, including any approved port or TLS options required by the deployed component. Do not copy unreviewed connection strings. |
 | **Disconnect after use** | Cleared | Closes after use when enabled. |
 | **Persistent connection** | Cleared | Enables persistent/pool behaviour; minimum and maximum connections default to `0`. |
-| **Maximum transactions per update** | `0` | Shared limit field. Leave at the default unless the Flow/database design provides a tested value. |
+| **Flag records “as processed” in groups of** | `0` | Zero keeps the IDs together. Set a positive group size to limit how many IDs the generated update handles at once. |
 | **Disable transactions** | Cleared | Removes Velox's normal transaction handling when enabled. |
 | **Read / write isolation** | Read Committed | UI choices are Read Committed, Repeatable Read and Read Uncommitted. PostgreSQL/provider interpretation must be verified rather than assumed from the label. |
 

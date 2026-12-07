@@ -25,6 +25,11 @@ var
   ModuleFID: TGuid;
 begin
   ModuleFID := GetTransportFID('Partner SFTP Out');
+  if IsEmptyGuid(ModuleFID) then
+  begin
+    LogError('The required Transport was not found in the active configuration.');
+    Exit;
+  end;
   Value := GUIDToStringNoBraces(ModuleFID);
 end;
 ```

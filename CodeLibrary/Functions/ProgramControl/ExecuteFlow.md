@@ -5,6 +5,8 @@ sidebar_position: 6
 classification: public
 status: review-required
 owner: Cam Hart
+last_updated_by: Kevin Tobias
+last_updated: "2026-11-16T23:15:15Z"
 keywords:
   - velox
   - scripting
@@ -20,22 +22,22 @@ function ExecuteFlow(const aFID: TGuid; const aTest: boolean): boolean;
 
 ### Example
 ```Delphi
-procedure ScriptEvent(var Value: variant);
+procedure ScriptEvent(var Value: Variant);
 var
   ChildFlowFID: TGuid;
 begin
   ChildFlowFID := StringToGUID('{11111111-2222-3333-4444-555555555555}');
-
   if not ExecuteFlow(ChildFlowFID, Test) then
-    raise Exception.Create('The referenced flow did not complete successfully');
-
-  Value := True;
+  begin
+    LogError('The referenced Process did not complete successfully.');
+    Exit;
+  end;
 end;
 ```
 
 ### Usage
 
-`ExecuteFlow` synchronously checks out, loads and executes another flow by GUID with a supplied Test flag.
+`ExecuteFlow` synchronously executes another Flow by FID in the caller’s current configuration environment. Its `aTest` argument controls Test Run behaviour. Passing `True` while connected to Production still selects the Flow from Production.
 
 Validate the target FID during configuration review, propagate the current `Test` flag deliberately, log enough caller context to correlate the two independent logs and treat `False` as a flow failure. Avoid circular dependencies and place a business-level idempotency boundary around externally visible work.
 
@@ -55,7 +57,7 @@ An unknown, missing or unloadable FID returns `False` silently at this function 
 ### Additional Technical Info
 `ExecuteFlow` synchronously executes another configured Velox flow identified by its FID. It obtains an independent action manager from the global action pool, sets that action's `Test` property to the supplied flag, calls its normal `Execute` method and returns the resulting Boolean status.
 
-This is the global `vxActionExe.ExecuteFlow` routine imported directly into PascalScript. It is not the similarly named internal sub-action execution path on `TvxActionMan`: it does not automatically share the caller's parent/action context, locals or transaction lifecycle. The example is fictional and source-reviewed only; no linked flow is executed during documentation validation.
+The global scripting function starts a standalone run. It resets the action and clears the REST and Sub Action flags before execution. Use [Action.ExecuteFlow](../../Classes/Modules/TvxActionMan/Methods/ExecuteFlow.md) when the child needs the caller’s locals or Sub Action log context.
 
 **Implementation and lifecycle**
 
@@ -63,8 +65,8 @@ This is the global `vxActionExe.ExecuteFlow` routine imported directly into Pasc
 2. Ask the global action pool for `aFID`.
 3. The pool removes an available action instance from that FID's free list, or creates and loads a new `TvxActionMan` when none is available.
 4. Return `False` if no instance could be loaded.
-5. Check `ModuleLoaded`, set `lAction.Test := aTest`, then call `lAction.Execute` synchronously.
-6. In Designer, free the action instance. In service/runtime, free it after a failed result when `ReloadModuleOnError` is enabled; otherwise release it back to its per-FID pool.
+5. Check `ModuleLoaded`, apply the requested Test flag, clear Sub Action and REST modes, reset the action and execute synchronously.
+6. Release the thread’s database connections in the cleanup path. Designer can retain a successfully checked-out action when manual action caching is enabled. Reload-on-error, an incomplete run or cleanup failure can require disposal.
 
 Checked-out objects are absent from the free pool while in use, allowing concurrent callers to receive separate instances. A reused action remains a pooled mutable object whose normal reset/execution lifecycle is responsible for clearing run-specific state.
 
@@ -81,8 +83,8 @@ Execution is synchronous: the calling script and its worker remain blocked until
 **Errors and implementation quirks**
 
 - Missing/load-failed actions return `False` without a wrapper diagnostic.
-- The redundant `ModuleLoaded=False` branch exits without freeing or releasing the checked-out action. It should be unreachable after a normal successful pool load, but if reached it strands that instance outside the free pool.
-- The wrapper has no `try/finally` around execution and release. `TvxActionMan.Execute` handles most execution exceptions internally, but an exception that escapes the call or later release logic can also strand the checked-out object.
+- A checked-out action that cannot run is freed on the cleanup path.
+- Cleanup covers exceptions during execution and connection release. Check the caller’s log and any external effects before considering a retry.
 - Recursion is not prevented. A flow can call itself, or flows can form a cycle, consuming stack, worker and pooled action instances until another failure occurs.
 - Multiple callers can execute the same FID concurrently; downstream resources must tolerate that concurrency.
 

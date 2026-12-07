@@ -39,7 +39,7 @@ end;
 | `fatBearer` | Uses Velox's bearer class and emits `Authorization: Bearer <Password>`. `Username` is assigned internally but is not used to form the header. |
 | `fatMicrosoftOAuth` | Acquires an OAuth access token using Microsoft defaults, then sends it as a bearer token. |
 | `fatGoogleOAuth` | Acquires an OAuth access token using Google defaults, then sends it as a bearer token. |
-| `fatNetsuiteOAuth` | Builds a NetSuite ES512 client assertion, obtains an access token and sends it as a bearer token. |
+| `fatNetsuiteOAuth` | Signs a NetSuite client assertion with the configured EC key, obtains an access token and sends it as a bearer token. |
 | `fatCustomOAuth` | Uses the supplied OAuth endpoints and options, then sends the resulting access token as a bearer token. |
 | `fatWindows` | Uses Indy's Windows SSPI/NTLM authentication class with username, password and optional [`Domain`](Domain.md). |
 
@@ -55,7 +55,7 @@ Automatic redirects retain Indy's request authentication object. The same Basic,
 
 When a host injects an HTTP transport and disables local authentication, `ConfigureAuthentication` returns before using these fields; the host transport's configuration is then authoritative. The normal script-created/helper-owned local client uses the behavior above.
 
-Basic, bearer tokens and password-based authentication require a correctly authenticated TLS channel. The reviewed local SSL setup does not enable certificate-chain or server-identity verification, so these modes must not be treated as securely protected merely because the URL begins with `https`.
+Use an authenticated TLS connection when transmitting passwords or bearer tokens. Confirm the destination and trust settings for the deployed resource and token endpoints.
 
 **External references**
 

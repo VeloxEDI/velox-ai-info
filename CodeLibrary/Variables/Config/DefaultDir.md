@@ -27,7 +27,7 @@ end;
 
 ### Usage
 
-`DefaultDir` contains a value captured when the script is compiled of the General Setup default file path.
+`DefaultDir` contains the General Setup default file path as it was when the script was compiled.
 
 **Lifecycle and safety**
 
@@ -43,7 +43,7 @@ Use the named [`AppDataScriptPath`](AppDataScriptPath.md), [`AppDataFilePath`](A
 
 **Effective declaration**
 
-The current generated `_Index.json` contains a null record for this identifier and the physical page is consequently an acknowledged unindexed anomaly. Product source is authoritative: `RegisterConstants` locks `gSetup` and adds a PascalScript string constant from `lSetup.DefaultFilePath`.
+`RegisterConstants` reads `lSetup.DefaultFilePath` while holding the `gSetup` lock and registers it as a string constant. The index uses `<configured string value>` because the path is specific to each installation.
 
 The Setup setter ensures a non-empty configured value has a trailing path delimiter; an empty value stays empty. The constant itself does not check the directory, create it, resolve a relative path or grant access. Appending a filename to an empty value produces a path relative to the process current directory, which is usually undesirable—validate that `DefaultDir <> ''` when configuration requires an absolute base.
 
