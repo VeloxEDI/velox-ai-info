@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-05T04:28:10Z"
+last_updated: "2026-12-07T04:56:07Z"
 ---
 
 # Scripts and SQL scripts authoring entry point
@@ -29,6 +29,8 @@ Read and follow [mandatory failure handling](failure-handling.md) for every scri
 For SQL Script modules inspect [SQL script guidance](../../Velox/docs/design-and-build/transformations-output/sql-scripts.md). For event scripts, also read the entry point of the owning object; Map field scripts require [Maps](../maps/AGENTS.md).
 
 For meaningful Map dataset/view and field event scripts, follow [native procedure-header context comments](../maps/field-authoring.md#procedure-header-context-comments). Use the actual destination dataset or dataset.field context, preserve existing notes and native signatures/bindings, and leave intentionally unmapped events empty. Do not apply a Map-specific header/signature to another host or promise exact error attribution from every comment.
+
+A search by member name can return different classes. Identify the object supplied by the host, then open the matching Code Library entry. For example, a lookup with [TStringList.Find](../../CodeLibrary/Classes/Lists/TStringList/Methods/Find.md) writes an insertion position even when it returns false. Check that Boolean before reading a matched item. When copying an example into a Map, keep the destination event’s own header.
 
 Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
 

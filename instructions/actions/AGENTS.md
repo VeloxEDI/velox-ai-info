@@ -4,8 +4,8 @@ description: Routes agents to instructions and documentation for actions.
 classification: public
 status: review-required
 owner: Kevin Tobias
-last_updated_by: Kevin Tobias
-last_updated: "2026-11-17T23:28:09Z"
+last_updated_by: Codex
+last_updated: "2026-12-07T04:56:07Z"
 ---
 
 # Actions authoring entry point
@@ -21,6 +21,8 @@ Also read [Flows](../flows/AGENTS.md) for the containing Flow and each reference
 Before generating Map, Transport or Custom Script CFG bindings, follow [Flow child-data binding guidance](../flows/child-data-bindings.md). Action Source/Dest must resolve to the intended Flow-local data component and compatible class. They are not module-name/GUID selections; static checks do not prove native binding or persistence after import.
 
 For Custom Script actions and File Router formulas, read [Scripts](../scripts/AGENTS.md), especially [event Value context](../scripts/event-value-context.md). A routing predicate and an ordinary Custom Script do not share a universal `Value := True` convention.
+
+For a Custom Script step, identify the Flow-local source data item and the readable Definition attached to it, even when the script only logs. For a File Router, test overlapping predicates and report the first matching destination. A Test Run can predict the copy location. [Custom Script step](../../Velox/docs/design-and-build/flows/steps/custom-script-step.md) · [File Router step](../../Velox/docs/design-and-build/flows/steps/file-router-step.md)
 
 Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
 

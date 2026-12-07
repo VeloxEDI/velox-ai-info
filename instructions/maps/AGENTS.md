@@ -4,8 +4,8 @@ description: Routes agents to instructions and documentation for maps.
 classification: public
 status: review-required
 owner: Kevin Tobias
-last_updated_by: Kevin Tobias
-last_updated: "2026-11-19T21:20:24Z"
+last_updated_by: Codex
+last_updated: "2026-12-07T04:56:07Z"
 ---
 
 # Maps authoring entry point
@@ -21,6 +21,8 @@ For every meaningful Map event, follow [procedure-header context comments](field
 For Map event scripts, also follow [Scripts](../scripts/AGENTS.md): use managed helpers and verify each event's `Value` contract. Preserve meaningful field assignments and record-control logic.
 
 Follow [native field-helper usage](../scripts/field-helpers.md) for concise field checks. Use `IsNullEmpty`/`NotNullEmpty` only when their documented semantics match; preserve exact-NULL/zero requirements and nonblank `AsString` output rather than introducing trimming or extra validation.
+
+For a missing or duplicate destination row, identify the source view, the record keep decision and the specific field event. Test with two distinguishable input rows and check both count and field values. Record whether the evidence came from standalone Test Map or a Flow that can save the destination. [Map event sequence](../../CodeLibrary/ScriptingGuide/MapFlow.md)
 
 Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
 

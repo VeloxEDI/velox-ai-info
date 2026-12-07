@@ -4,8 +4,8 @@ description: Use Velox helper workspaces instead of manually creating and freein
 classification: public
 status: review-required
 owner: Kevin Tobias
-last_updated_by: Kevin Tobias
-last_updated: "2026-10-15T01:47:56Z"
+last_updated_by: Codex
+last_updated: "2026-12-07T04:56:07Z"
 ---
 
 # Use managed scripting helpers
@@ -27,6 +27,10 @@ Consult the [Helpers reference](../../CodeLibrary/Variables/Helpers.md) for othe
 Never free a helper or an alias pointing to it. Velox manages its lifetime. Initialise or reset a workspace before unrelated reuse, using its documented methods. When editing existing scripts, inspect consumers before clearing shared state: JSON workspaces are action-owned and can be used by other scripts. Do not retain helper references beyond their owning script/action or use them concurrently.
 
 When replacing a constructor/free pattern, preserve the actual script work and required exception handling. Remove only the obsolete allocation and corresponding cleanup; do not leave a `.Free` on the replacement helper.
+
+## Additional AI Info
+
+For a per-record list, put the reset, additions and read in the same Map event. A second execution of that event can still see the first record’s entries. A different Map field event owns a different list. Test two consecutive records with different values. For data shared between scripts, choose a workspace with the required ownership. [List](../../CodeLibrary/Variables/Helpers/List.md)
 
 ## Generic example
 
