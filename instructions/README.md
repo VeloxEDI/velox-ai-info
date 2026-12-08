@@ -5,12 +5,14 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-07T04:56:07Z"
+last_updated: "2026-12-08T23:22:48Z"
 ---
 
 # Configuration authoring instructions
 
 Before creating, editing or reviewing Velox configuration, read [common.md](common.md) and every type entry point relevant to the objects involved. Read type entry points explicitly even if generated output is saved elsewhere: nested `AGENTS.md` files are not necessarily discovered automatically.
+
+Use the latest published guidance on the repository’s main branch. Refresh a local copy before relying on it. For scripting, look up the exact [Code Library entry](https://github.com/VeloxEDI/velox-ai-info/tree/main/CodeLibrary) and read its **Additional AI Info**. Give one answer for current behaviour. If current guidance cannot be retrieved, identify what still needs verification.
 
 For importable CFG output, also follow [CFG import packaging](cfg-packaging.md) and complete [the AI-generation checklist](common.md#ai-generation-checklist). These cross-type rules cover the template wrapper, primary module, identities, activation states and separate import/compilation checks.
 

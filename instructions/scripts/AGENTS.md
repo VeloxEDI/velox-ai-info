@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-07T04:56:07Z"
+last_updated: "2026-12-08T23:22:48Z"
 ---
 
 # Scripts and SQL scripts authoring entry point
@@ -18,11 +18,11 @@ Before authoring or reviewing Velox script code, read and follow [managed helper
 
 For field checks, follow [concise native field-helper usage](field-helpers.md). Prefer `IsNullEmpty`/`NotNullEmpty` when their NULL/trimmed-empty semantics match; preserve exact-NULL and numeric/date-zero tests and copy nonblank output with `AsString` unless trimming is explicitly required. Do not add checks or change business behaviour merely to shorten code, or claim a measured runtime improvement.
 
-Use the installed Code Library to identify the owner of each method and the variables available in the selected event. For an in-memory dataset example, `DATA1` is an action-owned workspace. After [CreateData](../../CodeLibrary/Functions/Data/CreateData.md), check `Active` before appending. The helper logs a failure and returns to the script. Keep an empty active dataset distinct from a creation failure. [Dataset ownership and aliases](../../CodeLibrary/Variables/Data.md)
+Read the current [Code Library on main](https://github.com/VeloxEDI/velox-ai-info/tree/main/CodeLibrary). Identify the receiver, the signature and the variables available in the selected event. Read **Additional AI Info** on that entry before generating the call. For an in-memory dataset example, `DATA1` is an action-owned workspace. After [CreateData](../../CodeLibrary/Functions/Data/CreateData.md), check `Active` before appending. The helper logs a failure and returns to the script. Keep an empty active dataset distinct from a creation failure. [Dataset ownership and aliases](../../CodeLibrary/Variables/Data.md)
 
 A published declaration can compile but fail when Velox binds it at runtime. If that happens, record the class, member, release and exact error. The [Code Library troubleshooting guide](../../Velox/docs/operate-and-troubleshoot/code-library-troubleshooting.md) gives two documented cases.
 
-Read and follow [scripting compatibility](compatibility.md). Do not generate inline character-set/range membership such as `lTag[k] in ['A'..'Z', '/']`; use explicit comparisons. Prefer explicit comparisons for other small inline alternatives/ranges without claiming that all sets or every `in` expression is unsupported. Valid Delphi syntax is not proof of Velox support. Distinguish extraction/static checks from actual compilation in Velox.
+Read and follow [scripting compatibility](compatibility.md). Do not generate inline character-set/range membership such as `lTag[k] in ['A'..'Z', '/']`; use explicit comparisons. Prefer explicit comparisons for other small inline alternatives/ranges without claiming that all sets or every `in` expression is unsupported. Valid Object Pascal syntax is not proof of Velox support. Distinguish extraction/static checks from actual compilation in Velox.
 
 Read and follow [mandatory failure handling](failure-handling.md) for every script. Use `LogError` plus explicit Exit/checked helper propagation, never raise/Exception.Create or a substitute status. Preserve cleanup and try..except for unexpected failures. Run the regression checker before delivery; distinguish static checks from native compilation.
 
