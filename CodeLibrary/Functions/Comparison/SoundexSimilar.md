@@ -83,4 +83,6 @@ None. Two temporary result strings are allocated.
 
 Use distinguishable sample values for `AText`, `AOther` when checking `SoundexSimilar`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Use this only as one candidate-matching signal. Confirm identity with authoritative fields and business rules. Use [`ResemblesText`](ResemblesText.md) only when the host-configurable procedure indirection is intended.
+
 <small>Created 2026-07-15</small>

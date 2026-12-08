@@ -64,4 +64,6 @@ Copy(AText, Length(AText) + 1 - ACount, ACount)
 
 When choosing a companion entry for `RightStr`, consider [Copy](Copy.md) — returns up to iCount characters from a one-based string position, truncating safely at the source end.
 
+Use [`Copy`](Copy.md) when the starting position must be explicit.
+
 <small>Created 2026-07-15</small>

@@ -47,4 +47,6 @@ A true result says only that a field object exists; it does not prove a value is
 
 Use `View.FieldExists` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
 
+Treat required configuration fields as errors instead of silently skipping them.
+
 <small>Created 2026-07-15</small>

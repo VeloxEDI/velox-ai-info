@@ -78,6 +78,6 @@ The function allocates a Variant array and temporarily locks its data. The curre
 
 ### Additional AI Info
 
-When choosing a companion entry for `CreateBlobValue`, consider [ReadBlobValue](ReadBlobValue.md) — attempts to read a blob field into a string but currently returns uninitialized character data for non-empty blobs.
+For a binary field, use a documented byte or stream operation that preserves the input bytes. This helper has a documented text-conversion defect. A successful script compile is insufficient evidence that it preserved the payload.
 
 <small>Created 2026-07-15</small>

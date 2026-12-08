@@ -78,4 +78,6 @@ Invalid or non-finite encoded values can raise during decoding or produce non-us
 
 When choosing a companion entry for `IsToday`, consider [IsSameDay](IsSameDay.md) — reports whether one `TDateTime` falls in the numeric day interval selected by another value.
 
+**Result** `True` when the value is in the numeric day interval selected by the current local `Date`; otherwise `False`.
+
 <small>Created 2026-07-15</small>

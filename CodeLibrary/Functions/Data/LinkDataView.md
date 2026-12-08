@@ -70,6 +70,6 @@ The method mutates shared binding state and has no exception handler. It does no
 
 ### Additional AI Info
 
-When choosing a companion entry for `LinkDataView`, consider [GetDataViewforDataSet](GetDataViewforDataSet.md) — getDataViewforDataSet returns the script execution-owned query data view rebound to a supplied client dataset.
+When linking another dataset, consume the required fields before reusing the same view. Velox owns the reusable view. Copy needed values into the destination before its dataset changes.
 
 <small>Created 2026-07-15</small>

@@ -62,6 +62,6 @@ Positions count string code units. Do not insert between the code units that for
 
 ### Additional AI Info
 
-Pass writable script variables for `s2` (`String`) when calling `Insert`. Read their values after the call when mapping the result.
+Insert mutates the destination string. Use a local copy when recording both the original and edited value. A position of 1 inserts before the existing first character.
 
 <small>Created 2026-07-15</small>

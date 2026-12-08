@@ -74,6 +74,6 @@ Velox returns `SecondOf(AValue) + MinuteOfTheYear(AValue) * 60`; the delegated c
 
 ### Additional AI Info
 
-Before mapping `SecondOfTheYear`, establish which period the receiver counts from. Compare [SecondOf](SecondOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+Use the second offset within the year when populating this field. The first second of the year is zero. To distinguish that offset from the clock component, check a timestamp partway through the year.
 
 <small>Created 2026-07-15</small>

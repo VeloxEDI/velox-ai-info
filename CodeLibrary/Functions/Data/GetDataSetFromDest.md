@@ -68,6 +68,6 @@ The previous dataset schema, cursor and edit state are discarded before index se
 
 ### Additional AI Info
 
-When choosing a companion entry for `GetDataSetFromDest`, consider [GetDataFromDest](GetDataFromDest.md) — opens SQL into a client dataset using the primary destination database connection.
+Trace this read to the selected destination connection. Before reading a field, distinguish a query that failed to open from an active dataset with zero matching rows. Check the log for the former and the selection criteria for the latter.
 
 <small>Created 2026-07-15</small>

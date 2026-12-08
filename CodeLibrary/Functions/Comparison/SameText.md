@@ -78,4 +78,6 @@ This routine is appropriate for case-insensitive ASCII protocol tokens. Choose a
 
 For a worked use of `SameText` inside another operation, see the example for [TvxHTTPResponse.HeaderName](../../Classes/HTTP/TvxHTTPResponse/Properties/HeaderName.md).
 
+**Result** `True` when the strings have equal length and every UTF-16 code unit compares equal after ASCII `a` through `z` are folded to uppercase; otherwise `False`.
+
 <small>Created 2026-07-15</small>

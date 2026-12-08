@@ -87,6 +87,6 @@ The first non-numeric call can initialise the process-wide Boolean string arrays
 
 ### Additional AI Info
 
-Branch on the Boolean from `TryStrToBool` before using the output variable. Compare the failure contract with [StrToBool](StrToBool.md) when choosing how invalid input should be handled.
+Use the Boolean result to decide whether to map the output variable. A valid zero and a failed conversion can require different destination values. Preserve the success flag until that decision is made.
 
 <small>Created 2026-07-15</small>

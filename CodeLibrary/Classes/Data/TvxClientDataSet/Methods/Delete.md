@@ -58,4 +58,6 @@ The method mutates the in-memory client dataset. Normal Velox non-edit activatio
 
 Use `DATA1.Delete` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
 
+Prefer locating a stable business key, verifying it, then calling `Delete(0)`. Use `DeleteRecNo` only when a transient sequence number is intentionally the contract.
+
 <small>Created 2026-07-15</small>

@@ -58,6 +58,6 @@ end;
 
 ### Additional AI Info
 
-Check a normal input and this documented boundary before mapping the result of `RightPad`. Zero or negative `Len` returns `S` unchanged.
+For a five-character identifier with leading zeroes, `RightPad('72', '0', 5)` returns '00072'. Keep the result as text so the destination retains the zeroes. Use [LeftPad](LeftPad.md) for padding after the input.
 
 <small>Created 2026-07-15</small>

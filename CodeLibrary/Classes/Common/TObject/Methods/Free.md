@@ -68,4 +68,6 @@ Runs arbitrary descendant destructors, can recursively destroy owned graphs, clo
 
 Generate `TObject.Free` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
 
+Set the controlling variable to nil after free when possible, while remembering that other aliases are still not cleared.
+
 <small>Created 2026-07-15</small>

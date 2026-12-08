@@ -104,4 +104,6 @@ The function itself reads no Velox configuration and mutates no argument. Both a
 
 Use distinguishable sample values for `v1`, `v2` when checking `CoalesceEmpty`. They share the `variant` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** The selected value converted to `string`, or `''` for a selected Null fallback under the installed default Variant rules.
+
 <small>Created 2026-07-15</small>

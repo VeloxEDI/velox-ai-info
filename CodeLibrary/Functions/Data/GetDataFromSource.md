@@ -64,6 +64,6 @@ The terminal method closes and clears the caller dataset, disables parameters, a
 
 ### Additional AI Info
 
-When choosing a companion entry for `GetDataFromSource`, consider [GetDataSetFromSource](GetDataSetFromSource.md) — opens SQL into a client dataset using a selected source database connection.
+Trace this read to the primary source connection. Before reading a field, distinguish a query that failed to open from an active dataset with zero matching rows. Check the log for the former and the selection criteria for the latter.
 
 <small>Created 2026-07-15</small>

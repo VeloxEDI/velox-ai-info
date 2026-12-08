@@ -75,4 +75,6 @@ No side effects. Empty and short strings are handled by the condition/`Copy`; no
 
 When choosing a companion entry for `NoBraces`, consider [SafeStringToGuid](SafeStringToGuid.md) — parses an exact GUID, treating empty text as GUID_NULL and adding braces only when no opening brace occurs anywhere.
 
+Use this helper only when the input is already known to be Velox's brace-wrapped GUID form. To validate and parse external input, use [`SafeStringToGuid`](SafeStringToGuid.md), noting that it still raises on malformed text.
+
 <small>Created 2026-07-15</small>

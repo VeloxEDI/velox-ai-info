@@ -48,6 +48,6 @@ The returned node is a borrowed mutable reference owned by the array. It becomes
 
 ### Additional AI Info
 
-Resolve `AddString` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddString` on `TJSONText`. Use the receiver’s declaration to choose the call.
+Choose the array position before appending. Adding a second value creates another array element. Check the JSON representation with the receiving field in mind, especially the difference between a JSON value and its text representation.
 
 <small>Created 2026-07-20</small>

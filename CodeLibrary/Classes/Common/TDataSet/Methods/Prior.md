@@ -60,4 +60,6 @@ If already at BOF, the relative move performs no backward work, but it still res
 
 Use `Data.Prior` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Check BOF before reading after backward navigation.
+
 <small>Created 2026-07-15</small>

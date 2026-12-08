@@ -55,4 +55,6 @@ No provider ApplyUpdates, SQL DELETE or transaction commit is performed here. An
 
 Use `DATA1.EmptyDataSet` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
 
+Treat it as irreversible disposal of the local packet unless a separate source can reload it. Do not use when row-level delete validation, auditing or database deletion is required.
+
 <small>Created 2026-07-15</small>

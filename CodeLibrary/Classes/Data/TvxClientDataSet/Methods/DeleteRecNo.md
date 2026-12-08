@@ -56,4 +56,6 @@ An inactive dataset, invalid/out-of-range sequence number, browse/post/validatio
 
 Use `DATA1.DeleteRecNo` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
 
+Prefer a stable business-key Find plus verification and `Delete(0)`. Use this method only when the sequence position was captured and consumed immediately under unchanged index/filter/data state.
+
 <small>Created 2026-07-15</small>

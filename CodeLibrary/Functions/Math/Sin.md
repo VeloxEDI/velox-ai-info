@@ -70,4 +70,6 @@ For ordinary finite input it has no external side effects and no Velox-specific 
 
 When choosing a companion entry for `Sin`, consider [Cos](Cos.md) — returns the cosine of an Extended angle expressed in radians.
 
+**Result** An `Extended` approximation of the sine. Results near zero should normally be compared with a tolerance rather than exact equality; for example, `Sin(Pi)` need not be stored as exact zero.
+
 <small>Created 2026-07-15</small>

@@ -107,4 +107,6 @@ Validate ranges before calling when input may exceed 32 bits. Use an explicit de
 
 Use distinguishable sample values for `v1`, `v2` when checking `CoalesceInteger`. They share the `variant` type, so a successful compile alone cannot detect reversed arguments.
 
+Validate ranges before calling when input may exceed 32 bits. Use an explicit decimal parser and rounding rule when financial or regulatory rounding must be stable and auditable.
+
 <small>Created 2026-07-15</small>

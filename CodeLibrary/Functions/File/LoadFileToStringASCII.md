@@ -73,6 +73,6 @@ Opens and reads the file without deliberately altering it.
 
 ### Additional AI Info
 
-When choosing a companion entry for `LoadFileToStringASCII`, consider [LoadFileToStringUTF8](LoadFileToStringUTF8.md) — reads an entire file as UTF-8 text without removing a leading BOM.
+Choose this reader by the byte encoding of the input. Check whether the first decoded character is part of the data, particularly when matching an exact header or identifier at the start of the file.
 
 <small>Created 2026-07-15</small>

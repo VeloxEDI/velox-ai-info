@@ -82,4 +82,6 @@ No state is changed. The function reads process-wide mutable format state.
 
 For a worked use of `DateToStr` inside another operation, see the example for [Date](Date.md).
 
+**Result** A locale-sensitive `string` produced from the current global `FormatSettings.ShortDateFormat`, its date separator and any names referenced by that pattern.
+
 <small>Created 2026-07-15</small>

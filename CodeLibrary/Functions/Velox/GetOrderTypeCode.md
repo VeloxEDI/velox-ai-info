@@ -66,6 +66,6 @@ The source first evaluates `aOrderType = Null`, then uses a `case` over the list
 
 ### Additional AI Info
 
-For a worked use of `GetOrderTypeCode` inside another operation, see the example for [Type_SalesOrder](../../Constants/Velox/Type_SalesOrder.md).
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the order type.
 
 <small>Created 2026-07-15</small>

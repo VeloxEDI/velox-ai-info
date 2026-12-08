@@ -73,6 +73,6 @@ Reports whether the absolute distance between `ANow` and `AThen`, measured in co
 
 ### Additional AI Info
 
-Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastDays`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+Before using WithinPastDays as an age filter, check two timestamps on opposite sides of the reference time and the exact limit in days. If the rule must reject future timestamps, express that direction explicitly.
 
 <small>Created 2026-07-15</small>

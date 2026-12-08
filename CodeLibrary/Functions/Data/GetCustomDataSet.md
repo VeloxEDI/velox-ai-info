@@ -64,4 +64,6 @@ The implementation contains only `CreateData(aDataSet, aFields)`, so every contr
 
 When choosing a companion entry for `GetCustomDataSet`, consider [CreateData](CreateData.md) — recreates a client dataset from Velox comma-delimited field definitions and opens it in memory.
 
+**Result** No status. On success the same object is active and empty with the requested schema.
+
 <small>Created 2026-07-15</small>

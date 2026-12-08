@@ -78,4 +78,6 @@ If that delta is zero or negative it adds 7 once, then returns `aNow + delta`.
 
 When choosing a companion entry for `GetUpcomingDay`, consider [DayOfTheWeek](DayOfTheWeek.md) — returns the ISO weekday number for a TDateTime value, with Monday 1 and Sunday 7.
 
+Validate `aUpcomingDay` before calling. If “today when it already matches” is required, compare `DayOfTheWeek(aNow)` first rather than using this helper directly.
+
 <small>Created 2026-07-15</small>

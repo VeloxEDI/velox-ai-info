@@ -73,4 +73,6 @@ The Velox wrapper creates `TBase64Encoding` with line length `0`, calls its stri
 
 When choosing a companion entry for `Base64Encode`, consider [Base64Decode](Base64Decode.md) — decodes standard Base64 text and interprets the resulting bytes as UTF-8 text.
 
+Use the byte-array overload when the input is already binary. Avoid converting binary data to a string merely to call this function, because text encoding can change the data.
+
 <small>Created 2026-07-15</small>

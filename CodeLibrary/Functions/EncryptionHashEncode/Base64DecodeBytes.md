@@ -85,4 +85,6 @@ Apply independent length, format or cryptographic-integrity checks when the deco
 
 For a worked use of `Base64DecodeBytes` inside another operation, see the example for [GZipCompress](../Compression/GZipCompress.md).
 
+Apply independent length, format or cryptographic-integrity checks when the decoded bytes cross a trust boundary. Successful decoding means only that some bytes could be reconstructed.
+
 <small>Created 2026-07-15</small>

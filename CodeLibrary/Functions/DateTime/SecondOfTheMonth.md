@@ -72,6 +72,6 @@ Use `SecondsBetween` when comparing two values rather than locating one value wi
 
 ### Additional AI Info
 
-Before mapping `SecondOfTheMonth`, establish which period the receiver counts from. Compare [SecondOf](SecondOf.md) with this entry using a timestamp just after a month boundary and one later in the same period.
+Use the second offset within the month when populating this field. The first second of the month is zero. To distinguish that offset from the clock component, check a timestamp partway through the month.
 
 <small>Created 2026-07-15</small>

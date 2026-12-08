@@ -88,4 +88,6 @@ Require non-empty, suitably normalised name text before calling. Store the reada
 
 For a worked use of `SoundexWord` inside another operation, see the example for [DecodeSoundexWord](DecodeSoundexWord.md).
 
+**Result** The packed four-character code. For a normal initial `A` through `Z`, valid output fits within `Word` and can be reconstructed with [`DecodeSoundexWord`](DecodeSoundexWord.md).
+
 <small>Created 2026-07-15</small>

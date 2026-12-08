@@ -92,6 +92,6 @@ The documentation example deliberately does not execute the entry. No runtime or
 
 ### Additional AI Info
 
-For a line-specific issue, preserve the invoice and line identity and report that the available call cannot safely record that relationship. Use [InvoiceIssue](InvoiceIssue.md) only when a header-level issue meets the requirement.
+For an issue against a specific invoice line, keep its line and invoice identifiers in the diagnostic. The scripting call cannot safely record that relationship. [InvoiceIssue](InvoiceIssue.md) is an option only when the business rule calls for a header issue.
 
 <small>Created 2026-07-15</small>

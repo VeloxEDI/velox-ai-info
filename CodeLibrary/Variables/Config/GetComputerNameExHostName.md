@@ -51,4 +51,6 @@ Use it for diagnostics and governed naming conventions, not as proof of machine 
 
 When choosing a companion entry for `GetComputerNameExHostName`, consider [GetComputerNameExDomain](GetComputerNameExDomain.md) — returns the DNS domain name assigned to the local Windows computer or an empty string on failure.
 
+Use it for diagnostics and governed naming conventions, not as proof of machine identity. Do not authorize behavior, select secrets or construct unvalidated paths/URLs solely from this value. An empty string must be handled explicitly.
+
 <small>Created 2026-07-19</small>

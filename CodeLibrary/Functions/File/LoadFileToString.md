@@ -83,6 +83,6 @@ Coordinate writers and impose an input-size limit where files are not already go
 
 ### Additional AI Info
 
-For a worked use of `LoadFileToString` inside another operation, see the example for [LogFileEvent](../Logging/LogFileEvent.md).
+Choose this reader by the byte encoding of the input. Check whether the first decoded character is part of the data, particularly when matching an exact header or identifier at the start of the file.
 
 <small>Created 2026-07-15</small>

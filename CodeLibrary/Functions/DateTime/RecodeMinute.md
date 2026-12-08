@@ -85,4 +85,6 @@ None. The input is passed by value.
 
 When choosing a companion entry for `RecodeMinute`, consider [RecodeTime](RecodeTime.md) — replaces all clock fields while preserving the encoded calendar date.
 
+Use `IncMinute` for elapsed minute arithmetic. Use `RecodeTime` when several clock fields must be replaced in one validated operation.
+
 <small>Created 2026-07-15</small>

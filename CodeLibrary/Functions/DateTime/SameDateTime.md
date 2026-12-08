@@ -83,4 +83,6 @@ The conversion handles pre-epoch sign representation and maps the floating value
 
 Use distinguishable sample values for `A`, `B` when checking `SameDateTime`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `True` when both converted timestamps have the same date integer and the same millisecond-of-day integer; otherwise `False`.
+
 <small>Created 2026-07-15</small>

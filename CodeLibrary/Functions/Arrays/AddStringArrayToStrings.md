@@ -91,6 +91,6 @@ The caller remains responsible for the target list's lifetime. Velox uses this h
 
 ### Additional AI Info
 
-Check a normal input and this documented boundary before mapping the result of `AddStringArrayToStrings`. If an `Add` operation fails part way through, elements already appended remain in the list. The active `finally` block still calls `EndUpdate`; there is no rollback.
+Decide whether the destination list should accumulate entries or be rebuilt. For a fresh per-record list, clear it before this call. Check the resulting count using an input that contains an empty string.
 
 <small>Created 2026-07-15</small>

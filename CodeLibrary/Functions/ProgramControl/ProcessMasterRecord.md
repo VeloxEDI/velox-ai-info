@@ -85,6 +85,6 @@ Use [`ProcessGrandMasterRecord`](ProcessGrandMasterRecord.md) when the intended 
 
 ### Additional AI Info
 
-When choosing a companion entry for `ProcessMasterRecord`, consider [ProcessGrandMasterRecord](ProcessGrandMasterRecord.md) — cancels the current linked view and requests reprocessing of the root-most available master record.
+If a detail row requests a second pass over its parent, change the condition that triggered the request before the parent is processed again. The Boolean result alone cannot show that a parent existed or that a second pass completed.
 
 <small>Created 2026-07-15</small>

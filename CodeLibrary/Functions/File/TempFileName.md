@@ -89,4 +89,6 @@ Can create the configured `Temp\` directory chain and always creates one empty t
 
 When choosing a companion entry for `TempFileName`, consider [ForceDirectories](ForceDirectories.md) — creates every missing directory in a path and reports whether the complete path exists afterward.
 
+**Result** The created temporary file's path, normally under `C:\ProgramData\Velox\Temp\` unless Velox's common application-data folder has been configured differently.
+
 <small>Created 2026-07-15</small>

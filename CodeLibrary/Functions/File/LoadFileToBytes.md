@@ -85,4 +85,6 @@ Opens and reads the named file. It does not deliberately alter the file.
 
 When choosing a companion entry for `LoadFileToBytes`, consider [LoadFileToStream](LoadFileToStream.md) — replaces a supplied memory stream's contents with all bytes from a file.
 
+Use this entry for binary payloads or when the encoding is not yet known. Validate size and provenance before loading an untrusted file into memory.
+
 <small>Created 2026-07-15</small>

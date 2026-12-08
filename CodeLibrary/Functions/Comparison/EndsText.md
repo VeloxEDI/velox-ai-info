@@ -81,4 +81,6 @@ Use this function when an ignore-case textual suffix is the actual rule. For fil
 
 Use distinguishable sample values for `ASubText`, `AText` when checking `EndsText`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Use this function when an ignore-case textual suffix is the actual rule. For file processing, combine it with the flow's path, existence, source-monitor and security checks rather than treating the suffix as validation.
+
 <small>Created 2026-07-15</small>

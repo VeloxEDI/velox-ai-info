@@ -125,4 +125,6 @@ Advances/reads the source and mutates the destination. Both streams remain open 
 
 Pass writable script variables for `aNewImageStream` (`TStream`) when calling `CompressImageStreamToStream`. Branch on the returned Boolean before consuming the output.
 
+Use distinct streams, explicitly control both positions/sizes, validate the source type and enforce resource limits. Treat a `False` or exception as leaving both positions and destination content requiring caller cleanup.
+
 <small>Created 2026-07-15</small>

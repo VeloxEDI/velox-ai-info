@@ -85,4 +85,6 @@ Record whether a `TDateTime` variable represents UTC or local time in the surrou
 
 When choosing a companion entry for `DateTimeToUnix`, consider [DateUTC](DateUTC.md) — returns the current UTC calendar date at midnight by reading the Windows system clock.
 
+**Result** An `Int64` calculated as `Round((D - 25569) * 86400)`. Epoch midnight returns `0`; earlier values return negative seconds and later values return positive seconds.
+
 <small>Created 2026-07-15</small>

@@ -82,4 +82,6 @@ Control leaves the current statement by exception. There is no external I/O or p
 
 Use distinguishable sample values for `AYear`, `ADayOfYear` when checking `InvalidDateDayError`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
 
+Use [`IsValidDateDay`](IsValidDateDay.md) when the script needs a Boolean range check rather than an exception.
+
 <small>Created 2026-07-15</small>

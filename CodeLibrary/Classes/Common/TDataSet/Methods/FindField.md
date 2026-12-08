@@ -59,4 +59,6 @@ A non-nil result is a live `TField` component whose Value represents the dataset
 
 Use `Data.FindField` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). The Code Library also has `FindField` on `TFields`. Use the receiver’s declaration to choose the call.
 
+Use [`FieldByName`](FieldByName.md) when a missing field must raise.
+
 <small>Created 2026-07-15</small>

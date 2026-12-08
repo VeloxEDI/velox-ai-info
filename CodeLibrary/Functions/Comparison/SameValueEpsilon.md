@@ -84,4 +84,6 @@ Only an epsilon equal to zero is replaced by magnitude-scaled default.
 
 Use distinguishable sample values for `A`, `B` when checking `SameValueEpsilon`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** For finite operands and a positive finite epsilon, `True` when the absolute difference is less than or equal to `Epsilon`; otherwise `False`.
+
 <small>Created 2026-07-15</small>

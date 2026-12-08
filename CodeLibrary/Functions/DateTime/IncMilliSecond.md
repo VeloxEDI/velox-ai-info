@@ -79,4 +79,6 @@ It converts `AValue` to a `TTimeStamp`, converts that timestamp to a millisecond
 
 When choosing a companion entry for `IncMilliSecond`, consider [MilliSecondOf](MilliSecondOf.md) — returns the encoded millisecond-within-second component from 0 through 999.
 
+Use this routine when the required rule is an encoded fixed millisecond offset. For a business rule expressed in local civil time, establish the timezone and daylight-saving policy outside this routine.
+
 <small>Created 2026-07-15</small>

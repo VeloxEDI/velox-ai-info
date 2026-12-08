@@ -69,6 +69,6 @@ Velox exposes only three-argument predicate and follows the installed 365.25-day
 
 ### Additional AI Info
 
-Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastYears`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+Before using WithinPastYears as an age filter, check two timestamps on opposite sides of the reference time and the exact limit in years. If the rule must reject future timestamps, express that direction explicitly.
 
 <small>Created 2026-07-15</small>

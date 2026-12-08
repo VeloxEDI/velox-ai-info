@@ -91,4 +91,6 @@ Can replace the target's supported Windows attribute set with `FILE_ATTRIBUTE_NO
 
 When choosing a companion entry for `RemoveReadOnly`, consider [FileIsReadOnly](FileIsReadOnly.md) — reports the read-only attribute of the first file-system entry matching a path or wildcard mask.
 
+Use a literal verified path. If preserving hidden/archive/system or other flags matters, this helper is unsuitable; use an operation that reads the current bit set and clears only read-only with checked error handling.
+
 <small>Created 2026-07-15</small>

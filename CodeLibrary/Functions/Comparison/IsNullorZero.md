@@ -93,4 +93,6 @@ The wrapper does not mutate the Variant. Custom Variant comparison handlers can 
 
 When choosing a companion entry for `IsNullorZero`, consider [VarIsNull](../Variant/VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
 
+Use `IsNullorZero` only when a controlled `Variant` is expected to contain an ordinary numeric value and exact zero is the condition of interest.
+
 <small>Created 2026-07-15</small>

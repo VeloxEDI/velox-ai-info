@@ -74,4 +74,6 @@ None beyond reading the operating-system clock.
 
 When choosing a companion entry for `Today`, consider [Now](Now.md) — returns the Windows host's current local date and time as an untagged `TDateTime`.
 
+Use `Now` for the same host-local date plus current time. Store one `Today` result at flow start when all records must share one processing date.
+
 <small>Created 2026-07-15</small>

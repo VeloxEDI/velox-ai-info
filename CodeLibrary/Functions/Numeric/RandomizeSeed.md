@@ -69,4 +69,6 @@ System.RandSeed := aSeed;
 
 When choosing a companion entry for `RandomizeSeed`, consider [Randomize](Randomize.md) — reseeds Velox's shared pseudo-random generator from current Windows timing.
 
+Use this procedure only when a process-global deterministic sequence is acceptable. It is not an isolated per-Flow generator, so concurrent Flows or other scripts can consume or replace the state.
+
 <small>Created 2026-07-15</small>

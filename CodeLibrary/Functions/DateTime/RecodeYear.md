@@ -80,4 +80,6 @@ Check leap-day input before changing to a non-leap year if failure is not accept
 
 When choosing a companion entry for `RecodeYear`, consider [IncYear](IncYear.md) — moves a `TDateTime` by a signed number of calendar years through month arithmetic and end-of-month clamping.
 
+Check leap-day input before changing to a non-leap year if failure is not acceptable. Use `IncYear` when calendar shifting with Velox's clamping rule is intended.
+
 <small>Created 2026-07-15</small>

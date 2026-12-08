@@ -99,4 +99,6 @@ None. The function allocates at most a normalized string and returns a value rec
 
 For a worked use of `SafeStringToGuid` inside another operation, see the example for [GUIDToSQL](GUIDToSQL.md).
 
+Validate optional input before calling when blank should remain “missing” rather than become zero. Catch the conversion exception at an appropriate flow boundary if external malformed data should become a controlled issue.
+
 <small>Created 2026-07-15</small>

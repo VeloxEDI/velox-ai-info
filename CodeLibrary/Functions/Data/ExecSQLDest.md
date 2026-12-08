@@ -69,6 +69,6 @@ The statement can change destination data and hold locks until the map's owning 
 
 ### Additional AI Info
 
-When choosing a companion entry for `ExecSQLDest`, consider [ExecSQLDestCommit](ExecSQLDestCommit.md) — executes SQL on the primary destination and requests immediate commit or Test rollback when transactions are enabled.
+Use this when the destination change should participate in the Flow transaction. A successful statement does not establish a final commit. To confirm a stored change, check the Flow outcome and read the destination by business key.
 
 <small>Created 2026-07-15</small>

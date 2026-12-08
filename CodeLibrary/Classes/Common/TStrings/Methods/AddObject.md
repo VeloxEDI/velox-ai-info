@@ -67,4 +67,6 @@ The current parameterless `TStringList.Create` produces a non-owning list, so it
 
 Resolve `AddObject` on `TStrings` before selecting the arguments and return type. The Code Library also has `AddObject` on `TJSONArray`, `TJSONText`. Use the receiver’s declaration to choose the call.
 
+Call `AddObject` to add a string and associate an existing `TObject` reference with that entry. The method returns the resulting zero-based index; it does not clone the object or establish a universal ownership rule.
+
 <small>Created 2026-07-15</small>

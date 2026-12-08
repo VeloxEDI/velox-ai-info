@@ -84,4 +84,6 @@ Mutates `aStream.Position`. It does not change stream bytes, size or ownership.
 
 When choosing a companion entry for `StreamToBytes`, consider [BytesToStream](BytesToStream.md) — clears a supplied memory stream and writes the complete byte array into that caller-owned stream.
 
+Use this function when an API requires a detached byte array. If the consumer can use a stream directly, avoiding this copy reduces peak memory.
+
 <small>Created 2026-07-15</small>

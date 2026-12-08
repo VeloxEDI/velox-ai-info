@@ -89,6 +89,6 @@ This function is safer for absence testing than direct `Variant = Null`, but its
 
 ### Additional AI Info
 
-When choosing a companion entry for `IsNullorEmpty`, consider [VarIsNull](../Variant/VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
+A numeric zero counts as a value. Null, empty text and whitespace-only text count as empty. Use [VarIsNull](../Variant/VarIsNull.md) when only an explicit Null should select the fallback.
 
 <small>Created 2026-07-15</small>

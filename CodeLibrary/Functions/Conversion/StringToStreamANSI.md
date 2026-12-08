@@ -82,6 +82,6 @@ Overwrites from offset zero, can extend and repositions `M`; never shortens or f
 
 ### Additional AI Info
 
-For a worked use of `StringToStreamANSI` inside another operation, see the example for [StreamToStringANSI](StreamToStringANSI.md).
+When producing bytes, match the receiver’s encoding and byte-order-mark requirement. Use the resulting stream’s position and size when passing it to the next writer.
 
 <small>Created 2026-07-15</small>

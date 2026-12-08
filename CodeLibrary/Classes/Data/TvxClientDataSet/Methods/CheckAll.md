@@ -55,4 +55,6 @@ Buffer capacity is retained after a large row, increasing the instance's long-li
 
 Use `DATA1.CheckAll` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
 
+Use only as a lightweight comparison signal under an identical schema, field order, locale and formatting context. It is neither collision-resistant nor suitable as a canonical row identity, cryptographic hash or audit value.
+
 <small>Created 2026-07-15</small>

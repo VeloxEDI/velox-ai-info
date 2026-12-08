@@ -53,6 +53,6 @@ Native directory checking includes this result, but the method itself does not c
 
 ### Additional AI Info
 
-Use `FileCon.ProcessTempDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+Resolve ProcessTempDir on the File Connection used by this step. Use the returned directory to trace the file for this run. Returning a path alone does not establish that a file was copied, moved or delivered there.
 
 <small>Created 2026-07-15</small>

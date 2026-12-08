@@ -63,4 +63,6 @@ Use [`BreakString`](BreakString.md) when both head and tail or a multi-character
 
 When choosing a companion entry for `GetStringHead`, consider [BreakString](BreakString.md) — splits text around the first exact separator substring and returns the unsplit input as Head when no match exists.
 
+Use [`BreakString`](BreakString.md) when both head and tail or a multi-character separator are required.
+
 <small>Created 2026-07-15</small>

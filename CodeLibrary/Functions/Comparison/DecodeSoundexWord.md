@@ -83,4 +83,6 @@ None. Only a result string is allocated.
 
 When choosing a companion entry for `DecodeSoundexWord`, consider [SoundexWord](SoundexWord.md) — encodes a four-character Soundex code into a Word.
 
+Use the Word form only when a compact four-character Soundex key is required. Store or log the decoded string as well when operational diagnosis needs a human-readable value.
+
 <small>Created 2026-07-15</small>

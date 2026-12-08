@@ -122,4 +122,6 @@ Treat a dynamic format string as executable formatting instructions and validate
 
 When choosing a companion entry for `Format`, consider [vxFormatCurr](vxFormatCurr.md) — vxFormatCurr formats a fixed-point Currency value with a Velox numeric mask and explicit system-locale settings.
 
+Prefer explicit indices when a translated or generated message may reorder values. For machine-to-machine output, do not assume `Format` is culture-neutral merely because the placeholder contains a period.
+
 <small>Created 2026-07-15</small>

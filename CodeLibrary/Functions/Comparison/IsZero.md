@@ -79,4 +79,6 @@ There is no normal data-dependent exception. Converting a nonnumeric script valu
 
 When choosing a companion entry for `IsZero`, consider [IsZeroEpsilon](IsZeroEpsilon.md) — tests whether an Extended value is within an explicit tolerance of zero.
 
+**Result** `True` when `Abs(A)` is less than or equal to the calculated tolerance; otherwise `False`.
+
 <small>Created 2026-07-15</small>

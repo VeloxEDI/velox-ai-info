@@ -63,4 +63,6 @@ The comparison remains case-sensitive even when a `TStringList` is configured fo
 
 Resolve `Equals` on `TStrings` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
 
+Test the other reference for nil before calling.
+
 <small>Created 2026-07-15</small>

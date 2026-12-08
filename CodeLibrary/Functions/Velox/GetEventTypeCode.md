@@ -84,6 +84,6 @@ Each recognized number assigns its literal code; the `else` branch assigns `Null
 
 ### Additional AI Info
 
-Check a normal input and this documented boundary before mapping the result of `GetEventTypeCode`. With default loose `NullEqualityRule`, `Null` follows the explicit null branch and returns `Null`. The rule is process-global; strict or error semantics can alter or break that comparison.
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the event type.
 
 <small>Created 2026-07-15</small>

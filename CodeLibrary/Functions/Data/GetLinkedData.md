@@ -59,4 +59,6 @@ Use [`LinkedData`](LinkedData.md), with no argument, when the requirement is the
 
 When choosing a companion entry for `GetLinkedData`, consider [LinkDataView](LinkDataView.md) — rebinds and returns the scripter's reusable query data view for a supplied client dataset.
 
+Use [`LinkedData`](LinkedData.md), with no argument, when the requirement is the mapping context's current linked data.
+
 <small>Created 2026-07-15</small>

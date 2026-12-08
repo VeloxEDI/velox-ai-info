@@ -86,4 +86,6 @@ Empty paths, invalid syntax, permissions, unavailable storage and creation races
 
 When choosing a companion entry for `CheckFolder`, consider [ForceDirectories](ForceDirectories.md) — creates every missing directory in a path and reports whether the complete path exists afterward.
 
+Pass a complete file path, or include a trailing delimiter when the input itself is the directory to create. Validate and canonicalise untrusted paths under an approved root before calling.
+
 <small>Created 2026-07-15</small>

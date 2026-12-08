@@ -77,6 +77,6 @@ The implementation calls `StartOfAMonth(AYear, AMonth)`, which encodes day 1, th
 
 ### Additional AI Info
 
-For a date-range filter, compare `StartOfADay` with [EndOfADay](EndOfADay.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+For a day filter, include a record exactly at this start and use the start of the following day as an exclusive upper bound when the receiving query expects a half-open range.
 
 <small>Created 2026-07-15</small>

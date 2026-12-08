@@ -76,6 +76,6 @@ The existing cursor/schema/edit state is destroyed. `ConnectDatabase` can open a
 
 ### Additional AI Info
 
-When choosing a companion entry for `GetDataFromDB`, consider [GetData](GetData.md) — opens SQL into a client dataset using the Velox Data database connection.
+Trace this read to the DB Connection identified by the supplied FID. Before reading a field, distinguish a query that failed to open from an active dataset with zero matching rows. Check the log for the former and the selection criteria for the latter.
 
 <small>Created 2026-07-15</small>

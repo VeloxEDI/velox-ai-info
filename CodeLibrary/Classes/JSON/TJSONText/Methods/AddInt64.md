@@ -51,6 +51,6 @@ JavaScript and some JSON consumers cannot exactly represent all such integers as
 
 ### Additional AI Info
 
-Resolve `AddInt64` on `TJSONText` before selecting the arguments and return type. Use [String](../../../../Types/DataTypes/String.md) for the value type when composing the next expression.
+Identify the document or array receiving the new value before calling this member. Check the JSON representation with the receiving field in mind, especially the difference between a JSON value and its text representation.
 
 <small>Created 2026-07-15</small>

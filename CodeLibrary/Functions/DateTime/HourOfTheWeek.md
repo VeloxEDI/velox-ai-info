@@ -70,6 +70,6 @@ Unsupported raw values can fail during weekday/time decoding. No function catche
 
 ### Additional AI Info
 
-Before mapping `HourOfTheWeek`, establish which period the receiver counts from. Compare [HourOf](HourOf.md) with this entry using a timestamp just after a week boundary and one later in the same period.
+Use the hour offset within the week when populating this field. The first hour of the week is zero. To distinguish that offset from the clock component, check a timestamp partway through the week.
 
 <small>Created 2026-07-15</small>

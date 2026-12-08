@@ -87,4 +87,6 @@ It then subtracts the smaller value from the larger and uses an inclusive `<= Ep
 
 Use distinguishable sample values for `A`, `B` when checking `SameValue`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** For ordinary finite operands, `True` when their absolute difference is less than or equal to Velox's calculated tolerance; otherwise `False`.
+
 <small>Created 2026-07-15</small>

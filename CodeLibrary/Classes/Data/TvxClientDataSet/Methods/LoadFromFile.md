@@ -74,4 +74,6 @@ The packet is a client-dataset transport representation, not CSV, arbitrary XML 
 
 Use `DATA1.LoadFromFile` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
 
+Use it only when the selected file is a trusted packet and replacing the current in-memory dataset is intended.
+
 <small>Created 2026-07-15</small>

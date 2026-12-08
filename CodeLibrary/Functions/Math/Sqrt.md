@@ -72,4 +72,6 @@ With floating-point invalid exceptions unmasked, a negative radicand can raise i
 
 When choosing a companion entry for `Sqrt`, consider [NthRoot](NthRoot.md) — computes an nth root of a positive Extended value through base-10 logarithm and exponentiation.
 
+**Result** The `Extended` principal square root. The result is approximate unless the value is exactly representable in binary floating point.
+
 <small>Created 2026-07-15</small>

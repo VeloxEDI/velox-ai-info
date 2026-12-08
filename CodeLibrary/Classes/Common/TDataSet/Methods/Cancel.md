@@ -51,4 +51,6 @@ It cannot undo a row already posted, changes applied to a provider/database, or 
 
 Use `Data.Cancel` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Call after an exception only when the dataset is still in an edit/insert state; the method safely no-ops otherwise.
+
 <small>Created 2026-07-15</small>

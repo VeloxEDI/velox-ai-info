@@ -64,6 +64,6 @@ The implementation first evaluates `aASNType = Null`, then uses a `case` stateme
 
 ### Additional AI Info
 
-Check a normal input and this documented boundary before mapping the result of `GetASNTypeCode`. With default loose `NullEqualityRule`, a `Null` input follows the explicit null branch and returns `Null`. That rule is process-global; changing it to strict or error semantics can alter or break the comparison before the `case` statement.
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the asntype.
 
 <small>Created 2026-07-15</small>

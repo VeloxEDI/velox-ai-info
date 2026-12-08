@@ -84,4 +84,6 @@ When the final delimiter is a backslash whose preceding character is neither a b
 
 For a worked use of `ExtractFileDir` inside another operation, see the example for [SaveStringToFile](SaveStringToFile.md).
 
+Use this result when an API expects a directory name without an ordinary trailing separator. Use `ExtractFilePath` when the result will be concatenated directly with another relative name.
+
 <small>Created 2026-07-15</small>

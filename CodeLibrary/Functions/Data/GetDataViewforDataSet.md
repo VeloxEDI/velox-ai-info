@@ -61,6 +61,6 @@ The method contains only `Result := LinkDataView(aDataSet)`. The terminal method
 
 ### Additional AI Info
 
-When choosing a companion entry for `GetDataViewforDataSet`, consider [LinkDataView](LinkDataView.md) — rebinds and returns the scripter's reusable query data view for a supplied client dataset.
+Use the returned view while it refers to the intended dataset. Velox owns the reusable view. Copy field values before requesting the view for another dataset.
 
 <small>Created 2026-07-15</small>

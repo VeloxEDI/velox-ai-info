@@ -47,4 +47,6 @@ The default [`Fields`](../Properties/Fields.md) property first resolves an alias
 
 Use `View.FieldByName` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). The Code Library also has `FieldByName` on `TFields`. Use the receiver’s declaration to choose the call.
 
+Use this required form when a missing configured field should fail the flow immediately.
+
 <small>Created 2026-07-15</small>

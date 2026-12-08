@@ -125,4 +125,6 @@ There is no decompression-bomb or maximum-output guard.
 
 Use distinguishable sample values for `aOriginalImageFile`, `aNewImageFile` when checking `ResizeImageFileToFile`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Validate positive bounded dimensions and quality, inspect/normalize orientation and alpha upstream, choose the desired destination extension deliberately, and use a temporary output path for failure-safe replacement.
+
 <small>Created 2026-07-15</small>

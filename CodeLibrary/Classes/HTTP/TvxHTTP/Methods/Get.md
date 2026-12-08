@@ -53,6 +53,6 @@ Requests use the Velox process’s network access. Select a trusted destination 
 
 ### Additional AI Info
 
-Use the HTTP client for the outbound call and read the status from its response before consuming the content. An HTTP error body can contain valid JSON. Parsing it successfully does not show that the requested operation succeeded.
+For an outbound Get call, use the response on the same Http client before sending another request. Inspect the returned status before treating a parseable response body as a successful operation.
 
 <small>Created 2026-07-15</small>

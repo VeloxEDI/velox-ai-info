@@ -64,6 +64,6 @@ Use [`BreakStringTail`](BreakStringTail.md) when a missing separator should leav
 
 ### Additional AI Info
 
-Pass writable script variables for `Head` (`string`), `Tail` (`string`) when calling `BreakString`. Read their values after the call when mapping the result.
+For an input without the separator, the unsplit input is returned in Head. Choose [BreakStringTail](BreakStringTail.md) when an unmatched input belongs in the tail field instead.
 
 <small>Created 2026-07-15</small>

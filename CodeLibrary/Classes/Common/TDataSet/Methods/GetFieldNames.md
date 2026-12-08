@@ -56,4 +56,6 @@ When current field components exist, the modified base calls `List.SetStrings(Fi
 
 Use `Data.GetFieldNames` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Pass a caller-owned `TStringList` and free it in the owning scope.
+
 <small>Created 2026-07-15</small>

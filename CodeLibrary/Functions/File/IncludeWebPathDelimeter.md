@@ -79,4 +79,6 @@ The function first appends `/` if `S[Length(S)] <> '/'`.
 
 When choosing a companion entry for `IncludeWebPathDelimeter`, consider [EnsureWebPathDelimiter](EnsureWebPathDelimiter.md) — converts backslashes to forward slashes and ensures leading and trailing web delimiters.
 
+Use [`EnsureWebPathDelimiter`](EnsureWebPathDelimiter.md) when backslashes within the path must be converted. Parse complete URLs rather than passing queries/fragments through this whole-string helper.
+
 <small>Created 2026-07-15</small>

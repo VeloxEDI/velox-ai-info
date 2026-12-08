@@ -89,4 +89,6 @@ None. A temporary Soundex string is allocated.
 
 For a worked use of `SoundexInt` inside another operation, see the example for [DecodeSoundexInt](DecodeSoundexInt.md).
 
+Prefer an `ALength` from three through eight when the integer must later be decoded. Treat the integer as an opaque value, not a globally portable phonetic identifier.
+
 <small>Created 2026-07-15</small>

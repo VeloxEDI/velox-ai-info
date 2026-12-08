@@ -83,6 +83,6 @@ Changes `M.Position`; does not change bytes, size or ownership.
 
 ### Additional AI Info
 
-When choosing a companion entry for `StreamToStringASCII`, consider [StringToStreamASCII](StringToStreamASCII.md) — stringToStreamASCII encodes a string with Velox's ASCII encoding into a supplied stream from position zero.
+Identify the input encoding and the portion of the stream this call reads. Check the first decoded character when the input can start with a byte-order mark. Use the corresponding explicit encoding entry when the sender specifies one.
 
 <small>Created 2026-07-15</small>

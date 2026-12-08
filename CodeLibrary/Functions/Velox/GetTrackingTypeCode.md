@@ -63,6 +63,6 @@ A recognized branch returns its fixed counterpart; the fallback returns `Null`.
 
 ### Additional AI Info
 
-For a worked use of `GetTrackingTypeCode` inside another operation, see the example for [Type_CustomerTracking](../../Constants/Velox/Type_CustomerTracking.md).
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the tracking type.
 
 <small>Created 2026-07-15</small>

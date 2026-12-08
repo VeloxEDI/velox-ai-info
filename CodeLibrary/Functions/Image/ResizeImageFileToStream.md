@@ -127,4 +127,6 @@ Reads/decodes the source file and mutates destination stream at its current posi
 
 Pass writable script variables for `aNewImageStream` (`TStream`) when calling `ResizeImageFileToStream`. Branch on the returned Boolean before consuming the output.
 
+Use a new empty destination stream where possible. Validate source suffix/content, positive bounded dimensions and format-specific quality. Do not expect `out` allocation or metadata/alpha preservation.
+
 <small>Created 2026-07-15</small>

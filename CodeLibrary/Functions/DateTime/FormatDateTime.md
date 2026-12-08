@@ -90,4 +90,6 @@ The function reads the host's system-default locale. It does not modify the inpu
 
 When choosing a companion entry for `FormatDateTime`, consider [DateToStr](DateToStr.md) — dateToStr formats the date portion of a TDateTime value with the process-wide Velox short-date settings.
 
+Use fully numeric patterns with quoted or literal separators for integration output that must be stable across hosts. Use locale-sensitive tokens only when presentation should deliberately follow the server's Windows system locale.
+
 <small>Created 2026-07-15</small>

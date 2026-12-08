@@ -64,4 +64,6 @@ Use explicit `IsNull`, concrete-class checks and field-by-field logic when null 
 
 Resolve `IsEqual` on `TJSONValue` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
 
+Use explicit `IsNull`, concrete-class checks and field-by-field logic when null identity, numeric precision, object key order independence or duplicate handling matters.
+
 <small>Created 2026-07-15</small>

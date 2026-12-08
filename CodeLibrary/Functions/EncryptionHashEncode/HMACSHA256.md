@@ -86,4 +86,6 @@ Define the exact string canonicalisation, encoding, output representation and co
 
 Use distinguishable sample values for `Value`, `Key` when checking `HMACSHA256`. They share the `String` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** A 44-character standard Base64 representation of the 32-byte HMAC-SHA-256 value, including `=` padding.
+
 <small>Created 2026-07-15</small>

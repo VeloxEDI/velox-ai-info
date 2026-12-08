@@ -57,4 +57,6 @@ Use [`LoadFromString`](LoadFromString.md) when deliberate member-fragment wrappi
 
 Generate `TJSONObject.LoadFromStream` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromStream` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
 
+Use [`LoadFromString`](LoadFromString.md) when deliberate member-fragment wrapping is required. Do not reuse the stream without accounting for its advanced position.
+
 <small>Created 2026-07-20</small>

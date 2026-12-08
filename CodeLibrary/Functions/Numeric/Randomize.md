@@ -56,4 +56,6 @@ The reviewed product uses the Windows implementation. Performance-counter failur
 
 When choosing a companion entry for `Randomize`, consider [Random](Random.md) — random advances Velox's shared across the Velox process linear-congruential generator and returns an Extended value in [0,1).
 
+Call it only when that shared reseed is intended. Repeated row/event calls can degrade predictability and couple otherwise unrelated flows.
+
 <small>Created 2026-07-15</small>

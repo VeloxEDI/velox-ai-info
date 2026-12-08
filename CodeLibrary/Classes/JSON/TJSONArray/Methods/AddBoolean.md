@@ -48,6 +48,6 @@ This method accepts a Boolean value only; it does not parse text such as `'true'
 
 ### Additional AI Info
 
-Resolve `AddBoolean` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddBoolean` on `TJSONText`. Use the receiver’s declaration to choose the call.
+Choose the array position before appending. Adding a second value creates another array element. Check the JSON representation with the receiving field in mind, especially the difference between a JSON value and its text representation.
 
 <small>Created 2026-07-20</small>

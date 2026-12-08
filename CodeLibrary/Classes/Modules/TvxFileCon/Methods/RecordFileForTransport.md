@@ -59,6 +59,6 @@ This procedure queues only in memory; it does not move/upload/send or confirm de
 
 ### Additional AI Info
 
-Use `FileCon.RecordFileForTransport` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+This records the current file for outbound processing. To report a completed delivery, trace the file into the Transport record and its send attempt. Check the receiver when business acceptance matters.
 
 <small>Created 2026-07-15</small>

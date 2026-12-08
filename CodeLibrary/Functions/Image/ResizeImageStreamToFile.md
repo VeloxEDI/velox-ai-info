@@ -135,4 +135,6 @@ Multiple full pixel representations coexist, with no compressed-size, dimension 
 
 Use distinguishable sample values for `NewWidth`, `NewHeight`, `aQuality` when checking `ResizeImageStreamToFile`. They share the `integer` type, so a successful compile alone cannot detect reversed arguments.
 
+Save failure after deletion loses prior destination.
+
 <small>Created 2026-07-15</small>

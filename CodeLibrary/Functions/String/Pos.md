@@ -59,4 +59,6 @@ Use [`PosEx`](PosEx.md) when the search must start at a caller-specified offset.
 
 Use distinguishable sample values for `SubStr`, `S` when checking `Pos`. They share the `String` type, so a successful compile alone cannot detect reversed arguments.
 
+Use [`PosEx`](PosEx.md) when the search must start at a caller-specified offset. Use [`IndexText`](IndexText.md) for a case-insensitive whole-value lookup in an array.
+
 <small>Created 2026-07-15</small>

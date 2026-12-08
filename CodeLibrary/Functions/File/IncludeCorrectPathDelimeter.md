@@ -80,4 +80,6 @@ The Velox function selects `/` when `S.StartsWith('/')` or `S.StartsWith('http',
 
 When choosing a companion entry for `IncludeCorrectPathDelimeter`, consider [EnsureCorrectPathDelimiter](EnsureCorrectPathDelimiter.md) — normalises slash direction from a leading web-path heuristic and ensures a trailing delimiter.
 
+Use [`EnsureCorrectPathDelimiter`](EnsureCorrectPathDelimiter.md) when existing separators must also be normalised. Preserve the misspelled identifier in code for compatibility.
+
 <small>Created 2026-07-15</small>

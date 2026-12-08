@@ -76,4 +76,6 @@ Use `DateOf` when you already have a timestamp. Use [`Date`](Date.md) only when 
 
 When choosing a companion entry for `DateOf`, consider [Date](Date.md) — returns the current local calendar date as a TDateTime value at midnight.
 
+Use `DateOf` when you already have a timestamp. Use [`Date`](Date.md) only when you specifically need the host's current local date.
+
 <small>Created 2026-07-15</small>

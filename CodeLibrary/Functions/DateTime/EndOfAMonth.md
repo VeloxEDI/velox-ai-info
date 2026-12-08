@@ -64,6 +64,6 @@ For an invalid month, do not depend on a particular exception class because the 
 
 ### Additional AI Info
 
-For a date-range filter, compare `EndOfAMonth` with [StartOfAMonth](StartOfAMonth.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+For an inclusive month filter, use the final timestamp returned here. If the database uses an exclusive upper bound, use the start of the next month instead. Check a record exactly at that next boundary.
 
 <small>Created 2026-07-15</small>

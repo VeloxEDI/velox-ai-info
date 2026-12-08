@@ -62,4 +62,6 @@ The only direct side effect is mutation of process-global pseudo-random state. T
 
 For a worked use of `Random` inside another operation, see the example for [Randomize](Randomize.md).
 
+**Result** One of 2^32 possible values formed as the next unsigned 32-bit generator output multiplied by `2^-32`. Zero is possible; one is not.
+
 <small>Created 2026-07-15</small>

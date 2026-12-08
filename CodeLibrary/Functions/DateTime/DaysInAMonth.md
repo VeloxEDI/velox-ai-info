@@ -74,4 +74,6 @@ Use an upstream validation rule or `IsValidDate` before processing untrusted num
 
 Use distinguishable sample values for `AYear`, `AMonth` when checking `DaysInAMonth`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
 
+Use an upstream validation rule or `IsValidDate` before processing untrusted numeric calendar fields.
+
 <small>Created 2026-07-15</small>

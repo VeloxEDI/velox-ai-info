@@ -105,6 +105,6 @@ Treat both arguments as trusted/validated inputs. File associations, user profil
 
 ### Additional AI Info
 
-Use distinguishable sample values for `aCommand`, `aParams` when checking `ExecShellCmdAndWait`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+Opening a document can return zero when an existing application accepts the request. Verify the expected output separately when the Flow needs to know that processing finished.
 
 <small>Created 2026-07-15</small>

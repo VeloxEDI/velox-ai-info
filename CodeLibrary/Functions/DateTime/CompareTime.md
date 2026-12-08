@@ -76,4 +76,6 @@ It converts each argument with `TimeToMilliSeconds`, compares the two integer co
 
 Use distinguishable sample values for `A`, `B` when checking `CompareTime`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `-1` when the time in `A` is earlier, `0` when both times match to the millisecond, or `1` when the time in `A` is later.
+
 <small>Created 2026-07-15</small>

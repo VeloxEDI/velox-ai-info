@@ -77,4 +77,6 @@ Use this routine when the required rule is an encoded fixed day offset. For a bu
 
 For a worked use of `IncDay` inside another operation, see the example for [DaysPerWeek](../../Constants/DateTime/DaysPerWeek.md).
 
+Use this routine when the required rule is an encoded fixed day offset. For a business rule expressed in local civil time, establish the timezone and daylight-saving policy outside this routine.
+
 <small>Created 2026-07-15</small>

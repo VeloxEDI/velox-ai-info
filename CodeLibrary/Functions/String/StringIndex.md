@@ -63,4 +63,6 @@ This is not only a documentation naming issue; the branches in the product sourc
 
 When choosing a companion entry for `StringIndex`, consider [IndexText](IndexText.md) — returns the zero-based index of the first whole-string, case-insensitive array match, or -1 when no value matches.
 
+Use `StringIndex` to find the zero-based first whole-string match in a `TStringArray`; it returns `-1` when no item matches.
+
 <small>Created 2026-07-15</small>

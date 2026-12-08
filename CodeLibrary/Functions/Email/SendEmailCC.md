@@ -136,6 +136,6 @@ The attached connection intercept also assembles sent/received protocol text in 
 
 ### Additional AI Info
 
-Use distinguishable sample values for `aTo`, `aCC`, `aBCC`, `aFrom`, `aFromName`, `aSubject`, `aMessageHTML` when checking `SendEmailCC`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+Trace the recipient and subject to the intended message before sending. If the script is retried, check the outcome of the first send before sending the same message again. A local completion and receipt by the intended mailbox are separate observations.
 
 <small>Created 2026-07-15</small>

@@ -67,6 +67,6 @@ The source compares the input with each literal through `SameText`, in table ord
 
 ### Additional AI Info
 
-For a worked use of `GetTrackingTypeNum` inside another operation, see the example for [Type_CustomerTracking_String](../../Constants/Velox/Type_CustomerTracking_String.md).
+Map the returned numeric key only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the tracking type.
 
 <small>Created 2026-07-15</small>

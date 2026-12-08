@@ -116,4 +116,6 @@ There is no file-size, pixel-count or dimension limit, so untrusted images can c
 
 Use distinguishable sample values for `aOriginalImageFile`, `aNewImageFile` when checking `CompressImageFileToFile`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Validate source extension, destination directory, quality range and resource limits before calling. Write to a new temporary path and replace the governed destination only after success when loss of the previous file is unacceptable.
+
 <small>Created 2026-07-15</small>

@@ -69,4 +69,6 @@ None.
 
 For a worked use of `IsEmptyGuid` inside another operation, see the example for [EmptyGuid](EmptyGuid.md).
 
+**Result** `True` when all fields equal `GUID_NULL`; otherwise `False`.
+
 <small>Created 2026-07-15</small>

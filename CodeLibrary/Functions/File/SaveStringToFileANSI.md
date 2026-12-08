@@ -51,6 +51,6 @@ The folder must exist and the account running the script must have write access.
 
 ### Additional AI Info
 
-Use distinguishable sample values for `aContents`, `aFileName` when checking `SaveStringToFileANSI`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+For an export, identify the text payload and the destination filename in that order. Confirm the containing folder exists. Match the chosen encoding and byte-order mark to the receiver before replacing a file it may already be reading.
 
 <small>Created 2026-07-15</small>

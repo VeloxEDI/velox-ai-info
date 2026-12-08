@@ -71,4 +71,6 @@ Reads the host's local system date. It does not change the clock or persistent s
 
 When choosing a companion entry for `Tomorrow`, consider [Today](Today.md) — returns the Windows host's current local calendar date at midnight.
 
+**Result** The host's next local date at `00:00:00.000` as an untagged `TDateTime`.
+
 <small>Created 2026-07-15</small>

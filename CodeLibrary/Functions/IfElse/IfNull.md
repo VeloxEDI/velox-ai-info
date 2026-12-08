@@ -109,4 +109,6 @@ The function body only compares and copies. Both inputs are eager, and custom Va
 
 Use distinguishable sample values for `aValue1`, `aValue2` when checking `IfNull`. They share the `Variant` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** The selected Variant, normally retaining its type, including string, numeric, date, Boolean, Empty or Null. If both arguments are Null, the result is Null.
+
 <small>Created 2026-07-15</small>

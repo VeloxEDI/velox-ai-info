@@ -81,4 +81,6 @@ When persisting or comparing the result, record `MD5`, UTF-8 and lowercase hexad
 
 When choosing a companion entry for `MD5HashHex`, consider [LoadAndHashFile](LoadAndHashFile.md) — reads a file and returns an uppercase MD5 hexadecimal digest of its complete byte content.
 
+**Result** For non-empty input, 32 lowercase hexadecimal characters using `0-9` and `a-f`. Empty input returns `''`, not the standard MD5 text for an empty byte sequence.
+
 <small>Created 2026-07-15</small>

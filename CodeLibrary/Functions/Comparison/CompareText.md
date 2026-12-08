@@ -87,6 +87,6 @@ None. Input strings are not modified.
 
 ### Additional AI Info
 
-Use distinguishable sample values for `S1`, `S2` when checking `CompareText`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+Test the sign of the result. A negative value places the first string before the second, zero means equal under the comparison, and a positive value places it after. Code that expects exactly −1 or 1 can miss a valid ordering.
 
 <small>Created 2026-07-15</small>

@@ -85,6 +85,6 @@ Overwrites from zero, can extend and repositions `M`; never truncates or frees i
 
 ### Additional AI Info
 
-For a worked use of `StringToStreamUTF16` inside another operation, see the example for [StreamToStringUTF16](StreamToStringUTF16.md).
+When producing bytes, match the receiver’s encoding and byte-order-mark requirement. Use the resulting stream’s position and size when passing it to the next writer.
 
 <small>Created 2026-07-15</small>

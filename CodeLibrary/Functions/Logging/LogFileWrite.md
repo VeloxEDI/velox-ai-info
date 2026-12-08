@@ -81,6 +81,6 @@ Repeated calls create separate file records. The current item carries the log's 
 
 ### Additional AI Info
 
-When choosing a companion entry for `LogFileWrite`, consider [LogFileRead](LogFileRead.md) — queues a Read file-audit record for a path in the current flow log without opening or verifying the file.
+Record the actual filename for the operation being reported. A file-log entry records the script’s report of an event. Verify the file contents or the remote acknowledgement separately when the task asks what reached the receiver.
 
 <small>Created 2026-07-15</small>

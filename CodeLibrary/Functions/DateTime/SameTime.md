@@ -82,4 +82,6 @@ That helper obtains `TimeOf` using raw `Frac`, takes its absolute value, multipl
 
 Use distinguishable sample values for `A`, `B` when checking `SameTime`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
 
+Use `TimeOf` when the raw time fraction is required. Use `SameDateTime` when both date and time must match.
+
 <small>Created 2026-07-15</small>

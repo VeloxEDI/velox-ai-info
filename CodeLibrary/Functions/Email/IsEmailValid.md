@@ -87,6 +87,6 @@ None. The function does not mutate its input or perform external I/O.
 
 ### Additional AI Info
 
-Check a normal input and this documented boundary before mapping the result of `IsEmailValid`. Empty components, leading/trailing separators and consecutive dots or hyphens fail under the grouped pattern.
+Use the result as a syntax check when choosing how to handle the address. For delivery evidence, use the outcome of the actual send and any required acknowledgement from the receiver.
 
 <small>Created 2026-07-15</small>

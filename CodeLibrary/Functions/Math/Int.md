@@ -78,4 +78,6 @@ The operation is pure. The wrapper performs no range check or exception translat
 
 When choosing a companion entry for `Int`, consider [Trunc](../Numeric/Trunc.md) — discards an Extended value's fraction toward zero and narrows the result to a 32-bit LongInt.
 
+**Result** The integer-valued `Extended` nearest to `E` in the direction of zero.
+
 <small>Created 2026-07-15</small>

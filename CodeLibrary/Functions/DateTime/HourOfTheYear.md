@@ -69,6 +69,6 @@ Unsupported raw values can fail during date/time decoding. No function catches t
 
 ### Additional AI Info
 
-Before mapping `HourOfTheYear`, establish which period the receiver counts from. Compare [HourOf](HourOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+Use the hour offset within the year when populating this field. The first hour of the year is zero. To distinguish that offset from the clock component, check a timestamp partway through the year.
 
 <small>Created 2026-07-15</small>

@@ -91,6 +91,6 @@ Copies all file content synchronously and can block for large or remote files.
 
 ### Additional AI Info
 
-Use distinguishable sample values for `aSourceFile`, `aDestFile` when checking `vxCopyFile`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+Branch on the Boolean result. Report success only after the copy succeeds. If a failed copy is retried, check the destination path before treating the file as ready for its next step.
 
 <small>Created 2026-07-15</small>

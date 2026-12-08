@@ -87,4 +87,6 @@ None. The supplied strings are not modified; temporary transformed strings are l
 
 Use distinguishable sample values for `AText`, `ASubText` when checking `ContainsText`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Use this routine for human-facing case-insensitive containment when the deployed Velox/Windows case rules are acceptable. For technical identifiers or protocol fields, define the required normalisation and comparison explicitly.
+
 <small>Created 2026-07-15</small>

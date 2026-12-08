@@ -74,4 +74,6 @@ If already in edit/insert state, the method does nothing. If the active buffer h
 
 Use `Data.Edit` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Verify Active, nonempty intent and modify permission; an empty dataset creates a new pending record.
+
 <small>Created 2026-07-15</small>

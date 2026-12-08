@@ -58,4 +58,6 @@ FindFirst performs no parsing or allocation and does not filter node types. An i
 
 Use `SampleXml.FindFirst` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
 
+Use [`Root`](../Properties/Root.md) when the goal is specifically the first top-level XML element. Use FindFirst/FindNext when declarations, attributes, text, comments and other node kinds must also be visited.
+
 <small>Created 2026-07-15</small>

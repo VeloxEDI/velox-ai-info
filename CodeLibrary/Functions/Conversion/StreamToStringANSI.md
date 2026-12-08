@@ -82,6 +82,6 @@ Mutates `M.Position`; it does not mutate or free the stream.
 
 ### Additional AI Info
 
-For a worked use of `StreamToStringANSI` inside another operation, see the example for [StringToStreamANSI](StringToStreamANSI.md).
+Identify the input encoding and the portion of the stream this call reads. Check the first decoded character when the input can start with a byte-order mark. Use the corresponding explicit encoding entry when the sender specifies one.
 
 <small>Created 2026-07-15</small>

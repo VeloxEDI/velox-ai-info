@@ -68,4 +68,6 @@ end;
 
 When choosing a companion entry for `IsSourceInternal`, consider [GetSourceCode](GetSourceCode.md) — converts a Velox source number to its canonical code.
 
+Use [`GetSourceCode`](GetSourceCode.md) and test for `Null` if validity as one of the current four source constants matters.
+
 <small>Created 2026-07-15</small>

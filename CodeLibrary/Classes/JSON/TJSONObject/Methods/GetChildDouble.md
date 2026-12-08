@@ -49,6 +49,6 @@ Names select the first duplicate at each level. Lookups use `FindValue` and do n
 
 ### Additional AI Info
 
-Resolve `GetChildDouble` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+Supply the child object name first and its property name second. Choose a Double fallback for missing or null input. If the output must distinguish absence from a real value equal to the fallback, check presence and null state separately.
 
 <small>Created 2026-07-20</small>

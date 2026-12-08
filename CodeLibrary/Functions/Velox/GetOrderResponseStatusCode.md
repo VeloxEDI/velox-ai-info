@@ -65,6 +65,6 @@ The source first evaluates `aOrderResponseStatus = Null`, then uses a `case` ove
 
 ### Additional AI Info
 
-For a worked use of `GetOrderResponseStatusCode` inside another operation, see the example for [Order_Response_Changed](../../Constants/Velox/Order_Response_Changed.md).
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the order response status.
 
 <small>Created 2026-07-15</small>

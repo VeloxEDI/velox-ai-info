@@ -49,4 +49,6 @@ sets EOF true for an empty opened dataset, but also when `Last` is called or a f
 
 Resolve `NotEmpty` on `TvxClientDataSet` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
 
+Use `not (BOF and EOF)` for an active cursor record-existence test. Do not use this method as a guard if another call between the guard and data access can navigate the same dataset.
+
 <small>Created 2026-07-15</small>

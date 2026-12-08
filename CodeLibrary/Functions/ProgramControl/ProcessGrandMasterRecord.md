@@ -82,6 +82,6 @@ Use the narrower [`ProcessMasterRecord`](ProcessMasterRecord.md) when only the i
 
 ### Additional AI Info
 
-When choosing a companion entry for `ProcessGrandMasterRecord`, consider [ProcessMasterRecord](ProcessMasterRecord.md) — cancels the current linked view and requests reprocessing of its immediate master record.
+Use this when the outermost master must be revisited. Check the controlling condition on the next pass. For a single parent, choose [ProcessMasterRecord](ProcessMasterRecord.md). A true return is insufficient evidence that another pass ran.
 
 <small>Created 2026-07-15</small>

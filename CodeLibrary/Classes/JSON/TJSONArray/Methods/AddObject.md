@@ -53,6 +53,6 @@ Object field names are inserted between quotes without escaping. A name containi
 
 ### Additional AI Info
 
-Resolve `AddObject` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddObject` on `TJSONText`. Use the receiver’s declaration to choose the call.
+Choose the array position before appending. Adding a second value creates another array element. Populate the returned child while its parent is still available. Keep its lifetime with the parent.
 
 <small>Created 2026-07-20</small>

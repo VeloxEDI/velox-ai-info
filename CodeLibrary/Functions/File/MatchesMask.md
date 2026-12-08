@@ -101,4 +101,6 @@ Invalid mask syntax or more than 30 skip-to cards raises `EMaskException`.
 
 Use distinguishable sample values for `Filename`, `Mask` when checking `MatchesMask`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `True` when the whole candidate matches the whole mask; otherwise `False`.
+
 <small>Created 2026-07-15</small>

@@ -82,4 +82,6 @@ The path does not need to exist.
 
 For a worked use of `ExtractFileName` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
 
+Treat the result as untrusted when the input came from outside the configuration. Removing a directory prefix does not make a name safe for local file creation; validate it against the target path policy.
+
 <small>Created 2026-07-15</small>

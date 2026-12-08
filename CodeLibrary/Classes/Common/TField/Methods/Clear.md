@@ -49,4 +49,6 @@ A detached base field is not a useful script object: the implementation derefere
 
 Generate `TField.Clear` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Clear` on `TIdMIMEBoundary`, `TIdMessage`. Use the receiver’s declaration to choose the call.
 
+Test [`IsNull`](../Properties/IsNull.md) after the call when later logic distinguishes null from an empty string or zero.
+
 <small>Created 2026-07-15</small>

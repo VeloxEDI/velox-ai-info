@@ -97,4 +97,6 @@ Large/remote directories can block the script thread.
 
 When choosing a companion entry for `PurgeFiles`, consider [DeleteFile](DeleteFile.md) — deletes a file or symbolic link and reports whether the operating-system operation succeeded.
 
+Use a narrowly scoped absolute mask, a deliberately chosen retention threshold, and operational logging around the call. Do not treat its count as confirmed deletion when `aIgnoreError=True`.
+
 <small>Created 2026-07-15</small>

@@ -66,6 +66,6 @@ No persistent state is changed. Reading the operating-system clock is an observa
 
 ### Additional AI Info
 
-For a worked use of `Date` inside another operation, see the example for [IsToday](IsToday.md).
+Use Date for the local calendar date on the computer running the script. Use [DateOf](DateOf.md) when the input is an order timestamp. Otherwise a replay after midnight can assign a different business date.
 
 <small>Created 2026-07-15</small>

@@ -70,6 +70,6 @@ The implementation tests the input against each literal code with `SameText`, in
 
 ### Additional AI Info
 
-For a worked use of `GetInvoiceTypeNum` inside another operation, see the example for [Type_CustomerCredit_String](../../Constants/Velox/Type_CustomerCredit_String.md).
+Map the returned numeric key only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the invoice type.
 
 <small>Created 2026-07-15</small>

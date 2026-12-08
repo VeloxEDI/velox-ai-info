@@ -114,6 +114,6 @@ The fixed internal format templates and matching single string arguments do not 
 
 ### Additional AI Info
 
-For a worked use of `ExceptionToString` inside another operation, see the example for [OleCheck](../COM/OleCheck.md).
+Inside an exception handler, pair [ExceptionType](ExceptionType.md) with [ExceptionParam](ExceptionParam.md) to format the saved error. Use the type when branching and the formatted text when writing the diagnostic.
 
 <small>Created 2026-07-15</small>

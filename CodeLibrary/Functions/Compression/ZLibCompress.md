@@ -78,4 +78,6 @@ Use this function only when the peer expects zlib framing. Protocols that requir
 
 When choosing a companion entry for `ZLibCompress`, consider [ZLibDecompress](ZLibDecompress.md) — expands a zlib-wrapped byte array into its original bytes.
 
+Use this function only when the peer expects zlib framing. Protocols that require raw deflate, gzip or ZIP need their corresponding function/container rather than the same bytes with a different extension.
+
 <small>Created 2026-07-15</small>

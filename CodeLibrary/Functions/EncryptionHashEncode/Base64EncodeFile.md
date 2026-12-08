@@ -79,4 +79,6 @@ Reads a file and consumes a file handle temporarily. Access is performed as the 
 
 When choosing a companion entry for `Base64EncodeFile`, consider [Base64DecodeFile](Base64DecodeFile.md) — decodes standard Base64 text and writes the resulting bytes to a file.
 
+Check file size before encoding untrusted or potentially large paths. Base64 does not prove that the source was complete or unmodified; use an appropriate hash, MAC or signature when the consuming protocol requires integrity.
+
 <small>Created 2026-07-15</small>

@@ -85,6 +85,6 @@ None. The terminal reads the DateUtils average-month global but does not modify 
 
 ### Additional AI Info
 
-When the destination expects a whole-unit count, compare `MonthSpan` with [MonthsBetween](MonthsBetween.md). Use a partial-unit interval to expose the difference.
+For a service period, first decide whether the business rule counts calendar months or elapsed days expressed in average months. MonthSpan divides the absolute day span by 30.4375. Consecutive month-start dates can therefore yield a value other than 1.
 
 <small>Created 2026-07-15</small>

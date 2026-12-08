@@ -49,6 +49,6 @@ The two clears are non-transactional: a destruction exception can prevent Body f
 
 ### Additional AI Info
 
-Use `Message.ClearBody` with the `TIdMessage` receiver illustrated here. The example obtains `Message` from [Email](../../../../Variables/Helpers/Email.md).
+To rebuild just the message body, clear it before adding new parts. The previous headers and recipients still apply. If later logic uses attachment counts, recount the parts after clearing or rebuilding the message.
 
 <small>Created 2026-07-15</small>

@@ -85,4 +85,6 @@ Use the lowercase encoder and decoder as a versioned pair. Check permissions on 
 
 For a worked use of `SqidEncodeLower` inside another operation, see the example for [SqidDecodeLower](SqidDecodeLower.md).
 
+**Result** A non-empty token containing only lowercase `a-z` and digits `0-9`, with length at least `aMinLength`. [`SqidDecodeLower`](SqidDecodeLower.md) reverses it to the original supported value.
+
 <small>Created 2026-07-15</small>

@@ -72,4 +72,6 @@ Capture the value once when one processing decision needs a stable reference ins
 
 For a worked use of `NowUTC` inside another operation, see the example for [TJSONArray.AddDatetime](../../Classes/JSON/TJSONArray/Methods/AddDatetime.md).
 
+Capture the value once when one processing decision needs a stable reference instant. Maintain an explicit contract that the untagged result is UTC throughout subsequent storage, formatting and conversion.
+
 <small>Created 2026-07-15</small>

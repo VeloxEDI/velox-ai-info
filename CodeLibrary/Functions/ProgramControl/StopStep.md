@@ -45,4 +45,6 @@ Use [`StopExecution`](StopExecution.md) to signal cancellation to the Flow as we
 
 When choosing a companion entry for `StopStep`, consider [CancelExecution](CancelExecution.md) — cancels every view and field in the current map without marking the enclosing flow log cancelled.
 
+Use [`StopExecution`](StopExecution.md) to signal cancellation to the Flow as well. An explicit `Exit` returns from the current script handler in either case.
+
 <small>Created 2026-07-15</small>

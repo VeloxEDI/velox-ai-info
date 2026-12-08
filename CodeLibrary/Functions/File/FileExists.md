@@ -83,6 +83,6 @@ Where possible, attempt the real open/read/move operation and handle its result 
 
 ### Additional AI Info
 
-When choosing a companion entry for `FileExists`, consider [ProcessPath](ProcessPath.md) — parses an existing Windows file or directory path into drive, directory and file components using the legacy VCL routine.
+Use this for a file path. Use [DirectoryExists](DirectoryExists.md) for its containing folder. When the next step must open or move the file, handle the result of that operation because the file can change after the check.
 
 <small>Created 2026-07-15</small>

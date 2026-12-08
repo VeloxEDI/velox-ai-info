@@ -53,4 +53,6 @@ Both indexes must be within `0..Count-1`.
 
 Generate `TStrings.Exchange` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
 
+Preserve sorted invariants: do not exchange entries in a sorted list unless the list is immediately re-sorted and the intermediate state is acceptable.
+
 <small>Created 2026-07-15</small>

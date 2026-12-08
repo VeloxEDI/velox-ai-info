@@ -74,4 +74,6 @@ Invalid date or time fields raise `EConvertError` through [`EncodeDate`](EncodeD
 
 Use distinguishable sample values for `aHour`, `aMinute`, `aSecond` when checking `GetSpecifiedTime`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** The input's calendar date with the specified time and millisecond `0`, for ordinary dates on or after the Velox epoch.
+
 <small>Created 2026-07-15</small>

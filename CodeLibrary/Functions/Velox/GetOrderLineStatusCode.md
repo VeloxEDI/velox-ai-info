@@ -66,6 +66,6 @@ The source first evaluates `aOrderLineStatus = Null`, then uses a `case` over th
 
 ### Additional AI Info
 
-For a worked use of `GetOrderLineStatusCode` inside another operation, see the example for [Order_Line_New](../../Constants/Velox/Order_Line_New.md).
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the order line status.
 
 <small>Created 2026-07-15</small>

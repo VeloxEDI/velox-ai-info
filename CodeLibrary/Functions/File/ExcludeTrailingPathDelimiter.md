@@ -80,4 +80,6 @@ The routine copies `S`, calls the installed [`IsPathDelimiter`](IsPathDelimiter.
 
 When choosing a companion entry for `ExcludeTrailingPathDelimiter`, consider [IsPathDelimiter](IsPathDelimiter.md) — tests whether a one-based string position contains the platform path delimiter.
 
+Use this helper only when a consumer explicitly requires no trailing separator. Do not apply it to an unknown root path without checking the result.
+
 <small>Created 2026-07-15</small>

@@ -87,4 +87,6 @@ None. Two temporary code strings are allocated.
 
 Use distinguishable sample values for `AText`, `AOther` when checking `SoundexCompare`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Test the result against zero when the goal is phonetic grouping. Prefer [`SoundexSimilar`](SoundexSimilar.md) for an explicit Boolean and store the generated code when operators need to inspect why two values grouped together.
+
 <small>Created 2026-07-15</small>

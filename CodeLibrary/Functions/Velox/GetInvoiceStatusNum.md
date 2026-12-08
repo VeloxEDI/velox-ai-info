@@ -69,6 +69,6 @@ The implementation tests the input against each literal code with `SameText`, in
 
 ### Additional AI Info
 
-For a worked use of `GetInvoiceStatusNum` inside another operation, see the example for [Invoice_Updated_String](../../Constants/Velox/Invoice_Updated_String.md).
+Map the returned numeric key only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the invoice status.
 
 <small>Created 2026-07-15</small>

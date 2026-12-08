@@ -66,6 +66,6 @@ Velox computes `Trim(aString) + aSeparator`, then scans from position 1. Non-sep
 
 ### Additional AI Info
 
-Pass writable script variables for `aStrings` (`TStringArray`) when calling `SplitString`. Read their values after the call when mapping the result.
+For a delimited record such as 'A||C', an empty column can carry business meaning. This function discards empty fields. Use it for token lists where removing the middle entry is intended.
 
 <small>Created 2026-07-15</small>

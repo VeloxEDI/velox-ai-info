@@ -94,4 +94,6 @@ No persistent state is changed. The system locale, current local date and time o
 
 When choosing a companion entry for `vxStringtoTime`, consider [vxStringtoDateTime](vxStringtoDateTime.md) — parses date/time text against a supplied Velox format mask using system-locale names and settings.
 
+**Result** The current local date combined with the parsed hour/minute fields and any supported additional time fields. Failure returns `0.0`.
+
 <small>Created 2026-07-15</small>

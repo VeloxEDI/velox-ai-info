@@ -56,4 +56,6 @@ The method cannot make a read-only stream writable and cannot guarantee persiste
 
 Generate `TStream.WriteBuffer` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
 
+Use [`Write`](Write.md) when the caller can handle partial progress. Use CopyFrom for stream sources and encoding-specific conversion functions for text. `Count = 0` performs no meaningful transfer; negative counts are invalid.
+
 <small>Created 2026-07-15</small>

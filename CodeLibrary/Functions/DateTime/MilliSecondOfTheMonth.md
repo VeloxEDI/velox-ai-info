@@ -75,6 +75,6 @@ The routine obtains the zero-based whole-second index within the month, multipli
 
 ### Additional AI Info
 
-Before mapping `MilliSecondOfTheMonth`, establish which period the receiver counts from. Compare [MilliSecondOf](MilliSecondOf.md) with this entry using a timestamp just after a month boundary and one later in the same period.
+Use the millisecond offset within the month when populating this field. The first millisecond of the month is zero. To distinguish that offset from the clock component, check a timestamp partway through the month.
 
 <small>Created 2026-07-15</small>

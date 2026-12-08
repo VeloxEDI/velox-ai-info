@@ -86,4 +86,6 @@ Large arrays can therefore cause repeated allocation and copying in addition to 
 
 When choosing a companion entry for `BinToHex`, consider [HexToBin](HexToBin.md) — creates a memory stream sized from hexadecimal text and decodes complete byte pairs into it.
 
+Use a zero-based `varByte` array when a fixed two-hex-digit-per-byte result is required. Validate the array type, dimensions and bounds before calling when the Variant comes from an external or loosely typed source.
+
 <small>Created 2026-07-15</small>

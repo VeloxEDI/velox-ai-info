@@ -83,4 +83,6 @@ No persistent file-system change is made. The Windows implementation can briefly
 
 When choosing a companion entry for `DirectoryExists`, consider [ForceDirectories](ForceDirectories.md) — creates every missing directory in a path and reports whether the complete path exists afterward.
 
+Prefer approved absolute paths in service configurations. When the next operation must create the directory, call [`ForceDirectories`](ForceDirectories.md) and check its result rather than relying on a separate existence check.
+
 <small>Created 2026-07-15</small>

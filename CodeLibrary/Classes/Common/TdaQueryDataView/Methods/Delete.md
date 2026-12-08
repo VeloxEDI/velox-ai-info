@@ -47,4 +47,6 @@ If the requested move crosses BOF/EOF, `MoveBy` can stop at a boundary and the m
 
 Use `View.Delete` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
 
+Use `0` when the current record is the intended target.
+
 <small>Created 2026-07-15</small>

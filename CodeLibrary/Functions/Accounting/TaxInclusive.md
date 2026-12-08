@@ -37,6 +37,6 @@ Use [TaxAmount](TaxAmount.md) for the tax component. The result is unrounded. Ap
 
 ### Additional AI Info
 
-Use distinguishable sample values for `aValue`, `aTaxRate` when checking `TaxInclusive`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+For a net amount of 80.00 and a rate of 15, assign the result of 92.00 to the gross field. If the receiver expects a separate tax amount, [TaxAmount](TaxAmount.md) returns 12.00.
 
 <small>Created 2026-07-15</small>

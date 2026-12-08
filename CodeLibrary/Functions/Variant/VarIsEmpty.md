@@ -62,4 +62,6 @@ Use this predicate when the distinction between never-assigned and explicitly mi
 
 For a worked use of `VarIsEmpty` inside another operation, see the example for [Variant](../../Types/DataTypes/Variant.md).
 
+Use this predicate when the distinction between never-assigned and explicitly missing/Null is meaningful. Do not use it as a general blank-value test.
+
 <small>Created 2026-07-15</small>

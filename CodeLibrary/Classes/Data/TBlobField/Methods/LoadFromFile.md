@@ -74,4 +74,6 @@ Reads a host file, replaces the current record's BLOB buffer and marks the field
 
 Generate `TBlobField.LoadFromFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromFile` on `TIdAttachment`, `TIdMessage`. Use the receiver’s declaration to choose the call.
 
+Validate the path and place the dataset in the correct editing state before calling. Use the surrounding flow's normal cancel/recovery path on failure and post/apply only after the load succeeds.
+
 <small>Created 2026-07-15</small>

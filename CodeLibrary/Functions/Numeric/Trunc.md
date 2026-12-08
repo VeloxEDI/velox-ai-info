@@ -73,4 +73,6 @@ The unchecked 32-bit narrowing is a critical difference from public `Int64` cont
 
 When choosing a companion entry for `Trunc`, consider [Int](../Math/Int.md) — returns the integer part of an Extended value by rounding toward zero while retaining a floating-point result.
 
+**Result** For a truncated value within `Low(LongInt)`..`High(LongInt)`, the expected 32-bit integer. Otherwise, the low 32 bits of the Velox `Int64` result are reinterpreted as signed LongInt.
+
 <small>Created 2026-07-15</small>

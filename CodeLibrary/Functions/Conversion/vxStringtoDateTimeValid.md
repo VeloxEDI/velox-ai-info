@@ -103,6 +103,6 @@ The caller's `aSuccess` variable is always mutated. No persistent Velox state is
 
 ### Additional AI Info
 
-Pass writable script variables for `aSuccess` (`Boolean`) when calling `vxStringtoDateTimeValid`. Read their values after the call when mapping the result.
+Branch on the success output before using the returned date. If the destination distinguishes a failed parse from a real zero date, keep that success flag through the mapping.
 
 <small>Created 2026-07-15</small>

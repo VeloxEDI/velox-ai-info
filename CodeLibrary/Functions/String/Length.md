@@ -69,4 +69,6 @@ The compiler-injected parameter is untyped so one public entry can serve these c
 
 For a worked use of `Length` inside another operation, see the example for [TBytes](../../Types/Arrays/TBytes.md).
 
+Call `Length(Value)` to obtain the number of string code units, array elements or compatible Variant elements. A `Char` returns `1`, while an empty string or dynamic array returns `0`.
+
 <small>Created 2026-07-15</small>

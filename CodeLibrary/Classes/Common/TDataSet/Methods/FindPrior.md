@@ -53,4 +53,6 @@ Pending edits are resolved first.
 
 Use `Data.FindPrior` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Handle false and explicitly restore cursor position if required.
+
 <small>Created 2026-07-15</small>

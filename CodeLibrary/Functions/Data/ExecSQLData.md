@@ -77,6 +77,6 @@ The caller's prior cursor, field definitions, SQL connection, command and edit s
 
 ### Additional AI Info
 
-When choosing a companion entry for `ExecSQLData`, consider [ExecSQL](ExecSQL.md) — executes non-query SQL on the Velox Data connection within its current Velox transaction.
+This operation opens a query into the supplied dataset. Check its active state and inspect the returned rows before consuming the first field. A dataset query and a non-query write need different result handling.
 
 <small>Created 2026-07-15</small>

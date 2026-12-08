@@ -75,6 +75,6 @@ Keep the result in an `Int64`-capable destination when using it for ordering or 
 
 ### Additional AI Info
 
-Before mapping `MilliSecondOfTheYear`, establish which period the receiver counts from. Compare [MilliSecondOf](MilliSecondOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+Use the millisecond offset within the year when populating this field. The first millisecond of the year is zero. To distinguish that offset from the clock component, check a timestamp partway through the year.
 
 <small>Created 2026-07-15</small>

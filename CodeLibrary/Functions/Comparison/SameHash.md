@@ -82,4 +82,6 @@ Do not use this helper as a timing-resistant credential or message-authenticatio
 
 Use distinguishable sample values for `aHash1`, `aHash2` when checking `SameHash`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `True` only when the strings are exactly equal and are not both empty. Because equal strings have the same emptiness, this is equivalent to requiring two equal non-empty strings.
+
 <small>Created 2026-07-15</small>

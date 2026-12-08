@@ -52,6 +52,6 @@ Use a documented timezone conversion before this method when the source value re
 
 ### Additional AI Info
 
-Resolve `AddDateTime` on `TJSONText` before selecting the arguments and return type. The Code Library also has `AddDateTime` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+Identify the document or array receiving the new value before calling this member. Check the JSON representation with the receiving field in mind, especially the difference between a JSON value and its text representation.
 
 <small>Created 2026-07-15</small>

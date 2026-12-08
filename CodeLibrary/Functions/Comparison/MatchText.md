@@ -88,4 +88,6 @@ None. Neither the target text nor the array is modified.
 
 When choosing a companion entry for `MatchText`, consider [SameText](SameText.md) — sameText reports whether two strings are equal without case sensitivity using Velox's ordinal text rules.
 
+**Result** `True` at the first case-insensitive full-string match; `False` when the array is empty or no element matches.
+
 <small>Created 2026-07-15</small>

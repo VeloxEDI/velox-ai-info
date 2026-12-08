@@ -80,4 +80,6 @@ With default epsilon, its tolerance is based on the smaller operand magnitude an
 
 Use distinguishable sample values for `A`, `B` when checking `LessThanValue`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
 
+Use this when near-equal floating values should not order below one another under Velox's default machine tolerance. Use [`LessThanValueEpsilon`](LessThanValueEpsilon.md) when the allowed band is part of the interface or business rule.
+
 <small>Created 2026-07-15</small>

@@ -73,4 +73,6 @@ The function and its three targets have no intended external side effect. Except
 
 When choosing a companion entry for `RoundAs`, consider [Round2Up](Round2Up.md) — rounds decimal text at a requested place with midpoint values away from zero before reparsing it.
 
+Validate configuration tokens against the three exact names before calling. For a fixed design-time policy, calling the selected helper directly is clearer and avoids silent fallback.
+
 <small>Created 2026-07-15</small>

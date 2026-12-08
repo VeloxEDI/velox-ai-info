@@ -94,4 +94,6 @@ The caller's stream position changes. Reading can also trigger implementation-sp
 
 When choosing a companion entry for `MD5HashStream`, consider [MD5HashHex](MD5HashHex.md) — returns a hexadecimal MD5 digest of non-empty UTF-8 text.
 
+**Result** A 32-character uppercase MD5 value using `0-9` and `A-F`. If the stream has zero bytes remaining, the result is the standard empty-byte MD5 value `D41D8CD98F00B204E9800998ECF8427E`.
+
 <small>Created 2026-07-15</small>

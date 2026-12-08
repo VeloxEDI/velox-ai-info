@@ -68,6 +68,6 @@ With transactions enabled, Test mode attempts to prevent the successful statemen
 
 ### Additional AI Info
 
-When choosing a companion entry for `ExecSQLDestCommit`, consider [ExecSQLStatementAndCommit](ExecSQLStatementAndCommit.md) — executes SQL on a selected destination and requests immediate commit or Test rollback when transactions are enabled.
+Choose this only when the primary destination should complete the transaction at this point. In a Test Run, check the rollback path. For work that must follow later Flow success or failure, use [ExecSQLDest](ExecSQLDest.md).
 
 <small>Created 2026-07-15</small>

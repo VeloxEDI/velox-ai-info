@@ -66,6 +66,6 @@ The implementation first evaluates `aInvoiceType = Null`, then uses a `case` sta
 
 ### Additional AI Info
 
-For a worked use of `GetInvoiceTypeCode` inside another operation, see the example for [Type_CustomerCredit](../../Constants/Velox/Type_CustomerCredit.md).
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the invoice type.
 
 <small>Created 2026-07-15</small>

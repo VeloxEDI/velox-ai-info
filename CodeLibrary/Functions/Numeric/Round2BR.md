@@ -79,6 +79,6 @@ Result := Round(x) / Nominator;
 
 ### Additional AI Info
 
-When choosing a companion entry for `Round2BR`, consider [Round](Round.md) — rounds an Extended value to the nearest 32-bit LongInt using the active floating-point rounding mode.
+Choose this when the destination specifies nearest-even rounding. With −1 decimal places, 145 rounds to 140 and 155 rounds to 160 under the default rounding mode. Keep the number of decimal places separate from the amount.
 
 <small>Created 2026-07-15</small>

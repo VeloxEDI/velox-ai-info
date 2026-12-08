@@ -86,4 +86,6 @@ Before implementing a signing protocol, define canonical message construction, U
 
 Use distinguishable sample values for `Value`, `Key` when checking `HMACSHA256Hex`. They share the `String` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** A 64-character uppercase hexadecimal HMAC-SHA-256 value containing only `0-9` and `A-F`.
+
 <small>Created 2026-07-15</small>

@@ -83,6 +83,6 @@ The caller owns the returned dynamic-array value under normal managed-array sema
 
 ### Additional AI Info
 
-When choosing a companion entry for `StringsToArray`, consider [AddStringArrayToStrings](AddStringArrayToStrings.md) — appends every element of a string array to a target `TStringList` in order.
+When converting a list of codes, preserve the positions of duplicate and empty entries if the receiver uses position as a key. Only the strings transfer. Associated objects stay with the list.
 
 <small>Created 2026-07-15</small>

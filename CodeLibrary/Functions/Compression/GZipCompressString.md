@@ -76,4 +76,6 @@ Use this pair only for an interface that explicitly adopts Velox UTF-16LE string
 
 For a worked use of `GZipCompressString` inside another operation, see the example for [GZipDecompress](GZipDecompress.md).
 
+**Result** A gzip member containing the string's UTF-16LE bytes without a byte-order mark.
+
 <small>Created 2026-07-15</small>

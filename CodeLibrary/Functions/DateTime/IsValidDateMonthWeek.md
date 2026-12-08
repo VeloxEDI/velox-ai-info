@@ -79,4 +79,6 @@ Ordinary out-of-range `Word` fields return `False` rather than raising.
 
 Use distinguishable sample values for `AYear`, `AMonth`, `AWeekOfMonth`, `ADayOfWeek` when checking `IsValidDateMonthWeek`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `True` when every field lies inside its broad numeric range; otherwise `False`.
+
 <small>Created 2026-07-15</small>

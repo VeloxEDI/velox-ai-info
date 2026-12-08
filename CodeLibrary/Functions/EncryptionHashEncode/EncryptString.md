@@ -85,4 +85,6 @@ Consumes pseudorandom state and creates temporary plaintext, salt, key and ciphe
 
 For a worked use of `EncryptString` inside another operation, see the example for [DecryptString](DecryptString.md).
 
+**Result** LockBox Base64 ciphertext compatible with [`DecryptString`](DecryptString.md). Empty input returns an empty string without invoking the encryption component.
+
 <small>Created 2026-07-15</small>

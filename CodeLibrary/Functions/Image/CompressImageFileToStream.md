@@ -125,6 +125,6 @@ Reads/decodes a source file and mutates the destination stream from its current 
 
 ### Additional AI Info
 
-Pass writable script variables for `aNewImageStream` (`TStream`) when calling `CompressImageFileToStream`. Branch on the returned Boolean before consuming the output.
+Create a writable destination stream and pass it in a script variable. When replacing its contents, truncate it and reset its position first. After a successful call, rewind before reading the image. Select JPEG or PNG input and use a PNG quality below 90.
 
 <small>Created 2026-07-15</small>

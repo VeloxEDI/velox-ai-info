@@ -95,4 +95,6 @@ None beyond per-call alphabet/blocklist preparation and temporary arrays.
 
 When choosing a companion entry for `SqidDecodeCustom`, consider [SqidEncodeCustom](SqidEncodeCustom.md) — encodes a non-negative Int64 as a Sqid using a caller-supplied alphabet and minimum length.
 
+**Result** The one decoded value as `Int64`. A valid round-trip token produced by [`SqidEncodeCustom`](SqidEncodeCustom.md) for a supported value returns that original value.
+
 <small>Created 2026-07-15</small>

@@ -67,4 +67,6 @@ Allocates heap memory and creates an object identity.
 
 Use the constructor declared for `TObject` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
 
+Use a visible item constructor when the script needs real functionality.
+
 <small>Created 2026-07-15</small>

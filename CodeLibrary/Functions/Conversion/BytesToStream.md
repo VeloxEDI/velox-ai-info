@@ -85,6 +85,6 @@ Mutates the supplied stream object. No file, dataset or Velox configuration is a
 
 ### Additional AI Info
 
-Pass writable script variables for `aStream` (`TMemoryStream`) when calling `BytesToStream`. Read their values after the call when mapping the result.
+Use a stream owned by the caller whose previous contents may be discarded. After writing the bytes, position the stream where the next reader expects to start.
 
 <small>Created 2026-07-15</small>

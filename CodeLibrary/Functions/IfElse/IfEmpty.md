@@ -104,4 +104,6 @@ The function changes no Velox state. Both argument expressions are eager, and au
 
 Use distinguishable sample values for `aValue1`, `aValue2` when checking `IfEmpty`. They share the `Variant` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** The selected Variant without an explicit result conversion. When `aValue1` is nonempty after `VarToStr`, its original Variant type and value are returned rather than the temporary text.
+
 <small>Created 2026-07-15</small>

@@ -71,6 +71,6 @@ The terminal extracts the hour and one-based calendar day, converts preceding da
 
 ### Additional AI Info
 
-Before mapping `HourOfTheMonth`, establish which period the receiver counts from. Compare [HourOf](HourOf.md) with this entry using a timestamp just after a month boundary and one later in the same period.
+Use the hour offset within the month when populating this field. The first hour of the month is zero. To distinguish that offset from the clock component, check a timestamp partway through the month.
 
 <small>Created 2026-07-15</small>

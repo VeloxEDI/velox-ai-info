@@ -67,6 +67,6 @@ Unsupported raw values can fail in `DecodeTime`; no handler is present.
 
 ### Additional AI Info
 
-Before mapping `HourOfTheDay`, establish which period the receiver counts from. Compare [HourOf](HourOf.md) with this entry using a timestamp just after a day boundary and one later in the same period.
+Use the hour offset within the day when populating this field. The first hour of the day is zero. To distinguish that offset from the clock component, check a timestamp partway through the day.
 
 <small>Created 2026-07-15</small>

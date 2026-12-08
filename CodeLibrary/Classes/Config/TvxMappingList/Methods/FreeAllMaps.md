@@ -48,4 +48,6 @@ Velox locks the underlying list, iterates from index zero to the previous count,
 
 Use `Mappings.FreeAllMaps` with the `TvxMappingList` receiver illustrated here. The example accesses it through [Mappings](../../../../Variables/Config/Mappings.md).
 
+Use [`RemoveMap`](RemoveMap.md) when only one Code needs definition metadata refreshed. Avoid either invalidation method in record, linked-data or field events where other concurrent flows may be active.
+
 <small>Created 2026-07-15</small>

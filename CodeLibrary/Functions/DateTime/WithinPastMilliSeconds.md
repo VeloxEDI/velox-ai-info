@@ -71,6 +71,6 @@ The predicate compares that value directly with the supplied limit.
 
 ### Additional AI Info
 
-Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastMilliSeconds`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+Before using WithinPastMilliSeconds as an age filter, check two timestamps on opposite sides of the reference time and the exact limit in milliseconds. If the rule must reject future timestamps, express that direction explicitly.
 
 <small>Created 2026-07-15</small>

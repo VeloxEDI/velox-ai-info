@@ -71,4 +71,6 @@ Treat the result as untrusted input. Parse and validate it for the intended use 
 
 When binding `ExtractHttpLink` to a destination, preserve its `string` type until the final assignment. Check the destination field’s type before introducing a conversion.
 
+Treat the result as untrusted input. Parse and validate it for the intended use before making a request, especially where server-side request forgery, local-network access or credentials are relevant.
+
 <small>Created 2026-07-15</small>

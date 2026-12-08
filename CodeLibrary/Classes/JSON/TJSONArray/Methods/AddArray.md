@@ -49,6 +49,6 @@ The method marks the receiving array non-null through the protected add terminal
 
 ### Additional AI Info
 
-Resolve `AddArray` on `TJSONArray` before selecting the arguments and return type. The Code Library also has `AddArray` on `TJSONText`. Use the receiver’s declaration to choose the call.
+Choose the array position before appending. Adding a second value creates another array element. Populate the returned child while its parent is still available. Keep its lifetime with the parent.
 
 <small>Created 2026-07-20</small>

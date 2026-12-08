@@ -52,6 +52,6 @@ Construction, allocation and descendant copying exceptions propagate. There is n
 
 ### Additional AI Info
 
-Resolve `Clone` on `TJSONValue` before selecting the arguments and return type. The Code Library also has `Clone` on `TJSONObject`. Use the receiver’s declaration to choose the call.
+Use the returned object when you need to change a JSON value without changing the original. Give the clone a clear owner. A second variable assigned directly to the original would still refer to the same value.
 
 <small>Created 2026-07-15</small>

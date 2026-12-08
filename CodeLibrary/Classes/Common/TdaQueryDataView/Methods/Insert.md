@@ -49,4 +49,6 @@ Entering insert alone does not make `Modified` true, and this DataView's [`Post`
 
 Use `View.Insert` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
 
+Assign at least the intended row values before calling `Post`.
+
 <small>Created 2026-07-15</small>

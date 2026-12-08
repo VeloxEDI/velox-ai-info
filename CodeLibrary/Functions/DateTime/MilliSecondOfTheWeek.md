@@ -75,6 +75,6 @@ The routine calculates the ISO weekday-based whole-second index, multiplies it b
 
 ### Additional AI Info
 
-Before mapping `MilliSecondOfTheWeek`, establish which period the receiver counts from. Compare [MilliSecondOf](MilliSecondOf.md) with this entry using a timestamp just after a week boundary and one later in the same period.
+Use the millisecond offset within the week when populating this field. The first millisecond of the week is zero. To distinguish that offset from the clock component, check a timestamp partway through the week.
 
 <small>Created 2026-07-15</small>

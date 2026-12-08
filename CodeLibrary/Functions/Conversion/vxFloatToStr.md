@@ -88,4 +88,6 @@ Explicit local settings avoid races on global format record; a system-locale cha
 
 When choosing a companion entry for `vxFloatToStr`, consider [FloatToStr](FloatToStr.md) — formats an Extended value using Velox's system-default locale format settings.
 
+Use an explicit mask when an integration contract requires a fixed decimal point, exact scale or prohibited exponent notation. General-format output is best treated as human-readable, locale-sensitive numeric text.
+
 <small>Created 2026-07-15</small>

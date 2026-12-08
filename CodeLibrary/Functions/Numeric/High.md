@@ -83,6 +83,6 @@ The function does not mutate `X`, but ordinary argument expressions are evaluate
 
 ### Additional AI Info
 
-For a worked use of `High` inside another operation, see the example for [TIntegerArray](../../Types/Arrays/TIntegerArray.md).
+For a dynamic array, an empty value gives −1. For a string, an empty value gives 0 and the last character of a nonempty string is at Length. Use the bounds for the actual type when generating an iteration.
 
 <small>Created 2026-07-15</small>

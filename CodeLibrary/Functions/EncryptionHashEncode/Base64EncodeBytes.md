@@ -77,4 +77,6 @@ Use this function for binary values already held in memory. Use [`Base64EncodeFi
 
 For a worked use of `Base64EncodeBytes` inside another operation, see the example for [GZipCompress](../Compression/GZipCompress.md).
 
+**Result** Unwrapped standard Base64 text with `=` padding when required. A zero-length array returns an empty string.
+
 <small>Created 2026-07-15</small>

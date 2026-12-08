@@ -69,6 +69,6 @@ Large results can delay the map and consume client-dataset memory; later cursor 
 
 ### Additional AI Info
 
-When choosing a companion entry for `GetData`, consider [GetConfig](GetConfig.md) — opens SQL into a client dataset using the Velox configuration database connection.
+Trace this read to the Velox Data database. Before reading a field, distinguish a query that failed to open from an active dataset with zero matching rows. Check the log for the former and the selection criteria for the latter.
 
 <small>Created 2026-07-15</small>

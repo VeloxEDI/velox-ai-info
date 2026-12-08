@@ -59,4 +59,6 @@ For one repeated character, [`StringOfChar`](StringOfChar.md) expresses the inte
 
 When choosing a companion entry for `DupeString`, consider [StringOfChar](StringOfChar.md) — returns a script string filled with a requested number of copies of one character.
 
+Validate any count derived from input and impose a business limit before calling it.
+
 <small>Created 2026-07-15</small>

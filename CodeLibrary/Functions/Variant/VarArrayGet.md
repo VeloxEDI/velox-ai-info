@@ -66,6 +66,6 @@ The Velox Scripting compiler also lowers a direct Variant index read such as `Va
 
 ### Additional AI Info
 
-Pass writable script variables for `S` (`Variant`) when calling `VarArrayGet`. Read their values after the call when mapping the result.
+Read the function result for the selected cell. To change that cell, use [VarArraySet](VarArraySet.md) with the original array and index. For an array received from another system, establish its lower bound before treating zero as its first index.
 
 <small>Created 2026-07-15</small>

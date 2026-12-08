@@ -55,4 +55,6 @@ Use [`SaveToStream`](SaveToStream.md) when the destination stream and its lifeti
 
 Generate `TCustomMemoryStream.SaveToFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `SaveToFile` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
 
+Use [`SaveToStream`](SaveToStream.md) when the destination stream and its lifetime are already controlled. See [`TFileStream.Create`](../../../Stream/TFileStream/Methods/Create.md) for explicit file mode and sharing choices.
+
 <small>Created 2026-07-15</small>

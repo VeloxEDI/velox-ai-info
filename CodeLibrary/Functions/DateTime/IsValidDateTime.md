@@ -81,4 +81,6 @@ Ordinary out-of-range `Word` fields return `False` rather than raising.
 
 Use distinguishable sample values for `AYear`, `AMonth`, `ADay`, `AHour`, `AMinute`, `ASecond`, `AMilliSecond` when checking `IsValidDateTime`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `True` only when `IsValidDate` and `IsValidTime` both return `True`.
+
 <small>Created 2026-07-15</small>

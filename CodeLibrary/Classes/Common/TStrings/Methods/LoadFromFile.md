@@ -54,4 +54,6 @@ With the current default line break, inputs of at least `$15000000` bytes use th
 
 Generate `TStrings.LoadFromFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromFile` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
 
+Treat the filename as untrusted input only after applying your workflow's path/access controls.
+
 <small>Created 2026-07-15</small>

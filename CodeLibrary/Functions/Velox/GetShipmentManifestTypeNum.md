@@ -67,6 +67,6 @@ The source compares the input with each literal through `SameText`, in table ord
 
 ### Additional AI Info
 
-For a worked use of `GetShipmentManifestTypeNum` inside another operation, see the example for [Type_CustomerShipment_String](../../Constants/Velox/Type_CustomerShipment_String.md).
+Map the returned numeric key only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the shipment manifest type.
 
 <small>Created 2026-07-15</small>
