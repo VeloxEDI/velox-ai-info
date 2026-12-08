@@ -76,4 +76,6 @@ Invalid or non-finite encoded values can raise during decoding or produce non-us
 
 When choosing a companion entry for `IsInLeapYear`, consider [IsValidDate](IsValidDate.md) — isValidDate validates Gregorian year, month and day fields against Velox's supported calendar range.
 
+**Result** `True` when the decoded year is a Gregorian leap year; otherwise `False`.
+
 <small>Created 2026-07-15</small>

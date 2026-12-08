@@ -86,6 +86,6 @@ Reads the host clock and timezone-derived local time. It does not modify the clo
 
 ### Additional AI Info
 
-When choosing a companion entry for `LocalToUTC`, consider [IncHour](IncHour.md) — adds a signed count of whole hours to a `TDateTime` through DateUtils timestamp arithmetic.
+This call uses the computer’s current difference between local time and UTC. For a timestamp from another time zone or daylight-saving period, establish the offset that applied to the original timestamp.
 
 <small>Created 2026-07-15</small>

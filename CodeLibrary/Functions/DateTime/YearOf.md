@@ -74,4 +74,6 @@ Returns the Gregorian calendar year component represented by `AValue`. For a val
 
 When choosing a companion entry for `YearOf`, consider [DecodeDate](DecodeDate.md) — writes the calendar year, month and day components of a TDateTime value to caller variables.
 
+**Result** The year as a `Word`. A valid encoded Gregorian date returns 1 through 9999. At the installed decoder's below-year-1 boundary, the result is 0.
+
 <small>Created 2026-07-15</small>

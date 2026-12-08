@@ -85,4 +85,6 @@ Passing `0` does not request exact comparison: Velox replaces zero with its magn
 
 Use distinguishable sample values for `A`, `B` when checking `MoreThanValueEpsilon`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** For ordinary finite values and a positive epsilon, `True` when `A` is greater than `B` by more than `Epsilon`; otherwise `False`.
+
 <small>Created 2026-07-15</small>

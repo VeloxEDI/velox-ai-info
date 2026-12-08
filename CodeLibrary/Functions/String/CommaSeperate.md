@@ -64,6 +64,6 @@ Each call recreates the accumulated string. Building a very large list one value
 
 ### Additional AI Info
 
-Pass writable script variables for `Result` (`string`) when calling `CommaSeperate`. Read their values after the call when mapping the result.
+Use this to build a display list separated by comma and space. If a receiving system needs CSV with quoted fields, check the escaping contract before using this helper for values containing commas.
 
 <small>Created 2026-07-15</small>

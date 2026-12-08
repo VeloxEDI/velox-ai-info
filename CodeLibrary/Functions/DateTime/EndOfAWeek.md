@@ -67,6 +67,6 @@ Invalid ISO year/week/day fields raise `EConvertError` through `EncodeDateWeek`.
 
 ### Additional AI Info
 
-For a date-range filter, compare `EndOfAWeek` with [StartOfAWeek](StartOfAWeek.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+Supply the ISO week-year, week and the weekday whose end you need. For a Wednesday input, the result is the end of Wednesday. To close an entire ISO week, select Sunday explicitly.
 
 <small>Created 2026-07-15</small>

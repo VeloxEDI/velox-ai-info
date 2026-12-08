@@ -58,4 +58,6 @@ New is destructive and nontransactional. Allocation failure while recreating nod
 
 Use `SampleXml.New` with the `TNativeXML` receiver illustrated here. The example obtains `SampleXml` from [XML](../../../../Variables/Helpers/XML.md).
 
+Set [`Root.Name`](../../TXMLNode/Properties/Name.md) after New. The method does not infer a legal document-element name. Every reference obtained before the call becomes invalid.
+
 <small>Created 2026-07-15</small>

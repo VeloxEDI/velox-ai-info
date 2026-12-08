@@ -69,6 +69,6 @@ The implementation tests the input against each literal code with `SameText`, in
 
 ### Additional AI Info
 
-Check a normal input and this documented boundary before mapping the result of `GetASNStatusNum`. Empty text and unknown codes return `Null`. Numeric text is not parsed as the corresponding number.
+Map the returned numeric key only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the asnstatus.
 
 <small>Created 2026-07-15</small>

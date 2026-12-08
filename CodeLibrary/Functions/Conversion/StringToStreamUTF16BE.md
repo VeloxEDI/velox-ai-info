@@ -81,6 +81,6 @@ Overwrites bytes from zero, can extend and repositions the stream; never truncat
 
 ### Additional AI Info
 
-For a worked use of `StringToStreamUTF16BE` inside another operation, see the example for [StreamToStringUTF16BE](StreamToStringUTF16BE.md).
+When producing bytes, match the receiver’s encoding and byte-order-mark requirement. Use the resulting stream’s position and size when passing it to the next writer.
 
 <small>Created 2026-07-15</small>

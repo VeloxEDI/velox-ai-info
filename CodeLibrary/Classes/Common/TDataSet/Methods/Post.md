@@ -56,4 +56,6 @@ The method first calls `UpdateRecord`, which raises unless state is an edit mode
 
 Use `Data.Post` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Call only after Append/Insert/Edit; calling in browse state raises `Dataset not in edit or insert mode`.
+
 <small>Created 2026-07-15</small>

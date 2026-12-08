@@ -79,4 +79,6 @@ Use `SameDateTime` when date and millisecond-resolved time must both match. Use 
 
 Use distinguishable sample values for `A`, `B` when checking `SameDate`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
 
+Use `SameDateTime` when date and millisecond-resolved time must both match. Use `SameTime` when only the time of day matters.
+
 <small>Created 2026-07-15</small>

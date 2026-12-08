@@ -74,6 +74,6 @@ Use `StartOfAWeek` when ISO year/week/weekday numbers are already known.
 
 ### Additional AI Info
 
-For a date-range filter, compare `StartOfTheWeek` with [EndOfTheWeek](EndOfTheWeek.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+For a week filter, include a record exactly at this start and use the start of the following week as an exclusive upper bound when the receiving query expects a half-open range.
 
 <small>Created 2026-07-15</small>

@@ -37,6 +37,6 @@ Use [DiscountAmount](DiscountAmount.md) to record the discount itself in a separ
 
 ### Additional AI Info
 
-Use distinguishable sample values for `aValue`, `aDiscPC` when checking `Discounted`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+For an 80.00 line with a 15% discount, map 68.00 to the payable amount. If the destination is the discount field, use [DiscountAmount](DiscountAmount.md) to obtain 12.00. Pass 15 for the rate.
 
 <small>Created 2026-07-15</small>

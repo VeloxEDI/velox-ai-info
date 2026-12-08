@@ -45,5 +45,7 @@ Use [`AppName`](AppName.md) when the extension is required and [`AppPath`](AppPa
 
 When choosing a companion entry for `AppTitle`, consider [AppName](AppName.md) — returns the filename, including extension, of the Velox host executable running the script.
 
+Use [`AppName`](AppName.md) when the extension is required and [`AppPath`](AppPath.md) for the containing directory.
+
 <small>Created 2026-07-19</small>
 <small>Created 2026-07-15</small>

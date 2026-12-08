@@ -93,6 +93,6 @@ Create the destination before calling and free it in the same ownership scope. I
 
 ### Additional AI Info
 
-Pass writable script variables for `aStream` (`TMemoryStream`) when calling `LoadFileToStream`. Read their values after the call when mapping the result.
+Use a destination memory stream whose contents may be replaced. Before handing it to another operation, check the expected read position. Use a separate stream when the previous bytes must be retained.
 
 <small>Created 2026-07-15</small>

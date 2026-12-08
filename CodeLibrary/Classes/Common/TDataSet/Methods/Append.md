@@ -79,4 +79,6 @@ Defaults and calculated-field callbacks can run before script assignments. The p
 
 Use `Data.Append` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Call `Append` on an active, editable dataset when you want to add a new record at the logical end of its current records. Unlike [`Insert`](Insert.md), it does not start the new record at the current cursor position.
+
 <small>Created 2026-07-15</small>

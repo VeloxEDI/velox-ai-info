@@ -65,6 +65,6 @@ The implementation first evaluates `aASNStatus = Null`, then uses a `case` state
 
 ### Additional AI Info
 
-Check a normal input and this documented boundary before mapping the result of `GetASNStatusCode`. With default loose `NullEqualityRule`, a `Null` input follows the explicit null branch and returns `Null`. That rule is process-global; changing it to strict or error semantics can alter or break the comparison before the `case` statement.
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the asnstatus.
 
 <small>Created 2026-07-15</small>

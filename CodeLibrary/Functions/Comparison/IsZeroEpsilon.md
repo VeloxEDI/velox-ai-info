@@ -81,4 +81,6 @@ A supplied `Epsilon` of zero is not an exact-zero request: Velox replaces it wit
 
 When choosing a companion entry for `IsZeroEpsilon`, consider [IsZero](IsZero.md) — isZero tests whether an Extended value is within Velox's calculated default tolerance of zero.
 
+Store a domain epsilon with its unit and rationale. If the rule is relative to the value's size, calculate the relative threshold explicitly before calling or use a comparison designed for that rule.
+
 <small>Created 2026-07-15</small>

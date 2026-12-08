@@ -76,6 +76,6 @@ Opens and reads the file without deliberately altering it.
 
 ### Additional AI Info
 
-When choosing a companion entry for `LoadFileToStringUTF16BE`, consider [LoadFileToStringUTF16](LoadFileToStringUTF16.md) — reads an entire file as little-endian UTF-16 text without BOM detection.
+Choose this reader by the byte encoding of the input. Check whether the first decoded character is part of the data, particularly when matching an exact header or identifier at the start of the file.
 
 <small>Created 2026-07-15</small>

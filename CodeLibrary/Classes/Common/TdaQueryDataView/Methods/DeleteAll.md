@@ -47,4 +47,6 @@ It can remove every staged/generated output record and invalidate current record
 
 Use `View.DeleteAll` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
 
+Use only when the owning flow intends to rebuild the entire in-memory view.
+
 <small>Created 2026-07-15</small>

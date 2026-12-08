@@ -103,4 +103,6 @@ In particular, the name does not promise that every Variant can safely become te
 
 Use distinguishable sample values for `v1`, `v2` when checking `Coalesce`. They share the `variant` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** A `string` produced from the selected Variant. The result does not preserve the selected Variant's original type.
+
 <small>Created 2026-07-15</small>

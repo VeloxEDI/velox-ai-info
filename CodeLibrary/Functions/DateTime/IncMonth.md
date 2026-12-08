@@ -81,4 +81,6 @@ Choose `IncMonth` when the rule is expressed in calendar months. Use fixed-durat
 
 For a worked use of `IncMonth` inside another operation, see the example for [MonthsPerYear](../../Constants/DateTime/MonthsPerYear.md).
 
+Choose `IncMonth` when the rule is expressed in calendar months. Use fixed-duration routines only when a precise elapsed-hour or elapsed-day count is intended.
+
 <small>Created 2026-07-15</small>

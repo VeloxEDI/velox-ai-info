@@ -74,6 +74,6 @@ It calculates the hour position from the zero-based calendar day ordinal, multip
 
 ### Additional AI Info
 
-Before mapping `MinuteOfTheYear`, establish which period the receiver counts from. Compare [MinuteOf](MinuteOf.md) with this entry using a timestamp just after a year boundary and one later in the same period.
+Use the minute offset within the year when populating this field. The first minute of the year is zero. To distinguish that offset from the clock component, check a timestamp partway through the year.
 
 <small>Created 2026-07-15</small>

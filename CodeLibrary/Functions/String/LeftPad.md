@@ -65,6 +65,6 @@ Length and padding operate on string code units, not display columns or grapheme
 
 ### Additional AI Info
 
-When choosing a companion entry for `LeftPad`, consider [RightPad](RightPad.md) — prepends a chosen character until text reaches a minimum length, despite the function's right-padding name.
+For a five-character field with trailing dots, `LeftPad('AB', '.', 5)` returns 'AB...'. For padding before the input, use [RightPad](RightPad.md). Check your fixed-width rule separately when the input exceeds the requested width.
 
 <small>Created 2026-07-15</small>

@@ -85,6 +85,6 @@ No persistent change. It performs one or more file-system existence queries and 
 
 ### Additional AI Info
 
-When choosing a companion entry for `MakeUniqueFilename`, consider [FileExists](FileExists.md) — use FileExists to make a simple decision based on whether a path currently identifies a file, such as choosing whether to process an optional inbound file.
+If the proposed file is absent, this can return the original path. If it exists, use the returned alternative for the write. The lookup does not reserve that path, so handle the outcome of the write separately.
 
 <small>Created 2026-07-15</small>

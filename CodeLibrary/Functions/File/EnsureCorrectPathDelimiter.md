@@ -82,4 +82,6 @@ It then calls [`IncludeCorrectPathDelimeter`](IncludeCorrectPathDelimeter.md), w
 
 When choosing a companion entry for `EnsureCorrectPathDelimiter`, consider [IncludeCorrectPathDelimeter](IncludeCorrectPathDelimeter.md) — appends a forward or backslash selected from the input's leading web-path heuristic.
 
+Use only when this exact Velox heuristic matches the consumer's contract. For a known Windows path, prefer explicit Windows handling; for a URL, parse and modify the URL path rather than the complete string.
+
 <small>Created 2026-07-15</small>

@@ -84,4 +84,6 @@ The Velox function converts the string to `PChar`, advances until the first null
 
 When choosing a companion entry for `IsCurrencyNumber`, consider [IsNumber](IsNumber.md) — checks a non-empty lexical number made from digits, one period and an optional leading sign.
 
+**Result** `False` for an empty string or when any inspected character is outside the whitelist. Otherwise `True`.
+
 <small>Created 2026-07-15</small>

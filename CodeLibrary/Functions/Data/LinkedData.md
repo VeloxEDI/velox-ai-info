@@ -66,6 +66,6 @@ This function is semantically different from [`GetLinkedData`](GetLinkedData.md)
 
 ### Additional AI Info
 
-When choosing a companion entry for `LinkedData`, consider [GetLinkedData](GetLinkedData.md) — getLinkedData aliases LinkDataView by rebinding the script execution-owned query view, rather than returning current map-linked data.
+In a field or view Map event, check that the returned view is assigned before reading a field. Use it within the event and leave ownership with Velox. If the event supplies its linked view as a parameter, use that parameter.
 
 <small>Created 2026-07-15</small>

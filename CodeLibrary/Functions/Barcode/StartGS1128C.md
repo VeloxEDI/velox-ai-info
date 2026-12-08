@@ -75,4 +75,6 @@ The function creates string data only. It does not alter the receiving report's 
 
 When choosing a companion entry for `StartGS1128C`, consider [StartGS1128A](StartGS1128A.md) — returns ReportBuilder's Code 128 start-set A character followed by its FNC1 character.
 
+Preserve U+00D2 and U+00CF without lossy code-page conversion when moving the result to ReportBuilder.
+
 <small>Created 2026-07-15</small>

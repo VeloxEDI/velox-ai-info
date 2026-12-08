@@ -108,6 +108,6 @@ None beyond locale reads and string allocation. No SQL is executed.
 
 ### Additional AI Info
 
-When choosing a companion entry for `SQLDateTimeString`, consider [SQLDateTime](SQLDateTime.md) — sQLDateTime formats a TDateTime as unquoted millisecond SQL date/time text, including zero as Velox's epoch.
+A zero date produces the SQL keyword `NULL`. Other values produce an already quoted timestamp with milliseconds. When inserting this result into SQL text, preserve that distinction. For a parameterised query, bind the date or database null directly.
 
 <small>Created 2026-07-15</small>

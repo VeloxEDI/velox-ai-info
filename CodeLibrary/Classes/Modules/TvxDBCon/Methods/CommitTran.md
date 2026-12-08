@@ -71,6 +71,6 @@ When transactions are disabled it does nothing. A SQL log comment is written onl
 
 ### Additional AI Info
 
-Use `Con.CommitTran` with the `TvxDBCon` receiver illustrated here. The example obtains `Con` from [DBCon](../../../../Variables/Modules/DBCon.md).
+Identify the exact DB Connection on which the work started before using CommitTran. For a persistence check, read the business key independently after transaction completion. The state of an in-memory dataset alone cannot establish that outcome.
 
 <small>Created 2026-07-15</small>

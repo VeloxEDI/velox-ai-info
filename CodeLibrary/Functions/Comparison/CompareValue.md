@@ -99,4 +99,6 @@ None. The wrapper and Velox comparison do not mutate either input.
 
 For a worked use of `CompareValue` inside another operation, see the example for [LessThan](../../Constants/Enumeration/LessThan.md).
 
+Use [`CompareValueEpsilon`](CompareValueEpsilon.md) when the integration rule defines an allowed absolute difference. Neither form should replace currency minor-unit rules, decimal rounding or explicit finite-value validation.
+
 <small>Created 2026-07-15</small>

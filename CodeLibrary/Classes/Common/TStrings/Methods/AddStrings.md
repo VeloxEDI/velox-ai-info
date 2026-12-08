@@ -68,4 +68,6 @@ It uses the same fast append path when the target is empty and both source and t
 
 Generate `TStrings.AddStrings` as a procedure call. Check its effect on the object or destination before using it as evidence of success. Use the example’s receiver and setup when adapting this member to a different event.
 
+Use `Assign` only when the API intentionally needs formatting/encoding settings copied as well; this method copies entry pairs only.
+
 <small>Created 2026-07-15</small>

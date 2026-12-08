@@ -77,4 +77,6 @@ Use this routine when the required rule is an encoded fixed second offset. For a
 
 When choosing a companion entry for `IncSecond`, consider [IncMilliSecond](IncMilliSecond.md) — adds a signed count of milliseconds to a `TDateTime` through timestamp conversion.
 
+Use this routine when the required rule is an encoded fixed second offset. For a business rule expressed in local civil time, establish the timezone and daylight-saving policy outside this routine.
+
 <small>Created 2026-07-15</small>

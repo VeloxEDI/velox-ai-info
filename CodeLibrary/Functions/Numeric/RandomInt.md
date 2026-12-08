@@ -73,4 +73,6 @@ The span is multiplied by the next global `System.Random` Extended value.
 
 Use distinguishable sample values for `aMin`, `aMax` when checking `RandomInt`. They share the `Integer` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** For normal non-overflowing bounds and the default rounding mode, the result lies between the two values inclusive regardless of their order.
+
 <small>Created 2026-07-15</small>

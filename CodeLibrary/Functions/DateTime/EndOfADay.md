@@ -63,6 +63,6 @@ It calls `EncodeDate(AYear, AMonth, ADay)` and passes that midnight value to `En
 
 ### Additional AI Info
 
-For a date-range filter, compare `EndOfADay` with [StartOfADay](StartOfADay.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+For an inclusive day filter, use the final timestamp returned here. If the database uses an exclusive upper bound, use the start of the next day instead. Check a record exactly at that next boundary.
 
 <small>Created 2026-07-15</small>

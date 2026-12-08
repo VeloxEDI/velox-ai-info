@@ -86,4 +86,6 @@ Check the caller’s log and any external effects before considering a retry.
 
 When choosing a companion entry for `ExecuteFlow`, consider [ExecuteFlow](../../Classes/Modules/TvxActionMan/Methods/ExecuteFlow.md) — synchronously executes another Velox flow identified by its TGuid and returns its result.
 
+Check the caller’s log and any external effects before considering a retry.
+
 <small>Created 2026-07-15</small>

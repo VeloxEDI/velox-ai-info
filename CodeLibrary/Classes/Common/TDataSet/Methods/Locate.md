@@ -55,4 +55,6 @@ Null keys use `IS NULL`; unsupported field types, missing fields or mismatched V
 
 Use `Data.Locate` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Treat success as cursor mutation; save a business key/bookmark through a supported higher-level API if restoration is required.
+
 <small>Created 2026-07-15</small>

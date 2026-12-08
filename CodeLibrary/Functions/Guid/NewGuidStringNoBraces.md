@@ -78,4 +78,6 @@ One Windows UUID request and short string allocations. No persistent write.
 
 When choosing a companion entry for `NewGuidStringNoBraces`, consider [NoBraces](NoBraces.md) — removes the first and last character whenever a string begins with an opening brace, without validating a GUID or closing brace.
 
+**Result** `XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX`, with uppercase hex and four hyphens.
+
 <small>Created 2026-07-15</small>

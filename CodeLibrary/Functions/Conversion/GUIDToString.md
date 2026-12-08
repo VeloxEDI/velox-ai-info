@@ -78,4 +78,6 @@ None outside allocation of the returned string.
 
 For a worked use of `GUIDToString` inside another operation, see the example for [StringToGUID](StringToGUID.md).
 
+Use the braced form when interoperating with Velox APIs that expect the standard `GUIDToString`/`StringToGUID` pair. Confirm another system's required brace, case and hyphen rules before building keys from GUID text.
+
 <small>Created 2026-07-15</small>

@@ -49,4 +49,6 @@ The base `AddRecord(..., True)` path performs insert checks/events, disables con
 
 Use `Data.AppendRecord` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Use only when field order is stable and explicitly known; schema changes can silently remap business values.
+
 <small>Created 2026-07-15</small>

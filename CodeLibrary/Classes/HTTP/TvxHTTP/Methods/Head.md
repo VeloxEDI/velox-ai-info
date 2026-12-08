@@ -47,6 +47,6 @@ Check that the origin supports HEAD and returns the metadata you need. The synch
 
 ### Additional AI Info
 
-Use `Http.Head` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+Use the response headers to check the resource. A HEAD request does not provide the response body a GET-based parser expects.
 
 <small>Created 2026-07-15</small>

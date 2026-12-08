@@ -51,4 +51,6 @@ If already inactive, the property setter does nothing. Otherwise it runs before-
 
 Use `Data.Close` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Close is not a database commit or connection-wide transaction action.
+
 <small>Created 2026-07-15</small>

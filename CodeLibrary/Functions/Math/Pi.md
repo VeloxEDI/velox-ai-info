@@ -74,4 +74,6 @@ Keep units explicit in variable names because [`Sin`](Sin.md) and [`Cos`](Cos.md
 
 When choosing a companion entry for `Pi`, consider [Sin](Sin.md) — returns the sine of an Extended angle expressed in radians.
 
+**Result** An `Extended` approximation beginning `3.1415926535897932385`. The mathematical value is irrational, so every finite binary floating-point representation is necessarily approximate.
+
 <small>Created 2026-07-15</small>

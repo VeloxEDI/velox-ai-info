@@ -81,4 +81,6 @@ Choose `IncYear` when the rule is expressed in calendar years. Use fixed-duratio
 
 When choosing a companion entry for `IncYear`, consider [IncMonth](IncMonth.md) — moves a `TDateTime` by a signed number of calendar months, clamping the day when necessary and preserving its time.
 
+Choose `IncYear` when the rule is expressed in calendar years. Use fixed-duration routines only when a precise elapsed-hour or elapsed-day count is intended.
+
 <small>Created 2026-07-15</small>

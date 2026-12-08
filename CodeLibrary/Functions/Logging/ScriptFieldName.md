@@ -64,6 +64,6 @@ An empty result does not necessarily mean a configuration error. It is the desig
 
 ### Additional AI Info
 
-When choosing a companion entry for `ScriptFieldName`, consider [LogInfo](LogInfo.md) — adds a user information item to the current flow log without changing the flow's overall status.
+For a field Map event, the text identifies the view and field. For a view Map event, it identifies the view. A custom script can return empty text, so include the step or operation name when the log needs that context.
 
 <small>Created 2026-07-15</small>

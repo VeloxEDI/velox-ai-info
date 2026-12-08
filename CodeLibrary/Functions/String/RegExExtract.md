@@ -63,6 +63,6 @@ Velox clears `aPiece`, calls the static two-string `TRegEx.Match(aInput, aExpres
 
 ### Additional AI Info
 
-Pass writable script variables for `aPiece` (`String`) when calling `RegExExtract`. Branch on the returned Boolean before consuming the output.
+Treat the Boolean as the match decision and use the output text only for a successful non-empty match. A valid expression that matches an empty string can take the no-result path.
 
 <small>Created 2026-07-15</small>

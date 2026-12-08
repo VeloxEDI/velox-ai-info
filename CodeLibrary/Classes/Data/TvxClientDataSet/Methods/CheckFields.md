@@ -56,4 +56,6 @@ Builder capacity persists after large results.
 
 Use `DATA1.CheckFields` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
 
+Use only for lightweight comparisons under a fixed schema/order/locale. Trim and validate a configuration-provided field list before calling. Do not use the result as a canonical key, secure hash or unambiguous serialization.
+
 <small>Created 2026-07-15</small>

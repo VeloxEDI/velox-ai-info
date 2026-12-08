@@ -86,4 +86,6 @@ None beyond temporary memory. The implementation burns its LockBox hash state, b
 
 For a worked use of `HashString` inside another operation, see the example for [Hash](../../Variables/Helpers/Hash.md).
 
+**Result** A deterministic 96-character uppercase hexadecimal SHA-384 digest for non-empty input. Empty input returns an empty string rather than the standard SHA-384 digest of an empty byte sequence.
+
 <small>Created 2026-07-15</small>

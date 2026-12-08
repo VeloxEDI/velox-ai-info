@@ -76,6 +76,6 @@ Use this for an inclusive encoded lower boundary. `EndOfTheDay` returns 23:59:59
 
 ### Additional AI Info
 
-For a date-range filter, compare `StartOfTheDay` with [EndOfTheDay](EndOfTheDay.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+For a day filter, include a record exactly at this start and use the start of the following day as an exclusive upper bound when the receiving query expects a half-open range.
 
 <small>Created 2026-07-15</small>

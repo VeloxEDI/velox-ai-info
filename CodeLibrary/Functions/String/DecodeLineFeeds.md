@@ -65,4 +65,6 @@ Choose a marker that cannot occur as ordinary data, or escape the data at the fo
 
 For a round-trip check, feed the components from `DecodeLineFeeds` into [EncodeLineFeeds](EncodeLineFeeds.md). Compare the portion of the original timestamp represented by those components.
 
+Choose a marker that cannot occur as ordinary data, or escape the data at the format boundary. Otherwise legitimate occurrences are indistinguishable and will become line breaks.
+
 <small>Created 2026-07-15</small>

@@ -51,6 +51,6 @@ Unlike [`Post`](Post.md), this wrapper calls Indy `DoRequest` directly and does 
 
 ### Additional AI Info
 
-Use `Http.Put` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+For an outbound Put call, use the response on the same Http client before sending another request. Inspect the returned status before treating a parseable response body as a successful operation.
 
 <small>Created 2026-07-15</small>

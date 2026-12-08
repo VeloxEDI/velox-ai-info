@@ -80,6 +80,6 @@ Run this under a service account only with an allow-listed, controlled path. If 
 
 ### Additional AI Info
 
-When choosing a companion entry for `GZipCompressFile`, consider [GZipCompress](GZipCompress.md) — compresses a byte array into a gzip member through Velox's custom System.ZLib wrapper.
+Supply the source path when the input is on disk. Pass the returned bytes to the next step or save them as the output file. For input already held in a byte array, use [GZipCompress](GZipCompress.md).
 
 <small>Created 2026-07-15</small>

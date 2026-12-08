@@ -75,6 +75,6 @@ Use `StartOfTheWeek` to derive Monday midnight from an existing date/time value.
 
 ### Additional AI Info
 
-For a date-range filter, compare `StartOfAWeek` with [EndOfAWeek](EndOfAWeek.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+Choose the ISO weekday as well as the ISO week-year and week. Wednesday gives Wednesday at midnight. To open an entire ISO week, select Monday.
 
 <small>Created 2026-07-15</small>

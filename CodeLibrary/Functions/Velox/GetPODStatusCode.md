@@ -65,6 +65,6 @@ The source first evaluates `aPODStatus = Null`, then uses a `case` over the list
 
 ### Additional AI Info
 
-For a worked use of `GetPODStatusCode` inside another operation, see the example for [POD_Updated](../../Constants/Velox/POD_Updated.md).
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the podstatus.
 
 <small>Created 2026-07-15</small>

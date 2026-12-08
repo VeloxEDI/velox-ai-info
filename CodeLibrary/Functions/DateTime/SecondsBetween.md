@@ -82,6 +82,6 @@ Each value passes through `DateTimeToMilliseconds`, which uses `DateTimeToTimeSt
 
 ### Additional AI Info
 
-For a partial unit, compare `SecondsBetween` with [SecondSpan](SecondSpan.md) before mapping the result. Check a pair of timestamps less than one unit apart.
+Use this when the destination needs a whole count of seconds. Check the inputs in both orders before using the count to decide which timestamp came first. Use a direct timestamp comparison when the direction matters.
 
 <small>Created 2026-07-15</small>

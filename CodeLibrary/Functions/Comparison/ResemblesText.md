@@ -85,4 +85,6 @@ The standard Soundex procedure has no external side effect. The dispatcher reads
 
 Use distinguishable sample values for `AText`, `AOther` when checking `ResemblesText`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Use explicit [`SoundexSimilar`](SoundexSimilar.md) when the algorithm and length must be visible in the script. Use exact keys and additional evidence for deduplication or identity decisions.
+
 <small>Created 2026-07-15</small>

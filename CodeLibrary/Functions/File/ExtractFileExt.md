@@ -81,4 +81,6 @@ Compare the result using the case rules required by the receiving system. An ext
 
 For a worked use of `ExtractFileExt` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
 
+**Result** The suffix beginning with the last dot after the final recognised path/drive delimiter, or an empty string when no such dot exists.
+
 <small>Created 2026-07-15</small>

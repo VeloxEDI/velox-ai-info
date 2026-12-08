@@ -83,4 +83,6 @@ The current Windows implementation finds the last occurrence of a dot, the platf
 
 For a worked use of `ChangeFileExt` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
 
+Use this function to construct a related name. Use a file move/rename operation when the actual file must change name. Do not pass a bare value such as `'csv'` unless the intended result is `'reportcsv'`.
+
 <small>Created 2026-07-15</small>

@@ -102,4 +102,6 @@ Avoid it in concurrent service/Flow execution where pure lexical parsing is suff
 
 Pass writable script variables for `Drive` (`Char`), `DirPart` (`string`), `FilePart` (`string`) when calling `ProcessPath`. Read their values after the call when mapping the result.
 
+**Result** No return value. Results are written to the three `var` arguments. If an exception occurs, one or more outputs may already have been changed.
+
 <small>Created 2026-07-15</small>

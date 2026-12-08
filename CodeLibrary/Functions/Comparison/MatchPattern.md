@@ -92,4 +92,6 @@ None. Both buffers and all matcher state are local to the call.
 
 Use distinguishable sample values for `Source`, `Pattern` when checking `MatchPattern`. They share the `String` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `True` when the complete truncated source is consumed by the complete truncated pattern; otherwise `False`.
+
 <small>Created 2026-07-15</small>

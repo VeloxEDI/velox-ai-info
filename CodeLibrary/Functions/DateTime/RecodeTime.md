@@ -84,4 +84,6 @@ In Velox, exact 24:00:00.000 therefore raises.
 
 Use distinguishable sample values for `AHour`, `AMinute`, `ASecond`, `AMilliSecond` when checking `RecodeTime`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
 
+Use `EncodeDateTime` when every date and time field is new. Use `RecodeDateTime` when date fields must also be selectively replaced.
+
 <small>Created 2026-07-15</small>

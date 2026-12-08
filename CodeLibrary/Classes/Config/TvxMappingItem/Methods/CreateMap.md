@@ -64,4 +64,6 @@ Call this only from an intentional configuration workflow. Ordinary translation 
 
 Resolve `CreateMap` on `TvxMappingItem` before selecting the arguments and return type. Use [Boolean](../../../../Types/DataTypes/Boolean.md) for the value type when composing the next expression.
 
+Call this only from an intentional configuration workflow. Ordinary translation code should use preconfigured mappings and check MapNum before relying on values.
+
 <small>Created 2026-07-15</small>

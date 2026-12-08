@@ -85,4 +85,6 @@ Because explicit counts are used, the comparison inspects only the prefix region
 
 Use distinguishable sample values for `ASubText`, `AText` when checking `StartsText`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Use this function when linguistic ignore-case prefix matching is intended. For ASCII protocol tokens requiring environment-independent semantics, consider an ordinal comparison and document the accepted character set.
+
 <small>Created 2026-07-15</small>

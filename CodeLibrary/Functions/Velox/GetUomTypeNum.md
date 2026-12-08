@@ -72,6 +72,6 @@ The source comparison chain contains separate `Type_Quantity_String` and `Type_U
 
 ### Additional AI Info
 
-For a worked use of `GetUomTypeNum` inside another operation, see the example for [Type_Tie_String](../../Constants/Velox/Type_Tie_String.md).
+Map the returned numeric key only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the uom type.
 
 <small>Created 2026-07-15</small>

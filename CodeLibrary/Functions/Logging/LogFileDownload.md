@@ -78,6 +78,6 @@ Later log-save errors are handled in the log subsystem and can create further Er
 
 ### Additional AI Info
 
-When choosing a companion entry for `LogFileDownload`, consider [LogFileEvent](LogFileEvent.md) — record a file read or write in the flow log.
+Record the actual filename for the operation being reported. A file-log entry records the script’s report of an event. Verify the file contents or the remote acknowledgement separately when the task asks what reached the receiver.
 
 <small>Created 2026-07-15</small>

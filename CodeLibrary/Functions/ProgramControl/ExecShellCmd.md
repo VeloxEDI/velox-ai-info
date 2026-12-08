@@ -78,6 +78,6 @@ This function is most predictable in interactive Designer use. A Velox service n
 
 ### Additional AI Info
 
-Use distinguishable sample values for `aCommand`, `aParams` when checking `ExecShellCmd`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
+A true result means Windows accepted the request. When the subsequent step depends on a finished output file, check completion and the file before consuming it.
 
 <small>Created 2026-07-15</small>

@@ -68,6 +68,6 @@ Reports whether two encoded date/time values are no more than `AMonths` complete
 
 ### Additional AI Info
 
-Use distinguishable sample values for `ANow`, `AThen` when checking `WithinPastMonths`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+Before using WithinPastMonths as an age filter, check two timestamps on opposite sides of the reference time and the exact limit in months. If the rule must reject future timestamps, express that direction explicitly.
 
 <small>Created 2026-07-15</small>

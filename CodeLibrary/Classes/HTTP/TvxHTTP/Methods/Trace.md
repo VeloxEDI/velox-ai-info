@@ -49,6 +49,6 @@ TRACE is safe/idempotent in protocol classification but is not an application he
 
 ### Additional AI Info
 
-Use `Http.Trace` with the `TvxHTTP` receiver illustrated here. The example accesses it through [Http](../../../../Variables/Helpers/Http.md).
+For an outbound Trace call, use the response on the same Http client before sending another request. Inspect the returned status before treating a parseable response body as a successful operation.
 
 <small>Created 2026-07-15</small>

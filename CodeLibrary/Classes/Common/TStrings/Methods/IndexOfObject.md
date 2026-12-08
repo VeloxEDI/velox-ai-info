@@ -62,4 +62,6 @@ Searching for nil returns the first entry with no associated object. A dangling 
 
 Resolve `IndexOfObject` on `TStrings` before selecting the arguments and return type. Use [Integer](../../../../Types/DataTypes/Integer.md) for the value type when composing the next expression.
 
+Keep associated objects alive independently when the list is non-owning.
+
 <small>Created 2026-07-15</small>

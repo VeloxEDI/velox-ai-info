@@ -66,4 +66,6 @@ When normalized into `VX_LOG_ITEM`, only the first 448 or 840 characters of `Des
 
 For a worked use of `LogInfo` inside another operation, see the example for [ScriptFieldName](ScriptFieldName.md).
 
+Use [`MessageInfo`](MessageInfo.md) when the requirement is an interactive foreground message or background system/Windows event. Use `LogInfo` when the information belongs in the action execution log.
+
 <small>Created 2026-07-15</small>

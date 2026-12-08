@@ -80,6 +80,6 @@ Overwrites from position zero, can extend and repositions the stream; never trun
 
 ### Additional AI Info
 
-For a worked use of `StringToStreamASCII` inside another operation, see the example for [StreamToHex](StreamToHex.md).
+When producing bytes, match the receiver’s encoding and byte-order-mark requirement. Use the resulting stream’s position and size when passing it to the next writer.
 
 <small>Created 2026-07-15</small>

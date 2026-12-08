@@ -37,6 +37,6 @@ To get the price after discount, use [Discounted](Discounted.md). The result is 
 
 ### Additional AI Info
 
-Use distinguishable sample values for `aValue`, `aDiscPC` when checking `DiscountAmount`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+For an 80.00 line at 15%, map 12.00 to the discount field. Use [Discounted](Discounted.md) for the reduced line amount of 68.00. Apply the destination’s rounding rule after choosing the correct value.
 
 <small>Created 2026-07-15</small>

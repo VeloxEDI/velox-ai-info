@@ -65,6 +65,6 @@ Only result-string allocation. The binary GUID is fixed and always valid, so no 
 
 ### Additional AI Info
 
-When choosing a companion entry for `EmptyGuidString`, consider [NoBraces](NoBraces.md) — removes the first and last character whenever a string begins with an opening brace, without validating a GUID or closing brace.
+Use this when a text field requires a brace-wrapped, all-zero GUID. It contains 38 characters. For a database field that requires SQL null, bind a null value separately.
 
 <small>Created 2026-07-15</small>

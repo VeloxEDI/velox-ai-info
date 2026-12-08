@@ -48,6 +48,6 @@ Lookups are side-effect-free because they use `FindValue`; missing paths are not
 
 ### Additional AI Info
 
-Resolve `GetChildString` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+Supply the child object name first and its property name second. Choose a String fallback for missing or null input. If the output must distinguish absence from a real value equal to the fallback, check presence and null state separately.
 
 <small>Created 2026-07-20</small>

@@ -72,6 +72,6 @@ The source first evaluates `aPartyType = Null`, then uses a `case` over the list
 
 ### Additional AI Info
 
-For a worked use of `GetPartyTypeCode` inside another operation, see the example for [Type_Agent](../../Constants/Velox/Type_Agent.md).
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the party type.
 
 <small>Created 2026-07-15</small>

@@ -87,4 +87,6 @@ It offers no cross-thread/process serialisation; callers must tolerate another a
 
 For a worked use of `ForceDirectories` inside another operation, see the example for [SaveStringToFile](SaveStringToFile.md).
 
+**Result** `True` when the complete directory exists at return; `False` when one of the required creations fails. An empty path raises instead of returning `False`.
+
 <small>Created 2026-07-15</small>

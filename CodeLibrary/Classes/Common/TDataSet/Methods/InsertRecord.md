@@ -49,4 +49,6 @@ The shared `AddRecord(..., False)` path resolves browse/modify state and events,
 
 Use `Data.InsertRecord` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md).
 
+Use only with a governed, stable field order.
+
 <small>Created 2026-07-15</small>

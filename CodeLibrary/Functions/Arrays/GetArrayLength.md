@@ -77,4 +77,6 @@ The function only reads array metadata. It does not allocate, copy, resize or in
 
 For a worked use of `GetArrayLength` inside another operation, see the example for [SetArrayLength](SetArrayLength.md).
 
+**Result** An `Integer` element count. An unallocated or zero-length dynamic array returns `0`. A static array returns its declared fixed size.
+
 <small>Created 2026-07-15</small>

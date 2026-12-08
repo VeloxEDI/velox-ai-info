@@ -85,4 +85,6 @@ None on success. Global locale separators are read only on the exception path.
 
 When choosing a companion entry for `RecodeHour`, consider [RecodeDateTime](RecodeDateTime.md) — replaces supplied date/time fields, resolving the DateUtils leave-as-is sentinel and raising on an invalid result.
 
+Use `IncHour` when the requirement is to move an instant by a fixed number of hours; use `RecodeHour` when the date and smaller fields must stay unchanged.
+
 <small>Created 2026-07-15</small>

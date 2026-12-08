@@ -88,4 +88,6 @@ It returns equal when the absolute difference is within that inclusive boundary,
 
 Use distinguishable sample values for `A`, `B` when checking `MoreThanValue`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
 
+Use this function when approximate numeric ordering is intentional. Use a finite-value check plus a direct comparison when IEEE exceptional values or exact ordering must be handled explicitly.
+
 <small>Created 2026-07-15</small>

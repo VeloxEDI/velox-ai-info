@@ -92,4 +92,6 @@ For success there is no side effect. For failure the procedure constructs and ra
 
 When choosing a companion entry for `OleCheck`, consider [GetActiveOleObject](GetActiveOleObject.md) — retrieves a running Windows Automation object from the Running Object Table by ProgID.
 
+Use this procedure immediately after the operation that produced the `HRESULT` so a failure cannot be confused with a later call. If a function already raises on failure, applying `OleCheck` again is unnecessary.
+
 <small>Created 2026-07-15</small>

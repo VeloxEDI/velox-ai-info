@@ -89,6 +89,6 @@ The caller's output variable is written on success. No persistent Velox state is
 
 ### Additional AI Info
 
-Pass writable script variables for `Value` (`Extended`) when calling `vxTryStrToFloat`. Branch on the returned Boolean before consuming the output.
+Use the Boolean result to decide whether to map the output variable. A valid zero and a failed conversion can require different destination values. Preserve the success flag until that decision is made.
 
 <small>Created 2026-07-15</small>

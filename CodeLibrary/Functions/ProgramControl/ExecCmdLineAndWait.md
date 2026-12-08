@@ -106,6 +106,6 @@ Because `lpApplicationName=nil`, the executable token must be unambiguous and qu
 
 ### Additional AI Info
 
-When choosing a companion entry for `ExecCmdLineAndWait`, consider [ExecCmdLine](ExecCmdLine.md) — starts a hidden Windows process from one CreateProcess command line and returns immediately with the creation result.
+Interpret the exit code using the child program’s documented convention. A result of 83569 can mean startup failed or the program returned that code. Check the expected output before reporting completion in that case.
 
 <small>Created 2026-07-15</small>

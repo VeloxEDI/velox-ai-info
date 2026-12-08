@@ -49,4 +49,6 @@ When called, client-dataset `Post` commits the current record buffer and runs da
 
 Use `View.Post` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
 
+Assign/clear the intended fields before posting an inserted record.
+
 <small>Created 2026-07-15</small>

@@ -83,4 +83,6 @@ Mutates `S.Position`; it does not change the stream's content or ownership.
 
 For a worked use of `StreamToHex` inside another operation, see the example for [StringToStream](StringToStream.md).
 
+**Result** A string of `Size * 2` uppercase hexadecimal characters. An empty stream returns an empty string.
+
 <small>Created 2026-07-15</small>

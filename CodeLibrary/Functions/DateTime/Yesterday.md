@@ -69,4 +69,6 @@ On Windows, `Date` reads the host's local system date and encodes it at midnight
 
 When choosing a companion entry for `Yesterday`, consider [Today](Today.md) — returns the Windows host's current local calendar date at midnight.
 
+Use `Today` for the current host-local date, or `DateUTC - 1` when the intended boundary is the host's current UTC calendar date rather than its local date.
+
 <small>Created 2026-07-15</small>

@@ -77,4 +77,6 @@ None outside result assignment and exception allocation.
 
 For a worked use of `StringToGUID` inside another operation, see the example for [GUIDToString](GUIDToString.md).
 
+**Result** The binary `TGUID` value represented by `S`.
+
 <small>Created 2026-07-15</small>

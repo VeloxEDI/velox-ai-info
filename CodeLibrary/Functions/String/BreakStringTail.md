@@ -64,6 +64,6 @@ Use [`BreakString`](BreakString.md) when the no-match input should be returned t
 
 ### Additional AI Info
 
-Pass writable script variables for `Head` (`string`), `Tail` (`string`) when calling `BreakStringTail`. Read their values after the call when mapping the result.
+An unmatched input belongs to Tail. Use that behaviour when the prefix is optional and the remaining text is required. For the opposite assignment, see [BreakString](BreakString.md).
 
 <small>Created 2026-07-15</small>

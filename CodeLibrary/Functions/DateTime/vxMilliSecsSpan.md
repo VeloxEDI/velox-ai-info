@@ -79,4 +79,6 @@ No Velox exception handling surrounds decoding.
 
 Use distinguishable sample values for `ANow`, `AThen` when checking `vxMilliSecsSpan`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `millisecondsOfDay(AThen) - millisecondsOfDay(ANow)` as an `Int64`. The practical result range for valid times is `-86,399,999..86,399,999`.
+
 <small>Created 2026-07-15</small>

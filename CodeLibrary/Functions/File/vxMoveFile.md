@@ -103,4 +103,6 @@ Can rename, replace, copy/delete or schedule a reboot-time move. There is no tra
 
 Use distinguishable sample values for `aSourceFile`, `aDestFile` when checking `vxMoveFile`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Choose flags explicitly, check the Boolean, and verify source/destination state after cross-volume or failure outcomes. Avoid delayed reboot from scripts unless it is an approved privileged operational design.
+
 <small>Created 2026-07-15</small>

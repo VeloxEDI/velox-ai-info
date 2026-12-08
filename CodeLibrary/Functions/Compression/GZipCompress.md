@@ -81,4 +81,6 @@ No external side effect. The function allocates result and zlib working memory.
 
 When choosing a companion entry for `GZipCompress`, consider [GZipCompressString](GZipCompressString.md) — gZipCompressString encodes a Velox Unicode string as UTF-16LE and returns gzip-compressed bytes.
 
+Use `GZipCompress` to convert a `TBytes` value into a new gzip-compressed byte array. It works with bytes, not text; encode text deliberately before compression and preserve the corresponding decoding contract for the receiver.
+
 <small>Created 2026-07-15</small>

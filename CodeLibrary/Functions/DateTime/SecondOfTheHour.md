@@ -71,6 +71,6 @@ Use `SecondOf` when only the 0-59 second component is required.
 
 ### Additional AI Info
 
-Before mapping `SecondOfTheHour`, establish which period the receiver counts from. Compare [SecondOf](SecondOf.md) with this entry using a timestamp just after a hour boundary and one later in the same period.
+Use the second offset within the hour when populating this field. The first second of the hour is zero. To distinguish that offset from the clock component, check a timestamp partway through the hour.
 
 <small>Created 2026-07-15</small>

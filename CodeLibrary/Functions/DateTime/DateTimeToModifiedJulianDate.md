@@ -74,4 +74,6 @@ Valid Velox dates do not raise. Conversion errors are raised unchanged to the sc
 
 When choosing a companion entry for `DateTimeToModifiedJulianDate`, consider [DateTimeToJulianDate](DateTimeToJulianDate.md) — converts a TDateTime value to a Julian date whose day boundary is noon.
 
+**Result** A `Double` equal to `DateTimeToJulianDate(AValue) - 2400000.5`. MJD `0.0` corresponds to midnight at the start of 17 November 1858.
+
 <small>Created 2026-07-15</small>

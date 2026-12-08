@@ -123,6 +123,6 @@ Branch only on categories your script can handle meaningfully. For unexpected ca
 
 ### Additional AI Info
 
-For a worked use of `ExceptionType` inside another operation, see the example for [OleCheck](../COM/OleCheck.md).
+Read the category inside the exception handler. Use [ExceptionParam](ExceptionParam.md) for the associated detail and [ExceptionToString](ExceptionToString.md) for a message that can go in the log.
 
 <small>Created 2026-07-15</small>

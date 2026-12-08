@@ -68,6 +68,6 @@ The caller's existing cursor/schema/edit state is destroyed before connection lo
 
 ### Additional AI Info
 
-When choosing a companion entry for `GetDataSetFromSource`, consider [GetDataFromSource](GetDataFromSource.md) — opens SQL into a client dataset using the primary source database connection.
+Trace this read to the selected source connection. Before reading a field, distinguish a query that failed to open from an active dataset with zero matching rows. Check the log for the former and the selection criteria for the latter.
 
 <small>Created 2026-07-15</small>

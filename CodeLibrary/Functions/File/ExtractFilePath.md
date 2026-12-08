@@ -82,4 +82,6 @@ Parsing is lexical and does not require a real path.
 
 For a worked use of `ExtractFilePath` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
 
+**Result** The prefix through the final backslash or drive colon on the current Windows build, or an empty string when neither occurs.
+
 <small>Created 2026-07-15</small>

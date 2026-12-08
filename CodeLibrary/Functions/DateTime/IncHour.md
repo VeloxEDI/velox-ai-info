@@ -77,4 +77,6 @@ Use this routine when the required rule is an encoded fixed hour offset. For a b
 
 When choosing a companion entry for `IncHour`, consider [IncMinute](IncMinute.md) — adds a signed count of whole minutes to a `TDateTime` through DateUtils timestamp arithmetic.
 
+Use this routine when the required rule is an encoded fixed hour offset. For a business rule expressed in local civil time, establish the timezone and daylight-saving policy outside this routine.
+
 <small>Created 2026-07-15</small>

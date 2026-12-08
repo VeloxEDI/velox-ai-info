@@ -54,4 +54,6 @@ If an owned object's destructor raises, the list is already empty and storage re
 
 Generate `TStrings.Clear` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Clear` on `TIdMIMEBoundary`, `TIdMessage`. Use the receiver’s declaration to choose the call.
 
+Treat all current indexes and entry aliases as invalid after a successful clear.
+
 <small>Created 2026-07-15</small>

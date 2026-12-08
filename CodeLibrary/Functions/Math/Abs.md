@@ -69,4 +69,6 @@ The operation is pure and normally does not raise for finite values, infinities 
 
 When choosing a companion entry for `Abs`, consider [Sqrt](Sqrt.md) — returns the principal square root of an Extended floating-point value.
 
+**Result** The same floating-point magnitude as `E`, with the sign cleared. The return type remains `Extended`; this entry does not return an integer and does not round the value.
+
 <small>Created 2026-07-15</small>

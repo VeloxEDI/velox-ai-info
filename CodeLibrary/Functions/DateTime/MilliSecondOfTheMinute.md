@@ -75,6 +75,6 @@ This function is suitable for sorting, bucketing or formatting by encoded minute
 
 ### Additional AI Info
 
-Before mapping `MilliSecondOfTheMinute`, establish which period the receiver counts from. Compare [MilliSecondOf](MilliSecondOf.md) with this entry using a timestamp just after a minute boundary and one later in the same period.
+Use the millisecond offset within the minute when populating this field. The first millisecond of the minute is zero. To distinguish that offset from the clock component, check a timestamp partway through the minute.
 
 <small>Created 2026-07-15</small>

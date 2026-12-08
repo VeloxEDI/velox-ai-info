@@ -72,6 +72,6 @@ This function is useful for daily bucketing or comparisons after the caller has 
 
 ### Additional AI Info
 
-Before mapping `MinuteOfTheDay`, establish which period the receiver counts from. Compare [MinuteOf](MinuteOf.md) with this entry using a timestamp just after a day boundary and one later in the same period.
+Use the minute offset within the day when populating this field. The first minute of the day is zero. To distinguish that offset from the clock component, check a timestamp partway through the day.
 
 <small>Created 2026-07-15</small>

@@ -37,6 +37,6 @@ Subtract the returned price from the original total to find the tax component. I
 
 ### Additional AI Info
 
-Use distinguishable sample values for `aValue`, `aTaxRate` when checking `TaxExclusive`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
+When 92.00 already includes 15% tax, this call gives the net amount of 80.00. Subtract that result from the inclusive amount for the tax field. A rate of −100% makes the net calculation undefined.
 
 <small>Created 2026-07-15</small>

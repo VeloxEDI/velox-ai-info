@@ -79,4 +79,6 @@ Velox exits with an empty result when `Input = ''`.
 
 When choosing a companion entry for `SHA1HashHex`, consider [SHA1Hash](SHA1Hash.md) — returns a Base64-encoded SHA-1 digest of non-empty UTF-8 text.
 
+**Result** For non-empty input, 40 lowercase hexadecimal characters using `0-9` and `a-f`. Empty input returns `''`, not the standard SHA-1 text for an empty byte sequence.
+
 <small>Created 2026-07-15</small>

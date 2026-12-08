@@ -93,4 +93,6 @@ None in the body. Argument expressions can have side effects before entry.
 
 Use distinguishable sample values for `aValue1`, `aValue2` when checking `IfBlank`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Choose this function only when "blank" means exactly zero characters. Use [`CoalesceEmpty`](CoalesceEmpty.md) when spaces and other trimmed whitespace should also count as absent.
+
 <small>Created 2026-07-15</small>

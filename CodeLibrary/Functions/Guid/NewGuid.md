@@ -97,6 +97,6 @@ Calls Windows UUID-generation services and writes the function result record. No
 
 ### Additional AI Info
 
-When choosing a companion entry for `NewGuid`, consider [EmptyGuid](EmptyGuid.md) — returns the all-zero GUID_NULL value as a TGuid record.
+Use this for a typed GUID value. When the destination expects text with no braces, use [NewGuidStringNoBraces](NewGuidStringNoBraces.md).
 
 <small>Created 2026-07-15</small>

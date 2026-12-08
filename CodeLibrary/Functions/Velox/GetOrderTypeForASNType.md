@@ -73,4 +73,6 @@ It returns the literal `Type_SalesOrder_String` or `Type_PurchaseOrder_String` v
 
 When choosing a companion entry for `GetOrderTypeForASNType`, consider [VarIsNull](../Variant/VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
 
+Test [`VarIsNull`](../Variant/VarIsNull.md) before treating the result as a valid order type.
+
 <small>Created 2026-07-15</small>

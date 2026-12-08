@@ -66,6 +66,6 @@ With transactions enabled, it obtains SQLDATA and calls `VxRollbackTran`, which 
 
 ### Additional AI Info
 
-Use `Con.RollbackTran` with the `TvxDBCon` receiver illustrated here. The example obtains `Con` from [DBCon](../../../../Variables/Modules/DBCon.md).
+Identify the exact DB Connection on which the work started before using RollbackTran. For a persistence check, read the business key independently after transaction completion. The state of an in-memory dataset alone cannot establish that outcome.
 
 <small>Created 2026-07-15</small>

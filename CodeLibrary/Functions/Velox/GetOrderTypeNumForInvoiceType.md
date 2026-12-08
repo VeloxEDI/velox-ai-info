@@ -75,4 +75,6 @@ It returns the integer `Type_SalesOrder` or `Type_PurchaseOrder` constant. The f
 
 When choosing a companion entry for `GetOrderTypeNumForInvoiceType`, consider [VarIsNull](../Variant/VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
 
+Test [`VarIsNull`](../Variant/VarIsNull.md) before treating the result as a valid order type.
+
 <small>Created 2026-07-15</small>

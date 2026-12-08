@@ -78,4 +78,6 @@ Ordinary out-of-range `Word` fields return `False` rather than raising.
 
 Use distinguishable sample values for `AYear`, `AWeekOfYear`, `ADayOfWeek` when checking `IsValidDateWeek`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `True` when the year is supported, the week is 1 through that year's ISO week count, and the weekday is 1 through 7.
+
 <small>Created 2026-07-15</small>

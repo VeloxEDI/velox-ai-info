@@ -66,6 +66,6 @@ Fixed-type conversion can allocate temporary string/interface data, and replacin
 
 ### Additional AI Info
 
-Pass writable script variables for `S` (`Variant`) when calling `VarArraySet`. Read their values after the call when mapping the result.
+Keep the array in writable storage and supply the intended index. Read the same cell with [VarArrayGet](VarArrayGet.md) to check the change. A copy of the cell value obtained earlier still represents the earlier read.
 
 <small>Created 2026-07-15</small>

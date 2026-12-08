@@ -73,4 +73,6 @@ Treat `FileName` as security-sensitive input. The method can read any path visib
 
 Generate `TIdAttachment.LoadFromFile` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `LoadFromFile` on `TBlobField`, `TIdMessage`. Use the receiver’s declaration to choose the call.
 
+Treat `FileName` as security-sensitive input. The method can read any path visible to the Velox service identity; validate it against an approved root before a technical user, configuration value or external record can influence it.
+
 <small>Created 2026-07-15</small>

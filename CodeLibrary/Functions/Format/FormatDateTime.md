@@ -95,4 +95,6 @@ For the difference between locale-sensitive separators and quoted literals, see 
 
 When choosing a companion entry for `FormatDateTime`, consider [FormatDateTime](../DateTime/FormatDateTime.md) — formatDateTime formats a TDateTime with Velox format tokens using a fresh snapshot of the Windows system-default locale.
 
+**Result** Formatted text. Exact names, AM/PM text and unquoted `/` or `:` separators can vary with the Velox host's Windows system-default locale.
+
 <small>Created 2026-07-15</small>

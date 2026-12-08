@@ -60,4 +60,6 @@ end;
 
 When choosing a companion entry for `SQLString`, consider [SafeSQL](SafeSQL.md) — builds a single-quoted SQL text literal after deleting NUL characters and doubling apostrophes.
 
+Use database parameters whenever possible. This helper returns text, not a typed parameter, and cannot provide a universal SQL-injection boundary across dialects and connection settings.
+
 <small>Created 2026-07-15</small>

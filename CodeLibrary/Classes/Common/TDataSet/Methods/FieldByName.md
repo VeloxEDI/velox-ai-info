@@ -59,4 +59,6 @@ The method calls [`FindField`](FindField.md) and raises `EDatabaseError` with th
 
 Use `Data.FieldByName` with the `TDataSet` receiver illustrated here. The example obtains `Data` from [DATA1](../../../../Variables/Data/DATA1.md). The Code Library also has `FieldByName` on `TFields`. Use the receiver’s declaration to choose the call.
 
+Use when absence is a configuration/schema error that should stop the flow.
+
 <small>Created 2026-07-15</small>

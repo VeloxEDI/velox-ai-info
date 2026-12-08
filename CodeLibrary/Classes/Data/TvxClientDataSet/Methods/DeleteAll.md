@@ -54,4 +54,6 @@ Normal non-edit Velox datasets already have LogChanges disabled. Host edit-mode/
 
 Use `DATA1.DeleteAll` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md).
 
+Use only when the entire in-memory packet is disposable. If each deletion needs business validation/audit/event handling, iterate stable keys under an explicitly designed lifecycle instead.
+
 <small>Created 2026-07-15</small>

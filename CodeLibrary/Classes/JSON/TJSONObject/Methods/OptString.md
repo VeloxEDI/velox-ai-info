@@ -49,6 +49,6 @@ Use `FindValue` plus `ValueType` when the caller requires an actual JSON String 
 
 ### Additional AI Info
 
-Resolve `OptString` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+Look up the property on the current object. Choose a String fallback for missing or null input. If the output must distinguish absence from a real value equal to the fallback, check presence and null state separately.
 
 <small>Created 2026-07-20</small>

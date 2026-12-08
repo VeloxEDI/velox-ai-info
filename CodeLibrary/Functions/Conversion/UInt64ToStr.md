@@ -77,4 +77,6 @@ That dialect name does not change the `UInt64` terminal.
 
 When choosing a companion entry for `UInt64ToStr`, consider [UIntToStr](UIntToStr.md) — formats the script's unsigned integer value as locale-independent decimal text.
 
+Use this explicit name when the 64-bit width is important to the reader. The result is suitable for stable numeric interchange, provided the receiving system also supports the full unsigned range.
+
 <small>Created 2026-07-15</small>

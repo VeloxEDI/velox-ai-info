@@ -82,4 +82,6 @@ Opens and reads the file and allocates output memory. It performs no destination
 
 When choosing a companion entry for `ZLibCompressFile`, consider [ZLibCompress](ZLibCompress.md) — zLibCompress compresses a byte array into a zlib-wrapped deflate stream at Velox's default level.
 
+Use an allow-listed stable input path. If a physical compressed artefact is needed, store the returned bytes separately and use a temporary-file/atomic-move policy appropriate to the flow.
+
 <small>Created 2026-07-15</small>

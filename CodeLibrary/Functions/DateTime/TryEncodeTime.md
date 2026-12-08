@@ -76,6 +76,6 @@ Writes `Time` on success only. No I/O or shared state.
 
 ### Additional AI Info
 
-Branch on the Boolean from `TryEncodeTime` before using the output variable. Compare the failure contract with [EncodeTime](EncodeTime.md) when choosing how invalid input should be handled.
+Use the Boolean to decide whether the date or time output is usable. Route an invalid component combination separately from a successfully encoded timestamp. Test at least one combination that is invalid for the chosen calendar convention.
 
 <small>Created 2026-07-15</small>

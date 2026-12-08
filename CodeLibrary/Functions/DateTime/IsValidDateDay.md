@@ -76,4 +76,6 @@ Ordinary out-of-range `Word` fields return `False` rather than raising.
 
 Use distinguishable sample values for `AYear`, `ADayOfYear` when checking `IsValidDateDay`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `True` for ordinal days 1–365 in a common year or 1–366 in a leap year, provided the year is 1–9999.
+
 <small>Created 2026-07-15</small>

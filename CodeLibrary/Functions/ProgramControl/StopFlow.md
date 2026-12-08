@@ -46,4 +46,6 @@ Use [`CancelExecution`](CancelExecution.md) when only the map should stop. If th
 
 When choosing a companion entry for `StopFlow`, consider [StopAction](StopAction.md) — cancels every view in the current map and marks the enclosing flow log cancelled after the script returns.
 
+Use [`CancelExecution`](CancelExecution.md) when only the map should stop. If the Flow must report a processing error, use [`LogError`](../Logging/LogError.md) and exit.
+
 <small>Created 2026-07-15</small>

@@ -45,6 +45,6 @@ The method does not enforce a JSON integer node: a numeric String can succeed, w
 
 ### Additional AI Info
 
-Resolve `GetChildInteger` on `TJSONObject` before selecting the arguments and return type. [Json](../../../../Variables/Helpers/Json.md) supplies a `TJSONObject` in its documented event context.
+Supply the child object name first and its property name second. Choose a Integer fallback for missing or null input. If the output must distinguish absence from a real value equal to the fallback, check presence and null state separately.
 
 <small>Created 2026-07-20</small>

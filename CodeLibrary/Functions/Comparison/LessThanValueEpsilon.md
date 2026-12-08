@@ -83,4 +83,6 @@ Velox performs its inclusive `SameValue` test before evaluating `A < B`.
 
 Use distinguishable sample values for `A`, `B` when checking `LessThanValueEpsilon`. They share the `Extended` type, so a successful compile alone cannot detect reversed arguments.
 
+Validate epsilon when it comes from configuration and document its unit. If the rule is "less than after rounding to N decimal places", perform that domain rounding explicitly; an absolute binary floating band is not the same rule.
+
 <small>Created 2026-07-15</small>

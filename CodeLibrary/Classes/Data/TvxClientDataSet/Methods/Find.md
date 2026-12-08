@@ -56,4 +56,6 @@ Locate enters browse mode, can post a pending edit, checks/fetches provider EOF,
 
 Use `DATA1.Find` with the `TvxClientDataSet` receiver illustrated here. The example accesses it through [DATA1](../../../../Variables/Data/DATA1.md). The Code Library also has `Find` on `TStringList`. Use the receiver’s declaration to choose the call.
 
+Use a unique single field where possible and verify the returned record when uniqueness matters. For composite keys, use a different API/workflow that accepts a Variant array or an unambiguous precomputed key.
+
 <small>Created 2026-07-15</small>

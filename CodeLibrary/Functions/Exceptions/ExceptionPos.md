@@ -94,4 +94,6 @@ The value is tied to one executor's current control-flow state; it provides no s
 
 When binding `ExceptionPos` to a destination, preserve its `Cardinal` type until the final assignment. Check the destination field’s type before introducing a conversion.
 
+Use the Velox compilation or runtime log when you need an actionable source location. Log `ExceptionType` and the formatted exception text for script-level diagnostics; treat `ExceptionPos` as an diagnostic value only.
+
 <small>Created 2026-07-15</small>

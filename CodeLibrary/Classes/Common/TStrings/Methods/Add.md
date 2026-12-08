@@ -60,4 +60,6 @@ Concrete descendants can override `Add`; `TStringList` does so to honour `Sorted
 
 Resolve `Add` on `TStrings` before selecting the arguments and return type. The Code Library also has `Add` on `TIdEMailAddressList`, `TIdMessageParts`. Use the receiver’s declaration to choose the call.
 
+Use the returned index instead of assuming append position.
+
 <small>Created 2026-07-15</small>

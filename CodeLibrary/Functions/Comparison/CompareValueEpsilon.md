@@ -86,4 +86,6 @@ An epsilon should express a real domain allowance, not merely hide floating-poin
 
 For a worked use of `CompareValueEpsilon` inside another operation, see the example for [Same](../../Constants/Enumeration/Same.md).
 
+**Result** `-1` for less than, `0` for within tolerance and `1` for the remaining greater/unordered path. The zero boundary is inclusive: `Abs(A - B) = Epsilon` returns `0` for ordinary finite values.
+
 <small>Created 2026-07-15</small>

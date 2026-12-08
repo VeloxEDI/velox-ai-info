@@ -80,4 +80,6 @@ Ordinary out-of-range `Word` fields return `False` rather than raising.
 
 Use distinguishable sample values for `AYear`, `AMonth`, `ADay` when checking `IsValidDate`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
 
+Use the matching encoder only after a `True` result; validation does not create a `TDateTime`.
+
 <small>Created 2026-07-15</small>

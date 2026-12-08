@@ -80,4 +80,6 @@ Follow this filter with the conversion function and explicit `TFormatSettings`/d
 
 When choosing a companion entry for `IsNumber`, consider [IsInteger](IsInteger.md) — checks that non-empty text consists only of ASCII decimal digits.
 
+**Result** `False` for an empty string, an unrecognised inspected character, a second period or a sign after the first position. Otherwise `True`.
+
 <small>Created 2026-07-15</small>

@@ -80,4 +80,6 @@ Validate the intended combined date in advance when month input is user-controll
 
 When choosing a companion entry for `RecodeMonth`, consider [IncMonth](IncMonth.md) — moves a `TDateTime` by a signed number of calendar months, clamping the day when necessary and preserving its time.
 
+Validate the intended combined date in advance when month input is user-controlled. Use `IncMonth` when end-of-month clamping is wanted.
+
 <small>Created 2026-07-15</small>

@@ -87,4 +87,6 @@ The named file-system entry can be permanently removed. Open handles, directory 
 
 When choosing a companion entry for `DeleteFile`, consider [FileExists](FileExists.md) — use FileExists to make a simple decision based on whether a path currently identifies a file, such as choosing whether to process an optional inbound file.
 
+**Result** `True` when the operating-system delete succeeds; otherwise `False`. A missing file returns `False`.
+
 <small>Created 2026-07-15</small>

@@ -131,4 +131,6 @@ Advances/reads source, mutates destination and allocates codec/GDI resources. Do
 
 Pass writable script variables for `aNewImageStream` (`TStream`) when calling `ResizeImageStreamToStream`. Branch on the returned Boolean before consuming the output.
 
+**Result** `False` for nil/zero-size source, nil destination or unrecognized JPEG/PNG signature. `True` after destination save. Decode/resize/encode/write errors raise.
+
 <small>Created 2026-07-15</small>

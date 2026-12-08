@@ -65,4 +65,6 @@ Lookup itself does not navigate, edit, post or apply data. Subsequent access ope
 
 Resolve `FieldByName` on `TFields` before selecting the arguments and return type. Use the example’s receiver and setup when adapting this member to a different event.
 
+Use `FindField` instead when the field is optional and nil is an expected branch. Do not catch a `FieldByName` error merely to implement optional lookup.
+
 <small>Created 2026-07-15</small>

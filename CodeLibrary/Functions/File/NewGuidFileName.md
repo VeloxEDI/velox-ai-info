@@ -78,4 +78,6 @@ No file-system change. A GUID request is made to the operating system.
 
 For a worked use of `NewGuidFileName` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
 
+**Result** Normally a 36-character string containing 32 uppercase hexadecimal digits and four hyphens in `8-4-4-4-12` grouping.
+
 <small>Created 2026-07-15</small>

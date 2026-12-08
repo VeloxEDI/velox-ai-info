@@ -98,6 +98,6 @@ Lookup and interface negotiation are synchronous and have no timeout or retry.
 
 ### Additional AI Info
 
-When choosing a companion entry for `GetActiveOleObject`, consider [CreateOleObject](CreateOleObject.md) — creates a registered Windows Automation object by ProgID and returns its IDispatch interface.
+Use the application’s ProgID when the script must attach to a running instance. Handle the case where the application has no registered active instance. Use [CreateOleObject](CreateOleObject.md) if the task permits creating an object.
 
 <small>Created 2026-07-15</small>

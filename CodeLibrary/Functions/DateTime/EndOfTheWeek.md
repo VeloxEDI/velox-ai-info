@@ -72,6 +72,6 @@ The terminal truncates `AValue` to its date, subtracts `DayOfTheWeek(AValue) - 1
 
 ### Additional AI Info
 
-For a date-range filter, compare `EndOfTheWeek` with [StartOfTheWeek](StartOfTheWeek.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+For an inclusive week filter, use the final timestamp returned here. If the database uses an exclusive upper bound, use the start of the next week instead. Check a record exactly at that next boundary.
 
 <small>Created 2026-07-15</small>

@@ -69,4 +69,6 @@ No exception path for any `Word` input.
 
 When choosing a companion entry for `DaysInAYear`, consider [DaysInYear](DaysInYear.md) — returns the number of days in the calendar year containing a TDateTime value.
 
+**Result** `366` when `AYear` is divisible by 400 or divisible by 4 but not 100; otherwise `365`.
+
 <small>Created 2026-07-15</small>

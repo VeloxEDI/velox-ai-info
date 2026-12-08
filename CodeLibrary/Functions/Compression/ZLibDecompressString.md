@@ -74,4 +74,6 @@ Prefer [`ZLibDecompress`](ZLibDecompress.md) when the protocol specifies an enco
 
 When choosing a companion entry for `ZLibDecompressString`, consider [ZLibDecompress](ZLibDecompress.md) — expands a zlib-wrapped byte array into its original bytes.
 
+Prefer [`ZLibDecompress`](ZLibDecompress.md) when the protocol specifies an encoding such as UTF-8. Decode the returned bytes using that encoding instead of assuming the UTF-16LE format used by this function.
+
 <small>Created 2026-07-15</small>

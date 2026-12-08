@@ -47,4 +47,6 @@ Field order is configured/generated metadata and can be changed through `TField.
 
 Use `View.FieldByIndex` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). The Code Library also has `FieldByIndex` on `TvxClientDataSet`. Use the receiver’s declaration to choose the call.
 
+Use index access only when the exact DataView field order is part of the governed configuration.
+
 <small>Created 2026-07-15</small>

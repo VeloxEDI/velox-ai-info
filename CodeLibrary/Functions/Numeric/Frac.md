@@ -71,4 +71,6 @@ This is a one-line Velox wrapper over `System.Frac`.
 
 When choosing a companion entry for `Frac`, consider [Int](../Math/Int.md) — returns the integer part of an Extended value by rounding toward zero while retaining a floating-point result.
 
+**Result** The signed fractional component in the interval `(-1, 1)` for ordinary finite input.
+
 <small>Created 2026-07-15</small>

@@ -55,6 +55,6 @@ Empty output depends on context and format. The child array compact form is `[]`
 
 ### Additional AI Info
 
-Resolve `AddArray` on `TJSONText` before selecting the arguments and return type. The Code Library also has `AddArray` on `TJSONArray`. Use the receiver’s declaration to choose the call.
+Identify the document or array receiving the new value before calling this member. Populate the returned child while its parent is still available. Keep its lifetime with the parent.
 
 <small>Created 2026-07-15</small>

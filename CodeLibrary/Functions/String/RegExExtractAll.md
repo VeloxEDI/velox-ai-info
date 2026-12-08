@@ -76,6 +76,6 @@ Pathological expressions can consume excessive CPU or memory; do not apply untru
 
 ### Additional AI Info
 
-Pass writable script variables for `aStrings` (`TStringArray`) when calling `RegExExtractAll`. Branch on the returned Boolean before consuming the output.
+Use this for the first match and its capture groups. When the requirement is one output row for every occurrence in the input, check the iteration separately. Capture-group count and occurrence count can differ.
 
 <small>Created 2026-07-15</small>

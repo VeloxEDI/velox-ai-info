@@ -93,4 +93,6 @@ None in the function. Argument expressions may have their own side effects befor
 
 Use distinguishable sample values for `s1`, `s2` when checking `CoalesceString`. They share the `string` type, so a successful compile alone cannot detect reversed arguments.
 
+Use [`CoalesceEmpty`](CoalesceEmpty.md) when whitespace-only strings should select the fallback. Use [`IfNull`](IfNull.md) or an explicit Variant predicate when the input can genuinely be Null and its type must be retained.
+
 <small>Created 2026-07-15</small>

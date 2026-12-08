@@ -69,4 +69,6 @@ recoder decodes all fields, substitutes day 20 and re-encodes the complete value
 
 When choosing a companion entry for `Get20thOfMonth`, consider [Get20thOfNextMonth](Get20thOfNextMonth.md) — moves a TDateTime one calendar month forward, selects day 20 and preserves its time of day.
 
+**Result** The 20th day of `aNow`'s calendar month with the original hour, minute, second and millisecond.
+
 <small>Created 2026-07-15</small>

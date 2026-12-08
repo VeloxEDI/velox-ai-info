@@ -79,6 +79,6 @@ Interpret the result as “not openable with this exact mode.” Handle the real
 
 ### Additional AI Info
 
-When choosing a companion entry for `FileLocked`, consider [WaitForFileLockRelease](WaitForFileLockRelease.md) — polls Velox's read/write lock probe once per second for the requested interval, then returns the final probe result.
+A true result means the read/write probe could not open the path. A missing file or denied write access can produce the same result as a busy file. Check the path before retrying.
 
 <small>Created 2026-07-15</small>

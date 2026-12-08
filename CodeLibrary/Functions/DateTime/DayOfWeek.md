@@ -67,6 +67,6 @@ The numbering is fixed by the function and does not follow a locale's configured
 
 ### Additional AI Info
 
-When choosing a companion entry for `DayOfWeek`, consider [DayOfTheWeek](DayOfTheWeek.md) — returns the ISO weekday number for a TDateTime value, with Monday 1 and Sunday 7.
+For 7 December 2026, a Monday, this function returns 2. Use [DayOfTheWeek](DayOfTheWeek.md) if the destination expects ISO Monday = 1. Check Sunday as well before using the result to select a scheduled day.
 
 <small>Created 2026-07-15</small>

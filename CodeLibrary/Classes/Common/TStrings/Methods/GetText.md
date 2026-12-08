@@ -57,4 +57,6 @@ Embedded null characters also terminate PChar consumers before the managed text'
 
 Resolve `GetText` on `TStrings` before selecting the arguments and return type. Use [PChar](../../../../Types/DataTypes/PChar.md) for the value type when composing the next expression.
 
+Prefer [`Text`](../Properties/Text.md), which returns a managed String and requires no manual deallocation.
+
 <small>Created 2026-07-15</small>

@@ -48,4 +48,6 @@ It does not rerun the query or change sorting/filter rules.
 
 Use `View.Prior` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
 
+Use a stable key rather than repeated relative movement when exact restoration matters.
+
 <small>Created 2026-07-15</small>

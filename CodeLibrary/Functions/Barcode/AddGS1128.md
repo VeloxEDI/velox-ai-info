@@ -76,4 +76,6 @@ Velox does not deliberately raise, catch, log or translate an error.
 
 For a worked use of `AddGS1128` inside another operation, see the example for [StartGS1128C](StartGS1128C.md).
 
+**Result** The exact concatenation `aApplicationIdentifier + aValue`. If both arguments are empty, the result is an empty string. If one is empty, the other is returned unchanged by value.
+
 <small>Created 2026-07-15</small>

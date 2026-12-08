@@ -72,4 +72,6 @@ terminal handles the complete signed range, including the minimum `Int64` value.
 
 For a worked use of `IntToStr` inside another operation, see the example for [I1220](../../Constants/Velox/I1220.md).
 
+Use this function for stable machine-readable decimal integer text. If the receiving field requires padding or a sign for positive values, apply that separate format contract explicitly rather than expecting `IntToStr` to do it.
+
 <small>Created 2026-07-15</small>

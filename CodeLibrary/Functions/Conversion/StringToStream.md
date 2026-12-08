@@ -86,6 +86,6 @@ Overwrites bytes from position zero, can extend the stream and changes position.
 
 ### Additional AI Info
 
-Check a normal input and this documented boundary before mapping the result of `StringToStream`. Invalid UTF-16 surrogate input follows the current Windows UTF-8 encoder's permissive conversion path; this function is not a Unicode-validity test.
+When producing bytes, match the receiver’s encoding and byte-order-mark requirement. Use the resulting stream’s position and size when passing it to the next writer.
 
 <small>Created 2026-07-15</small>

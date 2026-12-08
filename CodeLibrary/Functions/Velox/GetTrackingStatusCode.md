@@ -64,6 +64,6 @@ A recognized branch returns its fixed counterpart; the fallback returns `Null`.
 
 ### Additional AI Info
 
-For a worked use of `GetTrackingStatusCode` inside another operation, see the example for [Tracking_Updated](../../Constants/Velox/Tracking_Updated.md).
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the tracking status.
 
 <small>Created 2026-07-15</small>

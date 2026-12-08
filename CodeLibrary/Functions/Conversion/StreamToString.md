@@ -84,6 +84,6 @@ Mutates `M.Position`; no stream bytes or ownership change.
 
 ### Additional AI Info
 
-When choosing a companion entry for `StreamToString`, consider [StreamToStringUTF8](StreamToStringUTF8.md) — reads an entire stream from the beginning and decodes it explicitly as UTF-8.
+Identify the input encoding and the portion of the stream this call reads. Check the first decoded character when the input can start with a byte-order mark. Use the corresponding explicit encoding entry when the sender specifies one.
 
 <small>Created 2026-07-15</small>

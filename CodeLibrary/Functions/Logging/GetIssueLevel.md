@@ -90,4 +90,6 @@ Avoid repeated calls for the same issue inside high-volume row loops when the re
 
 For a worked use of `GetIssueLevel` inside another operation, see the example for [I1000](../../Constants/Velox/I1000.md).
 
+**Result** The row's `Status` value as an `integer`. When the query returns no row, the result remains the initial value `6`.
+
 <small>Created 2026-07-15</small>

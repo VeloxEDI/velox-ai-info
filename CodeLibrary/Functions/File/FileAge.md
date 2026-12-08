@@ -86,6 +86,6 @@ No persistent change. The function performs file-system metadata queries and wri
 
 ### Additional AI Info
 
-Pass writable script variables for `FileDateTime` (`TDateTime`) when calling `FileAge`. Branch on the returned Boolean before consuming the output.
+Read the returned local last-write timestamp only on success. For a missing file, route the failed lookup separately so an old output variable cannot be mistaken for the file’s timestamp.
 
 <small>Created 2026-07-15</small>

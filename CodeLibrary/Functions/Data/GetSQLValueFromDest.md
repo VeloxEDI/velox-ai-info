@@ -70,4 +70,6 @@ Exceptions after the query object exists are logged and suppressed to the initia
 
 When choosing a companion entry for `GetSQLValueFromDest`, consider [VarIsNull](../Variant/VarIsNull.md) — tests whether a Variant contains exactly the explicit Null state.
 
+Use [`VarIsNull`](../Variant/VarIsNull.md) and logs when handling the result, but remember that `Null` remains deliberately ambiguous. If absence and failure must differ, retrieve a dataset and validate its state explicitly.
+
 <small>Created 2026-07-15</small>

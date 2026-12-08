@@ -70,4 +70,6 @@ An unsupported input or a month increment beyond Velox's supported date range ca
 
 When choosing a companion entry for `Get20thOfNextMonth`, consider [Get20thOfMonth](Get20thOfMonth.md) — replaces a TDateTime value's day with 20 in the same month while preserving its time of day.
 
+**Result** Day 20 of the following calendar month, with `aNow`'s original hour, minute, second and millisecond.
+
 <small>Created 2026-07-15</small>

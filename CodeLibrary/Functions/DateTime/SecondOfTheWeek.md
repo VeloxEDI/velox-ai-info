@@ -72,6 +72,6 @@ Use `StartOfTheWeek` to obtain the encoded Monday boundary itself.
 
 ### Additional AI Info
 
-Before mapping `SecondOfTheWeek`, establish which period the receiver counts from. Compare [SecondOf](SecondOf.md) with this entry using a timestamp just after a week boundary and one later in the same period.
+Use the second offset within the week when populating this field. The first second of the week is zero. To distinguish that offset from the clock component, check a timestamp partway through the week.
 
 <small>Created 2026-07-15</small>

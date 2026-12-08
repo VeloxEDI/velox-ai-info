@@ -59,6 +59,6 @@ The caller owns a successful result and must call Free. Allocation/encoding fail
 
 ### Additional AI Info
 
-Use the constructor declared for `TStringStream` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+This constructor takes a string and uses the host’s default encoding. If a receiver specifies a byte encoding such as UTF-8, choose an explicit encoding operation before sending the bytes.
 
 <small>Created 2026-07-15</small>

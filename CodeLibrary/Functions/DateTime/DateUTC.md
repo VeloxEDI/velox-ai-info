@@ -67,6 +67,6 @@ No state is changed. The Windows UTC clock is an observable external input.
 
 ### Additional AI Info
 
-When choosing a companion entry for `DateUTC`, consider [Date](Date.md) — returns the current local calendar date as a TDateTime value at midnight.
+Use this for the current UTC calendar date. If the task is to recover the date on an incoming transaction, take it from that transaction instead. Reprocessing on another day should preserve the transaction date.
 
 <small>Created 2026-07-15</small>

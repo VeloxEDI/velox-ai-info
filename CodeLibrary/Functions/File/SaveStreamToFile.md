@@ -98,4 +98,6 @@ Mutates the source position and creates or irreversibly replaces the destination
 
 When choosing a companion entry for `SaveStreamToFile`, consider [SaveBytesToFile](SaveBytesToFile.md) — creates or replaces a file with a byte array, but suppresses failures after the file opens.
 
+Save and restore the source position yourself if subsequent code depends on it—but restoration cannot reveal a swallowed write failure. Prefer a reporting/verified output path for critical files.
+
 <small>Created 2026-07-15</small>

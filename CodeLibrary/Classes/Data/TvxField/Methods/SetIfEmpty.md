@@ -43,4 +43,6 @@ Use [`SetIfNull`](SetIfNull.md) when only Variant Null/Empty/Clear should qualif
 
 Use `Field.SetIfEmpty` with the `TvxField` receiver illustrated here. The example accesses it through [Field](../../../../Variables/Data/Field.md).
 
+Use [`SetIfNull`](SetIfNull.md) when only Variant Null/Empty/Clear should qualify, or [`SetIfZero`](SetIfZero.md) for Velox's numeric/date zero sentinel rule.
+
 <small>Created 2026-07-15</small>

@@ -64,6 +64,6 @@ The terminal method closes the dataset, disables `ParamCheck`, clears `FieldDefs
 
 ### Additional AI Info
 
-When choosing a companion entry for `GetDataFromDest`, consider [GetDataSetFromDest](GetDataSetFromDest.md) — opens SQL into a client dataset using a selected destination database connection.
+Trace this read to the primary destination connection. Before reading a field, distinguish a query that failed to open from an active dataset with zero matching rows. Check the log for the former and the selection criteria for the latter.
 
 <small>Created 2026-07-15</small>

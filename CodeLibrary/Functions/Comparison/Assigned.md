@@ -89,4 +89,6 @@ None. The operation reads the supplied value and does not acquire, release or mu
 
 For a worked use of `Assigned` inside another operation, see the example for [LinkedData](../Data/LinkedData.md).
 
+**Result** `True` when the value is assigned according to its runtime category; otherwise `False`.
+
 <small>Created 2026-07-15</small>

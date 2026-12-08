@@ -90,4 +90,6 @@ None on success. The failure path reads global locale separators when formatting
 
 Use distinguishable sample values for `AYear`, `AMonth`, `ADay` when checking `RecodeDate`. They share the `Word` type, so a successful compile alone cannot detect reversed arguments.
 
+Validate or catch the conversion when replacement fields come from external data. Use `IncMonth` when the business rule is a calendar offset rather than explicit field replacement.
+
 <small>Created 2026-07-15</small>

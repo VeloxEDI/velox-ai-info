@@ -48,4 +48,6 @@ No field changes occur until assignments are made. [`Post`](Post.md) only calls 
 
 Use `View.Edit` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
 
+Check [`Empty`](../Properties/Empty.md) carefully; it reports EOF and is not a safe existence test at every cursor position.
+
 <small>Created 2026-07-15</small>

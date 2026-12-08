@@ -52,6 +52,6 @@ Average runtime is O(n log n), worst case depends on partition behavior, and the
 
 ### Additional AI Info
 
-Generate `TStringList.Sort` as a procedure call. Check its effect on the object or destination before using it as evidence of success. [Sql](../../../../Variables/Helpers/Sql.md) supplies a `TStringList` in its documented event context.
+Use Sort for a one-time reorder. If later additions must stay in order, set the Sorted property. When a subsequent call uses Find, verify the list is still ordered by the same comparison rules.
 
 <small>Created 2026-07-15</small>

@@ -47,4 +47,6 @@ Values `('AB','C')` and `('A','BC')` therefore produce the same text; null and e
 
 Use `View.CheckAll` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md). The Code Library also has `CheckAll` on `TvxClientDataSet`. Use the receiver’s declaration to choose the call.
 
+Use only as a fast, process-local change input where collision risk is acceptable.
+
 <small>Created 2026-07-15</small>

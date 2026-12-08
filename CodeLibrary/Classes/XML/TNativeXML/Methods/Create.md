@@ -56,4 +56,6 @@ Only this owner-based constructor is exposed. NativeXML constructors that choose
 
 Use the constructor declared for `TNativeXML` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
 
+Set [`Root.Name`](../../TXMLNode/Properties/Name.md) to a valid XML element name before serialization. The constructor does not validate or infer a root name, and the default empty root still makes [`IsEmpty`](IsEmpty.md) true.
+
 <small>Created 2026-07-15</small>

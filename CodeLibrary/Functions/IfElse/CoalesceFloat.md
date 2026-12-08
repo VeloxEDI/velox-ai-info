@@ -103,4 +103,6 @@ The function itself only compares and converts. Both argument expressions are ev
 
 Use distinguishable sample values for `v1`, `v2` when checking `CoalesceFloat`. They share the `variant` type, so a successful compile alone cannot detect reversed arguments.
 
+Use an explicit parse/validation path when input text has a governed decimal convention. Use a separate missing-value flag when zero and absence must remain distinguishable.
+
 <small>Created 2026-07-15</small>

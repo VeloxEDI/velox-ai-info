@@ -79,4 +79,6 @@ The Velox implementation returns `False` for `S = ''`, then scans a `PChar` unti
 
 When choosing a companion entry for `IsInteger`, consider [IsNumber](IsNumber.md) — checks a non-empty lexical number made from digits, one period and an optional leading sign.
 
+**Result** `True` when the nonempty inspected prefix contains only ASCII digits; otherwise `False`.
+
 <small>Created 2026-07-15</small>

@@ -79,4 +79,6 @@ Zero or more directories can be created. Partial directory chains remain after l
 
 When choosing a companion entry for `ForceFolders`, consider [ForceDirectories](ForceDirectories.md) — creates every missing directory in a path and reports whether the complete path exists afterward.
 
+Prefer `ForceDirectories` in new scripts so the name matches the Velox API. Retain this alias for compatibility or established Velox terminology. Constrain the input to an approved root before invoking either name.
+
 <small>Created 2026-07-15</small>

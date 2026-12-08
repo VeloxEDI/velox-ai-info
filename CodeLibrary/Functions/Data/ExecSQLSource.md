@@ -66,4 +66,6 @@ The statement can modify the source system and the full text is logged. SQL erro
 
 When choosing a companion entry for `ExecSQLSource`, consider [ExecSQLStatementSource](ExecSQLStatementSource.md) — executes SQL on a selected source database connection.
 
+**Result** `True` after direct query execution returns normally; `False` after a caught exception. Affected-row count is not returned and no commit is performed here.
+
 <small>Created 2026-07-15</small>

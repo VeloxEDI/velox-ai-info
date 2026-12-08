@@ -74,4 +74,6 @@ Reads the Windows local system clock. It does not change the clock or other proc
 
 When choosing a companion entry for `Now`, consider [NowUTC](NowUTC.md) — returns the Windows system clock's current UTC date and time as an untagged millisecond-resolution `TDateTime`.
 
+Capture `Now` once and reuse it when several calculations must share an identical reference instant. Use `NowUTC` when the script contract explicitly requires current UTC calendar fields.
+
 <small>Created 2026-07-15</small>

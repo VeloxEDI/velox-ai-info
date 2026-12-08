@@ -87,4 +87,6 @@ Velox converts the signed value to the shipped Sqids `UInt64` input and the mini
 
 For a worked use of `SqidEncode` inside another operation, see the example for [SqidDecode](SqidDecode.md).
 
+Use for compact public-facing identifiers only after applying normal object-level authorisation. Persist the configuration/version if tokens are durable. Do not assume random-looking text is secret or unguessable.
+
 <small>Created 2026-07-15</small>

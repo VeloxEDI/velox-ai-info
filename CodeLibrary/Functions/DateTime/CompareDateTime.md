@@ -76,4 +76,6 @@ The routine first calls `SameDate`.
 
 Use distinguishable sample values for `A`, `B` when checking `CompareDateTime`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `-1` when `A` is earlier than `B`, `0` when both encode the same date and millisecond time, or `1` when `A` is later.
+
 <small>Created 2026-07-15</small>

@@ -67,6 +67,6 @@ Use `StartOfTheYear` when the year comes from an existing date/time value.
 
 ### Additional AI Info
 
-For a date-range filter, compare `StartOfAYear` with [EndOfAYear](EndOfAYear.md). Decide whether the query includes the upper endpoint and test a record exactly at that boundary.
+For a year filter, include a record exactly at this start and use the start of the following year as an exclusive upper bound when the receiving query expects a half-open range.
 
 <small>Created 2026-07-15</small>

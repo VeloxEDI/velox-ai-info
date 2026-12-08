@@ -78,6 +78,6 @@ Only string allocation. Any later SQL parse/conversion failure belongs to the co
 
 ### Additional AI Info
 
-When choosing a companion entry for `GUIDToSQL`, consider [GUIDToStringNoBraces](GUIDToStringNoBraces.md) — converts a TGuid to uppercase 36-character hyphenated text without braces.
+This result includes the single quotes and braces needed for a SQL literal. In a parameterised query, bind the GUID as a value. For a text field that expects the 36-character identifier alone, use [GUIDToStringNoBraces](GUIDToStringNoBraces.md).
 
 <small>Created 2026-07-15</small>

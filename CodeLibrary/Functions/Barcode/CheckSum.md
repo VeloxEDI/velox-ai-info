@@ -81,4 +81,6 @@ The first total is multiplied by `3`, the second is added, and the result is red
 
 When choosing a companion entry for `CheckSum`, consider [StrToInt](../Conversion/StrToInt.md) — strToInt parses a signed LongInt through Velox scripting, returning -1 when the text is invalid.
 
+**Result** An integer from `0` through `9`. An empty input returns `0`. A result of `0` means the weighted sum is already a multiple of ten.
+
 <small>Created 2026-07-15</small>

@@ -82,4 +82,6 @@ One trim plus one full scan makes work linear in input length.
 
 When choosing a companion entry for `MakeSafeFilename`, consider [MakeSafeCleanFilename](MakeSafeCleanFilename.md) — applies Velox's ASCII filename replacement and one-pass whitespace/hyphen cleanup.
 
+Validate empty/reserved/overlong outputs and collision policy after transformation. Use [`MakeSafeCleanFilename`](MakeSafeCleanFilename.md) when the additional one-pass whitespace/hyphen cleanup is desired.
+
 <small>Created 2026-07-15</small>

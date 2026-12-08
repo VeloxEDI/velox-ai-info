@@ -85,4 +85,6 @@ None. The function does not read the system clock, timezone or locale.
 
 Use distinguishable sample values for `aNow`, `aThen` when checking `Duration`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
 
+Use `HoursBetween`, `HourSpan` or another single-unit operation when a machine-readable duration is required. Treat this function as display text with a known approximation model, not as a value to parse back into an exact interval.
+
 <small>Created 2026-07-15</small>

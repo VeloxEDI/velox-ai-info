@@ -84,6 +84,6 @@ Changes `M.Position`; no content or ownership change.
 
 ### Additional AI Info
 
-When choosing a companion entry for `StreamToStringUTF16BE`, consider [StringToStreamUTF16BE](StringToStreamUTF16BE.md) — encodes a string as BOM-free big-endian UTF-16 into a supplied stream from position zero.
+Identify the input encoding and the portion of the stream this call reads. Check the first decoded character when the input can start with a byte-order mark. Use the corresponding explicit encoding entry when the sender specifies one.
 
 <small>Created 2026-07-15</small>

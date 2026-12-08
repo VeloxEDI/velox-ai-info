@@ -69,4 +69,6 @@ Bytes always come from source offset zero through `Size - 1`; source `Position` 
 
 Generate `TCustomMemoryStream.SaveToStream` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `SaveToStream` on `TBlobField`, `TIdAttachment`. Use the receiver’s declaration to choose the call.
 
+Use [`TStream.CopyFrom`](../../../Stream/TStream/Methods/CopyFrom.md) when source-position semantics are required; reset `Position` explicitly if copying from the beginning.
+
 <small>Created 2026-07-15</small>

@@ -79,4 +79,6 @@ Velox replacement is non-recursive: matches created or left by a replacement are
 
 When choosing a companion entry for `MakeSafeCleanFilename`, consider [Trim](../String/Trim.md) — trim returns a copy without leading or trailing Velox control and space characters.
 
+Check for an empty/reserved/overlong result and apply the destination's exact filename policy after transformation. Preserve original customer-facing text separately when lossy replacement is unacceptable.
+
 <small>Created 2026-07-15</small>

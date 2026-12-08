@@ -69,6 +69,6 @@ The source compares the input with each literal using `SameText`, in table order
 
 ### Additional AI Info
 
-For a worked use of `GetOrderResponseStatusNum` inside another operation, see the example for [Order_Response_Changed_String](../../Constants/Velox/Order_Response_Changed_String.md).
+Map the returned numeric key only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the order response status.
 
 <small>Created 2026-07-15</small>

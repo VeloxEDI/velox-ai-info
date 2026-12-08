@@ -70,4 +70,6 @@ February reflects the decoded year's leap status. Every valid date in the same m
 
 When choosing a companion entry for `DaysInMonth`, consider [DaysInAMonth](DaysInAMonth.md) — returns the number of days in a specified year and month, including leap-year February.
 
+**Result** `28`, `29`, `30` or `31` for a valid encoded date.
+
 <small>Created 2026-07-15</small>

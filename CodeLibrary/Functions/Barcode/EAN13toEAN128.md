@@ -109,6 +109,6 @@ The function catches, logs and translates none of these failures.
 
 ### Additional AI Info
 
-Use distinguishable sample values for `aPackDate`, `aExpiryDate` when checking `EAN13toEAN128`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
+Use this output with a report barcode control that accepts its start and FNC1 characters. Supply the packing date and an expiry offset in days. The date field encodes their sum. Check that the product code supplies the intended 12 digits before generating the label.
 
 <small>Created 2026-07-15</small>

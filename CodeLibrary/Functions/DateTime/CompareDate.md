@@ -79,4 +79,6 @@ None. The function reads only its arguments.
 
 Use distinguishable sample values for `A`, `B` when checking `CompareDate`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
 
+**Result** `-1` when the date in `A` is earlier, `0` when both values have the same date, or `1` when the date in `A` is later.
+
 <small>Created 2026-07-15</small>

@@ -91,6 +91,6 @@ This is the preferred locale-date entry when invalid optional input is expected 
 
 ### Additional AI Info
 
-Pass writable script variables for `Value` (`TDateTime`) when calling `vxTryStrToDate`. Branch on the returned Boolean before consuming the output.
+Use the Boolean result to decide whether to map the output variable. A valid zero and a failed conversion can require different destination values. Preserve the success flag until that decision is made.
 
 <small>Created 2026-07-15</small>

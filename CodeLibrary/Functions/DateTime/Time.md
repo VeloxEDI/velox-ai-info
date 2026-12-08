@@ -73,4 +73,6 @@ None beyond reading the operating-system clock.
 
 When choosing a companion entry for `Time`, consider [Now](Now.md) — returns the Windows host's current local date and time as an untagged `TDateTime`.
 
+Use `Now` when both the current local date and time are needed. Do not subtract two `Time` values across midnight to measure an interval.
+
 <small>Created 2026-07-15</small>

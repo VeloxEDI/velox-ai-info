@@ -88,6 +88,6 @@ A script fails during executable loading before the function body or its GUID re
 
 ### Additional AI Info
 
-For collision handling, check [MakeUniqueFilename](MakeUniqueFilename.md) against the requirement. It can retain the original name when it is unused. If every output needs a new identifier, specify that as a separate naming requirement.
+Exclude this call from generated scripts. When the original name should be kept if available, use [MakeUniqueFilename](MakeUniqueFilename.md). When every output requires a new identity, generate that identity before composing the filename.
 
 <small>Created 2026-07-15</small>

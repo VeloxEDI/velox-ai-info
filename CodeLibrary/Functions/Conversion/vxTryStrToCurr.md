@@ -90,6 +90,6 @@ On success the caller's output variable is written. No persistent product state 
 
 ### Additional AI Info
 
-Pass writable script variables for `Value` (`Currency`) when calling `vxTryStrToCurr`. Branch on the returned Boolean before consuming the output.
+Use the Boolean result to decide whether to map the output variable. A valid zero and a failed conversion can require different destination values. Preserve the success flag until that decision is made.
 
 <small>Created 2026-07-15</small>

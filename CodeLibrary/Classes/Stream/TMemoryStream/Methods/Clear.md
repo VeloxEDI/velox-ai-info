@@ -52,4 +52,6 @@ No I/O occurs and no cursor state is retained. Use Position assignment instead w
 
 Generate `TMemoryStream.Clear` as a procedure call. Check its effect on the object or destination before using it as evidence of success. The Code Library also has `Clear` on `TIdMIMEBoundary`, `TIdMessage`. Use the receiver’s declaration to choose the call.
 
+Clear affects only this memory stream. It does not free the stream object, other streams previously copied from/to it, or consumers holding the same reference. Those consumers observe the cleared state.
+
 <small>Created 2026-07-15</small>

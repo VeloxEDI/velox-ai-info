@@ -67,6 +67,6 @@ No Velox map state, logging or transaction state is changed. An alias to the sam
 
 ### Additional AI Info
 
-Pass writable script variables for `S` (`String`) when calling `Delete`. Read their values after the call when mapping the result.
+The string passed to Delete changes in place. With 'ABCDE', start position 2 and count 2, the remaining text is 'ADE'. Copy the original first when the next step still needs it.
 
 <small>Created 2026-07-15</small>

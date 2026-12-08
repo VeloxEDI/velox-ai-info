@@ -49,4 +49,6 @@ It can resolve pending edit state through cursor movement, and it respects the c
 
 Use `View.Locate` with the `TdaQueryDataView` receiver illustrated here. The example obtains `View` from [Dataview](../../../../Variables/Data/Dataview.md).
 
+Use one physical field name and expect cursor movement.
+
 <small>Created 2026-07-15</small>

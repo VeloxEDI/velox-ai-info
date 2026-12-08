@@ -75,6 +75,6 @@ The resulting Variant is assigned back; a failure in addition/assignment propaga
 
 ### Additional AI Info
 
-Pass writable script variables for `aValue` (`variant`) when calling `GetAndInc`. Read their values after the call when mapping the result.
+When allocating a sequence number, store the return value as the number assigned to this record. Starting with a writable counter of 7 assigns 7 to the record and leaves 8 in the counter for the next call.
 
 <small>Created 2026-07-15</small>

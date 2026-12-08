@@ -74,4 +74,6 @@ No ordinary exception for valid dates. Unsupported non-finite values have no val
 
 When choosing a companion entry for `DaysInYear`, consider [DaysInAYear](DaysInAYear.md) — returns 365 or 366 for a supplied year according to Gregorian leap-year rules.
 
+**Result** `365` for a common year or `366` for a leap year.
+
 <small>Created 2026-07-15</small>

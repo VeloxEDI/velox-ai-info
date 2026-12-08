@@ -70,6 +70,6 @@ It converts the value to a timestamp, then calculates `(TimeStamp.Date - 1) mod 
 
 ### Additional AI Info
 
-Before mapping `DayOfTheWeek`, establish which period the receiver counts from. Compare [DayOf](DayOf.md) with this entry using a timestamp just after a week boundary and one later in the same period.
+For 7 December 2026, a Monday, the result is 1. For Sunday it is 7. Use [DayOfWeek](DayOfWeek.md) if the receiver numbers Sunday as 1.
 
 <small>Created 2026-07-15</small>

@@ -53,6 +53,6 @@ Native move-to-transport logic uses this result when its routing latch is consum
 
 ### Additional AI Info
 
-Use `FileCon.ProcessTransportDir` with the `TvxFileCon` receiver illustrated here. The example accesses it through [FileCon](../../../../Variables/Modules/FileCon.md).
+Resolve ProcessTransportDir on the File Connection used by this step. Use the returned directory to trace the file for this run. Returning a path alone does not establish that a file was copied, moved or delivered there.
 
 <small>Created 2026-07-15</small>

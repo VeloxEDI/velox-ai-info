@@ -69,6 +69,6 @@ Remaining values return their fixed literals, and the fallback returns `Null`.
 
 ### Additional AI Info
 
-For a worked use of `GetUomTypeCode` inside another operation, see the example for [Type_Tie](../../Constants/Velox/Type_Tie.md).
+Map the returned text code only after checking for Null. Keep an unknown value distinct from a valid zero or an empty display string. Use a source field that represents the uom type.
 
 <small>Created 2026-07-15</small>

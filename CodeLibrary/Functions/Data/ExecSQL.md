@@ -74,6 +74,6 @@ The connection is execution-context state and must not be shared across independ
 
 ### Additional AI Info
 
-When choosing a companion entry for `ExecSQL`, consider [ExecSQLData](ExecSQLData.md) — rebinds a client dataset to the Velox Data connection and opens the supplied SQL in a transaction.
+A true result means the statement executed on the Velox Data connection. It supplies neither a row count nor a commit receipt. When a Flow must report a durable change, check the Flow completion and read the affected business key from the database.
 
 <small>Created 2026-07-15</small>

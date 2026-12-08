@@ -60,4 +60,6 @@ The returned object follows cursor navigation and belongs to the schema. A close
 
 Resolve `FindField` on `TFields` before selecting the arguments and return type. Use the example’s receiver and setup when adapting this member to a different event.
 
+Use this method only when absence is a valid, intentionally supported schema variant. Use `FieldByName` for required fields so configuration drift fails at the lookup point with the requested name in the error.
+
 <small>Created 2026-07-15</small>
