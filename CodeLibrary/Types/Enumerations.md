@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [velox, scripting, types, enumerations, ordinal, api-contracts]
 ---
 
-Velox script enumerations are named ordinal types. Unless stated otherwise, the first declared member has ordinal 0 and each following member increases by one. The name is the stable scripting concept; the numeric ordinal is an implementation detail that can drift when an importer omits, inserts or reorders a host value.
+Velox script enumerations are named ordinal types. Unless stated otherwise, the first declared member has ordinal 0 and each following member increases by one. Velox Scripting follows the member order of the original type. Use the member name in scripts so its purpose stays clear when the type changes.
 
 ## Select an enumeration
 
@@ -26,7 +26,7 @@ Velox script enumerations are named ordinal types. Unless stated otherwise, the 
 | JSON | [`TJSONValueType`](Enumerations/TJSONValueType.md) | Runtime JSON value kind | Guard conversions by kind and null state. |
 | Datasets | [`TLocateOption`](Enumerations/TLocateOption.md) | Locate matching behavior | Used through `TLocateOptions`; provider behavior matters. |
 | XML | [`TsdElementType`](Enumerations/TsdElementType.md) | NativeXML node kind | Raw navigation includes non-element nodes. |
-| Authentication | [`TvxAuthType`](Enumerations/TvxAuthType.md) | Basic, bearer, OAuth or Windows selection | Script importer omits host `fatNTLM`. |
+| Authentication | [`TvxAuthType`](Enumerations/TvxAuthType.md) | Basic, bearer, OAuth or Windows selection | Choose `fatWindows` for Windows authentication. |
 | File audit | [`TvxFileEventType`](Enumerations/TvxFileEventType.md) | File lifecycle event | Choose the named file event. |
 | File definitions | [`TvxFileType`](Enumerations/TvxFileType.md) | Legacy file parser family | `fftExcel` is an old alias-like member. |
 | OAuth | [`TvxGrantType`](Enumerations/TvxGrantType.md) | Grant flow | Password grant is obsolete; Auto is provider data. |
@@ -41,7 +41,7 @@ Velox script enumerations are named ordinal types. Unless stated otherwise, the 
 - An enumeration is one value. A `set of` type can hold zero or more members; see the separate [Sets](Sets.md) branch.
 - Validate values entering through configuration, JSON, databases, Variants or numeric casts before assigning them to an enumeration.
 - Select enumeration members by name. Use `fatWindows` for integrated Windows authentication.
-- `Low`, `High`, `Ord`, `Pred` and `Succ` express ordinal mechanics but do not provide business meaning. Prefer explicit named mapping tables.
+- `Low`, `High`, `Ord`, `Pred` and `Succ` express ordinal mechanics but do not provide business meaning. Use the named member when selecting an option.
 
 ## Additional AI Info
 

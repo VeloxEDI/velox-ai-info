@@ -1,6 +1,6 @@
 ---
 title: fatWindows
-description: Selects Windows SSPI/NTLM authentication, including the configured domain and normalization of Velox's trailing legacy NTLM member.
+description: Selects Windows authentication with the configured username, password and optional domain.
 sidebar_position: 51
 classification: public
 status: review-required
@@ -22,7 +22,7 @@ var
   UserName: String;
   Password: String;
 begin
-  // Selects Windows SSPI/NTLM authentication, including the configured domain and normalization of Velox's trailing legacy NTLM member.
+  // Set the credentials before the first request.
   Client := Http;
   if Client = nil then Exit;
   Domain := 'example.invalid';
@@ -37,13 +37,13 @@ end;
 
 ### Usage
 
-`fatWindows` selects Windows SSPI/NTLM authentication, including the configured domain and normalization of Velox's trailing legacy NTLM member.
+`fatWindows` selects Windows SSPI/NTLM authentication, with the configured username, password and optional domain.
 
 ### Additional Technical Info
 
 `fatWindows` is ordinal 7 of [`TvxAuthType`](../../Types/Enumerations/TvxAuthType.md). In HTTP it selects Indy's `TIdSSPINTLMAuthentication`, copies Username/Password and sets Domain on the SSPI/NTLM authentication object. In the mail provider table it selects `TIdSASLNTLM`.
 
-Native Velox also retains a trailing `fatNTLM` member at ordinal 8, labelled old. It is not script-visible. When a transport is copied, native `fatNTLM` is normalized to `fatWindows`, so new scripting/configuration should always use this member. Because the omitted legacy member is trailing, script/native ordinals 0-7 remain aligned.
+Choose `fatWindows` when setting up Windows authentication. Use [`fatNTLM`](fatNTLM.md) when checking for the legacy value.
 
 #### Operational boundaries and quirks
 

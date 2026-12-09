@@ -13,7 +13,9 @@ Velox uses system connection roles for configuration, logging and data. Current 
 
 ## Instances deployed with Velox Manager
 
-In the instance editor, open **Databases**. Check the Config and Data assignments separately for Production and Test. Config holds Velox definitions. Data holds business records. Test SQL Server access with the intended credentials. For SQLite, check the files in the instance’s Data folder after deployment.
+In the instance editor, open **Databases**. Check the Config and Data assignments separately for Production and Test. Config holds Velox definitions. Data holds business records. Test SQL Server access with the intended credentials. For SQLite, select a database key to use its shared file. The database editor shows the full path. For example, `Orders_Test` opens `%ProgramData%\VeloxManager\Data\Orders_Test\Orders_Test.sqlite` from every instance on this machine. For a Config database, `Config\` in the same folder contains its local configuration files.
+
+When you rename a database key in Manager, it updates the assignments and saved deployment profiles for each instance that uses it. Reopen any instance editor that was open during the rename before running **Apply settings / repair** or **Update**. For SQLite, close the applications and services using the database before renaming it.
 
 Manager uses the database upgrade tool supplied with the selected instance release. It creates the standard VxData business tables on SQL Server or SQLite. When adopting an existing SQLite Data file, review the backup and check that your custom tables and rows remain available. Use the `x_` prefix for custom names, such as the `x_DeliveryZone` table or `x_ExternalReference` field.
 

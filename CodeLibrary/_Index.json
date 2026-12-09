@@ -7172,7 +7172,7 @@
   },
   "TIFException": {
    "visible": true,
-   "declaration": "TIFException = (ErNoError, erCannotImport, erInvalidType, ErInternalError, erInvalidHeader, erInvalidOpcode, erInvalidOpcodeParameter, erNoMainProc, erOutOfGlobalVarsRange, erOutOfProcRange, ErOutOfRange, erOutOfStackRange, ErTypeMismatch, erUnexpectedEof, erVersionError, ErDivideByZero, ErMathError",
+   "declaration": "TIFException = (ErNoError, erCannotImport, erInvalidType, ErInternalError, erInvalidHeader, erInvalidOpcode, erInvalidOpcodeParameter, erNoMainProc, erOutOfGlobalVarsRange, erOutOfProcRange, ErOutOfRange, erOutOfStackRange, ErTypeMismatch, erUnexpectedEof, erVersionError, ErDivideByZero, ErMathError, erCouldNotCallProc, erOutofRecordRange, erOutOfMemory, erException, erNullPointerException, erNullVariantError, erInterfaceNotSupported, erCustomError)",
    "seemore": "",
    "seealso": "",
    "deprecated": "",
@@ -7364,7 +7364,7 @@
   },
   "TvxAuthType": {
    "visible": true,
-   "declaration": "TvxAuthType = ( fatNone, fatBasic, fatBearer, fatMicrosoftOAuth, fatGoogleOAuth, fatNetsuiteOAuth, fatCustomOAuth, fatWindows )",
+   "declaration": "TvxAuthType = ( fatNone, fatBasic, fatBearer, fatMicrosoftOAuth, fatGoogleOAuth, fatNetsuiteOAuth, fatCustomOAuth, fatWindows, fatNTLM )",
    "seemore": "",
    "seealso": "",
    "deprecated": "",
@@ -7435,6 +7435,14 @@
    "seealso": "",
    "deprecated": "",
    "path": "Constants\\Enumeration\\fatWindows.md"
+  },
+  "fatNTLM": {
+   "visible": true,
+   "declaration": "fatNTLM = 8",
+   "seemore": "",
+   "seealso": "",
+   "deprecated": "",
+   "path": "Constants\\Enumeration\\fatNTLM.md"
   },
   "Intf_Shipment_String": {
    "visible": true,
