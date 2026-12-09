@@ -27,9 +27,13 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| MCPToken.edtToken | NamedBy labToken: Enter bearer token | edtToken / TcxTextEdit | Add Token / Properties.EchoMode=eemPassword | Enter bearer token credential for Add Token. | Forms/frmMCPToken.pas:69 |
-| MCPToken.btnOK | Caption: OK | btnOK / TcxButton | Add Token | Perform OK in Add Token. | Forms/frmMCPToken.pas:63 |
-| MCPToken.labToken | Caption: Enter bearer token | labToken / TcxLabel | Add Token | Label: Enter bearer token in Add Token. | Forms/frmMCPToken.pas:66 |
+| MCPToken.edtToken | NamedBy labToken: Enter bearer token | edtToken / TcxTextEdit | Add Token / Properties.EchoMode=eemPassword | Enter bearer token credential for Add Token. | Forms/frmMCPToken.pas:140 |
+| MCPToken.chkRead | Caption: Read | chkRead / TcxCheckBox | Add Token / Visible=False | Grant Read permission. | Forms/frmMCPToken.pas:122 |
+| MCPToken.chkExecute | Caption: Execute | chkExecute / TcxCheckBox | Add Token / Visible=False | Grant Execute permission. | Forms/frmMCPToken.pas:125 |
+| MCPToken.chkWriteData | Caption: Write Data | chkWriteData / TcxCheckBox | Add Token / Visible=False | Grant Write Data permission. | Forms/frmMCPToken.pas:128 |
+| MCPToken.chkWriteConfig | Caption: Write Config | chkWriteConfig / TcxCheckBox | Add Token / Visible=False | Grant Write Config permission. | Forms/frmMCPToken.pas:131 |
+| MCPToken.btnOK | Caption: OK | btnOK / TcxButton | Add Token | Perform OK in Add Token. | Forms/frmMCPToken.pas:134 |
+| MCPToken.labToken | Caption: Enter bearer token | labToken / TcxLabel | Add Token | Label: Enter bearer token in Add Token. | Forms/frmMCPToken.pas:137 |
 
 ## Other controls and commands
 
@@ -43,5 +47,5 @@ These controls have no explicit automation assignment in the extracted form hier
 
 SHA-256 of each source file used for this page, including inherited forms. These identify the inspected working-tree contents, which may include changes newer than the installed executable. Regenerate after changing forms or automation metadata.
 
-- `Forms/frmMCPToken.dfm`: `bd404ed0df8e3b825b71ddcdaea90e3b5f986559427e24e09948847171edce02`.
-- `Forms/frmMCPToken.pas`: `6f7b8a58f5e51881715381b8896c9a343f8091a3a0b11fde7c7d108b5d1447bf`.
+- `Forms/frmMCPToken.dfm`: `e2321f8de0b9b829856b11f5bbcd411b4d4c7b0e1fc624564d4153494c5b9151`.
+- `Forms/frmMCPToken.pas`: `3238ba4f3b03abcdde22c32599109d48cbb7b07c12709c904d1d5e1e60286eb9`.
