@@ -36,7 +36,7 @@ Any operation that deletes, erases, loads, replaces or frees a parent can invali
 
 Normal scalar nodes store a null flag separately from their retained payload. Marking a scalar null does not erase its previous value; reading `AsString` returns blank while null, and clearing the flag can reveal the retained payload again. `TJSONNull` is permanently null.
 
-Objects and arrays are different: native `TJSONText.IsNull` always returns false and native `NotNull` always returns true. Assigning `IsNull=True` changes only an inherited private bit that the virtual getter and serializers ignore. The Velox runtime also misregisters script `NotNull` against the `IsNull` reader, so scripts see false from both properties on containers. Use `not Container.IsNull` when a positive non-null predicate is needed; do not use `Container.NotNull`.
+Objects and arrays return false for `IsNull` and true for `NotNull`, including when empty. Assigning `IsNull := True` does not change their serialised content.
 
 The methods named `AddNull` do not create `TJSONNull`; they create a null-marked `TJSONString`. Objects serialize that child as `null`. Compact array output examines String type first and emits `""`, while formatted array output tests null first and emits `null`. Zero DateTime and all-zero GUID helper values use the same null-marked String representation. Choose and verify the intended external representation explicitly.
 

@@ -63,6 +63,6 @@ A nil stream is not checked explicitly; the first buffered Read dereferences it 
 
 ### Additional AI Info
 
-Use the constructor declared for `TParser` when the script needs its own instance. Check the constructor parameters and ownership rules on this page before assigning cleanup to a caller.
+Pass a readable stream positioned at the input. Keep it alive until the parser is freed. Construction reads the first token, so handle an invalid first token at construction time.
 
 <small>Created 2026-07-15</small>

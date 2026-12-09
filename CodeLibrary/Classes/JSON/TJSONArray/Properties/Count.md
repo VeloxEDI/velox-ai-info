@@ -45,7 +45,7 @@ Valid [`Items`](Items.md) indexes are zero through `Count - 1`. With `Count=0`, 
 
 Addition increases the value; delete decreases it; erase sets it to zero; successful loading replaces it with the parsed array count. References and indexes can be invalidated by any of those mutations, so do not cache them across changes.
 
-`Count=0` means that the array owns no child nodes. The container itself still reads `IsNull=False` and serializes as `[]`, even if a script previously assigned `IsNull=True`; `TJSONText` fixes the getter to false. Do not use script `NotNull` as the inverse because the runtime importer misbinds it to the same false-valued `IsNull` helper.
+`Count=0` means that the array owns no child nodes. The container itself still reads `IsNull=False` and serializes as `[]`, even if a script previously assigned `IsNull=True`; `TJSONText` fixes the getter to false. An empty object or array still returns true for `NotNull`.
 
 **Further reading**
 

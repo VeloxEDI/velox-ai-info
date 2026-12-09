@@ -30,7 +30,7 @@ Loading is destructive and nontransactional: the document clears before parsing 
 
 Names and values cross Velox Scripting as `UTF8String = AnsiString`. Preserve UTF-8 bytes for non-ASCII data. A successful load remembers input encoding/code-page state, while save regenerates fixed BOM behavior. Calling New/Clear after non-UTF-8 input can produce a fresh declaration saying UTF-8 while retained writer state emits another encoding; the restricted scripting surface cannot reconcile it.
 
-`WriteToString` is unsupported in the current importer because its compile-time UTF8String/AnsiString declaration is bound directly to a native UnicodeString return and the native path itself reinterprets encoded bytes. Use `SaveToStream` for reliable byte output.
+Use `WriteToString` for UTF-8 document text or `SaveToStream` when the next step needs the document’s encoded bytes.
 
 ## Node lookup and mutation
 

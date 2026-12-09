@@ -13,11 +13,13 @@ General Setup contains configuration shared by the selected Velox context. A cha
 
 ## Choose what happens when you save
 
+When Velox Manager creates configuration databases, you can enter a Config Git path for Production, Test or both. A path selects **Automatic Commit** for that environment. A blank field selects **None**.
+
 In **Velox → Config GIT**, check the mode for the selected environment. The configuration database holds the saved module. The Git mode determines how its file copy reaches a shared repository.
 
 | Mode | What to expect |
 | --- | --- |
-| None | Normal module saves update the database only. Saving General Setup still writes the agent instructions locally. |
+| None | Saving a module updates the database and its local file copy. Deleting the module removes its local copy. Git stays disabled. |
 | Automatic Commit | Velox writes the module copy, commits locally and queues a push when a remote is configured. Check the remote result separately. |
 | Manual Commit | Velox writes the copy. Use **Config → Review Changes** and **Commit GIT** to review the pending files. |
 | Externally Managed | Velox writes the copy. Use your external Git client to review, commit and push. |

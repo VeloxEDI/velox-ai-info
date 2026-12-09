@@ -45,7 +45,7 @@ The native `DoGetAsString` implementation returns `null`, but inherited [`AsStri
 
 Null state cannot be changed semantically. Writing `IsNull := False`, `AsString`, or another inherited conversion can only change the hidden base flag; the overridden getter still reports true, `AsString` remains blank and parent output remains `null`. `Clear` is likewise idempotent.
 
-The native class overrides `NotNull` to return `False`, but Velox Scripting does not call that getter: its runtime registration mistakenly binds `NotNull` to the `IsNull` helper. Scripts consequently see both `IsNull = True` and `NotNull = True`. Use `not Item.IsNull`, never `Item.NotNull`.
+`IsNull` returns true and `NotNull` returns false for a JSON null.
 
 `Clone` creates another `TJSONNull` and copies its case-sensitive `Name`. `IsEqual` compares type, name and blank `AsString`, so null nodes with the same name compare equal.
 

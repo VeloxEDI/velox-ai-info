@@ -81,8 +81,6 @@ The current Windows implementation finds the last occurrence of a dot, the platf
 
 ### Additional AI Info
 
-For a worked use of `ChangeFileExt` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
-
-Use this function to construct a related name. Use a file move/rename operation when the actual file must change name. Do not pass a bare value such as `'csv'` unless the intended result is `'reportcsv'`.
+Pass the leading dot in the new extension. For example, `.csv` changes `report.txt` to `report.csv`. Use the returned path for the next file operation.
 
 <small>Created 2026-07-15</small>

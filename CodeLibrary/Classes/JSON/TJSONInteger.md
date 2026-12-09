@@ -53,7 +53,7 @@ The Deltics reader routes a token containing no period to this class. Exponent-o
 
 #### Null and base-typed behavior
 
-Native `Clear`, or a call through a `TJSONValue`-typed reference, marks a correctly initialized node null without zeroing its retained `Value`. Objects serialize the state as `null`; arrays have a defect that receives blank `AsString` for this `jsNumber` and emits an empty token. On the base script type, `NotNull` is incorrectly bound to `IsNull` and returns the same value.
+Native `Clear`, or a call through a `TJSONValue`-typed reference, marks a correctly initialized node null without zeroing its retained `Value`. Objects serialize the state as `null`; arrays have a defect that receives blank `AsString` for this `jsNumber` and emits an empty token. Use `NotNull` to distinguish an integer zero from null.
 
 Native `TJSONInteger.CopyFrom` assumes another exact `TJSONInteger` without a runtime type guard. Native `IsEqual` compares type, name and `AsString`, ignores the null flag and can equate cleared integers with different retained values. Neither member is exposed through a `TJSONInteger`-typed script expression because of the hidden-ancestor registration defect.
 

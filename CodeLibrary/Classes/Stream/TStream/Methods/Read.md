@@ -9,7 +9,7 @@ keywords: [velox, scripting, stream, read, string-buffer, bytes, eof]
 ---
 
 ```Delphi
-function Read(Buffer: string; Count: LongInt): LongInt;
+function Read(var Buffer: string; Count: LongInt): LongInt;
 ```
 
 ### Example
@@ -42,23 +42,9 @@ Reads up to `Count` raw bytes into a preallocated `String` variable and returns 
 
 ### Additional Technical Info
 
-`Read` attempts to transfer up to `Count` bytes from the current stream cursor into the backing memory of `Buffer`. It returns the actual byte count, advances [`Position`](../Properties/Position.md) by that amount, and commonly returns `0` at end-of-stream.
+Pass a writable string variable. Allocate it with `SetLength` before reading. The count is in bytes. A Unicode string character occupies two bytes. A negative count or a count larger than the allocated byte capacity raises an error before the stream moves. Zero transfers no bytes.
 
-#### Critical String-buffer adapter
-
-This remains raw byte I/O:
-
-- Count is bytes, not characters.
-- Read does not call SetLength or decode text.
-- Buffer must be a writable variable with enough allocated backing memory before the call.
-- Only the first returned byte count is valid; the rest retains its previous allocation content.
-- Embedded zero and invalid text code units are possible, so ordinary String operations are not reliable binary processing.
-
-Allocating at least Count String characters, as in the example, provides at least Count backing bytes on the current Unicode host, but it does not turn the bytes into text. Use the Code Library's encoding-specific stream conversion functions when text is the goal.
-
-Read is the partial-count API. It does not raise merely because fewer than Count bytes remain. Use [`ReadBuffer`](ReadBuffer.md) when the protocol requires an exact fixed byte count. A descendant can still raise for invalid access, I/O errors, a negative count or an unusable buffer.
-
-The receiving stream is borrowed and not freed. Concurrent reads/writes on the same cursor are unsafe. On an exception, some bytes and cursor movement may already have occurred depending on the descendant.
+Use the returned count to find how many bytes were transferred. A short transfer advances the stream by that many bytes.
 
 ### Additional AI Info
 

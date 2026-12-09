@@ -67,11 +67,9 @@ Prefer an `ALength` from three through eight when the integer must later be deco
 **Edge cases and quirks**
 
 - Empty input always returns zero. The approved [`DecodeSoundexInt`](DecodeSoundexInt.md) page documents that zero decodes as `A`, so empty input does not round-trip.
-- Velox does not enforce `1..8` subrange. Lengths outside it are out of contract.
+- A length below 1 or above 8 raises a range error before the code is generated.
 - Lengths one and two are encoded, but the current Velox decoder cannot faithfully reconstruct them: length one loses the initial and length two loses its digit. Use lengths three through eight when round-trip decoding is required.
 - Length one also inherits `Soundex`'s length-one bug, although this packer only takes the initial when `ALength <= 1`.
-- Length greater than eight can overflow signed 32-bit packing. The result can wrap or fail according to deployed overflow/range settings and must not be relied on.
-- Zero/negative lengths produce nonstandard arithmetic because they bypass the normal digit loop and still store the supplied length component.
 - A first character outside `A` through `Z` yields an out-of-range initial value and potentially negative, wrapped or nonportable output.
 - Persisted values are coupled to this algorithm and integer width. Store a version/format contract or store the readable Soundex code instead.
 

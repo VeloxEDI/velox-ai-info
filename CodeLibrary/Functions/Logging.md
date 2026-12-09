@@ -28,7 +28,7 @@ The Logging group records information against the current Velox flow, action or 
 
 Logging is not a single severity-neutral operation. Some entries only append an item, some raise the overall flow status, and error/cancel paths influence later processing. Existing more-severe status can also affect whether a new call changes the overall state. Read the chosen child page rather than inferring behavior from the visible name.
 
-Invoice issues are queued for deferred persistence and successful finalization rather than immediately proving a VxData row exists. The current `InvoiceLineIssue` script registration is incompatible with its intended native method, and `LogFileEvent` has a documented script/native enumeration ordinal mismatch. Those defects make the affected child pages mandatory reading.
+Invoice issues are queued for the Flow to save on successful finalisation. Use [InvoiceIssue](Logging/InvoiceIssue.md) for a header and [InvoiceLineIssue](Logging/InvoiceLineIssue.md) for a line.
 
 ## Additional AI Info
 

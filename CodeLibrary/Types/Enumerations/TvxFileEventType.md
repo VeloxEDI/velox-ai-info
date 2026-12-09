@@ -1,6 +1,6 @@
 ---
 title: TvxFileEventType
-description: "Choose a file lifecycle event and check which label appears in the log."
+description: "Identifies the file event to record or read on a File Connection."
 sidebar_position: 14
 classification: public
 status: review-required
@@ -9,7 +9,7 @@ keywords: [velox, scripting, enumeration, file, event, audit, logging, importer]
 ---
 
 ```Delphi
-TvxFileEventType = (fetNone, fetRead, fetWrite, fetAudit, fetError, fetIssue, fetTemp, fetTransport, fetDelete)
+TvxFileEventType = (fetNone, fetRead, fetWrite, fetDownload, fetAudit, fetError, fetIssue, fetTemp, fetTransport, fetDelete)
 ```
 
 ### Example
@@ -26,19 +26,20 @@ end;
 
 ### Usage
 
-Use `TvxFileEventType` to read a file connection’s `FileEvent` or to select an event for [LogFileEvent](../../Functions/Logging/LogFileEvent.md). The following table gives the label that Velox records for each script value.
+Pass a named event to [LogFileEvent](../../Functions/Logging/LogFileEvent.md) or compare it with [FileEvent](../../Classes/Modules/TvxFileCon/Properties/FileEvent.md). Each name identifies the same operation when recording and reading an event.
 
-| Script value | Recorded event |
+| Script value | Operation |
 | --- | --- |
 | [fetNone](../../Constants/Enumeration/fetNone.md) | None |
 | [fetRead](../../Constants/Enumeration/fetRead.md) | Read |
 | [fetWrite](../../Constants/Enumeration/fetWrite.md) | Write |
-| [fetAudit](../../Constants/Enumeration/fetAudit.md) | Download |
-| [fetError](../../Constants/Enumeration/fetError.md) | Audit |
-| [fetIssue](../../Constants/Enumeration/fetIssue.md) | Error |
-| [fetTemp](../../Constants/Enumeration/fetTemp.md) | Issue |
-| [fetTransport](../../Constants/Enumeration/fetTransport.md) | Temp |
-| [fetDelete](../../Constants/Enumeration/fetDelete.md) | Transport |
+| [fetDownload](../../Constants/Enumeration/fetDownload.md) | Download |
+| [fetAudit](../../Constants/Enumeration/fetAudit.md) | Audit |
+| [fetError](../../Constants/Enumeration/fetError.md) | Error |
+| [fetIssue](../../Constants/Enumeration/fetIssue.md) | Issue |
+| [fetTemp](../../Constants/Enumeration/fetTemp.md) | Temp |
+| [fetTransport](../../Constants/Enumeration/fetTransport.md) | Transport |
+| [fetDelete](../../Constants/Enumeration/fetDelete.md) | Delete |
 
 ### Additional Technical Info
 
@@ -46,6 +47,6 @@ For a read, write or download, use [LogFileRead](../../Functions/Logging/LogFile
 
 ### Additional AI Info
 
-For a real script declaration that uses `TvxFileEventType`, start with [LogFileEvent](../../Functions/Logging/LogFileEvent.md), [TvxFileCon.FileEvent](../../Classes/Modules/TvxFileCon/Properties/FileEvent.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+Use named constants such as `fetDownload` in scripts. When an input supplies a numeric event code, verify it against the declaration above before using it in a comparison or log entry.
 
 <small>Created 2026-07-15</small>

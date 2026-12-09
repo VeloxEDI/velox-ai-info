@@ -86,8 +86,6 @@ None. Neither the target text nor the array is modified.
 
 ### Additional AI Info
 
-When choosing a companion entry for `MatchText`, consider [SameText](SameText.md) — sameText reports whether two strings are equal without case sensitivity using Velox's ordinal text rules.
-
-**Result** `True` at the first case-insensitive full-string match; `False` when the array is empty or no element matches.
+Use the Boolean when only membership matters. An empty array returns false. Use [IndexText](../String/IndexText.md) when the matching position is needed.
 
 <small>Created 2026-07-15</small>

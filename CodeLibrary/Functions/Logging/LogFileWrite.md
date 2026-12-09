@@ -76,7 +76,7 @@ Repeated calls create separate file records. The current item carries the log's 
 
 - [`LogFileRead`](LogFileRead.md) records a non-destructive Read assertion.
 - [`LogFileDownload`](LogFileDownload.md) records native Downloaded.
-- [`LogFileEvent`](LogFileEvent.md) can safely express `fetWrite` by ordinal but has the same cleanup hazard and is defective for later enum members.
+- [LogFileEvent](LogFileEvent.md) accepts the path and a named event.
 - [`TvxFileEventType`](../../Types/Enumerations/TvxFileEventType.md) defines the event names.
 
 ### Additional AI Info

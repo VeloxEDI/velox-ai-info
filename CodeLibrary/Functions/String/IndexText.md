@@ -55,6 +55,6 @@ Runtime is proportional to the number of candidates and the compared string leng
 
 ### Additional AI Info
 
-When binding `IndexText` to a destination, preserve its `Integer` type until the final assignment. Check the destination field’s type before introducing a conversion.
+Use the zero-based position to select a corresponding item. Check for −1 before indexing another array. An empty input array has no match.
 
 <small>Created 2026-07-15</small>

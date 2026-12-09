@@ -39,7 +39,7 @@ end;
 
 `Erase` clears the owning value list. Every child and descendant is freed, `ValueCount` becomes zero and all previously borrowed child references become invalid.
 
-The `TJSONObject` instance remains allocated and can be repopulated. Its inherited `Name` is unchanged. `Erase` does not write the private base null bit, but objects always read `IsNull=False` and serialize their fields regardless of that storage. Virtual inherited `Clear` dispatches to the object override, which calls this same method; unlike scalar `TJSONValue.Clear`, it cannot make the object semantically null. Script `NotNull` is misbound and reads false, so use `not Payload.IsNull` when a positive predicate is required.
+The `TJSONObject` instance remains allocated and can be repopulated. Its inherited `Name` is unchanged. `Erase` does not write the private base null bit, but objects always read `IsNull=False` and serialize their fields regardless of that storage. Virtual inherited `Clear` dispatches to the object override, which calls this same method; unlike scalar `TJSONValue.Clear`, it cannot make the object semantically null. An empty object or array still returns true for `NotNull`.
 
 An erased object immediately serializes through the known empty-object defect as `}` rather than `{}`. Add at least one valid field before emitting it, or handle empty output at a standards-compliant boundary.
 

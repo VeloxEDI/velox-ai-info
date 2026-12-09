@@ -105,7 +105,7 @@ The API does not report affected-row counts. A nonexistent invoice number may pr
 
 **Related entries**
 
-- [`InvoiceLineIssue`](InvoiceLineIssue.md) is intended for a line-level issue but is unsafe in current builds because its runtime method is misregistered.
+- [InvoiceLineIssue](InvoiceLineIssue.md) records a finding for a particular invoice line.
 - [`GetIssueLevel`](GetIssueLevel.md) explains the per-call status lookup and missing-row default.
 - [`LogIssue`](LogIssue.md) records a business issue in the current flow log without creating `Invoice_Issue` data.
 - [`LogSQL`](LogSQL.md) records trace text only and does not execute the SQL passed to it.

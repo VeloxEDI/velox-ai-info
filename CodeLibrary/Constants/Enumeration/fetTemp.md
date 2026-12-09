@@ -1,38 +1,34 @@
 ---
 title: fetTemp
-description: "Selecting fetTemp records a Issue event in the flow log."
+description: "Identifies a temp file event."
 sidebar_position: 58
 classification: public
 status: review-required
 owner: Cam Hart
-keywords: [velox, scripting, constant, file, event, temporary, logging, defect]
+keywords: [velox, scripting, constant, file, event, temporary, logging]
 ---
 
 ```Delphi
-fetTemp = 6
+fetTemp = 7
 ```
 
 ### Example
 
 ```Delphi
 procedure ScriptEvent(var Value: variant);
-var
-  SelectedEvent: TvxFileEventType;
 begin
-  SelectedEvent := fetTemp;
-  // Translate this script selection to the label that appears in the flow log.
-  if SelectedEvent = fetTemp then
-    Value := 'Issue';
+  // Check the operation recorded on the current File Connection.
+  Value := FileCon.FileEvent = fetTemp;
 end;
 ```
 
 ### Usage
 
-The script name `fetTemp` represents a file temp event. Passing it to [LogFileEvent](../../Functions/Logging/LogFileEvent.md) records a **Issue** event. Omit this value when the log needs to show **Temp**.
+Use `fetTemp` to select or recognise a **Temp** file event.
 
 ### Additional Technical Info
 
-Compare all file event labels in [TvxFileEventType](../../Types/Enumerations/TvxFileEventType.md). Use the dedicated [read](../../Functions/Logging/LogFileRead.md), [write](../../Functions/Logging/LogFileWrite.md) and [download](../../Functions/Logging/LogFileDownload.md) procedures to record those operations.
+[LogFileEvent](../../Functions/Logging/LogFileEvent.md) records the path and event supplied by the script. Record the event after the corresponding file operation.
 
 ### Additional AI Info
 

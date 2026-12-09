@@ -49,7 +49,7 @@ The element at `Random(Length(AValues))`. The array is not modified.
 
 **Important behavior and quirks**
 
-- The array must contain at least one element. Empty input still computes index zero and then indexes an empty array; depending on runtime checking this can raise a range error or access invalid data. Treat it as invalid input.
+- Pass at least one element. An empty array raises an error before a selection is made.
 - Empty strings are valid array elements and may be returned.
 - Selection is by array position, not by distinct value.
 - The result is not stable unless the generator seed and the complete sequence of all intervening random calls are controlled.
@@ -71,6 +71,6 @@ Apart from empty input, a very large array is limited by the script array and si
 
 ### Additional AI Info
 
-Check a normal input and this documented boundary before mapping the result of `RandomFrom`. Empty strings are valid array elements and may be returned.
+Pass the complete array of choices and ensure it contains an item before requesting a selection.
 
 <small>Created 2026-07-15</small>

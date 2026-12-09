@@ -1,11 +1,11 @@
 ---
 title: NotNull
-description: "Do not use NotNull as a non-null test in Velox scripts."
+description: "Check whether an existing JSON node holds a non-null value."
 sidebar_position: 20
 classification: public
 status: review-required
 owner: Cam Hart
-keywords: [velox, scripting, json, 'null', registration-defect, boolean]
+keywords: [velox, scripting, json, 'null', boolean]
 ---
 
 ```Delphi
@@ -17,45 +17,29 @@ property NotNull: Boolean read;
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 var
-  Text: TJSONString;
-  Item: TJSONValue;
+  Item: TJSONString;
 begin
-  Text := TJSONString.Create;
+  Item := TJSONString.Create;
   try
-    Item := Text;
     Item.AsString := 'ready';
-    Value := not Item.IsNull;  // Use this; do not use Item.NotNull.
+    // A string with a value is non-null.
+    Value := Item.NotNull;
   finally
-    Text.Free;
+    Item.Free;
   end;
 end;
 ```
 
 ### Usage
 
-Do not use `NotNull` as a non-null test in Velox scripts. It returns exactly the same Boolean as [`IsNull`](IsNull.md), rather than the inverse.
-
-Use `not Item.IsNull` when a script needs to confirm that a JSON value is present. This defect is silent: the property compiles and returns the wrong meaning without warning.
+Read `NotNull` after locating a JSON node. A populated scalar returns true. A JSON null returns false.
 
 ### Additional Technical Info
 
-Do not use this property in Velox scripts. The native Deltics getter correctly returns the inverse of the stored null flag, and native container/null descendants override it appropriately. The Velox Scripting runtime importer nevertheless registers the `NotNull` name with `TJSONValueIsNull_R` instead of the existing `TJSONValueNotNull_R` helper.
-
-As a result, script `NotNull` returns **exactly the same value as [`IsNull`](IsNull.md)** for every correctly registered descendant:
-
-| Actual state/class | Script `IsNull` | Script `NotNull` |
-|---|---:|---:|
-| Non-null scalar | `False` | `False` |
-| Null-marked scalar | `True` | `True` |
-| `TJSONObject` / `TJSONArray` | `False` | `False` |
-| `TJSONNull` | `True` | `True` |
-
-The compiler accepts the property and no exception warns about the misbinding, making it especially dangerous in conditions. Always write `not Item.IsNull`. This is a deterministic registration defect, not three-state null logic and not dependent on the payload.
-
-The result remains invalid as a non-null predicate until the runtime importer is corrected; documentation cannot repair existing compiled behavior.
+Objects and arrays return true even when they contain no children. Use the container count when the rule requires at least one entry.
 
 ### Additional AI Info
 
-For JSON presence checks, generate `not Item.IsNull`. Compare a JSON null with a real string in the same test. Other classes have similarly named predicates with different behaviour.
+Check that the node exists before reading its property. A missing property, an explicit JSON null and a present empty container can require three different mappings.
 
 <small>Created 2026-07-15</small>

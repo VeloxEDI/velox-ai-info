@@ -1,38 +1,34 @@
 ---
 title: fetError
-description: "Selecting fetError records a Audit event in the flow log."
+description: "Identifies a error file event."
 sidebar_position: 54
 classification: public
 status: review-required
 owner: Cam Hart
-keywords: [velox, scripting, constant, file, event, error, logging, defect]
+keywords: [velox, scripting, constant, file, event, error, logging]
 ---
 
 ```Delphi
-fetError = 4
+fetError = 5
 ```
 
 ### Example
 
 ```Delphi
 procedure ScriptEvent(var Value: variant);
-var
-  SelectedEvent: TvxFileEventType;
 begin
-  SelectedEvent := fetError;
-  // Translate this script selection to the label that appears in the flow log.
-  if SelectedEvent = fetError then
-    Value := 'Audit';
+  // Check the operation recorded on the current File Connection.
+  Value := FileCon.FileEvent = fetError;
 end;
 ```
 
 ### Usage
 
-The script name `fetError` represents a file error event. Passing it to [LogFileEvent](../../Functions/Logging/LogFileEvent.md) records a **Audit** event. Omit this value when the log needs to show **Error**.
+Use `fetError` to select or recognise a **Error** file event.
 
 ### Additional Technical Info
 
-Compare all file event labels in [TvxFileEventType](../../Types/Enumerations/TvxFileEventType.md). Use the dedicated [read](../../Functions/Logging/LogFileRead.md), [write](../../Functions/Logging/LogFileWrite.md) and [download](../../Functions/Logging/LogFileDownload.md) procedures to record those operations.
+[LogFileEvent](../../Functions/Logging/LogFileEvent.md) records the path and event supplied by the script. Record the event after the corresponding file operation.
 
 ### Additional AI Info
 

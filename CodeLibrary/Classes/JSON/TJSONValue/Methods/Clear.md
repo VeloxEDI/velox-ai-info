@@ -42,7 +42,7 @@ Runtime dispatch materially changes the operation for containers. `TJSONArray.Cl
 
 The receiver remains allocated. A directly created receiver remains script-owned; clearing a parent-owned child never transfers ownership. The operation is synchronous and has no locking.
 
-No exception is expected for a live scalar. Container destruction/finalization failures are not suppressed. A nil or already freed script object cannot be used. Because the script [`NotNull`](../Properties/NotNull.md) property is misregistered, verify the result with `IsNull`, not `NotNull`.
+No exception is expected for a live scalar. Container destruction/finalization failures are not suppressed. A nil or already freed script object cannot be used. Check the scalar’s `IsNull` after clearing it.
 
 **Related entries**
 

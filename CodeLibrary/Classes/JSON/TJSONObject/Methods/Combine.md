@@ -45,7 +45,7 @@ The target owns every appended clone. The source and all its nodes remain unchan
 
 Combining an object with itself appends clones of the original range once; the `for` loop captures its final index before iteration. Passing nil dereferences the source and raises. Allocation failure can leave a partially appended target because there is no rollback.
 
-The method writes clones through the object's protected `Add`, which appends directly to the owning list and does not clear the inherited private null-storage bit. This does not hide the result: `TJSONText.IsNull` always returns false and `AsString` serializes the appended fields even after `Target.IsNull := True`. The script `NotNull` property is misbound to the same false-valued reader; use `not Target.IsNull` rather than `Target.NotNull`.
+The method writes clones through the object's protected `Add`, which appends directly to the owning list and does not clear the inherited private null-storage bit. This does not hide the result: `TJSONText.IsNull` always returns false and `AsString` serializes the appended fields even after `Target.IsNull := True`. An empty object or array still returns true for `NotNull`.
 
 **Further reading**
 

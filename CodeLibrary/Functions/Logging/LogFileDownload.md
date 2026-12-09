@@ -42,7 +42,7 @@ end;
 
 `LogFileDownload` queues a file-audit item with native event `fetDownload` in the current flow log. It records a supplied path but does not open, download, hash, create, modify or test the file.
 
-This dedicated procedure is the safe way to record the native Downloaded event. The `TvxFileEventType` exposed to scripts omits `fetDownload`, so [`LogFileEvent`](LogFileEvent.md) cannot select it by the expected enum name without relying on a defective ordinal mapping.
+Use this procedure to record a download. [LogFileEvent](LogFileEvent.md) with `fetDownload` records the same event.
 
 **Recorded fields**
 
@@ -73,7 +73,7 @@ Later log-save errors are handled in the log subsystem and can create further Er
 **Related entries**
 
 - [`LogFileRead`](LogFileRead.md) and [`LogFileWrite`](LogFileWrite.md) safely use native Read and Write events.
-- [`LogFileEvent`](LogFileEvent.md) exposes a general event selector but has a critical enum-ordinal defect after `fetWrite`.
+- [LogFileEvent](LogFileEvent.md) accepts the path and a named event.
 - [`TvxFileEventType`](../../Types/Enumerations/TvxFileEventType.md) documents the enumeration.
 
 ### Additional AI Info

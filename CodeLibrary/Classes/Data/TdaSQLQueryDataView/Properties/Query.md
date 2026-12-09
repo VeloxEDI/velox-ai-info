@@ -51,7 +51,7 @@ Treat direct assignment as an advanced operation, not a routine data-loading API
 
 `Query` returns the live client dataset used by this SQL view, its DataSource and report pipeline. Normal scripts should treat the returned object as borrowed: use it within the current event/flow, do not free it and do not assign the property directly.
 
-The compiler-visible type is `TvxClientDataSet`. Native storage and runtime helpers use the more specialised `TdaChildSQLClientDataSet`, creating a wider script contract than the implementation actually expects.
+The script sees a `TvxClientDataSet`. A replacement must be a `TdaChildSQLClientDataSet`. An incompatible dataset raises an error before the existing query changes.
 
 The constructor creates `TdaChildSQLClientDataSet(Self)`, applies the owner definition's string-trimming setting and connects the owned DataSource. View navigation, field access, link indexes, activation/reset and record/key operations use the FQuery pointer.
 
@@ -62,7 +62,6 @@ On the first *different* value it frees the normal owned Query and permanently s
 **Edge cases and quirks**
 
 - Passing nil destroys the original dataset, sets DataSource.DataSet to nil and leaves the irreversible assigned state. Later view operations dereference nil.
-- The compiler accepts any `TvxClientDataSet`, while the runtime helper performs no explicit specialisation check. SQL-child-only operations may touch incompatible object state.
 - Replacement does not apply DisableStringTrim, SQL connection, SQL text, packet/link/index settings or other normal child initialisation to the supplied dataset.
 - The view no longer owns an assigned dataset. If its real owner frees it first, Query and DataSource become dangling; if nobody owns/frees it, it leaks.
 - Reassigning cannot restore the constructor-owned lifecycle because `FQueryAssigned` never becomes False and the original object has already been freed.
