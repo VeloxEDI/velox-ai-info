@@ -12,7 +12,7 @@ public_export: velox-uia
 
 # Form index
 
-86 forms and 2027 effective metadata entries (including inherited entries). Read [Using this reference](index.md) first. Search this folder by caption, component name or AutomationId, then read only the relevant form page.
+86 forms and 2002 effective metadata entries (including inherited entries). Read [Using this reference](index.md) first. Search this folder by caption, component name or AutomationId, then read only the relevant form page.
 
 10 forms have [runtime observations](runtime-checks.md); each observation covers only its stated build and selected states. Source regeneration does not repeat those live checks. All other forms remain uninspected.
 
@@ -70,7 +70,7 @@ Scope: text DFM resources and paired Pascal units under Velox Forms, excluding A
 | [Setup JSON File Definition](frmsetupfiledefjson.md) | TSetupFileDefJSON | Forms/frmSetupFileDefJSON.dfm | 30 | Not inspected |
 | [Setup XML File Definitions](frmsetupfiledefxml.md) | TSetupFileDefXML | Forms/frmSetupFileDefXML.dfm | 44 | Not inspected |
 | [Setup Folder](frmsetupfolder.md) | TSetupFolder | Forms/frmSetupFolder.dfm | 28 | Not inspected |
-| [General Setup](frmsetupgeneral.md) | TSetupGeneral | Forms/frmSetupGeneral.dfm | 184 | [Selected states inspected](runtime-checks.md#frmsetupgeneral) |
+| [General Setup](frmsetupgeneral.md) | TSetupGeneral | Forms/frmSetupGeneral.dfm | 159 | [Selected states inspected](runtime-checks.md#frmsetupgeneral) |
 | [Configure Map Script](frmsetupmapdesign.md) | TSetupMapDesign | Forms/frmSetupMapDesign.dfm | 14 | Not inspected |
 | [Setup Maps](frmsetupmaps.md) | TSetupMaps | Forms/frmSetupMaps.dfm | 21 | Not inspected |
 | [Setup Parameter](frmsetupparams.md) | TSetupParam | Forms/frmSetupParams.dfm | 10 | Not inspected |
