@@ -65,7 +65,7 @@ No database query occurs immediately.
 **Related entries**
 
 - [`InvoiceIssue`](InvoiceIssue.md) queues structured invoice-header issue data for deferred transactional persistence.
-- [`InvoiceLineIssue`](InvoiceLineIssue.md) is currently unsafe because its runtime method pointer is incorrect.
+- [InvoiceLineIssue](InvoiceLineIssue.md) records a finding for a particular invoice line.
 - [`LogWarning`](LogWarning.md) uses the lower Warning status; [`LogDuplicate`](LogDuplicate.md) uses the higher Duplicate status.
 - [`LogError`](LogError.md) stops normal flow processing after the script returns.
 

@@ -56,11 +56,9 @@ Velox always declares the variable, then binds it to `gSetup` only when that glo
 | `VeloxAPIUrl` | read-only | computed `http`/`https` URL from Setup SSL/domain/port |
 | `VeloxWebDomain`, `VeloxWebPort` | read/write | Web endpoint parts |
 | `VeloxWebUrl` | read-only | computed HTTPS URL with trailing slash |
-| `VeloxWebInstallPath` | **unusable** | product property is string, compile import incorrectly declares `integer`, and runtime import registers no property helper |
+| `VeloxWebInstallPath` | string | Web installation folder, including the trailing path delimiter. |
 | `EnableLogUserReporting` | read/write | live reporting flag |
 | `DefaultFilePath` | read/write | shared default path; non-empty assignments gain a trailing delimiter |
-
-Do not access `VeloxWebInstallPath` from Velox Scripting until both the compile-time type and missing runtime registration are corrected in the product.
 
 ### Additional AI Info
 

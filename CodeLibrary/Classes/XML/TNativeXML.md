@@ -59,7 +59,7 @@ Clear and New preserve output encoding/options. Successful loading remembers the
 
 Loads clear the current tree before parsing and are nontransactional. Normal XML is parsed from the supplied cursor in actual 256-byte chunks. NativeXML binary input is auto-detected, rewound to absolute stream position zero and fully copied into memory. Errors can leave an empty or partial tree.
 
-[`SaveToStream`](TNativeXML/Methods/SaveToStream.md) writes at the current destination cursor without truncating a stale tail. [`SaveToFile`](TNativeXML/Methods/SaveToFile.md) truncates before serialization. [`WriteToString`](TNativeXML/Methods/WriteToString.md) has a current importer/native return-type mismatch; use a stream for reliable output.
+[`SaveToStream`](TNativeXML/Methods/SaveToStream.md) writes at the current destination cursor without truncating a stale tail. [`SaveToFile`](TNativeXML/Methods/SaveToFile.md) truncates before serialization. [WriteToString](TNativeXML/Methods/WriteToString.md) returns UTF-8 text. Choose a stream when the receiver requires the original byte encoding.
 
 **Further reading**
 

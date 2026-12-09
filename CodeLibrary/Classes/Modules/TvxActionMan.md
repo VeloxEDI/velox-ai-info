@@ -51,7 +51,7 @@ An action normally owns its definition manager and action items. API request and
 
 - [`ActionStatus`](TvxActionMan/Properties/ActionStatus.md) is a failure latch: scripts can set it false but cannot restore it true through the setter.
 - [`Data`](TvxActionMan/Properties/Data.md) and [`SourceManager`](TvxActionMan/Properties/SourceManager.md) are exact aliases, despite both being writable in the generated declaration.
-- [`LinkedActionFID`](TvxActionMan/Properties/LinkedActionFID.md) has a current runtime-registration defect and must not be used from scripts.
+- [LinkedActionFID](TvxActionMan/Properties/LinkedActionFID.md) holds the GUID of the linked Flow.
 - [`REST`](TvxActionMan/Properties/REST.md) describes the current invocation; it does not publish or authenticate an endpoint.
 - A non-nil manager can be a design fallback with default or unloaded state. Check the exact member contract rather than treating object existence as proof of a running configured flow.
 

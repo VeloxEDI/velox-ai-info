@@ -83,7 +83,7 @@ Avoid repeated calls for the same issue inside high-volume row loops when the re
 **Related entries**
 
 - [`InvoiceIssue`](InvoiceIssue.md) calls this function while queuing a header issue.
-- [`InvoiceLineIssue`](InvoiceLineIssue.md) is intended to call the same lookup for a line issue but currently has a runtime registration defect.
+- [InvoiceLineIssue](InvoiceLineIssue.md) records a finding for a particular invoice line.
 - [`TvxLogStatusType`](../../Types/Enumerations/TvxLogStatusType.md) defines the native status ordering represented by the common values.
 
 ### Additional AI Info

@@ -44,15 +44,9 @@ Writes up to `Count` raw bytes from a `String` variable and returns the number a
 
 ### Additional Technical Info
 
-`Write` attempts to transfer up to `Count` bytes from Buffer's backing memory to the stream at its current cursor. It returns the actual byte count and advances [`Position`](../Properties/Position.md) by that amount.
+Pass a string containing the bytes to write. The count is in bytes. A Unicode string character occupies two bytes. A negative count or a count larger than the allocated byte capacity raises an error before the stream moves. Zero transfers no bytes.
 
-No text encoding occurs, and Count is bytes rather than characters. The caller must know how RawBuffer was produced and must not request more bytes than its allocated backing storage contains. On the current Unicode host, `Length(Buffer)` counts UTF-16 characters and is not generally the number of desired encoded output bytes.
-
-For example, writing `Length('ABC')` bytes from a Unicode String does not produce a portable three-byte ASCII/UTF-8 representation. Use StringToStreamUTF8/ANSI/UTF16 conversion functions when a defined text encoding is required. Use CopyFrom when moving bytes already held by another stream.
-
-Write is the partial-count API: a writable descendant can return less than Count. Use [`WriteBuffer`](WriteBuffer.md) when the complete fixed byte sequence is mandatory. Either method writes in place at Position. It does not truncate trailing content automatically; set Size explicitly or create/truncate the destination when replacement semantics are required.
-
-The operation is immediate and nontransactional. An exception or short write can leave partial output and an advanced cursor. Validate ByteCount, destination authority/capacity and retry policy before calling.
+Use the returned count to find how many bytes were transferred. A short transfer advances the stream by that many bytes.
 
 ### Additional AI Info
 

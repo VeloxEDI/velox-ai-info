@@ -48,7 +48,7 @@ For every array child, display formatting checks `IsNull` before `ValueType`. A 
 
 String values use the same partial encoder as compact output: quote, backslash and five named controls are escaped, while other U+0000-U+001F characters remain raw. Object field names are inserted without any escaping. Duplicate names/order are preserved. Numbers retain locale-sensitive Double formatting, 15-digit precision and non-finite-token risks.
 
-Use `not Document.IsNull` when testing an object or array. Both `IsNull` and `NotNull` read as false on these values. Assigning `IsNull := True` leaves their serialised content unchanged.
+An object or array returns true for `NotNull`, including when empty. Check the child count when the rule requires content.
 
 Formatting uses repeated String concatenation and materializes the complete result. Deep or large trees can consume substantial temporary memory and stack depth; cyclic graphs are not normally constructible through the cloning/ownership API. Concurrent mutation is unsafe.
 

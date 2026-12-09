@@ -55,7 +55,7 @@ The Double and Int64 adders return hidden `TJSONNumber`. Its compiler ancestor i
 
 Native objects and arrays override `IsNull`/`NotNull` to return false/true unconditionally. They cannot represent a semantic null container. The inherited `IsNull` setter can still store a private base flag, but the fixed getter means that assignment does not change container reads, conversion or serialization.
 
-Velox's Velox Scripting runtime additionally registers `NotNull` with the `IsNull` read helper. A script therefore reads both `Container.IsNull` and `Container.NotNull` as `False`, despite native `NotNull=True`. Use `not Container.IsNull` when a positive predicate is needed; do not use the exposed `NotNull` property. Scalar children retain their normal null state, and compact array output versus display output handles a null-marked String differently.
+Test a scalar child separately when its value can be null.
 
 #### Parsing and output boundaries
 

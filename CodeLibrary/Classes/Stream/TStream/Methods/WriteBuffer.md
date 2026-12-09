@@ -42,15 +42,9 @@ end;
 
 ### Additional Technical Info
 
-`WriteBuffer` writes exactly `Count` bytes from Buffer's backing memory. It calls Write and retries while positive progress is made. If the descendant returns zero/negative before completion, it raises `EWriteError`.
+Pass a string containing the bytes to write. The count is in bytes. A Unicode string character occupies two bytes. A negative count or a count larger than the allocated byte capacity raises an error before the stream moves. Zero transfers no bytes.
 
-The Velox signature adapts untyped buffer to `string`; it does not encode text. Count is bytes and Buffer is not validated or resized. Ensure the variable already owns at least Count backing bytes and that those bytes are in the required external encoding/format. `Length(Buffer)` is a Unicode character count on the current host, not a universal encoded byte count.
-
-Exact-count refers to success only. Failure is not atomic: earlier iterations remain written and [`Position`](../Properties/Position.md) remains advanced. File content, memory Size or remote/custom stream state may already be partially changed. There is no rollback, flush or truncation step.
-
-Use [`Write`](Write.md) when the caller can handle partial progress. Use CopyFrom for stream sources and encoding-specific conversion functions for text. `Count = 0` performs no meaningful transfer; negative counts are invalid.
-
-The method cannot make a read-only stream writable and cannot guarantee persistence beyond the concrete descendant's buffering/flush semantics.
+The call requires the full count. If the stream stops partway through the transfer, handle the error and check the stream position before retrying.
 
 ### Additional AI Info
 

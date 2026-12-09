@@ -84,7 +84,7 @@ The installed UTF-8 identifier classifier is not a strict UTF-8 validator. In it
 
 #### PascalScript adaptations
 
-Velox narrows native `SourcePos: NativeInt` to LongInt and native `TokenInt: Int64` to LongInt. Large streams and integer literals therefore cross a 32-bit boundary. The registered `Error(Integer)` declaration also disagrees with the current native String/resource-pointer overloads; use [`ErrorStr`](TParser/Methods/ErrorStr.md), not Error, for an intentional script-generated parser failure.
+Velox narrows native `SourcePos: NativeInt` to LongInt and native `TokenInt: Int64` to LongInt. Large streams and integer literals therefore cross a 32-bit boundary. Use `Error` with a numeric resource ID or [ErrorStr](TParser/Methods/ErrorStr.md) with a message.
 
 Treat input as untrusted: malformed data raises, large input can consume processing time or grow a destination passed to HexToBinary, and no parser operation is transactional.
 

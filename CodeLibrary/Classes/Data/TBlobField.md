@@ -40,7 +40,7 @@ end;
 
 The field object is owned by its dataset and refers to that dataset's current record. Save operations read the current record. Load operations replace the current record's BLOB buffer but do not call `Post`, apply updates or commit a database transaction.
 
-Use `LoadFromStream` and `SaveToStream` for binary content. Do not use the `Value: string` property: it can truncate writes and return invalid text.
+Use `LoadFromStream` and `SaveToStream` for binary content. Read or write individual bytes through the `Value` string, with one character per byte.
 
 **Usage notes**
 

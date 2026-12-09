@@ -44,7 +44,7 @@ end;
 
 Combining an array with itself is supported by the loop mechanics: the final source index is fixed when the loop begins, so one clone of each original item is appended rather than an endless loop. Large/nested sources are fully duplicated in memory. Passing `nil` fails when the method reads its count.
 
-The implementation bypasses the normal protected `Add` method and therefore does not clear the inherited private null-storage bit. This difference is behaviourally inert for arrays: `TJSONText.IsNull` always reads false, and `AsString` serializes every appended item even after a caller assigned `IsNull=True`. The script `NotNull` property is also misbound to the false-valued `IsNull` helper, so use `not Left.IsNull` when a positive predicate is needed.
+The implementation bypasses the normal protected `Add` method and therefore does not clear the inherited private null-storage bit. This difference is behaviourally inert for arrays: `TJSONText.IsNull` always reads false, and `AsString` serializes every appended item even after a caller assigned `IsNull=True`. An empty object or array still returns true for `NotNull`.
 
 The receiver owns all appended clones. References obtained from the source do not point at the clones; obtain new references through receiver [`Items`](../Properties/Items.md) if needed.
 

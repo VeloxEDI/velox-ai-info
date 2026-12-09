@@ -80,8 +80,6 @@ The path does not need to exist.
 
 ### Additional AI Info
 
-For a worked use of `ExtractFileName` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
-
-Treat the result as untrusted when the input came from outside the configuration. Removing a directory prefix does not make a name safe for local file creation; validate it against the target path policy.
+Use this to obtain the filename and its extension for an attachment label. Keep the original full path for the operation that reads the file.
 
 <small>Created 2026-07-15</small>

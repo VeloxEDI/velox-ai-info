@@ -17,6 +17,6 @@ Velox Designer is the interactive configuration application. Velox Service hosts
 | Flow/module active/inactive | Whether that configuration is eligible for runtime managers/use | Module state and manager synchronisation/log evidence |
 | Designer open/closed | Interactive process only | Does not prove background services are healthy |
 
-Designer communicates with Velox Service through a connection/environment-specific IPC name. **View Processes**, enable/disable and start/stop/restart actions depend on elevation or configured Service Users plus Windows rights.
+Open **Velox Manager** as an administrator and choose **Service users** in the main sidebar. Enter Windows account names separated by semicolons. Saving gives those accounts permission to start, stop and query Velox services for every local instance, including Production and Test. New instances inherit the same list when their services are installed. To withdraw a grant, remove the account and save. Access granted separately through Windows can still apply. Designer checks the current user’s Windows service rights when enabling start, stop and restart. It uses instance- and environment-specific IPC for engine operations.
 
 After a module or Flow change, verify the owning service has resynchronised it. The core Velox Service implements relevant change/enable/disable operations, but live behaviour remains type-specific; restart gracefully when the concrete guide requires it.

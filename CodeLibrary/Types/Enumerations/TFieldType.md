@@ -9,7 +9,7 @@ keywords: [velox, scripting, enumeration, dataset, field, datatype, parameter]
 ---
 
 ```Delphi
-TFieldType = (ftUnknown, ftString, ftSmallint, ftInteger, ftWord, ftBoolean, ftFloat, ftCurrency, ftBCD, ftDate, ftTime, ftDateTime, ftBytes, ftVarBytes, ftAutoInc, ftBlob, ftMemo, ftGraphic, ftFmtMemo, ftParadoxOle, ftDBaseOle, ftTypedBinary, ftCursor, ftFixedChar, ftWideString, ftLargeint, ftADT, ftArray, ftReference, ftDataSet, ftOraBlob, ftOraClob, ftVariant, ftInterface, ftIDispatch, ftGuid, ftTimeStamp, ftFMTBcd, ftFixedWideChar, ftWideMemo, ftOraTimeStamp, ftOraInterval, ftLongWord, ftShortint, ftByte, ftExtended, ftConnection, ftParams, ftStream, ftTimeStampOffset, ftObject, ftSingle)
+TFieldType = (ftUnknown, ftString, ftSmallint, ftInteger, ftWord, ftBoolean, ftFloat, ftCurrency, ftBCD, ftDate, ftTime, ftDateTime, ftBytes, ftVarBytes, ftAutoInc, ftBlob, ftMemo, ftGraphic, ftFmtMemo, ftParadoxOle, ftDBaseOle, ftTypedBinary, ftCursor, ftFixedChar, ftWideString, ftLargeint, ftADT, ftArray, ftReference, ftDataSet, ftOraBlob, ftOraClob, ftVariant, ftInterface, ftIDispatch, ftGuid, ftTimeStamp, ftFMTBcd, ftFixedWideChar, ftWideMemo, ftOraTimeStamp, ftOraInterval, ftLongWord, ftShortint, ftByte, ftExtended, ftConnection, ftParams, ftStream, ftTimeStampOffset, ftObject, ftSingle, ftLargeUint)
 ```
 
 ### Example
@@ -91,10 +91,11 @@ end;
 | `ftTimeStampOffset` | 49 | Timestamp with UTC-offset data. |
 | `ftObject` | 50 | Object-valued field. |
 | `ftSingle` | 51 | Single-precision floating field. |
+| `ftLargeUint` | 52 | Unsigned 64-bit integer field. |
 
 #### Behavior and boundaries
 
-- Scripts can use the listed values through `ftSingle`; `ftLargeUint` is not available in Velox scripting.
+- Use [ftLargeUint](../../Constants/Enumeration/ftLargeUint.md) to recognise an unsigned 64-bit integer field.
 - Do not store the numeric ordinals in configuration or external protocols. Store the member name because available values can change between Velox versions.
 - `ftString`/`ftFixedChar` and `ftWideString`/`ftFixedWideChar` differ in character representation. Inspect actual field class, size and provider behavior before assuming an encoding.
 - `ftBCD`, `ftFMTBcd`, `ftCurrency`, `ftFloat`, `ftExtended` and `ftSingle` have different precision/range models. Preserve precision and scale separately.

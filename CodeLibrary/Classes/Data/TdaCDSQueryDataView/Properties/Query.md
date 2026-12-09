@@ -51,18 +51,17 @@ Treat the effective contract as read-only despite the generated setter. Obtain Q
 
 `Query` returns the live in-memory dataset owned by this data view. Use it as a borrowed reference to inspect or operate on the view's records. **Do not assign this property and do not free the returned dataset.**
 
-The compiler-visible type is `TvxClientDataSet`. The native property and runtime helpers actually use its more specialised descendant `TdaChildClientDataSet`.
+The script sees a `TvxClientDataSet`. A replacement must be a `TdaChildClientDataSet`. An incompatible dataset raises an error before the existing query changes.
 
 The view constructor creates `TdaChildClientDataSet(Self)`, optionally copies the file definition's string-trimming setting, and assigns that original object to an owned DataSource.
 
 The normal getter simply returns that pointer. Dataset/schema refresh closes or recreates the data *inside* the same object; it does not normally replace the pointer.
 
-It does not close/free the old Query, change component ownership, reconnect the DataSource or pipeline, validate the specialised runtime class, relink master/detail state or transfer settings.
+It does not close/free the old Query, change component ownership, reconnect the DataSource or pipeline, relink master/detail state or transfer settings.
 
 **Edge cases and quirks**
 
 - Although the declaration is read/write, assignment is an implementation hazard. Assigning nil makes view methods dereference nil while the DataSource/pipeline still points to the original dataset.
-- Assigning another `TvxClientDataSet` creates a compiler/native type mismatch: the view expects child-only parent/file-field behaviour but the script declaration accepts the base Velox type.
 - After any replacement, the DataSource/pipeline remains connected to the original view-owned dataset while view methods use the replacement, so two different cursors can silently drive processing and reporting.
 - On view destruction, the replacement currently in FQuery is freed even if it belongs to another owner. The original dataset remains owned by the view and is freed separately during inherited component cleanup. Every retained external reference can become dangling.
 - Assigning the existing Query back to itself is unnecessary but does not split the pointers.

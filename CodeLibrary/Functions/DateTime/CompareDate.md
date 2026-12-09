@@ -77,8 +77,6 @@ None. The function reads only its arguments.
 
 ### Additional AI Info
 
-Use distinguishable sample values for `A`, `B` when checking `CompareDate`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
-
-**Result** `-1` when the date in `A` is earlier, `0` when both values have the same date, or `1` when the date in `A` is later.
+Use the sign of this result when comparing calendar dates. Two timestamps on the same date compare equal even if their times differ.
 
 <small>Created 2026-07-15</small>

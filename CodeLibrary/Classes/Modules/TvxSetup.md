@@ -46,7 +46,7 @@ Do not free, replace or retain the object beyond the current script execution. I
 - Logging flag: [`EnableLogUserReporting`](TvxSetup/Properties/EnableLogUserReporting.md).
 - API address: [`VeloxAPIDomain`](TvxSetup/Properties/VeloxAPIDomain.md), [`VeloxAPIPort`](TvxSetup/Properties/VeloxAPIPort.md) and computed [`VeloxAPIUrl`](TvxSetup/Properties/VeloxAPIUrl.md).
 - Web address: [`VeloxWebDomain`](TvxSetup/Properties/VeloxWebDomain.md), [`VeloxWebPort`](TvxSetup/Properties/VeloxWebPort.md) and computed [`VeloxWebUrl`](TvxSetup/Properties/VeloxWebUrl.md).
-- [`VeloxWebInstallPath`](TvxSetup/Properties/VeloxWebInstallPath.md) is generated from a compiler declaration but is not usable because its compile-time type and runtime registration do not match the native property.
+- [VeloxWebInstallPath](TvxSetup/Properties/VeloxWebInstallPath.md) gives the configured web installation folder.
 
 There is no constructor, reload or save method on this class. Inherited members remain documented at their declaring classes.
 

@@ -32,7 +32,7 @@ Do not edit generated Code Library pages or `_Index.json` manually; the generato
 
 ## Escalation evidence
 
-If a script compiles and then fails while binding a property, record the exact class and property along with the Velox build. Two documented examples are [`TvxActionMan.LinkedActionFID`](https://github.com/VeloxEDI/velox-ai-info/blob/main/CodeLibrary/Classes/Modules/TvxActionMan/Properties/LinkedActionFID.md) and [`TvxSetup.VeloxWebInstallPath`](https://github.com/VeloxEDI/velox-ai-info/blob/main/CodeLibrary/Classes/Modules/TvxSetup/Properties/VeloxWebInstallPath.md). Changing the example’s value cannot fix an unavailable binding.
+If a script compiles and then fails to load a property, record the owning class, property, exact load error and Velox build. Check the declared type and whether the script reads or writes the property.
 
 For support, include the release, Help asset timestamps, symbol, owning event, compiler or runtime message, and a minimal synthetic example.
 

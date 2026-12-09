@@ -55,7 +55,7 @@ This differs from the Deltics JSON reader: the reader chooses `TJSONDouble` only
 
 Native [`Clear`](TJSONValue/Methods/Clear.md), or a call through a `TJSONValue`-typed reference, marks a correctly initialized node null but retains the stored `Double`; reading `Value` through a valid class view still returns it. Objects serialize that state as `null`. Arrays instead receive blank `AsString` for the `jsNumber` node, creating an empty token or collapsing a one-item array to `[]`.
 
-When the instance is reached through a `TJSONValue` reference, that type's script `NotNull` property remains incorrectly wired to `IsNull`. Native `TJSONDouble.CopyFrom` assumes another exact `TJSONDouble` without a runtime guard, and native `IsEqual` compares formatted `AsString`; neither member is available through a `TJSONDouble`-typed script expression. Values that format identically at 15 digits can therefore compare equal through the base API even when their stored binary64 payloads differ.
+A populated number returns true for `NotNull`. Native `TJSONDouble.CopyFrom` assumes another exact `TJSONDouble` without a runtime guard, and native `IsEqual` compares formatted `AsString`; neither member is available through a `TJSONDouble`-typed script expression. Values that format identically at 15 digits can therefore compare equal through the base API even when their stored binary64 payloads differ.
 
 **Further reading**
 

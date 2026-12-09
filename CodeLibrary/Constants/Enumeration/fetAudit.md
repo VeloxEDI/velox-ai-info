@@ -1,38 +1,34 @@
 ---
 title: fetAudit
-description: "Selecting fetAudit records a Download event in the flow log."
+description: "Identifies a audit file event."
 sidebar_position: 52
 classification: public
 status: review-required
 owner: Cam Hart
-keywords: [velox, scripting, constant, file, event, audit, logging, defect]
+keywords: [velox, scripting, constant, file, event, audit, logging]
 ---
 
 ```Delphi
-fetAudit = 3
+fetAudit = 4
 ```
 
 ### Example
 
 ```Delphi
 procedure ScriptEvent(var Value: variant);
-var
-  SelectedEvent: TvxFileEventType;
 begin
-  SelectedEvent := fetAudit;
-  // Translate this script selection to the label that appears in the flow log.
-  if SelectedEvent = fetAudit then
-    Value := 'Download';
+  // Check the operation recorded on the current File Connection.
+  Value := FileCon.FileEvent = fetAudit;
 end;
 ```
 
 ### Usage
 
-The script name `fetAudit` represents a file audit event. Passing it to [LogFileEvent](../../Functions/Logging/LogFileEvent.md) records a **Download** event. Omit this value when the log needs to show **Audit**.
+Use `fetAudit` to select or recognise a **Audit** file event.
 
 ### Additional Technical Info
 
-Compare all file event labels in [TvxFileEventType](../../Types/Enumerations/TvxFileEventType.md). Use the dedicated [read](../../Functions/Logging/LogFileRead.md), [write](../../Functions/Logging/LogFileWrite.md) and [download](../../Functions/Logging/LogFileDownload.md) procedures to record those operations.
+[LogFileEvent](../../Functions/Logging/LogFileEvent.md) records the path and event supplied by the script. Record the event after the corresponding file operation.
 
 ### Additional AI Info
 

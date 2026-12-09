@@ -9,7 +9,7 @@ keywords: [velox, scripting, stream, read-buffer, exact-read, string-buffer, exc
 ---
 
 ```Delphi
-procedure ReadBuffer(Buffer: string; Count: LongInt);
+procedure ReadBuffer(var Buffer: string; Count: LongInt);
 ```
 
 ### Example
@@ -42,15 +42,9 @@ end;
 
 ### Additional Technical Info
 
-`ReadBuffer` reads exactly `Count` bytes into the backing memory of `Buffer`. It calls Read, repeats while progress is positive, and raises `EReadError` if the stream reaches EOF or stops making progress before the count is satisfied.
+Pass a writable string variable. Allocate it with `SetLength` before reading. The count is in bytes. A Unicode string character occupies two bytes. A negative count or a count larger than the allocated byte capacity raises an error before the stream moves. Zero transfers no bytes.
 
-The Velox signature is a Velox Scripting adaptation of untyped `var Buffer`. Buffer is not resized and Count is not a character length. The caller must pass a writable String variable whose allocated backing storage is at least Count bytes. An empty/short/temporary expression with positive Count can expose invalid memory to native code. Preallocate a variable with SetLength and keep Count within that allocation.
-
-ReadBuffer is appropriate for fixed-width binary protocol sections only when the String-as-byte-buffer limitations are understood. It performs no encoding, endian conversion or validation of received bytes.
-
-Failure is not atomic. Earlier iterations can already have overwritten the prefix of Buffer and advanced stream [`Position`](../Properties/Position.md). Catching EReadError does not restore either state. Treat the incomplete buffer as invalid and explicitly reposition only when the concrete stream supports a safe retry.
-
-Use [`Read`](Read.md) for optional/streaming data where a short read is normal. `Count = 0` performs no meaningful transfer; negative values are invalid input.
+The call requires the full count. If the stream stops partway through the transfer, handle the error and check the stream position before retrying.
 
 ### Additional AI Info
 

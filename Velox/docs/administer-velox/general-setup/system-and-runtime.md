@@ -16,7 +16,6 @@ These General Setup values are shared by Designer and runtime services for the s
 | --- | --- | --- |
 | Default file path / `DefaultFilePath` | folder / empty | Resolves `<DEFAULTDIR>` for File Connections and LAN Transports. Non-empty values gain a trailing delimiter. Service identities require access. |
 | Maximum wait before termination / `MaxWaitBeforeTermination` | seconds / `3600` | Upper wait used by shutdown-related behaviour. Do not shorten without understanding long-running Flow effects. |
-| Service users / `ServiceUsers` | username list / empty | Used when deciding whether a user is allowed service controls; matching considers exact, domain-stripped and `.\user` forms. It does not replace Windows service rights. |
 | Service state / `ServiceState` | Enabled/disabled / enabled | Controls Velox processing state separately from Windows service start/stop. |
 | Background colour / `BackgroundColour` | colour / silver | Designer display setting; no integration runtime effect. |
 

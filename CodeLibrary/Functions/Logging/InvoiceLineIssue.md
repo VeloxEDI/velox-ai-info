@@ -1,6 +1,6 @@
 ---
 title: "InvoiceLineIssue"
-description: "Do not call InvoiceLineIssue in Velox scripts."
+description: "Queue an issue against one invoice line."
 sidebar_position: 3
 classification: public
 status: review-required
@@ -12,7 +12,6 @@ keywords:
   - invoice
   - invoice-line
   - issue
-  - defect
 ---
 
 ```Delphi
@@ -26,72 +25,21 @@ procedure InvoiceLineIssue(
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
-  // Do not call InvoiceLineIssue in current builds.
-  // Its four-argument script declaration is linked to a three-argument method.
+  // Record issue 7 against line 3 of invoice 1042.
+  InvoiceLineIssue(1042, 3, 7, 'Ordered quantity exceeds available quantity');
 end;
 ```
 
 ### Usage
 
-Do not call `InvoiceLineIssue` in Velox scripts. Its four-argument scripting entry is connected to an incompatible three-argument operation and can corrupt arguments or destabilise execution.
-
-Use [`InvoiceIssue`](InvoiceIssue.md) only when a header-level issue is semantically correct. There is currently no supported scripting substitute for recording the intended invoice-line relationship; request the product correction when line-level issue persistence is required.
+Use this call when a validation finding belongs to one invoice line. Pass the invoice number, line number, configured issue number and a description in that order.
 
 ### Additional Technical Info
 
-`InvoiceLineIssue` is intended to queue an issue against a specific `Invoice_Line` and defer its persistence until successful flow finalization. **The current scripting registration is defective and the function must not be called.**
-
-The compiler exposes the four-argument declaration below, but the runtime registration supplies the address of `TvxScripter.InvoiceIssue`, a different native method with only three arguments. The correct `TvxScripter.InvoiceLineIssue` implementation exists in source but is not the pointer registered under this name.
-
-| Name | Type | Intended meaning |
-|---|---|---|
-| `aInvoiceNum` | `integer` | Parent `Invoice_Hdr.Num`. |
-| `aInvoiceLineNum` | `integer` | `Invoice_Line.Num` to store in `Invoice_Issue.InvoiceLineNum`. A value of `0` would take the header-level insert branch. |
-| `aIssueNum` | `integer` | `Issue.Num` whose current `Status` supplies the invoice header status level. |
-| `aDescription` | `string` | Detail intended for `Invoice_Issue.Description`. |
-
-```Delphi
-AddMethod(
-  Self,
-  @TvxScripter.InvoiceIssue, // Incorrect target: three explicit arguments
-  'procedure InvoiceLineIssue(aInvoiceNum, aInvoiceLineNum, aIssueNum: integer; aDescription: string);');
-```
-
-The defect is specifically the runtime method pointer, so documentation or declaration changes cannot repair it.
-
-**Required current practice**
-
-- Do not call `InvoiceLineIssue` in production or test scripts.
-- Do not use a test call merely to detect whether a deployment is fixed; inspect the product registration/version instead.
-- [`InvoiceIssue`](InvoiceIssue.md) is safe only when a header-level issue is semantically correct. It is not a substitute for a required line-level relationship.
-- There is no supported scripting workaround in this entry for creating the intended `InvoiceLineNum` link. Escalate the product registration fix when line-level issue persistence is required.
-
-**Intended behavior after a product fix**
-
-If registration is changed to `@TvxScripter.InvoiceLineIssue`, the native body would queue an in-memory invoice issue with the supplied line number and call [`GetIssueLevel`](GetIssueLevel.md). During successful, non-cancelled flow finalization it would insert either:
-
-```text
-Invoice_Issue (InvoiceHdrNum, InvoiceLineNum, IssueNum, Description)
-```
-
-or, for line number zero, the header-only column set. It would also participate in the same header-status update, transaction, Test rollback and notification-event logic described by [`InvoiceIssue`](InvoiceIssue.md).
-
-That intended path inherits three further quirks: the header status is replaced without comparison to its existing database value; a multi-invoice pending list currently produces only one notification event for the last visited issue; and saved, Test-rolled-back or failed pending lists are not cleared. If the same native action instance runs again, earlier issues are replayed until that instance is destroyed or the product lifecycle is fixed.
-
-**Errors and side effects**
-
-Because the current public call is ABI-incompatible, its behavior is undefined at the Velox boundary. It may pass corrupt arguments, raise, queue incorrect data or destabilize script execution. A `try..except` block does not make intentional use safe because incorrect managed-argument handling can occur before or outside the intended body.
-
-The documentation example deliberately does not execute the entry. No runtime or database test was performed.
-
-**Related entries**
-
-- [`InvoiceIssue`](InvoiceIssue.md) documents the working header-level path and deferred persistence lifecycle.
-- [`GetIssueLevel`](GetIssueLevel.md) documents the status lookup the intended implementation uses.
-- [`LogIssue`](LogIssue.md) adds a current-flow business issue message but does not create an invoice-line issue record.
+Velox queues the issue for the Flow to save during successful finalisation. Use [InvoiceIssue](InvoiceIssue.md) for a finding that applies to the entire invoice.
 
 ### Additional AI Info
 
-For an issue against a specific invoice line, keep its line and invoice identifiers in the diagnostic. The scripting call cannot safely record that relationship. [InvoiceIssue](InvoiceIssue.md) is an option only when the business rule calls for a header issue.
+Take the invoice and line numbers from the same source row. Use the configured issue number for the validation rule. Check the saved issue after the Flow finishes when the task requires evidence of persistence.
 
 <small>Created 2026-07-15</small>

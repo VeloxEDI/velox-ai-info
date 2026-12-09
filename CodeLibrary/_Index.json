@@ -6932,7 +6932,7 @@
   },
   "TvxFileEventType": {
    "visible": true,
-   "declaration": "TvxFileEventType = ( fetNone, fetRead, fetWrite, fetAudit, fetError, fetIssue, fetTemp, fetTransport, fetDelete )",
+   "declaration": "TvxFileEventType = ( fetNone, fetRead, fetWrite, fetDownload, fetAudit, fetError, fetIssue, fetTemp, fetTransport, fetDelete )",
    "seemore": "",
    "seealso": "",
    "deprecated": "",
@@ -6956,7 +6956,7 @@
   },
   "TFieldType": {
    "visible": true,
-   "declaration": "TFieldType = (ftUnknown, ftString, ftSmallint, ftInteger, ftWord, ftBoolean, ftFloat, ftCurrency, ftBCD, ftDate, ftTime, ftDateTime, ftBytes, ftVarBytes, ftAutoInc, ftBlob, ftMemo, ftGraphic, ftFmtMemo, ftParadoxOle, ftDBaseOle, ftTypedBinary, ftCursor, ftFixedChar, ftWideString, ftLargeint, ftADT, ",
+   "declaration": "TFieldType = (ftUnknown, ftString, ftSmallint, ftInteger, ftWord, ftBoolean, ftFloat, ftCurrency, ftBCD, ftDate, ftTime, ftDateTime, ftBytes, ftVarBytes, ftAutoInc, ftBlob, ftMemo, ftGraphic, ftFmtMemo, ftParadoxOle, ftDBaseOle, ftTypedBinary, ftCursor, ftFixedChar, ftWideString, ftLargeint, ftADT, ftArray, ftReference, ftDataSet, ftOraBlob, ftOraClob, ftVariant, ftInterface, ftIDispatch, ftGuid, ftTimeStamp, ftFMTBcd, ftFixedWideChar, ftWideMemo, ftOraTimeStamp, ftOraInterval, ftLongWord, ftShortint, ftByte, ftExtended, ftConnection, ftParams, ftStream, ftTimeStampOffset, ftObject, ftSingle, ftLargeUint)",
    "seemore": "",
    "seealso": "",
    "deprecated": "",
@@ -9014,7 +9014,7 @@
   },
   "fetIssue": {
    "visible": true,
-   "declaration": "fetIssue = 5",
+   "declaration": "fetIssue = 6",
    "seemore": "",
    "seealso": "",
    "deprecated": "",
@@ -9726,7 +9726,7 @@
   },
   "fetTransport": {
    "visible": true,
-   "declaration": "fetTransport = 7",
+   "declaration": "fetTransport = 8",
    "seemore": "",
    "seealso": "",
    "deprecated": "",
@@ -11972,6 +11972,14 @@
    "deprecated": "",
    "path": "Constants\\Enumeration\\ftSingle.md"
   },
+  "ftLargeUint": {
+   "visible": true,
+   "declaration": "ftLargeUint = 52",
+   "seemore": "",
+   "seealso": "",
+   "deprecated": "",
+   "path": "Constants\\Enumeration\\ftLargeUint.md"
+  },
   "Order_Ordered_String": {
    "visible": true,
    "declaration": "Order_Ordered_String = Ordered",
@@ -12158,7 +12166,7 @@
   },
   "fetTemp": {
    "visible": true,
-   "declaration": "fetTemp = 6",
+   "declaration": "fetTemp = 7",
    "seemore": "",
    "seealso": "",
    "deprecated": "",
@@ -12174,7 +12182,7 @@
   },
   "fetError": {
    "visible": true,
-   "declaration": "fetError = 4",
+   "declaration": "fetError = 5",
    "seemore": "",
    "seealso": "",
    "deprecated": "",
@@ -13246,11 +13254,19 @@
   },
   "fetDelete": {
    "visible": true,
-   "declaration": "fetDelete = 8",
+   "declaration": "fetDelete = 9",
    "seemore": "",
    "seealso": "",
    "deprecated": "",
    "path": "Constants\\Enumeration\\fetDelete.md"
+  },
+  "fetDownload": {
+   "visible": true,
+   "declaration": "fetDownload = 3",
+   "seemore": "",
+   "seealso": "",
+   "deprecated": "",
+   "path": "Constants\\Enumeration\\fetDownload.md"
   },
   "ftBoolean": {
    "visible": true,
@@ -13342,7 +13358,7 @@
   },
   "fetAudit": {
    "visible": true,
-   "declaration": "fetAudit = 3",
+   "declaration": "fetAudit = 4",
    "seemore": "",
    "seealso": "",
    "deprecated": "",

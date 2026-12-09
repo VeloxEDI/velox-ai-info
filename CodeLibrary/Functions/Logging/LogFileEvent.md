@@ -1,6 +1,6 @@
 ---
 title: "LogFileEvent"
-description: "Record a file read or write in the flow log."
+description: "Record a file event in the flow log."
 sidebar_position: 8
 classification: public
 status: review-required
@@ -11,7 +11,6 @@ keywords:
   - logging
   - file-audit
   - enumeration
-  - defect
 ---
 
 ```Delphi
@@ -36,11 +35,11 @@ end;
 
 ### Usage
 
-Use `LogFileEvent` when the script already has a file path and a read or write event to record. Pass the full path first and `fetRead` or `fetWrite` second. Call it after the operation succeeds so the log describes what happened. Use [LogFileRead](LogFileRead.md), [LogFileWrite](LogFileWrite.md) or [LogFileDownload](LogFileDownload.md) when the operation is known in advance.
+Use `LogFileEvent` when the script already has a file path and a file event to record. Pass the full path first and the file event second. Call it after the operation succeeds so the log describes what happened. Use [LogFileRead](LogFileRead.md), [LogFileWrite](LogFileWrite.md) or [LogFileDownload](LogFileDownload.md) when the operation is known in advance.
 
 ### Additional Technical Info
 
-Only `fetNone`, `fetRead` and `fetWrite` match their event labels. Other [TvxFileEventType](../../Types/Enumerations/TvxFileEventType.md) values record a different event.
+Select the named [file event](../../Types/Enumerations/TvxFileEventType.md) that describes the operation, including `fetDownload` for a download.
 
 When a saved Test log is deleted, Velox can also delete files recorded as writes. Record only files created for that test as `fetWrite`. The flow log settings determine whether Velox saves the log.
 

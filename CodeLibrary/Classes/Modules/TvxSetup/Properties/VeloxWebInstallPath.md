@@ -1,52 +1,37 @@
 ---
 title: VeloxWebInstallPath
-description: "Do not read or assign VeloxWebInstallPath from a current Velox script."
+description: "Read or set the Velox Web installation folder."
 sidebar_position: 13
 classification: public
 status: review-required
 owner: Cam Hart
-keywords: [velox, scripting, setup, web-install-path, registration-mismatch]
+keywords: [velox, scripting, setup, web-install-path]
 ---
 
 ```Delphi
-property VeloxWebInstallPath: Integer read write;
+property VeloxWebInstallPath: string read write;
 ```
 
 ### Example
 
 ```Delphi
-procedure ScriptEvent(var Value: Variant);
+procedure ScriptEvent(var Value: variant);
 begin
-  // Do not access Setup.VeloxWebInstallPath in scripts:
-  // its compile-time declaration and runtime registration are broken.
-  Value := Null;
+  // Read the configured web installation folder on this host.
+  Value := Setup.VeloxWebInstallPath;
 end;
 ```
 
 ### Usage
 
-Do not read or assign `VeloxWebInstallPath` from a current Velox script. The exposed property is unusable: its declared type and executable access do not agree.
-
-Manage the Velox Web installation directory through governed host setup instead. Do not substitute [`VeloxWebUrl`](VeloxWebUrl.md), which is a web address rather than the server filesystem path.
+Use `Setup.VeloxWebInstallPath` when a script needs the folder where Velox Web is installed. Assign a folder path as a string to change the setup value.
 
 ### Additional Technical Info
 
-`VeloxWebInstallPath` is present in generated Code Library structure but is **not a usable script property in the current product**.
-
-Do not use, test or feature-detect it from a production script.
-
-A future product fix must make the compiler type and runtime helper agree before script access is supported.
-
-**Native setting behaviour (host code only)**
-
-The host's native String setting stores the Velox web installation base. New setup defaults to a test/production IIS path according to mode.
-
-Host code appends `wwwroot\openapi\` to locate generated OpenAPI files and stores a derived copy during setup save. The setter does not validate containment, create the directory, check service identity access or deploy the website.
-
-Do not confuse this server filesystem path with [`VeloxWebUrl`](VeloxWebUrl.md). Exposing or changing it can disclose/redirect web-root file access and requires governed host configuration.
+Velox adds a trailing path delimiter when the property is assigned. The web installation folder and the web URL serve different purposes.
 
 ### Additional AI Info
 
-When a user needs the Velox Web installation path, inspect the host setup. A successful compile of a script that reads this property cannot establish a usable runtime binding.
+Use this value for a filesystem operation. Use [VeloxWebUrl](VeloxWebUrl.md) when the destination needs an address for an HTTP request.
 
 <small>Created 2026-07-15</small>

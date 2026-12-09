@@ -80,8 +80,6 @@ Parsing is lexical and does not require a real path.
 
 ### Additional AI Info
 
-For a worked use of `ExtractFilePath` inside another operation, see the example for [AppendIdFilename](AppendIdFilename.md).
-
-**Result** The prefix through the final backslash or drive colon on the current Windows build, or an empty string when neither occurs.
+Use this to obtain the folder prefix of an output filename. A bare filename returns an empty string. When the file must go in a specific folder, supply that folder before writing.
 
 <small>Created 2026-07-15</small>

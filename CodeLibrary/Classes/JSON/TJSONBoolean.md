@@ -47,7 +47,7 @@ When non-null, `AsString` is exactly the lowercase JSON literal `true` or `false
 
 Objects emit a null-marked Boolean as `null`. Arrays have a traced defect: their serializer branches on `ValueType`, receives blank `AsString` for a null-marked Boolean and emits an empty token. A one-item array therefore collapses to `[]`, while mixed arrays can become invalid JSON. Use a real `TJSONNull` node when an array must contain JSON null.
 
-The Velox Scripting runtime also misbinds inherited `NotNull` to the `IsNull` read helper, so the two script properties return the same value. Test `IsNull` directly and invert it when a non-null predicate is required.
+A present Boolean false still has a value. Use `NotNull` to distinguish it from null.
 
 Inherited `CopyFrom` must receive another `TJSONBoolean`; the override performs no runtime type check. `IsEqual` compares type, case-sensitive name and `AsString`, not the null flag, so two cleared Boolean nodes with different retained payloads can compare equal.
 

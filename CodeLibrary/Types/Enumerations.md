@@ -16,7 +16,7 @@ Velox script enumerations are named ordinal types. Unless stated otherwise, the 
 |---|---|---|---|
 | Client datasets | [`TDataPacketFormat`](Enumerations/TDataPacketFormat.md) | Binary or XML packet serialization | Format controls bytes and encoding, not logical rows. |
 | Lists | [`TDuplicates`](Enumerations/TDuplicates.md) | Sorted-list duplicate policy | Comparison rules and existing entries affect results. |
-| Datasets | [`TFieldType`](Enumerations/TFieldType.md) | Field/parameter logical type | Script importer omits host `ftLargeUint`. |
+| Datasets | [`TFieldType`](Enumerations/TFieldType.md) | Field/parameter logical type | Includes unsigned 64-bit fields. |
 | HTTP | [`TIdHTTPProtocolVersion`](Enumerations/TIdHTTPProtocolVersion.md) | HTTP/1.0 or 1.1 | This is separate from TLS. |
 | Mail | [`TIdMessageEncoding`](Enumerations/TIdMessageEncoding.md) | Whole-message layout | Not character or transfer encoding. |
 | Mail | [`TIdMessageFlags`](Enumerations/TIdMessageFlags.md) | IMAP message state | Flags normally travel in a set. |
@@ -27,7 +27,7 @@ Velox script enumerations are named ordinal types. Unless stated otherwise, the 
 | Datasets | [`TLocateOption`](Enumerations/TLocateOption.md) | Locate matching behavior | Used through `TLocateOptions`; provider behavior matters. |
 | XML | [`TsdElementType`](Enumerations/TsdElementType.md) | NativeXML node kind | Raw navigation includes non-element nodes. |
 | Authentication | [`TvxAuthType`](Enumerations/TvxAuthType.md) | Basic, bearer, OAuth or Windows selection | Script importer omits host `fatNTLM`. |
-| File audit | [`TvxFileEventType`](Enumerations/TvxFileEventType.md) | File lifecycle event | Omitted host `fetDownload` shifts later ordinals. |
+| File audit | [`TvxFileEventType`](Enumerations/TvxFileEventType.md) | File lifecycle event | Choose the named file event. |
 | File definitions | [`TvxFileType`](Enumerations/TvxFileType.md) | Legacy file parser family | `fftExcel` is an old alias-like member. |
 | OAuth | [`TvxGrantType`](Enumerations/TvxGrantType.md) | Grant flow | Password grant is obsolete; Auto is provider data. |
 | HTTP | [`TvxHTTPMethod`](Enumerations/TvxHTTPMethod.md) | Request method or routing sentinel | Any/Custom are not ordinary fixed methods. |
@@ -40,7 +40,7 @@ Velox script enumerations are named ordinal types. Unless stated otherwise, the 
 - Compare named members and use `case` statements. Do not persist `Ord(...)` unless the same exact importer declaration is part of the data contract.
 - An enumeration is one value. A `set of` type can hold zero or more members; see the separate [Sets](Sets.md) branch.
 - Validate values entering through configuration, JSON, databases, Variants or numeric casts before assigning them to an enumeration.
-- Treat importer/host mismatches as type-boundary defects. `TvxFileEventType` has a shifted ordinal after omitted `fetDownload`; `TvxAuthType` omits trailing `fatNTLM`; `TFieldType` omits trailing `ftLargeUint`.
+- Select enumeration members by name. Use `fatWindows` for integrated Windows authentication.
 - `Low`, `High`, `Ord`, `Pred` and `Succ` express ordinal mechanics but do not provide business meaning. Prefer explicit named mapping tables.
 
 ## Additional AI Info

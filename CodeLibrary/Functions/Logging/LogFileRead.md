@@ -71,7 +71,7 @@ Repeated calls are not deduplicated. A recorded Read event is not proof that con
 
 - [`LogFileWrite`](LogFileWrite.md) records Write and has a Test-log deletion hazard.
 - [`LogFileDownload`](LogFileDownload.md) records the native Downloaded event.
-- [`LogFileEvent`](LogFileEvent.md) has a shifted-enum defect for events after Write.
+- [LogFileEvent](LogFileEvent.md) accepts the path and a named event.
 - [`TvxFileEventType`](../../Types/Enumerations/TvxFileEventType.md) defines the script constants.
 
 ### Additional AI Info

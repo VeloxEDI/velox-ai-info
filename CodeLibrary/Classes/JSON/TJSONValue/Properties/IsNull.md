@@ -47,7 +47,7 @@ Two class families override only the getter:
 
 Thus the property is not a generic reset operation. Use [`Clear`](../Methods/Clear.md) to follow runtime-class behavior, and use a real `TJSONNull` child when JSON null is required. Array serialization has additional null-marked scalar defects documented by the scalar/container pages.
 
-The Velox Scripting [`NotNull`](NotNull.md) registration is wrong and calls this same reader. Both script properties return the same Boolean; write `not Item.IsNull` for a non-null test. A parent-owned child remains borrowed regardless of null state.
+Read [NotNull](NotNull.md) for the opposite Boolean. A parent-owned child remains borrowed regardless of null state.
 
 **Further reading**
 

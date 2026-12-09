@@ -87,6 +87,6 @@ Large rule sets and many tokens produce proportional repeated comparisons.
 
 ### Additional AI Info
 
-When choosing a companion entry for `ProperCase`, consider [SplitString](SplitString.md) — splits trimmed text on one separator character, discarding every empty field and replacing the output array.
+Keep the three exception lists in parameter order. Supply an empty string array for an unused list, so that the remaining lists still apply to their intended rules.
 
 <small>Created 2026-07-15</small>

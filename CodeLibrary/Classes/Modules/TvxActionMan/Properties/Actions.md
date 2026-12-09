@@ -57,8 +57,6 @@ Indexes are zero-based. Guard every access with `Index >= 0` and `Index < Action
 
 The runtime helper passes the index to the native manager, which returns its child at that position cast as `TvxActionItem`.
 
-The runtime importer contains an earlier erroneous helper also registered under the name `Actions`, but it then registers the real indexed getter.
-
 **Errors and quirks**
 
 - Negative or `Index >= ActionCount` input reaches the underlying child list and can raise a range/list error.
@@ -70,7 +68,7 @@ The runtime importer contains an earlier erroneous helper also registered under 
 
 - [`ActionCount`](ActionCount.md) — supplies the exclusive upper bound.
 - [`TvxActionItem`](../../TvxActionItem.md) — returned type and ownership contract.
-- [`LinkedActionFID`](LinkedActionFID.md) — separate declared property affected by the runtime naming defect.
+- [LinkedActionFID](LinkedActionFID.md) holds the linked Flow identifier.
 - [`TvxActionMan`](../../TvxActionMan.md) — collection owner.
 
 ### Additional AI Info

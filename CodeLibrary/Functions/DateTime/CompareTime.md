@@ -74,8 +74,6 @@ It converts each argument with `TimeToMilliSeconds`, compares the two integer co
 
 ### Additional AI Info
 
-Use distinguishable sample values for `A`, `B` when checking `CompareTime`. They share the `TDateTime` type, so a successful compile alone cannot detect reversed arguments.
-
-**Result** `-1` when the time in `A` is earlier, `0` when both times match to the millisecond, or `1` when the time in `A` is later.
+Use the sign of this result when comparing times of day. Use CompareDateTime when the calendar date also matters.
 
 <small>Created 2026-07-15</small>
