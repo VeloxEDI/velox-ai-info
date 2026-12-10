@@ -27,29 +27,29 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| ViewProcesses.cbFolders | NamedBy Label2: For Folder | cbFolders / TvxTreeComboBox | View Processes | For Folder value for View Processes. | Forms/frmViewProcesses.pas:695 |
-| ViewProcesses.gActions | Name: g Actions | gActions / TcxGrid | View Processes | View and select g Actions records in View Processes. | Forms/frmViewProcesses.pas:644 |
-| ViewProcesses.vActions | Name: v Actions | vActions / TcxGridDBTableView | View Processes | View and select v Actions records in View Processes. | Forms/frmViewProcesses.pas:648 |
-| ViewProcesses.vActionsName | Caption: Flow | vActionsName / TcxGridDBColumn | View Processes | Flow column in View Processes. | Forms/frmViewProcesses.pas:652 |
-| ViewProcesses.vActionsActive | Caption: Active | vActionsActive / TcxGridDBColumn | View Processes | Active column in View Processes. | Forms/frmViewProcesses.pas:655 |
-| ViewProcesses.vActionsStatus | Caption: Status | vActionsStatus / TcxGridDBColumn | View Processes | Status column in View Processes. | Forms/frmViewProcesses.pas:658 |
-| ViewProcesses.vActionsLastRun | Caption: Last Run Time | vActionsLastRun / TcxGridDBColumn | View Processes | Last Run Time column in View Processes. | Forms/frmViewProcesses.pas:661 |
-| ViewProcesses.vActionsNextRun | Caption: Next Run Time | vActionsNextRun / TcxGridDBColumn | View Processes | Next Run Time column in View Processes. | Forms/frmViewProcesses.pas:664 |
-| ViewProcesses.vActionsExecutionDescription | Caption: Execution Description | vActionsExecutionDescription / TcxGridDBColumn | View Processes | Execution Description column in View Processes. | Forms/frmViewProcesses.pas:667 |
-| ViewProcesses.vActionsExecution | Caption: Execution | vActionsExecution / TcxGridDBColumn | View Processes | Execution column in View Processes. | Forms/frmViewProcesses.pas:670 |
-| ViewProcesses.vActionsFolder | Caption: Folder | vActionsFolder / TcxGridDBColumn | View Processes / Visible=False | Folder column in View Processes. | Forms/frmViewProcesses.pas:673 |
-| ViewProcesses.vActionsFID | Caption: Flow FID | vActionsFID / TcxGridDBColumn | View Processes / Visible=False | Flow FID column in View Processes. | Forms/frmViewProcesses.pas:676 |
-| ViewProcesses.vActionsArchived | Caption: Archived | vActionsArchived / TcxGridDBColumn | View Processes / Visible=False | Archived column in View Processes. | Forms/frmViewProcesses.pas:679 |
-| ViewProcesses.vActionDetails | Name: v Action Details | vActionDetails / TcxGridDBTableView | View Processes | View and select v Action Details records in View Processes. | Forms/frmViewProcesses.pas:682 |
-| ViewProcesses.vActionDetailsFileName | Caption: Files currently being processed | vActionDetailsFileName / TcxGridDBColumn | View Processes | Files currently being processed column in View Processes. | Forms/frmViewProcesses.pas:686 |
-| ViewProcesses.vActionDetailsFID | Observe live | vActionDetailsFID / TcxGridDBColumn | View Processes / Visible=False | v Action Details FID column in View Processes. | Forms/frmViewProcesses.pas:689 |
-| ViewProcesses.cbMonitored | Caption: Include Monitored | cbMonitored / TcxCheckBox | View Processes | Enable or disable Include Monitored in View Processes. | Forms/frmViewProcesses.pas:692 |
-| ViewProcesses.cbScheduled | Caption: Include Scheduled | cbScheduled / TcxCheckBox | View Processes | Enable or disable Include Scheduled in View Processes. | Forms/frmViewProcesses.pas:698 |
-| ViewProcesses.Label2 | Caption: For Folder | Label2 / TcxLabel | View Processes | Label: For Folder in View Processes. | Forms/frmViewProcesses.pas:701 |
-| ViewProcesses.bSearch | Observe live | bSearch / TcxButton | View Processes | Perform Refresh in View Processes. | Forms/frmViewProcesses.pas:704 |
-| ViewProcesses.cxButton1 | Observe live | cxButton1 / TcxButton | View Processes | Perform Close in View Processes. | Forms/frmViewProcesses.pas:707 |
-| ViewProcesses.cbAutoExpand | Caption: Auto Expanded | cbAutoExpand / TcxCheckBox | View Processes | Enable or disable Auto Expanded in View Processes. | Forms/frmViewProcesses.pas:710 |
-| ViewProcesses.cbAutoSearch | Caption: Auto Refresh | cbAutoSearch / TcxCheckBox | View Processes | Enable or disable Auto Refresh in View Processes. | Forms/frmViewProcesses.pas:713 |
+| ViewProcesses.cbFolders | NamedBy Label2: For Folder | cbFolders / TvxTreeComboBox | View Processes | For Folder value for View Processes. | Forms/frmViewProcesses.pas:679 |
+| ViewProcesses.gActions | Name: g Actions | gActions / TcxGrid | View Processes | View and select g Actions records in View Processes. | Forms/frmViewProcesses.pas:628 |
+| ViewProcesses.vActions | Name: v Actions | vActions / TcxGridDBTableView | View Processes | View and select v Actions records in View Processes. | Forms/frmViewProcesses.pas:632 |
+| ViewProcesses.vActionsName | Caption: Flow | vActionsName / TcxGridDBColumn | View Processes | Flow column in View Processes. | Forms/frmViewProcesses.pas:636 |
+| ViewProcesses.vActionsActive | Caption: Active | vActionsActive / TcxGridDBColumn | View Processes | Active column in View Processes. | Forms/frmViewProcesses.pas:639 |
+| ViewProcesses.vActionsStatus | Caption: Status | vActionsStatus / TcxGridDBColumn | View Processes | Status column in View Processes. | Forms/frmViewProcesses.pas:642 |
+| ViewProcesses.vActionsLastRun | Caption: Last Run Time | vActionsLastRun / TcxGridDBColumn | View Processes | Last Run Time column in View Processes. | Forms/frmViewProcesses.pas:645 |
+| ViewProcesses.vActionsNextRun | Caption: Next Run Time | vActionsNextRun / TcxGridDBColumn | View Processes | Next Run Time column in View Processes. | Forms/frmViewProcesses.pas:648 |
+| ViewProcesses.vActionsExecutionDescription | Caption: Execution Description | vActionsExecutionDescription / TcxGridDBColumn | View Processes | Execution Description column in View Processes. | Forms/frmViewProcesses.pas:651 |
+| ViewProcesses.vActionsExecution | Caption: Execution | vActionsExecution / TcxGridDBColumn | View Processes | Execution column in View Processes. | Forms/frmViewProcesses.pas:654 |
+| ViewProcesses.vActionsFolder | Caption: Folder | vActionsFolder / TcxGridDBColumn | View Processes / Visible=False | Folder column in View Processes. | Forms/frmViewProcesses.pas:657 |
+| ViewProcesses.vActionsFID | Caption: Flow FID | vActionsFID / TcxGridDBColumn | View Processes / Visible=False | Flow FID column in View Processes. | Forms/frmViewProcesses.pas:660 |
+| ViewProcesses.vActionsArchived | Caption: Archived | vActionsArchived / TcxGridDBColumn | View Processes / Visible=False | Archived column in View Processes. | Forms/frmViewProcesses.pas:663 |
+| ViewProcesses.vActionDetails | Name: v Action Details | vActionDetails / TcxGridDBTableView | View Processes | View and select v Action Details records in View Processes. | Forms/frmViewProcesses.pas:666 |
+| ViewProcesses.vActionDetailsFileName | Caption: Files currently being processed | vActionDetailsFileName / TcxGridDBColumn | View Processes | Files currently being processed column in View Processes. | Forms/frmViewProcesses.pas:670 |
+| ViewProcesses.vActionDetailsFID | Observe live | vActionDetailsFID / TcxGridDBColumn | View Processes / Visible=False | v Action Details FID column in View Processes. | Forms/frmViewProcesses.pas:673 |
+| ViewProcesses.cbMonitored | Caption: Include Monitored | cbMonitored / TcxCheckBox | View Processes | Enable or disable Include Monitored in View Processes. | Forms/frmViewProcesses.pas:676 |
+| ViewProcesses.cbScheduled | Caption: Include Scheduled | cbScheduled / TcxCheckBox | View Processes | Enable or disable Include Scheduled in View Processes. | Forms/frmViewProcesses.pas:682 |
+| ViewProcesses.Label2 | Caption: For Folder | Label2 / TcxLabel | View Processes | Label: For Folder in View Processes. | Forms/frmViewProcesses.pas:685 |
+| ViewProcesses.bSearch | Observe live | bSearch / TcxButton | View Processes | Perform Refresh in View Processes. | Forms/frmViewProcesses.pas:688 |
+| ViewProcesses.cxButton1 | Observe live | cxButton1 / TcxButton | View Processes | Perform Close in View Processes. | Forms/frmViewProcesses.pas:691 |
+| ViewProcesses.cbAutoExpand | Caption: Auto Expanded | cbAutoExpand / TcxCheckBox | View Processes | Enable or disable Auto Expanded in View Processes. | Forms/frmViewProcesses.pas:694 |
+| ViewProcesses.cbAutoSearch | Caption: Auto Refresh | cbAutoSearch / TcxCheckBox | View Processes | Enable or disable Auto Refresh in View Processes. | Forms/frmViewProcesses.pas:697 |
 
 ## Other controls and commands
 
@@ -63,9 +63,9 @@ These controls have no explicit automation assignment in the extracted form hier
 | aRefresh / TAction | Refresh | View Processes | OnExecute=aRefreshExecute | Forms/frmViewProcesses.dfm:321 |
 | aClose / TAction | Close | View Processes | OnExecute=aCloseExecute | Forms/frmViewProcesses.dfm:326 |
 | aRefreshItem / TAction | Refresh | View Processes | OnExecute=aRefreshItemExecute | Forms/frmViewProcesses.dfm:331 |
-| popupHeader / TcxGridPopupMenu |  | View Processes |  | Forms/frmViewProcesses.dfm:356 |
-| N2 / TMenuItem | - | View Processes |  | Forms/frmViewProcesses.dfm:421 |
-| MenuImages / TImageList |  | View Processes |  | Forms/frmViewProcesses.dfm:444 |
+| popupHeader / TcxGridPopupMenu |  | View Processes |  | Forms/frmViewProcesses.dfm:357 |
+| N2 / TMenuItem | - | View Processes |  | Forms/frmViewProcesses.dfm:422 |
+| MenuImages / TImageList |  | View Processes |  | Forms/frmViewProcesses.dfm:445 |
 
 ## Source fingerprints
 
@@ -74,6 +74,6 @@ SHA-256 of each source file used for this page, including inherited forms. These
 - `Forms/frmBaseForm.dfm`: `3a9a58a83f4a9310fa8c74f33fd72be468daea7461bf944b3b98d539cfab85a0`.
 - `Forms/frmBaseForm.pas`: `4fcdafd07ee9913378ef5b6812ebc252621cfa162d76955a8c7d3ea7c531a3da`.
 - `Forms/frmBaseViewForm.dfm`: `9f1be4ad4b5011ee8302423c97a5a7fcebf8b20721d91cd107a86c232193abfd`.
-- `Forms/frmBaseViewForm.pas`: `369148297e18e42d25b3f4ee35c6177af7a654dba01047e2dd0ea7195bbc6220`.
-- `Forms/frmViewProcesses.dfm`: `91178fbb54e05407ab263e1e0d470274b0098d1bf421d2d6e9d0cd7d7069eec9`.
-- `Forms/frmViewProcesses.pas`: `c38289a02faf5e0753df284be5f5c1cfb0ba3de87bdfbe6da399c00acd562b97`.
+- `Forms/frmBaseViewForm.pas`: `38921542cf28fb108c34b30ee073576460b037ea232eac1df573eb33ed3f4d3b`.
+- `Forms/frmViewProcesses.dfm`: `6349b4185044c4a879abadc1af460fbf62fcaa24fd5b19634e946104bc280422`.
+- `Forms/frmViewProcesses.pas`: `03a8997e9c623bd619c76aaf0cdf91031ac94b3c338fad31b70efff460b682c4`.

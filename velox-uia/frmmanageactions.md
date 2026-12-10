@@ -27,29 +27,29 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| ManageActions.cbFolders | NamedBy Label2: For Folder | cbFolders / TvxTreeComboBox | Manage Flows | For Folder value for Manage Flows. | Forms/frmManageActions.pas:543 |
-| ManageActions.gActions | Name: g Actions | gActions / TcxGrid | Manage Flows | View and select g Actions records in Manage Flows. | Forms/frmManageActions.pas:505 |
-| ManageActions.vActions | Name: v Actions | vActions / TcxGridDBTableView | Manage Flows | View and select v Actions records in Manage Flows. | Forms/frmManageActions.pas:509 |
-| ManageActions.vActionsName | Caption: Flow | vActionsName / TcxGridDBColumn | Manage Flows | Flow column in Manage Flows. | Forms/frmManageActions.pas:513 |
-| ManageActions.vActionsProdRevision | Caption: Prod Ver | vActionsProdRevision / TcxGridDBColumn | Manage Flows | Prod Ver column in Manage Flows. | Forms/frmManageActions.pas:516 |
-| ManageActions.vActionsTestRevision | Caption: Test Ver | vActionsTestRevision / TcxGridDBColumn | Manage Flows | Test Ver column in Manage Flows. | Forms/frmManageActions.pas:519 |
-| ManageActions.vActionsActive | Caption: Active | vActionsActive / TcxGridDBColumn | Manage Flows | Active column in Manage Flows. | Forms/frmManageActions.pas:522 |
-| ManageActions.vActionsExecutionDescription | Caption: Execution Description | vActionsExecutionDescription / TcxGridDBColumn | Manage Flows | Execution Description column in Manage Flows. | Forms/frmManageActions.pas:525 |
-| ManageActions.vActionsExecution | Caption: Execution | vActionsExecution / TcxGridDBColumn | Manage Flows | Execution column in Manage Flows. | Forms/frmManageActions.pas:528 |
-| ManageActions.vActionsFolder | Caption: Folder | vActionsFolder / TcxGridDBColumn | Manage Flows / Visible=False | Folder column in Manage Flows. | Forms/frmManageActions.pas:531 |
-| ManageActions.vActionsFID | Caption: Flow FID | vActionsFID / TcxGridDBColumn | Manage Flows / Visible=False | Flow FID column in Manage Flows. | Forms/frmManageActions.pas:534 |
-| ManageActions.vActionsArchived | Caption: Archived | vActionsArchived / TcxGridDBColumn | Manage Flows / Visible=False | Archived column in Manage Flows. | Forms/frmManageActions.pas:537 |
-| ManageActions.cbMonitored | Caption: Include Monitored | cbMonitored / TcxCheckBox | Manage Flows | Enable or disable Include Monitored in Manage Flows. | Forms/frmManageActions.pas:540 |
-| ManageActions.cbManual | Caption: Include Manual | cbManual / TcxCheckBox | Manage Flows | Enable or disable Include Manual in Manage Flows. | Forms/frmManageActions.pas:546 |
-| ManageActions.cbScheduled | Caption: Include Scheduled | cbScheduled / TcxCheckBox | Manage Flows | Enable or disable Include Scheduled in Manage Flows. | Forms/frmManageActions.pas:549 |
-| ManageActions.Label2 | Caption: For Folder | Label2 / TcxLabel | Manage Flows | Label: For Folder in Manage Flows. | Forms/frmManageActions.pas:552 |
-| ManageActions.cbREST | Caption: Include REST | cbREST / TcxCheckBox | Manage Flows | Enable or disable Include REST in Manage Flows. | Forms/frmManageActions.pas:555 |
-| ManageActions.bSearch | Observe live | bSearch / TcxButton | Manage Flows | Perform Search in Manage Flows. | Forms/frmManageActions.pas:558 |
-| ManageActions.cbAutoSearch | Caption: Auto Search | cbAutoSearch / TcxCheckBox | Manage Flows | Enable or disable Auto Search in Manage Flows. | Forms/frmManageActions.pas:561 |
-| ManageActions.cxButton1 | Observe live | cxButton1 / TcxButton | Manage Flows | Perform Close in Manage Flows. | Forms/frmManageActions.pas:564 |
-| ManageActions.cbAutoExpand | Caption: Auto Expanded | cbAutoExpand / TcxCheckBox | Manage Flows | Enable or disable Auto Expanded in Manage Flows. | Forms/frmManageActions.pas:567 |
-| ManageActions.cbHighlightMissing | Caption: Highlight missing | cbHighlightMissing / TcxCheckBox | Manage Flows | Enable or disable Highlight missing in Manage Flows. | Forms/frmManageActions.pas:570 |
-| ManageActions.cbHighlightDifferences | Caption: Highlight differences | cbHighlightDifferences / TcxCheckBox | Manage Flows | Enable or disable Highlight differences in Manage Flows. | Forms/frmManageActions.pas:573 |
+| ManageActions.cbFolders | NamedBy Label2: For Folder | cbFolders / TvxTreeComboBox | Manage Flows | For Folder value for Manage Flows. | Forms/frmManageActions.pas:527 |
+| ManageActions.gActions | Name: g Actions | gActions / TcxGrid | Manage Flows | View and select g Actions records in Manage Flows. | Forms/frmManageActions.pas:489 |
+| ManageActions.vActions | Name: v Actions | vActions / TcxGridDBTableView | Manage Flows | View and select v Actions records in Manage Flows. | Forms/frmManageActions.pas:493 |
+| ManageActions.vActionsName | Caption: Flow | vActionsName / TcxGridDBColumn | Manage Flows | Flow column in Manage Flows. | Forms/frmManageActions.pas:497 |
+| ManageActions.vActionsProdRevision | Caption: Prod Ver | vActionsProdRevision / TcxGridDBColumn | Manage Flows | Prod Ver column in Manage Flows. | Forms/frmManageActions.pas:500 |
+| ManageActions.vActionsTestRevision | Caption: Test Ver | vActionsTestRevision / TcxGridDBColumn | Manage Flows | Test Ver column in Manage Flows. | Forms/frmManageActions.pas:503 |
+| ManageActions.vActionsActive | Caption: Active | vActionsActive / TcxGridDBColumn | Manage Flows | Active column in Manage Flows. | Forms/frmManageActions.pas:506 |
+| ManageActions.vActionsExecutionDescription | Caption: Execution Description | vActionsExecutionDescription / TcxGridDBColumn | Manage Flows | Execution Description column in Manage Flows. | Forms/frmManageActions.pas:509 |
+| ManageActions.vActionsExecution | Caption: Execution | vActionsExecution / TcxGridDBColumn | Manage Flows | Execution column in Manage Flows. | Forms/frmManageActions.pas:512 |
+| ManageActions.vActionsFolder | Caption: Folder | vActionsFolder / TcxGridDBColumn | Manage Flows / Visible=False | Folder column in Manage Flows. | Forms/frmManageActions.pas:515 |
+| ManageActions.vActionsFID | Caption: Flow FID | vActionsFID / TcxGridDBColumn | Manage Flows / Visible=False | Flow FID column in Manage Flows. | Forms/frmManageActions.pas:518 |
+| ManageActions.vActionsArchived | Caption: Archived | vActionsArchived / TcxGridDBColumn | Manage Flows / Visible=False | Archived column in Manage Flows. | Forms/frmManageActions.pas:521 |
+| ManageActions.cbMonitored | Caption: Include Monitored | cbMonitored / TcxCheckBox | Manage Flows | Enable or disable Include Monitored in Manage Flows. | Forms/frmManageActions.pas:524 |
+| ManageActions.cbManual | Caption: Include Manual | cbManual / TcxCheckBox | Manage Flows | Enable or disable Include Manual in Manage Flows. | Forms/frmManageActions.pas:530 |
+| ManageActions.cbScheduled | Caption: Include Scheduled | cbScheduled / TcxCheckBox | Manage Flows | Enable or disable Include Scheduled in Manage Flows. | Forms/frmManageActions.pas:533 |
+| ManageActions.Label2 | Caption: For Folder | Label2 / TcxLabel | Manage Flows | Label: For Folder in Manage Flows. | Forms/frmManageActions.pas:536 |
+| ManageActions.cbREST | Caption: Include REST | cbREST / TcxCheckBox | Manage Flows | Enable or disable Include REST in Manage Flows. | Forms/frmManageActions.pas:539 |
+| ManageActions.bSearch | Observe live | bSearch / TcxButton | Manage Flows | Perform Search in Manage Flows. | Forms/frmManageActions.pas:542 |
+| ManageActions.cbAutoSearch | Caption: Auto Search | cbAutoSearch / TcxCheckBox | Manage Flows | Enable or disable Auto Search in Manage Flows. | Forms/frmManageActions.pas:545 |
+| ManageActions.cxButton1 | Observe live | cxButton1 / TcxButton | Manage Flows | Perform Close in Manage Flows. | Forms/frmManageActions.pas:548 |
+| ManageActions.cbAutoExpand | Caption: Auto Expanded | cbAutoExpand / TcxCheckBox | Manage Flows | Enable or disable Auto Expanded in Manage Flows. | Forms/frmManageActions.pas:551 |
+| ManageActions.cbHighlightMissing | Caption: Highlight missing | cbHighlightMissing / TcxCheckBox | Manage Flows | Enable or disable Highlight missing in Manage Flows. | Forms/frmManageActions.pas:554 |
+| ManageActions.cbHighlightDifferences | Caption: Highlight differences | cbHighlightDifferences / TcxCheckBox | Manage Flows | Enable or disable Highlight differences in Manage Flows. | Forms/frmManageActions.pas:557 |
 
 ## Other controls and commands
 
@@ -63,8 +63,8 @@ These controls have no explicit automation assignment in the extracted form hier
 | aExportAction / TAction | Export | Manage Flows | OnExecute=aExportActionExecute | Forms/frmManageActions.dfm:298 |
 | aImport / TAction | Import | Manage Flows |  | Forms/frmManageActions.dfm:303 |
 | aClose / TAction | Close | Manage Flows | OnExecute=aCloseExecute | Forms/frmManageActions.dfm:307 |
-| popupHeader / TcxGridPopupMenu |  | Manage Flows |  | Forms/frmManageActions.dfm:332 |
-| N1 / TMenuItem | - | Manage Flows |  | Forms/frmManageActions.dfm:396 |
+| popupHeader / TcxGridPopupMenu |  | Manage Flows |  | Forms/frmManageActions.dfm:333 |
+| N1 / TMenuItem | - | Manage Flows |  | Forms/frmManageActions.dfm:397 |
 
 ## Source fingerprints
 
@@ -73,6 +73,6 @@ SHA-256 of each source file used for this page, including inherited forms. These
 - `Forms/frmBaseForm.dfm`: `3a9a58a83f4a9310fa8c74f33fd72be468daea7461bf944b3b98d539cfab85a0`.
 - `Forms/frmBaseForm.pas`: `4fcdafd07ee9913378ef5b6812ebc252621cfa162d76955a8c7d3ea7c531a3da`.
 - `Forms/frmBaseViewForm.dfm`: `9f1be4ad4b5011ee8302423c97a5a7fcebf8b20721d91cd107a86c232193abfd`.
-- `Forms/frmBaseViewForm.pas`: `369148297e18e42d25b3f4ee35c6177af7a654dba01047e2dd0ea7195bbc6220`.
-- `Forms/frmManageActions.dfm`: `1282e02c03025ec0b0ea03594c79bfce82336197a6cb1f67c94446d968451972`.
-- `Forms/frmManageActions.pas`: `8a8ce820416d4c93f776f389b949dd940c8f0e783a2a66782d3d8a1cadb2461d`.
+- `Forms/frmBaseViewForm.pas`: `38921542cf28fb108c34b30ee073576460b037ea232eac1df573eb33ed3f4d3b`.
+- `Forms/frmManageActions.dfm`: `86307e837768ca10dc1039e15fea4d4336f071337d5c8bc007bdfb19ff0b506a`.
+- `Forms/frmManageActions.pas`: `2ff3952b6c9cafed3b3a44a968c15394f46085da4cb8bb76b9889de01f91ea29`.

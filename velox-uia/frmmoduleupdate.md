@@ -52,6 +52,6 @@ SHA-256 of each source file used for this page, including inherited forms. These
 - `Forms/frmBaseForm.dfm`: `3a9a58a83f4a9310fa8c74f33fd72be468daea7461bf944b3b98d539cfab85a0`.
 - `Forms/frmBaseForm.pas`: `4fcdafd07ee9913378ef5b6812ebc252621cfa162d76955a8c7d3ea7c531a3da`.
 - `Forms/frmBaseViewForm.dfm`: `9f1be4ad4b5011ee8302423c97a5a7fcebf8b20721d91cd107a86c232193abfd`.
-- `Forms/frmBaseViewForm.pas`: `369148297e18e42d25b3f4ee35c6177af7a654dba01047e2dd0ea7195bbc6220`.
+- `Forms/frmBaseViewForm.pas`: `38921542cf28fb108c34b30ee073576460b037ea232eac1df573eb33ed3f4d3b`.
 - `Forms/frmModuleUpdate.dfm`: `d367a40d8594b74c26fb8f8dec452db9dfd9a92ab04496bfc0a789198482eb76`.
 - `Forms/frmModuleUpdate.pas`: `4812dc2903df9e1a62853f328c7de1f54c2f8da2376f1e748c51b9ba9602cf24`.
