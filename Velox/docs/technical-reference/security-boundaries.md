@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [security, credentials, certificates]
 ---
 
-Velox security is shared across Windows identities, databases, configuration, files/certificates, Transports, scripts and deployment gateways. A successful connection test, encrypted stored password or security declaration is not a security approval.
+Check which Windows account, database login or gateway identity performs each part of an integration. Test access using that identity before enabling the Flow.
 
 ## Trust boundaries and controls
 
@@ -33,7 +33,7 @@ Velox security is shared across Windows identities, databases, configuration, fi
 - Some certificate/verification callbacks and protocol-version labels have implementation limitations documented on the relevant Transport pages; prove the exact deployed handshake.
 - The VxData portal's current internal Velox service client is configured independently from browser TLS; protect that internal network path and validate the deployed architecture.
 
-Do not publish credentials, private keys, customer data or security-sensitive topology. Escalate any uncertain TLS/authentication behaviour before production use.
+When asking for help, provide the endpoint role and the TLS or sign-in error. Remove tokens, passwords and private keys from logs. Test a protected route from the client that will use it before opening access.
 
 - [Service accounts](../install-and-upgrade/plan/service-accounts.md)
 - [Transport concepts](../design-and-build/transports/transport-concepts.md)

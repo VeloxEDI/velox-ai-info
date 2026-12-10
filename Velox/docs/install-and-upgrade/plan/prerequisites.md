@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [prerequisites, windows, database]
 ---
 
-Confirm every item below against the release-specific support statement before scheduling installation. The product source and distribution contain 32-bit and 64-bit variants and several database drivers, but their presence does not certify every Windows, database or driver combination.
+Before scheduling installation, check that the release supports your Windows version, database and driver. Match the driver architecture to the Velox process that will use it.
 
 ## Go/no-go checklist
 
@@ -24,7 +24,7 @@ Confirm every item below against the release-specific support statement before s
 | Filesystem | Application and shared-data locations, backup scope and service-account access agreed |
 | Recovery | Tested backups or snapshots and a decision point for rollback |
 
-Do not infer support from a selectable provider, bundled DLL or historical install folder. If the release does not state a supported combination, obtain confirmation from Velox Support before proceeding.
+If your Windows, database or driver version is missing from the support information, confirm it with Velox Support before installing.
 
 ## Related tasks
 

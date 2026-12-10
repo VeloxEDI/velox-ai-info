@@ -7,7 +7,7 @@ status: review-required
 owner: Cam Hart
 ---
 
-Use this catalogue after [connecting to an instance](velox-mcp.md). Discover the live input schema before calling a tool. A module FID is a GUID. Execution logs and Transport logs each have their own numeric identifiers. Keep the same environment from lookup through verification.
+After [connecting to an instance](velox-mcp.md), read the available tool names and input fields. Use a module’s FID to look up configuration. Use the numeric execution or Transport log ID to look up a run. Stay in the same environment.
 
 ## Configuration modules
 
@@ -31,7 +31,7 @@ List to find candidates, get the full module to inspect its configuration, and u
 | Folder | `list_folders` | `get_folder` | `save_folder` |
 | General Setup | `list_setups` | `get_setup` | `save_setup` |
 
-For an update, start from the complete current module text. Preserve unrelated fields and nested objects. Supply the current `expected_revision` in `P.T` form and explicit Test. For a new FID the creation expectation is `absent`. If another user saved first, reread and reconcile their change before submitting a new proposal.
+For an update, start from the complete current module text. Preserve unrelated fields and nested objects. Supply the current `expected_revision` in `P.T` form and explicit Test. When you create a module with a new FID, set `expected_revision` to `absent`. If another user saved first, reread and reconcile their change before submitting a new proposal.
 
 | Task | Tools and observable result |
 | --- | --- |

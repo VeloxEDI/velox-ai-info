@@ -9,11 +9,10 @@ owner: Cam Hart
 keywords: ["transport-test", "queue", "transport-log"]
 ---
 
-Test a Transport with sanitised content, then verify Flow queue creation and VeloxService delivery as separate outcomes.
+Test one delivery from start to finish. Check the Flow log to see that it queued the item. Check the Transport log and the receiver to see whether the item arrived.
 
 ## Before you begin
 
-- **Audience:** Implementers and authorised operators.
 - **Prerequisites:** An inactive Transport configured for a non-production endpoint and a tested local File Connection where applicable.
 - **Permissions:** Endpoint, mailbox, queue and folder access for both the interactive user and VeloxService account.
 - **Starting state:** Use a unique test correlation value and ensure no earlier queued item can be confused with this test.
@@ -47,7 +46,7 @@ An outbound Transport allows one sending worker by default. A higher thread limi
 
 ## Recover or roll back
 
-Disable the owning Flow/Transport path before manipulating files or queue items. Preserve logs and the original input. Determine whether the receiver processed the item before resending. Use receiver-specific reversal or compensating procedures; changing a Transport Log does not reverse an external effect.
+Pause the Flow or Transport before moving a file back or retrying a queued item. Keep the original input and log number. Ask the receiver whether it accepted the first attempt. If it did, agree how to correct that delivery before sending again.
 
 ## Troubleshoot
 

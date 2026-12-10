@@ -1,6 +1,6 @@
 ---
 title: "Configure Scriptlets"
-description: "Create reusable script includes, understand cache invalidation and govern dependencies across Velox modules."
+description: "Create a Scriptlet, include it in a script and test the modules that use it."
 sidebar_position: 40
 classification: public
 status: approved
@@ -8,22 +8,25 @@ owner: Cam Hart
 keywords: [Scriptlet, Velox Scripting include, cache, _Common]
 ---
 
-A Scriptlet stores reusable script text for inclusion by Maps, Transports, custom scripts and other script-aware modules. Velox creates a default `_Common` Scriptlet when required and missing; treat it as shared platform configuration.
+Use a Scriptlet when several scripts need the same function or procedure. Edit the shared code once, then compile the scripts that include it.
 
-| Property | Default | Effect |
-| --- | --- | --- |
-| **Scriptlet name** | New Scriptlet | Module identity used for selection/include relations. |
-| **Script** | Empty | Persisted Velox Scripting text. Runtime readers use a thread-safe `ScriptText` accessor. |
-| **Last position** | `1` | Editor cursor/position state; it does not affect script semantics. |
+<span id="procedure"></span>
 
-Saving or deleting a Scriptlet updates its environment’s cache. Test and Production can each hold a Scriptlet with the same code and different contents. Reopen and compile its callers in the intended environment. A running execution may already hold the code it loaded.
+## Create and use a Scriptlet
 
-## Procedure
+1. In Test, create a Scriptlet. Enter a **Script Name** that describes the work.
+2. Write the function or procedure. Compile it, read the messages in **Output**, then save it.
+3. Open the calling script. Drag the Scriptlet into the editor to add its include directive. Call the function or procedure from the event that needs it.
+4. Compile the caller and run it with a sample input. Before you change a shared function’s parameters, use **Check Usage** to find its callers.
 
-1. Define the Scriptlet's inputs, outputs, failure behaviour and supported callers.
-2. Keep the code small and deterministic; do not store secrets in source.
-3. Save and compile it in each consuming event/context because available objects differ.
-4. Use **Check Usage** and test every dependent module before changing shared signatures or behaviour.
-5. Reject direct or indirect include cycles and ambiguous global state.
+## Technical reference
 
-Use the installed [Code Library](../scripting-code-library/code-library.md) for exact functions. See [variables](variables.md) and [scripting concepts](../scripting-code-library/scripting-concepts.md).
+| Property | Effect |
+| --- | --- |
+| Script Name | Identifies the Scriptlet in Designer and in include directives. Check callers after a rename. |
+| Folder / Notes | Choose where to find the Scriptlet and describe the inputs its callers must supply. |
+| Script editor | Holds the Object Pascal code available to callers. |
+| Search Text / Show Code Folding | Find text or collapse procedures while editing. Designer remembers the top line when you save. |
+| Output | Shows compilation messages. Compile the calling event to check the objects available there. |
+
+Use [Code Library](../scripting-code-library/code-library.md) to look up a function’s parameters. Test and Production can have different code under the same Scriptlet name. Check the caller in the environment where it will run. See [Use variables and Scriptlets](../scripting-code-library/variables-and-scriptlets.md).

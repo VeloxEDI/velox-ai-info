@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [promotion, compare, production]
 ---
 
-Use **Compare with Prod**, **Update Test Config** or **Update Production Config** on applicable modules to review and move configuration. Promotion builds a configuration template and imports the selected module and dependencies into the other context; it is not a transactional deployment across configuration rows, databases, files and external systems.
+Compare the Test and Production copies before choosing **Update Test Config** or **Update Production Config**. Read the destination in the command name before you confirm it.
 
 ## Promote safely
 
@@ -23,7 +23,7 @@ Use **Compare with Prod**, **Update Test Config** or **Update Production Config*
 
 Do not promote credentials, hostnames, paths or endpoints merely because they work in test. Verify production-specific values and permissions. Database schema changes and binaries use the upgrade process, not ordinary module promotion.
 
-Rollback uses the approved configuration backup or prior controlled templates plus reconciliation of any completed external effects. Do not use **Update Test Config** as an improvised production rollback.
+To roll back, restore the previous Production configuration from its backup or reviewed template. Check any files, messages or database writes already sent. **Update Test Config** copies in the other direction.
 
 - [Configuration contexts](../administer-velox/environments/index.md)
 - [Compare and verify](compare-and-verify.md)

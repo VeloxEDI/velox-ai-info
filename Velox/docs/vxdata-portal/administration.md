@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [portal-admin, party, product]
 ---
 
-Current Administration pages require the `Administrator` role. The deployed application can expose account/user-party assignment, settings/issues, Velox Flow mappings, parties and relationships, products/UOM/temperature data, addresses, interfaces, applications, partners and shipment reference data.
+Sign in with the **Administrator** role to manage users, party access, Flow mappings and reference data. The available sections depend on the deployment.
 
 ## Administration families
 
@@ -32,7 +32,7 @@ Current Administration pages require the `Administrator` role. The deployed appl
 
 Role membership does not replace data ownership. Codes and relationships can be used by Velox integrations and external partners; renaming, disabling or duplicating them can change routing and reporting. Do not enter secrets in ordinary settings or reference fields. Treat **System Setting** records as deployment-owned unless the relevant runbook explicitly authorises a change.
 
-If a change causes errors, stop related actions, restore the previous governed value where safe and retain record identifiers, timestamps and error evidence. Database/schema repair belongs to the database runbook, not portal editing.
+If a change causes errors, stop related actions, restore the previous value if it is safe to do so and retain record identifiers, timestamps and error evidence. Database/schema repair belongs to the database runbook, not portal editing.
 
 - [Access and navigation](access-and-navigation.md)
 - [Transaction workflows](transaction-workflows.md)

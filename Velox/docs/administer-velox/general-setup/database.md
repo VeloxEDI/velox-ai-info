@@ -8,7 +8,9 @@ owner: Cam Hart
 keywords: [General Setup, database settings, VxConfig, VxData, VxLog]
 ---
 
-Use the selected instance’s configuration database for General Setup. To give a Flow access to another database, configure a [DB Connection](../../design-and-build/connections/database/index.md).
+General Setup applies to the selected instance’s configuration database. To read or write another database from a Flow, create a [DB Connection](../../design-and-build/connections/database/index.md).
+
+## Technical reference
 
 | Role | Purpose | Important boundary |
 | --- | --- | --- |

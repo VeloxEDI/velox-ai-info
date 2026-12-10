@@ -12,17 +12,17 @@ keywords:
   - "files"
 ---
 
-A Data Connection is a reusable Velox module that describes how to reach data. Velox has two confirmed connection kinds: **DB Connection** for databases and **File Connection** for files and folders.
+Use a DB Connection to open a database. Use a File Connection to find, name or move files. Set up access once, then select the Connection in the modules that need it.
 
 ## Why Connections are separate
 
-Separating access configuration from data structure lets several Definitions and Flows reuse the same resource settings. It also gives administrators one place to update a folder or database connection when a deployment changes.
+For example, two Definitions can read different tables through the same DB Connection. If the database moves to a new host, change the address once on that Connection and test both Definitions.
 
 This reuse creates a shared dependency. Before changing a Connection, check which Definitions, Flows, Maps, Reports or other modules use it.
 
 ## DB Connections
 
-A DB Connection holds the information Velox needs to create database connections, such as the selected database type, network location, database name and authentication options. DB Definitions and database-backed processing use the connection through Velox connection pools.
+A DB Connection holds the information Velox needs to create database connections, such as the selected database type, network location, database name and authentication options. Select this Connection on each DB Definition that needs to use that database.
 
 The product contains configuration paths for several database technologies, but actual support depends on the drivers and components installed in the selected distribution. Confirm the approved compatibility matrix before deploying a particular database, driver or authentication method.
 

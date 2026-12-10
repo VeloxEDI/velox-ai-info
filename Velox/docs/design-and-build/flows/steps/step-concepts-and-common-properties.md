@@ -8,19 +8,21 @@ owner: Cam Hart
 keywords: [Flow step, action order, source data, destination data, active step]
 ---
 
-An active Flow step runs as one item in the Flow's ordered action list. Within one attempt, Velox does not run these action items in parallel: it advances while the current Flow status is successful, the run is not cancelled and another item remains.
+Use **Active** and the step order to control the next operation in a Flow. Within one attempt, Velox finishes a step before starting the next and checks the status and cancellation state between steps.
 
-## Shared settings
+<span id="shared-settings"></span>
+
+## Technical reference
 
 | Setting | Default | Contract |
 | --- | --- | --- |
-| **Action Step** / `ActionName` | Type-specific `New ... Action` | Display/log name. Make it state the business action and object. |
+| **Action Step** | Type-specific `New ... Action` | Display/log name. Make it state the business action and object. |
 | **Action type** | Set by subtype | Determines validation and runtime executor. It is not a user-selected substitute for creating the correct type. |
-| **Module/action reference** / `ActionFIDS` | Empty | Stable reference to the selected Map, Report, Transport or Flow where required. |
-| **Active** / `ItemActive` | Selected | Inactive steps remain configured but are skipped. Record why a step is disabled. |
-| **Source Data** / `Source` | None | Flow data item opened/read by the step. Compatible choices depend on type and selected module. |
-| **Destination Data** / `Dest` | None | Flow data item receiving output where supported. |
-| **Ignore empty source data** | Cleared | Lets an applicable step proceed when its source is empty. Enable only when empty is an explicit valid outcome. |
+| **Module/action reference** | Empty | Stable reference to the selected Map, Report, Transport or Flow where required. |
+| **Active** | Selected | Inactive steps remain configured but are skipped. Record why a step is disabled. |
+| **Source Data** | None | Flow data item opened/read by the step. Compatible choices depend on type and selected module. |
+| **Destination Data** | None | Flow data item receiving output where supported. |
+| **Ignore empty source data and continue processing** | Cleared | Lets an applicable step proceed when its source is empty. Enable only when empty is an explicit valid outcome. |
 
 Changing list order changes business behaviour. A later step must not assume an output exists if an earlier step can ignore empty input, be inactive or finish with a non-success status.
 

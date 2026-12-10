@@ -12,7 +12,7 @@ keywords:
   - "definitions"
 ---
 
-Use this section to configure how Velox reaches data and how it interprets that data. It is intended for implementers and administrators who prepare reusable data sources for Flows, Maps, Reports and other modules.
+Start with the location of the data. Configure a Connection to reach it, then a Definition to describe it to Flows, Maps and Reports.
 
 ## Choose a path
 
@@ -34,4 +34,4 @@ Read [Data Definition concepts](data-definitions/definition-concepts.md) to unde
 
 ## Complete the configuration
 
-Create Connections before the Definitions that refer to them. Validate with non-production data and the same Windows or database identity that will run the workload. After changing a shared Connection or Definition, retest every affected Flow or other consuming module before using it in production.
+Create and test the Connection first. Then use it in the Definition. If you change either later, run each affected Flow with the same account and type of data it uses in service.

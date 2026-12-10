@@ -8,20 +8,26 @@ owner: Cam Hart
 keywords: [Variable Group, variable code, ParamType, encrypted variable, cache]
 ---
 
-A Variable Group stores named child variables for use by tags and scripts. Shared codes are an API: changing a code or type can break consumers without changing their module reference.
+Create a Variable Group when several scripts or tag fields need the same setting. For example, store a partner’s Test and Production folder names in their respective environments, then use the same variable code in the Flow.
 
-## Properties
+1. In Test, name the group and add a row under **Variables**.
+2. Enter a unique **Variable Code**, choose its **Type** and enter its **Value**. Use **Description** to tell the next editor what the value controls.
+3. Copy the displayed **Scripting Code** or **Tag Code** and substitute the variable code from your row. Save the group and run a caller in Test.
+4. Check the value separately in Production before using the same caller there.
 
-| Setting | Default | Effect |
-| --- | --- | --- |
-| **Variable Group name** | New Variable Group | Module identity. Non-default group code is derived from the configured prefix plus module name with spaces removed. Review the effective group code after rename. |
-| **Variable code** | Empty | Unique code within the group used by runtime lookup. Duplicate codes are rejected by validation. |
-| **Value** | Null | Persisted value returned through group/tag/script access. |
-| **Item name** | Empty | Human-readable description/name for the variable. |
-| **Operator** | `=` | Stored operator metadata used by applicable parameter/criteria contexts. |
-| **Parameter type** | String | Select the type the variable holds. Test nulls, dates and numbers with the formats your data uses. |
-| **Encrypted** | Cleared | Marks the value for encrypted persistence/display handling. It remains sensitive configuration; restrict database/export/log access. |
+<span id="properties"></span>
 
-Saving or deleting a Variable Group updates the cache for its environment. Test and Production retain their own values when you switch workspaces. A running Flow may already have evaluated a value, so verify the change with a fresh run in the intended environment.
+## Technical reference
 
-Do not use ordinary variables for long-lived credentials when a dedicated credential/key-vault mechanism exists. Avoid embedding secrets in logs or examples. Use **Check Usage**, preserve the prior value/type, test each consumer and verify the runtime refresh boundary before production activation. See [variables and Scriptlets](../scripting-code-library/variables-and-scriptlets.md).
+| Property | Effect |
+| --- | --- |
+| Variable Group | Names the group. Designer uses the name without spaces to build its scripting and tag references. Check callers after changing it. |
+| Scripting Code | Shows how to read a variable from Object Pascal. Replace the example variable name with the code from your row. |
+| Tag Code | Shows the tag pattern to use in settings that accept Velox tags. |
+| Variable Code | Identifies one value in the group. It must be a valid identifier and unique in that group. |
+| Type | Sets how Designer accepts the value and how scripts read it. Choose String, Password, Integer, Decimal, DateTime, Date, Time or Boolean. Changing a text value to Password clears its old value. Enter the password again before saving. |
+| Value | Sets the value returned for this variable in the selected environment. |
+| Description | Describes the variable for the next editor. |
+| Folder / Notes | Choose where the group appears in Designer and record instructions for maintaining it. |
+
+Use a new run to verify a changed value. A run already in progress may have read the previous value. See [Use variables and Scriptlets](../scripting-code-library/variables-and-scriptlets.md).

@@ -8,11 +8,11 @@ owner: Cam Hart
 keywords: [installation troubleshooting, upgrade failure, Velox service]
 ---
 
-Start with the earliest failing layer. Preserve the first error and the environment state before retrying; repeated partial installs or upgrades can hide the original cause.
+Record the first installation error and the step that produced it. Check that step before you repeat Setup or deploy the instance again.
 
 | Symptom | Likely causes | Safe diagnostic | Resolution and verification |
 | --- | --- | --- | --- |
-| Designer cannot load a system connection | Missing/invalid `Connections.json`, blank DisplayName, zero ConfigNum, unresolved database key or driver problem | Validate JSON and selected key; test database resolution under the interactive identity | Correct the profile/driver, reopen Designer and verify the intended environment |
+| Designer cannot load a system connection | Missing/invalid `Connections.json`, blank DisplayName, zero ConfigNum, unresolved database key or driver problem | Open the catalogue for this instance. Check that the selected key exists and that your Windows account can reach its database. | Correct the connection or driver, reopen Designer and check the environment name. |
 | Service starts then stops | Wrong connection key, service arguments, schema or account access | Match the registered executable, `-c="Example"`, optional `-test` and `-n="Example Instance"` to the intended instance. Read the first startup error. | Correct the reported dependency and start once. If Windows rejected a rotated password, [update the stored service password](plan/service-accounts.md#update-the-stored-password-for-a-managed-instance). |
 | API port does not listen | Port conflict, wrong service instance/key, listener startup failure | Check the configured port and owning process; review API Service startup log | Free/change the port, restart API Service and test a controlled REST Flow |
 | Files/configuration disappeared after install | Environment-owned ProgramData was overwritten by defaults | Stop processing and compare secure backup to current files | Restore reviewed files, reapply only required release assets, then revalidate |

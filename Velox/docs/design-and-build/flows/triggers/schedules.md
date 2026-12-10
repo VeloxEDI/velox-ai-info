@@ -12,27 +12,28 @@ keywords:
   - "service"
 ---
 
-Configure VeloxService to run a tested Flow on a daily, weekly or monthly schedule. A schedule can run once at its start time or repeat within a defined time window.
+Select a daily, weekly or monthly schedule to start a tested Flow from Velox Service. Set a start time for one run. To repeat, choose the interval and end time.
 
-## Saved defaults
+<span id="saved-defaults"></span>
 
-| Setting | New-Flow default |
-| --- | --- |
-| Schedule occurrence | Daily |
-| Run once immediately | Cleared |
-| Repeats | Cleared |
-| Repeat interval/unit | `10` minutes |
-| Daily interval | Every `1` day |
-| Monthly day | Day `1` |
-| Weekly days | Monday through Friday |
-| Start time | 12:01 am |
-| End/Until time | 11:59 pm |
+## Technical reference
+
+| Setting | New-Flow default | Effect |
+| --- | --- | --- |
+| **Occurs** | Daily | Choose Daily, Weekly or Monthly to show the interval fields for that schedule. |
+| **Every** | 1 | Sets the number of days, weeks or months between scheduled periods. |
+| **Weekly days** | Monday to Friday | Select each weekday on which the weekly schedule may start. |
+| **Month(s) on the** | Day 1 | Select the day of the month. For a day beyond the end of a month, the scheduler uses that month’s last day. |
+| **at / starting** | 12:01 am | Sets the time to run once or to begin a repeating window. The service host supplies the clock. |
+| **Repeats** | Cleared | Enables additional runs in the same schedule window. |
+| **every / Interval** | 10 minutes | Sets the time between repeat starts. Choose milliseconds, seconds, minutes or hours. |
+| **Until** | 11:59 pm | Ends the repeat window. It does not stop a Flow that has already started. |
+| **Run once immediately on start up of VeloxService** | Cleared | Requests a run when the schedule starts. Select it only if startup should also process work. |
 
 Defaults describe a newly created module; they do not activate a schedule while the trigger remains manual/none.
 
 ## Before you begin
 
-- **Audience:** Velox implementers and administrators responsible for automated processing.
 - **Prerequisites:** A saved Flow that has completed controlled manual testing, including its Connections, data, action steps and completion behaviour.
 - **Permissions:** Access to edit the Flow and to verify VeloxService. The service account needs every database, filesystem and external-system permission required by the Flow.
 - **Starting state:** Make the Flow inactive while changing and testing its schedule. Confirm the server's clock and time zone, and choose a quiet test window.

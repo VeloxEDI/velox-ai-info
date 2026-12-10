@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: ["ftp", "sftp", "lan"]
 ---
 
-Configure an inbound or outbound FTP, SFTP or LAN Transport for file exchange. Test the exact server implementation and security policy used by the target environment.
+Use LAN to exchange files with a folder that the service account can reach. Choose FTP or SFTP when a partner supplies a server, login and remote directory. Match the protocol and direction to the partner’s connection details.
 
 ## Scope
 
@@ -23,7 +23,7 @@ FTP and SFTP use a host, port, credentials/authentication and remote path. LAN u
 | SFTP | **Host**, **Port**, **User Name**, **Password**, **Path**, **Version**, **Authentication Type** and timeouts | Inbound **After Receiving**/**Move to Folder**; outbound temporary filename, post-upload move and indicator-file choices |
 | LAN | **UNC Path** | Inbound processing delay and **After Receiving**; outbound destination path |
 
-Use an approved secret store/configuration process. Do not place passwords or private-key material in documentation. Select TLS/SSH versions, certificates and host verification only from the deployment security policy; the existence of a UI option does not certify interoperability.
+For FTPS, get the TLS mode and certificate requirements from the server owner. For SFTP, get the SSH login method and key requirements. Use the credential fields on the Transport and test the connection from the service host.
 
 ## Controlled setup
 

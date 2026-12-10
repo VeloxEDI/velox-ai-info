@@ -8,15 +8,17 @@ owner: Cam Hart
 keywords: [Custom Script step, Velox Scripting, compile status, Flow script]
 ---
 
-Use a Custom Script step when one Flow needs a calculation, validation or decision that uses its own source data. Select the source before writing the script.
+Select the source data before you write a Custom Script step. Use the script for a calculation, check or decision that belongs to this Flow.
+
+## Technical reference
 
 | Setting | Default | Effect |
 | --- | --- | --- |
 | **Source Data** | None | Required. Select a Flow data item whose Definition can open for reading, even when the script only logs a message. |
-| **Script item name** / `ItemName` | New Script Item | Display/log identity. |
+| **Script item name** | New Script Item | Display/log identity. |
 | **Formula** | Empty until a template is created | Velox script text compiled/executed at runtime. |
 | **Compiled status** | New script | Use **Test Compile** in the script editor and read the result. Recompile after changing a referenced field or helper. |
-| **Ignore empty source data** | Cleared | Allows the step's empty-source path only when explicitly valid. |
+| **Source Type** | DB or File Definition | Filters the **Source Data** list. Select the type of the data item that the event reads. |
 
 ## Procedure
 

@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [import, CFG, Add, Update, Duplicate, Ignore, Same]
 ---
 
-Import is available from **File > Import** and may also be invoked for accepted dropped or pasted template files. Use only a trusted `.CFG` package whose source, checksum, product compatibility and intended target are known.
+Open **File > Import** and select the template. Review each proposed action and its dependencies before applying it to the selected environment.
 
 ## Import actions
 
@@ -36,4 +36,4 @@ An interrupted import can leave some modules saved. Inspect the target before im
 
 ## Additional AI Info
 
-If an import stopped midway, list each requested module by FID and the action selected in the import comparison. Reopen the target objects and identify which ones were saved. Use that inventory to decide what still needs importing. For a saved Flow, verify its local step bindings before reporting that the package works.
+After an interrupted import, compare the requested module IDs with the modules now saved in the target environment. For each, record the import action and whether it succeeded. On each saved Flow, reopen the steps and check their selected data before importing anything again.

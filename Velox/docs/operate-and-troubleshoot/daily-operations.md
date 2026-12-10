@@ -12,7 +12,7 @@ keywords:
   - "service"
 ---
 
-Check Windows service and Velox processing state, recent Flow failures, queued or failed Transports, disk space and agreed dependency health. Compare with the normal baseline and record anomalies before clearing, retrying or restarting anything.
+Start each check with service state, failed Flow runs and pending deliveries. A running service can still have work waiting for attention.
 
 ## Daily checklist
 
@@ -29,10 +29,14 @@ Check Windows service and Velox processing state, recent Flow failures, queued o
 
 Record time range, context, service/processing state, backlog counts/age, active incidents, deliberately disabled work, changes in progress and next action. Do not mark work recovered solely because an alert cleared; verify one current end-to-end transaction and any affected external destination.
 
-## Escalation evidence
+<span id="escalation-evidence"></span>
+
+## What to send to support
 
 Use the [incident evidence checklist](incident-evidence-checklist.md) for deviations. Escalate recurring or unexplained failures rather than deleting evidence to make a dashboard appear healthy.
 
-## Recovery boundary
+<span id="recovery-boundary"></span>
+
+## Resume work
 
 Continue with [Execution Logs](execution-logs.md), [Transport Logs](transport-logs.md) or the symptom-specific troubleshooting page.

@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [file-router, command-line, flow-step]
 ---
 
-File Router and Command Line steps cross operating-system security boundaries. Test them under the actual Designer or service identity with isolated files and approved executables.
+Use a File Router to choose a file destination. Use a Command Line step to start a program on the host. Test with separate files and the same account that will run the step.
 
 ## File Router
 
@@ -33,7 +33,7 @@ The step can process Velox tags in the executable/command and parameters, use sh
 
 :::warning Test Run can execute commands
 
-File Router copying is suppressed in test mode, but Command Line execution is not a general dry-run boundary. A test can run the real program with real permissions and side effects.
+During **Test Run**, the File Router checks the rule and skips the file copy. A Command Line step starts the program with the permissions of the account running the Flow. Use a Test path and Test arguments.
 
 :::
 

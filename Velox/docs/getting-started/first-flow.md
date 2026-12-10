@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [flow, tutorial, test-run]
 ---
 
-Create a manual Flow in Test that reads one example row and writes a message to its execution log.
+Create a manual Flow in Test that reads one row. You will know it ran when you find your script’s message in the execution log.
 
 ## Prerequisites
 
@@ -45,4 +45,4 @@ When you finish, check usage before archiving the tutorial Flow. Other modules m
 
 ## Additional AI Info
 
-When walking someone through this example remotely, check three observations in order. The Custom Script step has the intended source data item. The script compiles in that step. The execution log for this Flow contains the sample message and a final status. If the message is absent, read the first source-open or execution error before editing the message.
+If the sample log message is missing, open the Custom Script step and check its selected data item. Compile the script in that event. Open the log for this run and read the first error. A failure opening the source prevents the event from reaching its log statement.

@@ -12,19 +12,15 @@ keywords:
   - "integration"
 ---
 
-This tutorial creates a small Scriptlet and uses it in a Map field event. The fictional rule prefixes an incoming reference so that `1042` becomes `TEST-1042`.
+In this exercise you will create a Scriptlet, call it from a Map field event and check that an incoming reference of `1042` becomes `TEST-1042`.
 
-## What you will build
-
-Create a reusable function, include it in a Test Map and check the value written to a destination text field.
+<span id="what-you-will-build"></span>
 
 ## Prerequisites
 
 - Permission to create a Scriptlet and edit a test Map.
 - A non-production Map with a text destination field and sanitised source value `1042`.
 - The installed Code Library available in Designer.
-
-Function availability and event declarations can vary by installed Velox version. Compile this example in the target installation rather than treating the text as a version guarantee.
 
 ## Task 1: Create the Scriptlet
 
@@ -34,12 +30,13 @@ Function availability and event declarations can vary by installed Velox version
    ```pascal
    function AddExamplePrefix(const AValue: string): string;
    begin
+     // Keep the source reference and add the prefix required by the receiver.
      Result := 'TEST-' + AValue;
    end;
    ```
 
 3. Select **Test Compile**.
-4. Resolve any declaration or syntax error reported by the installed version, then save.
+4. Read the result in **Output**. Correct any error, compile again and save.
 
 Checkpoint: the Scriptlet compiles and reopens with the saved function.
 

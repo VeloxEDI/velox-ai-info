@@ -8,19 +8,25 @@ owner: Cam Hart
 keywords: [Map source, Map destination, ViewMap, FieldMap, master detail]
 ---
 
-A Map inherits a source and destination Definition reference and stores view/field mapping items against those structures. Stable Definition identities and names are therefore part of the Map contract.
+Select a source Definition and a destination Definition before mapping any fields. Check the affected Map rows after you rename a field or change a record relationship.
 
-## Module and mapping properties
+<span id="module-and-mapping-properties"></span>
+
+## Technical reference
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| **Source type / Definition** | No source | DB/File type and `SourceFIDS` reference opened for read. |
-| **Destination type / Definition** | No destination | DB/File type and `DestFIDS` reference opened for mapped output. |
-| **Initialised** | Cleared | Persists whether the Map design has been initialised/synchronised. Do not edit it manually. |
-| **Use XSI nil for nulls** | Cleared | Map-level null-output choice used for applicable XML/JSON destination behaviour; test against the destination contract. |
-| **Save data** | Runtime reset to selected | Controls applicable destination save behaviour during execution. It is runtime state rather than a normal setup checkbox in the saved Map contract. |
-| View description/mapping | Per destination view | Associates a destination dataview with its source and owns view events/record counters. |
-| Field name/type | Per destination field | Identifies the destination field and Velox field type; source comment confirms matching is by field name rather than a live field-object reference. |
+| View description/mapping | Per destination view | Connects the destination record to the source record that supplies its fields. Choose the matching detail view when a document has repeating lines. |
+| **Map Name** | New Map | Names the Map for selection on a Flow step. |
+| **Folder / Notes** | Optional | Choose where to find the Map and record its mapping rules. |
+| **Source Type / Source Data** | DB Definition or File Definition | Select the Definition whose records and fields the Map will read. |
+| **Dest Type / Destination Data** | DB Definition or File Definition | Select the Definition whose records and fields the Map will write. |
+| **Field / Type / Size** | From the selected Definition | Shows the field to map, its data type and the length it can hold. Check destination size before copying longer text. |
+| **Value** | Sample record | Shows the source value in the selected test record. Move between records to check that the mapping handles different inputs. |
+| **Global Script / Field Events** | Object Pascal | Use global code for shared Map logic and the selected event for the calculation or decision that belongs there. |
+| **X-Path** | XML or JSON Definition | Shows the path used by the Definition for this field. For XML this is an XPath. For JSON it is the field’s dot path. Use it to distinguish fields with similar names in different records. |
+| **Table** | DB Definition | Names the database table for the selected field. Use it to distinguish columns with the same name in joined tables. |
+| **Default Value** | Destination field | Shows the default from the destination Definition when one is set. Check it if a destination field has no explicit mapping. |
 
 ## Design procedure
 
@@ -31,4 +37,4 @@ A Map inherits a source and destination Definition reference and stores view/fie
 5. Verify data types, size/truncation, nulls, dates/time zones, decimal precision and repeated records.
 6. Preserve the current Map before accepting a Definition synchronisation/reset.
 
-Changing or renaming a Definition field can orphan a field-name mapping even when the module FID remains valid. Reopen, compile, preview and run an isolated persisted test after any Definition change. See [expressions and validation](expressions-and-validation.md) and [runtime troubleshooting](runtime-and-troubleshooting.md).
+Changing or renaming a Definition field can orphan a field-name mapping even when the module FID remains valid. Reopen the Map, compile its events and check the output from a sample run. See [expressions and validation](expressions-and-validation.md) and [runtime troubleshooting](runtime-and-troubleshooting.md).

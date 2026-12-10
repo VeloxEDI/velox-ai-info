@@ -12,7 +12,7 @@ keywords:
   - "trigger"
 ---
 
-A Flow is the Velox configuration that coordinates data, processing steps, triggers and completion behaviour. Implementers design Flows in Velox Designer; Designer, Velox Service or Velox API Service executes them according to the selected trigger.
+Use a Flow to put the inputs, processing steps and trigger for one integration in order. Build it in Designer. The trigger determines whether Designer, Velox Service or Velox API Service runs it.
 
 ## Flow configuration
 
@@ -72,7 +72,7 @@ Outbound sending is asynchronous: a Flow can create a Transport queue item that 
 
 Flows can be configured to log selected statuses, send notifications and retry some failed execution. Outbound Transport retry is a separate mechanism from Flow retry.
 
-Retry can repeat external effects. Before enabling it, confirm that database writes, file operations, API calls and downstream processing are safe to repeat. Linked-Flow failure and cycle behaviour requires scenario-specific verification, so do not rely on untested chains for recovery.
+Before enabling retries, run a Test case in which a later step fails after an earlier step writes a row or sends a message. Check what a second attempt would do to that same record or message.
 
 ## Related tasks
 

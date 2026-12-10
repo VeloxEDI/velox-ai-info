@@ -12,7 +12,7 @@ keywords:
   - "code-library"
 ---
 
-Velox Scripting adds Velox Scripting expressions and event code to Maps, Flows, file routing, Transports and other supported configuration. Use it for rules that cannot be expressed clearly with ordinary configuration.
+Use Velox Scripting for a calculation or decision that a Map, Flow or Transport setting cannot express. Start with the event that needs the result.
 
 ## Choose a starting point
 
@@ -26,7 +26,7 @@ Velox Scripting adds Velox Scripting expressions and event code to Maps, Flows, 
 
 Open a script from the module or field that owns it. The available objects and events vary by context, so code that works in one editor might not work in another.
 
-Compile before saving, then test the owning Map, Flow or Transport with sanitised data in a controlled environment. Compilation checks declarations and syntax; it does not prove that files, databases, credentials, remote systems or side effects will behave as intended.
+Compile the script in its event. Then run its Map, Flow or Transport against a Test destination. For example, if the script writes a file, open that file and check its name and contents.
 
 Treat shared variables and Scriptlets as dependencies. Review their callers and test affected integrations before changing them. Do not place secrets in examples or logs.
 

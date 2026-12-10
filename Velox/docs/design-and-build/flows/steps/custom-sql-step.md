@@ -8,13 +8,16 @@ owner: Cam Hart
 keywords: [Custom SQL step, SQL command, transaction, DB Definition]
 ---
 
-Use a Custom SQL step to run a statement on the first DB Connection in the selected DB Definition. Choose the Flow data item for that Definition. When transactions are enabled, the Flow requests commit or rollback at the end of the attempt.
+Choose a Flow data item backed by a DB Definition. Custom SQL runs on that Definition’s first DB Connection. With transactions enabled, Velox requests commit or rollback at the end of the attempt.
+
+## Technical reference
 
 | Field | Default | Contract |
 | --- | --- | --- |
-| **Source Data** | None | Required DB Definition item and its Connection(s). |
-| **SQL command** / `SQLCommand` | Empty | Enter the statement to execute. A blank command cancels the step before it opens the source. |
+| **Source Data** | None | Select a data item with at least one DB Connection. Velox executes the statement on its first connection. |
+| **SQL command** | Empty | Enter the statement to execute. A blank command cancels the step before it opens the source. |
 | **Active** | Selected | Clear while an unreviewed statement is saved. |
+| **Source Type** | DB or File Definition | Filters the list of Flow data items. Select a data item with a DB Connection for the statement. |
 
 ## Controls
 

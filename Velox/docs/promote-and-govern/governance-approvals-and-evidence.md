@@ -1,6 +1,6 @@
 ---
 title: "Govern configuration changes"
-description: "Record the minimum approvals, scope, evidence and recovery information for a Velox change."
+description: "Record who approved a change, which Flows it affects, how to test it and how to restore the previous settings."
 sidebar_position: 90
 classification: public
 status: approved
@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [change governance, approval, evidence, audit]
 ---
 
-Apply your organisation's change policy. Velox does not create approval merely because Designer exposes an export, import or production-update command.
+Record what will change, which integrations use it and who can approve it under your organisation’s change process.
 
 ## Minimum change record
 
@@ -24,4 +24,4 @@ Apply your organisation's change policy. Velox does not create approval merely b
 
 Sanitise evidence. Do not place passwords, tokens, private keys, raw customer payloads or an entire `.CFG` file into a general ticket. Prefer identifiers, timestamps, redacted excerpts and governed artefact references.
 
-Approval must cover the real blast radius: shared modules and Connections, runtime refresh, schedules/file monitors, gateway routes, downstream capacity and non-transactional output. Update the change record when the implemented action differs from the approved plan.
+List every shared module, Connection, schedule, monitor or gateway route the change affects. Identify any files or messages it could send and whether the receiver can handle them. Update the change record if the work changes.

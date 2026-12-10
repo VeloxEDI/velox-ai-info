@@ -8,18 +8,19 @@ owner: Cam Hart
 keywords: [Flow data, File Definition, File Connection, file lifecycle, monitor file]
 ---
 
-A file Flow data item combines a shared [File Definition](../../data-definitions/file/index.md) with the File Connection that supplies its runtime paths and name. It can act as inbound source, generated destination, report/Transport source or another step's structured file data.
+Select a [File Definition](../../data-definitions/file/index.md) for the structure and a File Connection for the path and filename. Name the item so a step author can tell which file to read or write.
 
-## Properties and dependencies
+<span id="properties-and-dependencies"></span>
+
+## Technical reference
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| **Data Item** / `SourceName` | New File Definition Item | Flow-local role name. |
-| **Definition** / `SourceFIDS` | Empty | Reference to the file structure/serialisation contract. |
-| **File Connection** / `FileConFIDS` | Empty unless supplied by the Definition | Runtime path, input mask and output naming authority. A missing reference prevents file access. |
+| **Data Item** | New File Definition Item | Flow-local role name. |
+| **Definition** | Empty | Reference to the file structure/serialisation contract. |
+| **File Connection** | Empty unless supplied by the Definition | Runtime path, input mask and output naming authority. A missing reference prevents file access. |
 | **Source type** | File | Makes the item available to file-compatible steps and file monitoring. |
-| **Runtime popup** | Cleared | Optional runtime selection path where supported; do not rely on it for service execution. |
-| **Current file / file number / engine** | Runtime state | Assigned while loading or writing. These are not saved choices. |
+| **DB Connection** | From the Definition | Lists the database connections used by this data item. Check which connection is selected for this Flow before you run it. |
 
 For an inbound monitor, the manager supplies the dequeued monitor file path to the Flow before execution. For manually run file data, the Designer test/load path chooses or derives the source according to the File Connection and setup form.
 

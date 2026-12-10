@@ -8,13 +8,13 @@ owner: Cam Hart
 keywords: [Velox upgrade, backup, readiness, rollback]
 ---
 
-An upgrade changes binaries and may require database or installed-data updates. Treat the release-specific upgrade instructions as authoritative; this page defines the minimum evidence and recoverability checks around them.
+Before upgrading, identify the running version and target package. Back up the files and databases the package changes, and check how to restore them.
 
 ## Readiness checks
 
 1. Identify the installed version, bitness, service names, connection key and test/production topology.
 2. Obtain the approved release package, checksum and release-specific database/update instructions.
-3. Review unresolved Flow, Transport and service work. Wait for safe completion or record the deliberate handling decision.
+3. Check for running Flows and queued deliveries. Let current work finish or record exactly which item will need attention after restart.
 4. Confirm maintenance timing, service-account availability, database administrator support and a tested rollback owner.
 5. Verify sufficient disk/database space and access to the previous working package.
 

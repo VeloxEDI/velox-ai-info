@@ -9,11 +9,11 @@ owner: Cam Hart
 keywords: [openapi, schema, api]
 ---
 
-An API module groups REST Flows and generates an OpenAPI 3.0.4 JSON document. It describes the intended contract; validate it against the deployed runtime before publication. Module name, version and at least one production or test server URL are required for generation.
+Generate an OpenAPI 3.0.4 JSON document for clients that need your REST paths and request formats. Enter an API name, version and at least one Test or Production server URL. Check the document against a request to the deployed API.
 
 ## Generated content
 
-The generator builds document information and servers from [API module properties](api-module-properties.md), then adds an operation for each linked REST Flow. The operation includes configured method/path metadata, groups, summary, description, parameters, request and response Definition schemas, MIME types and the configured success/client/server response codes.
+The document lists the servers from [API module properties](api-module-properties.md). Each linked REST Flow supplies its path, method, groups, summary, parameters and status codes. The request and response Definitions supply the schema and MIME type that clients see.
 
 It also declares:
 

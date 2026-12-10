@@ -8,17 +8,30 @@ owner: Cam Hart
 keywords: [JSON, JSON Root Type, array, object, File Definition]
 ---
 
-Use a JSON File Definition to turn a sample payload into records and fields, or to write records back to JSON. Supply a representative instance under **JSON Schema**. If your trading partner requires validation against a formal JSON Schema, include that check in your interface tests.
+Enter a sample JSON document under **JSON Schema** to build its records and fields. The same Definition can write records back to JSON. If a partner requires formal schema validation, check the output against that schema.
 
-## Configuration
+<span id="configuration"></span>
+
+## Technical reference
+
+For **File Definition Name**, **File Connection**, **DB Connection**, **Folder** and **Notes**, see [shared File Definition settings](index.md#common-settings-and-actions).
 
 | Setting | Default | Runtime/design effect |
 | --- | --- | --- |
-| **JSON Schema** / `JSONSchema` | Empty | File path or string processed with `<DEFAULTDIR>` substitution and loaded as a JSON sample by the outliner. Use sanitised representative content. |
+| **JSON Schema** | Empty | File path or string processed with `<DEFAULTDIR>` substitution and loaded as a JSON sample by the outliner. Use sanitised representative content. |
 | Record type in **Design → Records** | Choose for each dataview | Use **Array** for a list and **Object Array** for records stored under property names. The master dataview supplies the output document shape when the definition has no explicit root type. |
 | **Output "null" for fields without a value** | Cleared | Select when the receiving system requires explicit JSON nulls. Compare an empty value with an omitted property in the output. |
-| Output encoding and BOM | UTF-8, BOM cleared | Select UTF-16 only if the receiving system requires it. **Write BOM marker to file** adds a byte-order mark. Verify accented characters and the first bytes of a test output. |
+| **Encode as UTF-16 / Write BOM marker to file** | UTF-8, BOM cleared | Select UTF-16 only if the receiving system requires it. **Write BOM marker to file** adds a byte-order mark. Verify accented characters and the first bytes of a test output. |
 | Numeric field type | Choose for the source values | Use **Largeint** for signed 64-bit integers. Verify a value above 2,147,483,647 survives a read and write as a JSON number. Keep identifiers with leading zeros as strings. |
+
+### Record and field paths
+
+| Property | Effect |
+| --- | --- |
+| Root Path | Select the JSON property or array that supplies this dataview’s records. Choose the repeating level for detail rows. |
+| JSON Type | Describes the shape at that path. Use Array for a list and Object Array for records stored under property names. |
+| Field Path | Selects the property that supplies the field value. Check nested paths with two different records. |
+| Insert in Schema Order | Adds fields in the order found in the sample structure. Check which optional fields the sample contains. |
 
 ## Model the payload
 

@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [module, archive, usage]
 ---
 
-Modules are shared configuration objects. Before editing, renaming, archiving or deleting one, use **Check Usage** or the available relations view and record its callers.
+Before you rename, archive, disable or delete a module, open **Check Usage** and identify the Flows and other modules that use it.
 
 1. Confirm the configuration context and module identity.
 2. Check usage and dependent modules.
@@ -18,7 +18,7 @@ Modules are shared configuration objects. Before editing, renaming, archiving or
 5. Archive unused modules before permanent deletion where the current module type supports it.
 6. Restore and retest if an archive was premature. Delete only after backup, usage and retention checks pass.
 
-Exports/templates can contain dependency and environment information. Protect them and promote dependencies together. If callers fail, restore the previous configuration, reload affected services and verify each caller.
+Export the module and the modules it needs together. Keep the export where only the implementation team can read it. If a Flow fails after import, restore the previous settings and run that Flow again in Test.
 
 - [Configuration templates](../../promote-and-govern/configuration-templates.md)
 - [Maintenance tools](../../technical-reference/maintenance-tools.md)

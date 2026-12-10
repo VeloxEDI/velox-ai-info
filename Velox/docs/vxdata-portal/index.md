@@ -8,13 +8,13 @@ owner: Cam Hart
 keywords: [vxdata, portal, transactions]
 ---
 
-The VxData portal is the current browser interface for selected VxData transactions, reference data and configured Velox Flow actions. Available pages, fields, workflows and labels depend on the deployed build, VxData schema/application configuration, assigned parties and role.
+Use the VxData portal to find transactions, maintain reference data and run configured actions in a browser. Your role, assigned parties and the deployment determine which pages and actions appear.
 
 ## Boundaries
 
 | Layer | Purpose |
 | --- | --- |
-| Portal identity/role | Authenticates the user; current Administration and Dashboard controllers require the `Administrator` role. |
+| Portal identity/role | Signs you in. The Administration and Dashboard areas require the `Administrator` role. |
 | User-party assignment | Filters access to supported shipment, product, UOM and related party-owned records. |
 | VxData | Stores transaction/reference data used by the portal and integrations. |
 | Velox Flow mapping | Maps a portal action code to a Velox Flow FID and controls selected display/download behaviour. |

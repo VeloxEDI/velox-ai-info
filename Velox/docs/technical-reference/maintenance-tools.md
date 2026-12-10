@@ -9,14 +9,14 @@ owner: Cam Hart
 keywords: [maintenance, tools, xsd]
 ---
 
-Advanced tools can rewrite configuration or data and require backups, test-context use and change approval.
+Use a maintenance tool only when you know which configuration or data it will change. Back up that data and check the result in Test before using it in Production.
 
 | Tool | Purpose/effect | Required checks |
 | --- | --- | --- |
 | **Resave modules** | Loads and rewrites selected module serialisation | Full configuration backup; identified compatibility/repair reason; capture failures; reopen and test every affected type |
 | **Unused Modules** / **Check Usage** | Reads relation/usage candidates | Results depend on current relation metadata; manually verify scripts, external callers and linked relationships before archive/delete |
 | **Sync Relations** | Rebuilds module relationship metadata | Back up, run in controlled context, compare usage before/after and investigate lost/unexpected relations |
-| **Create All File Folders** | Creates configured File Connection folders | Runs with interactive identity; validate effective paths and then service-account access/ACL separately |
+| **Create All File Folders** | Creates configured File Connection folders | Check the resulting paths in Test. The tool uses your account. Confirm that the service account can read and write in those folders. |
 | **Update Passwords** | Applies credential changes across selected scope | Protect input, record exact scope, back up, coordinate rotation and test all dependent runtime Connections/Transports |
 | **Send Outbound Transports Now** | Prompts queued outbound processing | Record queue selection and reconcile receiver state; monitor one item before releasing a backlog |
 | **Create XSD** | Infers schema from XML samples | Use sanitised representative samples; generated schema is a draft requiring standards/data-owner/security review |

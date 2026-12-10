@@ -8,11 +8,11 @@ owner: Cam Hart
 keywords: [Flow ordering, concurrency, MaxThreadsPerAction, semaphore, transaction]
 ---
 
-Within one attempt, the Flow runs active steps in order. Multiple attempts can overlap, so give each attempt its own input and output identifiers.
+Velox runs the active steps of one attempt in order. Two attempts can run at the same time. Give each its own input and output names if they can overlap.
 
 ## Ordering within an attempt
 
-Active steps run in list order. The next step starts only after the current call returns and only while Flow status is successful and not cancelled. Asynchronous work started by a Command Line step can outlive that call when **Wait for process** is cleared; outbound Transport delivery occurs later in Transport processing.
+Velox runs active steps in list order. **Wait for command to finish** controls whether the next step waits for an external program. An outbound Transport step queues the file. The Transport sends it separately. Check the Flow’s cancellation setting when a step returns Cancelled.
 
 Sub Actions execute synchronously at their list position. Linked successor Flows execute only after successful completion, in configured link order.
 

@@ -8,13 +8,18 @@ owner: Cam Hart
 keywords: [IBM DB2, Db2, DB Connection, database provider]
 ---
 
-Velox Designer labels this method **IBM DB2**. Select it for an IBM Db2 endpoint that has a compatible provider installed and configured on the Designer and service hosts.
+Choose **IBM DB2** for an IBM Db2 database. Have the server name, database name and login ready. Check that the required provider is available on the service host.
 
-## Exposed settings
+<span id="exposed-settings"></span>
 
-The current setup form exposes the common **Server Name**, **Database Name**, **User Name**, **Password**, **Other parameters**, connection-lifetime, pool and transaction fields. It does not expose a Db2-specific option panel. Defaults are empty endpoint/credentials/parameters, disconnect-after-use cleared, persistent connection cleared, pool limits `0`, transactions enabled, and **Read Committed** for read and write isolation.
+## Technical reference
 
-SQL Server driver/authentication/trust settings, the MySQL version selector, and ADO/ODBC provider or alias settings are hidden. Their documented behaviour does not apply to IBM DB2.
+| Property | Effect |
+| --- | --- |
+| Server Name / Database Name | Select the Db2 server and the database the Flow will open. |
+| User Name / Password | Supply an account with access to the tables the Definition reads or writes. |
+| Other parameters | Pass any additional settings required by the installed provider. |
+| Disconnect after use / transactions | Use the [shared settings](index.md#advanced-settings) to control session reuse, transaction grouping and read or write isolation. |
 
 ## Deployment checks
 
@@ -25,4 +30,4 @@ SQL Server driver/authentication/trust settings, the MySQL version selector, and
 5. Save and select **Test**.
 6. Verify actual object access, query parameters, data types and writes through a [DB Definition](../../data-definitions/database-definitions.md) under the service identity.
 
-The method appearing in Designer is not a version compatibility statement. Retest after a provider, Db2 server, service account or host change. Use [Check Usage](../../../administer-velox/modules-and-folders/index.md) before changing a shared Connection.
+After a provider, Db2 server or account change, read a known Test row through the same Definition used by the Flow. Use [Check Usage](../../../administer-velox/modules-and-folders/index.md) before changing a shared Connection.

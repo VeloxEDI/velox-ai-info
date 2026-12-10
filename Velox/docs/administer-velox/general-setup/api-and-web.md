@@ -8,19 +8,40 @@ owner: Cam Hart
 keywords: [Velox API Service, API port, web path, TLS]
 ---
 
-Use these settings to configure the API listener and the addresses published for clients. Confirm which release and environment you are changing.
+Set the address and port clients use to reach the API. Check the selected environment before changing a listener or replacing a certificate.
+
+## Technical reference
 
 | UI purpose / property | Type/default | Verified use and limitation |
 | --- | --- | --- |
-| API domain / `VeloxAPIDomain` | host / `localhost` | Used to derive `VeloxAPIUrl` |
-| API port / `VeloxAPIPort` | integer / `8359` | API Service listener port; service also falls back to `8359` when stored value is `0` |
-| Enable API SSL / `VeloxAPIEnableSSL` | Boolean / `true` | Enables HTTPS on the configured API port in current builds. Configure the certificate and key before restarting. |
-| API certificate / `VeloxAPICertificate` | path / empty | Server certificate for the API hostname. Configure its matching private key and the key password if required. The service account needs access to both files. |
-| API URL / `VeloxAPIUrl` | derived read-only | `https://localhost:8359` with defaults |
-| Web domain / `VeloxWebDomain` | host / local FQDN | Used to derive web URL |
-| Web port / `VeloxWebPort` | integer / `443` | Derived web URL port |
-| Web install path / `VeloxWebInstallPath` | folder / test `c:\inetpub\Velox_Test\`, production `c:\inetpub\Velox\` | Used by API/OpenAPI export to `wwwroot\openapi\`; not the current Aspire deployment contract |
-| Web URL / `VeloxWebUrl` | derived read-only HTTPS URL | Display/persisted address |
+| **API → Domain Name** | host / `localhost` | Sets the host in the API address shown to clients. |
+| **API → Port** | integer / `8359` | Sets the port where the API service listens. A value of zero uses 8359. |
+| **API → Enable SSL Encryption (HTTPS)** | Boolean / `true` | Uses HTTPS on the API port. Select the certificate and matching private key before restarting the service. |
+| **API → Certificate File** | path / empty | Selects the server certificate for the API hostname. The service account must be able to read the file. |
+| **API URL** | derived read-only | Shows the API address formed from these settings. With the defaults the address is `https://localhost:8359`. |
+| **Web → Domain Name** | host / local FQDN | Sets the hostname in the web address. |
+| **Web → Port** | integer / `443` | Sets the port in the web address. |
+| **Web → Install Path** | folder / test `c:\inetpub\Velox_Test\`, production `c:\inetpub\Velox\` | Sets the base folder for OpenAPI export. The exported files go under `wwwroot\openapi\`. |
+| **Web URL** | derived read-only HTTPS URL | Shows the web address formed from the domain and port. |
+| Private key file | File path | Select the private key that matches the API certificate. The service account must be able to read it. |
+| Key password | Password | Unlocks the private key when the API service starts HTTPS. |
+| Gateway token | Set or remove | Set the matching token on the gateway and API service so the service can recognise requests from the gateway. Restart the affected service after changing the token. |
+| API bearer tokens / Add / Remove | List | Adds a credential for direct API callers. Keep the original token for the client, because the list displays its fingerprint. Remove a selected token to withdraw that credential. Save the changes, then restart the API service. |
+
+### Generate a self-signed server certificate
+
+Enter the API **Domain Name** before opening the certificate generator. Use a name clients actually call. The generator creates a certificate, private key and PFX file. It fills in the certificate and key paths in General Setup. Save the settings and check the HTTPS connection from a client that trusts the certificate.
+
+| Property | Effect |
+| --- | --- |
+| **Server DNS name / IP** | Identifies the main address clients use to reach the server. |
+| **Additional names / IPs** | Adds other DNS names or IP addresses the certificate should cover. Enter one per line. |
+| **Organisation name** | Sets the organisation shown in the certificate subject. |
+| **Certificate name** | Names the generated files. Check their paths in the result dialog. |
+| **Validity (days)** | Sets the certificate lifetime from 1 to 3650 days. Plan replacement before it expires. |
+| **Unlimited (expires 31 Dec 9999)** | Replaces the day count with the expiry date shown in the label. |
+| **RSA key size (bits)** | Sets the key size. Choose 2048, 3072 or 4096 bits to match the systems that will use the certificate. |
+| **Private key password** | Protects the generated private key. Use the same password in the API settings so the service can open it. |
 
 ## Authorise callers
 

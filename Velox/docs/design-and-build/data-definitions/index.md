@@ -8,10 +8,10 @@ owner: Cam Hart
 keywords: [Data Definition, DB Definition, File Definition]
 ---
 
-A Data Definition describes structured data; a Connection describes how Velox reaches it. Create and test the Connection first.
+Set up and test a Connection first. Then create a Definition to describe the records, fields and parameters a Flow will use.
 
 - Review [Definition concepts](definition-concepts.md) and [common properties](common-definition-properties.md).
 - Use a [DB Definition](database-definitions.md) for database data views, criteria and transactional updates.
 - Choose a [File Definition](file/index.md) for Flat, XML, JSON, EDI or Excel data.
 
-Definitions are shared by Flow data items, Maps, Reports and REST request/response configuration. Check usage before changing fields, delimiters, schema or update behaviour.
+Before changing a field, delimiter or update rule, use **Check Usage**. Open each Map, Report, Flow or REST endpoint that reads that Definition and test it with the changed field.

@@ -9,25 +9,40 @@ owner: Cam Hart
 keywords: [rest, flow, endpoint]
 ---
 
-Select **REST** execution in the Test environment. Give the Flow a unique endpoint, select its HTTP method and decide who can invoke it. Check these settings against the gateway route before sending a request.
+In Test, select **REST** as the Flow trigger. Choose the HTTP method and endpoint, then select the Definitions for the request and response. Send a sample request and check the response body and status code.
 
-## REST properties
+<span id="rest-properties"></span>
+
+## Technical reference
 
 | Setting | Default or format | Runtime effect and guidance |
 | --- | --- | --- |
-| **REST Endpoint** | Empty; when created, `/api/<Flow FID>` may be assigned | Route key loaded by the REST manager. A leading `/` is added when omitted. Replace the FID-based default with a governed, stable path before publication. Paths must be unique. |
+| **REST Endpoint** | Empty; when created, `/api/<Flow FID>` may be assigned | Sets the path clients call. Choose a unique path such as `/api/orders`. Velox adds a leading slash when needed. |
 | **REST Method** | GET | The service checks the configured method before starting the Flow. **ANY** accepts GET and POST. The gateway must also publish the intended method. |
 | **Groups** | Empty, semicolon-separated | OpenAPI tag/group metadata. Use group names declared on the API module. |
 | **Summary** | Empty | Short OpenAPI operation summary. |
 | **Description** | Empty | Detailed operation behaviour, validation and side-effect description. |
 | **Documentation URL** | Empty | External operation documentation reference. Use only a stable, approved URL. |
-| **Parameters** | None | Query/path/header metadata included in the generated contract. It does not provide business validation automatically. |
-| **Success result** | `200` | Status returned when execution completes without an error Flow-log state. |
-| **Client error result** | `400` | A Flow ending in Error uses this result. An Issue uses the success result on GET and the client-error result on the non-GET path. Check the execution log alongside the HTTP response. |
-| **Server error result** | `500` | Status used for fatal execution exceptions. |
-| **Allow anonymous** | Off | Leave cleared for a protected Flow. Configure bearer access in [General Setup](../../administer-velox/general-setup/api-and-web.md). Selecting it permits anonymous requests at the service. The gateway can require its own authentication. |
+| **Parameters** | None | Enter the name and type of each query parameter that clients can pass in the URL. Velox includes each row as a query parameter in OpenAPI. Validate the value in the Flow before using it. |
+| **Default Success Result** | `200` | Status returned when execution completes without an error Flow-log state. |
+| **Default Client Error Result** | `400` | A Flow ending in Error uses this result. An Issue uses the success result on GET and the client-error result on the non-GET path. Check the execution log alongside the HTTP response. |
+| **Default Server Error Result** | `500` | Status used for fatal execution exceptions. |
+| **Allow anonymous requests (do not authenticate)** | Off | Leave cleared for a protected Flow. Configure bearer access in [General Setup](../../administer-velox/general-setup/api-and-web.md). Selecting it permits anonymous requests at the service. The gateway can require its own authentication. |
 | **Request Definition** | None | Optional structured request body Definition used by runtime binding and OpenAPI schema generation. |
 | **Response Definition** | None | Optional structured response Definition used by runtime binding and OpenAPI schema generation. |
+
+### Query parameters
+
+For example, add `orderNumber` as **String** if the caller will send `GET /api/orders?orderNumber=00127`. A string preserves the leading zeroes in the published contract. A GET Flow can read the supplied query field from its locals.
+
+| Choose this type | When to use it |
+| --- | --- |
+| String | Text or an identifier whose spelling matters, such as an order number. |
+| Integer (Int32) / Integer (Int64) | A whole number. Select the size your callers need. |
+| Float / Double | A number that can have a fractional part. |
+| Boolean | A true or false value. |
+| Date / Datetime | A calendar date or a date and time. |
+| Guid / Email / URI / Hostname / IPv4 / IPv6 | Text with a specified format. Select the format the client should supply. |
 
 ## Request and response processing
 

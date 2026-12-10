@@ -12,27 +12,25 @@ keywords:
   - "cancellation"
 ---
 
-Use the Flow **Execution** settings to control repetition, retry, cancellation, logging and notification. These controls affect the complete Flow and are separate from retry settings on an individual Transport.
+Open **Execution** to decide whether the whole Flow repeats, retries or continues after a cancellation. Set logging and notification here for the Flow. Set delivery retries separately for queued Transports.
 
-## Flow identity and trigger fields
+<span id="flow-identity-and-trigger-fields"></span>
+
+<span id="scope"></span>
+
+## Technical reference
 
 | Setting | New-Flow default | Ownership |
 | --- | --- | --- |
 | **Flow name** | New Flow | Common module name used in configuration, selection and logs. Rename only after checking all users/relations. |
-| **Trigger** / `ScheduleType` | None/manual | Selects no automated trigger, schedule, file monitor, REST or linked execution. Configure it on the matching [trigger page](triggers/manual-runs.md). |
-| **Maximum threads per Flow** / `MaxThreadsPerAction` | `1` | Limits simultaneous work for a schedule or file monitor. A value below one uses one slot. Separate manual runs and REST requests can overlap. |
+| **Trigger** | None/manual | Selects no automated trigger, schedule, file monitor, REST or linked execution. Configure it on the matching [trigger page](triggers/manual-runs.md). |
+| **Maximum threads per Flow** | `1` | Shown for the file-monitor trigger. Limits simultaneous work when the schedule or monitor runs the Flow. A value below one uses one slot. Separate manual runs and REST requests can overlap. |
 | **Monitored file item** | None | File data item used by the file-monitor trigger. |
 | **Linked parent and order** | No parent; order `1` | Parent Flow and relative order for successful linked execution. |
+| **Transports to Monitor** | Empty | Select the inbound Transports that collect files for this Flow. With the file-monitor trigger, adding a Transport shows the schedule settings for its checks. |
+| **Folder / Notes** | Optional | Choose the Flow’s location in Designer and record what input it expects and how to check its output. |
 
 Trigger-specific fields are owned by [schedules](triggers/schedules.md), [file monitors](triggers/file-monitors.md), [REST invocation](triggers/rest-invocation.md) and [linked Flows](triggers/linked-flows.md). Runtime-only flags such as REST/Sub Action state, current status and script event numbers are assigned during execution and are not normal saved configuration choices.
-
-## Scope
-
-This reference covers the current Flow-level execution policy in Velox Designer. It does not define service levels, retention policy, message delivery guarantees or a substitute for application-specific recovery procedures.
-
-:::warning Repetition can duplicate external effects
-A failed Flow attempt can have already written a file, started a command, sent data or changed an external system. Database rollback does not reverse every external effect. Enable automatic repetition only after proving that the complete Flow is safe to repeat or has a controlled duplicate-detection method.
-:::
 
 ## Execution settings
 
@@ -70,7 +68,7 @@ Both **Save Log on following statuses** and **Send Notification on following sta
 
 For a new Flow, saved-log statuses are **Ok**, **Warning**, **Business Issue**, **Duplicate** and **System Error**. **Cancelled** is clear. Notification statuses are **Warning**, **Business Issue**, **Duplicate** and **System Error**; **Ok** and **Cancelled** are clear.
 
-The notification section can use **Use default administrator & notification email address** or Flow-specific **Administrator Email** and **Notification Email** values. Treat addresses as governed configuration and test notification delivery in the target environment. A selected status requests a notification; it does not establish a delivery guarantee or response commitment.
+The notification section can use **Use default administrator & notification email address** or Flow-specific **Administrator Email** and **Notification Email** values. Send a Test notification to the configured mailbox and check who received it.
 
 ## Example policy
 

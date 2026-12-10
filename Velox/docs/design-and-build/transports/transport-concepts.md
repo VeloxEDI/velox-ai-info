@@ -12,7 +12,7 @@ keywords:
   - "retry"
 ---
 
-A Transport is a reusable Velox module for exchanging files or messages with an external system. Each Transport has an inbound or outbound direction and protocol-specific connection, security and processing settings.
+A Transport exchanges files or messages with another system. Choose its direction and protocol first. Then set the address, credentials and what should happen after a successful transfer.
 
 ## Inbound and outbound direction
 
@@ -49,7 +49,7 @@ Running a Flow again can create a new outbound item while an earlier item remain
 
 ## Files and permissions
 
-Transport processing can depend on local input, output, archive or temporary folders. The Velox Service account must be able to reach those locations and the external endpoint. An interactive test in Designer does not prove that the service account has equivalent access.
+Give the Velox Service account access to every folder the Transport uses, including temporary and archive folders. Run one transfer through the service to check both the folder permissions and the connection to the receiver.
 
 Use sanitised test files and non-production endpoints for initial verification. Confirm the complete lifecycle: receive or queue, local file handling, Transport result, downstream acknowledgement where applicable, and safe handling of failures.
 

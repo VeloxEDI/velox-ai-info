@@ -12,7 +12,7 @@ keywords:
   - "runtime"
 ---
 
-Flows coordinate the data, processing steps and trigger for an integration workload. This section is for implementers who design Flows and operators who run or investigate them.
+Build a Flow by selecting the data, adding the steps in order and choosing what starts it. Run it once in Test before enabling an automatic trigger.
 
 ## Choose a path
 
@@ -46,3 +46,7 @@ After the Flow behaves correctly, configure its trigger and review [Flow propert
 - [Flow runtime semantics](runtime/index.md) for commit, retry, status and concurrency boundaries.
 
 Keep each Flow focused on one observable business outcome. Reuse Definitions, Maps, Reports and Transports rather than copying their configuration into several Flows.
+
+## Technical reference
+
+[Flow properties, triggers and notification](flow-properties-and-execution-policy.md#technical-reference).

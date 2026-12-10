@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [file, record, message, Flow attempt, Transport queue]
 ---
 
-Velox uses related but distinct processing units. Keeping them separate is essential for counts, retry and duplicate prevention.
+Use the right unit when checking the result of a run. One file can contain several records, and one Flow can queue several messages. Compare like counts when you look for missing or duplicate work.
 
 | Unit | Meaning | Completion evidence |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Velox uses related but distinct processing units. Keeping them separate is essen
 | Transport queue item | Registered outbound work created from a file event | Transport log/queue state, then protocol-specific delivery evidence |
 | External business message | Payload accepted/processed by a receiver | Receiver acknowledgement or business reconciliation, not merely Velox Flow success |
 
-One file can contain many business records; one Flow can create several files or Transport events; one automatic retry creates another Flow attempt. Therefore a single `OK` count does not establish end-to-end exactly-once delivery.
+Count the things you need to deliver. For example, if one file contains ten orders, match the ten order IDs at the receiver. A Flow run number identifies the attempt. A Transport record identifies a delivery.
 
 ## Processing sequence
 

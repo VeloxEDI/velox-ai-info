@@ -1,6 +1,6 @@
 ---
 title: "Review execution logs"
-description: "Find, interpret and safely share Flow execution evidence"
+description: "Find a Flow run by its log number, read its first error and trace related files or deliveries."
 sidebar_position: 30
 slug: /operations/execution-logs
 classification: public
@@ -12,7 +12,7 @@ keywords:
   - "diagnostics"
 ---
 
-Flow execution logs show run identity, start/end time, executer, test flag, final status, ordered messages and configured diagnostic detail. A Flow can save logs only for configured final statuses, so an absent saved row does not prove the Flow did not run.
+Find the Flow run by name, time and environment. Read its messages in order, starting at the first warning or error. If the Flow queued a delivery, follow its separate Transport record.
 
 ## Find and interpret a run
 
@@ -47,7 +47,7 @@ Use the connection, Test marker where present, **Log Num** and start time in the
 
 ## Escalation evidence
 
-Provide the log number, Flow identity, trigger/executer, start/end time, final status, first causal item, relevant file/Transport IDs and sanitised downstream evidence. Never include credentials or unredacted payloads.
+Give support the Flow name and log number, how it started, start and end times, final status and first error. Include related file or Transport IDs and what the receiver observed. Remove credentials and business contents.
 
 ## Recovery boundary
 

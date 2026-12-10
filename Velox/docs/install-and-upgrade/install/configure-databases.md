@@ -1,6 +1,6 @@
 ---
 title: "Configure Velox databases"
-description: "Commission approved VxConfig, logging and VxData database connections"
+description: "Connect an instance to its configuration, log and business databases and verify each connection."
 sidebar_position: 20
 slug: /installation/configure-databases
 classification: public
@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [database, vxconfig, vxdata]
 ---
 
-Velox uses system connection roles for configuration, logging and data. Current deployments can share some roles, but do not assume that a selectable separation is fully implemented or required. Use the release-specific database runbook.
+Choose the databases that hold configuration, logs and business data for this instance. Check the actual database assigned to each role in both Test and Production before running a Flow.
 
 ## Instances deployed with Velox Manager
 
@@ -27,7 +27,7 @@ For a fresh Config role, select an empty target. Manager’s release helper can 
 
 ## Before a manual database deployment
 
-Obtain approved, version-matched VxConfig and VxData creation or upgrade scripts, database names, authentication method, encryption requirements and separate least-privilege runtime credentials. Take restorable backups before changing an existing database.
+Use the VxConfig and VxData scripts supplied for the release. Get the database names, authentication details and encryption requirements from the database administrator. Back up any existing database before applying an upgrade.
 
 ## Configure using a release runbook
 

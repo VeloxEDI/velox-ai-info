@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [module types, concrete types, Flow steps, Transport types]
 ---
 
-Use this catalogue to find the module to create in Designer and the guide for configuring it.
+Find the task in the catalogue, then open the guide for that module. For a setting on an existing Flow, check the data, step and trigger references as well.
 
 ## Core modules
 
@@ -42,4 +42,4 @@ Current triggers are manual/Test Run, schedule, file monitor, REST, inbound Tran
 | Inbound | FTP, SFTP, LAN, HTTP, IMAP, POP3, MSMQ, IBM MQ | [Transport guide](../design-and-build/transports/index.md) and protocol child pages |
 | Outbound | FTP, SFTP, LAN, HTTP, SMTP/email, MSMQ, IBM MQ | [Transport guide](../design-and-build/transports/index.md) and protocol child pages |
 
-AS2 and uncreatable/incomplete Flow-step enum values such as Call Plugin, Transaction Commit, DB Disconnect, Wait for File and Inbound Transport are not documented as active current choices. Configuration Templates and Logs are internal/operational artefacts, not ordinary user-created design modules.
+Use the Flow editor to select a step or trigger. Use a configuration template when you need to move a group of modules to another environment.

@@ -8,13 +8,13 @@ owner: Cam Hart
 keywords: [module catalogue, Connections, Definitions, Flows, Transports]
 ---
 
-Use this catalogue to choose a module to create in Designer. Add data items and steps inside the Flow that uses them.
+Choose the module that owns the setting you need. For a data item or step used by only one Flow, open that Flow instead.
 
 | Module family | Use it for | Main dependency | Detailed guide |
 | --- | --- | --- | --- |
 | General Setup | Shared system, service, email, proxy, API/web and runtime behaviour | Selected configuration context | [General Setup](../general-setup/index.md) |
 | Folder | Organising supported module types in Designer | Optional parent Folder | [Folders and naming](folders-naming-and-organisation.md) |
-| DB Connection | Reusable database connectivity and transaction/pool settings | Driver/provider, endpoint and credentials | [Database Connections](../../design-and-build/connections/database/index.md) |
+| DB Connection | The database, login and transaction settings used by Definitions and Flows | Driver/provider, endpoint and credentials | [Database Connections](../../design-and-build/connections/database/index.md) |
 | File Connection | Reusable paths, masks, naming and file lifecycle | Filesystem/share rights | [File Connections](../../design-and-build/connections/file/index.md) |
 | DB/File Definition | Structured database or file data | Connection and schema/format | [Data Definitions](../../design-and-build/data-definitions/index.md) |
 | AI Prompt | Reusable AI instructions and response settings | Primary provider and calling script | [AI Prompts](../../design-and-build/transformations-output/ai-prompts.md) |

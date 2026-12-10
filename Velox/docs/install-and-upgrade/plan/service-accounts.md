@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [service-account, permissions, windows-service]
 ---
 
-Use dedicated, managed Windows identities for Velox Service and Velox API Service. The exact rights depend on configured integrations; there is no safe universal list of broad folder or database permissions.
+Choose dedicated Windows accounts for Velox Service and Velox API Service. Give each account access to the databases, folders and network destinations its integrations actually use.
 
 ## Prepare the identity
 
@@ -23,7 +23,7 @@ Use dedicated, managed Windows identities for Velox Service and Velox API Servic
 
 If the Windows password changed for an existing named service account, open the instance in Manager. On **Maintenance**, choose **Save service logon password**. Manager verifies the credentials and the selected service registrations before updating the passwords stored by Windows. The account name and current running or stopped state are preserved. The new password takes effect at the next service logon. When ready, stop and start the affected service and verify its startup log.
 
-Windows manages the credentials for LocalSystem, LocalService and NetworkService. These accounts do not take a supplied password. Changing the identity itself is a separate operation.
+Windows supplies the credentials for LocalSystem, LocalService and NetworkService. When using one of these built-in accounts, leave the password empty. Select a different account only when you intend to change the service identity.
 
 ## Assign and test
 

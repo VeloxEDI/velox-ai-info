@@ -12,11 +12,10 @@ keywords:
   - "fields"
 ---
 
-Create a Map that reads one DB or File Definition and writes transformed records to another. Use the Map designer to associate source values with destination fields and add scripting only where a direct mapping is insufficient.
+Create a Map to copy or transform fields between two Definitions. Select the source and destination, then connect the fields in the Map designer.
 
 ## Before you begin
 
-- **Audience:** Velox implementers and script authors.
 - **Prerequisites:** Tested source and destination Definitions with representative sanitised data. Understand their master/detail views, field types, keys and destination write behaviour.
 - **Permissions:** Access to create Maps and read both Definitions. Testing also needs the database and filesystem permissions used by their Connections.
 - **Starting state:** Use non-production data and a destination constrained to an empty test result set.
@@ -67,3 +66,7 @@ Keep the consuming Flow inactive while correcting a Map. Restore or compensate d
 ## Next steps
 
 Review [Data Definition concepts](../../data-definitions/definition-concepts.md), [scripting concepts](../../scripting-code-library/scripting-concepts.md) and [Flow steps](../../flows/steps/index.md) before operational use. Continue with [sources, targets and mappings](sources-targets-and-mappings.md), [expressions and validation](expressions-and-validation.md), and [runtime troubleshooting](runtime-and-troubleshooting.md).
+
+## Technical reference
+
+[Map source, destination and field properties](sources-targets-and-mappings.md#technical-reference).

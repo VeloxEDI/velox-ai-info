@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Flow status, execution log, logging, notification, Business Issue]
 ---
 
-Velox uses status as an accumulating result. A more severe status is not erased by a later less-severe result.
+Check the most severe status recorded during the run. A later successful step can leave an earlier warning or error as the final result.
 
 | User-facing status | Meaning for investigation |
 | --- | --- |
@@ -27,7 +27,7 @@ A selected status requests a notification. The Flow notification path can finish
 
 ## Detail controls
 
-SQL, HTTP communication and Transport trace logging default selected; File Data logging defaults cleared. These controls can greatly increase volume and can capture payloads, headers, endpoints, personal data or secrets because no universal redaction layer should be assumed. Enable only approved evidence, restrict access/retention and return diagnostics to normal after investigation.
+New Flows enable SQL, HTTP communication and Transport trace logging. File Data logging starts off. Detailed logs can include headers, credentials and file contents. Limit access to the log and turn off extra detail when the investigation ends.
 
 File and Transport event records connect the Flow attempt with subsequent file movement/delivery processing. Use them with the final status and receiver evidence. REST failure can return a problem-details-style JSON response built from logged errors; sanitise client-visible messages.
 

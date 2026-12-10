@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [administration, configuration, services]
 ---
 
-Velox administrators maintain shared settings, configuration contexts, modules, runtime services and recovery controls.
+Start here to change a shared setting, switch environments, manage a service or recover an instance. Check the connection name and environment before you make a change.
 
 - [Configure General Setup](general-setup/index.md) for installation-wide behaviour.
 - [Work with test and production configuration](environments/index.md) before editing or promotion.
@@ -17,4 +17,4 @@ Velox administrators maintain shared settings, configuration contexts, modules, 
 - [Manage modules and folders](modules-and-folders/index.md) with usage and dependency checks.
 - [Maintain and recover configuration](maintenance-and-recovery.md) through coordinated database and file controls.
 
-Use least privilege and an approved change record. Confirm the selected context and current processing state before every administrative action.
+Check the environment and the service state before you change a setting. Use an account with the permissions needed for that change.

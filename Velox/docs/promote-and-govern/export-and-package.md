@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [export, CFG, package, checksum, dependency scope]
 ---
 
-Export produces a serialised `.CFG` configuration template. Treat the file as sensitive and version-specific: it can contain scripts, credentials or environment addresses and its internal structure is owned by Velox.
+Export the selected modules to a `.CFG` file. Review the included dependencies before sharing it. The file can contain connection settings and other sensitive values.
 
 ## Before export
 
@@ -26,6 +26,6 @@ Export produces a serialised `.CFG` configuration template. Treat the file as se
 5. Store the package with its dependency/change manifest and test evidence. Restrict access and retention according to the most sensitive setting it contains.
 6. Transfer using an approved integrity-protected channel. Do not email or paste raw template content into tickets or AI prompts.
 
-Do not manually edit the serialised `.CFG` file. If scope or settings are wrong, correct the source modules, retest and export again. Installed template folders may contain development, backup or customer/scenario artefacts; use one only when its owner, compatibility and purpose are explicitly approved.
+If a package contains the wrong modules or settings, correct them at the source, test and export again. For an existing template, confirm its owner, intended use and compatibility before importing it.
 
 Next, [import and validate](import-and-validate.md). For direct test/production context movement, use [promote configuration](promote-configuration.md).

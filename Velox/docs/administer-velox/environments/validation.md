@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [environment validation, production, test, Velox]
 ---
 
-Validate an environment whenever it is installed, restored, promoted, upgraded or materially reconfigured.
+After an installation, restore, upgrade or promotion, check which databases, folders and services the environment actually uses. Do this before you enable automatic work.
 
 1. In Designer, confirm the selected system-connection key and visible production/test label.
 2. Cross-check the resolved Config, Log and Data hosts/databases against the approved environment record.
@@ -23,4 +23,4 @@ Validate an environment whenever it is installed, restored, promoted, upgraded o
 A label that says “Test” does not prove that every mapped database, folder, endpoint or credential is non-production. Validate the resolved dependency values.
 :::
 
-Record the connection key, context, service names, module/test identifiers, expected and actual outputs, log status and approver/owner required by your organisation. Do not include secrets or customer payloads.
+Record the connection key, Test or Production, the service name and the run number. Compare the expected output with what arrived. Give the reviewer the status and identifiers. Remove credentials and customer data.

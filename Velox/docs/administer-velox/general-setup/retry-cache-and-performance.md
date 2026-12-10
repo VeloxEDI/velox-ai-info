@@ -8,15 +8,17 @@ owner: Cam Hart
 keywords: [retry settings, cache, performance, Transport attempts]
 ---
 
-Use these settings to control how often Velox checks for outbound deliveries and how many attempts it makes. A Flow retry runs the Flow again. A Transport retry sends an existing queue item again.
+Set the time between outbound delivery attempts and the maximum number of attempts. Retrying a Transport sends the queued item again. Retrying the Flow can create another item.
+
+## Technical reference
 
 | Property | Type/default | Runtime effect |
 | --- | --- | --- |
-| `TransportAttemptInterval` | Seconds / `20` | Interval between checks for outbound items that are ready to send. |
-| `TransportMaxAttempts` | integer / `7` | Maximum outbound send attempts before failure |
-| `CacheManualActions` | Boolean / `false` | Controls manual Flow caching behaviour |
-| `ReloadModuleOnError` | Boolean / `true` | Discards a failed cached Flow or Transport so a later execution loads it again. The failed run keeps its outcome. Check the retry policy separately before expecting another attempt. |
-| `MaxWaitBeforeTermination` | seconds / `3600` | Maximum wait in termination-related behaviour; avoid forced stop during long work |
+| **Outbound Transport attempt interval** | Seconds / `20` | Sets the time between checks for queued outbound items that are ready to send. |
+| **Maximum Transport attempts** | integer / `7` | Limits how many times Velox tries to send a queued item before marking the delivery as failed. |
+| **Cache manually executed Flows** | Boolean / `false` | Keeps a manual Flow in memory for reuse. Clear it to load the Flow again for the next manual run. |
+| **Reload modules on errors** | Boolean / `true` | Discards a failed cached Flow or Transport. The next run loads the saved module again. The Flow and Transport retry settings determine whether another attempt starts. |
+| **Maximum wait before termination** | seconds / `3600` | Sets the number of seconds the service waits for work to finish during shutdown. Allow time for your longest running jobs. |
 | **Infinite Loop Protection** | `1000`, configurable from `1` to `100000` | Limits repeated execution under **Reprocess until Error/Cancelled**. A loop-valve error names the Flow. Inspect what each pass consumed before increasing the limit. |
 
 ## Change safely

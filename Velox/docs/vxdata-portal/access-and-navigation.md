@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [portal, sign-in, navigation]
 ---
 
-Sign in to the portal for the environment you intend to use. Your role and party assignments determine which records and actions are available.
+Sign in to the intended portal environment. If you cannot find a transaction or action, check your role and which parties your account can access.
 
 ## Sign in
 
@@ -16,7 +16,7 @@ Sign in to the portal for the environment you intend to use. Your role and party
 2. Enter your assigned credentials and complete any organisation-specific authentication step.
 3. Confirm the displayed account and available navigation before viewing or changing data.
 
-Authenticated users can use configured Transaction and Flow areas. The **Administration** and **Dashboard** controller areas require the `Administrator` role in the current application. Data repositories also apply user-party checks to supported records; role and party assignment therefore solve different access questions.
+The **Administration** and **Dashboard** areas require the `Administrator` role. Your party assignments control which records you can see. If you can open the transaction page but an expected shipment is missing, check its party and your assignments.
 
 ## Access model
 

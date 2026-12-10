@@ -1,6 +1,6 @@
 ---
 title: "Compare and verify configuration"
-description: "Use structural comparison plus behavioural evidence to verify Velox configuration."
+description: "Compare Test and Production settings, then run a sample to check that the change works."
 sidebar_position: 70
 classification: public
 status: approved
@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Compare with Prod, DiffMerge, verification, configuration comparison]
 ---
 
-**Compare with Prod** and importer comparison create temporary `.CFG` representations and can open the configured DiffMerge tool. A text difference identifies serialised configuration differences; it does not determine whether a change is safe, complete or functionally equivalent.
+Use **Compare with Prod** to see which settings differ before updating Production. The importer also lets you compare an incoming module with the saved copy.
 
 ## Comparison procedure
 
@@ -23,4 +23,4 @@ keywords: [Compare with Prod, DiffMerge, verification, configuration comparison]
 
 After import or promotion, verify module relationships, Connection tests under the runtime identity, representative Flow result/status, output content, Transport Log delivery outcome, API contract where relevant and service refresh state. Compare external-system state before declaring success.
 
-A clean comparison plus a failed runtime test is a failed change. A deliberate environment-specific difference plus successful governed tests may be correct. See [promote configuration](promote-configuration.md) and [governance evidence](governance-approvals-and-evidence.md).
+Review intentional differences such as the Test and Production database names. Run a representative transaction in the target environment and check the result before accepting the change.

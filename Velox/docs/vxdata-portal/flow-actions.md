@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [portal, flow, action]
 ---
 
-The portal can list non-system Flow mappings and invoke the configured Velox Flow through Velox API Service. Transaction, party and product pages can also expose configured print/action codes. A mapping uses a portal **Code** and Velox **Action FID**; the portal looks up the current Velox configuration to obtain name, description and last-run evidence.
+Use a portal action to run the Velox Flow configured for that action code. Check the selected transaction and party before you start. The mapping links the portal **Code** to a Velox **Action FID**.
 
 | Mapping field | Purpose |
 | --- | --- |
@@ -28,7 +28,7 @@ The portal can list non-system Flow mappings and invoke the configured Velox Flo
 
 For a print action, the portal sends the selected record IDs using GET. For an action on the Flow list it uses POST. Both request `Flow/<Action FID>` from the configured service. The current API service matches the configured REST endpoint path, so finding the Flow in the list proves only that the mapping exists. If **Execute** fails, have an administrator compare the requested path, method and access requirements with the deployed endpoint. See [portal troubleshooting](troubleshooting.md).
 
-Administrators must map only approved active Flows, restrict portal access to intended users, protect the portal-to-Velox network boundary and retest mappings after configuration promotion or service restart. A Flow list entry is not a complete per-action authorisation system.
+Map the active Flows users are meant to run. Restrict access to the portal and its connection to Velox. After promoting a Flow or restarting the service, sign in with a Test user and check which actions that user can start.
 
 - [Flow concepts](../design-and-build/flows/flow-concepts.md)
 - [Transaction workflows](transaction-workflows.md)

@@ -12,11 +12,10 @@ keywords:
   - "output"
 ---
 
-Create a Report from a DB or File Definition, design its layout, then add it to a Flow to produce a viewer, printer, file or email output.
+Choose the Definition that supplies the Report data. Design the layout, then add a Report step to select a viewer, printer, file or email destination.
 
 ## Before you begin
 
-- **Audience:** Velox implementers and Report designers.
 - **Prerequisites:** A tested source Definition with representative sanitised data and a manually tested Flow for the eventual Report step.
 - **Permissions:** Access to create Reports and read the source. Runtime output also needs service-account access to printers, folders or configured email delivery.
 - **Starting state:** Design with non-production data and send output only to an approved test viewer, folder, printer or recipient.
@@ -38,7 +37,7 @@ Generated files, printouts and email attachments can contain the complete source
    Report code can read `Settings`, `Globals`, Flow `Locals` and configured Variable Groups. For example, `Variables['MyGroup']['MyVariable'].AsString` uses the group code without its stored `V_` prefix.
 5. Save the design with **Quick Save**, then return to **Settings** and save the Report module.
 6. Add a **Report** step to a controlled Flow and select the Report and its source Flow data item.
-7. Choose an **Output Destination**: viewer, printer, file or email. For file or email, choose the required supported **Output Type** and supply the destination details shown by Designer.
+7. Choose **Screen**, **Printer**, **File** or **Email** under **Output Destination**. For file or email, choose the required supported **Output Type** and supply the destination details shown by Designer.
 8. For a file, use an approved test path and filename. For email, use approved test recipients, subject and attachment filename. For a printer, verify the printer visible to the runtime identity.
 9. Run the Flow with sanitised data and inspect the execution log and generated output.
 
@@ -65,9 +64,13 @@ Keep the consuming Flow inactive while correcting the Report. Delete test output
 - **The run is cancelled with no data:** verify source criteria and runtime parameters, then review the no-data setting.
 - **The output path fails:** test the folder using the VeloxService account and confirm the resolved filename is valid.
 - **Email fails:** verify configured email delivery, recipients and attachment filename; do not repeatedly resend until delivery status is known.
-- **A PDF image becomes a solid colour:** confirm the installed build includes the current scaled-image correction; for an older build, clear **PDFSettings > ScaleImages** as a diagnostic while leaving the image object's **Stretch** setting to control layout.
+- **An image looks wrong in PDF:** compare the layout preview with the exported file. Check the image’s **Stretch** and **MaintainAspectRatio** settings. Check **PDFSettings → ScaleImages** when the problem appears only in the PDF.
 - **A Report error appears only as a warning:** review **Use "warnings" for report errors rather than "errors"** and clear it when failure must stop the Flow.
 
 ## Next steps
 
 Review [Flow steps](../../flows/steps/index.md), [execution policy](../../flows/flow-properties-and-execution-policy.md) and [Execution Logs](../../../operate-and-troubleshoot/execution-logs.md) before scheduling Report output. Continue with [layout, output and delivery](layout-output-and-delivery.md) and [runtime troubleshooting](runtime-and-troubleshooting.md).
+
+## Technical reference
+
+[Report source, layout and error settings](layout-output-and-delivery.md#technical-reference).

@@ -12,7 +12,7 @@ keywords:
   - "variables"
 ---
 
-Velox Scripting is based on Object Pascal. Use an event script for a calculation, validation or decision that a mapping or Flow setting cannot express clearly.
+Velox Scripting is based on Object Pascal. Choose the event first. Its parameters tell you which values the script can read or change.
 
 ## Where scripts are used
 
@@ -30,7 +30,7 @@ Compilation checks syntax and known declarations. It does not prove that sample 
 
 Variable Groups hold named values shared by scripts and configuration. Designer keeps separate Test and Production caches. Switching back to an environment can restore its existing values. Reopen the saved group in that environment to check a change. [Variables and Scriptlets](variables-and-scriptlets.md)
 
-Treat variables as configuration, not as a safe place to publish secrets. Follow the approved credential mechanism for passwords, tokens and private keys. Check the selected test or production context before changing shared values.
+Check Test or Production before changing a shared variable. Use the login fields on the Connection or Transport for its credentials. Keep tokens and private keys out of example scripts.
 
 ## Scriptlets
 

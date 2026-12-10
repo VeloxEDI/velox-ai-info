@@ -8,16 +8,18 @@ owner: Cam Hart
 keywords: [Connection properties, credentials, module identity, testing]
 ---
 
-DB and File Connections inherit the [common module properties](../../administer-velox/modules-and-folders/common-module-properties.md): module name, FID, Folder, revision, active/archive state and notes.
+Before editing a shared Connection, check its environment and open **Check Usage**. For its folder, revision and state, see [common module properties](../../administer-velox/modules-and-folders/common-module-properties.md).
 
-| Concern | Contract for every Connection |
+## Technical reference
+
+| What to check | Why it matters |
 | --- | --- |
-| Environment | Confirm test/production context before save and test. Endpoint labels are not isolation controls. |
-| Identity | Relations use FID, not only module name. Rename does not make an independent copy. |
+| Environment | Select Test or Production before saving. Confirm the actual database or folder for that environment. |
+| Identity | A reference follows the module ID (FID). Renaming the Connection keeps the same ID. |
 | Credentials | Use the type-specific encrypted password control where available; protect configuration/export access and never document plaintext. |
-| Service access | Test under the runtime account, not only the Designer user's identity. |
+| Service access | A service uses its own Windows account. Use it to check the folder or database permissions. |
 | Save/reload | After saving the connection, refresh the service that uses it and verify a Test operation with the saved settings. |
-| Dependencies | Use **Check Usage** before changing shared paths, credentials, pooling, transactions or endpoint values. |
+| Dependencies | Use **Check Usage** before changing shared paths, credentials, transactions or endpoint values. |
 | Verification | Test connectivity, then run a controlled Definition/Flow and inspect output plus logs. |
 
-DB Connections add engine/authentication/pool/transaction fields. File Connections add paths, masks, names and file-lifecycle fields. Do not apply a setting from one family to the other.
+DB Connections add database, authentication and transaction settings. File Connections add paths, masks, names and file-lifecycle fields. Do not apply a setting from one family to the other.

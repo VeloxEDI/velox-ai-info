@@ -1,6 +1,6 @@
 ---
 title: "Map runtime and troubleshooting"
-description: "Understand Map execution, destination persistence, errors, logging and safe recovery in a Flow."
+description: "Find the first failing Map step and check its source fields, destination records and saved output."
 sidebar_position: 40
 classification: public
 status: approved
@@ -8,11 +8,11 @@ owner: Cam Hart
 keywords: [Map runtime, Map error, destination save, record count]
 ---
 
-A Flow Map step loads the Map, opens source for read and destination for output, then calls Map execution. Exceptions are logged as Map errors and stop the normal later-step sequence.
+Start with the failing Map step in the Flow log. Check that its source opens for reading and its destination opens for writing before investigating individual field mappings.
 
 ## Runtime boundaries
 
-- The Map's standalone **Test Map** previews rather than persisting its destination.
+- Use **Test Map** to preview the destination rows in Designer. Use a Test Flow with an isolated destination to check what the Map actually saves.
 - A Flow step uses real Definitions. Database-backed destination changes participate in the Flow's later commit/rollback path unless transactions are disabled or work commits independently.
 - File output is not a database transaction and can exist even if later work fails.
 - Flow Test Run requests database rollback and suppresses normal file movement, but an individual script/module can still perform external effects. Use isolated destinations.

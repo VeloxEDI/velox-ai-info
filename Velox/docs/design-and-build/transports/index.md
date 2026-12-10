@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: ["transport", "inbound", "outbound"]
 ---
 
-Use Transports to receive files or messages from external systems and to send Flow output. Start with [Transport concepts](transport-concepts.md) to understand direction, queueing, retries and service-account boundaries.
+Choose an inbound Transport to collect input for a Flow. Choose an outbound Transport to send a file or message produced by a Flow. See [Transport concepts](transport-concepts.md) for how collection and queued delivery work.
 
 ## Choose a Transport
 
@@ -20,7 +20,9 @@ Use Transports to receive files or messages from external systems and to send Fl
 
 The available type is not a compatibility promise. Confirm the authentication, protocol, server and client-library requirements for the deployed Velox version and target system.
 
-## Implementation path
+<span id="implementation-path"></span>
+
+## Connect a Transport to a Flow
 
 1. Create an inactive Transport in Designer and configure a non-production endpoint.
 2. Test connectivity with sanitised content and the intended runtime identity.

@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [data-format, xml, json, edi]
 ---
 
-Choose a File Definition to match the structure of the incoming data or the file your receiver expects. Use the checks below before building a Map against that Definition.
+Choose a File Definition that matches the incoming file or the format your receiver expects. Check a sample before mapping any fields.
 
 | Format | Configuration owner | Structure/options to verify | Runtime boundary |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Choose a File Definition to match the structure of the incoming data or the file
 - Use sanitised representative minimum, typical, maximum and malformed samples.
 - Test both reading and generated output when Velox writes the format.
 - Treat ignore/continue options as controlled business decisions, not convenient error suppression.
-- Validate the receiving application's interpretation, not only Velox parse success.
+- Open the result with the receiving application. Check one record with a missing value, special character or repeating line.
 
 For text files, select the encoding specified by the sender or receiver. For Excel, test creating a workbook separately from updating one. For keyed JSON, check that the output retains distinct keys even when two values match. For XML and EDI, check escaped characters and fields with a configured length limit.
 

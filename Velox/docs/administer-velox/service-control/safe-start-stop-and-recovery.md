@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [start service, stop service, recovery, graceful shutdown]
 ---
 
-Use this procedure before stopping an instance that can receive files, scheduled work or API requests. Check which work is still running and who will verify recovery.
+Before stopping a service, check for active runs, pending deliveries and API requests. Decide how to verify them when the service starts again.
 
 ## Before a planned stop
 
@@ -30,6 +30,6 @@ The configured `MaxWaitBeforeTermination` defaults to 3,600 seconds, but stabili
 
 ## Recover from an unplanned stop
 
-Preserve the last service/system logs and identify work that may have crossed an external side-effect boundary. Reconcile database/file/report output and Transport Logs before rerunning. Use Flow rerun only for Flow state and Transport retry only for queued delivery state; do not apply both automatically.
+Keep the service and system logs. Before rerunning a Flow, check whether it wrote rows, created a file, printed a report or queued a delivery. If the output already exists and only delivery failed, retry the queued Transport item.
 
 See [service troubleshooting](../../operate-and-troubleshoot/service-troubleshooting.md) and [reprocess and recover](../../operate-and-troubleshoot/reprocess-and-recover.md).

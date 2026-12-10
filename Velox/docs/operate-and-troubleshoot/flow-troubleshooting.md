@@ -12,9 +12,11 @@ keywords:
   - "status"
 ---
 
-Use this workflow when a Flow does not start, stops, is cancelled, hangs, retries or produces an unexpected status/output. Separate trigger registration, execution admission, data/step behaviour and asynchronous Transport delivery.
+Find the affected Flow run and check its trigger, input and first failed step. If no run exists, start with the trigger and service state.
 
-## Symptom matrix
+<span id="symptom-matrix"></span>
+
+## Find the cause
 
 | Symptom | Checks |
 | --- | --- |
@@ -34,10 +36,14 @@ Use this workflow when a Flow does not start, stops, is cancelled, hangs, retrie
 5. Apply one reversible correction and run one controlled item.
 6. Verify DB transactions, files, reports, messages/API calls and queued Transport separately.
 
-## Escalation evidence
+<span id="escalation-evidence"></span>
 
-For escalation include Flow FID/name, trigger, executor, concurrency/retry settings, log number/status, first causal item, affected step and sanitised input/output identifiers.
+## What to send to support
 
-## Recovery boundary
+Give support the Flow name and ID, trigger, service host and log number. Include the first failed step, its error and the retry settings. Use a transaction reference to identify the input or output.
+
+<span id="recovery-boundary"></span>
+
+## Resume work
 
 See [runtime semantics](../design-and-build/flows/runtime/ordering-concurrency-and-transactions.md), [retry/failure](../design-and-build/flows/runtime/retry-failure-and-cancellation.md) and [reprocess and recover](reprocess-and-recover.md).

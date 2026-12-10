@@ -12,7 +12,7 @@ keywords:
   - "troubleshooting"
 ---
 
-Use this workflow when Designer **Help > Code Library** is empty/stale, search cannot find an expected entry, an inserted declaration does not compile or the reference website differs from the installed product.
+If **Help > Code Library** is empty or a documented script fails, check the Help files for the instance where you compiled it. Then check the declaration in the event that calls it.
 
 ## Establish the version authority
 
@@ -22,13 +22,13 @@ The local library installed with the relevant Velox executables is authoritative
 2. In the affected instance’s data folder, confirm that `Help\CodeLibrary\_Index.json` and its reference pages are readable.
 3. Compare Help asset update time/version with the installed executables; do not copy a random library from another environment.
 4. Follow the [local Help update procedure](../technical-reference/update-local-documentation.md) for this installation, then reopen the library.
-5. Search for the class/function and inspect its ancestor path where inherited members are now documented. Hidden ancestor members can appear under generated common source data even though a **common** folder is intentionally not shown in the library/site navigation.
+5. Search for the class or function. If the member belongs to a parent class, open that class in the Code Library.
 
 ## Declaration compiles but fails
 
 Confirm the owning object/event supplies the documented variables and types, required module/Connection/Definition is assigned, parameters use Velox Scripting types and the function exists in that exact release. Compile in the real owning script context, then run with controlled data. A declaration/example is not proof that every external dependency is available.
 
-Do not edit generated Code Library pages or `_Index.json` manually; the generator/source will overwrite them. Correct governed source or update assets through the documented generation/update workflow.
+If the same entry still fails after refreshing Help, report the entry name, event and exact error to the person who maintains the instance.
 
 ## Escalation evidence
 

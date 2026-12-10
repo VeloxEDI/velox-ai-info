@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [transaction, shipment, event, issue]
 ---
 
-The current portal contains authenticated transaction workflows including configured shipment and consignment views, related lines, events, tracking and status data. Shipment access is filtered through user-party relationships involving parties such as billing, consignor and consignee; exact fields and permitted edits depend on the deployed VxData schema, application defaults and ownership checks.
+Open a shipment or consignment to inspect its lines, events, tracking and status. If a transaction is missing, check whether your account has access to the relevant billing, consignor or consignee party.
 
 ## Review a transaction
 
@@ -19,7 +19,7 @@ The current portal contains authenticated transaction workflows including config
 5. Save once, follow the applicable booking or pricing action, then reopen the record and confirm the stored result. The current portal shipment-pricing action requires the `GetShipmentPrice` procedure supplied in SQL Server VxData 1.20. Check compatibility with your administrator before relying on it after a [VxData 1.21 upgrade](../install-and-upgrade/install/configure-databases.md).
 6. If a configured print/book/Flow action is required, run it separately and verify its result.
 
-Non-administrator editability can depend on an ownership check for the transaction's party. Do not ask an administrator to bypass ownership merely to force a correction; resolve the party/user assignment or use the governed data-correction process.
+If you can open a transaction but cannot edit it, check which party owns the transaction and which parties your account can edit. Ask the administrator to correct the assignment if it is wrong.
 
 Do not use repeated Save, refresh or action clicks to resolve a slow response; they can create duplicate work. If data is missing or wrong, preserve the transaction identifier and timestamp, avoid changing unrelated fields, and escalate through the configured support process.
 

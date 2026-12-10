@@ -11,7 +11,7 @@ keywords:
   - "environments"
 ---
 
-Velox integrations are assembled from reusable modules and executed as Flows. Understanding these terms makes it easier to navigate Designer, choose the right configuration object and interpret operational results.
+A Flow connects reusable modules to do one job. For example, a Connection finds the input, a Definition describes the fields, and a Map changes them into the format the receiver needs.
 
 ## Modules
 
@@ -37,7 +37,7 @@ Some older interfaces and database fields use **Action** for a Flow. Use **Flow*
 
 ## Maps, Reports and Transports
 
-A **Map** transforms data from a source view to a destination view. A **Report** uses configured data to produce output. A **Transport** exchanges data with an external system and has an inbound or outbound direction.
+For example, a Map can turn order fields into invoice fields. A Report can use those fields to create a printable invoice. An outbound Transport can send the finished file to a partner.
 
 Outbound Transport work is queued separately from the Flow that creates it. A successful Flow step can therefore create work that is sent later by Velox Service. Review both Flow execution logs and Transport Logs when tracing an exchange.
 

@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [post-upgrade validation, Velox recovery, rollback]
 ---
 
-Validate from infrastructure through end-to-end business effect. A running Windows service is only the first checkpoint.
+After upgrading, start the services, run a known Test Flow and compare its output with the expected result. Check for queued deliveries before restoring automatic work.
 
 ## Validation sequence
 
@@ -31,4 +31,4 @@ Validate from infrastructure through end-to-end business effect. A running Windo
 | Binary/runtime incompatibility | Stop services, restore the previous approved package and matching database/runtime state |
 | Uncertain partial processing | Preserve logs/files/database evidence and reconcile side effects before rerunning or restoring |
 
-After recovery, repeat the full validation sequence. Record which state was restored, what processing occurred during the attempt and the final go/no-go decision.
+After recovery, repeat the checks above. Record the restore point, which jobs ran during the upgrade and when processing resumed.
