@@ -12,7 +12,7 @@ keywords:
   - "testing"
 ---
 
-Use the Script Editor from the configuration item that owns the script. This supplies the available fields, variables, Scriptlets, Code Library entries and event context.
+Open the Script Editor from the Map, Flow step or Transport you want to change. The editor then shows the fields and objects available in that event.
 
 ## Before you begin
 
@@ -44,7 +44,7 @@ Scriptlets dragged into the editor are placed at the top as include directives. 
 
 :::warning Compilation is not a dry run
 
-**Test Compile** checks the script's syntax and known declarations. It does not execute every branch or validate external state. A runtime test can cause real side effects unless the owning configuration and destinations are isolated.
+Use **Test Compile** to find syntax errors and unknown names. Then run the event with sample data. A successful compile cannot tell you whether the service account can open a file or whether the script produces the expected row.
 
 :::
 

@@ -12,9 +12,11 @@ keywords:
   - "windows"
 ---
 
-Use this workflow when Velox Service or API Service will not install, start, stop, remain running or load expected work. Distinguish the Windows Service Control Manager state from Velox processing state inside a running service.
+If a service will not start, check the first Windows or Velox startup error. If Windows shows **Running** but no work starts, check the processing state in Designer.
 
-## Symptom matrix
+<span id="symptom-matrix"></span>
+
+## Find the cause
 
 | Symptom | Check first | Next evidence |
 | --- | --- | --- |
@@ -33,10 +35,14 @@ Designer SCM start/stop polling normally has a 30-second timeout. The service ca
 3. Start with Velox processing constrained, confirm setup/manager load and query health through Designer/IPC.
 4. Run one controlled Flow or API request and verify logs/external state before restoring triggers.
 
-## Escalation evidence
+<span id="escalation-evidence"></span>
+
+## What to send to support
 
 Never include the service password. Record the account name only where approved and sanitise connection keys/paths if they reveal sensitive deployment detail.
 
-## Recovery boundary
+<span id="recovery-boundary"></span>
+
+## Resume work
 
 See [service control](../administer-velox/service-control/index.md), [safe start/stop](../administer-velox/service-control/safe-start-stop-and-recovery.md) and [incident evidence](incident-evidence-checklist.md).

@@ -12,7 +12,7 @@ keywords:
   - "file-access"
 ---
 
-Separate configuration, provider/driver, authentication, network and resource-access failures. Designer and Velox services may run under different identities, bitness, environment and network policy; a successful Designer test is necessary but not sufficient runtime evidence.
+First identify where the connection fails. Try it in Designer, then under the service account. A difference points you towards permissions, the driver or a path available only to your user.
 
 ## Database Connections
 
@@ -34,10 +34,14 @@ Resolve tags and confirm the effective main/input/output/audit/error/issue/dupli
 
 Use a controlled test file and preserve timestamps/hash. A successful path browse from Designer does not prove a service on another host/account can access the same UNC or mapped-drive location.
 
-## Escalation evidence
+<span id="escalation-evidence"></span>
 
-Provide method/provider version/bitness, sanitised effective endpoint/path, runtime account/host, exact exception/code, pool/resource state and the result of the minimal operation. Never include credentials or connection strings containing secrets.
+## What to send to support
 
-## Recovery boundary
+For a database problem, include the driver name, version and whether it is 32-bit or 64-bit. For a file problem, include the folder the service account tried to open. In either case, include the host, error code and result of the smallest operation that reproduces it. Remove passwords from connection strings.
+
+<span id="recovery-boundary"></span>
+
+## Resume work
 
 See [database Connections](../design-and-build/connections/database/index.md), [file Connections](../design-and-build/connections/file/index.md) and [service troubleshooting](service-troubleshooting.md).

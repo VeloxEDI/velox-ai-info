@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [LAN output, UNC path, network share, file delivery]
 ---
 
-LAN output adds no published settings beyond the shared Transport base and the LAN **UNC path**. The path defaults empty, supports `<DEFAULTDIR>` and runtime tags, and is normalised before save.
+Use LAN output to deliver a file to a local folder or network share. Enter the destination in **UNC Path**. The path can include `<DEFAULTDIR>` and runtime tags.
 
 1. Enter an approved local/UNC destination accessible to the Velox service account; do not use a user-mapped drive.
 2. Configure the Flow/File Connection so final names are unique and contract-compliant.
@@ -16,4 +16,12 @@ LAN output adds no published settings beyond the shared Transport base and the L
 4. Test same-name collision, share outage, slow copy, partial-file visibility and concurrent sends.
 5. Confirm the Transport result and receiver processing separately.
 
-The absence of LAN-specific extra options does not make delivery atomic or idempotent. A receiver that watches the target directory can observe partial content depending on copy/publication behaviour. Use a staging/final-name or receiver handshake design where required and reconcile the destination before retry. See [shared Transport settings](../authentication-tls-proxy-timeout-and-retry.md).
+If the receiver watches the target folder, agree on how it will tell a complete file from one still being copied. Check the destination before retrying.
+
+## Technical reference
+
+| Property | Effect |
+| --- | --- |
+| UNC Path | Destination folder on the service host or network share. Give the service account permission to create files there. |
+
+See [common module properties](../../../administer-velox/modules-and-folders/common-module-properties.md) for the module name, folder, notes and **Active** setting. **Use max … simultaneous threads** limits how many files this Transport can send at the same time.

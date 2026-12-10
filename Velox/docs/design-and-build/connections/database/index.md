@@ -12,11 +12,10 @@ keywords:
   - "authentication"
 ---
 
-Create a DB Connection when a Definition or Flow needs access to a database. Test it from Designer and from the account that runs the Flow.
+Create a DB Connection before a Definition or Flow needs to read or write a database. Test the saved connection in Designer, then run a small query under the service account.
 
 ## Before you begin
 
-- **Audience:** Velox implementers and database administrators.
 - **Prerequisites:** An approved database endpoint, an installed provider or driver appropriate to that endpoint, and the connection values supplied by the database administrator.
 - **Permissions:** Permission to create Velox configuration modules and a database identity with only the access required by the consuming workload.
 - **Starting state:** Use a test environment and identify every Definition, Flow, Map, Report or script that will use the Connection.
@@ -38,7 +37,7 @@ Do not put production credentials in examples, screenshots, support messages or 
 | ADO | [ADO provider and SQL compatibility](ado.md) |
 | ODBC | [ODBC alias and SQL compatibility](odbc.md) |
 
-The list is a set of implementation methods, not a product/version support matrix. Confirm the exact provider, server version, process architecture and runtime host combination in the target environment.
+Check that your driver supports the server version and matches the Velox process on each host.
 
 ## Steps
 
@@ -52,16 +51,20 @@ The list is a set of implementation methods, not a product/version support matri
 8. Select **Test**. Resolve any provider, network, TLS, authentication or database-selection error before continuing.
 9. Select **Save**.
 
-## Advanced settings
+## Technical reference
+
+### Advanced settings
 
 | Setting | Default | Purpose and risk |
 | --- | --- | --- |
 | **Disconnect after use** | Cleared | Disconnects the assigned SQL connection when the DB Connection instance is released. This applies to temporary DB Connections used by Sub Actions and Flows called through `ExecuteFlow`, reducing retained sessions at the cost of reconnect overhead on the next use. |
 | **Other parameters** | Empty | Extra provider parameters. Review every entry and keep secrets out of documentation. |
-| **Persistent connection** | Cleared | Enables persistent/pooling behaviour. Minimum and maximum connections both default to `0`; tune only with measured concurrency tests. |
 | **Flag records “as processed” in groups of** (`MaxTranPerUpdate`) | `0` | Sets the number of IDs grouped into each processed-flag update. Zero keeps them together. A destination script using `ExecSQLDestForList` also uses this size for each SQL statement. Check the Flow’s transaction outcome separately. |
-| **Disable transactions** | Cleared | Removes normal transaction handling and therefore rollback protection. |
-| **Read / write isolation** | Read Committed | Both default to Read Committed. Other UI values are Repeatable Read and Read Uncommitted; provider semantics and support vary. |
+| **Do not use transactions for writing** | Cleared | Removes normal transaction handling and therefore rollback protection. |
+| **Read Isolation Level / Write Isolation Level** | Read Committed | Both default to Read Committed. Other UI values are Repeatable Read and Read Uncommitted; provider semantics and support vary. |
+| **Allow MCP to read data** | Selected | Allows MCP data reads on this Connection, subject to the caller’s access. |
+| **Allow MCP to write data (DML)** | Cleared | Allows MCP to change rows on this Connection. |
+| **Allow MCP to change schema (DDL)** | Cleared | Allows MCP schema changes on this Connection. |
 
 ## Record site-specific database meanings
 

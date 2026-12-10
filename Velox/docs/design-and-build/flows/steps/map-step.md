@@ -8,7 +8,9 @@ owner: Cam Hart
 keywords: [Map step, Flow, source data, destination data, transformation]
 ---
 
-Use a Map step to transform data inside a Flow. Choose the Map, the Flow data item it reads and the item it writes. The [common step properties](step-concepts-and-common-properties.md) control when the step runs.
+Choose a Map and select the Flow data items it will read and write. Check [common step properties](step-concepts-and-common-properties.md) if the Map does not run.
+
+## Technical reference
 
 | Field | Required | Effect |
 | --- | --- | --- |

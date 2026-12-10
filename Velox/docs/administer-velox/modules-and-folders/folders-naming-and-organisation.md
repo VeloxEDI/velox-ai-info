@@ -8,13 +8,16 @@ owner: Cam Hart
 keywords: [Velox folders, module naming, organisation]
 ---
 
-A Folder is a module that controls tree organisation and the module types that can appear beneath it. It does not create a separate security boundary, database transaction or service runtime.
+Use a Folder to group related modules in the Designer tree. Choose which module types Designer can put in it. Moving a module changes where users find it.
+
+## Technical reference
 
 | Setting | Type/default | Effect |
 | --- | --- | --- |
-| Folder name | string / `New Folder` | Display name used in the Designer tree and propagated to relation/display rows |
+| Folder name | string / `New Folder` | Name shown in the Designer tree and in module lists. |
 | Parent folder | Folder identity / unassigned | Creates the organisational hierarchy |
-| Module mask | New folders include Folder, File Connection, DB and File Definitions, inbound and outbound Transports, Report, Variable Group, SQL Script, Scriptlet, Map, Flow and AI Prompt | Check the folder’s enabled module types when an item is missing. An existing folder can have a different saved selection. |
+| **Allowed module types** | Checkboxes | Select DB Connection, File Connection, DB Definition, File Definition, Inbound Transport, Outbound Transport, Report, Variable Group, AI Prompt, SQL Script, Scriptlet, Map, Flow or API to allow that type in this folder. New folders allow all the listed types except DB Connection and API. Child folders are always available. |
+| **Notes** | Text | Stores information about how the team uses the folder. |
 
 ## Move a saved module
 

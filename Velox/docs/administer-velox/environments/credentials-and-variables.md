@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [credentials, variables, environment-specific values, secrets]
 ---
 
-Keep endpoint addresses, database credentials, certificates and business variables specific to the environment that consumes them. Promotion should move structure and reviewed references without turning test secrets or endpoints into production values.
+Keep separate addresses, credentials, certificates and variable values for Test and Production. Before promotion, check which values must come from the destination environment.
 
 ## Value locations
 
@@ -28,4 +28,4 @@ Keep endpoint addresses, database credentials, certificates and business variabl
 - Use clear environment-specific names and validate actual endpoints after promotion.
 - Treat exports as sensitive: configuration templates can contain dependency and environment information.
 
-After changing a value, test the exact runtime identity and consumer. A successful Designer test under your account does not prove that Velox Service can read the same folder, certificate or secret.
+Run a Test Flow with the account that normally runs it. For example, after changing a certificate path, check that Velox Service can read the new file.

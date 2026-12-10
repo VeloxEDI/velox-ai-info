@@ -12,7 +12,7 @@ keywords:
   - "connections"
 ---
 
-Designer and runtime diagnostics expose process, connection, cache, file and memory evidence for support investigation. Use the narrowest view that answers the question and capture state before a refresh, restart or cache clear changes it.
+Use diagnostics when a log identifies the failing run but does not explain the cause. Choose the view for the process, connection, file or memory issue you are investigating.
 
 ## Diagnostic surfaces
 
@@ -34,10 +34,14 @@ Designer and runtime diagnostics expose process, connection, cache, file and mem
 4. If deeper capture is necessary, approve its scope/retention, run one controlled reproduction and disable it afterward.
 5. Apply one reversible correction and compare the same diagnostic surfaces before and after.
 
-## Escalation evidence
+<span id="escalation-evidence"></span>
+
+## What to send to support
 
 Use [incident evidence](incident-evidence-checklist.md). Export only approved, sanitised evidence and avoid intrusive diagnostics during peak processing.
 
-## Recovery boundary
+<span id="recovery-boundary"></span>
 
-If a diagnostic action could terminate work, clear a cache, expose communications or materially affect performance, use change/incident approval first.
+## Resume work
+
+After collecting the log, turn off any extra tracing. Check that the next scheduled job starts and finishes. Arrange a service window before using a diagnostic that stops current work.

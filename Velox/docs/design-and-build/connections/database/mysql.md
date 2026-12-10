@@ -8,9 +8,11 @@ owner: Cam Hart
 keywords: [MySQL, DB Connection, client library, direct connection]
 ---
 
-Select **MySQL** when the target DB Connection uses Velox's MySQL method. MySQL adds a **Version** selector to the common endpoint, credential and transaction settings.
+Choose **MySQL** for a MySQL database. Use the **Version** field to select the driver option for the target server, then test the saved connection.
 
-## Settings
+<span id="settings"></span>
+
+## Technical reference
 
 | Setting | Default | Runtime effect |
 | --- | --- | --- |
@@ -20,11 +22,8 @@ Select **MySQL** when the target DB Connection uses Velox's MySQL method. MySQL 
 | **Version** | Client Library | Selects the provider mode. The current setup form offers the modes from **Client Library** through **Direct**, according to the deployed database component. Confirm the chosen mode and required native library on every host. |
 | **Other parameters** | Empty | Additional provider parameters. Treat these as code-like configuration: review, record and test each value. |
 | **Disconnect after use** | Cleared | Closes the connection after use when enabled. |
-| **Persistent connection** | Cleared | Enables persistent/pool behaviour; minimum and maximum connections default to `0`. |
 | **Transactions disabled** | Cleared | When enabled, prevents normal transactional execution. |
 | **Read / write isolation** | Read Committed | Shared isolation selection; confirm support and semantics in the deployed provider/server version. |
-
-SQL Server authentication/driver/trust controls and ADO/ODBC provider/alias controls are hidden for this method.
 
 ## Verification sequence
 
@@ -35,3 +34,5 @@ SQL Server authentication/driver/trust controls and ADO/ODBC provider/alias cont
 5. Exercise nulls, dates, character encoding, parameter binding and any writes used by the real integration.
 
 Do not treat a successful connection as proof that MySQL-specific SQL, identifier quoting or transaction semantics are portable. If a shared Connection changes, use [Check Usage](../../../administer-velox/modules-and-folders/index.md) and retest all consumers.
+
+See [shared DB Connection settings](index.md#advanced-settings) for transaction controls, record updates and MCP access.

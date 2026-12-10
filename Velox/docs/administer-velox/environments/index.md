@@ -12,7 +12,7 @@ keywords:
   - "environment"
 ---
 
-Velox can maintain separate test and production configuration contexts for a named system connection. Use the test context to design and verify changes, then promote reviewed configuration deliberately instead of editing production first.
+Use Test to change a configuration and check its output. When it works, compare it with Production and select the changes to promote. Both environments can belong to the same named connection.
 
 ## What an environment controls
 
@@ -43,7 +43,7 @@ Changing context does not copy configuration. Editing while production is select
 
 A Flow usually depends on several modules. Promoting only the Flow can leave production without a required Connection, Definition, Map, Report, variable or Transport. Review dependencies and usage as part of the promotion scope.
 
-Database references can point test and production to different systems, folders and credentials. A successful test confirms configuration logic but does not prove that production accounts, network paths, drivers or external endpoints are ready.
+Test and Production can connect to different databases and use different accounts. Before promotion, check the Production driver, folder access and partner endpoint with the Production service account.
 
 Background services load configuration using their assigned connection and Windows account. After promotion, follow the approved service refresh or restart procedure and verify that the intended runtime host has loaded the change.
 

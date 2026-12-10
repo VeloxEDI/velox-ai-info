@@ -1,6 +1,6 @@
 ---
 title: Find and verify Velox configuration with an AI agent
-description: Choose the source for a Velox question, follow a configuration into execution, and identify the evidence needed to report an outcome.
+description: "Use an AI agent to trace a Velox setting from its module to the run and output it affects."
 sidebar_position: 88
 classification: public
 status: approved
@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [agent, configuration review, evidence, Test, Production, MCP]
 ---
 
-Start with the user's intended outcome, connection, environment and release. An agent answering “which file does this Flow write?” needs configuration evidence. An agent answering “was this order delivered?” also needs evidence from the specific run and, where required, the receiver.
+First identify the instance, environment and question. To find where a Flow writes a file, inspect its configuration. To find out whether it delivered a particular order, follow that run through the logs and check the receiver.
 
 | Question | Start here | Evidence to return |
 | --- | --- | --- |
@@ -53,4 +53,4 @@ The public Velox AI knowledge repository contains configuration authoring rules,
 
 If an agent finds a member by name alone, follow it back to its object and event. For example, [List](https://github.com/VeloxEDI/velox-ai-info/blob/main/CodeLibrary/Variables/Helpers/List.md) supplies a list owned by one script. Two Map field events each have their own list. If both fields need the same accumulated data, identify where it will be populated and which events can read that state before generating either expression.
 
-Refresh the public knowledge repository from its main branch before using a local copy. Read **Additional AI Info** on the matching Code Library entry for input choices, result handling and alternatives. Use the current contract when answering scripting questions. Keep the result of the installed editor’s **Test Compile** and the result of running the event as separate evidence.
+When using a local copy of the public knowledge repository, update it from the main branch first. Read **Additional AI Info** on the matching Code Library page for inputs and results. Record whether you compiled the script, ran its event or inspected its output.

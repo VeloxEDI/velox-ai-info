@@ -8,14 +8,14 @@ owner: Cam Hart
 keywords: [Velox API Service, REST Flow, restart, listener]
 ---
 
-Velox API Service loads the selected connection and REST-enabled Flow definitions, then listens on the General Setup API port. It is separate from Velox Service and from any external gateway or VxData web application.
+Velox API Service receives requests for REST-enabled Flows on the port set in General Setup. Check the service’s connection and environment when a route is missing.
 
 ## Configuration contract
 
 - The service command line selects a `Connections.json` key and unique name; the test flag selects test roles.
 - The listener uses `VeloxAPIPort`, falling back to `8359` when the stored value is `0`.
-- With API SSL enabled, current builds validate the hostname, certificate and key at startup. If startup fails after a certificate change, check those settings and the service account’s file access. See [API and web settings](../general-setup/api-and-web.md).
-- Current builds can enable or disable individual REST Flows at runtime. An ordinary configuration change can be acknowledged without reloading the endpoint.
+- With API SSL enabled, the service checks the hostname, certificate and key at startup. If startup fails after a certificate change, check those settings and the service account’s file access. See [API and web settings](../general-setup/api-and-web.md).
+- You can enable or disable an individual REST Flow while the service is running. An ordinary configuration change can be acknowledged without reloading the endpoint.
 
 :::caution Restart after endpoint changes
 Restart Velox API Service as the safe verified refresh method after adding, removing or materially changing REST Flow endpoints.
@@ -23,10 +23,8 @@ Restart Velox API Service as the safe verified refresh method after adding, remo
 
 ## Verify operation
 
-1. Confirm the process uses the intended connection key/environment and listener port.
-2. Confirm the port is owned by the expected process and reachable only through the approved network path.
-3. Invoke a controlled GET or POST REST Flow through the deployed gateway.
-4. Verify HTTP result, Flow Log, response definition and side effects.
-5. Call the published path through the intended gateway in Test. Check the method, response and corresponding Flow log against the OpenAPI document.
+1. Check the connection key, Test or Production and the listener port in the instance settings.
+2. Confirm that the expected API service owns the port. Call a Test route through the gateway using the method in the published OpenAPI document.
+3. Compare the HTTP response with the expected status and data. Open the matching Flow log and check any records or files the Flow created.
 
 See [API troubleshooting](../../operate-and-troubleshoot/api-troubleshooting.md).

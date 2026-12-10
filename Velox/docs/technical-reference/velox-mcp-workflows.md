@@ -7,7 +7,7 @@ status: review-required
 owner: Cam Hart
 ---
 
-These examples use synthetic names and identifiers. They illustrate the arguments for individual tools. Obtain the real identifiers from the selected instance and check the [installed tool schema](velox-mcp.md) before use.
+Use these examples to choose the tool and its arguments. Look up the actual identifiers in your instance and check the [installed tool schema](velox-mcp.md) before calling it.
 
 ## Find which Definition a Flow uses
 
@@ -31,7 +31,7 @@ These examples use synthetic names and identifiers. They illustrate the argument
 
 ## Look up an order in VxData
 
-1. Find the authorised DB Connection using `list_db_connections`. Call `get_database_context` with its FID and the explicit environment. For example, this is the **shape** of a Test request with a synthetic FID.
+1. Find the authorised DB Connection using `list_db_connections`. Call `get_database_context` with its FID and the explicit environment. The example uses a Test connection. Replace the sample FID with the one returned for your database.
 
    ```json
    {"db_connection_fid": "11111111-2222-4333-8444-555555555555", "test_mode": true}

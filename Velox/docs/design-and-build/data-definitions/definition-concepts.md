@@ -12,11 +12,11 @@ keywords:
   - "schema"
 ---
 
-A Data Definition gives Velox a structured view of data. It identifies fields and their shape, uses a Data Connection for access, and can expose parameters or criteria that a Flow supplies at runtime.
+Create a Data Definition when Velox needs to interpret records and fields. Select a Connection for access, then describe the fields to read or write. Add parameters if a Flow must supply criteria at runtime.
 
 ## Why Definitions matter
 
-Connections answer “where is the data?” Definitions answer “what does the data look like and how should Velox access it?” Maps, Reports, scripts and Flow data items can then work with a consistent definition-backed view instead of embedding access and format rules in every task.
+A File Connection can point to the folder for incoming orders. Its File Definition says which record holds the order number and how to read each line. Maps, Reports, scripts and Flow data items can then work with a consistent definition-backed view instead of embedding access and format rules in every task.
 
 ## DB Definitions
 

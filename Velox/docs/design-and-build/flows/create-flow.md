@@ -12,11 +12,10 @@ keywords:
   - "designer"
 ---
 
-Create a Flow in Velox Designer, give it an explicit manual starting state and prepare it for data and action-step configuration.
+Create the Flow in Test and start with a manual trigger. This lets you add data and check each step before the service starts it automatically.
 
 ## Before you begin
 
-- **Audience:** Velox implementers.
 - **Prerequisites:** Understand [Flow concepts](flow-concepts.md) and have the required Connections, Definitions and processing modules available in the test configuration.
 - **Permissions:** Permission to create and save Velox modules and to inspect the resources the Flow will use.
 - **Starting state:** Work in the test configuration. Define the intended input, output, success result and recovery approach before creating the Flow.
@@ -51,7 +50,7 @@ Use [Run and test a Flow manually](triggers/manual-runs.md) only after these che
 
 ## Recover or roll back
 
-Keep the Flow inactive and manual while correcting it. If the new Flow is not needed, first use **Check Usage** to confirm that no other module refers to it, then delete it. If you changed an existing Flow, restore its recorded configuration and retest every dependent workload before re-enabling its trigger.
+Keep the Flow inactive while you correct it. To remove a new Flow, open **Check Usage** first. For an existing Flow, restore its saved settings and run its callers in Test before enabling the trigger.
 
 ## Troubleshoot
 

@@ -1,6 +1,6 @@
 ---
 title: "Microsoft SQL Server Connection"
-description: "Configure SQL Server drivers, authentication, certificate trust, pooling and transaction behaviour in a Velox DB Connection."
+description: "Configure SQL Server drivers, authentication, certificate trust and transaction behaviour in a Velox DB Connection."
 sidebar_position: 20
 classification: public
 status: approved
@@ -8,15 +8,17 @@ owner: Cam Hart
 keywords: [Microsoft SQL Server, DB Connection, MSOLEDBSQL, Entra authentication, Trust Server Certificate]
 ---
 
-Select **Microsoft SQL Server** when a DB Connection must use Velox's SQL Server-specific driver and authentication controls. The module starts with this method selected, but it is not usable until its endpoint and authentication are configured.
+Choose **Microsoft SQL Server** for a SQL Server database. First decide whether the connection will use a SQL login or a Windows identity. For Windows authentication, check which account runs the Flow.
 
-## Required decisions
+<span id="required-decisions"></span>
+
+## Technical reference
 
 | Setting | Default | How Velox uses it |
 | --- | --- | --- |
 | **Server Name** | Empty | Host name or SQL Server endpoint passed to the database provider. Use the reviewed DNS name; include an instance or port only in the form required by the deployed provider. |
 | **Database Name** | Empty | Initial database/catalog selected for the connection. |
-| **Driver** | Not set | Provider family used to open SQL Server. Select **MSOLEDBSQL** for current deployments; it is required for SQL Server 2022 or later. Legacy choices are SNAC 11, SNAC 10 and SQLOLEDB. The required provider must be installed for the process architecture on every runtime host. |
+| **SQL Server Driver** | Not set | Provider family used to open SQL Server. Select **MSOLEDBSQL** for current deployments; it is required for SQL Server 2022 or later. Legacy choices are SNAC 11, SNAC 10 and SQLOLEDB. The required provider must be installed for the process architecture on every runtime host. |
 | **Authentication** | Windows | Identity mechanism. See the supported values below. |
 | **User Name** / **Password** | Empty | Used only by authentication methods that require explicit credentials. The saved Velox password is encrypted, but configuration and export access must still be restricted. |
 | **Trust Server Certificate** | Cleared | When selected, permits a connection without normal certificate-chain trust. Leave cleared unless a deployment owner has accepted the resulting TLS risk. |
@@ -25,7 +27,7 @@ Supported authentication values are **Windows**, **SQL Server**, **Entra MFA**, 
 
 ## Shared advanced settings
 
-SQL Server also uses the [shared database settings](index.md#advanced-settings): disconnect-after-use, extra provider parameters, persistent/pool limits, transaction disabling, transactions-per-update and read/write isolation. Defaults are connected reuse, no additional parameters, no explicit pool limits, transactions enabled and **Read Committed** for reads and writes.
+See [shared database settings](index.md#advanced-settings) to control connection reuse, extra provider parameters, update groups and transaction isolation. Read and write isolation both start at **Read Committed**.
 
 Change an isolation level only after reviewing blocking, consistency and retry implications with the database owner. **Disable Transactions** removes Velox's normal transaction boundary; it is not a performance switch.
 

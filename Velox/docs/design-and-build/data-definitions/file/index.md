@@ -14,11 +14,11 @@ keywords:
   - "excel"
 ---
 
-A File Definition describes the structure and serialisation rules of file-backed data. Velox provides separate setup forms for flat/CSV, XML, JSON, EDI and Excel Definitions.
+Choose the File Definition that matches the input you receive or the output your partner expects. Use it to describe fields and records for flat text, CSV, XML, JSON, EDI or Excel.
 
-## Scope
+<span id="scope"></span>
 
-This reference helps implementers choose a File Definition type and identify its main verified settings. A File Connection supplies the folders and names; the File Definition supplies the format, dataviews and fields.
+The File Connection supplies folders and filenames. The File Definition describes the records inside each file.
 
 ## Choose a format
 
@@ -34,7 +34,9 @@ CSV is configured as a delimited flat file; it is not a separate File Definition
 
 Use the dedicated references for [flat text/CSV/fixed-width](flat-text.md), [XML](xml.md), [JSON](json.md), [EDI](edi.md) and [Excel](excel.md). Each page records the complete type-specific defaults and implementation quirks.
 
-## Common settings and actions
+## Technical reference
+
+### Common settings and actions
 
 | Setting or action | Accepted value | Effect and constraints |
 | --- | --- | --- |
@@ -44,6 +46,21 @@ Use the dedicated references for [flat text/CSV/fixed-width](flat-text.md), [XML
 | **Design** | Opens the format-aware data designer | Defines dataviews, record/root paths, fields, types and parent/detail relationships. |
 | **Test File Load** | A sanitised representative file | Loads a file using the current definition so that parsing and field mappings can be checked. |
 | **Settings** | Shared definition settings | Provides additional definition behaviour used by the selected format and dataview design. |
+| **Folder** | Designer folder | Sets where the Definition appears in the tree. |
+| **Notes** | Text | Stores instructions for the people who maintain the Definition, such as the sender’s layout requirements. |
+
+### Record and field properties in Design
+
+| Property | Effect |
+| --- | --- |
+| Name | Identifies this set of records, also called a dataview. Maps and Reports use its name to find the fields. |
+| Field Name | Names the field inside Velox. Keep names distinct within a record. Check dependent Maps before renaming a field. |
+| Data Type | Tells Velox how to interpret the value. Use text for an identifier such as `00123` if you need to keep its leading zeroes. |
+| Size / Field Size | Sets the available width for text. For fixed-width text, field widths also determine where the next field begins. |
+| Display Format | Describes the number or date format for the field where the selected format supports it. Check a value with an unambiguous date, such as day 23. |
+| Default Value | Sets the field default used when a new record is initialised. Check the result for an empty input field separately. |
+| In-Memory | Creates a working field in the dataview for calculations or intermediate values. It occupies no field position in the external file. |
+| Create separate file for each record | On formats that offer it, starts a separate output file for each record of the selected dataview. Configure distinct output names so later records can be retained. |
 
 ## Format settings
 
@@ -61,11 +78,11 @@ The **JSON Schema** control is used by the current design-time outliner to load 
 
 ### EDI
 
-Configure character codes for **Segment Terminator**, **Element Delimiter**, **Component Delimiter** and **Escape Char**. The defaults are respectively `39` (`'`), `43` (`+`), `58` (`:`) and `63` (`?`). **Auto-detect Record Delimiter** can use a leading `UNA` segment, but the Definition still needs dataview record identifiers that match the segments it processes.
+Configure character codes for **Segment Terminator**, **Element Delimiter**, **Component Delimiter** and **Escape Char**. The defaults are respectively `39` (`'`), `43` (`+`), `58` (`:`) and `63` (`?`). A leading `UNA` supplies the interchange separators. **Auto-detect Record Delimiter** checks for a line break after the segment terminator. Match the dataview record identifiers to the segments you want to process.
 
 ### Excel
 
-Select the workbook format or keep **Auto-detect Excel format** enabled so `.xls` or `.xlsx` output names determine the format. Dataviews identify worksheets and ranges. Use **Output Template** only with a governed template whose layout and availability are controlled with the Definition.
+Select the workbook format or keep **Auto-detect Excel format** enabled so `.xls` or `.xlsx` output names determine the format. Dataviews identify worksheets and ranges. Use **Output Template** to start each output from an existing workbook. Give the service account read access to the template.
 
 ## Example
 

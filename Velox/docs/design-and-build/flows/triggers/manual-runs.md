@@ -12,11 +12,10 @@ keywords:
   - "logs"
 ---
 
-Start a Flow from Velox Designer and inspect its execution log. Use **Test Run** for controlled design-time testing and **Run Flow** only when real configured effects are intended.
+Use **Test Run** to run a Flow on demand. Check the environment, input files and destinations first. The steps can write data and send real work.
 
 ## Before you begin
 
-- **Audience:** Velox implementers and authorised operators.
 - **Prerequisites:** A saved Flow with verified data items, ordered action steps and tested Connections/Definitions.
 - **Permissions:** Access to run the Flow and inspect its logs, plus the database, filesystem, executable and external-system permissions required by its steps.
 - **Starting state:** Select the test configuration, use sanitised inputs and confirm that each destination is non-production or has an approved rollback method.
@@ -52,7 +51,7 @@ A valid test has more evidence than a successful overall status. Confirm:
 
 ## Recover or roll back
 
-Stop repeating the test when an unexpected side effect appears. Keep the Flow manual/inactive, preserve the log, and use the recovery method approved for each affected destination. Restore input files only after confirming that no service or monitor will collect them. Reverse database changes through the database owner's approved transaction, restore or compensating process; do not improvise deletion from production data.
+If a test writes to an unexpected destination, stop and keep the run log. Leave triggers off while recovering. Before you restore an input file, check which monitor watches its folder. Ask the database owner how to reverse any completed writes.
 
 ## Troubleshoot
 

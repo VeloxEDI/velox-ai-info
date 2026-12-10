@@ -1,6 +1,6 @@
 ---
 title: "Deploy a Velox API safely"
-description: "Apply an approved TLS, authentication, authorisation and refresh architecture"
+description: "Configure the gateway and API service, then test an authorised request and a rejected request."
 sidebar_position: 60
 slug: /apis/api-deployment
 classification: public
@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [api-deployment, tls, authentication]
 ---
 
-For a gateway deployment, configure access at both hops. The gateway authenticates the caller against VxData. It uses its own gateway token over HTTPS to pass the resolved user number to Velox API Service. Configure the matching token for the intended environment and restart that API service after changing credentials.
+For a gateway deployment, configure the user’s access in VxData and the gateway token in the intended environment. The gateway sends the resolved user number to Velox API Service over HTTPS. Restart that API service after changing its credentials.
 
 ## Required boundary
 
@@ -32,7 +32,7 @@ The gateway authenticates the caller, authorises the exact operation, validates 
 9. Test retry/idempotency and partial-side-effect recovery for every mutating operation.
 10. Monitor one controlled request before opening wider traffic.
 
-Do not deploy when the selected front-end build lacks an approved credential lifecycle, route validation, document deployment workflow or safe upstream TLS/header policy.
+Before opening the route to clients, test a request with an expired credential and a request for the wrong path. Confirm that the gateway checks the upstream certificate and replaces caller-supplied identity headers.
 
 Rollback by closing the gateway route, stopping new requests, preserving logs, restoring the coordinated configuration/document/build and reconciling any completed Flow side effects. A timeout or failed HTTP response does not prove that downstream work was not committed.
 

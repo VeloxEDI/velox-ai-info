@@ -10,34 +10,34 @@ keywords: [Velox glossary, Action, Flow, Definition, Transport]
 
 | Term | Meaning |
 | --- | --- |
-| Action | Legacy/source/UI term often referring to a Flow or a Flow step. In these docs, **Flow** means the persisted orchestration module and **step** means an ordered child action. |
-| API module | Module that groups REST-enabled Flows and generates OpenAPI metadata/schema; not the runtime security boundary. |
+| Action | Some Designer controls use **Action** for a Flow or one of its steps. A **Flow** defines the whole job. A **step** is one operation in that job. |
+| API module | Groups REST Flows and produces their OpenAPI description. Set access rules on the gateway and API service. |
 | Code Library | Generated reference for Velox Scripting declarations available in Velox; the installed copy is release-specific. |
-| Connection | Reusable DB or filesystem access configuration. |
+| Connection | Settings for opening a database or locating files. |
 | Definition | Structured description of database or file data used by Flows, Maps, Reports and APIs. |
 | Designer | Windows application used to configure/test Velox and inspect logs/services. |
 | Environment/context | Selected production or test configuration/data connection set. |
-| FID | GUID identity used to link a Velox module independently from its display name. |
+| FID | The unique ID of a module. It stays the same when you rename or move the module. |
 | File lifecycle | Read/write/download/audit/error/issue/temp/Transport/delete handling across configured File Connection folders. |
-| Flow | Persisted integration orchestration containing data, ordered steps, triggers, policy and logging. |
-| Flow data item | A database/file data object attached to a Flow and used by its steps. |
+| Flow | A saved integration that defines its data, ordered steps, trigger and logging settings. |
+| Flow data item | A named source or destination within a Flow. It selects the shared Definition and supplies the values for this Flow. |
 | General Setup | Shared configuration module read by Designer/services for runtime, email, network, API, logging and retry settings. |
-| Issue | Business/data status distinct from Warning and fatal Error. |
+| Issue | A status that identifies a problem with the data or business rules. Read the log entry to find the affected record. |
 | Linked Flow | Successor Flow configured to run sequentially after a parent succeeds. |
-| Log number | Persisted Flow/system log identifier used for correlation. |
+| Log number | Identifies one saved log. Give this number to someone who needs to find the same run. |
 | Map | Module that transforms data from a source Definition/view to a destination Definition/view. |
-| Module | Persisted configuration unit with FID/name/folder/lifecycle and type-specific settings. |
-| OpenAPI | Generated description of API paths/operations/data/security contract; declarations do not create runtime enforcement. |
+| Module | A saved group of settings for one job, such as connecting to a database, transforming a record or sending a file. |
+| OpenAPI | A document that tells clients which API paths and methods they can call, which credentials to provide and what data to send or expect. |
 | Velox Scripting | The Object Pascal-based language used in Maps, Scriptlets and Flow events. |
 | PKB | Internal Product Knowledge Base derived from source; not the public user site. |
-| Report | ReportBuilder-backed module for formatted output, file, print or email workflows. |
+| Report | A layout that turns data into formatted output for a file, printer, email or API response. |
 | REST Flow | Flow configured with REST endpoint/method/request/response metadata for Velox API Service. |
 | Scriptlet | Reusable script code that a supported Flow, Map or Transport script can include. |
-| Sub Action | Flow step that executes another Flow within the current orchestration context; distinct from a linked successor. |
+| Sub Action | A step that calls another Flow at that position in the parent Flow. |
 | Test context | Separate configured environment; it reduces production risk but Test Run can still cause real external side effects. |
 | Transport | Protocol-specific inbound/outbound exchange configuration and runtime operation. |
-| Transport Log | Persisted queue/send/receive evidence with status, attempts and next-attempt state, separate from Flow completion. |
-| Variable Group | Reusable typed values made available to scripts/runtime contexts; ordinary values are not automatically a secret vault. |
+| Transport Log | Shows a delivery item, its attempts and its last result. Use it to follow work queued by a Flow. |
+| Variable Group | A set of named, typed values that scripts and tag fields can share. |
 | Velox API Service | Windows service that hosts core REST Flow endpoints. |
 | Velox Service | Windows service that hosts schedules, file monitors and inbound/outbound Transport processing. |
 | VxConfig | The environment’s configuration database. It holds Velox modules and Flow logs. |

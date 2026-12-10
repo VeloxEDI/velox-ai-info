@@ -8,21 +8,23 @@ owner: Cam Hart
 keywords: [REST Flow, endpoint, request Definition, response Definition, OpenAPI]
 ---
 
-A REST-triggered Flow maps an HTTP request into configured Flow data, executes the Flow and returns configured response data/status. Treat the core endpoint as an application service behind an approved authentication, TLS, request-limit and observability boundary.
+Select **REST** when an HTTP request should start the Flow. Configure the method, endpoint and response, then test a request through the same gateway that clients will use.
 
-## Endpoint settings
+<span id="endpoint-settings"></span>
+
+## Technical reference
 
 | Setting | Default | Effect and constraint |
 | --- | --- | --- |
 | **REST method** | GET | The service admits the selected method. **ANY** admits GET and POST. Check which methods the gateway publishes for this path. |
-| **REST endpoint** | Empty; new setup can propose `/api/{Flow FID}` | Route; the setter adds a leading `/` when absent. Use a stable, reviewed public route rather than exposing an internal FID route by accident. |
+| **REST endpoint** | New setup can propose `/api/{Flow FID}` | Sets the path clients call. Velox adds a leading slash if needed. Choose a path clients can keep using, such as `/api/orders`. |
 | **Groups** | Empty | OpenAPI grouping/tags. |
 | **Summary** | Empty | Concise operation summary. |
 | **Description** | Empty list | Detailed OpenAPI/client description. |
 | **Documentation** | Empty | Additional documentation text/reference. |
-| **Parameters** | Empty list | REST/OpenAPI parameter metadata; verify it matches runtime request handling. |
-| **Allow anonymous** | Cleared | Protected Flows require an accepted bearer credential at the API service. Select this only when the Flow is intended to allow anonymous calls. |
-| **Success / client error / server error result** | `200` / `400` / `500` | HTTP status codes returned for the applicable outcomes. Preserve standard semantics unless the API contract explicitly differs. |
+| **Parameters** | Empty list | Supplies the names and types of query parameters in OpenAPI. See [REST query parameters](../../apis-and-openapi/rest-flows.md#query-parameters). |
+| **Allow anonymous requests (do not authenticate)** | Cleared | Allows a request without a bearer credential to start this Flow. Leave it clear if callers must authenticate. |
+| **Default Success Result / Default Client Error Result / Default Server Error Result** | `200` / `400` / `500` | HTTP status codes returned for the applicable outcomes. Preserve standard semantics unless the API contract explicitly differs. |
 | **Request Definition** | None | Structured request data item/Definition. |
 | **Response Definition** | None | Structured response data item/Definition. |
 

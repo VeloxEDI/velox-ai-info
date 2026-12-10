@@ -11,9 +11,11 @@ keywords:
   - "components"
 ---
 
-Velox is a Windows-based integration platform. It connects systems, applies reusable transformation and processing rules, and records the result of each integration run.
+Velox moves data between systems on Windows. A Flow can read an order, convert its fields to a partner’s format and queue the result for delivery. The execution log shows what happened during the run.
 
 Use Velox to design integrations that acquire data, validate or transform it, produce output, call approved external processes, and exchange data with other systems. Administrators and operators can then run those integrations interactively or through background services.
+
+<span id="product-boundaries"></span>
 
 ## Main components
 
@@ -58,12 +60,9 @@ Most Velox integrations combine several reusable modules:
 
 Configuration can be maintained in separate test and production contexts. The selected context determines which configuration and associated database references Designer uses, so always confirm the current context before editing or running a Flow.
 
-## Product boundaries
+## Check the result of a run
 
-- Velox configuration and operational history are distinct from business data held in VxData or another connected system.
-- Available database drivers, Transport capabilities and authentication methods depend on the installed distribution and approved deployment. A feature name in a setup screen is not, by itself, a compatibility commitment.
-- Background execution depends on the applicable Windows service being installed, running and enabled, with access to required databases, folders and external systems.
-- Generated scripting signatures belong in the Code Library. User documentation explains scripting workflows without duplicating that reference.
+Open the Flow log to see which steps ran. If a step queued a file for delivery, open the Transport log to check the send. Ask the receiver for its result when you need to confirm that it processed the file.
 
 ## Related concepts
 

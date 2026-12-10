@@ -8,13 +8,21 @@ owner: Cam Hart
 keywords: [IBM MQ output, connection manager, channel, outbound queue]
 ---
 
-Use IBM MQ output to put the contents of the current file on a queue as a text message. The adapter reads the file as text and sets the message format to `MQFMT_STRING`. For an integration that requires byte-for-byte fidelity, verify the received bytes using a representative synthetic file.
+Use IBM MQ output to send the current file as a text message. Choose this Transport when the receiving application expects text. Supply the queue manager, queue name and channel agreed with the receiver.
+
+1. Enter the queue manager, queue name and channel supplied by your MQ administrator.
+2. Select this Transport in an outbound Flow step. Use a short text file with a reference the receiver can recognise.
+3. Look for that reference on the Test queue before running the Flow with live files.
+
+## Technical reference
+
+See [common module properties](../../../administer-velox/modules-and-folders/common-module-properties.md) for the module name, folder, notes and **Active** setting. **Use max … simultaneous threads** limits how many files this Transport can send at the same time.
 
 | Setting | Default | Required decision |
 | --- | --- | --- |
 | Connection manager | Empty | Reviewed queue-manager/client connection. |
 | Queue name | Empty | Supplies both the client connection-name field and the destination object opened for output. Confirm both with the MQ administrator. |
-| Channel name | Empty | Approved channel with least-privilege access. |
-| Host and channel policy | Deployment-specific | The shared Host appears in log messages. Check the connected queue manager, channel and effective client security in the target deployment. |
+| Channel name | Empty | Names the client channel used to connect to the queue manager. Give the service account permission to put messages on this queue. |
+| **Server Host** | Empty | Names the server in Transport messages. For the actual client connection, Velox uses **Queue Name** as the connection name together with **Channel Name**. Confirm both values with the MQ administrator. |
 
-Test client installation, channel/queue permissions, message size/encoding, unavailable/full queue, ambiguous network result, duplicate message and consumer acknowledgement. Queue put success is not business consumption. Use a stable message/business identifier and reconcile queue/consumer state before Transport retry or Flow replay.
+Put one sample on the Test queue. Check its text and message identifier with the consumer. If the send times out, look for the message before retrying.

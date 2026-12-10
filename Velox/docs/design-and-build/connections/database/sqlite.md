@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [SQLite, DB Connection, Database Name, Test]
 ---
 
-Choose **SQLite** for a DB Connection that opens a SQLite database file. If you need the instance’s existing business or configuration database, first check the managed **_Data** or **_Config** connection for the selected environment. To change a managed database assignment, use the [instance database procedure](../../../install-and-upgrade/install/configure-databases.md).
+Use **SQLite** to open a database file. For the instance’s business or configuration database, first check **_Data** or **_Config** in the selected environment. To change that assignment, see [Configure instance databases](../../../install-and-upgrade/install/configure-databases.md).
 
 1. Open **Data Connections → DB Connections** in Test. Create a connection and give it a name that identifies its purpose.
 2. Select **SQLite** under **Method**. Enter the intended database file in **Database Name**. Use an absolute path that the runtime identity can access. Check that the expected file exists before selecting **Test**.
@@ -16,3 +16,13 @@ Choose **SQLite** for a DB Connection that opens a SQLite database file. If you 
 4. Select **Test**, then save. Use a [DB Definition](../../data-definitions/database-definitions.md) to read an expected table and a known test record. Successful connection alone cannot distinguish the intended database from another readable SQLite file.
 
 If Designer succeeds and a service-run Flow fails, check the path and file access on the service host under its Windows account. For a write, verify the service can also write to the containing folder and verify the resulting record in the intended Test file.
+
+## Technical reference
+
+| Property | Effect |
+| --- | --- |
+| **Database Name** | Enter the path to the SQLite database file. Use a path the service account can read. For writes, it also needs access to the containing folder. |
+| **Other Parameters** | Passes named settings to the SQLite driver. A parameter named `Database` takes priority over **Database Name**. |
+| **Server Name / User Name / Password** | SQLite opens the file in **Database Name** under the Windows account running Velox. Leave these network login fields empty. Control access with permissions on the file and folder. |
+
+See the [shared DB Connection settings](index.md#advanced-settings) for transactions and MCP permissions.

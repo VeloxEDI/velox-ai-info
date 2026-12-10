@@ -1,6 +1,6 @@
 ---
 title: "Upgrade the Velox platform"
-description: "Apply an approved Velox upgrade while preserving configuration, data and recovery options."
+description: "Prepare a backup, update a Velox instance and check a known Flow before resuming processing."
 sidebar_position: 30
 classification: public
 status: review-required
@@ -8,13 +8,13 @@ owner: Cam Hart
 keywords: [Velox upgrade procedure, services, database upgrade]
 ---
 
-Use this control sequence with the release-specific package instructions. It does not assert compatibility between arbitrary source and target versions.
+Follow the package instructions for your installed and target versions. Use the steps below to stop work, apply the update and verify that the instance can process a known input.
 
 ## Before you begin
 
 - Complete [readiness and backup](readiness-and-backup.md).
 - Obtain the database and ProgramData update steps for the selected release. For a VxData 1.20 to 1.21 upgrade, identify integrations that use retired SQL Server routines. Include the portal shipment-pricing action in Test if your team uses it. See [database compatibility](../install/configure-databases.md).
-- Confirm the current and target bitness and all required runtime libraries/drivers.
+- Check whether the installed and target applications are 32-bit or 64-bit. Confirm that the required database drivers are available for the target.
 - Work in the approved maintenance window with rollback access.
 
 ## Instances managed by Velox Manager

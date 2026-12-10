@@ -8,14 +8,14 @@ owner: Cam Hart
 keywords: [file lock, WaitFor, retry, File Connection]
 ---
 
-`WaitFor` defaults to 30 seconds and controls how long file operations wait for a lock to clear. It is not a complete Flow retry policy and does not make a partially written file valid.
+When another process has a file open, Velox waits up to 30 seconds by default for the lock to clear. A producer can release a file before it finishes a batch. Use a completion signal if your integration needs one.
 
 ## Failure boundaries
 
 | Symptom | Safe interpretation and action |
 | --- | --- |
-| File remains locked | Identify the writer and confirm completion/atomic hand-off. Do not only increase `WaitFor` to hide a producer problem. |
-| No files match | Verify processed absolute folder, pattern, service identity and trigger timing. |
+| File remains locked | Ask the sender whether it has finished writing and closed the file. If it writes in stages, agree on a final rename or other completion signal before Velox starts reading. |
+| No files match | Use the service account to open the folder. Compare an actual filename with **File Search Pattern** and check when the Flow last ran. |
 | Duplicate/collision | Keep unique/safe naming enabled, inspect tag output and reconcile existing files before rerun. |
 | File moved to Error | Inspect the Flow/file log and any database/output side effects before returning it to input. |
 | Transport folder contains files without delivery | Inspect Transport Logs; file staging and outbound delivery are separate. |

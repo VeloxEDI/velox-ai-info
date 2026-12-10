@@ -1,6 +1,6 @@
 ---
 title: "Collect Velox incident evidence"
-description: "Capture safe, correlated evidence before changing Velox runtime or configuration state."
+description: "Collect the run numbers, times, errors and receiver results support needs to investigate an incident."
 sidebar_position: 130
 classification: public
 status: approved
@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [incident evidence, escalation, correlation, sanitisation]
 ---
 
-Capture evidence before restarting services, retrying work, clearing caches or changing configuration. Use organisational incident policy and store evidence according to its sensitivity.
+Record the time, environment and run identifiers before restarting a service or retrying work. Keep enough information to match the same attempt in the Flow, Transport and receiver logs.
 
 ## Context and timeline
 
@@ -38,6 +38,6 @@ Capture evidence before restarting services, retrying work, clearing caches or c
 
 ## Sanitise before sharing
 
-Remove passwords, tokens, private keys, connection strings, cookies, raw personal/customer data and unnecessary payload/file content. Redact consistently while retaining identifiers needed for correlation. Do not attach whole `.CFG` packages, communication dumps or database backups to a general support channel.
+Keep the original logs in their protected location. In the copy you send, remove passwords, tokens, private keys, cookies, connection strings and customer contents. Keep run numbers, times and error codes so support can trace the same attempt.
 
 Continue with [diagnostics](diagnostics.md) or the subsystem-specific troubleshooting page. A useful escalation packet states what is known, unknown and already changed; it does not guess the cause.

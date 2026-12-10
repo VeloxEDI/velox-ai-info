@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Flow status, log level, file event, Transport status, problem json]
 ---
 
-Use the Flow status to decide where to look first. Then check the individual log message, file event or Transport record for the operation you are investigating.
+Start with the final Flow status, then read the first message that explains it. For a file move or delivery, check the matching file event or Transport record.
 
 ## Flow/log status
 
@@ -24,7 +24,16 @@ Use the Flow status to decide where to look first. Then check the individual log
 | 7 | Test | Test-specific status/message. |
 | 8 | Note | Highlight/note status. |
 
-Status only escalates according to runtime severity logic. Message levels 0, 6 and 30 set Error; 2, 10 and 40 set Warning; 3 sets Issue; 4 Duplicate; 5 Cancelled. Levels 1, 7, 8, 20 and 50 are informational/test/note-style and do not independently escalate final status in the reviewed mapping.
+If you are reading numeric message levels, use this table. A level applies to a log entry. The final Flow status is a separate value.
+
+| Message level | Effect on Flow status |
+| --- | --- |
+| 0, 6, 30 | Error |
+| 2, 10, 40 | Warning |
+| 3 | Issue |
+| 4 | Duplicate |
+| 5 | Cancelled |
+| 1, 7, 8, 20, 50 | Adds information without raising the final status. |
 
 Deadlock exceptions of recognised DB exception types containing `DEADLOCK` are specially logged as deadlock/cancelled and can participate in retry logic. Do not reinterpret every Cancelled run as user cancellation.
 

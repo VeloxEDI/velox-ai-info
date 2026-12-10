@@ -13,11 +13,11 @@ keywords:
   - "script"
 ---
 
-Flow steps are the ordered units of work performed after a Flow opens its configured data. This reference covers the step types available from the current **Add Action...** menu.
+Open **Add Action...** in the Flow to choose what happens next. Velox opens the configured data and runs the active steps in the order shown.
 
-## Scope
+<span id="scope"></span>
 
-Use this page to select a step type and identify its required configuration. Detailed Map, Report, Transport, routing, command-line, SQL, scripting and linked-Flow behaviour belongs to the related specialist pages.
+Select the step by the result you need. For example, use **Map** to write transformed records and **Outbound Transport** to send a file that the Flow has produced.
 
 ## Supported step types
 
@@ -32,7 +32,6 @@ Use this page to select a step type and identify its required configuration. Det
 | [Custom SQL](custom-sql-step.md) | Execute SQL against database-backed Flow data | Select DB **Source Data** and enter the reviewed SQL command. Empty SQL or a missing DB Definition cancels the step. Test write SQL only with an approved rollback method. |
 | **Sub Action** | Execute another configured Flow | Select the target Flow. The called Flow inherits the parent test flag and local values, and contributes to the parent status and log context. Prohibit direct and indirect cycles; see the [Sub Action step](sub-action-step.md). |
 
-Options visible in inactive, backup or legacy source are not supported merely because an internal action type exists. This page does not document Call Plugin, Transaction Commit, DB Disconnect, Wait for File or Inbound Transport as current **Add Action...** options.
 
 ## Common step settings
 

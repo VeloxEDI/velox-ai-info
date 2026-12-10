@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [general-setup, configuration, administrator]
 ---
 
-General Setup contains configuration shared by the selected Velox context. A change can affect Designer, Velox Service, API Service and multiple integrations.
+Open General Setup to change settings shared by Designer, the services and Flows in this environment. Check which integrations will use a new value before saving it.
 
 ## Choose what happens when you save
 
@@ -28,10 +28,13 @@ If a push fails, reopen the module in the same environment to check the database
 2. Record or export the current settings and identify affected services and modules.
 3. Change one reviewed setting group at a time. Use environment-approved paths, addresses and identities; never copy secrets into a change record.
 4. Save, refresh or restart the affected runtime as required, then test one representative integration.
-5. Promote the reviewed change rather than recreating it manually in production where a governed promotion path exists.
+5. Use the module’s promotion command when it is available. Check the saved value in Production.
 
-General Setup controls shared paths, runtime/log behaviour, notifications, service/API behaviour and other system-wide options. Use the complete group references below rather than guessing from an unfamiliar label:
+## Technical reference
 
+Choose the group that contains the field you want to change.
+
+- [AI providers and Azure Key Vault](ai-and-azure.md)
 - [System and runtime](system-and-runtime.md)
 - [Database](database.md)
 - [Email and SMTP](email-and-smtp.md)

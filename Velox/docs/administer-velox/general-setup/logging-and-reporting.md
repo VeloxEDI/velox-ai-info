@@ -8,23 +8,25 @@ owner: Cam Hart
 keywords: [logging, audit, reporting, debug, General Setup]
 ---
 
-Logging settings affect evidence volume and, for some flags, runtime behaviour. Enable extra diagnostics only for a defined investigation and protect log content from credentials or customer payloads.
+Choose the log detail you need to diagnose a specific run. Extra logging can slow processing and record message contents or credentials. Turn it off when the investigation ends.
+
+## Technical reference
 
 | Property | Default | Verified behaviour / qualification |
 | --- | --- | --- |
-| `DetailedSystemAudit` | `true` | Enables detailed system audit logging |
-| `EnableLogUserReporting` | `false` | Before relying on user reporting, check that a test event produces the report you need. |
-| `EnableDebug` | `false` | Enables global debug/audit output |
-| `EnableMemCheck` | `false` | Enables FastMM diagnostic mode |
-| `ShutdownMemDump` | `false` | Persisted, but full downstream behaviour remains unverified |
-| `SQL2014Support` | `false` | Influences SQL/log persistence compatibility |
+| **Enable detailed system audit** | `true` | Records extra system audit detail. Allow space for the larger log. |
+| **Enable user reporting of Log information** | `false` | Makes the reporting preference available to scripts. Selecting it alone does not generate or send a report. |
+| **Enable Debug** | `false` | Writes diagnostic information to the audit log. Turn it off after collecting the information you need. |
+| **Enable Mem Check** | `false` | Checks memory use while Velox runs. Processing can slow down while this is enabled. |
+| **Output VeloxService memory dump on shutdown** | `false` | When the service shuts down, it writes a diagnostic report to `VeloxServiceShutdownMemoryDump.txt` in its log folder. |
+| **Enable SQL 2014 (and lower) support** | `false` | Uses queries compatible with SQL Server 2014 or earlier when working with logs. Select it if your Velox databases run on one of those versions. |
 
 ## Operational procedure
 
-1. Define the question the additional logging must answer and the retention/security impact.
+1. Identify the Flow, Transport or service you need to inspect. Note its name and run time.
 2. Record baseline log volume and available storage.
 3. Enable only the required setting in test, reproduce the scenario and collect a sanitised excerpt.
 4. Restore normal settings, restart/reload the affected runtime and verify normal processing.
-5. Retain the Flow/Transport/system identifiers needed to correlate events; do not retain unnecessary payload or secret data.
+5. Keep the run and Transport record numbers with the error. Remove message contents and credentials from any log you share.
 
 Use [Execution Logs](../../operate-and-troubleshoot/execution-logs.md) and [diagnostics](../../operate-and-troubleshoot/diagnostics.md) for interpretation.

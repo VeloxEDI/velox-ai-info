@@ -12,7 +12,7 @@ keywords:
   - "troubleshooting"
 ---
 
-File monitoring and Transport processing cross service-account, filesystem, queue and remote-system boundaries. Diagnose the owning stage: remote receive/download, local file lifecycle, file-monitor registration, Flow processing, outbound queue registration or actual Transport send.
+Start with the last place you can find the file. Check the source folder, the Flow log, then the Transport log and receiver in processing order.
 
 ## File does not trigger a Flow
 
@@ -36,10 +36,14 @@ Start from the [Transport Log](transport-logs.md): status, attempts, next attemp
 
 Correct one cause, test one item, verify local lifecycle plus receiver state, then release the backlog gradually. Distinguish Flow retry from Transport retry and do not recreate a queued item by rerunning the Flow unless all Flow side effects are replay-safe.
 
-## Escalation evidence
+<span id="escalation-evidence"></span>
+
+## What to send to support
 
 Provide Transport type/direction, module/log numbers, effective host/path (sanitised), filename/message/hash, attempts/times, service account/host, protocol status and receiver confirmation. Redact credentials, tokens and payloads.
 
-## Recovery boundary
+<span id="recovery-boundary"></span>
+
+## Resume work
 
 See [Transport concepts](../design-and-build/transports/transport-concepts.md), [shared Transport settings](../design-and-build/transports/authentication-tls-proxy-timeout-and-retry.md) and [reprocess and recover](reprocess-and-recover.md).

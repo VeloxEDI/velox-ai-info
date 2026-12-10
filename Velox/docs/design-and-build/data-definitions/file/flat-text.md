@@ -8,22 +8,26 @@ owner: Cam Hart
 keywords: [flat file, CSV, fixed-width, delimiter, encoding, File Definition]
 ---
 
-Velox uses one flat File Definition type for delimited text such as CSV and for fixed-width records. **Delimited Fields?** selects the parsing model; CSV is not a separate module type.
+For CSV or other delimited text, select **Delimited Fields?**. For fixed-width records, clear it and set each field’s position and width.
 
-## Parsing and writing settings
+<span id="parsing-and-writing-settings"></span>
+
+## Technical reference
+
+For **File Definition Name**, **File Connection**, **DB Connection**, **Folder** and **Notes**, see [shared File Definition settings](index.md#common-settings-and-actions).
 
 | Setting | Default | Runtime effect |
 | --- | --- | --- |
-| **Delimited Fields?** / `Delimited` | Cleared | When selected, fields are separated by `Delimiter`; otherwise designed positions and lengths define fixed-width fields. |
-| **Field Delimiter** / `Delimiter` | `44` (comma) | Integer character code used between delimited fields. Common values include `9` for tab, `44` for comma and `124` for pipe. |
-| **Record Delimiter** / `RecDelimiter` | CRLF | Record boundary mode. Choose the contract's line break; select custom only when a literal custom boundary is required. |
+| **Delimited Fields?** | Cleared | When selected, fields are separated by `Delimiter`; otherwise designed positions and lengths define fixed-width fields. |
+| **Field Delimiter** | `44` (comma) | Integer character code used between delimited fields. Common values include `9` for tab, `44` for comma and `124` for pipe. |
+| **Record Delimiter** | CRLF | Record boundary mode. Choose the contract's line break; select custom only when a literal custom boundary is required. |
 | **Custom Record Delimiter** | Empty | Used only when record delimiter is custom. Test whether the value represents the exact characters required by the engine. |
 | **Quote strings** | Cleared | Quotes string fields on output. |
 | **Quote character** | `34` (double quote) | Integer character code used for quoting. |
 | **Quote any data type** | Cleared | Extends output quoting beyond strings. Use only when the receiving contract requires it. |
-| **Excluded top / bottom** | `0` / `0` | Skips the configured number of leading or trailing lines during input. Use for governed headers/trailers, not to suppress unexplained records. |
+| **Top Lines Excluded / Bottom Lines Excluded** | `0` / `0` | Skips the configured number of leading or trailing lines during input. Use these counts for heading or trailer lines outside the record layout. |
 | **Text encoding** | ANSI | Initial encoding. Input auto-detection is enabled by default and may select a different encoding. |
-| **Write BOM** | Cleared | Writes a byte-order mark where supported. A BOM is part of the interface contract; some consumers reject it. |
+| **Write BOM** | Cleared | Adds a byte-order mark to UTF-8 output. For UTF-16 output, selecting this option also writes an extra zero byte after the mark. Leave it clear if the receiver accepts UTF-16 without a mark. If the receiver requires a standard UTF-16 mark, check the output before delivery. |
 | **Print header row** | Cleared | Writes field headings for formats/designs that support a header. |
 | **Trim strings** | Cleared | Trims strings in file processing. This is distinct from the inherited **Disable string trim** setting. Test their combined effect. |
 | **Extended characters allowed** | Cleared | Allows extended characters in the file engine. Encoding still has to represent them correctly. |
@@ -34,9 +38,27 @@ Velox uses one flat File Definition type for delimited text such as CSV and for 
 
 ## Invalid-data policy
 
-All ignore options default to cleared: invalid lines, extra fields, invalid numbers, undefined records, null records, truncated field data and invalid date/time format-mask warnings. Keep them cleared while commissioning. An ignored error can turn a rejected business record into incomplete data without correcting the source.
+Leave these options clear while you test a new Definition. If the Flow must accept an exception, check the affected row and field in the output.
 
-If an exception is necessary, document which records are skipped or values changed, how the event is logged/reconciled, and how the sender is corrected. Test counts and rejected examples as well as the successful result.
+### Handling input that differs from the Definition
+
+| Property | Effect |
+| --- | --- |
+| **Ignore truncated field warnings** | Suppresses the warning when text exceeds the field size. Increase the defined size if you need the complete value. |
+| **Ignore invalid numbers warnings** | For number fields that Velox converts from text, a failed conversion gives zero and an information message instead of an error. Check how a zero amount will affect the result. |
+| **Ignore invalid date/time format warnings** | Suppresses the warning for a value that does not match the field’s date or time mask. Correct the mask if the sender uses a different format. |
+| **Ignore extra fields** | Skips fields beyond the defined layout. This setting also suppresses the field-count error on short rows. Compare the resulting columns before enabling it. |
+| **Ignore undefined records** | Skips input records whose record identifier has no matching design. Define the record if the Flow needs its data. |
+| **Ignore empty records** | Skips records with no data. |
+| **Ignore invalid lines** | Designer saves this choice. Use the specific record, field and conversion settings above to control how the text reader handles an error. |
+
+### Record layout
+
+| Property | Effect |
+| --- | --- |
+| Name / Record Position | Name each dataview and set the order of the record types. |
+| Record ID | Identifies the type of line, such as a header or detail. Match the characters the sender puts in the file. |
+| Field order / Field Size | For fixed-width data, enter the fields in file order and set each width. For delimited data, use the input column order. |
 
 ## Design the record model
 

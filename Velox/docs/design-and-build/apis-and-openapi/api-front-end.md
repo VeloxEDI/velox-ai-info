@@ -1,6 +1,6 @@
 ---
 title: "Use the Velox API front end"
-description: "Publish proxy routes and API documentation through an approved front end"
+description: "Publish REST routes through the gateway and check that its OpenAPI document matches the running service."
 sidebar_position: 40
 slug: /apis/api-front-end
 classification: public
@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [api-proxy, scalar, swagger]
 ---
 
-The Velox API gateway publishes routes and interactive API documentation for the configured environment. It reads active API and REST Flow configuration at startup and forwards requests to Velox API Service over HTTPS.
+Use the gateway to publish routes and interactive API documentation. At startup it reads the environment’s active APIs and REST Flows. It forwards requests to Velox API Service over HTTPS.
 
 ## What the front end provides
 
@@ -31,7 +31,7 @@ The Velox API gateway publishes routes and interactive API documentation for the
 
 With **ANY**, the gateway publishes a GET route. The underlying API service accepts GET and POST for this setting. Choose an explicit method when publishing an operation, and test it at the gateway URL used by clients. Check the deployed OpenAPI file separately if the route works but the interactive documentation is missing.
 
-If validation fails, remove public routing and restore the prior approved build/configuration/document set. Preserve gateway and Velox correlation evidence without retaining secrets or sensitive payloads unnecessarily.
+If the test fails, close the public route and restore the previous gateway configuration and API document. Keep the request time and the matching gateway and Velox log numbers. Remove credentials from any logs you share.
 
 - [Generate OpenAPI](openapi.md)
 - [Troubleshoot API requests](../../operate-and-troubleshoot/api-troubleshooting.md)

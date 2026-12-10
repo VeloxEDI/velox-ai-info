@@ -8,11 +8,13 @@ owner: Cam Hart
 keywords: [Outbound Transport step, Transport queue, file event, delivery]
 ---
 
-An Outbound Transport step links a configured outbound Transport to File Definition source data. During Flow execution it loads the Transport, copies applicable Flow logging/email settings and creates Transport/file log events for later processing. It does not perform the final protocol send inside the action-step call.
+Choose an outbound Transport and the file data item to send. The step queues the file for delivery. Check the Transport log to find out whether the receiver got it.
+
+## Technical reference
 
 | Field | Required | Effect |
 | --- | --- | --- |
-| **Outbound Transport** / `ActionFIDS` | Yes | Reference to the configured Transport module. |
+| **Outbound Transport** | Yes | Reference to the configured Transport module. |
 | **Source Data** | Yes | File Definition item containing the file(s) to register. Database-only data is not a direct outbound-file source. |
 | **Transport class** | Derived/registered class | Identifies the outbound implementation. This is normally established by the selected Transport rather than typed as an arbitrary class name. |
 | **Active** | Yes | Controls whether outbound work is registered. |

@@ -8,11 +8,11 @@ owner: Cam Hart
 keywords: [Map expression, BeforeMap, OnMap, AfterMap, GlobalScript]
 ---
 
-Direct field mappings should remain the default. Add script only where the transformation needs conditional, calculated or record-lifecycle behaviour.
+Map a field directly when the destination needs the source value unchanged. Use an expression or event when you need to calculate a value, apply a condition or act on a record.
 
 ## Script locations
 
-Map items persist formulas for **On Start Map**, **Before Map**, **On Map**, **After Map**, **After Detail Map**, **Linked Data** and **On End Map**, plus a Map-level **Global Script**. Field and view items also retain compile status and editor position.
+The event editor provides **On Start Map**, **Before Map**, **On Map**, **After Map**, **After Detail Map**, **Linked Data** and **On End Map**, plus a Map-level **Global Script**. Open the event on the field or view where the value is needed.
 
 Execution creates/synchronises data sources, runs start/view/field events, maps primary keys, processes linked data and finishes end events. The exact available fields/locals depend on the event scope; do not copy an expression between scopes without recompiling and testing it.
 
@@ -27,7 +27,7 @@ Execution creates/synchronises data sources, runs start/view/field events, maps 
 
 ## Test matrix
 
-Compile every event, then test zero/one/many records, every conditional branch, null/empty values, minimum/maximum numbers/dates/text, master/detail repetitions, invalid input and a forced destination failure. Compare record counts and persisted output with the source contract. If a formula intentionally skips or changes a record, make that result visible in logs or reconciliation evidence.
+Compile each event. Run one record that should write a destination row and another that should be skipped. Compare the actual rows with your expected values. Also test empty input, repeated detail rows and values at the field limits. If a write fails, find the record and error in the log.
 
 See [scripting concepts](../../scripting-code-library/scripting-concepts.md) and [Map runtime](runtime-and-troubleshooting.md).
 

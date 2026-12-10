@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [configuration lifecycle, promotion, governance, rollback]
 ---
 
-Velox configuration is a connected graph of modules, not a set of isolated files. A safe change moves from design and test through dependency review, controlled packaging, target-context import, comparison, production verification and recoverable evidence.
+Start in Test, compare the modules with Production, then promote the changes you have checked. Keep the information you would need to restore the previous configuration.
 
 ## Lifecycle
 
@@ -20,6 +20,6 @@ Velox configuration is a connected graph of modules, not a set of isolated files
 6. [Promote configuration](promote-configuration.md) during an approved change window.
 7. Retain evidence and be ready to [roll back and recover](rollback-and-recovery.md).
 
-Configuration promotion does not deploy Velox binaries, database schema or external-system changes. Coordinate those through the relevant installation/upgrade and external change processes.
+Promote module settings with a configuration package. Plan separate changes for executables, database schema or partner systems if the Flow needs them.
 
 Use [configuration templates](configuration-templates.md) for the product mechanics and [governance, approvals and evidence](governance-approvals-and-evidence.md) for the minimum change record.

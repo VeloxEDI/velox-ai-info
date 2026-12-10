@@ -12,7 +12,7 @@ keywords:
   - "help"
 ---
 
-The Code Library is the generated scripting reference for functions, classes, variables, events and other declarations available to Velox scripts. [Browse the published Code Library](https://docs.veloxedi.com/code-library/ScriptingGuide) for the latest generated repository reference, and use the copy installed with the Velox version you are configuring when working with a specific installation.
+Open **Help > Code Library** in Designer to find the functions, classes and events available to your installed scripts. For examples and guidance while you work, [browse the published Code Library](https://docs.veloxedi.com/code-library/ScriptingGuide).
 
 ## Open and search the library
 
@@ -53,7 +53,7 @@ When using image functions:
 ## Use reference code safely
 
 - Insert the smallest relevant declaration or example.
-- Replace sample values with governed configuration; never paste credentials into a script.
+- Replace sample names and paths with values from the Test configuration. Keep passwords in their credential fields.
 - Confirm parameter and return types.
 - When the editor shows a configured data view, check whether it is the source view or the `D_` destination view before reading a field. For example, a source view described as `OrderHeader` appears as `ORDERHEADER`, and its destination counterpart as `D_ORDERHEADER`. Reading the current record preserves the enclosing Map’s position. Advancing to the end in a field event can skip records that the Map still needs.
 - Review side effects before testing file, command, database or network functions.

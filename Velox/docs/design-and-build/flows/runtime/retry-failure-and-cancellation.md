@@ -8,13 +8,13 @@ owner: Cam Hart
 keywords: [Flow retry, cancellation, deadlock, reprocess, duplicate]
 ---
 
-Retry is replay. Before enabling it, identify every effect that can survive a failed attempt and define how duplicate work is detected or reconciled.
+A retry can repeat database updates, files or deliveries that succeeded before a later step failed. Check which effects already exist before enabling another attempt.
 
 ## Mechanisms
 
 | Mechanism | Default | Boundary |
 | --- | --- | --- |
-| **Auto retry** | Cleared; count `3`, wait `5` seconds | Finalises a failed attempt, resets status and executes the whole Flow again up to the limit. |
+| **Auto retry** | Cleared; count `3`, wait `5` seconds | Ends the failed attempt and runs the whole Flow again. The retry starts at the first step, including steps that succeeded last time. |
 | **Re-run until error/cancelled** | Cleared | Repeats relevant manual/scheduled execution until Duplicate, Cancelled or Error/loop termination. It is not the ordinary monitored/REST/test path. |
 | **Continue after previous cancellation** | Cleared | Can clear a cancelled step result so later active work runs when implementation conditions allow. Missing earlier output remains missing. |
 | Transport retry | Transport-specific | Retries outbound delivery independently of Flow auto-retry. |

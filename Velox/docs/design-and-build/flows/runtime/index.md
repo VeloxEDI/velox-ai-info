@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Flow runtime, ExecuteOnce, commit, file movement, linked Flow]
 ---
 
-A Flow run is more than its action-step loop. Correct operation and recovery require evidence from the complete attempt.
+Follow one attempt from its trigger to its final log entry. Check its data, steps and output before deciding which part to retry.
 
 ## One attempt
 
@@ -31,7 +31,7 @@ A Flow run is more than its action-step loop. Correct operation and recovery req
 - [Performance considerations](performance-considerations.md)
 - [Files, records and messages](../data/files-records-and-messages.md)
 
-An earlier external effect may remain even when final status is Error. Always correlate the log, database outcome, source-file location, outbound queue/delivery and receiving system before rerunning.
+When a run ends in Error, first find the step that failed. Check for earlier database writes, moved files or queued deliveries. Use the original transaction ID to look for a copy at the receiver before starting another run.
 
 ## Additional AI Info
 

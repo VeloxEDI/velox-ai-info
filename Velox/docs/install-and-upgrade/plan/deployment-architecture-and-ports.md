@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [deployment architecture, ports, Velox Service, Velox API Service]
 ---
 
-A Velox deployment combines Windows executables, shared ProgramData, one or more system-connection profiles and SQL databases. Plan these dependencies together: a service can start at Windows level while still being unable to load its selected Velox configuration.
+List the host, database, shared data folder and network ports for each instance. Windows can start the service even when Velox cannot open its configuration database.
 
 ## Components and dependencies
 
@@ -26,7 +26,7 @@ A Velox deployment combines Windows executables, shared ProgramData, one or more
 
 ## Port plan
 
-Record every port in the environment runbook. Velox does not define the database, SMTP, proxy or remote Transport port; use the value approved for that dependency.
+Record the host and port for each service. Get the database, SMTP, proxy and partner ports from the administrators of those systems.
 
 | Port or channel | Source of value | Verified Velox behaviour |
 | --- | --- | --- |

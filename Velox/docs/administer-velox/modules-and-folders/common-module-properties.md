@@ -8,21 +8,23 @@ owner: Cam Hart
 keywords: [module properties, active, revision, folder, notes]
 ---
 
-Use these properties to identify a module, find its folder and decide which revision to edit or promote.
+Open the module in the environment you intend to change. Check its name, folder and revision. Use **Check Usage** before editing a module that other Flows might share.
 
-| Property | Initial/allowed state | Effect and safe-use guidance |
-| --- | --- | --- |
-| Module name | Type-specific new name, such as `New Map` | User-visible identity. Use a stable, descriptive name; changing it does not create an independent object. |
-| Folder | Unassigned or one Folder | Groups the module in Designer. Use **Show in tree** for the saved location. See [Move a saved module](folders-naming-and-organisation.md#move-a-saved-module). |
-| FID | Assigned GUID identity | Relations use identity, not only name. Do not hand-edit or reuse it. |
-| Version / Velox version | Assigned from the running product/schema | Used by load/upgrade logic. Do not treat it as a user release note. |
-| Production/Test revision | A new module starts at Production revision `1` and Test revision `0` | Check the selected environment and revision before saving or promoting a change. |
-| Active | `true` for a new module | Disabled objects may be excluded from relevant runtime managers/use. Disable only after checking dependants. |
-| Archived | Lifecycle state controlled by module actions | Removes an object from normal active views without proving that deletion is safe. |
-| Module notes | Empty list initially | Record public-safe operational context; never store credentials or customer data. |
+<span id="persistence-and-runtime"></span>
 
-## Persistence and runtime
+## Technical reference
 
-After you save a module, reopen it in the intended environment to verify the change. Follow the module’s refresh or restart procedure, then check a run that uses it.
+| Property | Effect |
+| --- | --- |
+| Module name / Description | Identifies the module in Designer and in selection lists. Renaming a module keeps its identity. Check name-based references such as Variable Group codes and Scriptlet includes. |
+| Folder | Chooses where the module appears in the tree. Select a folder that accepts the module type. Use **Show in tree** after saving to see the result. |
+| FID | Identifies the module across references. Two modules can have similar names and different FIDs. Check the FID when matching an export or a log to a module. |
+| Version / Velox version | Shows product version information associated with the saved configuration. |
+| Production / Test revision | Shows which revision you are viewing or comparing. Reopen the module if someone else saves a change while you are editing it. |
+| Active | Where the editor offers this setting, clear it to disable the module for the work it controls. Check dependent Flows before changing it. |
+| Archived | Shows the lifecycle state. An archived module can still have references from other modules. |
+| Notes | Stores free text for the next editor. Describe prerequisites or a way to check the result. Use credential fields for passwords. |
 
-Before rename, disable, archive or delete, follow [module lifecycle actions](lifecycle-actions.md) and inspect usage/relations.
+## Verify a change
+
+Save and reopen the module in the same environment. Check the edited value, then run a sample with the Flow or service that uses it. See [Move a saved module](folders-naming-and-organisation.md#move-a-saved-module) or [module lifecycle actions](lifecycle-actions.md).

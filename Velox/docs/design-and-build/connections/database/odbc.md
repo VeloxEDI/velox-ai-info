@@ -8,9 +8,11 @@ owner: Cam Hart
 keywords: [ODBC, DSN, ODBC alias, DB Connection, SQL dialect]
 ---
 
-Select **ODBC** when Velox must use an ODBC data source. The setup form replaces the ordinary host/database presentation with an **ODBC Alias** and **List ODBC Aliases** control. The alias must be available to the account and process architecture used by both Designer and runtime services.
+Choose **ODBC** to use a configured data source. Confirm the data source name and driver on the service host. A data source available to your own Windows account may be unavailable to the service.
 
-## ODBC fields
+<span id="odbc-fields"></span>
+
+## Technical reference
 
 | Setting | Default | Effect |
 | --- | --- | --- |
@@ -20,11 +22,8 @@ Select **ODBC** when Velox must use an ODBC data source. The setup form replaces
 | **Use AS alias** | Cleared | Allows `AS` alias syntax where supported. |
 | **Force alias** | Cleared | Forces aliases where the component applies them. |
 | **Use single backquote** | Cleared | Uses backquotes for identifiers when enabled. Confirm the target driver/dialect before changing it. |
-| SQL dialect | `1` | Stored connection property. The ODBC setup form exposes **SQL Type** for the selectable SQL compatibility mode. |
-| Single-quote dates | Enabled | Stored connection default. Use a representative date parameter when testing the DSN. |
 | **Other parameters** | Empty | Extra driver/provider parameters. Keep secrets out of support evidence. |
 
-The SQL Server driver/authentication/trust controls, MySQL version selector, ADO provider search and ADO-only **Use CCE** control are hidden.
 
 ## Verify the runtime environment
 
@@ -35,3 +34,5 @@ The SQL Server driver/authentication/trust controls, MySQL version selector, ADO
 5. Run representative reads, parameters, dates, nulls and any writes through a [DB Definition](../../data-definitions/database-definitions.md) as the service identity.
 
 **List ODBC Aliases** reports what the interactive Designer process can see; it is not proof that a Windows service sees the same DSN. If Designer succeeds and runtime fails, compare user/system DSN scope, 32/64-bit registration, driver version and service-account permissions. Use [Check Usage](../../../administer-velox/modules-and-folders/index.md) before modifying a shared alias or dialect control.
+
+See [shared DB Connection settings](index.md#advanced-settings) for transaction controls, record updates and MCP access.

@@ -8,11 +8,11 @@ owner: Cam Hart
 keywords: [Velox Service, Velox API Service, Windows service, connection key]
 ---
 
-Configure each Windows service for one deliberate Velox system connection and environment. The Windows service account, `Connections.json` profile, General Setup and filesystem/database permissions must agree.
+Choose the connection and environment for each Windows service. Check that the service account can read its configuration, open its databases and use its working folders.
 
 ## Instances deployed with Manager
 
-Select the runtime service for background Flows and Transports, the API service for REST Flows, and the MCP service when an AI client needs the instance’s HTTP tool endpoint. MCP stands for Model Context Protocol. A desktop client configured for stdio starts its own process. See [Connect an AI client to the intended instance](../../technical-reference/velox-mcp.md) for the differences and the client-side check. After installation, use **Manage instance → Inspect**, then [verify each selected service](verify-installation.md).
+Select Velox Service for schedules, file monitors and Transports. Select Velox API Service for REST Flows. Add Velox MCP Service if an AI client needs to connect to this instance.
 
 ## Before configuring services manually
 

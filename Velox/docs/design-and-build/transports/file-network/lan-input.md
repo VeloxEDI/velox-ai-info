@@ -8,12 +8,20 @@ owner: Cam Hart
 keywords: [LAN input, UNC path, network share, after receiving]
 ---
 
-LAN input collects files from a local folder or Windows share.
+Use LAN input to collect files from a local folder or Windows share. The linked Flow’s File Connection determines which filenames to collect and where to put them.
 
-| Setting | Default | Effect |
-| --- | --- | --- |
-| UNC path | Empty | Folder path; supports `<DEFAULTDIR>` and runtime tags and is normalised before save. Validate the evaluated path. |
-| After receiving | Delete | Deletes or leaves the source after copying. |
-| Wait for | `0` | Inbound wait setting. The class does not make its unit explicit, so verify the setup label/runtime behaviour in the installed version. |
+1. Enter the source **UNC Path**. For a network share, use a path the Velox Service account can reach.
+2. Choose **After Receiving** before starting the first poll. **Delete** moves the source out of the watched folder during collection. Choose **Leave** if the producer needs the original.
+3. Put one matching file in a Test source folder. Check the downloaded file, its download event and the source folder. With **Leave**, check what the next poll does with the same file.
 
-Use a UNC path for service access rather than an interactive user's mapped drive. Grant the service account only required list/read/create/move/delete rights. Test incomplete/locked files, same-name collision, share outage, restart, leave/delete behaviour and multiple worker threads. Copy success is not end-to-end Flow success; determine what happens when later processing fails. See [File Connection locking](../../connections/file/locking-retries-and-failure.md) and [operate Transports](../operate-transports.md).
+## Technical reference
+
+| Property | Effect |
+| --- | --- |
+| Description / Active | Name the Transport so you can select it in a Flow. Enable it when it is ready to collect files. |
+| Folder / Notes | Choose the location in Designer and record how to identify the source share. |
+| UNC Path | Folder to read on the service host or network. Velox resolves runtime tags and `<DEFAULTDIR>` in this path. |
+| After Receiving | Delete moves the source file during collection. Leave copies it and keeps the source available for a later poll. |
+| Wait for … seconds before processing the file | Delays each file by this many seconds before Velox checks its lock and tries to collect it. The default is 0. Increase it when the producer needs time to finish writing. |
+
+If collection fails, check the service account’s read access. **Delete** also requires permission to move the source. See [File Connection locking](../../connections/file/locking-retries-and-failure.md).

@@ -8,12 +8,12 @@ owner: Cam Hart
 keywords: [VxData portal troubleshooting, user party, Velox Flow mapping, save error]
 ---
 
-Record the portal environment/URL, local and UTC timestamp, signed-in user (not password), role, selected party/transaction identifier, action code and visible status/error before refreshing or repeating an action.
+Before retrying a portal action, record the environment, time, transaction or party, action code and visible error. Check whether the first request already ran.
 
 | Symptom | Checks | Safe recovery |
 | --- | --- | --- |
 | Cannot sign in/session expires | Correct environment, account state, authentication configuration, browser time/cookies and portal logs | Use approved account recovery; do not share credentials/cookies |
-| Administration/Dashboard forbidden | Current role claim and `Administrator` assignment | Correct governed role and sign in again; do not bypass controller access |
+| Administration/Dashboard forbidden | Current role claim and `Administrator` assignment | Ask the portal administrator to check the role, then sign in again |
 | Transaction/list empty | Date/status filters/cookies, user-party assignments, application/owner relationships and expected VxData record | Correct filter or assignment; never create a duplicate merely because search is empty |
 | Record is read-only/unauthorised | Party ownership, user-party assignment and administrator versus ordinary user behaviour | Correct ownership/assignment or use governed support correction |
 | Save fails | Validation message, concurrency/revision/current record, required reference data and database/application logs | Reload current state, reconcile changes and save once; avoid repeated submits |

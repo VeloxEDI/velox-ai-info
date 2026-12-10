@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: ["imap", "pop3", "smtp", "email"]
 ---
 
-Use IMAP or POP3 to receive mail content and SMTP/email to send Flow output. Test with a dedicated non-production mailbox and approved recipients.
+Choose IMAP when you need to select a mailbox folder, filter senders or move handled messages. Use POP3 to collect attachments from a POP mailbox. Choose SMTP to send a message from a Flow.
 
 ## Scope
 
@@ -19,7 +19,7 @@ Use IMAP or POP3 to receive mail content and SMTP/email to send Flow output. Tes
 | POP3 inbound | **POP Host**, **POP Port**, username/password, SSL, authentication/OAuth values and SASL choice |
 | SMTP outbound | **To Email**, **CC**, **BCC**, **Subject**, plain/HTML body, attachment-as-body choices and read-receipt request |
 
-SMTP delivery uses the configured Velox email infrastructure as well as the Transport message fields. Confirm sender, relay, TLS/authentication and recipient policy in the target environment.
+Before sending, check the sender, mail server and recipient override in General Setup. Use a Test address and check who actually received the message.
 
 ## Controlled setup
 

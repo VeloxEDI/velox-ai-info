@@ -9,6 +9,8 @@ owner: Cam Hart
 keywords: [runtime, service, concurrency]
 ---
 
+Use this reference to find which service runs a Flow, how steps are ordered and where to check a retry.
+
 ## Execution hosts and boundaries
 
 | Trigger | Host | Admission/refresh | Completion boundary |
@@ -34,7 +36,7 @@ Log severity only escalates to higher-priority outcomes. Deadlock exceptions can
 
 Some service managers resynchronise configuration, while API routes and other startup-loaded state can require a service/front-end restart. After promotion, prove which module version, trigger and endpoint the runtime actually loaded.
 
-Cancellation, timeout and Windows service stop do not prove rollback of files, commands, messages or remote calls. Design idempotency, correlation and reconciliation into integrations.
+After a cancellation, timeout or service stop, look up the transaction in the receiver and the Transport queue. A file, command or remote request may already have completed. Use the original business identifier before retrying.
 
 - [Flow concepts](../design-and-build/flows/flow-concepts.md)
 - [Daily operations](../operate-and-troubleshoot/daily-operations.md)

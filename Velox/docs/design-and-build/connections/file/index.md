@@ -12,11 +12,10 @@ keywords:
   - "files"
 ---
 
-Create a reusable file endpoint in Velox Designer. The File Connection controls where Velox finds files, how it names output and where it places files during normal or exceptional processing.
+Create a File Connection to choose the folder, filename pattern and output name a Flow will use. Set the folders for completed and failed files before testing with a sample.
 
 ## Before you begin
 
-- **Audience:** Velox implementers and administrators.
 - **Prerequisites:** An agreed file-lifecycle design, including the input/output, audit, error, issue and duplicate locations that the workload needs.
 - **Permissions:** Permission to create Velox configuration modules and folder permissions for both the configuring user and the runtime service account.
 - **Starting state:** Use a test environment with sanitised files. Confirm whether a Flow, transport or file monitor will use the endpoint.
@@ -58,3 +57,12 @@ Disable or stop the consuming test workload before changing paths. Move test fil
 ## Next steps
 
 Describe the file structure with a [File Definition](../../data-definitions/file/index.md). Read [Connection concepts](../connection-concepts.md) before reusing this endpoint across workloads. The detailed references cover [paths, masks and naming](paths-masks-and-naming.md), [read/write post-processing](read-write-and-post-processing.md), and [locking, retries and failure](locking-retries-and-failure.md).
+
+## Technical reference
+
+| Property | Effect |
+| --- | --- |
+| File Endpoint Name / Folder / Notes | Name the Connection for use in a Flow, choose where it appears and record any requirements for the service account. |
+| File Directory / File Search Pattern / File Name | Set the folder and select or generate filenames. See [paths, masks and naming](paths-masks-and-naming.md) for inbound naming, the counter, unique names and invalid characters. |
+| Wait for a locked file | Sets how long Velox waits for a file lock to clear. See [locking and retries](locking-retries-and-failure.md). |
+| Audit / Duplicate / Error / Issue Directory | Choose where files go for each processing outcome. See [file handling after processing](read-write-and-post-processing.md). |

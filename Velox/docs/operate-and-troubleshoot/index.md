@@ -12,7 +12,7 @@ keywords:
   - "troubleshooting"
 ---
 
-Use this section to monitor Velox, interpret evidence and recover failed work without creating duplicates. Always establish the system connection, test/production context, execution host, service identity and time window before changing state.
+Choose the symptom you can observe. If the Flow succeeded but the receiver has no file, start with the Transport log.
 
 ## Choose the evidence path
 
@@ -30,10 +30,14 @@ Use this section to monitor Velox, interpret evidence and recover failed work wi
 
 Preserve the original error/status, apply one reversible correction and test one controlled item. Confirm Flow status, Transport status and every affected external destination before widening processing. A Windows service restart, Flow rerun or queue retry is an action, not proof of recovery.
 
-## Escalation evidence
+<span id="escalation-evidence"></span>
+
+## What to send to support
 
 Provide the Velox release, context, host/service identity, timestamps, affected module names/FIDs or log numbers, sanitised log excerpts, changes already attempted and current external-system state. Never include passwords, tokens, private keys or unredacted business payloads.
 
-## Recovery boundary
+<span id="recovery-boundary"></span>
+
+## Resume work
 
 Keep automated work constrained until the cause is understood and end-to-end verification passes. Use [reprocess and recover](reprocess-and-recover.md) only after reconciling prior side effects.

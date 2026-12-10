@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [installation, setup, administrator]
 ---
 
-Start with the installation method supplied for your release. If you received `VeloxSetup.exe`, it installs the machine-wide Velox Manager. Open Manager to deploy and verify the first instance. Earlier installations may have their own deployment runbook.
+Run `VeloxSetup.exe` to install Velox Manager on the Windows host. Then open Manager to deploy and verify an instance. For an installation maintained by another deployment method, follow its package instructions.
 
 ## Installation path
 
@@ -25,4 +25,4 @@ Use [installation and upgrade troubleshooting](troubleshooting.md) when an infra
 
 ## Evidence to retain
 
-Record the release identifier, package source and checksum, host and database starting state, configuration/database backups, service identities, validation results and recovery decision. Do not put passwords or private keys in the record.
+Keep the release identifier, package source and checksum with the installation record. Add the backup locations, service account names and result of the first Test run. Leave out passwords and private keys.

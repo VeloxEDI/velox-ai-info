@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [upgrade, rollback, database]
 ---
 
-Upgrade only with a release-specific runbook that identifies compatible starting versions, binary and ProgramData changes, database scripts and rollback boundaries. Services do not establish that every required database upgrade has run.
+Check that the upgrade package supports your installed version. Review its application, data-folder and database changes. Prepare a way to restore them together before stopping the services.
 
 ## Plan and prepare
 
@@ -25,7 +25,7 @@ Open the [upgrade procedure](upgrade-procedure.md) for the method used by your i
 
 ## Recovery
 
-Do not copy old binaries over a database already upgraded unless the runbook explicitly supports it. If the recovery threshold is reached, stop services and restore the coordinated database, binary and filesystem/configuration set. Reconcile any external side effects produced after the backup point.
+If you need to roll back after a database upgrade, stop the services and restore a matching set of binaries, databases and configuration files. Check which records or messages reached other systems after the restore point.
 
 ## Detailed upgrade path
 

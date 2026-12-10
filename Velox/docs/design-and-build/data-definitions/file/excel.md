@@ -8,21 +8,39 @@ owner: Cam Hart
 keywords: [Excel, XLSX, XLS, workbook, output template, File Definition]
 ---
 
-An Excel File Definition reads or writes workbook data through designed worksheets/ranges. Treat workbook layout as an interface contract: a renamed sheet, inserted heading or shifted range can change the data without changing the module name.
+Use an Excel File Definition to read or write worksheet ranges. Check the sheet names, heading rows and ranges against a sample workbook. A moved column can change the values a Flow reads.
 
-## Workbook settings
+<span id="workbook-settings"></span>
+
+## Technical reference
+
+For **File Definition Name**, **File Connection**, **DB Connection**, **Folder** and **Notes**, see [shared File Definition settings](index.md#common-settings-and-actions).
 
 | Setting | Default | Effect |
 | --- | --- | --- |
 | **Auto-detect Excel format** | Selected | For output, Velox examines the template’s `.xls` or `.xlsx` extension when a template is supplied. With no template it reopens an existing workbook. For a brand-new file without a template, **Excel format** determines what is written. |
-| **Excel format** | XLSX | Explicit workbook format when auto-detection is not used. The legacy Excel enum maps to the current Excel-file type during loading. |
-| **Excel password** | Empty | Workbook password. Source review shows this value is persisted as a plain string rather than through the encrypted password pattern used by DB Connections. Do not use a sensitive reusable password; tightly restrict configuration/export access. |
-| **Excel template** | Empty | Path to the workbook used as the basis for each new output. A specified template must exist and open under the runtime account. |
-| **File encoding/BOM** | Inherited | Text-file settings exist on the shared class but do not replace workbook-format handling. Do not reason about XLSX as plain delimited text. |
+| **Excel format** | XLSX | Explicit workbook format when auto-detection is not used. Clear **Auto-detect Excel format** to show the format selector. |
+| **Excel password** | Empty | Workbook password. Velox stores this password in the configuration. Restrict access to the module and its exports. |
+| **Output Template** | Empty | Path to the workbook used as the basis for each new output. A specified template must exist and open under the runtime account. |
+| **Ignore truncated field warnings** | Cleared | Suppresses the warning when text exceeds the field size. Increase the defined size if you need the complete value. |
+| **Ignore invalid numbers warnings** | Cleared | For number fields that Velox converts from text, a failed conversion gives zero and an information message instead of an error. Check how a zero amount will affect the result. |
+| **Ignore invalid date/time format warnings** | Cleared | Suppresses the warning for a value that does not match the field’s date or time mask. Correct the mask if the sender uses a different format. |
 
 :::warning Workbook passwords are not protected secret storage
-The current Excel password property is saved without the shared Velox connection-password encryption wrapper. Avoid a sensitive password and control access to configuration databases, exports, backups and support bundles.
+A saved workbook password can be read from the configuration. Use a password specific to this workbook and restrict access to exports and backups.
 :::
+
+### Worksheet and row properties
+
+| Property | Effect |
+| --- | --- |
+| Worksheet | Select the worksheet that contains the records. Check the name again if the supplier changes the workbook. |
+| Cell Range | Enter a cell or range, such as `B2` or `B2:B8`, to place the dataview in the worksheet. |
+| Cell Address | Associates a field with a cell in the layout. Use a sample row to check that the address selects the expected column. |
+| End Value | Sets the marker used to find the end of the data. Leave it blank to use empty values. |
+| End after X rows of | Stops reading this dataview after this many consecutive matching rows. A data row restarts the count. |
+| Keep empty records in data view | Keeps intervening empty rows as records. The row that reaches the stop count ends the read. |
+| Record Position | Sets the position of the dataview among the record layouts. |
 
 ## Design and test
 

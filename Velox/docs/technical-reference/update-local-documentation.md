@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [update documentation, Update Velox Data, Code Library refresh, ProgramData]
 ---
 
-First identify how this instance receives its Help files. The public scripting reference can be newer than the copy installed on your host.
+Find the Help folder for the instance that Designer is using. Update it with the method for that installation, then reopen Help and search for a known entry.
 
 ## Instances deployed from release packages
 
@@ -20,7 +20,7 @@ Use the following steps only when the installation owner confirms that this envi
 
 ### What the legacy script replaces
 
-The script runs Git fetch, hard reset and clean operations in the managed Config, Data, Excel, Help, Schema (Velox and VeloxJSON) and Script checkouts. It discards edits to tracked files and removes untracked files, including ignored files, in those folders. Check the paths in the installed script before running it. Do not store local/customer work or hand-edited documentation there.
+The script replaces the managed Config, Data, Excel, Help, Schema (Velox and VeloxJSON) and Script checkouts with their repository contents. It discards edits to tracked files and removes untracked files, including ignored files, in those folders. Check the paths in the installed script before running it. Do not store local/customer work or hand-edited documentation there.
 
 ### Before running the legacy script
 

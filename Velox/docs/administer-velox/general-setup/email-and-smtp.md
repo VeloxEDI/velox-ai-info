@@ -8,23 +8,25 @@ owner: Cam Hart
 keywords: [SMTP, email notifications, OAuth, TLS, General Setup]
 ---
 
-Email settings provide shared notification and SMTP behaviour. Transport-specific recipients/body fields are configured on an SMTP outbound Transport; the connection and security context comes from this shared setup.
+Set the mail server and sender here for Velox notifications and outgoing email. Set the recipients, subject and message on the outbound email Transport.
 
-## Message and connection fields
+<span id="message-and-connection-fields"></span>
+
+## Technical reference
 
 | UI purpose / property | Type/default | Effect |
 | --- | --- | --- |
-| From address / `FromEmail` | string / empty | Default sender; format is not validated in `TvxSetup` itself |
-| Display name / `FromDisplayName` | string / empty | Friendly sender name |
-| Administrator email / `AdminEmail` | address/list string / empty | Administrator notification target |
-| Notification email / `NotifyEmail` | address/list string / empty | General notification target |
-| Override email / `OverrideEmail` | address/list string / empty | Before sending, Velox clears To, CC and BCC and sends to the override list as To. Check this field when a Test recipient differs from the address in a Flow or Transport. |
-| Default body / `EmailBody` | text list / empty | Shared default body text |
-| SMTP active / `SMTPActive` | Boolean / `true` | Clearing **Active** prevents the shared mail sender from sending. |
-| SMTP relay / `SMTPRelay` | Boolean / `true` | Selected uses direct relay with DNS lookup. Clear it to send through the configured SMTP server, port and authentication. |
-| SMTP server / `SMTPServer` | host / empty | Server address |
-| SMTP port / `SMTPPort` | integer / `587` | Connection port; use the endpoint-approved value |
-| Authentication / `SMTPAuthType` | authentication enum / none | Selects no/basic/Windows/OAuth-capable path as offered by the reviewed UI/version |
+| **From Email Address** | string / empty | Default sender; format is not validated in `TvxSetup` itself |
+| **From Display Name** | string / empty | Friendly sender name |
+| Administrator email | address/list string / empty | Administrator notification target |
+| Notification email | address/list string / empty | General notification target |
+| Override email | address/list string / empty | Before sending, Velox clears To, CC and BCC and sends to the override list as To. Check this field when a Test recipient differs from the address in a Flow or Transport. |
+| **Custom Email Body** | text list / empty | Shared default body text |
+| SMTP active | Boolean / `true` | Clearing **Active** prevents the shared mail sender from sending. |
+| **Automatically detect SMTP server** | Boolean / `true` | Selected uses direct relay with DNS lookup. Clear it to send through the configured SMTP server, port and authentication. |
+| SMTP server | host / empty | Server address |
+| SMTP port | integer / `587` | Connection port; use the endpoint-approved value |
+| **Authorization Type** | None by default | Select the login method the SMTP server accepts. Enter the account or OAuth settings shown for that choice. |
 | OAuth client / tenant | string / empty | `SMTPOAuthClientId`, `SMTPOAuthTenant` |
 | User/password | string / empty | `SMTPUserID`; password is encrypted on persistence and decrypted for runtime use |
 
@@ -41,4 +43,4 @@ Email settings provide shared notification and SMTP behaviour. Transport-specifi
 
 ## Test and recovery
 
-In Test, send a message with a distinctive subject to an approved mailbox. Check the actual To and CC against the override setting. If the sender reports an empty SMTP host, verify **SMTP Relay** and the server field. If delivery is uncertain, correlate the send time with the mail system before repeating it.
+In Test, send a message with a distinctive subject to an approved mailbox. Check the actual To and CC against the override setting. If the sender reports an empty SMTP host, check **Automatically detect SMTP server** and the server field. If delivery is uncertain, correlate the send time with the mail system before repeating it.

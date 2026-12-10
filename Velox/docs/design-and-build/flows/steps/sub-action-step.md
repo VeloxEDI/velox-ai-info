@@ -8,11 +8,13 @@ owner: Cam Hart
 keywords: [Sub Action, sub-Flow, linked Flow, cycle, Flow locals]
 ---
 
-A Sub Action step synchronously calls another configured Flow within the parent's ordered action list. It is different from a linked successor, which starts only after a Flow completes successfully.
+Use a Sub Action when the parent Flow must wait for another Flow before continuing. Choose a linked successor when the next Flow should start after the parent succeeds.
+
+## Technical reference
 
 | Field | Default | Effect |
 | --- | --- | --- |
-| **Flow** / `ActionFIDS` | Empty | Target Flow reference. The Sub Action subtype has no other published settings beyond common step properties. |
+| **Flow** | Empty | Target Flow reference. The Sub Action subtype has no other published settings beyond common step properties. |
 | **Active** | Selected | Controls whether the call occurs at this position. |
 
 The child inherits the parent's Test flag and borrows its local values while it runs. Child cleanup closes variable datasets but does not null the parent's borrowed local values; the child references are removed when the call finishes. A child failure prevents normal later parent steps. The call does not create an independent guarantee that completed child external effects can be rolled back by the parent.

@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [api, troubleshooting, http-status]
 ---
 
-Capture the UTC/local timestamp, gateway correlation identifier, route and method, sanitised request metadata, response status, front-end log and Velox Flow execution log. Never collect bearer credentials or unredacted bodies.
+Find the failed request by its time, route, method and gateway correlation ID. Compare the HTTP response with the gateway log and the Flow log. Remove tokens and message contents before sharing evidence.
 
 | Symptom | Checks | Safe action |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Capture the UTC/local timestamp, gateway correlation identifier, route and metho
 - Flow failures can return `application/problem+json` containing error descriptions/exception details and a log instance number. Apply the approved error-disclosure policy.
 - After a timeout, find the Flow log and check whether the destination already accepted the request before retrying.
 
-Verify recovery through the same public boundary, then confirm response, execution status and external state. Escalation evidence should identify versions, route/method, timestamps, sanitised headers/statuses and relevant log IDs.
+Send the same request through the public gateway again. Check the response, Flow log and receiving system. Give support the route, method, time, HTTP status and log numbers. Redact tokens and other credentials.
 
 - [REST Flow configuration](../design-and-build/apis-and-openapi/rest-flows.md)
 - [API deployment](../design-and-build/apis-and-openapi/api-deployment.md)

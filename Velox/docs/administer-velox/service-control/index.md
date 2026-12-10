@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [service, api-service, operations]
 ---
 
-Velox Service runs scheduled, monitored and Transport work. Velox API Service runs REST-enabled Flows. Windows service state and Velox processing state are separate controls.
+Choose Velox Service for schedules, file monitoring and Transport delivery. Choose Velox API Service for REST Flows. After starting a Windows service, check that Velox has also started processing work.
 
 ## Planned stop or restart
 
@@ -20,7 +20,7 @@ Velox Service runs scheduled, monitored and Transport work. Velox API Service ru
 5. Perform the change, start the service and inspect startup logs.
 6. Confirm configuration loaded, run a controlled health check, then re-enable work gradually.
 
-Do not terminate a process merely because stop is slow; it may be completing database, file or network work. If restart fails, keep triggers disabled, check service identity, executable path, connection configuration and dependency access, then restore the previous known-good state.
+During a stop, allow running database, file and network work to finish. If the service fails to restart, leave its triggers off. Check the account, executable path and access to its configured database.
 
 - [Designer and engine services](designer-and-engine-services.md)
 - [Velox API Service](api-service.md)

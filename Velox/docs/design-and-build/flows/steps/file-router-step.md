@@ -8,12 +8,14 @@ owner: Cam Hart
 keywords: [File Router step, route formula, first match, File Connection]
 ---
 
-Use a File Router to copy an input file to one of several destinations. Velox evaluates the route formulas in order and uses the first match. Put specific rules before a catch-all rule.
+List File Router rules from most specific to least specific. Velox copies the input to the destination for the first matching rule. Put a catch-all rule last.
+
+## Technical reference
 
 | Route item setting | Default | Effect |
 | --- | --- | --- |
-| **Route name** / `ItemName` | `<New Route Item>` | Descriptive rule identity. |
-| **File Connection** / `FileConFIDS` | Empty | Destination path/naming module for a match. |
+| **Route name** | `<New Route Item>` | Descriptive rule identity. |
+| **File Connection** | Empty | Destination path/naming module for a match. |
 | **File Connection name** | Empty | Stored display name; the FID is the relationship authority. |
 | **Formula** | Route template | Velox script condition evaluated for the current source context. |
 

@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Velox MCP, AI agent, tool discovery, stdio, configuration, Test, Production]
 ---
 
-Velox MCP lets an AI client inspect an instance of Velox, work with its configuration and databases, and perform authorised operations. Start by identifying the instance, environment and installed tool set. Use the [tool catalogue](velox-mcp-tools.md) to select an operation and the [worked investigations](velox-mcp-workflows.md) to interpret its result.
+Use Velox MCP to inspect an instance and perform the operations available to your account. Select the instance and environment first. See the [tool catalogue](velox-mcp-tools.md) to choose a tool and the [worked examples](velox-mcp-workflows.md) to follow a task.
 
 ## Connect to the intended instance
 
@@ -44,7 +44,7 @@ Instances on the same computer that use the same Config database key also share 
 
 Velox creates the folder when it prepares the configuration mirror folders. Git tracks files, so a fresh clone may first show `kb/` after someone commits a note. Keep credentials, personal details unrelated to the work and raw transcripts out of notes.
 
-When the server advertises `read_config_note` and `save_config_note`, the agent can read and update the local mirror directly. It selects Test or Production explicitly and supplies the revision it read when saving an existing topic. Agents should record durable findings as part of the task. You can edit a topic yourself or tell the agent “remember this for the next routing change”.
+When the server advertises `read_config_note` and `save_config_note`, the agent can read and update the local mirror directly. It selects Test or Production explicitly and supplies the revision it read when saving an existing topic. Save a note when it will change how someone handles the next task. For example, record the field used to identify a duplicate order and how you verified it. You can edit a topic yourself or tell the agent “remember this for the next routing change”.
 
 Note saves use the repository path applied in Velox Manager for the selected instance and environment. **Automatic Commit** commits the changed note and queues a push when a remote is configured. A blank path selects **None** and saves the Markdown locally. A queued push can finish after the MCP call returns. If Git fails after the file is saved, use the returned revision for future edits and inspect the Git status before retrying.
 

@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Flow variables, locals, parameters, tags, scope]
 ---
 
-Velox resolves values from several scopes. Choose the narrowest suitable scope and document where each value originates; identical display text does not imply identical lifetime or persistence.
+Choose where a value must be available and how long it must last. Use a Flow-local value for one run and a Variable Group for configuration shared between runs.
 
 | Value source | Scope and lifetime | Typical use |
 | --- | --- | --- |
@@ -30,6 +30,6 @@ Velox resolves values from several scopes. Choose the narrowest suitable scope a
 
 ## Verification
 
-For each dynamic value, test an ordinary value, empty/missing value, boundary length, delimiter/quote characters, non-ASCII content and an invalid value. Inspect the actual SQL parameter, output file name/content or destination effect using sanitised data. Keep high-detail SQL/HTTP/file logging temporary because it can capture the evaluated values.
+Try a normal value, an empty value and one containing punctuation or non-ASCII text. For example, if a tag supplies a filename, look at the name Velox created. Turn off detailed logging after the test because it can record the value itself.
 
 Use the installed **Help > Code Library** for the exact scripting functions available in the local Velox version. See [database data items](database-data-items.md), [file data items](file-data-items.md) and [REST invocation](../triggers/rest-invocation.md) for their context-specific rules.

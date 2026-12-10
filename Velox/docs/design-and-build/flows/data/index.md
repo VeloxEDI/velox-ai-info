@@ -12,11 +12,10 @@ keywords:
   - "definitions"
 ---
 
-Add reusable DB and File Definitions to a Flow so its action steps can read, transform and write the intended data.
+Add a data item for each input or output the steps need. Select its DB or File Definition, then refer to the item by name in each step.
 
 ## Before you begin
 
-- **Audience:** Velox implementers.
 - **Prerequisites:** A saved Flow and the required tested DB or File Definitions. Read [Data Definition concepts](../../data-definitions/definition-concepts.md) first.
 - **Permissions:** Permission to edit the Flow and access each referenced database or file location through the runtime identity.
 - **Starting state:** Keep the Flow manual and inactive while changing its data model. Record which step will read or write each item.
@@ -47,7 +46,7 @@ For database-backed items, the **Parameters** table shows **Description**, **Typ
 
 ## Verify the result
 
-Select each data item and confirm its type, Definition, Connection and parameter values. On **Action Steps**, select every step and confirm that the intended item appears in the compatible **Source Data** or **Destination Data** list.
+Check the Definition, Connection and parameters on each data item. Then open each step under **Action Steps** and select the intended item under **Source Data** or **Destination Data**.
 
 Perform a controlled [manual test](../triggers/manual-runs.md) using boundary cases that matter to the interface: no records, one record, multiple records, null values and an expected invalid value. Inspect the execution log and the destination rather than relying only on a completed status.
 

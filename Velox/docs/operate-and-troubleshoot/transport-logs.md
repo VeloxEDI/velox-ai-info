@@ -12,7 +12,7 @@ keywords:
   - "retry"
 ---
 
-Transport Logs are separate from Flow completion and show queued work, attempts, next-attempt time and Transport outcome. An outbound Flow step can register/queue work and finish before the Transport service sends it.
+Use the Transport log to follow one delivery from the queue to its final attempt. Use the Flow log to find when and why that delivery was queued.
 
 ## Find a Transport record
 
@@ -34,10 +34,14 @@ Transport Logs are separate from Flow completion and show queued work, attempts,
 
 Transport records persist attempts, next-attempt date, handled state/date, save/send-status filters, notification recipients and capture flags. The outbound manager normally polls on the General Setup Transport attempt interval. A future next-attempt value is not a stuck item by itself.
 
-## Escalation evidence
+<span id="escalation-evidence"></span>
 
-Do not manually retry/resend until the receiver is checked: timeouts and connection loss can occur after acceptance. Preserve the file/message hash or business identifier, protocol response and sanitised communication excerpt.
+## What to send to support
 
-## Recovery boundary
+Give support the Transport record number, the file or message identifier and the response from the receiver. If the connection dropped, include whether the receiver accepted the item before Velox lost the response.
+
+<span id="recovery-boundary"></span>
+
+## Resume work
 
 See [operate Transports](../design-and-build/transports/operate-transports.md), [file and Transport troubleshooting](file-and-transport-troubleshooting.md) and [reprocess and recover](reprocess-and-recover.md).

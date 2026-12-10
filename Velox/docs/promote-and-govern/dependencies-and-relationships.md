@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [dependencies, relationships, Check Usage, FID]
 ---
 
-Velox modules reference one another by identity and stored relations. A Flow can depend on Connections, Definitions, Maps, Reports, Transports, Scriptlets and Variable Groups; those modules can have further dependencies. A folder is organisational and does not prove the contained modules form a deployable package.
+Start with the Flow you plan to change. Identify its Connections, Definitions, Maps, Reports and Transports, then check which other Flows use those same modules.
 
 ## Build the dependency scope
 
@@ -20,7 +20,7 @@ Velox modules reference one another by identity and stored relations. A Flow can
 
 ## Export behaviour
 
-Configuration-template export recursively includes dependencies according to module type. For example, a Flow export can include source Definitions and referenced Map, Report and Transport modules; Map and Scriptlet export can include Scriptlets and Variable Groups. Default modules can be omitted and the exporter de-duplicates repeated FIDs.
+When you export a Flow, the package can include the Definitions, Maps, Reports and Transports it uses. A Map or Scriptlet can also bring in Scriptlets and Variable Groups. Velox includes each ID once and can omit default modules. Check the target environment for the defaults the Flow needs.
 
 Automatic inclusion is a useful starting inventory, not an approval decision. Inspect the resulting importer list and never assume a same-named target object has the same identity or settings.
 

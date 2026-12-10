@@ -13,17 +13,18 @@ Configure an HTTP Transport to retrieve content from, or send content to, a test
 
 ## Scope
 
-Both directions provide URL, method, authentication, headers, protocol version, redirect handling, connection/read timeouts, SSL settings and an optional custom response script. Outbound configuration additionally supplies content name and encoding.
+For either direction, set the URL, method, login, headers and timeouts. Configure TLS for HTTPS. Choose a custom response script if the Flow needs to handle the response itself. For a form upload, also set the content field name and encoding.
 
 ## Settings
 
 | Setting | Effect and boundary |
 | --- | --- |
 | **URL** and **Method** | Identify the target operation. Confirm the complete path, query handling and method with the endpoint owner. |
-| **Authentication Type** | Supports the types currently offered by Designer, including username/password, bearer/Windows and applicable OAuth fields. Availability does not prove provider compatibility. |
+| **Authentication Type** | Choose the method required by the endpoint. The selected method determines which account, token or application credentials appear. |
 | **Send authentication on first attempt** | Sends credentials without waiting for a challenge. Enable only when required and only over an approved protected connection. |
 | **Headers** | Adds request headers. Do not log or document live tokens, cookies or secrets. |
-| **Handle redirects** / **Follow "Location" response** | Controls redirect behaviour. Verify the final host and prevent credential forwarding outside the approved boundary. |
+| **Handle redirects** | Follow a redirect to its new address. Check the final host when sending credentials. |
+| **Follow "Location" response** | Saved with the Transport. **Handle redirects** controls the request. |
 | **Connect Timeout** / **Read Timeout** | Bounds network waits; a timeout does not prove the receiver did not process a request. |
 | **SSL Settings** | Controls certificate/TLS behaviour. Apply the security policy and do not disable verification merely to pass a test. |
 | **Custom Response Script** / **Script active** | Processes the response using the configured script. Compile and test it with sanitised responses. |

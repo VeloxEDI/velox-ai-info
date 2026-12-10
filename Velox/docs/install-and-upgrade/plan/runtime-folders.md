@@ -12,7 +12,7 @@ keywords:
   - "configuration"
 ---
 
-Velox uses a shared application-data hierarchy for configuration files, runtime assets, logs, schemas, scripts and installed help. The confirmed default base path is `C:\ProgramData\Velox\`. A configured installation can use a different shared base folder, so confirm the actual location before changing files or permissions.
+Look in the instance’s data folder for configuration, logs, schemas, scripts and installed Help. The default base is `C:\ProgramData\Velox`. Confirm the configured path before changing files or permissions.
 
 On a host using Velox Manager, the shared instance catalogue normally lives at `C:\ProgramData\VeloxManager\Config\Connections.json`. The instance data folder below supplies runtime files such as logs, Help and scripts. Older installations can read their connection catalogue from their own data folder. Confirm the active instance and catalogue before editing or restoring configuration.
 
@@ -63,7 +63,7 @@ Renaming, moving or restricting a configured folder can stop Flows, file monitor
 
 ## Backup and recovery boundaries
 
-Filesystem backup alone does not capture Velox modules stored in configuration databases or business data held in VxData and other connected databases. Use an approved recovery plan covering both databases and required file assets.
+Back up the configuration database as well as the filesystem. The configuration database contains the module settings. Include VxData and any other database needed to recover business records.
 
 Do not delete temporary, log or update folders solely because their names suggest that they are disposable. Confirm the owning process, retention policy and current activity first.
 

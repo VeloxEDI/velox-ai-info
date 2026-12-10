@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: ["msmq", "ibm-mq", "transport"]
 ---
 
-Configure inbound or outbound Microsoft Message Queuing (MSMQ) or IBM MQ exchange against an administrator-provisioned test queue.
+Choose the queue system the other application uses. Use an input Transport to collect messages or an output Transport to send them. Test first with a queue and message you can inspect at both ends.
 
 ## Scope
 
@@ -18,7 +18,7 @@ Configure inbound or outbound Microsoft Message Queuing (MSMQ) or IBM MQ exchang
 | MSMQ | **Host**, **Queue Name**, **Queue Visibility**, **Delivery Method**, authentication, transaction and direct-format-name choices; inbound also has **Read Timeout** |
 | IBM MQ | **Connection Manager**, **Queue Name** and direction-specific server/channel or buffer controls shown by Designer |
 
-Queue names, transaction modes, delivery methods and client libraries are infrastructure contracts. Obtain them from the queue administrator; do not invent or copy production values.
+Ask the queue administrator for the queue name and whether it requires a transaction. For IBM MQ, also obtain the queue manager and the client channel when configuring output.
 
 ## Controlled setup
 

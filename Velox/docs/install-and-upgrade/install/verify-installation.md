@@ -9,7 +9,7 @@ owner: Cam Hart
 keywords: [verification, services, logs]
 ---
 
-Complete this commissioning check before enabling schedules, file monitors, inbound Transports or production API traffic.
+Before enabling schedules, file monitors, inbound Transports or Production API traffic, run one controlled integration and check its output.
 
 ## Verification procedure
 
@@ -25,7 +25,7 @@ Complete this commissioning check before enabling schedules, file monitors, inbo
 
 ## Acceptance record
 
-Record release/checksum, host, database versions, service identities (not passwords), test case, results, log references, exceptions and approver. Any unexplained error, missing asset or version mismatch blocks production enablement.
+Record the package identifier and checksum, host, database versions, service account names and Test run number. Resolve missing files, version mismatches and unexplained errors before enabling Production triggers.
 
 ## If verification fails
 

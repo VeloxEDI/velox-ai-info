@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Connections.json, environment, test configuration, production configuration]
 ---
 
-Velox reads `Connections.json` to select a named system connection and its Production and Test databases. Current releases look for the shared Manager catalogue first and fall back to the instance data folder when the shared file is absent. Identify the [active catalogue and runtime folders](../../install-and-upgrade/plan/runtime-folders.md) before editing. Protect the file and verify the actual databases before running a Flow.
+Before editing `Connections.json`, find the [active catalogue](../../install-and-upgrade/plan/runtime-folders.md). Velox first looks in the shared Manager location, then in the instance data folder. Check the database names for both Test and Production.
 
 ## Connection fields
 
@@ -27,9 +27,9 @@ Velox reads `Connections.json` to select a named system connection and its Produ
 | JSON field | Type/default | Effect |
 | --- | --- | --- |
 | `Key` | string / empty before load | Lookup key referenced by connection roles |
-| `HostType` | DB type / Microsoft SQL Server enum first value | Selects the database engine/provider branch |
+| `HostType` | Database type / Microsoft SQL Server | Selects the database engine for this profile. |
 | `Host`, `Database` | string / empty | Server and database/catalog |
-| `AuthType` | SQL auth enum / Windows authentication | Chooses authentication mode |
+| `AuthType` | Authentication method / Windows | Selects the identity Velox uses to open the database. |
 | `Username`, `Password` | string / empty; password stored encrypted by Velox tooling | Credentials for modes that require them; never place plaintext in documentation |
 | `Driver` | string / empty, uppercased on load | Driver/provider selection input |
 | `TrustCertificate` | Boolean / `false` | Relaxes certificate trust for applicable SQL connections; use only under an approved security decision |

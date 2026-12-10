@@ -8,7 +8,9 @@ owner: Cam Hart
 keywords: [audit folder, error folder, Transport folder, file lifecycle]
 ---
 
-Use these settings to decide what happens to a source file after processing. Check its final location before sending or processing the same input again.
+Choose where the source file goes after a successful run, a duplicate, an issue or an error. Find the file there before deciding whether to run it again.
+
+## Technical reference
 
 | Property | Default | Purpose and runtime consequence |
 | --- | --- | --- |

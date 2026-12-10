@@ -12,13 +12,13 @@ keywords:
   - "scriptlet"
 ---
 
-Variable Groups hold named configuration values. Scriptlets hold reusable script code. Use them to avoid repeating values or functions across scripts while keeping their shared impact visible.
+Use a Variable Group to share a value. Use a Scriptlet to share a function or procedure. Check the callers before changing either one.
 
 ## Before you begin
 
 You need permission to edit Velox configuration and a controlled Map, Flow or other owning module in which to test the result. Record the current configuration or use your organisation's normal export and change-control process before editing a shared item.
 
-Do not use a variable as a general-purpose secret store. Obtain passwords, tokens and private keys through the credential mechanism approved for the integration.
+Use variables for settings shared by scripts. Enter database and Transport passwords in their credential fields. Keep private keys in the key location configured for the integration.
 
 ## Create a Variable Group
 

@@ -12,11 +12,10 @@ keywords:
   - "threads"
 ---
 
-Configure VeloxService to start a Flow when a file matching a Flow file data item's folder and pattern is available. Use the simultaneous-thread limit to control concurrency, not to enforce processing order.
+Set a file monitor on the Flow data item whose folder and pattern identify incoming files. Set the thread limit to control how many runs can overlap.
 
 ## Before you begin
 
-- **Audience:** Velox implementers and administrators responsible for inbound file processing.
 - **Prerequisites:** A manually tested Flow containing a file data item backed by a tested File Connection. Confirm its folder, file pattern, processing folder, completed-file behaviour and error-file behaviour.
 - **Permissions:** Access to edit the Flow and verify VeloxService. The service account needs read, write, create, move and delete permissions required by the complete configured file lifecycle.
 - **Starting state:** Keep the Flow inactive. Use an isolated test folder containing no production files and prepare one sanitised file that matches the configured pattern.
@@ -56,7 +55,7 @@ Verify the result using the VeloxService account and target runtime folders, not
 
 ## Recover or roll back
 
-Clear **Active** and save the Flow before adding, restoring or moving files during investigation. Preserve the original input and execution log. Check whether an execution or external effect has already occurred before placing a file back in the monitored folder; restoring it without that check can process it again.
+Clear **Active** and save before returning a file to the watched folder. Keep the original file and log. Look for a completed database write or delivery from the first attempt so that putting the file back does not process the same item twice.
 
 ## Troubleshoot
 
