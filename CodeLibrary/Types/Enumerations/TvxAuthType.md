@@ -9,7 +9,7 @@ keywords: [velox, scripting, enumeration, authentication, http, oauth, basic, be
 ---
 
 ```Delphi
-TvxAuthType = (fatNone, fatBasic, fatBearer, fatMicrosoftOAuth, fatGoogleOAuth, fatNetsuiteOAuth, fatCustomOAuth, fatWindows)
+TvxAuthType = (fatNone, fatBasic, fatBearer, fatMicrosoftOAuth, fatGoogleOAuth, fatNetsuiteOAuth, fatCustomOAuth, fatWindows, fatNTLM)
 ```
 
 ### Example
@@ -44,14 +44,14 @@ end;
 | `fatGoogleOAuth` | 4 | Acquire/use a Google OAuth token. |
 | `fatNetsuiteOAuth` | 5 | Acquire/use a NetSuite OAuth token, including its provider-specific client-assertion path. |
 | `fatCustomOAuth` | 6 | Use caller-supplied OAuth endpoints and settings. |
-| `fatWindows` | 7 | Use Windows SSPI/NTLM authentication and optional Domain. |
+| [`fatWindows`](../../Constants/Enumeration/fatWindows.md) | 7 | Use Windows authentication with the configured credentials and optional domain. |
+| [`fatNTLM`](../../Constants/Enumeration/fatNTLM.md) | 8 | Recognize the legacy Windows authentication setting. |
 
 #### Behavior and boundaries
 
 - `fatBasic` sends a reversible base64 credential representation and is safe only over authenticated TLS.
 - `fatBearer` does not obtain a token; the current client passes `Password` to the bearer authentication object. Protect that property as a secret.
 - Provider/custom OAuth members select bearer authentication but first call `TvxOAuth2Authenticator`; required Tenant, ClientId, Secret, Scope, endpoints and GrantType vary.
-- `fatWindows` selects `TIdSSPINTLMAuthentication`. The Velox legacy `fatNTLM` is normalized to `fatWindows` in some product copy paths but is not script-visible.
 - When `InProcessAuth` is false, Velox pre-creates authentication so credentials can go with the first request; when true, challenge handling controls the exchange.
 - Authentication selection does not configure TLS. Set and verify transport security separately.
 
@@ -59,7 +59,7 @@ end;
 
 `TvxAuthType` selects the authentication handler used by `TvxHTTP` and related transports. The meaning of credential properties depends on the selected member.
 
-The product's native enum contains a ninth trailing member, `fatNTLM`, labelled old. Shared members keep the same ordinals because the omission is trailing.
+Choose `fatWindows` when configuring Windows authentication. Use `fatNTLM` in a comparison when you need to recognize a legacy setting.
 
 **Related Code Library entries**
 
@@ -76,6 +76,6 @@ The product's native enum contains a ninth trailing member, `fatNTLM`, labelled 
 
 ### Additional AI Info
 
-For a real script declaration that uses `TvxAuthType`, start with [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md). Match the parameter or result type there before choosing a conversion or assigning a literal.
+When generating an assignment to [TvxHTTP.AuthType](../../Classes/HTTP/TvxHTTP/Properties/AuthType.md), select the member for the requested scheme. For Windows or NTLM authentication, assign `fatWindows`.
 
 <small>Created 2026-07-15</small>

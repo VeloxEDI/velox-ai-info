@@ -44,9 +44,10 @@ end;
 | `fatGoogleOAuth` | Acquires an OAuth access token using Google defaults, then sends it as a bearer token. |
 | `fatNetsuiteOAuth` | Signs a NetSuite client assertion with the configured EC key, obtains an access token and sends it as a bearer token. |
 | `fatCustomOAuth` | Uses the supplied OAuth endpoints and options, then sends the resulting access token as a bearer token. |
-| `fatWindows` | Uses Indy's Windows SSPI/NTLM authentication class with username, password and optional [`Domain`](Domain.md). |
+| `fatWindows` | Uses Windows authentication with the configured username, password and optional [`Domain`](Domain.md). |
+| `fatNTLM` | Identifies the legacy NTLM setting. Choose `fatWindows` when configuring a request. |
 
-The native product enum also contains `fatNTLM`, but Velox Scripting does not register that value. Do not use it in scripts. Server `WWW-Authenticate` alternatives do not choose the scheme while Velox local authentication is enabled: Velox explicitly selects the class from `AuthType`.
+With local authentication enabled, Velox uses the scheme you choose in `AuthType`.
 
 With the default [`InProcessAuth`](InProcessAuth.md) value of `False`, Velox attempts to prepare authentication before the first resource request. With `True`, the endpoint must first return 401 before the handler supplies credentials or obtains an OAuth token. OAuth acquisition uses [`GrantType`](GrantType.md), client/tenant/endpoint fields and the shared authenticator described on those property pages.
 
