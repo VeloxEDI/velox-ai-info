@@ -27,31 +27,31 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| SetupSQLScript.pcMain | Name: SQL Script tabs | pcMain / TcxPageControl | SQL Script / Visible=False | Select a page in SQL Script. | Forms/frmSetupSQLScript.pas:876 |
-| SetupSQLScript.tsGeneral | Caption: General | tsGeneral / TcxTabSheet | SQL Script | General page in SQL Script. | Forms/frmSetupSQLScript.pas:879 |
-| SetupSQLScript.tsNotes | Caption: Notes | tsNotes / TcxTabSheet | SQL Script | Notes page in SQL Script. | Forms/frmSetupSQLScript.pas:880 |
-| SetupSQLScript.mNotes | Name: Notes | mNotes / TcxMemo | SQL Script / Notes | Free-text notes stored with SQL Script. | Forms/frmSetupSQLScript.pas:882 |
-| SetupSQLScript.cbDBConnection | NamedBy cxLabel1: DB Connection | cbDBConnection / TvxGroupedComboBox | SQL Script | DBConnection value for SQL Script. | Forms/frmSetupSQLScript.pas:898 |
-| SetupSQLScript.edtScriptName | NamedBy Label7: Script Name | edtScriptName / TcxTextEdit | SQL Script | Script Name value for SQL Script. | Forms/frmSetupSQLScript.pas:938 |
-| SetupSQLScript.Grid | Name: Grid | Grid / TcxGrid | SQL Script | View and select Grid records in SQL Script. | Forms/frmSetupSQLScript.pas:886 |
-| SetupSQLScript.View | Name: View | View / TcxGridDBTableView | SQL Script | View and select View records in SQL Script. | Forms/frmSetupSQLScript.pas:890 |
-| SetupSQLScript.Output | Name: Output | Output / TcxMemo | SQL Script / Properties.ReadOnly=True | Output value for SQL Script. | Forms/frmSetupSQLScript.pas:894 |
-| SetupSQLScript.cxLabel1 | Caption: DB Connection | cxLabel1 / TcxLabel | SQL Script | Label: DB Connection in SQL Script. | Forms/frmSetupSQLScript.pas:901 |
-| SetupSQLScript.cxButton4 | Observe live | cxButton4 / TcxButton | SQL Script | Perform Hide Results in SQL Script. | Forms/frmSetupSQLScript.pas:904 |
-| SetupSQLScript.cxButton5 | Observe live | cxButton5 / TcxButton | SQL Script | Perform Commit in SQL Script. | Forms/frmSetupSQLScript.pas:907 |
-| SetupSQLScript.cxButton6 | Observe live | cxButton6 / TcxButton | SQL Script | Execute selected SQL or the whole script and show each query result. | Forms/frmSetupSQLScript.pas:910 |
-| SetupSQLScript.cxButton7 | Observe live | cxButton7 / TcxButton | SQL Script | Perform Next in SQL Script. | Forms/frmSetupSQLScript.pas:913 |
-| SetupSQLScript.cxButton8 | Observe live | cxButton8 / TcxButton | SQL Script | Perform Previous in SQL Script. | Forms/frmSetupSQLScript.pas:916 |
-| SetupSQLScript.cxButton9 | Observe live | cxButton9 / TcxButton | SQL Script | Perform Rollback in SQL Script. | Forms/frmSetupSQLScript.pas:919 |
-| SetupSQLScript.cxButton1 | Observe live | cxButton1 / TcxButton | SQL Script | Perform Cancel in SQL Script. | Forms/frmSetupSQLScript.pas:922 |
-| SetupSQLScript.cxButton2 | Observe live | cxButton2 / TcxButton | SQL Script | Perform Save in SQL Script. | Forms/frmSetupSQLScript.pas:925 |
-| SetupSQLScript.btnDelete | Observe live | btnDelete / TcxButton | SQL Script | Perform Delete in SQL Script. | Forms/frmSetupSQLScript.pas:928 |
-| SetupSQLScript.sbShowInTree | Name: Show in tree | sbShowInTree / TcxButton | SQL Script | Select this module in the navigation tree. | Forms/frmSetupSQLScript.pas:931 |
-| SetupSQLScript.Label7 | Caption: Script Name | Label7 / TcxLabel | SQL Script | Label: Script Name in SQL Script. | Forms/frmSetupSQLScript.pas:935 |
-| SetupSQLScript.cbFolder | Name: Folder | cbFolder / TvxTreeComboBox | SQL Script | Choose the folder containing this module. | Forms/frmSetupSQLScript.pas:941 |
-| SetupSQLScript.edtSearchText | Name: Search Text | edtSearchText / TvxMRUComboBox | SQL Script | Search Text value for SQL Script. | Forms/frmSetupSQLScript.pas:945 |
-| SetupSQLScript.cxButton3 | Observe live | cxButton3 / TcxButton | SQL Script | Perform Open in SQL Script. | Forms/frmSetupSQLScript.pas:949 |
-| SetupSQLScript.btnQuickSave | Observe live | btnQuickSave / TcxButton | SQL Script | Perform Quick Save in SQL Script. | Forms/frmSetupSQLScript.pas:952 |
+| SetupSQLScript.pcMain | Name: SQL Script tabs | pcMain / TcxPageControl | SQL Script / Visible=False | Select a page in SQL Script. | Forms/frmSetupSQLScript.pas:878 |
+| SetupSQLScript.tsGeneral | Caption: General | tsGeneral / TcxTabSheet | SQL Script | General page in SQL Script. | Forms/frmSetupSQLScript.pas:881 |
+| SetupSQLScript.tsNotes | Caption: Notes | tsNotes / TcxTabSheet | SQL Script | Notes page in SQL Script. | Forms/frmSetupSQLScript.pas:882 |
+| SetupSQLScript.mNotes | Name: Notes | mNotes / TcxMemo | SQL Script / Notes | Free-text notes stored with SQL Script. | Forms/frmSetupSQLScript.pas:884 |
+| SetupSQLScript.cbDBConnection | NamedBy cxLabel1: DB Connection | cbDBConnection / TvxGroupedComboBox | SQL Script | DBConnection value for SQL Script. | Forms/frmSetupSQLScript.pas:900 |
+| SetupSQLScript.edtScriptName | NamedBy Label7: Script Name | edtScriptName / TcxTextEdit | SQL Script | Script Name value for SQL Script. | Forms/frmSetupSQLScript.pas:940 |
+| SetupSQLScript.Grid | Name: Grid | Grid / TcxGrid | SQL Script | View and select Grid records in SQL Script. | Forms/frmSetupSQLScript.pas:888 |
+| SetupSQLScript.View | Name: View | View / TcxGridDBTableView | SQL Script | View and select View records in SQL Script. | Forms/frmSetupSQLScript.pas:892 |
+| SetupSQLScript.Output | Name: Output | Output / TcxMemo | SQL Script / Properties.ReadOnly=True | Output value for SQL Script. | Forms/frmSetupSQLScript.pas:896 |
+| SetupSQLScript.cxLabel1 | Caption: DB Connection | cxLabel1 / TcxLabel | SQL Script | Label: DB Connection in SQL Script. | Forms/frmSetupSQLScript.pas:903 |
+| SetupSQLScript.cxButton4 | Observe live | cxButton4 / TcxButton | SQL Script | Perform Hide Results in SQL Script. | Forms/frmSetupSQLScript.pas:906 |
+| SetupSQLScript.cxButton5 | Observe live | cxButton5 / TcxButton | SQL Script | Perform Commit in SQL Script. | Forms/frmSetupSQLScript.pas:909 |
+| SetupSQLScript.cxButton6 | Observe live | cxButton6 / TcxButton | SQL Script | Execute selected SQL or the whole script and show each query result. | Forms/frmSetupSQLScript.pas:912 |
+| SetupSQLScript.cxButton7 | Observe live | cxButton7 / TcxButton | SQL Script | Perform Next in SQL Script. | Forms/frmSetupSQLScript.pas:915 |
+| SetupSQLScript.cxButton8 | Observe live | cxButton8 / TcxButton | SQL Script | Perform Previous in SQL Script. | Forms/frmSetupSQLScript.pas:918 |
+| SetupSQLScript.cxButton9 | Observe live | cxButton9 / TcxButton | SQL Script | Perform Rollback in SQL Script. | Forms/frmSetupSQLScript.pas:921 |
+| SetupSQLScript.cxButton1 | Observe live | cxButton1 / TcxButton | SQL Script | Perform Cancel in SQL Script. | Forms/frmSetupSQLScript.pas:924 |
+| SetupSQLScript.cxButton2 | Observe live | cxButton2 / TcxButton | SQL Script | Perform Save in SQL Script. | Forms/frmSetupSQLScript.pas:927 |
+| SetupSQLScript.btnDelete | Observe live | btnDelete / TcxButton | SQL Script | Perform Delete in SQL Script. | Forms/frmSetupSQLScript.pas:930 |
+| SetupSQLScript.sbShowInTree | Name: Show in tree | sbShowInTree / TcxButton | SQL Script | Select this module in the navigation tree. | Forms/frmSetupSQLScript.pas:933 |
+| SetupSQLScript.Label7 | Caption: Script Name | Label7 / TcxLabel | SQL Script | Label: Script Name in SQL Script. | Forms/frmSetupSQLScript.pas:937 |
+| SetupSQLScript.cbFolder | Name: Folder | cbFolder / TvxTreeComboBox | SQL Script | Choose the folder containing this module. | Forms/frmSetupSQLScript.pas:943 |
+| SetupSQLScript.edtSearchText | Name: Search Text | edtSearchText / TvxMRUComboBox | SQL Script | Search Text value for SQL Script. | Forms/frmSetupSQLScript.pas:947 |
+| SetupSQLScript.cxButton3 | Observe live | cxButton3 / TcxButton | SQL Script | Perform Open in SQL Script. | Forms/frmSetupSQLScript.pas:951 |
+| SetupSQLScript.btnQuickSave | Observe live | btnQuickSave / TcxButton | SQL Script | Perform Quick Save in SQL Script. | Forms/frmSetupSQLScript.pas:954 |
 
 ## Other controls and commands
 
@@ -90,4 +90,4 @@ SHA-256 of each source file used for this page, including inherited forms. These
 - `Forms/frmBaseEditForm.dfm`: `b5a52ec787cb9cfca2369adfe54ad000737fe153a4382c88116ba30467e51cef`.
 - `Forms/frmBaseEditForm.pas`: `5298841dd590239aa6ed7015546a003778776c2e9a72fcab4955241a79dae01f`.
 - `Forms/frmSetupSQLScript.dfm`: `9cbe884302956da35efebfec1f87362e2758c88373298501050c4b9d0f618415`.
-- `Forms/frmSetupSQLScript.pas`: `586dc4420b76456860db440a289383ab8fe9936e3a733c058a122d109196e9f1`.
+- `Forms/frmSetupSQLScript.pas`: `ea35e9c555178fdc68ade0081d26fdbdb5ce49f24d1b5c5632c23615d3ef3383`.
