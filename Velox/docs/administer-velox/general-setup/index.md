@@ -13,12 +13,16 @@ Open General Setup to change settings shared by Designer, the services and Flows
 
 ## Choose what happens when you save
 
-In Velox Manager, open the Config database in the database editor and set **Config Git path**. The adjacent **Agent instructions** field edits the site guidance in that database’s AGENTS.md. Quick Deploy also asks for a path for each new Production and Test Config database. Git repositories are recommended and optional. A path selects **Automatic Commit**. A blank field selects **None** and still writes local configuration files. Instances on this computer that use the same database key share `%ProgramData%\VeloxManager\Data\<database key>\Config`.
+In **Velox Manager → Databases**, edit the Production or Test Config database and open **Config Git**. Each instance using that key shares the settings and the local configuration folder. Choose **Automatic** to edit the repository, credentials and agent instructions. Choose **None** to hide all three and keep the saved repository and instructions. Quick Install sets the initial **Git Mode** to **Automatic** when you supply a path and **None** when you leave it empty. In the database editor, choose **Git Mode** independently. You can keep the path, select **None**, and handle commits and pushes with your own Git client.
+
+For an HTTPS repository, leave **GIT Credentials** set to **Windows account (Git Credential Manager)** to use the identity of the account running Designer or the Velox service. For a service or customer with a separate identity, select **Custom User / Token** to show the username and password or access token fields. Enter the credentials and save. When editing the same repository and username, leave the token blank to keep it. Select the Windows account option and save to remove the override.
+
+The branch defaults to `main`. For an existing working copy, check out the matching branch before using Velox Git commands. Blank commit author fields use Git’s configured `user.name` and `user.email`. The **Agent instructions** field edits the guidance shared by that database.
 
 | Mode | What to expect |
 | --- | --- |
 | None | Saving a module updates the database and its local file copy. Deleting the module removes its local copy. Git stays disabled. |
-| Automatic Commit | Velox writes the module copy, commits locally and queues a push when a remote is configured. Check the remote result separately. |
+| Automatic | Velox writes the module copy, commits locally and queues a push when a remote is configured. Check the remote result separately. |
 
 If a push fails, reopen the module in the same environment to check the database save. Review the local commit before retrying the push. For site-specific agent instructions and notes, see [Velox MCP](../../technical-reference/velox-mcp.md).
 
