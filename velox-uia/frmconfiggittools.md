@@ -27,14 +27,14 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| ConfigGitTools.mComment | NamedBy labComment: Commit message (required) | mComment / TcxMemo | Configuration GIT | Commit message (required) value for Configuration GIT. | Forms/frmConfigGitTools.pas:353 |
-| ConfigGitTools.mReview | Name: Review | mReview / TcxMemo | Configuration GIT / Properties.ReadOnly=True | Review value for Configuration GIT. | Forms/frmConfigGitTools.pas:346 |
-| ConfigGitTools.labComment | Caption: Commit message (required) | labComment / TcxLabel | Configuration GIT | Label: Commit message (required) in Configuration GIT. | Forms/frmConfigGitTools.pas:350 |
-| ConfigGitTools.cbPush | Caption: Push commit immediately to remote | cbPush / TcxCheckBox | Configuration GIT | Enable or disable Push commit immediately to remote in Configuration GIT. | Forms/frmConfigGitTools.pas:356 |
-| ConfigGitTools.mProgress | Name: Progress | mProgress / TcxMemo | Configuration GIT / Properties.ReadOnly=True | Progress value for Configuration GIT. | Forms/frmConfigGitTools.pas:359 |
-| ConfigGitTools.btnOK | Caption: OK | btnOK / TcxButton | Configuration GIT | Commit reviewed changes or open Review Changes after pushing. | Forms/frmConfigGitTools.pas:363 |
-| ConfigGitTools.btnClear | Caption: Clear... | btnClear / TcxButton | Configuration GIT / Visible=False / Enabled=False | Restore the reviewed configuration exports to the current local commit. | Forms/frmConfigGitTools.pas:366 |
-| ConfigGitTools.btnClose | Caption: Close | btnClose / TcxButton | Configuration GIT | Perform Close in Configuration GIT. | Forms/frmConfigGitTools.pas:369 |
+| ConfigGitTools.mComment | NamedBy labComment: Commit message (required) | mComment / TcxMemo | Configuration GIT | Commit message (required) value for Configuration GIT. | Forms/frmConfigGitTools.pas:357 |
+| ConfigGitTools.mReview | Name: Review | mReview / TcxMemo | Configuration GIT / Properties.ReadOnly=True | Review value for Configuration GIT. | Forms/frmConfigGitTools.pas:350 |
+| ConfigGitTools.labComment | Caption: Commit message (required) | labComment / TcxLabel | Configuration GIT | Label: Commit message (required) in Configuration GIT. | Forms/frmConfigGitTools.pas:354 |
+| ConfigGitTools.cbPush | Caption: Push commit immediately to remote | cbPush / TcxCheckBox | Configuration GIT | Enable or disable Push commit immediately to remote in Configuration GIT. | Forms/frmConfigGitTools.pas:360 |
+| ConfigGitTools.mProgress | Name: Progress | mProgress / TcxMemo | Configuration GIT / Properties.ReadOnly=True | Progress value for Configuration GIT. | Forms/frmConfigGitTools.pas:363 |
+| ConfigGitTools.btnOK | Caption: OK | btnOK / TcxButton | Configuration GIT | Commit reviewed changes or open Review Changes after pushing. | Forms/frmConfigGitTools.pas:367 |
+| ConfigGitTools.btnClear | Caption: Clear... | btnClear / TcxButton | Configuration GIT / Visible=False / Enabled=False | Restore the reviewed configuration exports to the current local commit. | Forms/frmConfigGitTools.pas:370 |
+| ConfigGitTools.btnClose | Caption: Close | btnClose / TcxButton | Configuration GIT | Perform Close in Configuration GIT. | Forms/frmConfigGitTools.pas:373 |
 
 ## Other controls and commands
 
@@ -49,4 +49,4 @@ These controls have no explicit automation assignment in the extracted form hier
 SHA-256 of each source file used for this page, including inherited forms. These identify the inspected working-tree contents, which may include changes newer than the installed executable. Regenerate after changing forms or automation metadata.
 
 - `Forms/frmConfigGitTools.dfm`: `57491ba85e3fc35b09a813180c7e583e8742ddc77c97328d2ba2cd5bd1e00379`.
-- `Forms/frmConfigGitTools.pas`: `3c7be399f597b078390a713221e4a640f70796b4352610af4013f4abf46fe512`.
+- `Forms/frmConfigGitTools.pas`: `c4d29374c4243bf6ebc74f20b0128cc818ddff2f2f49dc061384c679d43e7e2a`.
