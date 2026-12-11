@@ -22,10 +22,20 @@ Check the [prerequisites](../plan/prerequisites.md). Have the approved installer
 Use this option when your approved Manager release includes an `installation` section in its signed release manifest. Give your agent the approved installer location and copy this prompt:
 
 ```text
-Install Velox EDI on my Windows computer using https://docs.veloxedi.com/docs/installation/install-velox. Ask me for the choices you need. If you cannot run commands on that computer, give me the Velox answer file to open in Setup.
+Install Velox on my computer using https://docs.veloxedi.com/docs/installation/install-velox. Ask me for the choices you need. If you cannot run commands on that computer, give me the Velox answer file to open in Setup.
 ```
 
-On a connected Windows PC the agent can run Setup silently, read the questions from Manager and show you the resolved installation plan. If you are using a browser-only chat, the agent can read the questions from the supplied release manifest. Save the JSON file it gives you, run the signed VeloxSetup installer on the target computer and choose **Select answer file**. After Setup finishes, choose **OK**. If that Manager version is already installed, choose **Open Velox Manager**. Manager shows the instance name, release, service account, folders and database targets for your review.
+On a connected Windows PC the agent can run Setup silently, read the questions from Manager and show you the resolved installation plan. In a browser-only chat, the agent can read the questions from the supplied release manifest and give you a JSON answer file.
+
+1. Run the signed VeloxSetup installer on the target computer and choose **Install**. On the second page, choose **Copy AI Prompt** and paste the prompt into your AI chat.
+2. Save the answer file from your agent. Choose **Select answer file...**, check the path under **Selected Answer File**, then choose **Auto Install**.
+3. When Setup finishes, choose **OK**. Review the instance name, release, service account, folders and database targets in Manager.
+
+If Setup shows **This version is already installed**, **Install** is disabled. Choose **Open Velox Manager** to continue manually. To use an answer file with that Manager, run the following in PowerShell on the target computer, replacing the example path with your saved file.
+
+```powershell
+& "$env:ProgramFiles\VeloxManager\VeloxManager.exe" install import --answers "C:\Downloads\velox-answers.json"
+```
 
 For example, these answers request a new SQLite instance with Free activation and Windows-managed service credentials. Use the account and storage choices appropriate for your installation.
 
@@ -45,7 +55,7 @@ Once Manager reports installation complete, open **Manage instance → Inspect**
 
 ### Install through Manager
 
-1. Run the approved installer. Check the Manager version on the Ready page. If Setup shows **This version is already installed**, choose **Open Velox Manager**.
+1. Run the approved installer and check the Manager version. Choose **Install**, leave **Selected Answer File** empty and choose **Manual Install**. When Setup finishes, choose **OK**. If Setup shows **This version is already installed** on the first page, you can open Manager directly with **Open Velox Manager**.
 2. Open Manager, sign in or select **Use Free**, then check the host activation on **License**.
 3. Choose **Get Started**. For the default instance, choose a SQL Server or local SQLite files and confirm the Windows service account. Enter the account password if it requires one. If the default instance already exists, Manager opens **Installed Instances**. Choose **Install new instance** there to start another setup from the first step.
 4. On **Ready to Install**, check the instance name, folders, [Production and Test databases](configure-databases.md), [services](configure-services.md) and release. Use **Back** to change them or **Install** to start. Manager shows progress and the installation results.
