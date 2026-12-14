@@ -23,7 +23,7 @@ The gateway authenticates the caller, authorises the exact operation, validates 
 
 1. Approve the network diagram, trust boundaries, DNS, certificates and allowed callers.
 2. Configure TLS termination and TLS-protected upstream traffic where required; do not silently downgrade HTTPS.
-3. Configure the gateway's upstream token and the matching **Gateway token** in General Setup. Keep gateway and direct API tokens distinct. Apply the deployment’s operation-level authorisation and traffic limits.
+3. Configure the gateway's upstream token and the matching **Gateway token** in Velox Manager under **API Service → Connection** for the selected environment. Keep gateway and direct API tokens distinct. Apply the deployment’s operation-level authorisation and traffic limits.
 4. Restrict direct network access to Velox API Service.
 5. Set gateway limits for payload size, timeout and concurrent requests based on the capacity of the Flow and its destination.
 6. Deploy matching configuration, REST Flows and validated OpenAPI JSON.

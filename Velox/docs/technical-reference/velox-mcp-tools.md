@@ -50,8 +50,8 @@ For an update, start from the complete current module text. Preserve unrelated f
 | `get_database_context` | Read the selected DB Connection's shared knowledge and any applicable local Markdown. Supply `db_connection_fid` and explicit `test_mode`. Built-in `_Config` and `_Data` are managed. A default link identifies the role. Verify the schema on the connected database. |
 | `list_sql_tables`, `describe_sql_table` | Discover visible objects, then inspect one exact table or view for columns, keys and relationships. Check returned metadata availability before relying on a join or proposed change. |
 | `query_sql` | Run one supported parameterised read. Bind values using typed named parameters, specify a bounded result limit, and check the response for truncation. Provider support and read permissions determine which discovered objects are queryable. |
-| `write_sql_row` | Preview one structured insert, update or delete. Inspect target, keys, values and operation ID. Deletes require client approval. The instance setting governs approval for inserts and updates. |
-| `change_sql_schema` | Preview a supported SQL Server table or index change. Execution requires client approval of the exact change. Retrieve the recorded outcome using the original operation ID if the response is lost. |
+| `write_sql_row` | Preview one structured insert, update or delete. Inspect target, keys, values and operation ID. Approval defaults on. Deletes have a separate approval setting from inserts and updates. |
+| `change_sql_schema` | Preview a supported SQL Server table or index change. Schema approval defaults on. Check `approval_required` in the preview. Retrieve the recorded outcome using the original operation ID if the response is lost. |
 | `get_sql_write_outcome` | Look up the write with its original operation ID, target, environment and principal. An uncertain result requires reconciliation with the target before considering another write. |
 
 ## Execution, logs and transport delivery

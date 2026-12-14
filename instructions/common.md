@@ -4,8 +4,8 @@ description: Common requirements for agents creating, editing and reviewing Velo
 classification: public
 status: review-required
 owner: Kevin Tobias
-last_updated_by: Kevin Tobias
-last_updated: "2026-12-02T03:22:18Z"
+last_updated_by: Codex
+last_updated: "2026-12-13T23:14:36Z"
 ---
 
 # Shared configuration authoring rules
@@ -46,6 +46,8 @@ Check syntax, identities, references and applicable type rules. Run actual Velox
 - [ ] For field checks, apply [native field-helper usage](scripts/field-helpers.md) only where semantics match. Preserve exact-NULL/zero requirements and nonblank output, avoid redundant checks and claim readability/maintenance benefits without unmeasured speed claims.
 
 - [ ] For meaningful Map events, apply [destination-context procedure-header comments](maps/field-authoring.md#procedure-header-context-comments), preserve/update existing notes and retain native signatures/bindings. Do not create empty events solely for comments or populate intentionally unmapped event editors.
+
+- [ ] For database destination Maps, run the [database mapping review and regression checks](maps/field-authoring.md#database-mapping-regression-checks). Flag hidden writes and duplicated insert/update transformations. Verify insert, update and unchanged cases against the target key, relationship and save settings.
 
 - [ ] Require package-unique native-style names for all named Flow children in AI-assembled multi-Flow output. Review declaration/reference renames within each owning Flow; retain native ownership/layout and all unrelated content.
 - [ ] Resolve Map Source/Dest, outbound Transport Source, Custom Script Source and FileMonitor within the owning Flow and check the expected classes. Compare selected Map SourceFIDS/DestFIDS with bound data SourceFIDS. Same class alone does not establish Definition compatibility. Record reviewed alternatives, target dependencies and native exceptions explicitly.

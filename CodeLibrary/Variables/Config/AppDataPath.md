@@ -33,7 +33,7 @@ end;
 
 ### Additional Technical Info
 
-At startup Velox reads `AppDataFolder.cfg` beside the executable. A rooted path is resolved to its full path. A relative folder is appended to Windows common application data. If the setting is absent, Velox uses the default `Velox\` folder. Failure to obtain the Windows common folder on the relative path branch selects `C:\ProgramData\Velox\`.
+Velox reads `DataFolder` from the selected connection in the shared `Connections.json` catalogue. Designer uses the first entry when started without a connection key. Services require a key. The folder must already exist when Velox starts.
 
 The result is cached for the life of the process. Returning it does not verify write access. An isolated Test process can redirect individual resource directories while retaining this instance root for configuration and certificates.
 

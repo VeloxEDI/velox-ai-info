@@ -17,8 +17,8 @@ List the host, database, shared data folder and network ports for each instance.
 | Velox Manager (packaged installations) | Selects the instance, applies packages and manages its services | Shared catalogue and access to the selected instance | Local management |
 | Velox Designer (`Velox.exe`) | Interactive configuration, testing and administration | `Connections.json`, VxConfig access, runtime folders and type-specific drivers | Outbound database and integration endpoints; local service control |
 | Velox Service | Schedules, file monitors, inbound Transports and outbound delivery | A valid `-c` connection key, General Setup, VxConfig/Log/Data access, folder rights and external endpoint access | Normally outbound; inbound exposure depends on configured protocols/endpoints |
-| Velox API Service | Hosts REST-enabled Flows | A valid `-c` key, General Setup, REST Flow definitions and database/folder rights | HTTP or HTTPS on the configured API port |
-| Velox MCP Service (when installed) | Connects supported clients to the selected instance | Instance settings, client authorisation and an available database environment | HTTP clients use the configured listener. Local stdio clients use a separate launch path. |
+| Velox API Service | Hosts REST-enabled Flows | A valid `-c` key, an API listener configured for the environment in Manager, REST Flow definitions and database/folder rights | HTTP or HTTPS on the configured API port |
+| Velox MCP Service (when installed) | Connects supported clients to the selected instance | Instance settings, client authorisation and an available database environment | Every client listed in Manager uses the HTTP or HTTPS listener. Only manually configured clients may need stdio. |
 | VxConfig | Stores module and Flow configuration | Supported SQL database and schema | SQL listener used by all participating Velox processes |
 | VxLog | Log role in the instance configuration | Flow logs are stored in the active configuration database | SQL listener for SQL Server, local file access for SQLite |
 | VxData | Stores standardised business transaction data | Deployment-specific VxData schema and permissions | SQL listener and, when deployed, the VxData portal |
@@ -30,7 +30,7 @@ Record the host and port for each service. Get the database, SMTP, proxy and par
 
 | Port or channel | Source of value | Verified Velox behaviour |
 | --- | --- | --- |
-| Velox API listener | General Setup `VeloxAPIPort`; default `8359` | The API Service falls back to `8359` when the stored port is `0`. Restart the API Service after endpoint/listener changes. |
+| Velox API listener | **Velox Manager → API Service** | Check the ports selected for Production and Test. Setup starts at 8940 and 8941 and can select the next available ports. |
 | Velox Web URL | General Setup domain and port; default web port `443` | Used to derive the web URL and OpenAPI export location. It is not proof that a web server or TLS termination is configured. |
 | SQL database | `Connections.json` database profile and driver/provider | Designer and services must reach the selected Config/Log/Data roles. |
 | SMTP | General Setup, normally port `587` on the configured-server path | Check the sending mode first. Direct SMTP Relay uses DNS to find the destination. With relay cleared, Velox uses the configured host and port. [Email and SMTP settings](../../administer-velox/general-setup/email-and-smtp.md) |

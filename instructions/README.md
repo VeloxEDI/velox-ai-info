@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-08T23:22:48Z"
+last_updated: "2026-12-13T23:14:36Z"
 ---
 
 # Configuration authoring instructions
@@ -18,7 +18,7 @@ For importable CFG output, also follow [CFG import packaging](cfg-packaging.md) 
 
 | Configuration type | Entry point | Additional local standards |
 | --- | --- | --- |
-| Maps | [maps/AGENTS.md](maps/AGENTS.md) | [Field authoring](maps/field-authoring.md); [event header context](maps/field-authoring.md#procedure-header-context-comments) |
+| Maps | [maps/AGENTS.md](maps/AGENTS.md) | [Field authoring](maps/field-authoring.md); [event header context](maps/field-authoring.md#procedure-header-context-comments), [database destinations](maps/field-authoring.md#database-destination-mappings) |
 | DB connections | [db-connections/AGENTS.md](db-connections/AGENTS.md) | No additional type-specific convention recorded yet |
 | File connections | [file-connections/AGENTS.md](file-connections/AGENTS.md) | No additional type-specific convention recorded yet |
 | DB Definitions | [db-definitions/AGENTS.md](db-definitions/AGENTS.md) | No additional type-specific convention recorded yet |

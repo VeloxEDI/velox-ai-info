@@ -39,7 +39,7 @@ Velox API Service hosts REST-enabled Flows. API publication requires both Flow c
 
 ### Velox MCP Service
 
-Model Context Protocol (MCP) lets a configured AI client use Velox tools. An HTTP client connects to the instance’s service. A local stdio client launches its own process. [Verify the client connection](../install-and-upgrade/install/verify-installation.md)
+Model Context Protocol (MCP) lets a configured AI client use Velox tools. Clients listed in Manager connect to the instance’s HTTP or HTTPS service. Other clients can use stdio as a manual fallback. [Verify the client connection](../install-and-upgrade/install/verify-installation.md)
 
 ### VxData
 

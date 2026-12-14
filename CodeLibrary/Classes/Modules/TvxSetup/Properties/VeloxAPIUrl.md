@@ -1,6 +1,6 @@
 ---
 title: VeloxAPIUrl
-description: Returns the lock-consistent API base URL computed from the hidden SSL flag, raw domain and raw port.
+description: "Returns the API base URL for the current environment."
 sidebar_position: 11
 classification: public
 status: review-required
@@ -17,7 +17,7 @@ property VeloxAPIUrl: String read;
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
-  // VeloxAPIUrl returns the lock-consistent API base URL computed from the hidden SSL flag, raw domain and raw port.
+  // Returns the API base URL for the current environment.
   if Setup <> nil then
     Value := Setup.VeloxAPIUrl
   else
@@ -27,28 +27,14 @@ end;
 
 ### Usage
 
-`VeloxAPIUrl` returns the lock-consistent API base URL computed from the hidden SSL flag, raw domain and raw port.
+`VeloxAPIUrl` is read-only. Returns the API base URL for the current environment. Change API settings in Velox Manager under **API Service**.
 
 ### Additional Technical Info
 
-`VeloxAPIUrl` is a read-only computed String.
-
-While holding Setup's lock, the getter chooses `https://` when the native `VeloxAPIEnableSSL` setting is true and `http://` otherwise, then formats:
-
-```text
-scheme://domain:port
-```
-
-It uses the current raw [`VeloxAPIDomain`](VeloxAPIDomain.md) and [`VeloxAPIPort`](VeloxAPIPort.md), includes the port even when it is the scheme default, and does not append a trailing slash.
-
-The property performs string composition only. It does not normalise/encode the host, apply the API service's zero-port fallback, append an endpoint, test DNS/network/TLS, authenticate, start a listener or send a request. If concatenating an endpoint, include the required separator exactly once.
-
-Because all contributing fields are read under one lock, a single result is internally consistent; separate earlier/later property reads can still observe another global configuration. Some consumers snapshot domain/port, so their effective target can differ after Setup changes.
-
-The computed URL is also saved into a derived setup database column during a host SaveModule operation. Reading it has no side effects and does not prove that saved or live service configuration is reachable.
+The URL includes the scheme, host and port. It is empty when the listener is missing. For a loopback binding with the computer name as host, the URL uses the loopback IP. IPv6 addresses appear in brackets.
 
 ### Additional AI Info
 
-Use `Setup.VeloxAPIUrl` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md). Read the property when tracing the current value.
+Read [Setup](../../../../Variables/Config/Setup.md) before using `Setup.VeloxAPIUrl`. Use this address to identify the configured environment. Verify certificate trust and connectivity separately.
 
 <small>Created 2026-07-15</small>

@@ -14,7 +14,9 @@ keywords:
 
 Look in the instance’s data folder for configuration, logs, schemas, scripts and installed Help. The default base is `C:\ProgramData\Velox`. Confirm the configured path before changing files or permissions.
 
-On a host using Velox Manager, the shared instance catalogue normally lives at `C:\ProgramData\VeloxManager\Config\Connections.json`. The instance data folder below supplies runtime files such as logs, Help and scripts. Older installations can read their connection catalogue from their own data folder. Confirm the active instance and catalogue before editing or restoring configuration.
+Velox reads the shared catalogue at `C:\ProgramData\VeloxManager\Config\Connections.json`. Each connection’s `DataFolder` points to an existing folder on a local fixed drive. Instances can share the same program files and use different data folders.
+
+Opening Designer without `-c` uses the first connection in the catalogue for both the databases and the data folder. Changing the order changes which instance opens. Use the instance shortcut or `Velox.exe -c=Sales` to open a specific instance. Services require a key. If startup fails, check the selected key, folder and account access in Manager.
 
 ## Locate files for an isolated Test candidate
 

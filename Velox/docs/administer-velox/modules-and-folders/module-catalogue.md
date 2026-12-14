@@ -12,7 +12,7 @@ Choose the module that owns the setting you need. For a data item or step used b
 
 | Module family | Use it for | Main dependency | Detailed guide |
 | --- | --- | --- | --- |
-| General Setup | Shared system, service, email, proxy, API/web and runtime behaviour | Selected configuration context | [General Setup](../general-setup/index.md) |
+| General Setup | Shared system, service, email, proxy, web and runtime behaviour | Selected configuration context | [General Setup](../general-setup/index.md) |
 | Folder | Organising supported module types in Designer | Optional parent Folder | [Folders and naming](folders-naming-and-organisation.md) |
 | DB Connection | The database, login and transaction settings used by Definitions and Flows | Driver/provider, endpoint and credentials | [Database Connections](../../design-and-build/connections/database/index.md) |
 | File Connection | Reusable paths, masks, naming and file lifecycle | Filesystem/share rights | [File Connections](../../design-and-build/connections/file/index.md) |

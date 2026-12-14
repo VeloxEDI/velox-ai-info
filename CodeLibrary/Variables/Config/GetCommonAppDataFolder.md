@@ -1,6 +1,6 @@
 ---
 title: "GetCommonAppDataFolder"
-description: "Re-resolves and attempts to create the configured machine-wide Velox application-data root."
+description: "Returns the instance data folder selected at startup."
 sidebar_position: 20
 classification: public
 status: review-required
@@ -22,18 +22,18 @@ Function GetCommonAppDataFolder : string
 ```Delphi
 procedure ScriptEvent(var Value: variant);
 begin
-  // Re-resolves and attempts to create the configured machine-wide Velox application-data root.
+  // Read the data folder selected when Velox started.
   Value := GetCommonAppDataFolder;
 end;
 ```
 
 ### Usage
 
-Use `GetCommonAppDataFolder` to resolve the instance’s configured root and attempt to create it if absent. Use [AppDataPath](AppDataPath.md) when you only need the root remembered at process startup. Both return a directory with a trailing backslash. Check the result of the file operation when write access matters.
+Use `GetCommonAppDataFolder` to read the instance data folder selected at startup. It returns the same directory as [AppDataPath](AppDataPath.md), including the trailing backslash.
 
 ### Additional Technical Info
 
-The configured folder text comes from startup. When it is rooted, the function uses its full path directly. For a relative folder, it obtains Windows common application data and appends the folder name. A failed Windows folder lookup returns `C:\ProgramData\Velox\`. A returned path can still be absent or inaccessible to the current Windows account.
+The selected connection’s `DataFolder` must exist at startup. This function returns the saved path without checking whether the folder still exists or whether the current account can write to it.
 
 **Further reading**
 

@@ -8,7 +8,7 @@ owner: Cam Hart
 keywords: [Connections.json, environment, test configuration, production configuration]
 ---
 
-Before editing `Connections.json`, find the [active catalogue](../../install-and-upgrade/plan/runtime-folders.md). Velox first looks in the shared Manager location, then in the instance data folder. Check the database names for both Test and Production.
+Before editing `Connections.json`, find the [active catalogue](../../install-and-upgrade/plan/runtime-folders.md). Check the selected connection’s `DataFolder` in the shared Manager catalogue. Check the database names for both Test and Production.
 
 ## Connection fields
 

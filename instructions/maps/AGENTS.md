@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-07T04:56:07Z"
+last_updated: "2026-12-13T23:14:36Z"
 ---
 
 # Maps authoring entry point
@@ -15,6 +15,8 @@ Applies to: Map modules, field events and generated Map CFGs.
 Before creating, editing or reviewing this type, read [shared rules](../common.md) and the [instruction catalogue](../README.md). Inspect [the product documentation](../../Velox/docs/design-and-build/transformations-output/maps/sources-targets-and-mappings.md) and existing configuration for supported settings and behaviour.
 
 Read and follow [field-authoring.md](field-authoring.md) before generating, editing or reviewing Map field objects. This is the canonical standard for empty unmapped events and field `CompiledStatus`. Preserve its exceptions and separate CFG inspection from actual compilation/runtime testing.
+
+For database destinations, apply the [database mapping standard](field-authoring.md#database-destination-mappings) and its [regression checks](field-authoring.md#database-mapping-regression-checks). Keep record decisions in BeforeMap and ordinary destination assignments in field OnMap wherever the configured destination supports native persistence.
 
 For every meaningful Map event, follow [procedure-header context comments](field-authoring.md#procedure-header-context-comments): destination dataset for dataset/view events, destination dataset plus field for field events. Preserve and update comments when adapting mappings; keep verified native signatures/bindings unchanged and do not create handlers solely for comments. Kevin's automatic field OnMap/AfterMap comment observation is user-confirmed, not independently source-verified.
 

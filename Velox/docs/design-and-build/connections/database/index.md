@@ -63,7 +63,8 @@ Check that your driver supports the server version and matches the Velox process
 | **Do not use transactions for writing** | Cleared | Removes normal transaction handling and therefore rollback protection. |
 | **Read Isolation Level / Write Isolation Level** | Read Committed | Both default to Read Committed. Other UI values are Repeatable Read and Read Uncommitted; provider semantics and support vary. |
 | **Allow MCP to read data** | Selected | Allows MCP data reads on this Connection, subject to the caller’s access. |
-| **Allow MCP to write data (DML)** | Cleared | Allows MCP to change rows on this Connection. |
+| **Allow MCP to insert and update data (DML)** | Cleared | Allows inserts and updates. Updates also require read access. |
+| **Allow MCP to delete data (DML)** | Cleared | Allows deletes with read access and a token with Write Data. |
 | **Allow MCP to change schema (DDL)** | Cleared | Allows MCP schema changes on this Connection. |
 
 ## Record site-specific database meanings

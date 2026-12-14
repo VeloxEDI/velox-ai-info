@@ -4,8 +4,8 @@ description: Distinguish ordinary Custom Script authoring from File Router predi
 classification: public
 status: review-required
 owner: Kevin Tobias
-last_updated_by: Kevin Tobias
-last_updated: "2026-11-16T23:15:15Z"
+last_updated_by: Codex
+last_updated: "2026-12-13T23:14:36Z"
 ---
 
 # Interpret Value in its event context
@@ -23,6 +23,10 @@ Always report script failure with `LogError` and stop/propagate it as described 
 - File Router routes are evaluated in order and the first match is selected. A later route returning `True` does not make it execute after an earlier match. Test Run suppresses the normal file copy; a true predicate is not proof that a copy occurred.
 - For Map fields, Map record events, Transports and other hosts, verify the particular event contract. Do not apply File Router semantics to those events or assume that `True` is inert everywhere else.
 - Preserve intentional result handling, including explicit failure results, meaningful resets and overrides. The ordinary Custom Script convention is not permission to remove every assignment to `Value`, or to assert that a host never consumes it.
+
+## Database Map event responsibilities
+
+In [BeforeMap](../../CodeLibrary/ScriptingGuide/Events/BeforeMap.md), use the record-control Boolean for an intentional skip. Record AfterMap can still run and reverse that decision. In field OnMap, `Value` carries the field assignment. Omit an initial `Value := Null` when the event already starts with Null and keep meaningful resets. Field AfterMap receives the earlier field result. Use the [database mapping standard](../maps/field-authoring.md#database-destination-mappings) for lookup state, field ownership and SQL exceptions.
 
 ## Ordinary Custom Script: avoid filler
 
