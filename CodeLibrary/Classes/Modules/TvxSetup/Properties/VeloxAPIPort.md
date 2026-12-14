@@ -1,6 +1,6 @@
 ---
 title: VeloxAPIPort
-description: Gets or sets the raw API port, including a zero-value mismatch between service binding and computed URL output.
+description: "Returns the port configured for the current API environment."
 sidebar_position: 10
 classification: public
 status: review-required
@@ -9,7 +9,7 @@ keywords: [velox, scripting, setup, api, port]
 ---
 
 ```Delphi
-property VeloxAPIPort: Integer read write;
+property VeloxAPIPort: Integer read;
 ```
 
 ### Example
@@ -17,7 +17,7 @@ property VeloxAPIPort: Integer read write;
 ```Delphi
 procedure ScriptEvent(var Value: Variant);
 begin
-  // VeloxAPIPort gets or sets the raw API port, including a zero-value mismatch between service binding and computed URL output.
+  // Returns the port configured for the current API environment.
   if Setup <> nil then
     Value := Setup.VeloxAPIPort
   else
@@ -27,24 +27,14 @@ end;
 
 ### Usage
 
-`VeloxAPIPort` gets or sets the raw API port, including a zero-value mismatch between service binding and computed URL output.
+`VeloxAPIPort` is read-only. Returns the port configured for the current API environment. Change API settings in Velox Manager under **API Service**.
 
 ### Additional Technical Info
 
-`VeloxAPIPort` is the Integer port stored for the Velox API. New setup state defaults it to `8359`.
-
-The getter/setter lock Setup but perform no range or availability validation. [`VeloxAPIUrl`](VeloxAPIUrl.md) always formats the raw value after a colon.
-
-**Zero-value quirk**
-
-The Velox API service's listener selection treats a configured value of `0` as fallback port `8359`. The computed VeloxAPIUrl does not apply that fallback and renders `:0`. As a result, listener and advertised/generated URL can disagree.
-
-Other REST/service objects can copy the raw port during construction. Changing it does not restart/rebind a listener or update an existing object's snapshot, and a successful setter does not prove that a port is valid, free, firewall-accessible or TLS-compatible.
-
-Use a valid authorised TCP port and coordinate the change with service restart, certificates, firewall/reverse proxy and [`VeloxAPIDomain`](VeloxAPIDomain.md). Direct script writes are process-global and not automatically persisted.
+A zero value means there is no configured listener. Check the assigned port in Manager. The service requires an available port between 1 and 65535.
 
 ### Additional AI Info
 
-Use `Setup.VeloxAPIPort` with the `TvxSetup` receiver illustrated here. The example accesses it through [Setup](../../../../Variables/Config/Setup.md).
+Read [Setup](../../../../Variables/Config/Setup.md) before using `Setup.VeloxAPIPort`. Use the actual Test or Production value. Check the running listener separately after a change.
 
 <small>Created 2026-07-15</small>

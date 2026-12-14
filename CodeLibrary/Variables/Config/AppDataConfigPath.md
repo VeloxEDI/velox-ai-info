@@ -35,7 +35,7 @@ end;
 
 `AppDataConfigPath` returns the `Config\` directory under Velox's machine-wide application-data root.
 
-The normal default is `C:\ProgramData\Velox\Config\`; the exact root can be changed by the process installation's `AppDataFolder.cfg`. The result includes a trailing backslash.
+The result is the selected instance’s data folder followed by `Config\`. The machine-wide connection catalogue lives separately in Velox Manager’s Config folder.
 
 It delegates to `GetAppDataPath('Config\')`, which concatenates the cached [`AppDataPath`](AppDataPath.md), checks the directory, and invokes [`ForceDirectories`](../../Functions/File/ForceDirectories.md) if it is absent.
 

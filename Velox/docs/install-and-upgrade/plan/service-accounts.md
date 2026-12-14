@@ -11,6 +11,10 @@ keywords: [service-account, permissions, windows-service]
 
 Choose dedicated Windows accounts for Velox Service and Velox API Service. Give each account access to the databases, folders and network destinations its integrations actually use.
 
+Manager sets Windows permissions on the relevant folders, including the folders that hold SQLite databases. Arrange SQL Server access separately with your database administrator before starting services or changing their identity. Manager leaves existing SQL Server logins, users and permissions unchanged.
+
+Use a separate deployment identity when the service account should not own a new SQL Server database. [SQL Server assigns ownership to the account that creates the database](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-transact-sql?view=sql-server-ver17).
+
 ## Prepare the identity
 
 1. Create or obtain an approved service identity under organisational policy.

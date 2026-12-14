@@ -13,7 +13,13 @@ Choose the databases that hold configuration, logs and business data for this in
 
 ## Instances deployed with Velox Manager
 
+Manager can create a database using an authorised deployment connection. Your database administrator manages SQL Server logins, users and role memberships. With Windows Authentication, verify [service account access](../plan/service-accounts.md) separately in Production and Test. A successful test under your own account only verifies your access.
+
 In the instance editor, open **Databases**. Check the Config and Data assignments separately for Production and Test. Config holds Velox definitions. Data holds business records. Test SQL Server access with the intended credentials. For SQLite, select a database key to use its shared file. The **Database connection** tab shows the full path in bold under **Your SQLite database is located at...**. Choose a unique **Connection Key**. **Test Database** and **Save** both create the file automatically at the displayed path if it is missing. **Connection Test** shows the result. For example, `Orders_Test` opens `%ProgramData%\VeloxManager\Data\Orders_Test\Orders_Test.sqlite` from every instance on this machine. For a Config database, `Config\` in the same folder contains its local configuration files.
+
+For a database whose tables you manage yourself, choose **Other** on SQL Server or SQLite. You can assign it to a Production or Test **Data** field. Manager checks the connection and skips VxData setup and upgrades for that database.
+
+Switching between **Config** and **Data** updates `Vx_Config` or `Vx_Data` wherever it appears in the connection key and SQL Server database name. For example, `East_Vx_Config_Orders_Test` becomes `East_Vx_Data_Orders_Test`. SQLite derives the filename from the key. Check the resulting name or path before saving.
 
 When you rename a database key in Manager, it updates the assignments and saved deployment profiles for each instance that uses it. Reopen any instance editor that was open during the rename before running **Apply settings / repair** or **Update**. For SQLite, close the applications and services using the database before renaming it.
 

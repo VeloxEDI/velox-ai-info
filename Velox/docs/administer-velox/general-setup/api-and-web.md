@@ -1,6 +1,6 @@
 ---
 title: "API and web settings"
-description: "Configure shared Velox API URL, listener port and web/OpenAPI export values with their verified security limits."
+description: "Configure API listeners and access tokens in Manager and web platform settings in Designer."
 sidebar_position: 60
 classification: public
 status: review-required
@@ -8,29 +8,28 @@ owner: Cam Hart
 keywords: [Velox API Service, API port, web path, TLS]
 ---
 
-Set the address and port clients use to reach the API. Check the selected environment before changing a listener or replacing a certificate.
+In Velox Manager, open **Installed Instances**, edit the instance and select **API Service**. Check the environment before changing a listener or a credential. Web platform settings remain in Designer under **General Setup → Web**.
 
 ## Technical reference
 
-| UI purpose / property | Type/default | Verified use and limitation |
+On **Connection**, enter the API host name clients use and the **Bind IP** of the local interface that accepts requests. Both API and MCP start on `127.0.0.1`, which accepts local connections only. Enter a specific network adapter address if remote clients need access. Clearing **Bind IP** selects **All interfaces** for that listener.
+
+Choose the **Production** or **Test** tab in **API Service**. Each has its own API host, bind IP, port, TLS certificate, direct tokens and gateway token. Check both **Connection** and **TLS certificate** for each environment. Use distinct ports. Quick Install selects consecutive ports, with Test immediately after Production.
+
+In Designer, use these web settings for the web platform and exported files.
+
+| Web setting | Type/default | Purpose |
 | --- | --- | --- |
-| **API → Domain Name** | host / `localhost` | Sets the host in the API address shown to clients. |
-| **API → Port** | integer / `8359` | Sets the port where the API service listens. A value of zero uses 8359. |
-| **API → Enable SSL Encryption (HTTPS)** | Boolean / `true` | Uses HTTPS on the API port. Select the certificate and matching private key before restarting the service. |
-| **API → Certificate File** | path / empty | Selects the server certificate for the API hostname. The service account must be able to read the file. |
-| **API URL** | derived read-only | Shows the API address formed from these settings. With the defaults the address is `https://localhost:8359`. |
 | **Web → Domain Name** | host / local FQDN | Sets the hostname in the web address. |
 | **Web → Port** | integer / `443` | Sets the port in the web address. |
 | **Web → Install Path** | folder / test `c:\inetpub\Velox_Test\`, production `c:\inetpub\Velox\` | Sets the base folder for OpenAPI export. The exported files go under `wwwroot\openapi\`. |
 | **Web URL** | derived read-only HTTPS URL | Shows the web address formed from the domain and port. |
-| Private key file | File path | Select the private key that matches the API certificate. The service account must be able to read it. |
-| Key password | Password | Unlocks the private key when the API service starts HTTPS. |
-| Gateway token | Set or remove | Set the matching token on the gateway and API service so the service can recognise requests from the gateway. Restart the affected service after changing the token. |
-| API bearer tokens / Add / Remove | List | Adds a credential for direct API callers. Keep the original token for the client, because the list displays its fingerprint. Remove a selected token to withdraw that credential. Save the changes, then restart the API service. |
 
 ### Generate a self-signed server certificate
 
-Enter the API **Domain Name** before opening the certificate generator. Use a name clients actually call. The generator creates a certificate, private key and PFX file. It fills in the certificate and key paths in General Setup. Save the settings and check the HTTPS connection from a client that trusts the certificate.
+In **API Service**, select **Production** or **Test**, open **TLS certificate** and enable TLS. If the certificate or private key is missing, choose **Continue** or **Save setup** and approve generation. Check the displayed files and select the same button again to proceed. You can also generate one manually or supply a certificate, matching private key and key password. Check that the service account can read the files and clients trust the certificate. Use **View Certificate Details** to inspect the current certificate for the selected environment. In the Windows viewer, open **Details → Subject Alternative Name** and check the addresses clients call.
+
+Manager includes the configured host, the Windows computer name if different and the bind address. A blank **Bind IP** includes all current IPv4 and IPv6 addresses on active adapters, including loopback. [Installation settings](../../install-and-upgrade/install/install-velox.md) describe where Manager saves the public and private files.
 
 | Property | Effect |
 | --- | --- |
@@ -45,9 +44,17 @@ Enter the API **Domain Name** before opening the certificate generator. Use a na
 
 ## Authorise callers
 
-In **General Setup → API**, configure bearer tokens for direct access to protected Flows. Leave **Allow anonymous** cleared on each protected Flow. A direct token runs the Flow with user number zero. For a gateway deployment, set a distinct **Gateway token** here and configure the same credential on the gateway. The gateway authenticates the caller and supplies their positive user number.
+In **API Service → Connection**, select **+**, enter a **Token name** and choose **Copy** before closing the dialog. Production and Test each require at least one direct token. Manager prompts for each missing token separately. Check the environment in the dialog title, create the token, then review the selected row before continuing. Quick Install generates them automatically. To obtain a secret afterwards, add a named token for the client or rotate a token. The list shows the token name, a masked value with a short SHA-256 fingerprint and the API access permission. Select a token and choose **−** to remove it. Leave **Allow anonymous** cleared on protected Flows. A direct token runs the Flow with user number zero.
+
+If a trusted gateway signs users in, configure a separate **Gateway token** here and set the same secret on that gateway. It lets the gateway pass the authenticated user’s positive number in `X-UserNum`. Keep this secret on the gateway. Giving it to an individual client would allow that client to supply a user’s identity.
 
 Save and restart the API service for the selected environment. Verify that a harmless protected Flow accepts the intended caller and refuses a request without credentials with HTTP 401. A gateway may reject a request before it reaches the service.
+
+### Connect velox-web2
+
+In the deployed **Velox.ApiService** server configuration, set `VeloxApi:BaseUrl` to the trusted HTTPS origin for the intended environment, including its port. For example, use `https://api.example.com:8940`. Set `VeloxApi:AccessToken` to the copied token without the Bearer prefix. Leave `GatewayToken` blank. Keep the secret outside the browser and source control. The web server must trust the certificate.
+
+For delegated identity, configure only `VeloxApi:GatewayToken` alongside the URL and leave `AccessToken` blank. Restart web2 and verify a protected Test request. The API address and credentials are independent of General Setup.
 
 :::tip Verify HTTPS
 Connect using the hostname clients will use and check that the certificate is trusted. Then confirm that an authorised caller can run a harmless test Flow and an unauthorised caller is refused at the approved access boundary.

@@ -12,7 +12,7 @@ Choose the connection and environment for each Windows service. Check that the s
 
 ## Instances deployed with Manager
 
-Select Velox Service for schedules, file monitors and Transports. Select Velox API Service for REST Flows. Add Velox MCP Service if an AI client needs to connect to this instance.
+Manager selects the runtime, API and MCP services by default. On **Your instance** or the Quick Install account page, clear the services you do not need. Keep at least one selected. Setup skips the configuration pages for omitted services. In **Installed Instances**, edit the instance to configure **MCP Service** and **API Service**. Both listen on `127.0.0.1` by default. Check the account and folder permissions before deploying.
 
 ## Before configuring services manually
 
@@ -32,7 +32,7 @@ Select Velox Service for schedules, file monitors and Transports. Select Velox A
 ## Configure and start
 
 1. Open Velox Designer for the intended connection and environment.
-2. In General Setup, review service state/users and the API port or other runtime settings that apply.
+2. Review the API listener in Manager under **API Service**. In Designer’s General Setup, check service state, outbound retries and shutdown timeout.
 3. Install or update Velox Service and, where REST Flows are required, Velox API Service using the approved service identity.
 4. Grant **Log on as a service** and only the database, ProgramData and endpoint permissions the process needs.
 5. Confirm the service image path and parameters contain the intended connection key, unique name and environment selection.

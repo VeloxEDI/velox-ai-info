@@ -8,12 +8,12 @@ owner: Cam Hart
 keywords: [Velox API Service, REST Flow, restart, listener]
 ---
 
-Velox API Service receives requests for REST-enabled Flows on the port set in General Setup. Check the service’s connection and environment when a route is missing.
+Velox API Service receives requests for REST-enabled Flows on the port set in Velox Manager under **API Service**. Check the service’s connection and environment when a route is missing.
 
 ## Configuration contract
 
 - The service command line selects a `Connections.json` key and unique name; the test flag selects test roles.
-- The listener uses `VeloxAPIPort`, falling back to `8359` when the stored value is `0`.
+- **Bind IP** selects the local network interface. New installations use `127.0.0.1` for local access. Check both the address and the environment’s port when troubleshooting.
 - With API SSL enabled, the service checks the hostname, certificate and key at startup. If startup fails after a certificate change, check those settings and the service account’s file access. See [API and web settings](../general-setup/api-and-web.md).
 - You can enable or disable an individual REST Flow while the service is running. An ordinary configuration change can be acknowledged without reloading the endpoint.
 
