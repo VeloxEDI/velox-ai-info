@@ -27,63 +27,64 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| SetupDBCon.pcMain | Name: Setup DB Endpoint tabs | pcMain / TcxPageControl | Setup DB Endpoint | Select a page in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:495 |
-| SetupDBCon.tsGeneral | Caption: General | tsGeneral / TcxTabSheet | Setup DB Endpoint | General page in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:498 |
-| SetupDBCon.tsNotes | Caption: Notes | tsNotes / TcxTabSheet | Setup DB Endpoint | Notes page in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:499 |
-| SetupDBCon.mNotes | Name: Notes | mNotes / TcxMemo | Setup DB Endpoint / Notes | Free-text notes stored with Setup DB Endpoint. | Forms/frmSetupDBCon.pas:522 |
-| SetupDBCon.EdtPassword | NamedBy LabelPassword: Password | EdtPassword / TcxTextEdit | Setup DB Endpoint / General / Properties.EchoMode=eemPassword | Password credential for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:545 |
-| SetupDBCon.EdtUsername | NamedBy LabelUsername: User Name | EdtUsername / TcxTextEdit | Setup DB Endpoint / General | Username value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:548 |
-| SetupDBCon.EdtDatabase | NamedBy LabelDatabase: Database Name | EdtDatabase / TcxTextEdit | Setup DB Endpoint / General | Database value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:551 |
-| SetupDBCon.EdtHostname | NamedBy LabelHostname: Server Name | EdtHostname / TcxTextEdit | Setup DB Endpoint / General | Hostname value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:554 |
-| SetupDBCon.cbSQLType | NamedBy labSQLType: SQL Type | cbSQLType / TcxComboBox | Setup DB Endpoint / General | SQLType value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:572 |
-| SetupDBCon.cbProvider | NamedBy labProvider: ADO Provider | cbProvider / TcxComboBox | Setup DB Endpoint / General | Provider value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:578 |
-| SetupDBCon.cbODBCAlias | NamedBy LabelDatabase: Database Name | cbODBCAlias / TcxComboBox | Setup DB Endpoint / General | ODBCAlias value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:584 |
-| SetupDBCon.cbSQLAuthType | NamedBy labelSQLAuthType: Authentication | cbSQLAuthType / TcxComboBox | Setup DB Endpoint / General | SQLAuth Type value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:590 |
-| SetupDBCon.cbMySQLVersion | NamedBy labVersion: Method | cbMySQLVersion / TcxComboBox | Setup DB Endpoint / General | My SQLVersion value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:596 |
-| SetupDBCon.cbReadTran | NamedBy lbReadTran: Read Isolation Level | cbReadTran / TcxComboBox | Setup DB Endpoint / Advanced | Read Tran value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:617 |
-| SetupDBCon.seMaxRecordsPerUpdate | NamedBy cxLabel1: Flag records "as processed" in groups of                                records (0=infinite) | seMaxRecordsPerUpdate / TcxSpinEdit | Setup DB Endpoint / Advanced | Max Records Per Update value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:623 |
-| SetupDBCon.cbWriteTran | NamedBy lbWriteTran: Write Isolation Level | cbWriteTran / TcxComboBox | Setup DB Endpoint / Advanced | Write Tran value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:629 |
-| SetupDBCon.edSharedKnowledge | NamedBy lbSharedKnowledge: Shared knowledge | edSharedKnowledge / TcxTextEdit | Setup DB Endpoint / Knowledge / Properties.ReadOnly=True | Public source of automatically detected database knowledge. | Forms/frmSetupDBCon.pas:503 |
-| SetupDBCon.mKnowledgeMarkdown | Name: Local database knowledge Markdown | mKnowledgeMarkdown / TcxMemo | Setup DB Endpoint / Knowledge | Customer database meanings, custom fields and explicit overrides, stored with this DB Con in the selected environment. | Forms/frmSetupDBCon.pas:518 |
-| SetupDBCon.EdtDBConName | NamedBy Label1: DB Endpoint Name | EdtDBConName / TcxTextEdit | Setup DB Endpoint | DB Endpoint Name value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:638 |
-| SetupDBCon.tsAdvanced | Caption: Advanced | tsAdvanced / TcxTabSheet | Setup DB Endpoint | Advanced page in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:500 |
-| SetupDBCon.tsKnowledge | Caption: Knowledge | tsKnowledge / TcxTabSheet | Setup DB Endpoint | Shared database knowledge and local Markdown customisations. | Forms/frmSetupDBCon.pas:501 |
-| SetupDBCon.lbSharedKnowledge | Caption: Shared knowledge | lbSharedKnowledge / TcxLabel | Setup DB Endpoint / Knowledge | Label for the shared database knowledge repository. | Forms/frmSetupDBCon.pas:505 |
-| SetupDBCon.lbKnowledgeHelp | Caption: The SQL MCP detects the database from its live schema and links shared Markdown automatically. Add your own database meanings, custom fields and business rules below. Shared updates preserve this text. Save applies these edits; Cancel discards them. | lbKnowledgeHelp / TcxLabel | Setup DB Endpoint / Knowledge | How automatic database detection and local customisations work. | Forms/frmSetupDBCon.pas:507 |
-| SetupDBCon.lbKnowledgeMarkdown | Caption: Our customisations (Markdown) | lbKnowledgeMarkdown / TcxLabel | Setup DB Endpoint / Knowledge | Label for local Markdown customisations. | Forms/frmSetupDBCon.pas:509 |
-| SetupDBCon.AllowMCPReadData | Caption: Allow MCP to read data | cbAllowMCPReadData / TcxCheckBox | Setup DB Endpoint / Advanced | Allow MCP to read stored row data on this DB Con in this environment. | Forms/frmSetupDBCon.pas:511 |
-| SetupDBCon.AllowMCPDML | Caption: Allow MCP to write data (DML) | cbAllowMCPDML / TcxCheckBox | Setup DB Endpoint / Advanced | Allow MCP row writes on this DB Con in this environment. | Forms/frmSetupDBCon.pas:513 |
-| SetupDBCon.AllowMCPDDL | Caption: Allow MCP to change schema (DDL) | cbAllowMCPDDL / TcxCheckBox | Setup DB Endpoint / Advanced | Allow MCP schema changes on this DB Con in this environment. | Forms/frmSetupDBCon.pas:515 |
-| SetupDBCon.sbShowInTree | Name: Show in tree | sbShowInTree / TcxButton | Setup DB Endpoint | Select this module in the navigation tree. | Forms/frmSetupDBCon.pas:526 |
-| SetupDBCon.rgConnectionType | Caption:  Database Server  | rgConnectionType / TcxRadioGroup | Setup DB Endpoint / General | Database Server value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:530 |
-| SetupDBCon.LabelHostname | Caption: Server Name | LabelHostname / TcxLabel | Setup DB Endpoint / General | Label: Server Name in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:533 |
-| SetupDBCon.LabelDatabase | Caption: Database Name | LabelDatabase / TcxLabel | Setup DB Endpoint / General | Label: Database Name in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:536 |
-| SetupDBCon.LabelUsername | Caption: User Name | LabelUsername / TcxLabel | Setup DB Endpoint / General | Label: User Name in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:539 |
-| SetupDBCon.LabelPassword | Caption: Password | LabelPassword / TcxLabel | Setup DB Endpoint / General | Label: Password in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:542 |
-| SetupDBCon.cbSearchADO | Caption: List ADO Providers | cbSearchADO / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable List ADO Providers in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:557 |
-| SetupDBCon.cbUseASAlias | Caption: Use AS for aliasing fields | cbUseASAlias / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable Use AS for aliasing fields in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:560 |
-| SetupDBCon.cbForceAlias | Caption: Force aliasing of fields | cbForceAlias / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable Force aliasing of fields in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:563 |
-| SetupDBCon.cbUseSingleBackQuote | Caption: Use single back quote for escaping reserved words | cbUseSingleBackQuote / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable Use single back quote for escaping reserved words in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:566 |
-| SetupDBCon.cbUseCCE | Caption: Use Client Cursor Engine (CCE) | cbUseCCE / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable Use Client Cursor Engine (CCE) in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:569 |
-| SetupDBCon.labSQLType | Caption: SQL Type | labSQLType / TcxLabel | Setup DB Endpoint / General | Label: SQL Type in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:575 |
-| SetupDBCon.labProvider | Caption: ADO Provider | labProvider / TcxLabel | Setup DB Endpoint / General | Label: ADO Provider in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:581 |
-| SetupDBCon.cbSearchODBC | Caption: List ODBC Aliases | cbSearchODBC / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable List ODBC Aliases in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:587 |
-| SetupDBCon.labelSQLAuthType | Caption: Authentication | labelSQLAuthType / TcxLabel | Setup DB Endpoint / General | Label: Authentication in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:593 |
-| SetupDBCon.labVersion | Caption: Method | labVersion / TcxLabel | Setup DB Endpoint / General | Label: Method in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:599 |
-| SetupDBCon.cbTrustCertificate | Caption: Trust Server Certificate | cbTrustCertificate / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable Trust Server Certificate in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:602 |
-| SetupDBCon.rgSQLDriverType | Caption: SQL Server Driver | rgSQLDriverType / TcxRadioGroup | Setup DB Endpoint / General | SQL Server Driver value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:605 |
-| SetupDBCon.LabelOtherParams | Caption: Other Parameters | LabelOtherParams / TcxLabel | Setup DB Endpoint / Advanced | Label: Other Parameters in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:608 |
-| SetupDBCon.cxLabel1 | Caption: Flag records "as processed" in groups of                                records (0=infinite) | cxLabel1 / TcxLabel | Setup DB Endpoint / Advanced | Label: Flag records "as processed" in groups of records (0=infinite) in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:611 |
-| SetupDBCon.lbReadTran | Caption: Read Isolation Level | lbReadTran / TcxLabel | Setup DB Endpoint / Advanced | Label: Read Isolation Level in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:614 |
-| SetupDBCon.cbDisableWriteTran | Caption: Do not use transactions for writing | cbDisableWriteTran / TcxCheckBox | Setup DB Endpoint / Advanced | Enable or disable Do not use transactions for writing in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:620 |
-| SetupDBCon.lbWriteTran | Caption: Write Isolation Level | lbWriteTran / TcxLabel | Setup DB Endpoint / Advanced | Label: Write Isolation Level in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:626 |
-| SetupDBCon.cbDisconnectAfterUse | Caption: Disconnect after each use (you should only use this option if you are dynamically changing connection parameters from within a Flow or script) | cbDisconnectAfterUse / TcxCheckBox | Setup DB Endpoint / Advanced | Enable or disable Disconnect after each use (you should only use this option if you are dynamically changing connection parameters from within a Flow or script) in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:632 |
-| SetupDBCon.Label1 | Caption: DB Endpoint Name | Label1 / TcxLabel | Setup DB Endpoint | Label: DB Endpoint Name in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:635 |
-| SetupDBCon.cbFolder | Name: Folder | cbFolder / TvxTreeComboBox | Setup DB Endpoint | Choose the folder containing this module. | Forms/frmSetupDBCon.pas:641 |
-| SetupDBCon.btnSave | Observe live | btnSave / TcxButton | Setup DB Endpoint | Perform Save in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:645 |
-| SetupDBCon.btnCancel | Observe live | btnCancel / TcxButton | Setup DB Endpoint | Perform Cancel in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:648 |
-| SetupDBCon.btnDelete | Observe live | btnDelete / TcxButton | Setup DB Endpoint | Perform Delete in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:651 |
-| SetupDBCon.btnTest | Observe live | btnTest / TcxButton | Setup DB Endpoint | Perform Test in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:654 |
+| SetupDBCon.pcMain | Name: Setup DB Endpoint tabs | pcMain / TcxPageControl | Setup DB Endpoint | Select a page in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:497 |
+| SetupDBCon.tsGeneral | Caption: General | tsGeneral / TcxTabSheet | Setup DB Endpoint | General page in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:500 |
+| SetupDBCon.tsNotes | Caption: Notes | tsNotes / TcxTabSheet | Setup DB Endpoint | Notes page in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:501 |
+| SetupDBCon.mNotes | Name: Notes | mNotes / TcxMemo | Setup DB Endpoint / Notes | Free-text notes stored with Setup DB Endpoint. | Forms/frmSetupDBCon.pas:526 |
+| SetupDBCon.EdtPassword | NamedBy LabelPassword: Password | EdtPassword / TcxTextEdit | Setup DB Endpoint / General / Properties.EchoMode=eemPassword | Password credential for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:549 |
+| SetupDBCon.EdtUsername | NamedBy LabelUsername: User Name | EdtUsername / TcxTextEdit | Setup DB Endpoint / General | Username value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:552 |
+| SetupDBCon.EdtDatabase | NamedBy LabelDatabase: Database Name | EdtDatabase / TcxTextEdit | Setup DB Endpoint / General | Database value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:555 |
+| SetupDBCon.EdtHostname | NamedBy LabelHostname: Server Name | EdtHostname / TcxTextEdit | Setup DB Endpoint / General | Hostname value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:558 |
+| SetupDBCon.cbSQLType | NamedBy labSQLType: SQL Type | cbSQLType / TcxComboBox | Setup DB Endpoint / General | SQLType value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:576 |
+| SetupDBCon.cbProvider | NamedBy labProvider: ADO Provider | cbProvider / TcxComboBox | Setup DB Endpoint / General | Provider value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:582 |
+| SetupDBCon.cbODBCAlias | NamedBy LabelDatabase: Database Name | cbODBCAlias / TcxComboBox | Setup DB Endpoint / General | ODBCAlias value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:588 |
+| SetupDBCon.cbSQLAuthType | NamedBy labelSQLAuthType: Authentication | cbSQLAuthType / TcxComboBox | Setup DB Endpoint / General | SQLAuth Type value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:594 |
+| SetupDBCon.cbMySQLVersion | NamedBy labVersion: Method | cbMySQLVersion / TcxComboBox | Setup DB Endpoint / General | My SQLVersion value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:600 |
+| SetupDBCon.cbReadTran | NamedBy lbReadTran: Read Isolation Level | cbReadTran / TcxComboBox | Setup DB Endpoint / Advanced | Read Tran value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:621 |
+| SetupDBCon.seMaxRecordsPerUpdate | NamedBy cxLabel1: Flag records "as processed" in groups of                                records (0=infinite) | seMaxRecordsPerUpdate / TcxSpinEdit | Setup DB Endpoint / Advanced | Max Records Per Update value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:627 |
+| SetupDBCon.cbWriteTran | NamedBy lbWriteTran: Write Isolation Level | cbWriteTran / TcxComboBox | Setup DB Endpoint / Advanced | Write Tran value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:633 |
+| SetupDBCon.edSharedKnowledge | NamedBy lbSharedKnowledge: Shared knowledge | edSharedKnowledge / TcxTextEdit | Setup DB Endpoint / Knowledge / Properties.ReadOnly=True | Public source of automatically detected database knowledge. | Forms/frmSetupDBCon.pas:505 |
+| SetupDBCon.mKnowledgeMarkdown | Name: Local database knowledge Markdown | mKnowledgeMarkdown / TcxMemo | Setup DB Endpoint / Knowledge | Customer database meanings, custom fields and explicit overrides, stored with this DB Con in the selected environment. | Forms/frmSetupDBCon.pas:522 |
+| SetupDBCon.EdtDBConName | NamedBy Label1: DB Endpoint Name | EdtDBConName / TcxTextEdit | Setup DB Endpoint | DB Endpoint Name value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:642 |
+| SetupDBCon.tsAdvanced | Caption: Advanced | tsAdvanced / TcxTabSheet | Setup DB Endpoint | Advanced page in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:502 |
+| SetupDBCon.tsKnowledge | Caption: Knowledge | tsKnowledge / TcxTabSheet | Setup DB Endpoint | Shared database knowledge and local Markdown customisations. | Forms/frmSetupDBCon.pas:503 |
+| SetupDBCon.lbSharedKnowledge | Caption: Shared knowledge | lbSharedKnowledge / TcxLabel | Setup DB Endpoint / Knowledge | Label for the shared database knowledge repository. | Forms/frmSetupDBCon.pas:507 |
+| SetupDBCon.lbKnowledgeHelp | Caption: The SQL MCP detects the database from its live schema and links shared Markdown automatically. Add your own database meanings, custom fields and business rules below. Shared updates preserve this text. Save applies these edits; Cancel discards them. | lbKnowledgeHelp / TcxLabel | Setup DB Endpoint / Knowledge | How automatic database detection and local customisations work. | Forms/frmSetupDBCon.pas:509 |
+| SetupDBCon.lbKnowledgeMarkdown | Caption: Our customisations (Markdown) | lbKnowledgeMarkdown / TcxLabel | Setup DB Endpoint / Knowledge | Label for local Markdown customisations. | Forms/frmSetupDBCon.pas:511 |
+| SetupDBCon.AllowMCPReadData | Caption: Allow MCP to read data | cbAllowMCPReadData / TcxCheckBox | Setup DB Endpoint / Advanced | Allow MCP to read stored row data on this DB Con in this environment. | Forms/frmSetupDBCon.pas:513 |
+| SetupDBCon.AllowMCPDML | Caption: Allow MCP to insert and update data (DML) | cbAllowMCPDML / TcxCheckBox | Setup DB Endpoint / Advanced | Allow MCP inserts and updates on this DB Con in this environment. | Forms/frmSetupDBCon.pas:515 |
+| SetupDBCon.AllowMCPDelete | Caption: Allow MCP to delete data (DML) | cbAllowMCPDelete / TcxCheckBox | Setup DB Endpoint / Advanced | Allow MCP to delete rows on this DB Con in this environment. | Forms/frmSetupDBCon.pas:517 |
+| SetupDBCon.AllowMCPDDL | Caption: Allow MCP to change schema (DDL) | cbAllowMCPDDL / TcxCheckBox | Setup DB Endpoint / Advanced | Allow MCP schema changes on this DB Con in this environment. | Forms/frmSetupDBCon.pas:519 |
+| SetupDBCon.sbShowInTree | Name: Show in tree | sbShowInTree / TcxButton | Setup DB Endpoint | Select this module in the navigation tree. | Forms/frmSetupDBCon.pas:530 |
+| SetupDBCon.rgConnectionType | Caption:  Database Server  | rgConnectionType / TcxRadioGroup | Setup DB Endpoint / General | Database Server value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:534 |
+| SetupDBCon.LabelHostname | Caption: Server Name | LabelHostname / TcxLabel | Setup DB Endpoint / General | Label: Server Name in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:537 |
+| SetupDBCon.LabelDatabase | Caption: Database Name | LabelDatabase / TcxLabel | Setup DB Endpoint / General | Label: Database Name in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:540 |
+| SetupDBCon.LabelUsername | Caption: User Name | LabelUsername / TcxLabel | Setup DB Endpoint / General | Label: User Name in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:543 |
+| SetupDBCon.LabelPassword | Caption: Password | LabelPassword / TcxLabel | Setup DB Endpoint / General | Label: Password in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:546 |
+| SetupDBCon.cbSearchADO | Caption: List ADO Providers | cbSearchADO / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable List ADO Providers in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:561 |
+| SetupDBCon.cbUseASAlias | Caption: Use AS for aliasing fields | cbUseASAlias / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable Use AS for aliasing fields in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:564 |
+| SetupDBCon.cbForceAlias | Caption: Force aliasing of fields | cbForceAlias / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable Force aliasing of fields in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:567 |
+| SetupDBCon.cbUseSingleBackQuote | Caption: Use single back quote for escaping reserved words | cbUseSingleBackQuote / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable Use single back quote for escaping reserved words in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:570 |
+| SetupDBCon.cbUseCCE | Caption: Use Client Cursor Engine (CCE) | cbUseCCE / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable Use Client Cursor Engine (CCE) in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:573 |
+| SetupDBCon.labSQLType | Caption: SQL Type | labSQLType / TcxLabel | Setup DB Endpoint / General | Label: SQL Type in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:579 |
+| SetupDBCon.labProvider | Caption: ADO Provider | labProvider / TcxLabel | Setup DB Endpoint / General | Label: ADO Provider in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:585 |
+| SetupDBCon.cbSearchODBC | Caption: List ODBC Aliases | cbSearchODBC / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable List ODBC Aliases in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:591 |
+| SetupDBCon.labelSQLAuthType | Caption: Authentication | labelSQLAuthType / TcxLabel | Setup DB Endpoint / General | Label: Authentication in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:597 |
+| SetupDBCon.labVersion | Caption: Method | labVersion / TcxLabel | Setup DB Endpoint / General | Label: Method in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:603 |
+| SetupDBCon.cbTrustCertificate | Caption: Trust Server Certificate | cbTrustCertificate / TcxCheckBox | Setup DB Endpoint / General / Visible=False | Enable or disable Trust Server Certificate in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:606 |
+| SetupDBCon.rgSQLDriverType | Caption: SQL Server Driver | rgSQLDriverType / TcxRadioGroup | Setup DB Endpoint / General | SQL Server Driver value for Setup DB Endpoint. | Forms/frmSetupDBCon.pas:609 |
+| SetupDBCon.LabelOtherParams | Caption: Other Parameters | LabelOtherParams / TcxLabel | Setup DB Endpoint / Advanced | Label: Other Parameters in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:612 |
+| SetupDBCon.cxLabel1 | Caption: Flag records "as processed" in groups of                                records (0=infinite) | cxLabel1 / TcxLabel | Setup DB Endpoint / Advanced | Label: Flag records "as processed" in groups of records (0=infinite) in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:615 |
+| SetupDBCon.lbReadTran | Caption: Read Isolation Level | lbReadTran / TcxLabel | Setup DB Endpoint / Advanced | Label: Read Isolation Level in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:618 |
+| SetupDBCon.cbDisableWriteTran | Caption: Do not use transactions for writing | cbDisableWriteTran / TcxCheckBox | Setup DB Endpoint / Advanced | Enable or disable Do not use transactions for writing in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:624 |
+| SetupDBCon.lbWriteTran | Caption: Write Isolation Level | lbWriteTran / TcxLabel | Setup DB Endpoint / Advanced | Label: Write Isolation Level in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:630 |
+| SetupDBCon.cbDisconnectAfterUse | Caption: Disconnect after each use (you should only use this option if you are dynamically changing connection parameters from within a Flow or script) | cbDisconnectAfterUse / TcxCheckBox | Setup DB Endpoint / Advanced | Enable or disable Disconnect after each use (you should only use this option if you are dynamically changing connection parameters from within a Flow or script) in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:636 |
+| SetupDBCon.Label1 | Caption: DB Endpoint Name | Label1 / TcxLabel | Setup DB Endpoint | Label: DB Endpoint Name in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:639 |
+| SetupDBCon.cbFolder | Name: Folder | cbFolder / TvxTreeComboBox | Setup DB Endpoint | Choose the folder containing this module. | Forms/frmSetupDBCon.pas:645 |
+| SetupDBCon.btnSave | Observe live | btnSave / TcxButton | Setup DB Endpoint | Perform Save in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:649 |
+| SetupDBCon.btnCancel | Observe live | btnCancel / TcxButton | Setup DB Endpoint | Perform Cancel in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:652 |
+| SetupDBCon.btnDelete | Observe live | btnDelete / TcxButton | Setup DB Endpoint | Perform Delete in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:655 |
+| SetupDBCon.btnTest | Observe live | btnTest / TcxButton | Setup DB Endpoint | Perform Test in Setup DB Endpoint. | Forms/frmSetupDBCon.pas:658 |
 
 ## Other controls and commands
 
@@ -92,10 +93,10 @@ These controls have no explicit automation assignment in the extracted form hier
 | Component / class | DFM caption or hint | Container / DFM state | Command evidence | Source evidence |
 |---|---|---|---|---|
 | leOtherParams / TValueListEditor |  | Setup DB Endpoint / Advanced |  | Forms/frmSetupDBCon.dfm:303 |
-| aSave / TAction | Save | Setup DB Endpoint | OnExecute=aSaveExecute | Forms/frmSetupDBCon.dfm:622 |
-| aCancel / TAction | Cancel | Setup DB Endpoint | OnExecute=aCancelExecute | Forms/frmSetupDBCon.dfm:628 |
-| aDelete / TAction | Delete | Setup DB Endpoint | OnExecute=aDeleteExecute | Forms/frmSetupDBCon.dfm:635 |
-| aTest / TAction | Test | Setup DB Endpoint | OnExecute=aTestExecute | Forms/frmSetupDBCon.dfm:641 |
+| aSave / TAction | Save | Setup DB Endpoint | OnExecute=aSaveExecute | Forms/frmSetupDBCon.dfm:628 |
+| aCancel / TAction | Cancel | Setup DB Endpoint | OnExecute=aCancelExecute | Forms/frmSetupDBCon.dfm:634 |
+| aDelete / TAction | Delete | Setup DB Endpoint | OnExecute=aDeleteExecute | Forms/frmSetupDBCon.dfm:641 |
+| aTest / TAction | Test | Setup DB Endpoint | OnExecute=aTestExecute | Forms/frmSetupDBCon.dfm:647 |
 
 ## Source fingerprints
 
@@ -107,5 +108,5 @@ SHA-256 of each source file used for this page, including inherited forms. These
 - `Forms/frmBaseViewForm.pas`: `38921542cf28fb108c34b30ee073576460b037ea232eac1df573eb33ed3f4d3b`.
 - `Forms/frmBaseEditForm.dfm`: `b5a52ec787cb9cfca2369adfe54ad000737fe153a4382c88116ba30467e51cef`.
 - `Forms/frmBaseEditForm.pas`: `5298841dd590239aa6ed7015546a003778776c2e9a72fcab4955241a79dae01f`.
-- `Forms/frmSetupDBCon.dfm`: `5918c734ad3031dd424062bc8e2602ad4d24524d8830d1cfaf68cab65993030d`.
-- `Forms/frmSetupDBCon.pas`: `03b8084d5040a58e640ff508ddbf0775605e84a50fc5cdf2e83b6cd7bf2448d0`.
+- `Forms/frmSetupDBCon.dfm`: `d518aed1389573514d04f8b08f5f3a99ffdfc0fe4b094c09e1862f12e7a7f538`.
+- `Forms/frmSetupDBCon.pas`: `b7e35d27a8192dc3ad2e4c8ca161a34f5f382bd3b31153549d036541d1047ca4`.

@@ -27,13 +27,16 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| MCPToken.edtToken | NamedBy labToken: Enter bearer token | edtToken / TcxTextEdit | Add Token / Properties.EchoMode=eemPassword | Enter bearer token credential for Add Token. | Forms/frmMCPToken.pas:140 |
-| MCPToken.chkRead | Caption: Read | chkRead / TcxCheckBox | Add Token / Visible=False | Grant Read permission. | Forms/frmMCPToken.pas:122 |
-| MCPToken.chkExecute | Caption: Execute | chkExecute / TcxCheckBox | Add Token / Visible=False | Grant Execute permission. | Forms/frmMCPToken.pas:125 |
-| MCPToken.chkWriteData | Caption: Write Data | chkWriteData / TcxCheckBox | Add Token / Visible=False | Grant Write Data permission. | Forms/frmMCPToken.pas:128 |
-| MCPToken.chkWriteConfig | Caption: Write Config | chkWriteConfig / TcxCheckBox | Add Token / Visible=False | Grant Write Config permission. | Forms/frmMCPToken.pas:131 |
-| MCPToken.btnOK | Caption: OK | btnOK / TcxButton | Add Token | Perform OK in Add Token. | Forms/frmMCPToken.pas:134 |
-| MCPToken.labToken | Caption: Enter bearer token | labToken / TcxLabel | Add Token | Label: Enter bearer token in Add Token. | Forms/frmMCPToken.pas:137 |
+| MCPToken.FriendlyName | NamedBy labFriendlyName: Token name | edtFriendlyName / TcxTextEdit | Add Token / Visible=False | Name shown in the token list | Forms/frmMCPToken.pas:178 |
+| MCPToken.edtToken | NamedBy labToken: Enter bearer token | edtToken / TcxTextEdit | Add Token / Properties.EchoMode=eemPassword | Enter bearer token credential for Add Token. | Forms/frmMCPToken.pas:200 |
+| MCPToken.FriendlyNameLabel | Caption: Token name | labFriendlyName / TcxLabel | Add Token / Visible=False | Token name | Forms/frmMCPToken.pas:176 |
+| MCPToken.chkRead | Caption: Read | chkRead / TcxCheckBox | Add Token / Visible=False | Grant Read permission. | Forms/frmMCPToken.pas:180 |
+| MCPToken.chkExecute | Caption: Execute | chkExecute / TcxCheckBox | Add Token / Visible=False | Grant Execute permission. | Forms/frmMCPToken.pas:183 |
+| MCPToken.chkWriteData | Caption: Write Data | chkWriteData / TcxCheckBox | Add Token / Visible=False | Grant Write Data permission. | Forms/frmMCPToken.pas:186 |
+| MCPToken.chkWriteConfig | Caption: Write Config | chkWriteConfig / TcxCheckBox | Add Token / Visible=False | Grant Write Config permission. | Forms/frmMCPToken.pas:189 |
+| MCPToken.Copy | Caption: Copy | btnCopy / TcxButton | Add Token | Copy the token value to the clipboard | Forms/frmMCPToken.pas:192 |
+| MCPToken.btnOK | Caption: OK | btnOK / TcxButton | Add Token | Perform OK in Add Token. | Forms/frmMCPToken.pas:194 |
+| MCPToken.labToken | Caption: Enter bearer token | labToken / TcxLabel | Add Token | Label: Enter bearer token in Add Token. | Forms/frmMCPToken.pas:197 |
 
 ## Other controls and commands
 
@@ -47,5 +50,5 @@ These controls have no explicit automation assignment in the extracted form hier
 
 SHA-256 of each source file used for this page, including inherited forms. These identify the inspected working-tree contents, which may include changes newer than the installed executable. Regenerate after changing forms or automation metadata.
 
-- `Forms/frmMCPToken.dfm`: `e2321f8de0b9b829856b11f5bbcd411b4d4c7b0e1fc624564d4153494c5b9151`.
-- `Forms/frmMCPToken.pas`: `3238ba4f3b03abcdde22c32599109d48cbb7b07c12709c904d1d5e1e60286eb9`.
+- `Forms/frmMCPToken.dfm`: `7ff551cda56864f90902f16e1327a462bed0758716800ddc619e4ee911dcb8e4`.
+- `Forms/frmMCPToken.pas`: `5fecd63172c6153cafc918ca158c331d9c7875d71b07fb365f0822b016ac9207`.
