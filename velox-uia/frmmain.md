@@ -27,19 +27,19 @@ Editable child providers can expose a source base ID with an `.Input` suffix; se
 
 | Source AutomationId | Name or caption evidence | Component / class | Container / DFM state | Description | Source evidence |
 |---|---|---|---|---|---|
-| Navigation.GeneralSetup | Name: General Setup | btnFooterSetup / TcxButton | Velox Designer | Open General Setup for the current environment. | Forms/frmMain.pas:2945 |
-| Navigation.WorkspaceTabs | Name: Open workspace tabs | MainTab / TChromeTabs | Velox Designer | Select an open module, editor or management window. | Forms/frmMain.pas:2912 |
-| Navigation.ProductionTree | Name: Production navigation | ProdTree / TvxFastTreeView | Velox Designer / Visible=False | Production modules and folders. Invoke, single click or press Enter to activate a row; expand folders to browse. | Forms/frmMain.pas:2918 |
-| Navigation.TestTree | Name: Test navigation | TestTree / TvxFastTreeView | Velox Designer / Visible=False | Test modules and folders. Invoke, single click or press Enter to activate a row; expand folders to browse. | Forms/frmMain.pas:2928 |
-| Navigation.Search | Name: Search navigation | edtSearchText / TvxMRUComboBox | Velox Designer | Search navigation modules by name. Enter searches the database; Ctrl+Enter loads and searches the full navigation tree. | Forms/frmMain.pas:2937 |
-| Navigation.Environment | Name: Environment | toggleMode / TdxToggleSwitch | Velox Designer / Properties.ReadOnly=False | Switch between Production and Test configuration environments. | Forms/frmMain.pas:2941 |
-| Navigation.Logs | Caption: Logs | btnFooterLogs / TcxButton | Velox Designer | Open logs for the current environment. | Forms/frmMain.pas:2948 |
-| Navigation.ConfigurationDatabase | Name: Configuration database | cbConfigDatabase / TcxComboBox | Velox Designer / Visible=False | Select the configuration database connection. | Forms/frmMain.pas:2951 |
-| Navigation.Restore | Name: Restore navigation | btnRestore / TcxImage | Velox Designer / Visible=False | Restore the navigation panel. | Forms/frmMain.pas:2955 |
+| Navigation.GeneralSetup | Name: General Setup | btnFooterSetup / TcxButton | Velox Designer | Open General Setup for the current environment. | Forms/frmMain.pas:2947 |
+| Navigation.WorkspaceTabs | Name: Open workspace tabs | MainTab / TChromeTabs | Velox Designer | Select an open module, editor or management window. | Forms/frmMain.pas:2914 |
+| Navigation.ProductionTree | Name: Production navigation | ProdTree / TvxFastTreeView | Velox Designer / Visible=False | Production modules and folders. Invoke, single click or press Enter to activate a row; expand folders to browse. | Forms/frmMain.pas:2920 |
+| Navigation.TestTree | Name: Test navigation | TestTree / TvxFastTreeView | Velox Designer / Visible=False | Test modules and folders. Invoke, single click or press Enter to activate a row; expand folders to browse. | Forms/frmMain.pas:2930 |
+| Navigation.Search | Name: Search navigation | edtSearchText / TvxMRUComboBox | Velox Designer | Search navigation modules by name. Enter searches the database; Ctrl+Enter loads and searches the full navigation tree. | Forms/frmMain.pas:2939 |
+| Navigation.Environment | Name: Environment | toggleMode / TdxToggleSwitch | Velox Designer / Properties.ReadOnly=False | Switch between Production and Test configuration environments. | Forms/frmMain.pas:2943 |
+| Navigation.Logs | Caption: Logs | btnFooterLogs / TcxButton | Velox Designer | Open logs for the current environment. | Forms/frmMain.pas:2950 |
+| Navigation.ConfigurationDatabase | Name: Configuration database | cbConfigDatabase / TcxComboBox | Velox Designer / Visible=False | Select the configuration database connection. | Forms/frmMain.pas:2953 |
+| Navigation.Restore | Name: Restore navigation | btnRestore / TcxImage | Velox Designer / Visible=False | Restore the navigation panel. | Forms/frmMain.pas:2957 |
 
 ## Dynamic items
 
-- Tab ID prefix `Navigation.WorkspaceTab`: Select this open workspace window. Actual IDs are created at runtime; do not cache them. Evidence: `Forms/frmMain.pas:2915`.
+- Tab ID prefix `Navigation.WorkspaceTab`: Select this open workspace window. Actual IDs are created at runtime; do not cache them. Evidence: `Forms/frmMain.pas:2917`.
 
 ## Other controls and commands
 
@@ -190,4 +190,4 @@ These controls have no explicit automation assignment in the extracted form hier
 SHA-256 of each source file used for this page, including inherited forms. These identify the inspected working-tree contents, which may include changes newer than the installed executable. Regenerate after changing forms or automation metadata.
 
 - `Forms/frmMain.dfm`: `402d9a8ca2d859cf9d08ad9c7c792acadd58289b91c22c372b8ff9f20b17f379`.
-- `Forms/frmMain.pas`: `4092925c6bda89836a3a2e0d6770db3000773e8ea4073b999a465ef484694ffe`.
+- `Forms/frmMain.pas`: `5771706240c41f0164bbd828f20eddbab8feae1970b87da42bd71b90a804fa65`.
