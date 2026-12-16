@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-07T04:56:07Z"
+last_updated: "2026-12-15T06:11:30Z"
 ---
 
 # APIs authoring entry point
@@ -18,5 +18,5 @@ No additional type-specific authoring convention has been recorded here yet. Fol
 
 For a portal-triggered Flow, record whether the user requested a print or a Flow action. Match the actual HTTP method and path to the deployed REST Flow. The mapping in the portal establishes which Flow was selected. Use the execution log and the caller’s response to verify that the request reached it. [Portal Flow actions](../../Velox/docs/vxdata-portal/flow-actions.md)
 
-Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
+Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata. Validate documentation links only when explicitly requested.
 

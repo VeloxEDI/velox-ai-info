@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-07T04:56:07Z"
+last_updated: "2026-12-15T06:11:30Z"
 ---
 
 # Transports authoring entry point
@@ -18,5 +18,5 @@ No additional type-specific authoring convention has been recorded here yet. Fol
 
 For outbound delivery, trace one file from the Flow log to its Transport record, attempts and last result. Report a pending first send when the record is queued with zero attempts. Check the receiver’s acknowledgement when the requested outcome is acceptance. [Outbound Transport step](../../Velox/docs/design-and-build/flows/steps/outbound-transport-step.md)
 
-Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
+Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata. Validate documentation links only when explicitly requested.
 

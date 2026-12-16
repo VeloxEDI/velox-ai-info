@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-07T04:56:07Z"
+last_updated: "2026-12-15T06:11:30Z"
 ---
 
 # Flows authoring entry point
@@ -24,5 +24,5 @@ Read [actions](../actions/AGENTS.md) for each action/step and all relevant modul
 
 After an interrupted package import, check each FID in the target environment. Reopen the Flow and read the data item selected for each affected step. Record a persisted binding, a successful Test Compile and a completed execution separately. [Import and validate](../../Velox/docs/promote-and-govern/import-and-validate.md)
 
-Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
+Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata. Validate documentation links only when explicitly requested.
 

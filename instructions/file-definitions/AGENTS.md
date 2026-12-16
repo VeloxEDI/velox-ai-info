@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-07T04:56:07Z"
+last_updated: "2026-12-15T06:11:30Z"
 ---
 
 # File Definitions authoring entry point
@@ -18,5 +18,5 @@ No additional type-specific authoring convention has been recorded here yet. Fol
 
 For JSON, identify the record root and whether its children are array entries or named object members. Use two distinct records to check the selection. For Excel output, identify a new workbook, an existing workbook or a template before selecting the format. [JSON Definitions](../../Velox/docs/design-and-build/data-definitions/file/json.md) · [Excel Definitions](../../Velox/docs/design-and-build/data-definitions/file/excel.md)
 
-Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
+Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata. Validate documentation links only when explicitly requested.
 

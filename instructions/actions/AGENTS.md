@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-07T04:56:07Z"
+last_updated: "2026-12-15T06:11:30Z"
 ---
 
 # Actions authoring entry point
@@ -24,5 +24,5 @@ For Custom Script actions and File Router formulas, read [Scripts](../scripts/AG
 
 For a Custom Script step, identify the Flow-local source data item and the readable Definition attached to it, even when the script only logs. For a File Router, test overlapping predicates and report the first matching destination. A Test Run can predict the copy location. [Custom Script step](../../Velox/docs/design-and-build/flows/steps/custom-script-step.md) · [File Router step](../../Velox/docs/design-and-build/flows/steps/file-router-step.md)
 
-Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
+Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata. Validate documentation links only when explicitly requested.
 

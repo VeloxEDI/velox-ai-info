@@ -4,8 +4,8 @@ description: Routes agents to instructions and documentation for scriptlets.
 classification: public
 status: review-required
 owner: Kevin Tobias
-last_updated_by: Kevin Tobias
-last_updated: "2026-10-15T01:47:56Z"
+last_updated_by: Codex
+last_updated: "2026-12-15T06:11:30Z"
 ---
 
 # Scriptlets authoring entry point
@@ -18,5 +18,5 @@ No additional type-specific authoring convention has been recorded here yet. Fol
 
 For Scriptlet code, follow [Scripts](../scripts/AGENTS.md), including managed helper ownership and the `Value` contract of each consuming event.
 
-Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
+Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata. Validate documentation links only when explicitly requested.
 

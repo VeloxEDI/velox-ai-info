@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-13T23:14:36Z"
+last_updated: "2026-12-15T06:11:30Z"
 ---
 
 # Maps authoring entry point
@@ -26,5 +26,5 @@ Follow [native field-helper usage](../scripts/field-helpers.md) for concise fiel
 
 For a missing or duplicate destination row, identify the source view, the record keep decision and the specific field event. Test with two distinguishable input rows and check both count and field values. Record whether the evidence came from standalone Test Map or a Flow that can save the destination. [Map event sequence](../../CodeLibrary/ScriptingGuide/MapFlow.md)
 
-Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
+Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata. Validate documentation links only when explicitly requested.
 

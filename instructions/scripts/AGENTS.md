@@ -5,7 +5,7 @@ classification: public
 status: review-required
 owner: Kevin Tobias
 last_updated_by: Codex
-last_updated: "2026-12-08T23:22:48Z"
+last_updated: "2026-12-15T06:11:30Z"
 ---
 
 # Scripts and SQL scripts authoring entry point
@@ -32,5 +32,5 @@ For meaningful Map dataset/view and field event scripts, follow [native procedur
 
 A search by member name can return different classes. Identify the object supplied by the host, then open the matching Code Library entry. For example, a lookup with [TStringList.Find](../../CodeLibrary/Classes/Lists/TStringList/Methods/Find.md) writes an insertion position even when it returns false. Check that Boolean before reading a matched item. When copying an example into a Map, keep the destination event’s own header.
 
-Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
+Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata. Validate documentation links only when explicitly requested.
 

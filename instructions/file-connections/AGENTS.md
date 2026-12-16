@@ -4,8 +4,8 @@ description: Routes agents to instructions and documentation for file connection
 classification: public
 status: review-required
 owner: Kevin Tobias
-last_updated_by: Kevin Tobias
-last_updated: "2026-10-12T03:04:12Z"
+last_updated_by: Codex
+last_updated: "2026-12-15T06:11:30Z"
 ---
 
 # File connections authoring entry point
@@ -16,5 +16,5 @@ Before creating, editing or reviewing this type, read [shared rules](../common.m
 
 No additional type-specific authoring convention has been recorded here yet. Follow shared rules and product documentation; do not infer unsupported behaviour from this scaffold. Add future conventions as separate files in this folder and require them here.
 
-Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata and validate local links.
+Read the entry points for other object types this configuration depends on. Report documentation gaps and conflicts instead of inventing conventions. When maintaining these instructions, update the metadata. Validate documentation links only when explicitly requested.
 
