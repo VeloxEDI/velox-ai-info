@@ -17,7 +17,7 @@ Manager can create a database using an authorised deployment connection. Your da
 
 In the instance editor, open **Databases**. Check the Config and Data assignments separately for Production and Test. Config holds Velox definitions. Data holds business records. Test SQL Server access with the intended credentials. For SQLite, select a database key to use its shared file. The **Database connection** tab shows the full path in bold under **Your SQLite database is located at...**. Choose a unique **Connection Key**. **Test Database** and **Save** both create the file automatically at the displayed path if it is missing. **Connection Test** shows the result. For example, `Orders_Test` opens `%ProgramData%\VeloxManager\Data\Orders_Test\Orders_Test.sqlite` from every instance on this machine. For a Config database, `Config\` in the same folder contains its local configuration files.
 
-For a database whose tables you manage yourself, choose **Other** on SQL Server or SQLite. You can assign it to a Production or Test **Data** field. Manager checks the connection and skips VxData setup and upgrades for that database.
+For a database whose tables you manage yourself, choose **Other** on SQL Server or SQLite. You can assign it to a Production or Test **Data** field. It must exist before installation. Setup checks the connection and skips backup, schema setup and upgrades for that database. Use the same classification wherever you select the same database.
 
 Switching between **Config** and **Data** updates `Vx_Config` or `Vx_Data` wherever it appears in the connection key and SQL Server database name. For example, `East_Vx_Config_Orders_Test` becomes `East_Vx_Data_Orders_Test`. SQLite derives the filename from the key. Check the resulting name or path before saving.
 
@@ -29,7 +29,7 @@ Check the release’s target VxData version before choosing a provider for an ex
 
 ### Provision a new configuration or reuse an existing one
 
-For a fresh Config role, select an empty target. Manager’s release helper can recognise an already-current Velox configuration. An older configuration needs the update workflow. If Manager cannot read a Velox version from an occupied database, check its path or database name before proceeding. An unreadable version does not identify a fresh database. Check Production and Test separately.
+Manager checks both Config and Data in Production and Test against the selected release. It initialises new or empty databases and skips migrations for schemas already at the required version. During interactive installation, you can approve [upgrades of supported older schemas](install-velox.md). If Manager cannot read a Velox version from a populated database, check its path or database name before proceeding.
 
 ## Before a manual database deployment
 

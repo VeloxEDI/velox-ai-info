@@ -11,6 +11,10 @@ keywords: [prerequisites, windows, database]
 
 Before scheduling installation, check that the release supports your Windows version, database and driver. Match the driver architecture to the Velox process that will use it.
 
+## SQL Server version
+
+The default minimum for new Velox releases is SQL Server 2017. Check the requirements for your specific release. If it requires a newer SQL Server engine, updating the OLE DB driver alone will not resolve the version error. Check each Production and Test database server before installing.
+
 ## Go/no-go checklist
 
 | Area | Required evidence |
